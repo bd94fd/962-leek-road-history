@@ -1,7 +1,22 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const ORIGINAL_CLIPBOARD =
+  typeof navigator !== 'undefined'
+    ? Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+    : undefined;
+
+afterEach(() => {
+  if (typeof navigator === 'undefined') return;
+  if (ORIGINAL_CLIPBOARD) {
+    Object.defineProperty(navigator, 'clipboard', ORIGINAL_CLIPBOARD);
+  } else {
+    delete (navigator as unknown as Record<string, unknown>).clipboard;
+  }
+});
+
 import GalleryView from '../components/GalleryView';
 import { HorizontalScrollStrip } from '../components/HorizontalScrollStrip';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';

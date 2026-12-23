@@ -3505,8 +3505,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Dale Mills, Adkins Street, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (257)](../public/images/pasttrack_1982_dale_mills_adkins_street_cobridge_257.jpg)
 *Dale Mills, Adkins Street, Cobridge (c.1982 architectural survey) — Staffordshire Past Track (257)*
 
-![Spout Lane, Baddeley Edge, Stoke-on-Trent () — Staffordshire Past Track (42436)](../public/images/pasttrack_1930_spout_lane_baddeley_edge_stoke_on_tr_42436.jpg)
-*Spout Lane, Baddeley Edge, Stoke-on-Trent () — Staffordshire Past Track (42436)*
+![Spout Lane, Baddeley Edge, Stoke-on-Trent (1930–1935) — Staffordshire Past Track (42436)](../public/images/pasttrack_1930_spout_lane_baddeley_edge_stoke_on_tr_42436.jpg)
+*Spout Lane, Baddeley Edge, Stoke-on-Trent (1930–1935) — Staffordshire Past Track (42436)*
 
 ![Bethesda Chapel, Hanley (April 1949) — Staffordshire Past Track (6601)](../public/images/pasttrack_1949_bethesda_chapel_hanley_6601.jpg)
 *Bethesda Chapel, Hanley (April 1949) — Staffordshire Past Track (6601)*
@@ -3526,8 +3526,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Blast furnace demolition at Shelton Bar steelworks (c.1970s) — Staffordshire Past Track (553)](../public/images/pasttrack_1970_blast_furnace_demolition_at_shelton_553.jpg)
 *Blast furnace demolition at Shelton Bar steelworks (c.1970s) — Staffordshire Past Track (553)*
 
-![Etruria Canal and Steel Works. Photographed by William Blake. () — Staffordshire Past Track (11668)](../public/images/pasttrack_1900_etruria_canal_and_steel_works_photog_11668.jpg)
-*Etruria Canal and Steel Works. Photographed by William Blake. () — Staffordshire Past Track (11668)*
+![Etruria Canal and Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (11668)](../public/images/pasttrack_1900_etruria_canal_and_steel_works_photog_11668.jpg)
+*Etruria Canal and Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (11668)*
 
 ![American Red Cross, Hanley (1945) — Staffordshire Past Track (39710)](../public/images/pasttrack_1945_american_red_cross_hanley_39710.jpg)
 *American Red Cross, Hanley (1945) — Staffordshire Past Track (39710)*
@@ -3538,8 +3538,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Bagnall Church: water colour painting (1834) — Staffordshire Past Track (7172)](../public/images/pasttrack_1834_bagnall_church_water_colour_painting_7172.jpg)
 *Bagnall Church: water colour painting (1834) — Staffordshire Past Track (7172)*
 
-![Anchor Road, Adderley Green. Photographed by William Blake. () — Staffordshire Past Track (12246)](../public/images/pasttrack_1900_anchor_road_adderley_green_photograp_12246.jpg)
-*Anchor Road, Adderley Green. Photographed by William Blake. () — Staffordshire Past Track (12246)*
+![Anchor Road, Adderley Green. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12246)](../public/images/pasttrack_1900_anchor_road_adderley_green_photograp_12246.jpg)
+*Anchor Road, Adderley Green. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12246)*
 
 ![Bagnall Road, Baddeley Edge, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33202)](../public/images/pasttrack_1965_bagnall_road_baddeley_edge_stoke_on_33202.jpg)
 *Bagnall Road, Baddeley Edge, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33202)*
@@ -3547,11 +3547,11 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Christ Church, Cobridge (1860) — Staffordshire Past Track (30217)](../public/images/pasttrack_1860_christ_church_cobridge_30217.jpg)
 *Christ Church, Cobridge (1860) — Staffordshire Past Track (30217)*
 
-![Horse drawn narrowboat, Caldon Canal () — Staffordshire Past Track (30463)](../public/images/pasttrack_1900_horse_drawn_narrowboat_caldon_canal_30463.jpg)
-*Horse drawn narrowboat, Caldon Canal () — Staffordshire Past Track (30463)*
+![Horse drawn narrowboat, Caldon Canal (1900–1910) — Staffordshire Past Track (30463)](../public/images/pasttrack_1900_horse_drawn_narrowboat_caldon_canal_30463.jpg)
+*Horse drawn narrowboat, Caldon Canal (1900–1910) — Staffordshire Past Track (30463)*
 
-![Cobridge Church: engraving () — Staffordshire Past Track (7754)](../public/images/pasttrack_1841_cobridge_church_engraving_7754.jpg)
-*Cobridge Church: engraving () — Staffordshire Past Track (7754)*
+![Cobridge Church: engraving (1841–1860) — Staffordshire Past Track (7754)](../public/images/pasttrack_1841_cobridge_church_engraving_7754.jpg)
+*Cobridge Church: engraving (1841–1860) — Staffordshire Past Track (7754)*
 
 ![Fowler's Lane in Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33198)](../public/images/pasttrack_1965_fowler_s_lane_in_baddeley_edge_stoke_33198.jpg)
 *Fowler's Lane in Baddeley Edge, Stoke-on-Trent (August 1965) — Staffordshire Past Track (33198)*
@@ -3574,8 +3574,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![1813 Report of the State of the Poor in the Parish of Burslem - Enoch Wood Scrapbook (c.1813) — Staffordshire Past Track (16180)](../public/images/pasttrack_1813_1813_report_of_the_state_of_the_poor_16180.jpg)
 *1813 Report of the State of the Poor in the Parish of Burslem - Enoch Wood Scrapbook (c.1813) — Staffordshire Past Track (16180)*
 
-![Brittain's Paper Mills, Caldon Canal, Cheddleton () — Staffordshire Past Track (30470)](../public/images/pasttrack_1930_brittain_s_paper_mills_caldon_canal_30470.jpg)
-*Brittain's Paper Mills, Caldon Canal, Cheddleton () — Staffordshire Past Track (30470)*
+![Brittain's Paper Mills, Caldon Canal, Cheddleton (1930–1940) — Staffordshire Past Track (30470)](../public/images/pasttrack_1930_brittain_s_paper_mills_caldon_canal_30470.jpg)
+*Brittain's Paper Mills, Caldon Canal, Cheddleton (1930–1940) — Staffordshire Past Track (30470)*
 
 ![1812 List of the Poor Relieved by the Parish of Burslem - Document from the Enoch Wood scrapbook (c.1812) — Staffordshire Past Track (16515)](../public/images/pasttrack_1812_1812_list_of_the_poor_relieved_by_th_16515.jpg)
 *1812 List of the Poor Relieved by the Parish of Burslem - Document from the Enoch Wood scrapbook (c.1812) — Staffordshire Past Track (16515)*
@@ -3583,71 +3583,71 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Bridge on the Caldon Canal, Hazelhurst (1980) — Staffordshire Past Track (27853)](../public/images/pasttrack_1980_bridge_on_the_caldon_canal_hazelhurs_27853.jpg)
 *Bridge on the Caldon Canal, Hazelhurst (1980) — Staffordshire Past Track (27853)*
 
-![Caldon Canal at Wall Grange () — Staffordshire Past Track (30528)](../public/images/pasttrack_1950_caldon_canal_at_wall_grange_30528.jpg)
-*Caldon Canal at Wall Grange () — Staffordshire Past Track (30528)*
+![Caldon Canal at Wall Grange (1950–1960) — Staffordshire Past Track (30528)](../public/images/pasttrack_1950_caldon_canal_at_wall_grange_30528.jpg)
+*Caldon Canal at Wall Grange (1950–1960) — Staffordshire Past Track (30528)*
 
-![Caldon Canal at Consall () — Staffordshire Past Track (49966)](../public/images/pasttrack_1895_caldon_canal_at_consall_49966.jpg)
-*Caldon Canal at Consall () — Staffordshire Past Track (49966)*
+![Caldon Canal at Consall (1895–1905) — Staffordshire Past Track (49966)](../public/images/pasttrack_1895_caldon_canal_at_consall_49966.jpg)
+*Caldon Canal at Consall (1895–1905) — Staffordshire Past Track (49966)*
 
-![Caldon Canal, Consall () — Staffordshire Past Track (30506)](../public/images/pasttrack_1907_caldon_canal_consall_30506.jpg)
-*Caldon Canal, Consall () — Staffordshire Past Track (30506)*
+![Caldon Canal, Consall (1907–1908) — Staffordshire Past Track (30506)](../public/images/pasttrack_1907_caldon_canal_consall_30506.jpg)
+*Caldon Canal, Consall (1907–1908) — Staffordshire Past Track (30506)*
 
-![Caldon Canal, Froghall () — Staffordshire Past Track (31967)](../public/images/pasttrack_1920_caldon_canal_froghall_31967.jpg)
-*Caldon Canal, Froghall () — Staffordshire Past Track (31967)*
+![Caldon Canal, Froghall (1920–1925) — Staffordshire Past Track (31967)](../public/images/pasttrack_1920_caldon_canal_froghall_31967.jpg)
+*Caldon Canal, Froghall (1920–1925) — Staffordshire Past Track (31967)*
 
 ![Caldon Canal, Consall (1920) — Staffordshire Past Track (31972)](../public/images/pasttrack_1920_caldon_canal_consall_31972.jpg)
 *Caldon Canal, Consall (1920) — Staffordshire Past Track (31972)*
 
-![Cherry Eye Bridge, Caldon Canal () — Staffordshire Past Track (30292)](../public/images/pasttrack_1920_cherry_eye_bridge_caldon_canal_30292.jpg)
-*Cherry Eye Bridge, Caldon Canal () — Staffordshire Past Track (30292)*
+![Cherry Eye Bridge, Caldon Canal (1920–1930) — Staffordshire Past Track (30292)](../public/images/pasttrack_1920_cherry_eye_bridge_caldon_canal_30292.jpg)
+*Cherry Eye Bridge, Caldon Canal (1920–1930) — Staffordshire Past Track (30292)*
 
-![Caldon Canal, Froghall () — Staffordshire Past Track (30534)](../public/images/pasttrack_1905_caldon_canal_froghall_30534.jpg)
-*Caldon Canal, Froghall () — Staffordshire Past Track (30534)*
+![Caldon Canal, Froghall (1905–1910) — Staffordshire Past Track (30534)](../public/images/pasttrack_1905_caldon_canal_froghall_30534.jpg)
+*Caldon Canal, Froghall (1905–1910) — Staffordshire Past Track (30534)*
 
-![Caldon Canal, Horse Bridge, Longsdon () — Staffordshire Past Track (47309)](../public/images/pasttrack_1989_caldon_canal_horse_bridge_longsdon_47309.jpg)
-*Caldon Canal, Horse Bridge, Longsdon () — Staffordshire Past Track (47309)*
+![Caldon Canal, Horse Bridge, Longsdon (1989–1991) — Staffordshire Past Track (47309)](../public/images/pasttrack_1989_caldon_canal_horse_bridge_longsdon_47309.jpg)
+*Caldon Canal, Horse Bridge, Longsdon (1989–1991) — Staffordshire Past Track (47309)*
 
-![Froghall Tunnel, Caldon Canal () — Staffordshire Past Track (31633)](../public/images/pasttrack_1900_froghall_tunnel_caldon_canal_31633.jpg)
-*Froghall Tunnel, Caldon Canal () — Staffordshire Past Track (31633)*
+![Froghall Tunnel, Caldon Canal (1900–1910) — Staffordshire Past Track (31633)](../public/images/pasttrack_1900_froghall_tunnel_caldon_canal_31633.jpg)
+*Froghall Tunnel, Caldon Canal (1900–1910) — Staffordshire Past Track (31633)*
 
 ![Hauling a boat out of Froghall Tunnel, Caldon Canal (1910) — Staffordshire Past Track (31639)](../public/images/pasttrack_1910_hauling_a_boat_out_of_froghall_tunne_31639.jpg)
 *Hauling a boat out of Froghall Tunnel, Caldon Canal (1910) — Staffordshire Past Track (31639)*
 
-![Consall Mill Bridge over the Caldon Canal, Consall () — Staffordshire Past Track (30462)](../public/images/pasttrack_1890_consall_mill_bridge_over_the_caldon_30462.jpg)
-*Consall Mill Bridge over the Caldon Canal, Consall () — Staffordshire Past Track (30462)*
+![Consall Mill Bridge over the Caldon Canal, Consall (1890–1910) — Staffordshire Past Track (30462)](../public/images/pasttrack_1890_consall_mill_bridge_over_the_caldon_30462.jpg)
+*Consall Mill Bridge over the Caldon Canal, Consall (1890–1910) — Staffordshire Past Track (30462)*
 
-![Caldon Canal, near Consall () — Staffordshire Past Track (13376)](../public/images/pasttrack_1960_caldon_canal_near_consall_13376.jpg)
-*Caldon Canal, near Consall () — Staffordshire Past Track (13376)*
+![Caldon Canal, near Consall (1960–1970) — Staffordshire Past Track (13376)](../public/images/pasttrack_1960_caldon_canal_near_consall_13376.jpg)
+*Caldon Canal, near Consall (1960–1970) — Staffordshire Past Track (13376)*
 
-![Cherry Eye Wharf, Caldon Canal () — Staffordshire Past Track (31642)](../public/images/pasttrack_1905_cherry_eye_wharf_caldon_canal_31642.jpg)
-*Cherry Eye Wharf, Caldon Canal () — Staffordshire Past Track (31642)*
+![Cherry Eye Wharf, Caldon Canal (1905–1910) — Staffordshire Past Track (31642)](../public/images/pasttrack_1905_cherry_eye_wharf_caldon_canal_31642.jpg)
+*Cherry Eye Wharf, Caldon Canal (1905–1910) — Staffordshire Past Track (31642)*
 
-![Men towing a Narrow Boat, Caldon Canal () — Staffordshire Past Track (31772)](../public/images/pasttrack_1910_men_towing_a_narrow_boat_caldon_cana_31772.jpg)
-*Men towing a Narrow Boat, Caldon Canal () — Staffordshire Past Track (31772)*
+![Men towing a Narrow Boat, Caldon Canal (1910–1920) — Staffordshire Past Track (31772)](../public/images/pasttrack_1910_men_towing_a_narrow_boat_caldon_cana_31772.jpg)
+*Men towing a Narrow Boat, Caldon Canal (1910–1920) — Staffordshire Past Track (31772)*
 
-![Punting on the Caldon Canal () — Staffordshire Past Track (30452)](../public/images/pasttrack_1925_punting_on_the_caldon_canal_30452.jpg)
-*Punting on the Caldon Canal () — Staffordshire Past Track (30452)*
+![Punting on the Caldon Canal (1925–1930) — Staffordshire Past Track (30452)](../public/images/pasttrack_1925_punting_on_the_caldon_canal_30452.jpg)
+*Punting on the Caldon Canal (1925–1930) — Staffordshire Past Track (30452)*
 
-![Outing on the Caldon Canal, Kingsley Banks () — Staffordshire Past Track (30435)](../public/images/pasttrack_1900_outing_on_the_caldon_canal_kingsley_30435.jpg)
-*Outing on the Caldon Canal, Kingsley Banks () — Staffordshire Past Track (30435)*
+![Outing on the Caldon Canal, Kingsley Banks (1900–1910) — Staffordshire Past Track (30435)](../public/images/pasttrack_1900_outing_on_the_caldon_canal_kingsley_30435.jpg)
+*Outing on the Caldon Canal, Kingsley Banks (1900–1910) — Staffordshire Past Track (30435)*
 
 ![The Caldon Canal and Bolton's Copper Works (1920) — Staffordshire Past Track (30459)](../public/images/pasttrack_1920_the_caldon_canal_and_bolton_s_copper_30459.jpg)
 *The Caldon Canal and Bolton's Copper Works (1920) — Staffordshire Past Track (30459)*
 
-![Narrow Boats on the Caldon Canal, Denford () — Staffordshire Past Track (31658)](../public/images/pasttrack_1920_narrow_boats_on_the_caldon_canal_den_31658.jpg)
-*Narrow Boats on the Caldon Canal, Denford () — Staffordshire Past Track (31658)*
+![Narrow Boats on the Caldon Canal, Denford (1920–1930) — Staffordshire Past Track (31658)](../public/images/pasttrack_1920_narrow_boats_on_the_caldon_canal_den_31658.jpg)
+*Narrow Boats on the Caldon Canal, Denford (1920–1930) — Staffordshire Past Track (31658)*
 
 ![Oakmeadow Bridge, No. 48, Caldon Canal, near Consall (c.2014) — Staffordshire Past Track (52379)](../public/images/pasttrack_2014_oakmeadow_bridge_no_48_caldon_canal_52379.jpg)
 *Oakmeadow Bridge, No. 48, Caldon Canal, near Consall (c.2014) — Staffordshire Past Track (52379)*
 
-![Willow Cottage Bridge on the Caldon Canal () — Staffordshire Past Track (31640)](../public/images/pasttrack_1905_willow_cottage_bridge_on_the_caldon_31640.jpg)
-*Willow Cottage Bridge on the Caldon Canal () — Staffordshire Past Track (31640)*
+![Willow Cottage Bridge on the Caldon Canal (1905–1910) — Staffordshire Past Track (31640)](../public/images/pasttrack_1905_willow_cottage_bridge_on_the_caldon_31640.jpg)
+*Willow Cottage Bridge on the Caldon Canal (1905–1910) — Staffordshire Past Track (31640)*
 
-![Workmen's Narrowboat, Caldon Canal () — Staffordshire Past Track (30464)](../public/images/pasttrack_1920_workmen_s_narrowboat_caldon_canal_30464.jpg)
-*Workmen's Narrowboat, Caldon Canal () — Staffordshire Past Track (30464)*
+![Workmen's Narrowboat, Caldon Canal (1920–1930) — Staffordshire Past Track (30464)](../public/images/pasttrack_1920_workmen_s_narrowboat_caldon_canal_30464.jpg)
+*Workmen's Narrowboat, Caldon Canal (1920–1930) — Staffordshire Past Track (30464)*
 
-![Bucknall () — Staffordshire Past Track (21120)](../public/images/pasttrack_1086_bucknall_21120.jpg)
-*Bucknall () — Staffordshire Past Track (21120)*
+![Bucknall (c.2015) — Staffordshire Past Track (21120)](../public/images/pasttrack_1086_bucknall_21120.jpg)
+*Bucknall (c.2015) — Staffordshire Past Track (21120)*
 
 ![Burslem area Ordnance Survey Maps - Bleak Hill (1851) — Staffordshire Past Track (17371)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg)
 *Burslem area Ordnance Survey Maps - Bleak Hill (1851) — Staffordshire Past Track (17371)*
@@ -3655,8 +3655,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17385)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg)
 *Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17385)*
 
-![Abbey Hulton () — Staffordshire Past Track (12855)](../public/images/pasttrack_1086_abbey_hulton_12855.jpg)
-*Abbey Hulton () — Staffordshire Past Track (12855)*
+![Abbey Hulton (c.2015) — Staffordshire Past Track (12855)](../public/images/pasttrack_1086_abbey_hulton_12855.jpg)
+*Abbey Hulton (c.2015) — Staffordshire Past Track (12855)*
 
 ![Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17387)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg)
 *Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17387)*
@@ -3673,14 +3673,14 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7175)](../public/images/pasttrack_1848_bagnall_church_sepia_drawing_7175.jpg)
 *Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7175)*
 
-![Bagnall Lock Bridge, Alrewas () — Staffordshire Past Track (37194)](../public/images/pasttrack_1975_bagnall_lock_bridge_alrewas_37194.jpg)
-*Bagnall Lock Bridge, Alrewas () — Staffordshire Past Track (37194)*
+![Bagnall Lock Bridge, Alrewas (1975–1985) — Staffordshire Past Track (37194)](../public/images/pasttrack_1975_bagnall_lock_bridge_alrewas_37194.jpg)
+*Bagnall Lock Bridge, Alrewas (1975–1985) — Staffordshire Past Track (37194)*
 
 ![Extract from the Census Return for Bagnall 1871 (1871) — Staffordshire Past Track (16658)](../public/images/pasttrack_1871_extract_from_the_census_return_for_b_16658.jpg)
 *Extract from the Census Return for Bagnall 1871 (1871) — Staffordshire Past Track (16658)*
 
-![Bagnall () — Staffordshire Past Track (16655)](../public/images/pasttrack_1086_bagnall_16655.jpg)
-*Bagnall () — Staffordshire Past Track (16655)*
+![Bagnall (c.2015) — Staffordshire Past Track (16655)](../public/images/pasttrack_1086_bagnall_16655.jpg)
+*Bagnall (c.2015) — Staffordshire Past Track (16655)*
 
 ![Font in Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7176)](../public/images/pasttrack_1848_font_in_bagnall_church_sepia_drawing_7176.jpg)
 *Font in Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7176)*
@@ -3688,8 +3688,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![St. Chad's Church, Bagnall (June 2025) — Staffordshire Past Track (51986)](../public/images/pasttrack_2025_st_chad_s_church_bagnall_51986.jpg)
 *St. Chad's Church, Bagnall (June 2025) — Staffordshire Past Track (51986)*
 
-![Mr Bagnall and Pony, Coton, Milwich, () — Staffordshire Past Track (2967)](../public/images/pasttrack_1900_mr_bagnall_and_pony_coton_milwich_2967.jpg)
-*Mr Bagnall and Pony, Coton, Milwich, () — Staffordshire Past Track (2967)*
+![Mr Bagnall and Pony, Coton, Milwich, (1900–1901) — Staffordshire Past Track (2967)](../public/images/pasttrack_1900_mr_bagnall_and_pony_coton_milwich_2967.jpg)
+*Mr Bagnall and Pony, Coton, Milwich, (1900–1901) — Staffordshire Past Track (2967)*
 
 ![View from Carmount Head, near Bagnall, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33074)](../public/images/pasttrack_1965_view_from_carmount_head_near_bagnall_33074.jpg)
 *View from Carmount Head, near Bagnall, Stoke-on-Trent (June 1965) — Staffordshire Past Track (33074)*
@@ -3700,14 +3700,14 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![View from Norton Lane towards Bagnall, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33183)](../public/images/pasttrack_1964_view_from_norton_lane_towards_bagnal_33183.jpg)
 *View from Norton Lane towards Bagnall, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33183)*
 
-![Bagnall's Locomotive type E2278 () — Staffordshire Past Track (855)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2278_855.jpg)
-*Bagnall's Locomotive type E2278 () — Staffordshire Past Track (855)*
+![Bagnall's Locomotive type E2278 (1930–1940) — Staffordshire Past Track (855)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2278_855.jpg)
+*Bagnall's Locomotive type E2278 (1930–1940) — Staffordshire Past Track (855)*
 
-![Bagnall's Locomotive type E2328 () — Staffordshire Past Track (778)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2328_778.jpg)
-*Bagnall's Locomotive type E2328 () — Staffordshire Past Track (778)*
+![Bagnall's Locomotive type E2328 (1930–1940) — Staffordshire Past Track (778)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2328_778.jpg)
+*Bagnall's Locomotive type E2328 (1930–1940) — Staffordshire Past Track (778)*
 
-![Bagnall's Locomotive type E2150 () — Staffordshire Past Track (779)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2150_779.jpg)
-*Bagnall's Locomotive type E2150 () — Staffordshire Past Track (779)*
+![Bagnall's Locomotive type E2150 (1930–1940) — Staffordshire Past Track (779)](../public/images/pasttrack_1930_bagnall_s_locomotive_type_e2150_779.jpg)
+*Bagnall's Locomotive type E2150 (1930–1940) — Staffordshire Past Track (779)*
 
 ![Hanley United Methodist Conference (1928) — Staffordshire Past Track (6600)](../public/images/pasttrack_1928_hanley_united_methodist_conference_6600.jpg)
 *Hanley United Methodist Conference (1928) — Staffordshire Past Track (6600)*
@@ -3721,14 +3721,14 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![City Museum & Art Gallery, Bethesda Street, Hanley (1957) — Staffordshire Past Track (6651)](../public/images/pasttrack_1957_city_museum_art_gallery_bethesda_str_6651.jpg)
 *City Museum & Art Gallery, Bethesda Street, Hanley (1957) — Staffordshire Past Track (6651)*
 
-![Bethesda Chapel, Hanley () — Staffordshire Past Track (33636)](../public/images/pasttrack_1985_bethesda_chapel_hanley_33636.jpg)
-*Bethesda Chapel, Hanley () — Staffordshire Past Track (33636)*
+![Bethesda Chapel, Hanley (1985–1990) — Staffordshire Past Track (33636)](../public/images/pasttrack_1985_bethesda_chapel_hanley_33636.jpg)
+*Bethesda Chapel, Hanley (1985–1990) — Staffordshire Past Track (33636)*
 
 ![Staffordshire Water Board Offices, Albion Street, Hanley (October 1963) — Staffordshire Past Track (38272)](../public/images/pasttrack_1963_staffordshire_water_board_offices_al_38272.jpg)
 *Staffordshire Water Board Offices, Albion Street, Hanley (October 1963) — Staffordshire Past Track (38272)*
 
-![The Potteries Museum from Crown Street, Hanley () — Staffordshire Past Track (38336)](../public/images/pasttrack_1966_the_potteries_museum_from_crown_stre_38336.jpg)
-*The Potteries Museum from Crown Street, Hanley () — Staffordshire Past Track (38336)*
+![The Potteries Museum from Crown Street, Hanley (1966–1968) — Staffordshire Past Track (38336)](../public/images/pasttrack_1966_the_potteries_museum_from_crown_stre_38336.jpg)
+*The Potteries Museum from Crown Street, Hanley (1966–1968) — Staffordshire Past Track (38336)*
 
 ![Shelton Bar from Etruria Park (c.1960s) — Staffordshire Past Track (17679)](../public/images/pasttrack_1960_shelton_bar_from_etruria_park_17679.jpg)
 *Shelton Bar from Etruria Park (c.1960s) — Staffordshire Past Track (17679)*
@@ -3736,11 +3736,11 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Shelton Bar (1968) — Staffordshire Past Track (17678)](../public/images/pasttrack_1968_shelton_bar_17678.jpg)
 *Shelton Bar (1968) — Staffordshire Past Track (17678)*
 
-![Shelton Bar Steel Works, Etruria () — Staffordshire Past Track (21982)](../public/images/pasttrack_1960_shelton_bar_steel_works_etruria_21982.jpg)
-*Shelton Bar Steel Works, Etruria () — Staffordshire Past Track (21982)*
+![Shelton Bar Steel Works, Etruria (1960–1969) — Staffordshire Past Track (21982)](../public/images/pasttrack_1960_shelton_bar_steel_works_etruria_21982.jpg)
+*Shelton Bar Steel Works, Etruria (1960–1969) — Staffordshire Past Track (21982)*
 
-![Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (41138)](../public/images/pasttrack_1920_shelton_bar_steel_works_stoke_on_tre_41138.jpg)
-*Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (41138)*
+![Shelton Bar Steel Works, Stoke-on-Trent (1920–1929) — Staffordshire Past Track (41138)](../public/images/pasttrack_1920_shelton_bar_steel_works_stoke_on_tre_41138.jpg)
+*Shelton Bar Steel Works, Stoke-on-Trent (1920–1929) — Staffordshire Past Track (41138)*
 
 ![Shelton Bar from the Canal, Etruria, Stoke-on-Trent (1973) — Staffordshire Past Track (35075)](../public/images/pasttrack_1973_shelton_bar_from_the_canal_etruria_s_35075.jpg)
 *Shelton Bar from the Canal, Etruria, Stoke-on-Trent (1973) — Staffordshire Past Track (35075)*
@@ -3757,14 +3757,14 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Safety training at Shelton Bar Steelworks, Stoke-on-Trent (c.1962) — Staffordshire Past Track (552)](../public/images/pasttrack_1962_safety_training_at_shelton_bar_steel_552.jpg)
 *Safety training at Shelton Bar Steelworks, Stoke-on-Trent (c.1962) — Staffordshire Past Track (552)*
 
-![Shelton Iron and Steel Works () — Staffordshire Past Track (30409)](../public/images/pasttrack_1955_shelton_iron_and_steel_works_30409.jpg)
-*Shelton Iron and Steel Works () — Staffordshire Past Track (30409)*
+![Shelton Iron and Steel Works (1955–1960) — Staffordshire Past Track (30409)](../public/images/pasttrack_1955_shelton_iron_and_steel_works_30409.jpg)
+*Shelton Iron and Steel Works (1955–1960) — Staffordshire Past Track (30409)*
 
 ![Shelton Iron and Steel Works (1961) — Staffordshire Past Track (30410)](../public/images/pasttrack_1961_shelton_iron_and_steel_works_30410.jpg)
 *Shelton Iron and Steel Works (1961) — Staffordshire Past Track (30410)*
 
-![Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (33557)](../public/images/pasttrack_1978_shelton_bar_steel_works_stoke_on_tre_33557.jpg)
-*Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (33557)*
+![Shelton Bar Steel Works, Stoke-on-Trent (1978–1979) — Staffordshire Past Track (33557)](../public/images/pasttrack_1978_shelton_bar_steel_works_stoke_on_tre_33557.jpg)
+*Shelton Bar Steel Works, Stoke-on-Trent (1978–1979) — Staffordshire Past Track (33557)*
 
 ![Shelton Steel Works, Stoke-on-Trent (1964) — Staffordshire Past Track (7068)](../public/images/pasttrack_1964_shelton_steel_works_stoke_on_trent_7068.jpg)
 *Shelton Steel Works, Stoke-on-Trent (1964) — Staffordshire Past Track (7068)*
@@ -3778,17 +3778,17 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Etruria (1970) — Staffordshire Past Track (17669)](../public/images/pasttrack_1970_etruria_17669.jpg)
 *Etruria (1970) — Staffordshire Past Track (17669)*
 
-![Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (12519)](../public/images/pasttrack_1900_etruria_canal_and_industrial_site_ph_12519.jpg)
-*Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (12519)*
+![Etruria Canal and Industrial Site. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12519)](../public/images/pasttrack_1900_etruria_canal_and_industrial_site_ph_12519.jpg)
+*Etruria Canal and Industrial Site. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12519)*
 
 ![BMX Cycle Track, Etruria Vale road, Stoke-on-Trent (1985) — Staffordshire Past Track (33633)](../public/images/pasttrack_1985_bmx_cycle_track_etruria_vale_road_st_33633.jpg)
 *BMX Cycle Track, Etruria Vale road, Stoke-on-Trent (1985) — Staffordshire Past Track (33633)*
 
-![Henrietta Bullock, Stoke Old Road, Stoke-on-Trent () — Staffordshire Past Track (41122)](../public/images/pasttrack_1906_henrietta_bullock_stoke_old_road_sto_41122.jpg)
-*Henrietta Bullock, Stoke Old Road, Stoke-on-Trent () — Staffordshire Past Track (41122)*
+![Henrietta Bullock, Stoke Old Road, Stoke-on-Trent (1906–1907) — Staffordshire Past Track (41122)](../public/images/pasttrack_1906_henrietta_bullock_stoke_old_road_sto_41122.jpg)
+*Henrietta Bullock, Stoke Old Road, Stoke-on-Trent (1906–1907) — Staffordshire Past Track (41122)*
 
-![Etruria Forges. Photographed by William Blake. () — Staffordshire Past Track (12188)](../public/images/pasttrack_1900_etruria_forges_photographed_by_willi_12188.jpg)
-*Etruria Forges. Photographed by William Blake. () — Staffordshire Past Track (12188)*
+![Etruria Forges. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12188)](../public/images/pasttrack_1900_etruria_forges_photographed_by_willi_12188.jpg)
+*Etruria Forges. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12188)*
 
 ![Etruria from the Canal, Stoke-on-Trent (1979) — Staffordshire Past Track (33558)](../public/images/pasttrack_1979_etruria_from_the_canal_stoke_on_tren_33558.jpg)
 *Etruria from the Canal, Stoke-on-Trent (1979) — Staffordshire Past Track (33558)*
@@ -3796,17 +3796,17 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Etruria (c.1960s) — Staffordshire Past Track (17650)](../public/images/pasttrack_1960_etruria_17650.jpg)
 *Etruria (c.1960s) — Staffordshire Past Track (17650)*
 
-![Etruria Gas Works, Stoke on Trent () — Staffordshire Past Track (31978)](../public/images/pasttrack_1930_etruria_gas_works_stoke_on_trent_31978.jpg)
-*Etruria Gas Works, Stoke on Trent () — Staffordshire Past Track (31978)*
+![Etruria Gas Works, Stoke on Trent (1930–1940) — Staffordshire Past Track (31978)](../public/images/pasttrack_1930_etruria_gas_works_stoke_on_trent_31978.jpg)
+*Etruria Gas Works, Stoke on Trent (1930–1940) — Staffordshire Past Track (31978)*
 
-![Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (11667)](../public/images/pasttrack_1900_etruria_canal_and_industrial_site_ph_11667.jpg)
-*Etruria Canal and Industrial Site. Photographed by William Blake. () — Staffordshire Past Track (11667)*
+![Etruria Canal and Industrial Site. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (11667)](../public/images/pasttrack_1900_etruria_canal_and_industrial_site_ph_11667.jpg)
+*Etruria Canal and Industrial Site. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (11667)*
 
-![Etruria () — Staffordshire Past Track (17642)](../public/images/pasttrack_1969_etruria_17642.jpg)
-*Etruria () — Staffordshire Past Track (17642)*
+![Etruria (1969–1971) — Staffordshire Past Track (17642)](../public/images/pasttrack_1969_etruria_17642.jpg)
+*Etruria (1969–1971) — Staffordshire Past Track (17642)*
 
-![Etruria Gasworks () — Staffordshire Past Track (17655)](../public/images/pasttrack_1969_etruria_gasworks_17655.jpg)
-*Etruria Gasworks () — Staffordshire Past Track (17655)*
+![Etruria Gasworks (1969–1971) — Staffordshire Past Track (17655)](../public/images/pasttrack_1969_etruria_gasworks_17655.jpg)
+*Etruria Gasworks (1969–1971) — Staffordshire Past Track (17655)*
 
 ![Etruria Hall (1850) — Staffordshire Past Track (39965)](../public/images/pasttrack_1850_etruria_hall_39965.jpg)
 *Etruria Hall (1850) — Staffordshire Past Track (39965)*
@@ -3814,17 +3814,17 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33630)](../public/images/pasttrack_1979_etruria_road_shelton_stoke_on_trent_33630.jpg)
 *Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33630)*
 
-![Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (12189)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_12189.jpg)
-*Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (12189)*
+![Etruria Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12189)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_12189.jpg)
+*Etruria Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (12189)*
 
-![Etruria Hall: engraving () — Staffordshire Past Track (8075)](../public/images/pasttrack_1800_etruria_hall_engraving_8075.jpg)
-*Etruria Hall: engraving () — Staffordshire Past Track (8075)*
+![Etruria Hall: engraving (1800–1899) — Staffordshire Past Track (8075)](../public/images/pasttrack_1800_etruria_hall_engraving_8075.jpg)
+*Etruria Hall: engraving (1800–1899) — Staffordshire Past Track (8075)*
 
 ![Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33556)](../public/images/pasttrack_1979_etruria_road_shelton_stoke_on_trent_33556.jpg)
 *Etruria Road, Shelton, Stoke-on-Trent (1979) — Staffordshire Past Track (33556)*
 
-![Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (10608)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_10608.jpg)
-*Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (10608)*
+![Etruria Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (10608)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_10608.jpg)
+*Etruria Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (10608)*
 
 ![Etruria Hall: engraving (1830) — Staffordshire Past Track (8074)](../public/images/pasttrack_1830_etruria_hall_engraving_8074.jpg)
 *Etruria Hall: engraving (1830) — Staffordshire Past Track (8074)*
@@ -3835,14 +3835,14 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Etruria Road, Stoke-on-Trent (May 1963) — Staffordshire Past Track (36141)](../public/images/pasttrack_1963_etruria_road_stoke_on_trent_36141.jpg)
 *Etruria Road, Stoke-on-Trent (May 1963) — Staffordshire Past Track (36141)*
 
-![Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (7129)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_7129.jpg)
-*Etruria Steel Works. Photographed by William Blake. () — Staffordshire Past Track (7129)*
+![Etruria Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (7129)](../public/images/pasttrack_1900_etruria_steel_works_photographed_by_7129.jpg)
+*Etruria Steel Works. Photographed by William Blake. (1900–1940) — Staffordshire Past Track (7129)*
 
-![Etruria, Stoke on Trent () — Staffordshire Past Track (21951)](../public/images/pasttrack_1960_etruria_stoke_on_trent_21951.jpg)
-*Etruria, Stoke on Trent () — Staffordshire Past Track (21951)*
+![Etruria, Stoke on Trent (1960–1969) — Staffordshire Past Track (21951)](../public/images/pasttrack_1960_etruria_stoke_on_trent_21951.jpg)
+*Etruria, Stoke on Trent (1960–1969) — Staffordshire Past Track (21951)*
 
-![Etruria, Stoke on Trent () — Staffordshire Past Track (21950)](../public/images/pasttrack_1960_etruria_stoke_on_trent_21950.jpg)
-*Etruria, Stoke on Trent () — Staffordshire Past Track (21950)*
+![Etruria, Stoke on Trent (1960–1969) — Staffordshire Past Track (21950)](../public/images/pasttrack_1960_etruria_stoke_on_trent_21950.jpg)
+*Etruria, Stoke on Trent (1960–1969) — Staffordshire Past Track (21950)*
 
 ![2 Sneyd Street, Cobridge, Stoke-on-Trent (c.1960s) — Staffordshire Past Track (10450)](../public/images/pasttrack_1960_2_sneyd_street_cobridge_stoke_on_tre_10450.jpg)
 *2 Sneyd Street, Cobridge, Stoke-on-Trent (c.1960s) — Staffordshire Past Track (10450)*
@@ -3898,8 +3898,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Burslem area Ordnance Survey Maps - Cobridge and Hot Lane (1851) — Staffordshire Past Track (17379)](../public/images/pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg)
 *Burslem area Ordnance Survey Maps - Cobridge and Hot Lane (1851) — Staffordshire Past Track (17379)*
 
-![Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent () — Staffordshire Past Track (16231)](../public/images/pasttrack_1975_dalehall_mill_s_calcining_kilns_cobr_16231.jpg)
-*Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent () — Staffordshire Past Track (16231)*
+![Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent (1975–1976) — Staffordshire Past Track (16231)](../public/images/pasttrack_1975_dalehall_mill_s_calcining_kilns_cobr_16231.jpg)
+*Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent (1975–1976) — Staffordshire Past Track (16231)*
 
 ![Gnosall Village (1911) — Staffordshire Past Track (39822)](../public/images/pasttrack_1911_gnosall_village_39822.jpg)
 *Gnosall Village (1911) — Staffordshire Past Track (39822)*
@@ -3907,11 +3907,11 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Burslem Park (1911) — Staffordshire Past Track (40677)](../public/images/pasttrack_1911_burslem_park_40677.jpg)
 *Burslem Park (1911) — Staffordshire Past Track (40677)*
 
-![Clementson's Potters and Millers, Hanley () — Staffordshire Past Track (38337)](../public/images/pasttrack_1967_clementson_s_potters_and_millers_han_38337.jpg)
-*Clementson's Potters and Millers, Hanley () — Staffordshire Past Track (38337)*
+![Clementson's Potters and Millers, Hanley (1967–1969) — Staffordshire Past Track (38337)](../public/images/pasttrack_1967_clementson_s_potters_and_millers_han_38337.jpg)
+*Clementson's Potters and Millers, Hanley (1967–1969) — Staffordshire Past Track (38337)*
 
-![Birthday Greetings Card () — Staffordshire Past Track (7140)](../public/images/pasttrack_1905_birthday_greetings_card_7140.jpg)
-*Birthday Greetings Card () — Staffordshire Past Track (7140)*
+![Birthday Greetings Card (1905–1915) — Staffordshire Past Track (7140)](../public/images/pasttrack_1905_birthday_greetings_card_7140.jpg)
+*Birthday Greetings Card (1905–1915) — Staffordshire Past Track (7140)*
 
 ![Colliers, Cobridge, Stoke-on-Trent (1930) — Staffordshire Past Track (7027)](../public/images/pasttrack_1930_colliers_cobridge_stoke_on_trent_7027.jpg)
 *Colliers, Cobridge, Stoke-on-Trent (1930) — Staffordshire Past Track (7027)*
@@ -3922,8 +3922,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Brewery Street, Hanley (October 1963) — Staffordshire Past Track (38350)](../public/images/pasttrack_1963_brewery_street_hanley_38350.jpg)
 *Brewery Street, Hanley (October 1963) — Staffordshire Past Track (38350)*
 
-![Birthday Greetings Card () — Staffordshire Past Track (7131)](../public/images/pasttrack_1905_birthday_greetings_card_7131.jpg)
-*Birthday Greetings Card () — Staffordshire Past Track (7131)*
+![Birthday Greetings Card (1905–1915) — Staffordshire Past Track (7131)](../public/images/pasttrack_1905_birthday_greetings_card_7131.jpg)
+*Birthday Greetings Card (1905–1915) — Staffordshire Past Track (7131)*
 
 ![Clough Street, Hanley (October 1963) — Staffordshire Past Track (38451)](../public/images/pasttrack_1963_clough_street_hanley_38451.jpg)
 *Clough Street, Hanley (October 1963) — Staffordshire Past Track (38451)*
@@ -3961,20 +3961,20 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Turning shop, Taylor Tunnicliff and Co. Ltd., Stone (1930) — Staffordshire Past Track (43860)](../public/images/pasttrack_1930_turning_shop_taylor_tunnicliff_and_c_43860.jpg)
 *Turning shop, Taylor Tunnicliff and Co. Ltd., Stone (1930) — Staffordshire Past Track (43860)*
 
-![Leek Road, Smallthorne () — Staffordshire Past Track (11342)](../public/images/pasttrack_1908_leek_road_smallthorne_11342.jpg)
-*Leek Road, Smallthorne () — Staffordshire Past Track (11342)*
+![Leek Road, Smallthorne (1908–1910) — Staffordshire Past Track (11342)](../public/images/pasttrack_1908_leek_road_smallthorne_11342.jpg)
+*Leek Road, Smallthorne (1908–1910) — Staffordshire Past Track (11342)*
 
 ![Sacred Heart Church, Jasper Street, Hanley (October 1963) — Staffordshire Past Track (38331)](../public/images/pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg)
 *Sacred Heart Church, Jasper Street, Hanley (October 1963) — Staffordshire Past Track (38331)*
 
-![Ford Green Hall, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (46012)](../public/images/pasttrack_1970_ford_green_hall_smallthorne_stoke_on_46012.jpg)
-*Ford Green Hall, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (46012)*
+![Ford Green Hall, Smallthorne, Stoke-on-Trent (1970–1979) — Staffordshire Past Track (46012)](../public/images/pasttrack_1970_ford_green_hall_smallthorne_stoke_on_46012.jpg)
+*Ford Green Hall, Smallthorne, Stoke-on-Trent (1970–1979) — Staffordshire Past Track (46012)*
 
 ![Taylor, Tunnicliff and Co Ltd Factory, Stone (1930) — Staffordshire Past Track (43863)](../public/images/pasttrack_1930_taylor_tunnicliff_and_co_ltd_factory_43863.jpg)
 *Taylor, Tunnicliff and Co Ltd Factory, Stone (1930) — Staffordshire Past Track (43863)*
 
-![Railway and coal wharf, Smallthorne. () — Staffordshire Past Track (10674)](../public/images/pasttrack_1910_railway_and_coal_wharf_smallthorne_10674.jpg)
-*Railway and coal wharf, Smallthorne. () — Staffordshire Past Track (10674)*
+![Railway and coal wharf, Smallthorne. (1910–1911) — Staffordshire Past Track (10674)](../public/images/pasttrack_1910_railway_and_coal_wharf_smallthorne_10674.jpg)
+*Railway and coal wharf, Smallthorne. (1910–1911) — Staffordshire Past Track (10674)*
 
 ![Grinding shop, Taylor Tunnicliff and Co Ltd, Stone (1930) — Staffordshire Past Track (43853)](../public/images/pasttrack_1930_grinding_shop_taylor_tunnicliff_and_43853.jpg)
 *Grinding shop, Taylor Tunnicliff and Co Ltd, Stone (1930) — Staffordshire Past Track (43853)*
@@ -3994,47 +3994,47 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Kirk Street, Smallthorne, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35441)](../public/images/pasttrack_1964_kirk_street_smallthorne_stoke_on_tre_35441.jpg)
 *Kirk Street, Smallthorne, Stoke-on-Trent (May 1964) — Staffordshire Past Track (35441)*
 
-![Burslem Co-operative Society, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (6653)](../public/images/pasttrack_1919_burslem_co_operative_society_smallth_6653.jpg)
-*Burslem Co-operative Society, Smallthorne, Stoke-on-Trent () — Staffordshire Past Track (6653)*
+![Burslem Co-operative Society, Smallthorne, Stoke-on-Trent (1919–1920) — Staffordshire Past Track (6653)](../public/images/pasttrack_1919_burslem_co_operative_society_smallth_6653.jpg)
+*Burslem Co-operative Society, Smallthorne, Stoke-on-Trent (1919–1920) — Staffordshire Past Track (6653)*
 
 ![St. Saviour's Church, Smallthorne (1857) — Staffordshire Past Track (28168)](../public/images/pasttrack_1857_st_saviour_s_church_smallthorne_28168.jpg)
 *St. Saviour's Church, Smallthorne (1857) — Staffordshire Past Track (28168)*
 
-![Ash Bank Road, Werrington () — Staffordshire Past Track (13142)](../public/images/pasttrack_1960_ash_bank_road_werrington_13142.jpg)
-*Ash Bank Road, Werrington () — Staffordshire Past Track (13142)*
+![Ash Bank Road, Werrington (1960–1970) — Staffordshire Past Track (13142)](../public/images/pasttrack_1960_ash_bank_road_werrington_13142.jpg)
+*Ash Bank Road, Werrington (1960–1970) — Staffordshire Past Track (13142)*
 
-![The Olde Wind Mill, Werrington () — Staffordshire Past Track (48471)](../public/images/pasttrack_1910_the_olde_wind_mill_werrington_48471.jpg)
-*The Olde Wind Mill, Werrington () — Staffordshire Past Track (48471)*
+![The Olde Wind Mill, Werrington (1910–1920) — Staffordshire Past Track (48471)](../public/images/pasttrack_1910_the_olde_wind_mill_werrington_48471.jpg)
+*The Olde Wind Mill, Werrington (1910–1920) — Staffordshire Past Track (48471)*
 
-![Ash Bank Road, Werrington Stoke On Trent () — Staffordshire Past Track (5350)](../public/images/pasttrack_1950_ash_bank_road_werrington_stoke_on_tr_5350.jpg)
-*Ash Bank Road, Werrington Stoke On Trent () — Staffordshire Past Track (5350)*
+![Ash Bank Road, Werrington Stoke On Trent (1950–1960) — Staffordshire Past Track (5350)](../public/images/pasttrack_1950_ash_bank_road_werrington_stoke_on_tr_5350.jpg)
+*Ash Bank Road, Werrington Stoke On Trent (1950–1960) — Staffordshire Past Track (5350)*
 
-![The Windmill Inn, Ash Bank Road, Werrington () — Staffordshire Past Track (5351)](../public/images/pasttrack_1950_the_windmill_inn_ash_bank_road_werri_5351.jpg)
-*The Windmill Inn, Ash Bank Road, Werrington () — Staffordshire Past Track (5351)*
+![The Windmill Inn, Ash Bank Road, Werrington (1950–1960) — Staffordshire Past Track (5351)](../public/images/pasttrack_1950_the_windmill_inn_ash_bank_road_werri_5351.jpg)
+*The Windmill Inn, Ash Bank Road, Werrington (1950–1960) — Staffordshire Past Track (5351)*
 
-![The Industrial School for Boys, Werrington () — Staffordshire Past Track (48491)](../public/images/pasttrack_1905_the_industrial_school_for_boys_werri_48491.jpg)
-*The Industrial School for Boys, Werrington () — Staffordshire Past Track (48491)*
+![The Industrial School for Boys, Werrington (1905–1918) — Staffordshire Past Track (48491)](../public/images/pasttrack_1905_the_industrial_school_for_boys_werri_48491.jpg)
+*The Industrial School for Boys, Werrington (1905–1918) — Staffordshire Past Track (48491)*
 
-![St. Philip's Church, corner of Salter's Close and Bank Road, Werrington () — Staffordshire Past Track (5349)](../public/images/pasttrack_1950_st_philip_s_church_corner_of_salter_5349.jpg)
-*St. Philip's Church, corner of Salter's Close and Bank Road, Werrington () — Staffordshire Past Track (5349)*
+![St. Philip's Church, corner of Salter's Close and Bank Road, Werrington (1950–1960) — Staffordshire Past Track (5349)](../public/images/pasttrack_1950_st_philip_s_church_corner_of_salter_5349.jpg)
+*St. Philip's Church, corner of Salter's Close and Bank Road, Werrington (1950–1960) — Staffordshire Past Track (5349)*
 
-![Toll Bar Cottage, Withystakes in Werrington () — Staffordshire Past Track (13153)](../public/images/pasttrack_1960_toll_bar_cottage_withystakes_in_werr_13153.jpg)
-*Toll Bar Cottage, Withystakes in Werrington () — Staffordshire Past Track (13153)*
+![Toll Bar Cottage, Withystakes in Werrington (1960–1970) — Staffordshire Past Track (13153)](../public/images/pasttrack_1960_toll_bar_cottage_withystakes_in_werr_13153.jpg)
+*Toll Bar Cottage, Withystakes in Werrington (1960–1970) — Staffordshire Past Track (13153)*
 
-![View from the Post Office, Werrington () — Staffordshire Past Track (48819)](../public/images/pasttrack_1960_view_from_the_post_office_werrington_48819.jpg)
-*View from the Post Office, Werrington () — Staffordshire Past Track (48819)*
+![View from the Post Office, Werrington (1960–1961) — Staffordshire Past Track (48819)](../public/images/pasttrack_1960_view_from_the_post_office_werrington_48819.jpg)
+*View from the Post Office, Werrington (1960–1961) — Staffordshire Past Track (48819)*
 
-![The Post Office, Ash Bank Road, Werrington () — Staffordshire Past Track (5347)](../public/images/pasttrack_1963_the_post_office_ash_bank_road_werrin_5347.jpg)
-*The Post Office, Ash Bank Road, Werrington () — Staffordshire Past Track (5347)*
+![The Post Office, Ash Bank Road, Werrington (1963–1965) — Staffordshire Past Track (5347)](../public/images/pasttrack_1963_the_post_office_ash_bank_road_werrin_5347.jpg)
+*The Post Office, Ash Bank Road, Werrington (1963–1965) — Staffordshire Past Track (5347)*
 
-![Werrington Windmill () — Staffordshire Past Track (13140)](../public/images/pasttrack_1960_werrington_windmill_13140.jpg)
-*Werrington Windmill () — Staffordshire Past Track (13140)*
+![Werrington Windmill (1960–1970) — Staffordshire Past Track (13140)](../public/images/pasttrack_1960_werrington_windmill_13140.jpg)
+*Werrington Windmill (1960–1970) — Staffordshire Past Track (13140)*
 
-![Adderley Green Schools. Photographed by William Blake. () — Staffordshire Past Track (12247)](../public/images/pasttrack_1905_adderley_green_schools_photographed_12247.jpg)
-*Adderley Green Schools. Photographed by William Blake. () — Staffordshire Past Track (12247)*
+![Adderley Green Schools. Photographed by William Blake. (1905–1910) — Staffordshire Past Track (12247)](../public/images/pasttrack_1905_adderley_green_schools_photographed_12247.jpg)
+*Adderley Green Schools. Photographed by William Blake. (1905–1910) — Staffordshire Past Track (12247)*
 
-![William Cooke, Richards Tiles, Adderley Green, Stoke on Trent () — Staffordshire Past Track (24903)](../public/images/pasttrack_1940_william_cooke_richards_tiles_adderle_24903.jpg)
-*William Cooke, Richards Tiles, Adderley Green, Stoke on Trent () — Staffordshire Past Track (24903)*
+![William Cooke, Richards Tiles, Adderley Green, Stoke on Trent (1940–1950) — Staffordshire Past Track (24903)](../public/images/pasttrack_1940_william_cooke_richards_tiles_adderle_24903.jpg)
+*William Cooke, Richards Tiles, Adderley Green, Stoke on Trent (1940–1950) — Staffordshire Past Track (24903)*
 
 ![Chatterley Whitfield spoil tip, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33353)](../public/images/pasttrack_1964_chatterley_whitfield_spoil_tip_stoke_33353.jpg)
 *Chatterley Whitfield spoil tip, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33353)*
@@ -4045,8 +4045,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)](../public/images/pasttrack_1964_norton_lane_and_leek_new_road_crossr_33184.jpg)
 *Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)*
 
-![Plate from the Milton Service () — Staffordshire Past Track (17907)](../public/images/pasttrack_1867_plate_from_the_milton_service_17907.jpg)
-*Plate from the Milton Service () — Staffordshire Past Track (17907)*
+![Plate from the Milton Service (1867–1868) — Staffordshire Past Track (17907)](../public/images/pasttrack_1867_plate_from_the_milton_service_17907.jpg)
+*Plate from the Milton Service (1867–1868) — Staffordshire Past Track (17907)*
 
 ![Signal box. Ford Green, Stoke-on-Trent (1983) — Staffordshire Past Track (7079)](../public/images/pasttrack_1983_signal_box_ford_green_stoke_on_trent_7079.jpg)
 *Signal box. Ford Green, Stoke-on-Trent (1983) — Staffordshire Past Track (7079)*

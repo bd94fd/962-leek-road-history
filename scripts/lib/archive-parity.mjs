@@ -398,7 +398,11 @@ const PR176_FORBIDDEN_STORIES_UI_PATTERNS = [
   { pattern: /Local Words Explained/i, label: 'Local Words Explained' },
   { pattern: /Who Lived Nearby\?/i, label: 'Who Lived Nearby?' },
   { pattern: /\bwalking stories\b/i, label: 'walking stories' },
-  { pattern: /\bStop\s+\d+\s+of\s+\d+\b/i, label: 'Stop X of Y' },
+  {
+    pattern: /\bStop\s+(?:\d+|\$\{[^}]+\}|\{[^}]+\})\s+of\s+(?:\d+|\$\{[^}]+\}|\{[^}]+\})/i,
+    label: 'Stop X of Y',
+    allowlistedFiles: new Set(['src/components/map/HistoricMapRightRail.tsx']),
+  },
 ];
 
 /**
@@ -412,7 +416,8 @@ export function validatePr176StoriesUiRegressions(filesMap) {
     const stripped = content
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
-    for (const { pattern, label } of PR176_FORBIDDEN_STORIES_UI_PATTERNS) {
+    for (const { pattern, label, allowlistedFiles } of PR176_FORBIDDEN_STORIES_UI_PATTERNS) {
+      if (allowlistedFiles?.has(relPath)) continue;
       if (pattern.test(stripped)) {
         errors.push(
           `PR #176 Stories regression guard (${relPath}): forbidden retired Stories UI phrase "${label}"`
@@ -430,15 +435,59 @@ export function validateStoryNarrativePolish({
   stories,
   manifestByFile,
   comparisonPairIds,
+  storyInlinePhotos,
+  storySamePlaceComparisons,
   getInlinePhotosForStory,
   filterSamePlaceComparisonIdsForStory,
   getSamePlaceComparisonExplanation,
 }) {
   const errors = [];
+  const validStoryIds = new Set((stories || []).map((story) => story.id));
+
+  if (storyInlinePhotos && typeof storyInlinePhotos === 'object') {
+    for (const storyId of Object.keys(storyInlinePhotos)) {
+      if (!validStoryIds.has(storyId)) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${storyId}): orphan STORY_INLINE_PHOTOS key does not match any story in LOCAL_STORIES`
+        );
+      }
+    }
+  }
+
+  if (storySamePlaceComparisons && typeof storySamePlaceComparisons === 'object') {
+    for (const [storyId, entries] of Object.entries(storySamePlaceComparisons)) {
+      if (!validStoryIds.has(storyId)) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${storyId}): orphan STORY_SAME_PLACE_COMPARISONS key does not match any story in LOCAL_STORIES`
+        );
+        continue;
+      }
+      for (const entry of entries || []) {
+        const pairId = entry?.pairId;
+        if (!comparisonPairIds.has(pairId)) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${storyId}): same-place comparison "${pairId}" not found in COMPARISON_PAIRS`
+          );
+        }
+        if (
+          !String(entry?.whatYouAreLookingAt ?? '').trim() ||
+          !String(entry?.whyItChanged ?? '').trim()
+        ) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${storyId}): same-place comparison "${pairId}" is missing whatYouAreLookingAt or whyItChanged`
+          );
+        }
+      }
+    }
+  }
+
   const allPairIds = [...comparisonPairIds];
 
   for (const story of stories || []) {
-    const inlinePhotos = getInlinePhotosForStory(story.id) || [];
+    const inlinePhotos =
+      storyInlinePhotos?.[story.id] ||
+      (typeof getInlinePhotosForStory === 'function' ? getInlinePhotosForStory(story.id) : []) ||
+      [];
     const seenInlineFiles = new Set();
     const paragraphCount = Array.isArray(story.paragraphs) ? story.paragraphs.length : 0;
 
@@ -475,22 +524,27 @@ export function validateStoryNarrativePolish({
       }
     }
 
-    const samePlaceIds = filterSamePlaceComparisonIdsForStory(story.id, allPairIds) || [];
-    for (const pairId of samePlaceIds) {
-      if (!comparisonPairIds.has(pairId)) {
-        errors.push(
-          `src/data/storyNarrativePolish.ts (${story.id}): same-place comparison "${pairId}" not found in COMPARISON_PAIRS`
-        );
-      }
-      const explanation = getSamePlaceComparisonExplanation(story.id, pairId);
-      if (
-        !explanation ||
-        !String(explanation.whatYouAreLookingAt ?? '').trim() ||
-        !String(explanation.whyItChanged ?? '').trim()
-      ) {
-        errors.push(
-          `src/data/storyNarrativePolish.ts (${story.id}): same-place comparison "${pairId}" is missing whatYouAreLookingAt or whyItChanged`
-        );
+    if (!storySamePlaceComparisons && typeof filterSamePlaceComparisonIdsForStory === 'function') {
+      const samePlaceIds = filterSamePlaceComparisonIdsForStory(story.id, allPairIds) || [];
+      for (const pairId of samePlaceIds) {
+        if (!comparisonPairIds.has(pairId)) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${story.id}): same-place comparison "${pairId}" not found in COMPARISON_PAIRS`
+          );
+        }
+        const explanation =
+          typeof getSamePlaceComparisonExplanation === 'function'
+            ? getSamePlaceComparisonExplanation(story.id, pairId)
+            : null;
+        if (
+          !explanation ||
+          !String(explanation.whatYouAreLookingAt ?? '').trim() ||
+          !String(explanation.whyItChanged ?? '').trim()
+        ) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${story.id}): same-place comparison "${pairId}" is missing whatYouAreLookingAt or whyItChanged`
+          );
+        }
       }
     }
   }

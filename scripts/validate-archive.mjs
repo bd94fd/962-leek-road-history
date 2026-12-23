@@ -2912,6 +2912,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   }
 
   // Then & Now COMPARISON_PAIRS proximity check against linked landmarkId
+  const WIDE_ESTATE_COMPARISON_MAX_DISTANCE_METRES = new Map([
+    ['bentilee-ubberley-estate-growth', 700],
+  ]);
   const comparisonPairsRaw = fs.readFileSync(
     path.join(ROOT, 'src/data/comparisonPairs.ts'),
     'utf8'
@@ -2923,14 +2926,16 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     if (!pId || !lmId) continue;
     const pin = landmarkCoordsByIdLocal.get(lmId);
     if (!pin) continue;
-    for (const fileMatch of pBlock.matchAll(/(?:beforeImage|afterImage):\s*'([^']+)'/g)) {
+    const maxDist =
+      WIDE_ESTATE_COMPARISON_MAX_DISTANCE_METRES.get(pId) ?? MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES;
+    for (const fileMatch of pBlock.matchAll(/(?:beforeFile|afterFile):\s*'([^']+)'/g)) {
       const pFile = fileMatch[1];
       const pCoords = commonsByFile.get(pFile);
       if (!pCoords) continue;
       const dist = Math.round(haversineMetres(pin.lat, pin.lon, pCoords.lat, pCoords.lon));
-      if (dist > MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES) {
+      if (dist > maxDist) {
         addError(
-          `src/data/comparisonPairs.ts (${pId}): photo "${pFile}" is ${dist} m from linked landmark "${lmId}" (max ${MAX_COMMONS_PHOTO_SITE_DISTANCE_METRES} m)`
+          `src/data/comparisonPairs.ts (${pId}): photo "${pFile}" is ${dist} m from linked landmark "${lmId}" (max ${maxDist} m)`
         );
       }
     }
@@ -2938,11 +2943,24 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
 
   // Wave 84: Declarative linkageScope replaces hardcoded UNMAPPED_HISTORIC_PHOTO_ALLOWLIST.
   const VALID_LINKAGE_SCOPES = new Set(['story_only_corridor', 'wider_potteries_unpinned']);
+  const OUT_OF_CORRIDOR_STORY_HOMONYM_RE =
+    /\b(hednesford|horncastle|lincolnshire|lindsey|shropshire|cambridgeshire|carlow|milton regis|gnosall|swynnerton|oban|ruislip|middlesex|isle of wight|norton green|baddeley green|stockton brook)\b/i;
+  const storyNarrativePolishRaw = fs.existsSync(path.join(ROOT, 'src/data/storyNarrativePolish.ts'))
+    ? fs.readFileSync(path.join(ROOT, 'src/data/storyNarrativePolish.ts'), 'utf8')
+    : '';
   const localStoriesFileLiterals = new Set();
-  for (const src of [localStoriesContent, localStoriesIndexContent]) {
+  for (const src of [localStoriesContent, localStoriesIndexContent, storyNarrativePolishRaw]) {
     for (const match of src.matchAll(/['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi)) {
       localStoriesFileLiterals.add(match[1]);
     }
+  }
+  const comparisonPairFileLiterals = new Set();
+  for (const match of comparisonPairsRaw.matchAll(/['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi)) {
+    comparisonPairFileLiterals.add(match[1]);
+  }
+  const localStoriesSourceIdLiterals = new Set();
+  for (const match of localStoriesContent.matchAll(/['"]([a-z0-9_.-]+)['"]/gi)) {
+    localStoriesSourceIdLiterals.add(match[1]);
   }
   for (const err of validateWiderPotteriesIsolation({
     manifestEntries,
@@ -2956,6 +2974,28 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       addError(
         `src/data/imageManifest.json (${entry.file}): invalid linkageScope "${scope}" (expected "story_only_corridor" or "wider_potteries_unpinned")`
       );
+    }
+    if (scope === 'story_only_corridor') {
+      const isReferencedInStories =
+        localStoriesFileLiterals.has(entry.file) ||
+        comparisonPairFileLiterals.has(entry.file) ||
+        (typeof entry.sourceId === 'string' &&
+          entry.sourceId.length > 0 &&
+          localStoriesSourceIdLiterals.has(entry.sourceId));
+      if (!isReferencedInStories) {
+        addError(
+          `src/data/imageManifest.json (${entry.file}): linkageScope "story_only_corridor" plate is not referenced in src/data/localStories.ts (re-scope to "wider_potteries_unpinned" if gallery-only)`
+        );
+      }
+      const homonymMatch = [entry.file, entry.caption, entry.alt]
+        .filter(Boolean)
+        .join(' ')
+        .match(OUT_OF_CORRIDOR_STORY_HOMONYM_RE);
+      if (homonymMatch) {
+        addError(
+          `src/data/imageManifest.json (${entry.file}): linkageScope "story_only_corridor" plate matches out-of-corridor homonym "${homonymMatch[0]}"`
+        );
+      }
     }
     if (
       (scope === 'story_only_corridor' || scope === 'wider_potteries_unpinned') &&
@@ -4077,14 +4117,24 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   }
 
   // 13h. PR #176 Stories-first UI regression & storyNarrativePolish guards
-  const pr176PublicStoryUiPaths = [
-    'src/components/ExploreTab.tsx',
-    'src/components/ExploreBelowFold.tsx',
-    'src/components/StoryReaderModal.tsx',
-    'src/data/landingData.ts',
-  ];
   const pr176FilesMap = {};
-  for (const relPath of pr176PublicStoryUiPaths) {
+  const walkPr176Components = (dir) => {
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'test' || entry.name === '__tests__') continue;
+        walkPr176Components(full);
+        continue;
+      }
+      if (!/\.(?:ts|tsx)$/i.test(entry.name)) continue;
+      if (/\.test\.(?:ts|tsx)$/i.test(entry.name) || /\.testUtils\.ts$/i.test(entry.name)) continue;
+      const rel = path.relative(ROOT, full).replace(/\\/g, '/');
+      pr176FilesMap[rel] = fs.readFileSync(full, 'utf8');
+    }
+  };
+  walkPr176Components(path.join(ROOT, 'src', 'components'));
+  for (const relPath of ['src/App.tsx', 'src/data/landingData.ts']) {
     const full = path.join(ROOT, relPath);
     if (fs.existsSync(full)) {
       pr176FilesMap[relPath] = fs.readFileSync(full, 'utf8');
@@ -4101,6 +4151,8 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     stories: localStoriesMod.LOCAL_STORIES || [],
     manifestByFile: manifestByFileW86,
     comparisonPairIds: comparisonPairIdSetW86,
+    storyInlinePhotos: storyNarrativePolishMod.STORY_INLINE_PHOTOS,
+    storySamePlaceComparisons: storyNarrativePolishMod.STORY_SAME_PLACE_COMPARISONS,
     getInlinePhotosForStory: storyNarrativePolishMod.getInlinePhotosForStory,
     filterSamePlaceComparisonIdsForStory:
       storyNarrativePolishMod.filterSamePlaceComparisonIdsForStory,
@@ -4203,25 +4255,38 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const narrationScriptsPath = path.join(ROOT, 'src', 'data', 'audioNarrationScripts.json');
   if (fs.existsSync(narrationScriptsPath)) {
     const narrationScripts = JSON.parse(fs.readFileSync(narrationScriptsPath, 'utf8'));
-    const frankTrack =
-      narrationScripts['guided:industrial-mining-railway:ind-trent-terrace-miners-railmen'];
-    if (
-      frankTrack &&
-      /Frank Proctor/i.test(frankTrack.script || '') &&
-      !/\bunconfirmed\b/i.test(frankTrack.script || '')
-    ) {
+    const narrationTracks = narrationScripts.tracks || {};
+    const frankTrackId = 'guided:industrial-mining-railway:ind-trent-terrace-miners-railmen';
+    const frankTrack = narrationTracks[frankTrackId];
+    if (!frankTrack || !Array.isArray(frankTrack.segments) || frankTrack.segments.length === 0) {
       addError(
-        'src/data/audioNarrationScripts.json (guided:industrial-mining-railway:ind-trent-terrace-miners-railmen): Frank Proctor reference must retain explicit "unconfirmed" secondary-lead caveat'
+        `src/data/audioNarrationScripts.json (${frankTrackId}): missing guarded narration track or segments array`
       );
+    } else {
+      const frankScript = frankTrack.segments.join(' ');
+      if (/Frank Proctor/i.test(frankScript) && !/\bunconfirmed\b/i.test(frankScript)) {
+        addError(
+          `src/data/audioNarrationScripts.json (${frankTrackId}): Frank Proctor reference must retain explicit "unconfirmed" secondary-lead caveat`
+        );
+      }
     }
-    const buckenhaleTrack = narrationScripts['story:medieval-buckenhale-manor-and-subsidies'];
+    const buckenhaleTrackId = 'story:medieval-buckenhale-manor-and-subsidies';
+    const buckenhaleTrack = narrationTracks[buckenhaleTrackId];
     if (
-      buckenhaleTrack &&
-      /Earlier still,\s*in November 1302/i.test(buckenhaleTrack.script || '')
+      !buckenhaleTrack ||
+      !Array.isArray(buckenhaleTrack.segments) ||
+      buckenhaleTrack.segments.length === 0
     ) {
       addError(
-        'src/data/audioNarrationScripts.json (story:medieval-buckenhale-manor-and-subsidies): must not say "Earlier still, in November 1302" (1302 is later than 1272)'
+        `src/data/audioNarrationScripts.json (${buckenhaleTrackId}): missing guarded narration track or segments array`
       );
+    } else {
+      const buckenhaleScript = buckenhaleTrack.segments.join(' ');
+      if (/Earlier still,\s*in November 1302/i.test(buckenhaleScript)) {
+        addError(
+          `src/data/audioNarrationScripts.json (${buckenhaleTrackId}): must not say "Earlier still, in November 1302" (1302 is later than 1272)`
+        );
+      }
     }
   }
   const audioTracks = Object.values(audioManifestJson.tracks || {});

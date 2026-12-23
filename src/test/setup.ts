@@ -62,6 +62,14 @@ if (typeof originalFetch === 'function') {
       );
     }
 
+    if (rawUrl.startsWith('//')) {
+      return Promise.reject(
+        new Error(
+          `Offline test guard blocked protocol-relative network call: ${rawUrl}. Mock fetch or pass fetchImpl.`
+        )
+      );
+    }
+
     if (/^https?:\/\//i.test(rawUrl)) {
       let hostname = '';
       try {
@@ -76,17 +84,27 @@ if (typeof originalFetch === 'function') {
           )
         );
       }
+      return originalFetch(input, init);
     }
-    return originalFetch(input, init);
+
+    return Promise.reject(
+      new Error(
+        `Offline test guard blocked non-/data/ relative or unsupported fetch URL: ${rawUrl}. Mock fetch or pass fetchImpl.`
+      )
+    );
   }) as typeof fetch;
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   if (typeof window !== 'undefined' && typeof window.history?.replaceState === 'function') {
     window.history.replaceState(null, '', '/');
   }
   if (typeof localStorage !== 'undefined' && typeof localStorage.clear === 'function') {
     localStorage.clear();
+  }
+  if (typeof sessionStorage !== 'undefined' && typeof sessionStorage.clear === 'function') {
+    sessionStorage.clear();
   }
 });

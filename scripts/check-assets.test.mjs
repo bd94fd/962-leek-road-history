@@ -442,4 +442,110 @@ describe('check-assets Wave 91 guardrails', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('rejects empty () parentheses in caption and alt metadata', () => {
+    const errors = [];
+    validateGalleryMetadataHygiene(
+      {
+        file: 'pasttrack_1930_demo_123.jpg',
+        date: '1930–1935',
+        caption: 'Spout Lane, Baddeley Edge () — Staffordshire Past Track (123)',
+        alt: 'Archival photograph () showing Spout Lane.',
+      },
+      (msg) => errors.push(msg)
+    );
+    expect(errors.some((e) => e.includes('empty parentheses "()" in caption'))).toBe(true);
+    expect(errors.some((e) => e.includes('empty parentheses "()" in alt'))).toBe(true);
+  });
+
+  it('enforces Chatterbox provenance tags when a grandfathered track bumps revision or omits revision', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-assets-gf-rev-'));
+    try {
+      const publicAudioDir = path.join(tmpDir, 'audio');
+      fs.mkdirSync(path.join(publicAudioDir, 'male'), { recursive: true });
+      fs.mkdirSync(path.join(publicAudioDir, 'female'), { recursive: true });
+      // Minimal valid MPEG-2 Layer 3 64kbps 24kHz mono frame (header 0xFF 0xF3 0x84 0xC0, frame size 192 bytes)
+      const frame = Buffer.alloc(192, 0);
+      frame[0] = 0xff;
+      frame[1] = 0xf3;
+      frame[2] = 0x84;
+      frame[3] = 0xc0;
+      const mp3Buf = Buffer.concat(Array.from({ length: 42 }, () => frame)); // ~1.008s
+      fs.writeFileSync(path.join(publicAudioDir, 'male', 'gf.mp3'), mp3Buf);
+      fs.writeFileSync(path.join(publicAudioDir, 'female', 'gf.mp3'), mp3Buf);
+
+      const gfTrackId = 'story:milton-canal-wharves-and-station';
+      const audioManifestPath = path.join(tmpDir, 'audioManifest.json');
+
+      // At pinned revision 2, untagged grandfathered track passes provenance check
+      fs.writeFileSync(
+        audioManifestPath,
+        JSON.stringify({
+          version: 5,
+          tracks: {
+            [gfTrackId]: {
+              male: {
+                src: '/audio/male/gf.mp3',
+                durationSec: 1.01,
+                revision: 2,
+                segments: [{ startSec: 0, endSec: 1.01 }],
+              },
+              female: {
+                src: '/audio/female/gf.mp3',
+                durationSec: 1.01,
+                revision: 2,
+                segments: [{ startSec: 0, endSec: 1.01 }],
+              },
+            },
+          },
+        }),
+        'utf8'
+      );
+      const pinnedErrors = [];
+      validateAudioManifest({
+        audioManifestPath,
+        publicAudioDir,
+        addError: (msg) => pinnedErrors.push(msg),
+      });
+      expect(
+        pinnedErrors.some((e) => e.includes('missing Chatterbox-Turbo v5 provenance tag'))
+      ).toBe(false);
+
+      // Bumped revision (3 > maxRevision 2) must require provenance tag
+      fs.writeFileSync(
+        audioManifestPath,
+        JSON.stringify({
+          version: 5,
+          tracks: {
+            [gfTrackId]: {
+              male: {
+                src: '/audio/male/gf.mp3',
+                durationSec: 1.01,
+                revision: 3,
+                segments: [{ startSec: 0, endSec: 1.01 }],
+              },
+              female: {
+                src: '/audio/female/gf.mp3',
+                durationSec: 1.01,
+                revision: 3,
+                segments: [{ startSec: 0, endSec: 1.01 }],
+              },
+            },
+          },
+        }),
+        'utf8'
+      );
+      const bumpedErrors = [];
+      validateAudioManifest({
+        audioManifestPath,
+        publicAudioDir,
+        addError: (msg) => bumpedErrors.push(msg),
+      });
+      expect(
+        bumpedErrors.some((e) => e.includes('missing Chatterbox-Turbo v5 provenance tag'))
+      ).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

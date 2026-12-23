@@ -615,9 +615,9 @@ export function verifyDistDirectory({
           }
         }
       }
-      if (/#private\/962|\?view=private-962/i.test(indexHtml)) {
+      if (/(?:#\/*private\/962\b|[?&]view=private-962\b)/i.test(indexHtml)) {
         errors.push(
-          'dist/index.html leaked unlisted private route ("#private/962" or "?view=private-962") in prerendered HTML.'
+          'dist/index.html leaked unlisted private route ("#private/962", "#/private/962", or "view=private-962") in prerendered HTML.'
         );
       }
     }

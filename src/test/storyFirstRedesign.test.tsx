@@ -16,6 +16,8 @@ import StoryReaderModal from '../components/StoryReaderModal';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 
 describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
+  const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
     localStorage.clear();
@@ -23,6 +25,11 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
 
   afterEach(() => {
     cleanup();
+    if (originalClipboard) {
+      Object.defineProperty(navigator, 'clipboard', originalClipboard);
+    } else {
+      delete (navigator as unknown as Record<string, unknown>).clipboard;
+    }
   });
 
   it('Pillar 1: renders Two Public Doors (Stories, Map) and preserves legacy #tab= deep-links', async () => {

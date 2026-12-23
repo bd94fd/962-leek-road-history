@@ -2547,59 +2547,97 @@ export async function runLiveLinkChecks({
   return { passed, skipped, failed };
 }
 
-const PUBLIC_PRIVATE_ROUTE_LEAK_RE = /(?:#private\/962\b|\?view=private-962\b)/i;
-const APP_HREF_PRIVATE_ROUTE_LEAK_RE =
-  /\bhref\s*=\s*[{"'`][^"'`}]*(?:#private\/962|\?view=private-962)/i;
+const PUBLIC_PRIVATE_ROUTE_LEAK_RE = /(?:#\/*private\/962\b|[?&]view=private-962\b)/i;
+const APP_CANONICALIZE_PRIVATE_HASH_LINE_RE =
+  /^\s*const\s+nextHash\s*=\s*window\.location\.hash\s*\|\|\s*['"]#private\/962['"];\s*$/;
 
 /**
- * Offline guard: fails if any public UI file under src/ leaks `#private/962` or
- * `?view=private-962` into rendered UI code (excluding hashState.ts, tests, and comments).
+ * Offline guard: fails if any public UI file under src/, public data JSON,
+ * public/manifest.webmanifest, or index.html leaks `#private/962`, `#/private/962`,
+ * `?view=private-962`, or `&view=private-962` (excluding hashState.ts, tests, and comments).
  */
 export function scanPublicUiForPrivateRouteLeaks(rootDir, addError) {
   const srcDir = path.join(rootDir, 'src');
-  if (!fs.existsSync(srcDir) || !fs.statSync(srcDir).isDirectory()) return;
+  if (fs.existsSync(srcDir) && fs.statSync(srcDir).isDirectory()) {
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name === 'test' || entry.name === '__tests__') continue;
+          walk(full);
+          continue;
+        }
+        const rel = path.relative(rootDir, full).replace(/\\/g, '/');
+        const isSrcDataJson =
+          rel.startsWith('src/data/') && rel.endsWith('.json') && !rel.endsWith('.schema.json');
+        if (!isSrcDataJson && !/\.(?:ts|tsx|js|jsx|html)$/i.test(entry.name)) continue;
+        if (/\.test\.(?:ts|tsx|js|jsx)$/i.test(entry.name)) continue;
+        if (rel === 'src/utils/hashState.ts') continue;
 
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        if (entry.name === 'test' || entry.name === '__tests__') continue;
-        walk(full);
-        continue;
-      }
-      if (!/\.(?:ts|tsx|js|jsx|html)$/i.test(entry.name)) continue;
-      if (/\.test\.(?:ts|tsx|js|jsx)$/i.test(entry.name)) continue;
+        const raw = fs.readFileSync(full, 'utf8');
+        if (isSrcDataJson) {
+          if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(raw)) {
+            addError(
+              `${rel}: public data JSON leaks unlisted private route reference ("#private/962" or "view=private-962")`
+            );
+          }
+          continue;
+        }
 
-      const rel = path.relative(rootDir, full).replace(/\\/g, '/');
-      if (rel === 'src/utils/hashState.ts') continue;
+        const stripped = raw
+          .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
 
-      const raw = fs.readFileSync(full, 'utf8');
-      const stripped = raw
-        .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
+        if (rel === 'src/App.tsx') {
+          const nonCanonicalLines = stripped
+            .split(/\r?\n/)
+            .filter((line) => !APP_CANONICALIZE_PRIVATE_HASH_LINE_RE.test(line))
+            .join('\n');
+          if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(nonCanonicalLines)) {
+            addError(
+              `${rel}: public UI must not render links, assignments, or literals containing "#private/962", "#/private/962", or "view=private-962"`
+            );
+          }
+          continue;
+        }
 
-      if (rel === 'src/App.tsx') {
-        if (
-          APP_HREF_PRIVATE_ROUTE_LEAK_RE.test(stripped) ||
-          /\?view=private-962\b/i.test(stripped)
-        ) {
+        if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(stripped)) {
           addError(
-            `${rel}: public UI must not render links or literals containing "#private/962" or "?view=private-962"`
+            `${rel}: public UI file leaks unlisted private route reference ("#private/962" or "view=private-962")`
           );
         }
-        continue;
       }
+    };
 
-      if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(stripped)) {
+    walk(srcDir);
+  }
+
+  const publicStoriesDir = path.join(rootDir, 'public', 'data', 'stories');
+  if (fs.existsSync(publicStoriesDir) && fs.statSync(publicStoriesDir).isDirectory()) {
+    for (const entry of fs.readdirSync(publicStoriesDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+      const full = path.join(publicStoriesDir, entry.name);
+      const rel = path.relative(rootDir, full).replace(/\\/g, '/');
+      const raw = fs.readFileSync(full, 'utf8');
+      if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(raw)) {
         addError(
-          `${rel}: public UI file leaks unlisted private route reference ("#private/962" or "?view=private-962")`
+          `${rel}: public story JSON leaks unlisted private route reference ("#private/962" or "view=private-962")`
         );
       }
     }
-  };
+  }
 
-  walk(srcDir);
+  for (const extraRel of ['public/manifest.webmanifest', 'index.html']) {
+    const full = path.join(rootDir, extraRel);
+    if (!fs.existsSync(full) || !fs.statSync(full).isFile()) continue;
+    const raw = fs.readFileSync(full, 'utf8');
+    if (PUBLIC_PRIVATE_ROUTE_LEAK_RE.test(raw)) {
+      addError(
+        `${extraRel}: public shell file leaks unlisted private route reference ("#private/962" or "view=private-962")`
+      );
+    }
+  }
 }
 
 const VALID_LIVE_QUEUES = new Set(['all', 'tna', 'gazette', 'standard']);

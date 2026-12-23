@@ -1,7 +1,22 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const ORIGINAL_CLIPBOARD =
+  typeof navigator !== 'undefined'
+    ? Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+    : undefined;
+
+afterEach(() => {
+  if (typeof navigator === 'undefined') return;
+  if (ORIGINAL_CLIPBOARD) {
+    Object.defineProperty(navigator, 'clipboard', ORIGINAL_CLIPBOARD);
+  } else {
+    delete (navigator as unknown as Record<string, unknown>).clipboard;
+  }
+});
+
 import { ArchiveSearch } from '../components/ArchiveSearch';
 import ChecklistTab from '../components/ChecklistTab';
 import ExploreTab from '../components/ExploreTab';

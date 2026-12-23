@@ -91,21 +91,30 @@ describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
       expect(result.current[0]).toBe('wikipedia');
 
       const user = userEvent.setup();
+      const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
       const writeText = vi.fn().mockResolvedValue(undefined);
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
         value: { writeText },
       });
 
-      render(<TimelineTab />);
-      const fullChronologyBtn = screen.getByTestId('timeline-full-chronology-btn');
-      await user.click(fullChronologyBtn);
-      const copyButtons = await screen.findAllByTestId(/^timeline-copy-permalink-/);
-      expect(copyButtons.length).toBeGreaterThan(0);
+      try {
+        render(<TimelineTab />);
+        const fullChronologyBtn = screen.getByTestId('timeline-full-chronology-btn');
+        await user.click(fullChronologyBtn);
+        const copyButtons = await screen.findAllByTestId(/^timeline-copy-permalink-/);
+        expect(copyButtons.length).toBeGreaterThan(0);
 
-      fireEvent.click(copyButtons[0]);
-      expect(writeText).toHaveBeenCalledTimes(1);
-      expect(writeText.mock.calls[0][0]).toContain('#private/962/timeline?item=');
+        fireEvent.click(copyButtons[0]);
+        expect(writeText).toHaveBeenCalledTimes(1);
+        expect(writeText.mock.calls[0][0]).toContain('#private/962/timeline?item=');
+      } finally {
+        if (originalClipboard) {
+          Object.defineProperty(navigator, 'clipboard', originalClipboard);
+        } else {
+          delete (navigator as unknown as Record<string, unknown>).clipboard;
+        }
+      }
     });
   });
 
