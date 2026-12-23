@@ -2527,11 +2527,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Victorian', 'Edwardian & WWI', 'Post-War'],
     tone: 'investigative',
     paragraphs: [
-      'Every letter, wire, and sixpence tucked into a savings book crossed a local post counter. Official postal lists trace offices climbing out from Hanley in 1856 to Northwood by 1875. By 1881, Bucknall village ran its own Money Order and Savings Bank desk, adding a telegraph wire later.',
-      'In Hanley, rising mail and phone calls needed bigger rooms. A grand new Hanley Post Office opened in October 1906, while phone staff joined Post Office service by 1912. In 1928, Hanley switched over to automatic telephone exchanges.',
-      "Behind those counters ran a steady habit of thrift. Wartime savings drives in 1917 and a 1966 Joiners Square push urged every home to save. Along streets like Holdcroft Road and Bucknall Road, small post shops handled pensions, stamps, and children's penny books.",
-      'Bigger dreams — buying a brick house outright — belonged to mutual building societies. Starting with Hanley and Shelton Provident in 1841, clubs like Stoke-on-Trent Permanent in 1853 and Hanley Economic in 1913 turned weekly deposits into home loans. Starr-Bowkett clubs even drew lots for interest-free mortgages.',
-      "In time, small local societies joined wider names. Stoke-on-Trent Permanent merged with Britannia in 1980, while Hanley Economic won trustee status in 1959 and still trades today. On Leek Road, Royal Mail's sorting office kept that old post lifeline running into the 1990s.",
+      'Every letter, wire, and sixpence in a savings book crossed a local post desk. Old postal lists show offices spreading from Hanley in 1856 to Northwood by 1875. By 1881, Bucknall village ran its own Money Order and Savings Bank desk. A wire line soon joined it.',
+      'In Hanley, growing mail and phone calls needed larger rooms. A grand new Hanley Post Office opened in October 1906. Phone staff joined Post Office service by 1912. In 1928, Hanley moved over to dial phone lines.',
+      "Behind those desks ran a steady habit of thrift. Wartime drives in 1917 and a 1966 Joiners Square push urged every home to save. Along Holdcroft Road and Bucknall Road, small post shops handled stamps, pensions, and children's penny books.",
+      'Bigger dreams — buying a brick house outright — belonged to local building clubs. Hanley and Shelton Provident began in 1841. Next came Stoke-on-Trent Permanent in 1853 and Hanley Economic in 1913, turning weekly savings into home loans. Starr-Bowkett clubs even drew lots for zero-interest loans.',
+      "In time, small local clubs joined wider names. That 1853 club merged with Britannia in 1980. Hanley Economic won trustee rank in 1959 and still trades today. On Leek Road, Royal Mail's sorting office kept that old post lifeline running into the 1990s.",
     ],
     spotToday:
       'Notice the ornate Edwardian Telephone Buildings in central Hanley or pass Holdcroft Road in Bucknall, where twentieth-century corner shops and sub-post counters kept neighbourhood finances ticking.',
