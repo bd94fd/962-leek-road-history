@@ -253,12 +253,9 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'disused-railway-north-bucknall-corridor',
   ],
   'turnpike-road-and-buses': [
-    'trent-terrace-facade',
-    'leek-road-cartography',
     'abbey-lane-a5009',
     'leek-road-a52-corridor',
-    'trent-terrace-rightmove-frontages',
-    'trent-terrace-rightmove-interiors-gardens',
+    'milton-crossroads-leek-road',
   ],
   'narrowboats-caldon-canal': [
     'ivy-house-lift-bridge',
@@ -388,7 +385,6 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'foxley-lift-bridge-caldon-canal',
     'bagnall-road-milton-corridor',
     'british-aluminium-factory-bridge-milton',
-    'milton-crossroads-leek-road',
     'miners-arms-millrise-road-milton',
     'redhills-bridge-hardmans-milton',
   ],

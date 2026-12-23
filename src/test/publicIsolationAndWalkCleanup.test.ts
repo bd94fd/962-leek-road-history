@@ -183,4 +183,30 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
     const publicLandmarks = filterPublicLandmarks(allLandmarks);
     expect(allLandmarks.length - publicLandmarks.length).toBe(6);
   });
+
+  it('contains zero 962 Leek Road, Trent Terrace, #private/962, or private Rightmove leaks in public story JSON manifests and featured landing videos', async () => {
+    const { FEATURED_VIDEOS } = await import('../data/landingData');
+    const violations: string[] = [];
+
+    for (const video of FEATURED_VIDEOS) {
+      if (PRIVATE_LEAK_RE.test(video.title) || PRIVATE_LEAK_RE.test(video.description)) {
+        violations.push(`landingData.FEATURED_VIDEOS: ${video.title}`);
+      }
+    }
+
+    const storiesDir = path.join(process.cwd(), 'public', 'data', 'stories');
+    for (const fileName of fs.readdirSync(storiesDir).sort()) {
+      if (!fileName.endsWith('.json') || fileName === '962-leek-road-trent-terrace.json') continue;
+      const content = fs.readFileSync(path.join(storiesDir, fileName), 'utf8');
+      if (
+        PRIVATE_LEAK_RE.test(content) ||
+        /#private\/962/i.test(content) ||
+        /rightmove_.*962|facade_966_964_962/i.test(content)
+      ) {
+        violations.push(`public/data/stories/${fileName}`);
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
 });

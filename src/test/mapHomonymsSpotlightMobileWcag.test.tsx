@@ -259,15 +259,15 @@ describe('Map Homonyms, 5 Staffordshire Maps, Story-Year Spotlight & Mobile WCAG
 
     const { container, rerender } = render(<HistoricMapToolbar {...baseToolbarProps} />);
     const eraBtn = screen.getByRole('button', { name: /switch to Today map/i });
-    expect(eraBtn.getAttribute('aria-label')).toBe('1900 Map, switch to Today map');
+    expect(eraBtn.getAttribute('aria-label')).toBe('1900 Map ⇄ Today, switch to Today map');
     const eraAxe = await axe.run(container, {
       rules: { 'label-content-name-mismatch': { enabled: true } },
     });
     expect(eraAxe.violations.filter((v) => v.id === 'label-content-name-mismatch')).toHaveLength(0);
 
     rerender(<HistoricMapToolbar {...baseToolbarProps} historicOpacity={0} />);
-    const todayBtn = screen.getByRole('button', { name: /Today, switch to 1900 Map/i });
-    expect(todayBtn.getAttribute('aria-label')).toBe('Today, switch to 1900 Map');
+    const todayBtn = screen.getByRole('button', { name: /Today ⇄ 1900 Map, switch to 1900 Map/i });
+    expect(todayBtn.getAttribute('aria-label')).toBe('Today ⇄ 1900 Map, switch to 1900 Map');
     const todayAxe = await axe.run(container, {
       rules: { 'label-content-name-mismatch': { enabled: true } },
     });

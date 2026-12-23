@@ -927,7 +927,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                   href={video.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[24px] py-0.5 text-copy-value font-semibold text-ink-primary hover:text-potteries-brick inline-flex items-start gap-1.5 leading-snug"
+                  className="min-h-[44px] sm:min-h-[24px] py-2 sm:py-0.5 text-copy-value font-semibold text-ink-primary hover:text-potteries-brick inline-flex items-center gap-1.5 leading-snug"
                 >
                   <span>{video.title}</span>
                   <ExternalLink

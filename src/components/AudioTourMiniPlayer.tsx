@@ -66,7 +66,7 @@ function MiniPlayerTimelineScrubber() {
           step={1}
           value={currentVal}
           onChange={(e) => seekToTime?.(Number(e.target.value))}
-          className="flex-1 h-2 accent-potteries-brick cursor-pointer"
+          className="flex-1 h-11 sm:h-2 accent-potteries-brick cursor-pointer"
         />
         <span
           data-testid="mini-player-duration"
@@ -93,7 +93,7 @@ function MiniPlayerTimelineScrubber() {
         step={1}
         value={Math.min(currentSegmentIndex, totalSegments - 1)}
         onChange={(e) => seekToSegment?.(Number(e.target.value))}
-        className="flex-1 h-2 accent-potteries-brick cursor-pointer"
+        className="flex-1 h-11 sm:h-2 accent-potteries-brick cursor-pointer"
       />
     </div>
   );

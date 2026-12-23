@@ -248,8 +248,8 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
             aria-pressed={!isShowingTodayOnly}
             aria-label={
               isShowingTodayOnly
-                ? `Today, switch to ${eraButtonLabel}`
-                : `${eraButtonLabel}, switch to Today map`
+                ? `Today ⇄ ${eraButtonLabel}, switch to ${eraButtonLabel}`
+                : `${eraButtonLabel} ⇄ Today, switch to Today map`
             }
             onClick={() => {
               if (isShowingTodayOnly) {

@@ -17,7 +17,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Bert Bentley’s October 1964 documentary view along the east-side frontage compared against the surviving Edwardian Flemish-bond facade, Staffordshire blue-brick plinth, chequer string course, and hood lintels at Nos. 966–962.',
     landmarkId: '962-leek-road',
-    storyId: 'turnpike-road-and-buses',
+    storyId: '962-leek-road-trent-terrace',
     timelineEventId: '1900-trent-terrace-construction',
     sourceIds: ['pasttrack_38889_38886', 'property_964_listing'],
     alternates: {
@@ -35,7 +35,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     id: 'bucknall-northwood-station',
     title: 'Bucknall & Northwood Station & Trackbed',
     shortLabel: 'Station & Trackbed',
-    location: 'Biddulph Valley Railway behind Trent Terrace',
+    location: 'Biddulph Valley Railway, Bucknall',
     beforeFile: 'commons_1962_bucknall_northwood_station.jpg',
     afterFile: 'commons_2020_bucknall_northwood_station_6486867.jpg',
     beforeLabel: '3 Aug 1962 (Ben Brooksbank)',
@@ -93,7 +93,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     id: 'river-trent-bucknall-park',
     title: 'River Trent & Bucknall Park Valley',
     shortLabel: 'Bucknall Park Valley',
-    location: 'Bucknall Park & River Trent east of Trent Terrace',
+    location: 'Bucknall Park & River Trent, Bucknall',
     beforeFile: 'pasttrack_1964_river_trent_33078.png',
     afterFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
     beforeLabel: '1964 (River Trent, Bucknall)',
@@ -160,7 +160,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the late-Victorian OS six-inch survey (before Trent Terrace was built, while the Biddulph Valley line and collieries were active) against the 2026 street and greenway layout.',
     landmarkId: '962-leek-road',
-    storyId: 'turnpike-road-and-buses',
+    storyId: '962-leek-road-trent-terrace',
     timelineEventId: '1883-os-six-inch-staffordshire-survey',
     sourceIds: [
       'nls_os_maps',
@@ -997,7 +997,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the 2006–2007 Rightmove front elevation of 962 Leek Road (Bay 13) against 2020–2026 Rightmove street-facing facades across neighbouring southern Trent Terrace bays (Nos. 950, 952, 966, 968, and 970).',
     landmarkId: '962-leek-road',
-    storyId: 'turnpike-road-and-buses',
+    storyId: '962-leek-road-trent-terrace',
     timelineEventId: '1998-land-registry-terrace-activity',
     sourceIds: [
       'epc_962',
@@ -1031,7 +1031,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare 2006–2007 Rightmove interior and rear conservatory views of 962 Leek Road against 2020–2026 rear elevations, canted bay windows, long gardens backing onto the Biddulph Valley line, and surviving brick double outbuildings across Nos. 950–970.',
     landmarkId: '962-leek-road',
-    storyId: 'turnpike-road-and-buses',
+    storyId: '962-leek-road-trent-terrace',
     timelineEventId: '1998-land-registry-terrace-activity',
     sourceIds: [
       'epc_962',
@@ -1566,7 +1566,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the First World War-era procession at Milton Crossroads against the modern traffic junction linking Leek Road, Bagnall Road, and Millrise Road nearly ninety years later.',
     landmarkId: 'travellers-rest-milton',
-    storyId: 'hardmans-tar-works-milton-works',
+    storyId: 'turnpike-road-and-buses',
     timelineEventId: '1914-corridor-war-memorials-rmlc',
     sourceIds: ['pasttrack_48513', 'commons_geograph_339274'],
   },
