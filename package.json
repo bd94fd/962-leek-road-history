@@ -76,7 +76,7 @@
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.1.4",
     "typescript": "^7.0.2",
