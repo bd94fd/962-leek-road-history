@@ -15581,4 +15581,67 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'TNA BT 43/66/100816 (C13177073, 24 Jul 1855)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13177073',
   },
+  tna_ho198_62_bomb_census_stoke_1940_1945: {
+    id: 'tna_ho198_62_bomb_census_stoke_1940_1945',
+    label:
+      'The National Archives, Kew — HO 198/62 (C4285225): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/62 (TNA Discovery C4285225)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285225',
+  },
+  tna_ho198_63_bomb_census_stoke_1942: {
+    id: 'tna_ho198_63_bomb_census_stoke_1942',
+    label:
+      'The National Archives, Kew — HO 198/63 (C4285226): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (23/24 August 1942 raid context alongside HO 192/944; uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/63 (TNA Discovery C4285226)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285226',
+  },
+  tna_ho198_96_bomb_census_stoke_1940_1945: {
+    id: 'tna_ho198_96_bomb_census_stoke_1940_1945',
+    label:
+      'The National Archives, Kew — HO 198/96 (C4285259): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/96 (TNA Discovery C4285259)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285259',
+  },
+  tna_ho198_224_bomb_census_stoke_1940_1945: {
+    id: 'tna_ho198_224_bomb_census_stoke_1940_1945',
+    label:
+      'The National Archives, Kew — HO 198/224 (C4285387): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/224 (TNA Discovery C4285387)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285387',
+  },
+  tna_ho198_236_bomb_census_stoke_1940_1945: {
+    id: 'tna_ho198_236_bomb_census_stoke_1940_1945',
+    label:
+      'The National Archives, Kew — HO 198/236 (C4285399): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/236 (TNA Discovery C4285399)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285399',
+  },
+  tna_ho198_243_bomb_census_stoke_1940_1945: {
+    id: 'tna_ho198_243_bomb_census_stoke_1940_1945',
+    label:
+      'The National Archives, Kew — HO 198/243 (C4285406): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/243 (TNA Discovery C4285406)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285406',
+  },
+  tna_ho198_247_bomb_census_stoke_1940_1945: {
+    id: 'tna_ho198_247_bomb_census_stoke_1940_1945',
+    label:
+      'The National Archives, Kew — HO 198/247 (C4285410): Ministry of Home Security Bomb Census, Region 9 (Midland) / Stoke-on-Trent wartime air-raid record (uninspected Kew catalogue lead)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 198/247 (TNA Discovery C4285410)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285410',
+  },
 } as const satisfies Record<string, SourceRecord>;

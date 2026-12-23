@@ -31,7 +31,6 @@ import {
   STATUTORY_HERITAGE_RECORDS,
 } from '../../data/mapData';
 import { useKeyedCopyFeedback } from '../../hooks/useCopyFeedback';
-import { downloadTextFile } from '../../utils/dataExport';
 import {
   computeMeasureSegments,
   computePolygonAreaSqMeters,
@@ -438,27 +437,33 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   </span>
                 </button>
                 <MeasureExportMenu
-                  onExportGpx={() =>
-                    downloadTextFile(
-                      sanitizeExportFilename(`measured-${measureMode}`, 'gpx'),
-                      serializeMeasureToGpx(measurePoints, measureMode),
-                      'application/gpx+xml;charset=utf-8'
-                    )
-                  }
-                  onExportGeoJson={() =>
-                    downloadTextFile(
-                      sanitizeExportFilename(`measured-${measureMode}`, 'geojson'),
-                      serializeMeasureToGeoJson(measurePoints, measureMode),
-                      'application/geo+json;charset=utf-8'
-                    )
-                  }
-                  onExportKml={() =>
-                    downloadTextFile(
-                      sanitizeExportFilename(`measured-${measureMode}`, 'kml'),
-                      serializeMeasureToKml(measurePoints, measureMode),
-                      'application/vnd.google-earth.kml+xml;charset=utf-8'
-                    )
-                  }
+                  onExportGpx={() => {
+                    void import('../../utils/dataExport').then(({ downloadTextFile }) =>
+                      downloadTextFile(
+                        sanitizeExportFilename(`measured-${measureMode}`, 'gpx'),
+                        serializeMeasureToGpx(measurePoints, measureMode),
+                        'application/gpx+xml;charset=utf-8'
+                      )
+                    );
+                  }}
+                  onExportGeoJson={() => {
+                    void import('../../utils/dataExport').then(({ downloadTextFile }) =>
+                      downloadTextFile(
+                        sanitizeExportFilename(`measured-${measureMode}`, 'geojson'),
+                        serializeMeasureToGeoJson(measurePoints, measureMode),
+                        'application/geo+json;charset=utf-8'
+                      )
+                    );
+                  }}
+                  onExportKml={() => {
+                    void import('../../utils/dataExport').then(({ downloadTextFile }) =>
+                      downloadTextFile(
+                        sanitizeExportFilename(`measured-${measureMode}`, 'kml'),
+                        serializeMeasureToKml(measurePoints, measureMode),
+                        'application/vnd.google-earth.kml+xml;charset=utf-8'
+                      )
+                    );
+                  }}
                 />
               </>
             )}

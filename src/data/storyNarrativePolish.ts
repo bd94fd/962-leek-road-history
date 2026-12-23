@@ -505,6 +505,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Illustrates how nature reclaimed the straight rail formation after the 1962 station closure, creating the walking path still visible today.',
     },
+    {
+      file: 'potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'A 1902 map showing the Potteries Loop Line curving through Etruria and Hanley.',
+      whyItMatters:
+        'Maps the wider North Staffordshire Railway network that connected directly with the Biddulph Valley branch behind Leek Road.',
+    },
+    {
+      file: 'potteries_2000_century_street_potteries_loop_2000.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Century Street bridge over the former Potteries Loop Line in Hanley, photographed in 2000.',
+      whyItMatters:
+        'Shows how surviving masonry railway bridges still mark the route of lost Potteries branch lines decades after the tracks were lifted.',
+    },
   ],
   'turnpike-road-and-buses': [
     {
@@ -529,6 +544,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'A Stoniers coach serving the Hanley–Bucknall corridor in 1980.',
       whyItMatters:
         'Highlights the independent local bus operators that replaced passenger steam trains along Leek Road after 1956.',
+    },
+    {
+      file: 'potteries_1910_town_road_hanley_road_sneyd_gr_1910.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An Edwardian postcard view of Town Road (Hanley Road) at Sneyd Green around 1910.',
+      whyItMatters:
+        'Shows the open turnpike character of the ridge road linking Hanley towards Milton and Bucknall before inter-war bus suburbs filled in the frontage.',
     },
   ],
   'narrowboats-caldon-canal': [
@@ -556,6 +579,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows how a working industrial artery transformed into a peaceful green corridor.',
     },
+    {
+      file: 'pasttrack_1925_punting_on_the_caldon_canal_30453.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Punting along a quiet stretch of the Caldon Canal around 1925–1930.',
+      whyItMatters:
+        'Shows that even during its working commercial era, the Caldon Canal offered rural leisure outings just beyond Hanley and Bucknall.',
+    },
   ],
   'northwood-park-schools-and-loop-line': [
     {
@@ -581,6 +611,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The former Potteries Loop Line corridor looking north from Northwood toward Ford Green.',
       whyItMatters:
         'Traces the rail route that linked Hanley, Northwood, and Burslem for nearly a century.',
+    },
+    {
+      file: 'potteries_1932_coal_train_passing_through_cob_cobridge_train.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A steam coal train steaming through Cobridge Station on the Potteries Loop Line in 1932.',
+      whyItMatters:
+        'Captures the everyday mineral and passenger traffic that ran just west of Northwood before the Loop Line closed to passengers in 1964.',
+    },
+    {
+      file: 'potteries_1947_hanley_station_and_potteries_l_hanley_1947.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An elevated 1947 view across Hanley Station and the curving Potteries Loop Line cutting.',
+      whyItMatters:
+        'Reveals how the railway sliced through dense Hanley streets and linked Northwood and Cobridge directly to the town centre.',
+    },
+    {
+      file: 'potteries_undated_granville_street_school_by_the_granville_school.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Granville Street School standing immediately beside the Potteries Loop Line cutting in Hanley during the 1950s.',
+      whyItMatters:
+        'Shows how neighbourhood board schools and railway cuttings shared the same tight hillside terraces around Northwood and Hanley.',
     },
   ],
   'statutory-heritage-caldon-and-abbey': [
@@ -625,6 +679,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'An original cast-iron Caldon Canal milemarker standing beside the Northwood–Birches Head towpath.',
       whyItMatters:
         'Shows the exact style of cast-iron distance post used by nineteenth-century boatmen and toll clerks.',
+    },
+    {
+      file: 'potteries_2000_cast_iron_canal_milepost_by_sh_mile_post.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A cast-iron canal milepost beside Shelton Steel Works on the Trent and Mersey Canal, photographed in April 2000.',
+      whyItMatters:
+        'Pairs directly with the cast-iron milemarkers along the Caldon Canal, showing how toll distances were measured in iron along every towpath.',
     },
   ],
   'milton-canal-wharves-and-station': [
@@ -758,6 +820,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the dramatic environmental transformation brought about by the 1956 Clean Air Act and Stoke-on-Trent smoke-control orders.',
     },
+    {
+      file: 'pasttrack_1793_hanley_november_11_1793_document_f_17045.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A printed public notice dated 11 November 1793 from Hanley, preserved in the Enoch Wood scrapbook.',
+      whyItMatters:
+        'Documents the recurring food-price tensions and civic appeals in Hanley that foreshadowed the sharper industrial unrest of the nineteenth century.',
+    },
   ],
   'glowing-steel-ivy-house-foundry': [
     {
@@ -793,6 +863,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Surviving industrial brickwork on the Hanley approach where potbanks and colliery roads met.',
       whyItMatters:
         'Grounds the story in the tight grid of factories and streets that glowed orange during the nights of 14 and 15 August 1842.',
+    },
+    {
+      file: 'pasttrack_1963_neale_harrison_pottery_in_majolica_38672.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Neale Harrison Pottery on Majolica Street, Hanley, photographed in October 1963.',
+      whyItMatters:
+        'Captures a working Hanley potbank tucked into the terraced streets bordering the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1967_chromo_pottery_transfers_ltd_meigh_38675.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Chromo Pottery Transfers Ltd on Meigh Street, Hanley, photographed around 1967–1969.',
+      whyItMatters:
+        'Highlights the specialist lithographic transfer printers who supplied decorative patterns to potbanks across Hanley and Bucknall.',
     },
   ],
   'eastwood-emma-bridgewater-pottery': [
@@ -889,6 +975,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Preserves the public remembrance of the fifty-seven miners lost on 1 January 1942.',
     },
+    {
+      file: 'pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Loaded wooden coal wagons at Sneyd Colliery in 1925, waiting beneath the screens for movement onto the Potteries Loop Line.',
+      whyItMatters:
+        'Shows the working scale of Sneyd Colliery seventeen years before the 1942 underground explosion that devastated families across Burslem, Cobridge, and Bucknall.',
+    },
+    {
+      file: 'pasttrack_1963_sneyd_colliery_from_nile_street_bu_33448.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The headgear, surface buildings, and winding stacks of Sneyd Colliery rising above terraced housing from Nile Street in November 1963.',
+      whyItMatters:
+        'Captures how closely pithead infrastructure towered over everyday Potteries streets right through the post-war coal years.',
+    },
+    {
+      file: 'pasttrack_1987_sneyd_colliery_burslem_25657.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Sneyd Colliery photographed in the late 1980s, decades after its mid-century modernisation.',
+      whyItMatters:
+        'Marks the late industrial chapter of the Sneyd site before its final clearance into landscaped parkland.',
+    },
   ],
   'young-river-trent': [
     {
@@ -956,6 +1066,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Marks the home of the Commonwealth War Graves Commission Screen Wall honouring Second World War casualties.',
     },
+    {
+      file: 'pasttrack_1954_festival_of_remembrance_victoria_h_13918.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The 1954 Festival of Remembrance inside Victoria Hall, Hanley.',
+      whyItMatters:
+        'Shows how civic remembrance services filled Hanley’s main concert hall alongside local parish ceremonies at Bucknall and Carmountside.',
+    },
   ],
   'village-school-and-st-marys': [
     {
@@ -988,6 +1105,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The Trent Tavern near Bucknall and the River Trent corridor (July 2014).',
       whyItMatters:
         'Illustrates the roadside pubs lining the Leek Road and Bucknall corridor for over a century.',
+    },
+    {
+      file: 'pasttrack_1920_windmill_inn_werrington_48824.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The Windmill Inn at Werrington photographed around 1920–1923.',
+      whyItMatters:
+        'Captures a traditional wayside inn on the eastern ridge above Bucknall when horse carts and early motor buses climbed out of the Trent valley.',
+    },
+    {
+      file: 'pasttrack_1951_borough_hotel_trinity_street_hanle_6892.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The Borough Hotel on Trinity Street, Hanley, photographed in 1951.',
+      whyItMatters:
+        'Records the grander town-centre hotel architecture that stood at the Hanley end of the Leek Road corridor.',
+    },
+    {
+      file: 'pasttrack_1963_the_vine_inn_and_vine_street_hanle_38769.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Vine Inn and terraced housing along Vine Street, Hanley, photographed in October 1963.',
+      whyItMatters:
+        'Preserves a classic back-street Potteries corner pub shortly before 1960s urban clearance reshaped central Hanley.',
     },
   ],
   'bucknall-hospital-and-ash-hall': [
@@ -1081,6 +1220,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the remarkably preserved historic village ensemble of Bucknall-cum-Bagnall.',
     },
+    {
+      file: 'potteries_1879_mission_church_of_st_simon_and_mission_church.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The early Mission Church of St Simon and St Jude on Beresford Street, Shelton, photographed around 1879–1895.',
+      whyItMatters:
+        'Shows how Victorian parishes planted modest mission buildings in fast-growing Potteries neighbourhoods before permanent churches were built.',
+    },
+    {
+      file: 'potteries_2000_entrance_gates_and_chapels_of_gates.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The entrance gates and Victorian chapels of Hanley Municipal Cemetery on Cemetery Road, Shelton, photographed around 2000–2005.',
+      whyItMatters:
+        'Opened in 1860 to relieve overcrowded parish churchyards, the cemetery became the resting place for generations of Hanley and corridor families.',
+    },
   ],
   'hazelhurst-aqueduct-and-upper-caldon': [
     {
@@ -1112,6 +1267,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Boatmen hauling a narrowboat out of the low stone arch of Froghall Tunnel in 1910.',
       whyItMatters:
         'Captures the tight clearance and muscle power needed at the far eastern end of the limestone cut.',
+    },
+    {
+      file: 'pasttrack_1960_the_weir_knypersley_pool_5456.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The stone weir at Knypersley Pool photographed in 1960.',
+      whyItMatters:
+        'Knypersley reservoir was built to feed the Caldon Canal summit and keep water flowing down past Milton and Bucknall through dry summers.',
+    },
+    {
+      file: 'pasttrack_1964_leek_canal_tunnel_31653.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The brick portal of the Leek Canal Tunnel on the Leek branch of the Caldon Canal, photographed on 27 April 1964.',
+      whyItMatters:
+        'Records the quiet northern feeder branch just before volunteer restoration saved the upper Caldon network from abandonment.',
+    },
+    {
+      file: 'pasttrack_1965_victoria_mill_stanley_moss_lane_st_33330.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Victoria Mill on Stanley Moss Lane near Stanley Pool, photographed in August 1965.',
+      whyItMatters:
+        'Shows the water-powered milling landscape around Stanley Pool, another key feeder reservoir for the Caldon Canal.',
     },
   ],
   '962-leek-road-trent-terrace': [
@@ -1172,6 +1350,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Represents the civic heart built to serve the brand-new post-war neighbourhood.',
     },
+    {
+      file: 'potteries_1960_anchor_road_adderley_green_loo_adderley_green.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An early twentieth-century postcard looking along Anchor Road at Adderley Green towards Dividy and Park Hall Road.',
+      whyItMatters:
+        'Shows the semi-rural colliery lanes along the southern edge of Bucknall and Ubberley decades before the post-war Bentilee estate transformed the hillside.',
+    },
   ],
   'hanley-etruria-gasworks-and-junction': [
     {
@@ -1197,6 +1383,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Ken Davis’s c.1968 view of the Etruria Gasworks skyline and gasholders beside the valley corridor.',
       whyItMatters:
         'Captures the monumental gasworks complex long before its demolition and regeneration.',
+    },
+    {
+      file: 'potteries_1906_1906_postcard_of_the_fountain_1906_postcard.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1906 postcard of the ornamental fountain in Etruria Park with Wedgwood’s Etruria Works smoking in the background.',
+      whyItMatters:
+        'Captures the striking contrast between municipal Victorian parkland and the heavy canal-side industry immediately behind it.',
+    },
+    {
+      file: 'potteries_1941_trent_and_mersey_canal_and_pot_canal_1941.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Trent and Mersey Canal passing beneath the Potteries Loop Line railway bridge at Etruria in 1941.',
+      whyItMatters:
+        'Illustrates the dense wartime transport knot where canal barges, main-line rails, and Loop Line tracks converged below Hanley.',
+    },
+    {
+      file: 'pasttrack_1964_fowlea_brook_at_etruria_stoke_on_t_35928.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Fowlea Brook running through industrial Etruria in March 1964.',
+      whyItMatters:
+        'Documents the heavily culverted valley stream that drained the Etruria gasworks, ironworks, and canal basin.',
     },
   ],
   'corridor-poor-law-unions-and-workhouses': [
@@ -1241,6 +1450,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the flagship “Cathedral of the Potteries” that anchored corridor dissent for over a century.',
     },
+    {
+      file: 'pasttrack_1962_hanley_tabernacle_town_road_hanley_38309.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hanley Tabernacle on Town Road, photographed in October 1962.',
+      whyItMatters:
+        'Records one of the historic nonconformist congregations that shaped religious and civic life along the main road from Hanley towards Bucknall.',
+    },
+    {
+      file: 'pasttrack_1964_birch_terrace_synagogue_hanley_38288.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Birch Terrace Synagogue in Hanley, photographed in February 1964.',
+      whyItMatters:
+        'Broadens the corridor’s religious history beyond Methodism and Anglicanism to include Stoke-on-Trent’s historic Jewish community.',
+    },
   ],
   'corridor-home-front-civil-defence': [
     {
@@ -1258,6 +1481,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Ash Hall on the ridge above Bucknall in the 1960s, after the hospital had returned to London.',
       whyItMatters:
         "Captures Job Meigh's stone facade overlooking the valley where pioneering psychiatric work took place between 1940 and 1947.",
+    },
+    {
+      file: 'pasttrack_1940_fire_watching_team_bratt_and_dyke_27621.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The wartime fire-watching team outside Bratt and Dyke’s department store in Hanley in 1940.',
+      whyItMatters:
+        'Puts human faces to the civilian rooftop watchers who guarded Hanley’s shops and streets during the Blitz.',
+    },
+    {
+      file: 'pasttrack_1972_the_spitfire_bethesda_street_hanle_38321.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The R. J. Mitchell Spitfire displayed outside the City Museum on Bethesda Street, Hanley, in 1972.',
+      whyItMatters:
+        'Honours Potteries-born designer Reginald Mitchell and the local wartime pride that linked Stoke-on-Trent to the Battle of Britain.',
     },
   ],
   'corridor-post-office-savings-building-societies': [
@@ -1301,6 +1540,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Records the last standing steelworks buildings after rolling finally ceased in 2000, closing over 160 years of iron and steel on the Etruria valley floor.',
     },
+    {
+      file: 'potteries_1950_shelton_steel_works_and_potter_shelton_1950.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Shelton Steel Works towering beside the Potteries Loop Line around 1950.',
+      whyItMatters:
+        'Shows the sheer scale of Shelton Bar when blast furnaces, rolling mills, and rail sidings dominated the valley floor.',
+    },
+    {
+      file: 'potteries_1956_yorkshire_engine_co_janus_loco_loco_janus.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A Yorkshire Engine Company Janus diesel-electric shunting locomotive working at Shelton Iron and Steel Works in the late 1950s.',
+      whyItMatters:
+        'Marks the post-war modernisation of Shelton Bar’s internal railway network, hauling hot metal and coal wagons across the works.',
+    },
+    {
+      file: 'potteries_2000_entrance_to_shelton_steel_work_corus.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The entrance to Shelton Steel Works photographed on its final working day in April 2000.',
+      whyItMatters:
+        'Records the end of more than 160 years of continuous iron and steelmaking at Shelton Bar.',
+    },
   ],
   'corridor-policing-courts-and-elections': [
     {
@@ -1327,6 +1589,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Anchors the city’s twentieth-century Borough Police force directly on the Bucknall–Hanley corridor.',
     },
+    {
+      file: 'pasttrack_1963_hanley_town_hall_38270.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hanley Town Hall photographed in October 1963.',
+      whyItMatters:
+        'The former Queen’s Hotel became Hanley’s municipal seat and courtroom hub, anchoring local government and election counts across the corridor.',
+    },
   ],
   'corridor-friendly-societies-unions-whitley-council': [
     {
@@ -1344,6 +1613,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A May 1951 aerial of Hanley’s dense pottery district where trade unions and employers negotiated.',
       whyItMatters:
         'Illustrates the pottery heartland that gave rise to Britain’s first national Whitley Council.',
+    },
+    {
+      file: 'pasttrack_1984_miners_strike_demonstration_in_han_4702.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Miners and supporters marching through Hanley during the 1984 miners’ strike demonstration.',
+      whyItMatters:
+        'Shows the late twentieth-century continuation of North Staffordshire trade-union solidarity in the same town square where earlier potters and colliers rallied.',
     },
   ],
   'bucknall-farms-allotments-charities': [
@@ -1395,6 +1672,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Contrasts today's peaceful hilltop open space with the busy colliery and rescue hub that once stood here.",
     },
+    {
+      file: 'pasttrack_1949_the_theatre_royal_hanley_after_the_23615.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The gutted shell of Hanley’s Theatre Royal on Pall Mall after the June 1949 fire.',
+      whyItMatters:
+        'Demonstrates the major town-centre blazes that tested Stoke-on-Trent’s newly reorganised post-war fire brigade.',
+    },
   ],
   'corridor-sporting-grounds-and-clubs': [
     {
@@ -1427,6 +1712,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Connects the Meakin family’s surviving twentieth-century cricket scrapbooks to a living local ground.',
     },
+    {
+      file: 'pasttrack_1956_sneyd_cricket_club_ground_and_spoi_33446.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Sneyd Cricket Club ground beneath the towering colliery spoil tip in 1956.',
+      whyItMatters:
+        'Illustrates how colliery welfare sports grounds sat directly beside working pit heaps, turning industrial edges into Saturday gathering places.',
+    },
+    {
+      file: 'pasttrack_1963_sneyd_cricket_football_and_sports_35302.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The pavilion and playing fields of Sneyd Cricket, Football and Sports Club in November 1963.',
+      whyItMatters:
+        'Documents the multi-sport club facilities that anchored working-class recreation along the northern Potteries corridor.',
+    },
   ],
   'hanley-markets-halls-and-theatres': [
     {
@@ -1443,6 +1743,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Bethesda Methodist Chapel on Albion Street in Hanley in 2017.',
       whyItMatters:
         'Stands alongside Hanley Town Hall and Victoria Hall inside the Albion Street Conservation Area designated in 1993.',
+    },
+    {
+      file: 'pasttrack_1833_district_bank_market_square_hanley_8180.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'An 1833 lithograph of the District Bank facing Market Square in Hanley.',
+      whyItMatters:
+        'Preserves one of the earliest visual records of Hanley’s commercial centre before Victorian rebuilding transformed the square.',
+    },
+    {
+      file: 'pasttrack_1947_theatre_royal_pall_mall_hanley_23613.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The Pall Mall frontage of the Theatre Royal in Hanley, photographed in 1947.',
+      whyItMatters:
+        'Shows the busy post-war playhouse just two years before the devastating June 1949 fire forced a full rebuild.',
+    },
+    {
+      file: 'pasttrack_1963_parliament_square_and_hanley_meat_38605.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Parliament Square and Hanley’s Victorian meat market hall photographed in October 1963.',
+      whyItMatters:
+        'Captures the bustling market-day streetscape at the heart of Hanley before modern shopping-centre redevelopment.',
     },
   ],
   'corridor-secondary-nursery-catholic-schools': [
