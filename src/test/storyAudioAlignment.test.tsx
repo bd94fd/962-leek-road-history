@@ -230,13 +230,13 @@ describe('Story-to-audio alignment & playback integrity', () => {
     });
 
     expect(player?.pause).toHaveBeenCalled();
-    expect(player?.src).toContain(`/audio/female/story-${storyB.id}.mp3?v=5&r=3`);
+    expect(player?.src).toContain(`/audio/female/story-${storyB.id}.mp3?v=5&r=4`);
 
     act(() => {
       ctxBox.current?.setNarratorVoice?.('male');
     });
 
-    expect(player?.src).toContain(`/audio/male/story-${storyB.id}.mp3?v=5&r=3`);
+    expect(player?.src).toContain(`/audio/male/story-${storyB.id}.mp3?v=5&r=4`);
   });
 
   it('prevents a slow playStoryById load from overwriting a newer story selection', async () => {
