@@ -225,7 +225,17 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
   const photo = getExploreMediaEntry(story.heroImageFile);
   const cardFrameAspect = !isSmUp ? 4 / 3 : isLeadCard && isLgUp ? 16 / 9 : 4 / 3;
   const useMatte = photo ? shouldUseExploreCardMatte(photo.variant, cardFrameAspect) : false;
-  const storyMapLayer = useMemo(() => selectHistoricLayerForStory(story), [story]);
+  const storyMapLayer = useMemo(
+    () =>
+      selectHistoricLayerForStory({
+        era: story.era,
+        lat: story.lat,
+        lon: story.lon,
+        preferredHistoricLayerId: story.preferredHistoricLayerId,
+        focalMapYear: story.focalMapYear,
+      }),
+    [story]
+  );
 
   const isThisStoryActive =
     audioPlayback?.activeStory?.id === story.id && Boolean(audioPlayback?.isPlaying);

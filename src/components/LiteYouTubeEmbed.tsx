@@ -92,7 +92,10 @@ export function LiteYouTubeEmbed({
               <span className="block text-sm sm:text-base font-semibold text-ink-primary leading-snug">
                 {title}
               </span>
-              <span className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-ink-secondary">
+              <span
+                aria-hidden="true"
+                className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-ink-secondary"
+              >
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-paper-bg/85 border border-border-hairline font-semibold">
                   <Film className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                   <span>YouTube{channel ? ` · ${channel}` : ''}</span>
@@ -104,7 +107,7 @@ export function LiteYouTubeEmbed({
                 )}
               </span>
             </span>
-            <span className="text-xs text-ink-secondary">
+            <span aria-hidden="true" className="text-xs text-ink-secondary">
               Privacy-enhanced embed · loads only when you tap play
             </span>
           </button>

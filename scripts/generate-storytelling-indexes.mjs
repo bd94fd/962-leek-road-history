@@ -1029,6 +1029,10 @@ function buildPerStoryManifestOutputs(
         didYouKnow: story.didYouKnow,
         ...(story.openQuestions?.length ? { openQuestions: story.openQuestions } : {}),
         ...(story.matchedFilms?.length ? { matchedFilms: story.matchedFilms } : {}),
+        ...(story.preferredHistoricLayerId
+          ? { preferredHistoricLayerId: story.preferredHistoricLayerId }
+          : {}),
+        ...(typeof story.focalMapYear === 'number' ? { focalMapYear: story.focalMapYear } : {}),
         sourceIds: story.sourceIds,
       },
       plates,

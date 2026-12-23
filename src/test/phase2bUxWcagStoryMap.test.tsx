@@ -67,7 +67,10 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     // Bounds-aware pre-1858 selection
     expect(
       selectHistoricLayerForStory({ era: '1840–1850', lat: 53.0265, lon: -2.153 }).layerId
-    ).toBe('ivy-house-bucknall-1848');
+    ).toBe('tithe-bucknall-bagnall-1845');
+    expect(selectHistoricLayerForStory({ era: '1848', lat: 53.0265, lon: -2.153 }).layerId).toBe(
+      'ivy-house-bucknall-1848'
+    );
     expect(selectHistoricLayerForStory({ era: '1223–1538', lat: 53.042, lon: -2.14 }).layerId).toBe(
       'bl-osd-346-stoke-1836'
     );

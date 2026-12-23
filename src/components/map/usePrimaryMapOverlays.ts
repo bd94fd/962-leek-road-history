@@ -32,6 +32,7 @@ import {
 import { prefersReducedMotion } from '../../utils/motion';
 import { computeMeasureSegments } from '../../utils/osgb';
 import {
+  formatPlainDistance,
   type GeoPoint,
   getWalkingDistanceFromHome,
   getWalkingDistanceFromOrigin,
@@ -99,6 +100,7 @@ interface UsePrimaryMapOverlaysOptions {
   outlineLayerRef: RefObject<L.LayerGroup | null>;
   markersLayerRef: RefObject<L.LayerGroup | null>;
   spiderfyLayerRef: RefObject<L.LayerGroup | null>;
+  spotlightLayerRef: RefObject<L.LayerGroup | null>;
   wmsLayersRef: RefObject<Map<string, L.TileLayer.WMS>>;
   boreholeMarkersByIdRef: RefObject<Map<string, L.Marker>>;
   statutoryHeritageMarkersByIdRef: RefObject<Map<string, L.Marker>>;
@@ -172,6 +174,7 @@ export function usePrimaryMapOverlays({
   outlineLayerRef,
   markersLayerRef,
   spiderfyLayerRef,
+  spotlightLayerRef,
   wmsLayersRef,
   boreholeMarkersByIdRef,
   statutoryHeritageMarkersByIdRef,
@@ -676,7 +679,8 @@ export function usePrimaryMapOverlays({
   ]);
 
   const geoJsonLayersRef = useRef<Map<string, MountedGeoJsonOverlayEntry>>(new Map());
-  const spotlightLayerRef = useRef<L.LayerGroup | null>(null);
+  const spotlightLandmarkIdRef = useRef(spotlightLandmarkId);
+  spotlightLandmarkIdRef.current = spotlightLandmarkId;
 
   // Sync BGS Geology, EA LiDAR/Flood WMS & ArcGIS GeoJSON overlays via shared helpers
   useEffect(() => {
@@ -869,7 +873,8 @@ export function usePrimaryMapOverlays({
         ? getWalkingDistanceFromOrigin(currentUserLocation, landmark.lat, landmark.lon)
         : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
           getWalkingDistanceFromHome(landmark.lat, landmark.lon));
-      const walkText = currentUserLocation ? `${walk.label} from you` : walk.shortLabel;
+      const plainDist = formatPlainDistance(walk.meters);
+      const walkText = currentUserLocation ? `${plainDist} from you` : plainDist;
       const otherStops = (extraStopNumbers ?? []).filter((n) => n !== stopNumber);
       const stopPrefix = stopNumber
         ? otherStops.length > 0
@@ -905,18 +910,24 @@ export function usePrimaryMapOverlays({
     ) => {
       const meta = buildLandmarkMarkerMeta(landmark);
       const coords: [number, number] = overrideLatLng ?? [landmark.lat, landmark.lon];
+      const isSpotlighted = Boolean(
+        spotlightLandmarkIdRef.current && spotlightLandmarkIdRef.current === landmark.id
+      );
       const marker = L.marker(coords, {
         icon: meta.createIcon(),
         title: meta.stopNumber ? `Stop ${meta.stopNumber}: ${landmark.title}` : landmark.title,
         alt: landmark.title,
         keyboard: false,
         zIndexOffset: meta.zIndexOffset,
+        opacity: isSpotlighted ? 0 : 1,
       });
 
-      marker.bindTooltip(meta.tooltipLabel, {
-        direction: 'top',
-        offset: [0, -24],
-      });
+      if (!isSpotlighted) {
+        marker.bindTooltip(meta.tooltipLabel, {
+          direction: 'top',
+          offset: [0, -24],
+        });
+      }
 
       const selectLandmarkNode = () => {
         if (tourActiveRef.current && onSelectTourStopRef.current) {
@@ -1373,7 +1384,8 @@ export function usePrimaryMapOverlays({
         ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
         : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
           getWalkingDistanceFromHome(landmark.lat, landmark.lon));
-      const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
+      const plainDist = formatPlainDistance(walk.meters);
+      const walkText = userLocation ? `${plainDist} from you` : plainDist;
       const otherStops =
         trailInfo && trailStops && trailStops.length > 1
           ? trailStops.map((s) => s.stopNumber).filter((n) => n !== trailInfo.stopNumber)
@@ -1595,6 +1607,11 @@ export function usePrimaryMapOverlays({
 
   // Story-to-Map hollow outer amber spotlight ring (unobstructed center, no overlapping pill)
   useEffect(() => {
+    // Re-sync hidden pin opacity and tooltip suppression whenever markers rebuild on zoom/filter/trail/cluster changes
+    void mapZoom;
+    void filteredLandmarks;
+    void selectedTrailId;
+    void expandedClusterId;
     const map = mapInstanceRef.current;
     if (!map || isPrinting) return;
 
@@ -1605,11 +1622,21 @@ export function usePrimaryMapOverlays({
     if (!group) return;
     group.clearLayers();
 
-    // Restore opacity on all landmark markers, then hide only the spotlighted pin visually
-    // so the historic building / map lettering inside the hollow ring stays 100% unobstructed
-    // (the marker remains interactive for tap/click).
+    // Restore opacity and tooltips on all landmark markers, then hide only the spotlighted pin
+    // visually and unbind its tooltip so the historic building / map lettering inside the hollow
+    // ring stays 100% unobstructed (the marker remains interactive for tap/click).
     for (const [id, entry] of markerByIdRef.current.entries()) {
-      entry.marker.setOpacity?.(spotlightLandmarkId && id === spotlightLandmarkId ? 0 : 1);
+      const isTarget = Boolean(spotlightLandmarkId && id === spotlightLandmarkId);
+      entry.marker.setOpacity?.(isTarget ? 0 : 1);
+      if (isTarget) {
+        entry.marker.closeTooltip?.();
+        entry.marker.unbindTooltip?.();
+      } else if (!entry.marker.getTooltip?.()) {
+        entry.marker.bindTooltip?.(entry.tooltipLabel, {
+          direction: 'top',
+          offset: [0, -24],
+        });
+      }
     }
 
     if (!spotlightLandmarkId) return;
@@ -1634,7 +1661,23 @@ export function usePrimaryMapOverlays({
       group.clearLayers();
       for (const entry of markerByIdRef.current.values()) {
         entry.marker.setOpacity?.(1);
+        if (!entry.marker.getTooltip?.()) {
+          entry.marker.bindTooltip?.(entry.tooltipLabel, {
+            direction: 'top',
+            offset: [0, -24],
+          });
+        }
       }
     };
-  }, [spotlightLandmarkId, isPrinting, mapInstanceRef, markerByIdRef]);
+  }, [
+    spotlightLandmarkId,
+    isPrinting,
+    mapInstanceRef,
+    markerByIdRef,
+    spotlightLayerRef,
+    mapZoom,
+    filteredLandmarks,
+    selectedTrailId,
+    expandedClusterId,
+  ]);
 }

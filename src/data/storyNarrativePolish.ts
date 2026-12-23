@@ -1489,12 +1489,21 @@ export function getStoryMapSpotlightContext(
   storyMapLayer: StoryMapLayerSelection
 ): StoryMapSpotlightContext {
   const eraDescriptions: Record<string, string> = {
-    '1880s': `The ${storyMapLayer.eraTitle} captures the corridor before Trent Terrace was built, while Victorian railways, collieries, and canals were at full strength.`,
-    '1900': `The ${storyMapLayer.eraTitle} shows the corridor right as Trent Terrace and its neighbouring Edwardian streets were taking shape.`,
+    '1836': `The ${storyMapLayer.eraTitle} preserves the early-nineteenth-century turnpike road, Caldon Canal, and pre-railway fields around ${story.landmark.shortTitle}.`,
+    '1837': `The ${storyMapLayer.eraTitle} captures eastern Bucknall, Abbey Hulton, and the rural moorland fringe in 1837 before colliery railways crossed the valley.`,
+    '1845': `The ${storyMapLayer.eraTitle} records mid-nineteenth-century Bucknall and Bagnall field enclosures, farmsteads, and lanes around ${story.landmark.shortTitle}.`,
+    '1848': `The ${storyMapLayer.eraTitle} maps the 1848 Ivy House, Bucknall, and Caldon Canal corridor just before Victorian railway and housing expansion.`,
+    '1849': `The ${storyMapLayer.eraTitle} traces Botteslow’s river meadows, canal wharves, and lower Leek Road plots in 1849.`,
+    '1880s': `The ${storyMapLayer.eraTitle} captures the Leek Road corridor during the high Victorian boom, while railways, collieries, potbanks, and canals were at full strength.`,
+    '1890': `The ${storyMapLayer.eraTitle} details Milton’s Caldon Canal wharf, Biddulph Valley railway junction, and surrounding village lanes in 1890.`,
+    '1897': `The ${storyMapLayer.eraTitle} shows Thomas Mawson’s late-Victorian landscape design for Hanley Park, its lake, pavilion, and Caldon Canal frontage.`,
+    '1900': `The ${storyMapLayer.eraTitle} shows the corridor around ${story.landmark.shortTitle} as turn-of-the-century brick streets, collieries, and civic landmarks took shape.`,
+    '1902': `The ${storyMapLayer.eraTitle} lays out the detached brick pavilion wards and hillside grounds of Bucknall Infectious Diseases Hospital off Eaves Lane in 1902.`,
     '1920s': `The ${storyMapLayer.eraTitle} records the interwar road, rail, and canal network around ${story.landmark.shortTitle}.`,
     '1930s': `The ${storyMapLayer.eraTitle} maps working land use, factories, and open fields across the valley during the 1930s.`,
     '1945': `The ${storyMapLayer.eraTitle} freezes the wartime and immediate post-war landscape around ${story.landmark.shortTitle}.`,
     '1950s': `The ${storyMapLayer.eraTitle} shows the corridor just before 1960s railway closures, slum clearances, and post-war redevelopment reshaped it.`,
+    '1967': `The ${storyMapLayer.eraTitle} records post-war Abbey Hulton, Leek Road, and the Hulton Abbey estate layout in 1967.`,
   };
 
   const eraWhy =

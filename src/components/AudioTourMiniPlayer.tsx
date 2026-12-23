@@ -357,7 +357,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     aria-pressed={narratorVoice === 'female'}
                     onClick={() => setNarratorVoice?.('female')}
                     aria-label="Midlands Female narrator"
-                    className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-2 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'female'
                         ? 'bg-potteries-brick text-scrim-espresso'
                         : 'text-white/75 hover:text-white'
@@ -370,7 +370,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
                     aria-pressed={narratorVoice === 'male'}
                     onClick={() => setNarratorVoice?.('male')}
                     aria-label="Midlands Male narrator"
-                    className={`px-2 min-h-[34px] sm:min-h-[28px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-2 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       narratorVoice === 'male'
                         ? 'bg-potteries-brick text-scrim-espresso'
                         : 'text-white/75 hover:text-white'

@@ -11060,15 +11060,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'EAW038494',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW038494',
   },
-  bfa_epw042882: {
-    id: 'bfa_epw042882',
-    label:
-      'Britain from Above EPW042882: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW042882',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW042882',
-  },
   bfa_epw020063: {
     id: 'bfa_epw020063',
     label: 'Britain from Above EPW020063: Hartshill Road and surroundings, Hartshill, 1927 (1927)',
@@ -11076,15 +11067,6 @@ export const MEDIA_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'EPW020063',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW020063',
-  },
-  bfa_epw042883: {
-    id: 'bfa_epw042883',
-    label:
-      'Britain from Above EPW042883: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW042883',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW042883',
   },
   bfa_eaw038497: {
     id: 'bfa_eaw038497',
@@ -11095,15 +11077,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'EAW038497',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW038497',
   },
-  bfa_epw042885: {
-    id: 'bfa_epw042885',
-    label:
-      'Britain from Above EPW042885: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW042885',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW042885',
-  },
   bfa_eaw038499: {
     id: 'bfa_eaw038499',
     label:
@@ -11113,39 +11086,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'EAW038499',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW038499',
   },
-  bfa_epw042884: {
-    id: 'bfa_epw042884',
-    label:
-      'Britain from Above EPW042884: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW042884',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW042884',
-  },
-  bfa_epw043451: {
-    id: 'bfa_epw043451',
-    label: 'Britain from Above EPW043451: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043451',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043451',
-  },
-  bfa_epw043450: {
-    id: 'bfa_epw043450',
-    label: 'Britain from Above EPW043450: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043450',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043450',
-  },
-  bfa_epw043449: {
-    id: 'bfa_epw043449',
-    label: 'Britain from Above EPW043449: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043449',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043449',
-  },
   bfa_epw054093: {
     id: 'bfa_epw054093',
     label:
@@ -11154,149 +11094,6 @@ export const MEDIA_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'EPW054093',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW054093',
-  },
-  bfa_epw042886: {
-    id: 'bfa_epw042886',
-    label:
-      'Britain from Above EPW042886: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW042886',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW042886',
-  },
-  bfa_epw006126: {
-    id: 'bfa_epw006126',
-    label:
-      'Britain from Above EPW006126: Peter Mathieson and Sons Ltd Perambulator Works, New Basford, 1921 (1921)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW006126',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW006126',
-  },
-  bfa_epw006125: {
-    id: 'bfa_epw006125',
-    label: "Britain from Above EPW006125: Shipstone's Mineral Waters, New Basford, 1921 (1921)",
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW006125',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW006125',
-  },
-  bfa_epw043455: {
-    id: 'bfa_epw043455',
-    label: 'Britain from Above EPW043455: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043455',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043455',
-  },
-  bfa_epw043452: {
-    id: 'bfa_epw043452',
-    label: 'Britain from Above EPW043452: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043452',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043452',
-  },
-  bfa_epw043456: {
-    id: 'bfa_epw043456',
-    label:
-      'Britain from Above EPW043456: The Hartshill Quarries, Hartshill, from the south-west, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043456',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043456',
-  },
-  bfa_epw043453: {
-    id: 'bfa_epw043453',
-    label: 'Britain from Above EPW043453: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043453',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043453',
-  },
-  bfa_epw020929: {
-    id: 'bfa_epw020929',
-    label: 'Britain from Above EPW020929: The Star Brewey and environs, New Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020929',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020929',
-  },
-  bfa_epw043454: {
-    id: 'bfa_epw043454',
-    label: 'Britain from Above EPW043454: The Hartshill Quarries, Hartshill, 1933 (1933)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW043454',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW043454',
-  },
-  bfa_epw020942: {
-    id: 'bfa_epw020942',
-    label: 'Britain from Above EPW020942: The Vedonis Knitwear Works, Old Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020942',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020942',
-  },
-  bfa_epw013019: {
-    id: 'bfa_epw013019',
-    label:
-      'Britain from Above EPW013019: Stevens and Pedley Hosiery Works, New Basford, 1925 (1925)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW013019',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW013019',
-  },
-  bfa_epw020928: {
-    id: 'bfa_epw020928',
-    label: 'Britain from Above EPW020928: The Star Brewey and environs, New Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020928',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020928',
-  },
-  bfa_epw013011: {
-    id: 'bfa_epw013011',
-    label: 'Britain from Above EPW013011: The Star Brewery, New Basford, 1925 (1925)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW013011',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW013011',
-  },
-  bfa_epw020944: {
-    id: 'bfa_epw020944',
-    label:
-      'Britain from Above EPW020944: Unidentified factory near the Perambulator Works, Old Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020944',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020944',
-  },
-  bfa_epw020945: {
-    id: 'bfa_epw020945',
-    label:
-      'Britain from Above EPW020945: Unidentified factory near the Perambulator Works, Old Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020945',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020945',
-  },
-  bfa_epw020941: {
-    id: 'bfa_epw020941',
-    label:
-      'Britain from Above EPW020941: Perambulator Works and the Vedonis Knitwear Works, Old Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020941',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020941',
-  },
-  bfa_epw020943: {
-    id: 'bfa_epw020943',
-    label: 'Britain from Above EPW020943: The Vedonis Knitwear Works, Old Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW020943',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW020943',
   },
   bfa_epw038486: {
     id: 'bfa_epw038486',
@@ -11321,24 +11118,6 @@ export const MEDIA_SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'Commons: File:Cobridge_Greyhound_Stadium_c.1950.png',
     url: 'https://commons.wikimedia.org/wiki/File:Cobridge_Greyhound_Stadium_c.1950.png',
-  },
-  bfa_epw021112: {
-    id: 'bfa_epw021112',
-    label:
-      'Britain from Above EPW021112: Vedonis Knitwear Works and Allotment Gardens, Old Basford, from the east, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW021112',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW021112',
-  },
-  bfa_epw021110: {
-    id: 'bfa_epw021110',
-    label:
-      'Britain from Above EPW021110: Unidentified factory near Perambulator Works, Old Basford, 1928 (1928)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EPW021110',
-    url: 'https://www.britainfromabove.org.uk/en/image/EPW021110',
   },
   commons_2026_aerial_view_of_chatterley_whit: {
     id: 'commons_2026_aerial_view_of_chatterley_whit',
@@ -12928,14 +12707,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Past Track 6651 ((5/6651))',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6651',
   },
-  pasttrack_p6a3_4013: {
-    id: 'pasttrack_p6a3_4013',
-    label: 'Staffordshire Past Track 4013: Bethesda Sunday School, Hednesford (c.1934–1935)',
-    repository: 'Staffordshire Past Track',
-    sourceTier: 'primary',
-    archiveRef: 'Past Track 4013 (92.0005.00002 (21/4013))',
-    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=4013',
-  },
   pasttrack_p6a3_33636: {
     id: 'pasttrack_p6a3_33636',
     label: 'Staffordshire Past Track 33636: Bethesda Chapel, Hanley (c.1985–1990)',
@@ -12985,14 +12756,6 @@ export const MEDIA_SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Past Track 21982 ((171/21982))',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21982',
-  },
-  pasttrack_p6a3_12896: {
-    id: 'pasttrack_p6a3_12896',
-    label: 'Staffordshire Past Track 12896: Hednesford (c.1086–2015)',
-    repository: 'Staffordshire Past Track',
-    sourceTier: 'primary',
-    archiveRef: 'Past Track 12896 ((60/12896))',
-    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12896',
   },
   pasttrack_p6a3_41138: {
     id: 'pasttrack_p6a3_41138',

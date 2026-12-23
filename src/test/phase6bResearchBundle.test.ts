@@ -9,9 +9,9 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 
 describe('Phase 6B Archival Records (5 Batches) & Notion Sync #50', () => {
-  it('maintains live count parity for SOURCES_COUNT (4402), TIMELINE (163), and STORIES_COUNT (48)', () => {
+  it('maintains live count parity for SOURCES_COUNT (4374), TIMELINE (163), and STORIES_COUNT (48)', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(4402);
+    expect(SOURCES_COUNT).toBe(4374);
     expect(STORIES_COUNT).toBe(48);
     expect(LOCAL_STORIES.length).toBe(48);
     expect(TIMELINE.length).toBe(163);

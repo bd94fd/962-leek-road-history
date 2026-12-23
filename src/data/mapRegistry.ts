@@ -39,6 +39,11 @@ const HISTORIC_OVERLAY_IDS = [
   'ash-hall-os-1899',
   'ash-hall-os-1937',
   'hanley-park-plans-1897',
+  'bl-osd-347-cheadle-1837',
+  'tithe-bucknall-bagnall-1845',
+  'tithe-botteslow-1849',
+  'os-milton-caldon-1890',
+  'os-natgrid-abbey-hulton-1967',
 ] as const;
 export type HistoricOverlayId = (typeof HISTORIC_OVERLAY_IDS)[number];
 

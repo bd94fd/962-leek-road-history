@@ -856,7 +856,8 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                         {' '}
                         · Next:{' '}
                         <strong className="text-ink-primary">{nextArrivalStop.label}</strong> (
-                        {nextArrivalStop.walk.shortLabel} {nextArrivalStop.cardinal})
+                        {formatPlainDistance(nextArrivalStop.walk.meters)}{' '}
+                        {nextArrivalStop.cardinal})
                       </span>
                     )}
                     {nextArrivalStop?.isFinalStop && (

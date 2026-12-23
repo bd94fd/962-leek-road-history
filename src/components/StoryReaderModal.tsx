@@ -114,6 +114,10 @@ function buildFallbackStoryFromSummary(summary: LocalStorySummary): EnrichedLoca
     landmarkId: summary.landmarkId,
     heroImageFile: summary.heroImageFile,
     galleryQuery: summary.galleryQuery,
+    ...(summary.preferredHistoricLayerId
+      ? { preferredHistoricLayerId: summary.preferredHistoricLayerId }
+      : {}),
+    ...(typeof summary.focalMapYear === 'number' ? { focalMapYear: summary.focalMapYear } : {}),
     paragraphs: [],
     spotToday: '',
     didYouKnow: '',
@@ -1053,7 +1057,7 @@ function StoryReaderModalInner({
                                   type="button"
                                   aria-pressed={active}
                                   onClick={() => audioActions.setNarratorVoice?.(voice)}
-                                  className={`px-2.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                                  className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                                     active
                                       ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                                       : 'text-ink-primary hover:bg-card-surface/70'
@@ -1074,7 +1078,7 @@ function StoryReaderModalInner({
                               data-testid="story-speed-toggle"
                               onClick={handleToggleSpeed}
                               aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
-                              className="px-3 py-1.5 min-h-[38px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                              className="px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
                             >
                               <span className="hidden sm:inline">{rateMeta.prefix}</span>
                               <span>{rateMeta.badge}</span>
@@ -1157,7 +1161,7 @@ function StoryReaderModalInner({
                             aria-expanded={transcriptOpen}
                             aria-controls="story-spoken-transcript"
                             onClick={() => setTranscriptOpen((prev) => !prev)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                               transcriptOpen
                                 ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                                 : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
@@ -1170,7 +1174,7 @@ function StoryReaderModalInner({
                             type="button"
                             aria-pressed={autoAdvance}
                             onClick={audioActions.toggleAutoAdvance}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                               autoAdvance
                                 ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
                                 : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'

@@ -37,7 +37,28 @@
     "\\b(?:962\\s+Leek\\s+New\\s+Road|Leek\\s+New\\s+Road(?:\\s*\\(A53\\))?(?:,\\s*|\\s+(?:at|in|near|through)\\s+)(?:Cobridge|Baddeley\\s+Green|Stockton\\s+Brook|Endon|Norton\\s+Heights|Brown\\s+Edge|Burslem|Smallthorne|Chell))\\b",
     "\\b(?:Trent[-\\s]+Terrace[^.\\n]{0,80}(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)|(?:Burton[-\\s]+upon[-\\s]+Trent|Shardlow|Litchurch|Aberystwyth|Sheffield|Crowle|Conisbrough)[^.\\n]{0,80}Trent[-\\s]+Terrace)\\b",
     "\\bShelton(?:,\\s*|\\s+(?:in\\s+)?)(?:Shrewsbury|Salop|Shropshire)\\b",
-    "\\bMilton(?:,\\s*|\\s+(?:in\\s+)?)Gnosall\\b"
+    "\\bMilton(?:,\\s*|\\s+(?:in\\s+)?)Gnosall\\b",
+    "\\bHartshill(?:,\\s*|\\s+(?:in\\s+)?)Warwickshire\\b",
+    "\\bHartshill\\s+Quarries\\b",
+    "\\bJee['’]?s\\s+Granite\\b",
+    "\\bNuneaton\\b",
+    "\\b(?:Old|New)\\s+Basford\\b",
+    "\\bBasford(?:,\\s*|\\s+(?:in\\s+)?)Nottingham(?:shire)?\\b",
+    "\\bShipstone['’]?s\\b",
+    "\\bStar\\s+Brew(?:ery|ey)\\b",
+    "\\bVedonis\\b",
+    "\\bStevens\\s*(?:&|and)\\s*Pedley\\b",
+    "\\bHednesford\\b",
+    "\\bCannock\\s+Chase\\b"
+  ],
+  "corridorExceptions": [
+    {
+      "id": "caldon-canal-stockton-brook-flight",
+      "landmarkId": "stockton-brook-top-lock-group",
+      "pattern": "\\bStockton\\s+Brook\\b",
+      "requiredContext": "\\bCaldon\\s+Canal\\b",
+      "rationale": "Explicit Caldon Canal corridor exception: Stockton Brook remains excluded as a residential/Leek New Road address homonym, while Grade II listed Caldon Canal lock flight records (stockton-brook-top-lock-group, NHLE 1374601) and their verified Geograph photographs are retained as upper Caldon Canal corridor context."
+    }
   ],
   "excludedBankruptcyPatterns": [
     "\\blondon_gazette_1975_tanners_rd_23\\b",

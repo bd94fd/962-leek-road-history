@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2434 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **596 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2406 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **594 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -3145,89 +3145,17 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Britain from Above 1951 EAW038494: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038494_the_kirkhams_ltd_earth.jpg)
 *Britain from Above 1951 EAW038494: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
 
-![Britain from Above 1933 EPW042882: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042882_jees_granite_and_brick.jpg)
-*Britain from Above 1933 EPW042882: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
-
 ![Britain from Above 1927 EPW020063: Hartshill Road and surroundings, Hartshill, 1927](../public/images/bfa_1927_epw020063_hartshill_road_and_sur.jpg)
 *Britain from Above 1927 EPW020063: Hartshill Road and surroundings, Hartshill, 1927*
-
-![Britain from Above 1933 EPW042883: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042883_jees_granite_and_brick.jpg)
-*Britain from Above 1933 EPW042883: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
 
 ![Britain from Above 1951 EAW038497: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038497_the_kirkhams_ltd_earth.jpg)
 *Britain from Above 1951 EAW038497: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
 
-![Britain from Above 1933 EPW042885: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042885_jees_granite_and_brick.jpg)
-*Britain from Above 1933 EPW042885: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
-
 ![Britain from Above 1951 EAW038499: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038499_the_kirkhams_ltd_earth.jpg)
 *Britain from Above 1951 EAW038499: The Kirkhams Ltd Earthenware Factory, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
 
-![Britain from Above 1933 EPW042884: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042884_jees_granite_and_brick.jpg)
-*Britain from Above 1933 EPW042884: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
-
-![Britain from Above 1933 EPW043451: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043451_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043451: The Hartshill Quarries, Hartshill, 1933*
-
-![Britain from Above 1933 EPW043450: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043450_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043450: The Hartshill Quarries, Hartshill, 1933*
-
-![Britain from Above 1933 EPW043449: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043449_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043449: The Hartshill Quarries, Hartshill, 1933*
-
 ![Britain from Above 1937 EPW054093: The Dominican Convent, Hartshill Road and environs, Hartshill, 1937](../public/images/bfa_1937_epw054093_the_dominican_convent.jpg)
 *Britain from Above 1937 EPW054093: The Dominican Convent, Hartshill Road and environs, Hartshill, 1937*
-
-![Britain from Above 1933 EPW042886: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933](../public/images/bfa_1933_epw042886_jees_granite_and_brick.jpg)
-*Britain from Above 1933 EPW042886: Jees Granite and Brick Company Hartshill Quarries and surrounding countryside, Hartshill, 1933*
-
-![Britain from Above 1921 EPW006126: Peter Mathieson and Sons Ltd Perambulator Works, New Basford, 1921](../public/images/bfa_1921_epw006126_peter_mathieson_and_so.jpg)
-*Britain from Above 1921 EPW006126: Peter Mathieson and Sons Ltd Perambulator Works, New Basford, 1921*
-
-![Britain from Above 1921 EPW006125: Shipstone's Mineral Waters, New Basford, 1921](../public/images/bfa_1921_epw006125_shipstone_s_mineral_wa.jpg)
-*Britain from Above 1921 EPW006125: Shipstone's Mineral Waters, New Basford, 1921*
-
-![Britain from Above 1933 EPW043455: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043455_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043455: The Hartshill Quarries, Hartshill, 1933*
-
-![Britain from Above 1933 EPW043452: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043452_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043452: The Hartshill Quarries, Hartshill, 1933*
-
-![Britain from Above 1933 EPW043456: The Hartshill Quarries, Hartshill, from the south-west, 1933](../public/images/bfa_1933_epw043456_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043456: The Hartshill Quarries, Hartshill, from the south-west, 1933*
-
-![Britain from Above 1933 EPW043453: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043453_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043453: The Hartshill Quarries, Hartshill, 1933*
-
-![Britain from Above 1928 EPW020929: The Star Brewey and environs, New Basford, 1928](../public/images/bfa_1928_epw020929_the_star_brewey_and_en.jpg)
-*Britain from Above 1928 EPW020929: The Star Brewey and environs, New Basford, 1928*
-
-![Britain from Above 1933 EPW043454: The Hartshill Quarries, Hartshill, 1933](../public/images/bfa_1933_epw043454_the_hartshill_quarries.jpg)
-*Britain from Above 1933 EPW043454: The Hartshill Quarries, Hartshill, 1933*
-
-![Britain from Above 1928 EPW020942: The Vedonis Knitwear Works, Old Basford, 1928](../public/images/bfa_1928_epw020942_the_vedonis_knitwear_w.jpg)
-*Britain from Above 1928 EPW020942: The Vedonis Knitwear Works, Old Basford, 1928*
-
-![Britain from Above 1925 EPW013019: Stevens and Pedley Hosiery Works, New Basford, 1925](../public/images/bfa_1925_epw013019_stevens_and_pedley_hos.jpg)
-*Britain from Above 1925 EPW013019: Stevens and Pedley Hosiery Works, New Basford, 1925*
-
-![Britain from Above 1928 EPW020928: The Star Brewey and environs, New Basford, 1928](../public/images/bfa_1928_epw020928_the_star_brewey_and_en.jpg)
-*Britain from Above 1928 EPW020928: The Star Brewey and environs, New Basford, 1928*
-
-![Britain from Above 1925 EPW013011: The Star Brewery, New Basford, 1925](../public/images/bfa_1925_epw013011_the_star_brewery_new_b.jpg)
-*Britain from Above 1925 EPW013011: The Star Brewery, New Basford, 1925*
-
-![Britain from Above 1928 EPW020944: Unidentified factory near the Perambulator Works, Old Basford, 1928](../public/images/bfa_1928_epw020944_unidentified_factory_n.jpg)
-*Britain from Above 1928 EPW020944: Unidentified factory near the Perambulator Works, Old Basford, 1928*
-
-![Britain from Above 1928 EPW020945: Unidentified factory near the Perambulator Works, Old Basford, 1928](../public/images/bfa_1928_epw020945_unidentified_factory_n.jpg)
-*Britain from Above 1928 EPW020945: Unidentified factory near the Perambulator Works, Old Basford, 1928*
-
-![Britain from Above 1928 EPW020941: Perambulator Works and the Vedonis Knitwear Works, Old Basford, 1928](../public/images/bfa_1928_epw020941_perambulator_works_and.jpg)
-*Britain from Above 1928 EPW020941: Perambulator Works and the Vedonis Knitwear Works, Old Basford, 1928*
-
-![Britain from Above 1928 EPW020943: The Vedonis Knitwear Works, Old Basford, 1928](../public/images/bfa_1928_epw020943_the_vedonis_knitwear_w.jpg)
-*Britain from Above 1928 EPW020943: The Vedonis Knitwear Works, Old Basford, 1928*
 
 ![Britain from Above 1932 EPW038486: The Basford Tileries, Stoke-on-Trent, 1932](../public/images/bfa_1932_epw038486_the_basford_tileries_s.jpg)
 *Britain from Above 1932 EPW038486: The Basford Tileries, Stoke-on-Trent, 1932*
@@ -3237,12 +3165,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 
 ![Cobridge Greyhound Stadium c.1950 (c.1950) — RJRoweCollection (Wikimedia Commons)](../public/images/commons_1950_cobridge_greyhound_stadium_c_1950.jpg)
 *Cobridge Greyhound Stadium c.1950 (c.1950) — RJRoweCollection (Wikimedia Commons)*
-
-![Britain from Above 1928 EPW021112: Vedonis Knitwear Works and Allotment Gardens, Old Basford, from the east, 1928](../public/images/bfa_1928_epw021112_vedonis_knitwear_works.jpg)
-*Britain from Above 1928 EPW021112: Vedonis Knitwear Works and Allotment Gardens, Old Basford, from the east, 1928*
-
-![Britain from Above 1928 EPW021110: Unidentified factory near Perambulator Works, Old Basford, 1928](../public/images/bfa_1928_epw021110_unidentified_factory_n.jpg)
-*Britain from Above 1928 EPW021110: Unidentified factory near Perambulator Works, Old Basford, 1928*
 
 ![Aerial view of Chatterley Whitfield Colliery (29 October 2026) — Gkbediako (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_chatterley_whitfiel.jpg)
 *Aerial view of Chatterley Whitfield Colliery (29 October 2026) — Gkbediako (Wikimedia Commons)*
@@ -3799,9 +3721,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![City Museum & Art Gallery, Bethesda Street, Hanley (1957) — Staffordshire Past Track (6651)](../public/images/pasttrack_1957_city_museum_art_gallery_bethesda_str_6651.jpg)
 *City Museum & Art Gallery, Bethesda Street, Hanley (1957) — Staffordshire Past Track (6651)*
 
-![Bethesda Sunday School, Hednesford () — Staffordshire Past Track (4013)](../public/images/pasttrack_1934_bethesda_sunday_school_hednesford_4013.jpg)
-*Bethesda Sunday School, Hednesford () — Staffordshire Past Track (4013)*
-
 ![Bethesda Chapel, Hanley () — Staffordshire Past Track (33636)](../public/images/pasttrack_1985_bethesda_chapel_hanley_33636.jpg)
 *Bethesda Chapel, Hanley () — Staffordshire Past Track (33636)*
 
@@ -3819,9 +3738,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 
 ![Shelton Bar Steel Works, Etruria () — Staffordshire Past Track (21982)](../public/images/pasttrack_1960_shelton_bar_steel_works_etruria_21982.jpg)
 *Shelton Bar Steel Works, Etruria () — Staffordshire Past Track (21982)*
-
-![Hednesford () — Staffordshire Past Track (12896)](../public/images/pasttrack_1086_hednesford_12896.jpg)
-*Hednesford () — Staffordshire Past Track (12896)*
 
 ![Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (41138)](../public/images/pasttrack_1920_shelton_bar_steel_works_stoke_on_tre_41138.jpg)
 *Shelton Bar Steel Works, Stoke-on-Trent () — Staffordshire Past Track (41138)*
@@ -4741,7 +4657,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
 - **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 4,244 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
-- **Phase 6B + Notion Sync #50 — Corridor Schools, Sanitary-Ware Works, Hanley Power Station & Flint Mills, Co-ops/Clubs/Retail, Hanley Cemetery & Victorian Anglican Parishes (+158 net-new verified primary & official sources, +12 chronological timeline milestones, 6 promoted secondary leads; 4,402 total verified sources across `src/data/sources.ts`):** Integrates verified UK primary records across corridor secondary, nursery, and Catholic schools (1890–1973), Caldon Canal sanitary-ware and china works (1840–1985), Hanley Power Station and flint mills (1884–1969), corridor co-operatives, workingmen’s clubs, and retail stores (1852–2015), and Hanley Cemetery & Victorian Anglican corridor parishes (1833–1912), promotes 6 corroborated leads in `src/data/secondaryLeads.json`, adds Shelton (Shrewsbury), Milton (Gnosall), and LG 22731 homonym exclusions, and applies Notion Sync #50 refinements (Ward 1843 p. 527 interior inscription wording, FreeREG St Mary’s Bucknall register chronology split, and strict quarantine caveats on the Red Lion / Ind Coope 1961 and CAMRA POT/1027 leads).
+- **Phase 6B + Notion Sync #50 — Corridor Schools, Sanitary-Ware Works, Hanley Power Station & Flint Mills, Co-ops/Clubs/Retail, Hanley Cemetery & Victorian Anglican Parishes (+158 net-new verified primary & official sources, +12 chronological timeline milestones, 6 promoted secondary leads; 4,374 total verified sources across `src/data/sources.ts`):** Integrates verified UK primary records across corridor secondary, nursery, and Catholic schools (1890–1973), Caldon Canal sanitary-ware and china works (1840–1985), Hanley Power Station and flint mills (1884–1969), corridor co-operatives, workingmen’s clubs, and retail stores (1852–2015), and Hanley Cemetery & Victorian Anglican corridor parishes (1833–1912), promotes 6 corroborated leads in `src/data/secondaryLeads.json`, adds Shelton (Shrewsbury), Milton (Gnosall), and LG 22731 homonym exclusions, and applies Notion Sync #50 refinements (Ward 1843 p. 527 interior inscription wording, FreeREG St Mary’s Bucknall register chronology split, and strict quarantine caveats on the Red Lion / Ind Coope 1961 and CAMRA POT/1027 leads).
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)

@@ -26,6 +26,7 @@ import {
   STATUTORY_HERITAGE_RECORDS,
 } from '../../data/mapData';
 import { MAP_PLATES_BY_FILE } from '../../data/mapPlatesIndex';
+import { MAP_PIN_FILTER_IDS } from '../../data/mapRegistry';
 import type { GalleryItem } from '../../data/types';
 import { parseCoordinateQuery } from '../../utils/osgb';
 import {
@@ -44,7 +45,12 @@ import {
   matchesStatutoryHeritageQuery,
   normalizeQuery,
 } from '../../utils/searchPredicates';
-import { LANDMARK_BY_ID, matchesPinFilter, type PinFilter } from './mapLeafletIcons';
+import {
+  LANDMARK_BY_ID,
+  matchesPinFilter,
+  PIN_FILTER_COUNTS,
+  type PinFilter,
+} from './mapLeafletIcons';
 
 export type GalleryDataModule = typeof import('../../data/galleryData');
 let cachedGalleryDataModule: GalleryDataModule | null = null;
@@ -94,6 +100,14 @@ export function useHistoricMapFilters({
     () => filterPublicLandmarks(MAP_LANDMARKS, includePrivate962),
     [includePrivate962]
   );
+  const pinFilterCounts = useMemo<Record<PinFilter, number>>(() => {
+    if (includePrivate962) return PIN_FILTER_COUNTS;
+    const counts = {} as Record<PinFilter, number>;
+    for (const filter of MAP_PIN_FILTER_IDS) {
+      counts[filter] = visibleMapLandmarks.filter((lm) => matchesPinFilter(lm, filter)).length;
+    }
+    return counts;
+  }, [includePrivate962, visibleMapLandmarks]);
   const defaultLandmark = useMemo(
     () =>
       includePrivate962
@@ -355,6 +369,8 @@ export function useHistoricMapFilters({
       : null;
 
   return {
+    visibleMapLandmarks,
+    pinFilterCounts,
     activeAdventure,
     activeTrailStories,
     trailStopsByLandmarkId,

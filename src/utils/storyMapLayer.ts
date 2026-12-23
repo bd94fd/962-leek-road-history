@@ -31,6 +31,28 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     maxAutoYear: 1858,
   },
   {
+    layerId: 'bl-osd-347-cheadle-1837',
+    focalYear: 1837,
+    yearLabel: '1837',
+    eraTitle: '1837 OS Surveyors Drawing (Cheadle)',
+    plateBounds: [
+      [52.9825, -2.139968],
+      [53.0675, -2.010032],
+    ],
+    maxAutoYear: 1858,
+  },
+  {
+    layerId: 'tithe-bucknall-bagnall-1845',
+    focalYear: 1845,
+    yearLabel: '1845',
+    eraTitle: '1845 Bucknall & Bagnall Tithe Map',
+    plateBounds: [
+      [53.0185, -2.155019],
+      [53.0425, -2.127981],
+    ],
+    maxAutoYear: 1858,
+  },
+  {
     layerId: 'ivy-house-bucknall-1848',
     focalYear: 1848,
     yearLabel: '1848',
@@ -42,10 +64,32 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     maxAutoYear: 1858,
   },
   {
+    layerId: 'tithe-botteslow-1849',
+    focalYear: 1849,
+    yearLabel: '1849',
+    eraTitle: '1849 Botteslow Tithe Map',
+    plateBounds: [
+      [53.016, -2.169932],
+      [53.027, -2.139068],
+    ],
+    maxAutoYear: 1858,
+  },
+  {
     layerId: 'nls-6inch-1st',
     focalYear: 1882,
     yearLabel: '1880s',
     eraTitle: '1880s OS 6-inch 1st Edition',
+  },
+  {
+    layerId: 'os-milton-caldon-1890',
+    focalYear: 1890,
+    yearLabel: '1890',
+    eraTitle: '1890 OS Milton & Caldon Canal Map',
+    plateBounds: [
+      [53.0395, -2.154259],
+      [53.0555, -2.122741],
+    ],
+    explicitOnly: true,
   },
   {
     layerId: 'hanley-park-plans-1897',
@@ -69,6 +113,16 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     yearLabel: '1900',
     eraTitle: 'c. 1900 OS 25-inch Town Detail',
     explicitOnly: true,
+  },
+  {
+    layerId: 'bucknall-hospital-1902',
+    focalYear: 1902,
+    yearLabel: '1902',
+    eraTitle: '1902 Bucknall Hospital Block Plan',
+    plateBounds: [
+      [53.027, -2.137332],
+      [53.0298, -2.131468],
+    ],
   },
   {
     layerId: 'nls-popular-1919',
@@ -101,6 +155,17 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     yearLabel: '1950s',
     eraTitle: '1950s OS National Grid 1:10,560',
   },
+  {
+    layerId: 'os-natgrid-abbey-hulton-1967',
+    focalYear: 1967,
+    yearLabel: '1967',
+    eraTitle: '1967 OS National Grid (Abbey Hulton)',
+    plateBounds: [
+      [53.0285, -2.15032],
+      [53.0465, -2.12068],
+    ],
+    explicitOnly: true,
+  },
 ];
 
 function isPointWithinBounds(lat: number, lon: number, bounds: PlateBounds): boolean {
@@ -113,7 +178,7 @@ function isPointWithinBounds(lat: number, lon: number, bounds: PlateBounds): boo
  * (e.g. "1859–1962", "1940–1945", "c. 1904", "1219–2022", "1950–2019").
  */
 function extractStoryFocalYear(era: string): number {
-  const matches = era.match(/\b(1[2-9]\d{2}|20\d{2})\b/g);
+  const matches = era.match(/\b(1\d{3}|20\d{2})\b/g);
   if (!matches || matches.length === 0) {
     return 1900;
   }
@@ -138,14 +203,43 @@ function extractStoryFocalYear(era: string): number {
 }
 
 /**
+ * Looks up a canonical StoryMapLayerSelection by active HistoricOverlayId so manual
+ * layer switches in the Map toolbar keep the spotlight banner era label and description
+ * synchronized with the displayed historic map.
+ */
+export function getStoryMapLayerById(
+  layerId: HistoricOverlayId,
+  fallback?: { era?: string; shortLabel?: string; label?: string }
+): StoryMapLayerSelection | null {
+  const matched = STORY_HISTORIC_LAYERS.find((candidate) => candidate.layerId === layerId);
+  if (matched) {
+    return {
+      layerId: matched.layerId,
+      yearLabel: matched.yearLabel,
+      eraTitle: matched.eraTitle,
+    };
+  }
+  if (fallback?.era || fallback?.shortLabel || fallback?.label) {
+    return {
+      layerId,
+      yearLabel: fallback.era ?? fallback.shortLabel ?? layerId,
+      eraTitle: fallback.shortLabel ?? fallback.label ?? layerId,
+    };
+  }
+  return null;
+}
+
+/**
  * Selects the closest geographically valid historic OS map layer for a story's era,
  * honoring explicit metadata overrides (`preferredHistoricLayerId`, `focalMapYear`)
- * and filtering narrow local plates against optional story coordinates (`lat`, `lon`).
+ * and filtering narrow local plates against optional story coordinates (`lat`, `lon`
+ * or `landmark.lat`, `landmark.lon`).
  */
 export function selectHistoricLayerForStory(story: {
   era: string;
   lat?: number;
   lon?: number;
+  landmark?: { lat?: number; lon?: number };
   preferredHistoricLayerId?: HistoricOverlayId;
   focalMapYear?: number;
 }): StoryMapLayerSelection {
@@ -166,13 +260,17 @@ export function selectHistoricLayerForStory(story: {
     typeof story.focalMapYear === 'number' && Number.isFinite(story.focalMapYear)
       ? story.focalMapYear
       : extractStoryFocalYear(story.era);
+  const resolvedLat = story.lat ?? story.landmark?.lat;
+  const resolvedLon = story.lon ?? story.landmark?.lon;
   const hasCoords =
-    typeof story.lat === 'number' &&
-    Number.isFinite(story.lat) &&
-    typeof story.lon === 'number' &&
-    Number.isFinite(story.lon);
+    typeof resolvedLat === 'number' &&
+    Number.isFinite(resolvedLat) &&
+    typeof resolvedLon === 'number' &&
+    Number.isFinite(resolvedLon);
 
-  let best = STORY_HISTORIC_LAYERS[4]; // default c. 1900 (nls-6inch)
+  const defaultCandidate =
+    STORY_HISTORIC_LAYERS.find((c) => c.layerId === 'nls-6inch') ?? STORY_HISTORIC_LAYERS[0];
+  let best = defaultCandidate;
   let bestDistance = Number.POSITIVE_INFINITY;
 
   for (const candidate of STORY_HISTORIC_LAYERS) {
@@ -182,7 +280,9 @@ export function selectHistoricLayerForStory(story: {
     }
     if (candidate.plateBounds) {
       if (!hasCoords) continue;
-      if (!isPointWithinBounds(story.lat as number, story.lon as number, candidate.plateBounds)) {
+      if (
+        !isPointWithinBounds(resolvedLat as number, resolvedLon as number, candidate.plateBounds)
+      ) {
         continue;
       }
     }

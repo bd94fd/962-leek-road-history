@@ -30,6 +30,7 @@ export const DEFAULT_OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'ove
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 export const DEFAULT_LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
+export const DEFAULT_IMAGE_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 
 const UNCITED_LEGACY_SPAN_REGEX = /1911[-–]1934\+|c\.\s*1912[-–]1947/i;
 const PENDING_VERIFICATION_TEXT_REGEX =
@@ -731,6 +732,70 @@ export function validateSecondaryLeadsDataset(
   return errors;
 }
 
+const CALDON_CANAL_STOCKTON_BROOK_CONTEXT_RE = /\bCaldon\s+Canal\b/i;
+const STOCKTON_BROOK_ONLY_RE = /\bStockton\s+Brook\b/gi;
+
+/**
+ * Validates `src/data/imageManifest.json` entries (filename, title, caption,
+ * alt, subject, location, source, archiveRef) against `EXCLUDED_HOMONYM_REGEX`,
+ * honoring the explicit Caldon Canal corridor exception for Stockton Brook
+ * lock-flight photographs (`stockton-brook-top-lock-group`).
+ *
+ * @param {unknown} manifest
+ * @returns {string[]}
+ */
+export function validateImageManifestDataset(manifest) {
+  const errors = [];
+  if (!Array.isArray(manifest)) {
+    errors.push('src/data/imageManifest.json: expected a top-level JSON array');
+    return errors;
+  }
+
+  const stripDisambiguationCaveat = (text) =>
+    text.replace(/\((?:exclude|distinct from)[^)]*\)/gi, '');
+
+  const fieldsToCheck = [
+    'file',
+    'title',
+    'caption',
+    'alt',
+    'subject',
+    'location',
+    'source',
+    'archiveRef',
+  ];
+
+  manifest.forEach((entry, idx) => {
+    if (!entry || typeof entry !== 'object') {
+      errors.push(`$[${idx}]: expected an object`);
+      return;
+    }
+    const label = `$[${idx}] (${entry.file ?? 'unknown'})`;
+    const combinedContext = fieldsToCheck
+      .map((f) => (typeof entry[f] === 'string' ? entry[f] : ''))
+      .join(' ');
+    const isCaldonCanalContext = CALDON_CANAL_STOCKTON_BROOK_CONTEXT_RE.test(combinedContext);
+
+    for (const field of fieldsToCheck) {
+      const raw = entry[field];
+      if (typeof raw !== 'string' || !raw.trim()) continue;
+      let cleaned = stripDisambiguationCaveat(raw).replace(/\s+/g, ' ');
+      if (field === 'file') {
+        cleaned = cleaned.replace(/[_-]+/g, ' ');
+      }
+      if (isCaldonCanalContext) {
+        cleaned = cleaned.replace(STOCKTON_BROOK_ONLY_RE, ' ');
+      }
+      if (EXCLUDED_HOMONYM_REGEX.test(cleaned)) {
+        const match = cleaned.match(EXCLUDED_HOMONYM_REGEX)?.[0] ?? 'excluded homonym';
+        errors.push(`${label}.${field}: contains excluded homonym reference ("${match}")`);
+      }
+    }
+  });
+
+  return errors;
+}
+
 function runCli() {
   const targetPath = process.argv[2]
     ? path.resolve(process.cwd(), process.argv[2])
@@ -851,6 +916,22 @@ function runCli() {
       errors.push(
         `src/data/overviewData.ts: KEY_FACTS OS 25-inch Sheet out of sync with "${expectedOsSheet}"`
       );
+    }
+  }
+
+  // Verify src/data/imageManifest.json has zero excluded homonym references
+  if (
+    path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH) &&
+    fs.existsSync(DEFAULT_IMAGE_MANIFEST_PATH)
+  ) {
+    try {
+      const imageManifest = JSON.parse(fs.readFileSync(DEFAULT_IMAGE_MANIFEST_PATH, 'utf8'));
+      const manifestErrors = validateImageManifestDataset(imageManifest);
+      for (const err of manifestErrors) {
+        errors.push(`src/data/imageManifest.json ${err}`);
+      }
+    } catch (err) {
+      errors.push(`Failed to parse imageManifest.json: ${err.message}`);
     }
   }
 
