@@ -80,62 +80,62 @@
     "story:turnpike-road-and-buses": {
       "male": {
         "src": "/audio/male/story-turnpike-road-and-buses.mp3",
-        "durationSec": 91.46,
+        "durationSec": 91.36,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.43
+            "endSec": 4.15
           },
           {
-            "startSec": 5.03,
-            "endSec": 23.48
+            "startSec": 4.75,
+            "endSec": 24.14
           },
           {
-            "startSec": 23.9,
-            "endSec": 41.94
+            "startSec": 24.56,
+            "endSec": 43.86
           },
           {
-            "startSec": 42.36,
-            "endSec": 59.48
+            "startSec": 44.28,
+            "endSec": 60.79
           },
           {
-            "startSec": 59.9,
-            "endSec": 77.35
+            "startSec": 61.21,
+            "endSec": 78.27
           },
           {
-            "startSec": 77.77,
-            "endSec": 91.46
+            "startSec": 78.69,
+            "endSec": 91.36
           }
         ],
         "revision": 3
       },
       "female": {
         "src": "/audio/female/story-turnpike-road-and-buses.mp3",
-        "durationSec": 83.01,
+        "durationSec": 83.92,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.07
+            "endSec": 3.88
           },
           {
-            "startSec": 4.67,
-            "endSec": 20.92
+            "startSec": 4.48,
+            "endSec": 21.5
           },
           {
-            "startSec": 21.34,
-            "endSec": 38.38
+            "startSec": 21.92,
+            "endSec": 39.41
           },
           {
-            "startSec": 38.8,
-            "endSec": 54.3
+            "startSec": 39.83,
+            "endSec": 54.76
           },
           {
-            "startSec": 54.72,
-            "endSec": 70.33
+            "startSec": 55.18,
+            "endSec": 70.94
           },
           {
-            "startSec": 70.75,
-            "endSec": 83.01
+            "startSec": 71.36,
+            "endSec": 83.92
           }
         ],
         "revision": 3

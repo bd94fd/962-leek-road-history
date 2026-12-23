@@ -908,7 +908,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Georgian', 'Victorian', 'Edwardian & WWI', 'Post-War'],
     tone: 'everyday',
     paragraphs: [
-      'Before tarmac and traffic lights, riders between Hanley, Bucknall, and Leek paid at wooden tollgates. Turnpike Acts in 1771 and 1792 set up trusts to stone and drain the muddy lane. A fresh Act in 1840 straightened the main road that became Abbey Road and Leek Road.',
+      'Before tarmac and traffic lights, riders between Hanley, Bucknall, and Leek paid at wooden tollgates. A 1771 Turnpike Act set up a trust to stone and drain the muddy lane, and a 1792 Act renewed it. A fresh Act in 1840 straightened the main road that became Abbey Road and Leek Road.',
       'Fifty-one account books survive for the local turnpike trust from 1822 to 1875. They log every penny paid by carts and coaches. Once tollgates came down, street rails took over. In November 1895, orders planned Tramway No. 15 along Bucknall Road and Ivy House Road.',
       'By 1900, the Potteries Electric Traction firm planned Railway No. 4 toward Bucknall Bridge. Overhead wires crossed Joiners Square as electric trams hummed up the hills. Tram crews also fought hard over pay during wartime hearings in 1916 and 1917.',
       "Motor buses soon pushed rigid iron tram tracks aside. On 25 November 1919, Stoke-on-Trent launched Omnibus Route No. 3 from Crown Bank through Bucknall and Abbey Hulton to Milton. Private firms joined in too, led by familiar Stonier's buses.",
