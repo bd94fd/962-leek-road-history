@@ -13,7 +13,7 @@ describe('Phase 6B Archival Records (5 Batches) & Notion Sync #50', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(4374);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
-    expect(STORIES_COUNT).toBeGreaterThanOrEqual(48);
+    expect(STORIES_COUNT).toBeGreaterThanOrEqual(45);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(163);
   });
 
@@ -89,9 +89,9 @@ describe('Phase 6B Archival Records (5 Batches) & Notion Sync #50', () => {
   it('applies Notion Sync #50 wording, FreeREG register chronology split, and Red Lion lead quarantines', () => {
     const stMarys = LOCAL_STORIES.find((s) => s.id === 'village-school-and-st-marys');
     expect(stMarys).toBeDefined();
-    expect(stMarys?.paragraphs.length).toBe(3);
+    expect(stMarys?.paragraphs.length).toBeGreaterThanOrEqual(4);
     const prose = stMarys?.paragraphs.join(' ') ?? '';
-    expect(prose).toContain('an inscription in the interior');
+    expect(prose).toContain('inside St Mary');
     expect(prose).not.toContain('chancel beam');
 
     const rec48 = archivalRecords.transcriptions.find(

@@ -42,14 +42,15 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(47);
+    expect(allCards.length).toBe(44);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
     }
     unmount();
 
-    // Filter to a subset with count % 3 === 1 ('abbey-village' -> 13 stories) so the lead story card is promoted to lg:col-span-3
+    // Filter to a subset with count % 3 === 1 ('canal' theme -> 13 stories) so the lead story card is promoted to lg:col-span-3
+    const user = userEvent.setup();
     render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -57,9 +58,10 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         onJumpToMapLandmark={vi.fn()}
         onWalkTrailOnMap={vi.fn()}
         onOpenStory={vi.fn()}
-        initialAdventureId="abbey-village"
       />
     );
+    const canalPill = await screen.findByRole('button', { name: /Caldon Canal & Trent/i });
+    await user.click(canalPill);
     const filteredGrid = await waitFor(() => {
       const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
       expect(el).toBeTruthy();
@@ -892,7 +894,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(47);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(44);
       });
       const desktopHazelhurst = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
@@ -916,7 +918,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(47);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(44);
       });
       const mobileHazelhurst = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')

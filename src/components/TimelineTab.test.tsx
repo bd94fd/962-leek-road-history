@@ -352,7 +352,7 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
 
       // Derived story strip in Georgian includes hazelhurst-aqueduct-and-upper-caldon and bagnall-and-corridor-churches
       expect(screen.getByText(/Hazelhurst Aqueduct/i)).toBeTruthy();
-      expect(screen.getByText(/Bagnall St Chad/i)).toBeTruthy();
+      expect(screen.getByText(/New Parishes for Growing Estates/i)).toBeTruthy();
 
       // Single-era scroll-spy updates highlighted landmark without switching away from Georgian
       const eventCards = Array.from(container.querySelectorAll<HTMLElement>('[data-event-id]'));

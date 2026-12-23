@@ -29,7 +29,6 @@ const EDITORIAL_STORY_PRIORITY: readonly string[] = [
   'shelton-bar-ironworks-and-corridor-industry',
   'hardmans-tar-works-milton-works',
   'corridor-policing-courts-and-elections',
-  'corridor-poor-law-unions-and-workhouses',
   'corridor-friendly-societies-unions-whitley-council',
   // Potteries, local landmarks, pubs, chapels & neighbourhood life
   'eastwood-emma-bridgewater-pottery',
@@ -50,7 +49,6 @@ const EDITORIAL_STORY_PRIORITY: readonly string[] = [
   'turnpike-road-and-buses',
   'canal-milemarker-winding-hole',
   'statutory-heritage-caldon-and-abbey',
-  'milton-canal-wharves-and-station',
   'hazelhurst-aqueduct-and-upper-caldon',
   'corridor-post-office-savings-building-societies',
 ];

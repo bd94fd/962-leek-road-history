@@ -2696,7 +2696,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   },
   {
     id: 'birches-head-st-matthew-corridor',
-    title: "Birches Head & St Matthew's Parish Corridor",
+    title: 'Birches Head & St Matthew’s Parish Corridor',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1820–1980 / 2013–2020',

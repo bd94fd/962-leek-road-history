@@ -279,7 +279,6 @@ export const CHATTERBOX_PROVENANCE_TAGS = {
 // pinned to their exact current revision in src/data/audioManifest.json. Any re-voiced track with a
 // bumped or missing revision must carry a verified CHATTERBOX_PROVENANCE_TAGS ID3v2 tag.
 export const GRANDFATHERED_PROVENANCE_TRACKS = new Map([
-  ['story:milton-canal-wharves-and-station', { maxRevision: 2 }],
   ['story:botteslow-eastwood-industrial-corridor', { maxRevision: 2 }],
   ['story:hanley-park-and-joiners-square', { maxRevision: 2 }],
   ['story:deep-pit-sneyd-and-mossfield-disasters', { maxRevision: 2 }],

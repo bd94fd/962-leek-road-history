@@ -114,7 +114,7 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
       ...ENRICHED_LOCAL_STORIES.map((story) => `story:${story.id}`),
       ...GUIDED_TOURS.flatMap((tour) => tour.stops.map((stop) => `guided:${tour.id}:${stop.id}`)),
     ];
-    expect(expectedTrackKeys).toHaveLength(60);
+    expect(expectedTrackKeys).toHaveLength(57);
 
     const tracks = audioManifest.tracks as Record<
       string,
@@ -155,7 +155,7 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
       }
     }
 
-    expect(mp3Count).toBe(120);
+    expect(mp3Count).toBe(114);
     // Temporary preview directory has been cleanly removed
     expect(fs.existsSync(path.join(publicDir, 'audio', 'preview'))).toBe(false);
   });
@@ -234,7 +234,6 @@ describe('Offline CI Audio QA Gates — Provenance, Revisions, Pauses & Speech H
     'story:hardmans-tar-works-milton-works',
     'story:bentilee-ubberley-postwar-renewal',
     'story:hanley-etruria-gasworks-and-junction',
-    'story:corridor-poor-law-unions-and-workhouses',
     'story:corridor-nonconformist-chapels',
     'story:corridor-home-front-civil-defence',
     'story:corridor-post-office-savings-building-societies',
