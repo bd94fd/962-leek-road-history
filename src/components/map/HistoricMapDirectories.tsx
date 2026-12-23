@@ -30,6 +30,7 @@ import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
 import type { ComparisonMode } from '../../utils/splitClip';
 import {
+  formatPlainDistance,
   type GeoPoint,
   getWalkingDistanceFromHome,
   getWalkingDistanceFromOrigin,
@@ -319,7 +320,11 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                           className="w-3 h-3 shrink-0 text-potteries-brick"
                           aria-hidden="true"
                         />
-                        <span>{userLocation ? `${walk.label} from you` : walk.shortLabel}</span>
+                        <span>
+                          {userLocation
+                            ? `${formatPlainDistance(walk.meters)} from you`
+                            : formatPlainDistance(walk.meters)}
+                        </span>
                       </span>
                       <span className="text-xs text-ink-secondary font-medium tabular-nums">
                         {landmark.era}

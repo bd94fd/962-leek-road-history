@@ -310,6 +310,13 @@
     min-width: 24px;
     padding: 0 4px;
   }
+
+  .leaflet-container.leaflet-container .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+  }
 }
 
 /* Hide desktop keyboard-only hints on coarse-pointer touch devices */

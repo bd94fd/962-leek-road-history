@@ -58,6 +58,7 @@ interface UsePrimaryMapSetupOptions {
   userLocationLayerRef: RefObject<L.LayerGroup | null>;
   coordinatePinLayerRef: RefObject<L.LayerGroup | null>;
   markersLayerRef: RefObject<L.LayerGroup | null>;
+  spotlightLayerRef: RefObject<L.LayerGroup | null>;
   markerByIdRef: RefObject<Map<string, PrimaryLandmarkMarkerEntry>>;
   clusterMarkerByIdRef: RefObject<Map<string, PrimaryClusterMarkerEntry>>;
   prevSpiderfyKeyRef: RefObject<string>;
@@ -122,6 +123,7 @@ export function usePrimaryMapSetup({
   userLocationLayerRef,
   coordinatePinLayerRef,
   markersLayerRef,
+  spotlightLayerRef,
   markerByIdRef,
   clusterMarkerByIdRef,
   prevSpiderfyKeyRef,
@@ -172,6 +174,7 @@ export function usePrimaryMapSetup({
     userLocationLayerRef.current = L.layerGroup().addTo(map);
     coordinatePinLayerRef.current = L.layerGroup().addTo(map);
     markersLayerRef.current = L.layerGroup().addTo(map);
+    spotlightLayerRef.current = L.layerGroup().addTo(map);
     L.control?.scale?.({ metric: true, imperial: true, position: 'bottomleft' })?.addTo(map);
 
     let pendingPointerCoords: { lat: number; lon: number } | null = null;
@@ -252,6 +255,7 @@ export function usePrimaryMapSetup({
       userLocationLayerRef.current = null;
       coordinatePinLayerRef.current = null;
       markersLayerRef.current = null;
+      spotlightLayerRef.current = null;
       markerByIdRef.current.clear();
       clusterMarkerByIdRef.current.clear();
       prevSpiderfyKeyRef.current = '';
@@ -282,6 +286,7 @@ export function usePrimaryMapSetup({
     userLocationLayerRef,
     coordinatePinLayerRef,
     markersLayerRef,
+    spotlightLayerRef,
     markerByIdRef,
     clusterMarkerByIdRef,
     prevSpiderfyKeyRef,

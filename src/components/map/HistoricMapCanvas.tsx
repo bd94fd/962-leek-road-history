@@ -1,6 +1,7 @@
 import { LocateFixed, TriangleExclamationPoint } from 'lucide-react';
 import { memo, type RefObject } from 'react';
 import { type GuidedTourStop, MAP_LANDMARKS } from '../../data/mapData';
+import type { HistoricOverlayId } from '../../data/mapRegistry';
 import { prefersReducedMotion } from '../../utils/motion';
 import type { ParsedCoordinateQuery } from '../../utils/osgb';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
@@ -46,6 +47,14 @@ interface HistoricMapCanvasProps {
   tileMode?: 'live' | 'local';
   setTileMode?: (mode: 'live' | 'local') => void;
   onClearTileErrors?: () => void;
+  visibleLandmarkCount?: number;
+  offlineBoundsNotice?: {
+    landmarkTitle: string;
+    activeLayerLabel: string;
+    fallbackLayerId?: HistoricOverlayId;
+    fallbackLayerLabel?: string;
+  } | null;
+  onSelectOfflineFallbackLayer?: (layerId: HistoricOverlayId) => void;
   includePrivate962?: boolean;
 }
 
@@ -85,6 +94,9 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   tileMode = 'live',
   setTileMode,
   onClearTileErrors,
+  visibleLandmarkCount = MAP_LANDMARKS.length,
+  offlineBoundsNotice = null,
+  onSelectOfflineFallbackLayer,
   includePrivate962 = false,
 }: HistoricMapCanvasProps) {
   const legendItems = includePrivate962 ? MAP_LEGEND_ITEMS : PUBLIC_MAP_LEGEND_ITEMS;
@@ -207,7 +219,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   </p>
                   <p className="mt-0.5 leading-snug text-ink-secondary">
                     Affected layer(s): {tileErrorLabels.join(', ')}. Calibrated local archival
-                    plates and all {MAP_LANDMARKS.length} corridor landmarks remain available
+                    plates and all {visibleLandmarkCount} corridor landmarks remain available
                     offline.
                   </p>
                 </div>
@@ -232,6 +244,43 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   </button>
                 )}
               </div>
+            </div>
+          </div>
+        )}
+
+        {offlineBoundsNotice && (
+          <div className="absolute bottom-3 left-3 right-3 z-[419] pointer-events-none flex justify-center">
+            <div
+              role="status"
+              aria-live="polite"
+              data-testid="offline-bounds-notice"
+              className="pointer-events-auto w-full max-w-xl flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-card-surface/95 backdrop-blur-xs border border-control-border shadow-floating text-xs text-ink-primary"
+            >
+              <div className="min-w-0">
+                <p className="font-semibold leading-snug">
+                  Offline scan coverage notice for {offlineBoundsNotice.landmarkTitle}
+                </p>
+                <p className="mt-0.5 leading-snug text-ink-secondary">
+                  This outer-corridor site sits outside the local offline plate bounds for{' '}
+                  {offlineBoundsNotice.activeLayerLabel}.
+                  {offlineBoundsNotice.fallbackLayerLabel
+                    ? ` Switch to ${offlineBoundsNotice.fallbackLayerLabel} for offline coverage.`
+                    : ' Reconnect to live online tiles to view full historic OS coverage here.'}
+                </p>
+              </div>
+              {offlineBoundsNotice.fallbackLayerId && onSelectOfflineFallbackLayer && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSelectOfflineFallbackLayer(
+                      offlineBoundsNotice.fallbackLayerId as HistoricOverlayId
+                    )
+                  }
+                  className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer shrink-0"
+                >
+                  Use {offlineBoundsNotice.fallbackLayerLabel}
+                </button>
+              )}
             </div>
           </div>
         )}

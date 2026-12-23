@@ -128,6 +128,24 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     expect(isExcludedHomonym('Mossfield, Bucknall')).toBe(false);
     expect(isExcludedHomonym('Blakelow Farm, Abbey Hulton')).toBe(false);
 
+    // Out-of-county aerial & Past Track homonym exclusions (Hartshill Warwickshire, Old/New Basford, Hednesford)
+    expect(isExcludedHomonym('Hartshill, Warwickshire')).toBe(true);
+    expect(isExcludedHomonym('The Hartshill Quarries, Nuneaton')).toBe(true);
+    expect(isExcludedHomonym("Jee's Granite and Brick Company")).toBe(true);
+    expect(isExcludedHomonym('Old Basford, Nottingham')).toBe(true);
+    expect(isExcludedHomonym('New Basford, Nottinghamshire')).toBe(true);
+    expect(isExcludedHomonym("Shipstone's Mineral Waters")).toBe(true);
+    expect(isExcludedHomonym('The Star Brewery, New Basford')).toBe(true);
+    expect(isExcludedHomonym('The Vedonis Knitwear Works')).toBe(true);
+    expect(isExcludedHomonym('Stevens & Pedley Hosiery Works')).toBe(true);
+    expect(isExcludedHomonym('Bethesda Sunday School, Hednesford')).toBe(true);
+    expect(isExcludedHomonym('Museum of Cannock Chase')).toBe(true);
+
+    // Valid Staffordshire Hartshill & Basford strings must pass
+    expect(isExcludedHomonym('Hartshill, Stoke-on-Trent')).toBe(false);
+    expect(isExcludedHomonym('Basford, Newcastle-under-Lyme')).toBe(false);
+    expect(isExcludedHomonym('Basford, Stoke-on-Trent')).toBe(false);
+
     // Expanded corridor homonym patterns (Shropshire, Eastwood, Hanley Worcs, Leek New Road, Congleton & Biddulph, out-of-area Trent Terrace)
     expect(isExcludedHomonym('Bucknall, Shropshire')).toBe(true);
     expect(isExcludedHomonym('Bucknall in Shropshire')).toBe(true);

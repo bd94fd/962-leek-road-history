@@ -506,6 +506,37 @@
     }
   },
   {
+    "file": "commons_1837_osd_347_cheadle.jpg",
+    "caption": "1837 Ordnance Survey Drawing — Cheadle (OSD 347, eastern Bucknall, Bagnall & Caldon Canal corridor by Henry Stevens)",
+    "alt": "Hand-coloured 1837 Ordnance Survey manuscript drawing OSD 347 by Henry Stevens mapping eastern Bucknall, Bagnall, Werrington and the pre-railway Caldon Canal corridor",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library OSD 347",
+    "sourceId": "commons_osd_347_cheadle",
+    "date": "1837",
+    "creator": "Henry Stevens (Draughtsman)",
+    "license": "Open Government Licence v1.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Cheadle_(OSD_347).jpg",
+    "v": {
+      "480": "dab76400",
+      "800": "49555b2c",
+      "1200": "c99f5b17",
+      "1600": "52986d81",
+      "w": 2574,
+      "h": 2800,
+      "p": "p",
+      "f": "6fe74162",
+      "a": {
+        "480": "93e5d081",
+        "800": "4a90e637",
+        "1200": "0cde9468",
+        "1600": "b795d0db",
+        "f": "5579a865"
+      }
+    }
+  },
+  {
     "file": "commons_1883_1894_os_six_inch_staffs_012_sw.jpg",
     "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)",
     "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 012-SW detailing Hanley, Bucknall, collieries and the Biddulph Valley railway line",
@@ -4677,6 +4708,58 @@
     }
   },
   {
+    "file": "pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg",
+    "caption": "1849 — Stoke upon Trent, Staffordshire: Botteslow, Fenton Vivian and Fenton Culvert township tithe map (Past Track 42602)",
+    "alt": "1849 Tithe Map of Botteslow in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42602).",
+    "category": "Maps & Aerials",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 42602",
+    "sourceId": "pasttrack_42602",
+    "date": "1849",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=42602",
+    "v": {
+      "480": "d423d17c",
+      "800": "9248a60e",
+      "w": 1200,
+      "h": 711,
+      "p": "p",
+      "f": "12859847",
+      "a": {
+        "480": "66614f98",
+        "800": "0f16af78",
+        "f": "b094cbca"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg",
+    "caption": "1845 — Stoke upon Trent, Staffordshire: Bucknall and Bagnall township tithe map (Past Track 42601)",
+    "alt": "1845 Tithe Map of Bucknall in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42601).",
+    "category": "Maps & Aerials",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 42601",
+    "sourceId": "pasttrack_42601",
+    "date": "1845",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=42601",
+    "v": {
+      "480": "daef78de",
+      "800": "5dd9abba",
+      "w": 813,
+      "h": 1200,
+      "p": "p",
+      "f": "127796db",
+      "a": {
+        "480": "d1db4589",
+        "800": "2ac16978",
+        "f": "7dc6929a"
+      }
+    }
+  },
+  {
     "file": "potteries_1880_os_hanley_bucknall_colliery.png",
     "caption": "1880 OS XII.14 extract: Hanley & Bucknall Colliery and Fellbrook",
     "alt": "Monochrome 1880 Ordnance Survey 25-inch map extract showing Hanley and Bucknall Colliery shafts, mineral sidings and Fellbrook before Trent Terrace was constructed",
@@ -4699,6 +4782,32 @@
         "480": "b14d9715",
         "800": "3b5392d5",
         "f": "7c6c4c88"
+      }
+    }
+  },
+  {
+    "file": "potteries_1890_os_milton_overview.jpg",
+    "caption": "1890 Ordnance Survey map extract of Milton showing the village, Caldon Canal, and surrounding farmland",
+    "alt": "1890 Ordnance Survey map extract depicting Milton village, Foxley, the Caldon Canal, and surrounding fields north-east of Abbey Hulton",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / ThePotteries.org",
+    "archiveRef": "ThePotteries.org District 005 (1890 OS Map of Milton)",
+    "sourceId": "potteries_milton_district_005",
+    "date": "1890",
+    "creator": "Ordnance Survey",
+    "license": "Public domain",
+    "sourceUrl": "https://www.thepotteries.org/districts/005.htm",
+    "v": {
+      "480": "b8773a28",
+      "800": "40e25db8",
+      "w": 945,
+      "h": 798,
+      "p": "p",
+      "f": "7b67099c",
+      "a": {
+        "480": "090e0093",
+        "800": "a1e42d90",
+        "f": "59f2d606"
       }
     }
   },
@@ -4871,6 +4980,32 @@
       "a": {
         "480": "4cb54900",
         "f": "860af575"
+      }
+    }
+  },
+  {
+    "file": "potteries_districts_abbey_hulton_map_ng_1967_2.jpg",
+    "caption": "1967 Ordnance Survey National Grid map extract — Abbey Road, Abbey Hulton",
+    "alt": "Archival local-history map or plan of Map NG 1967 2 from ThePotteries.org documenting the Bucknall, Abbey Hulton and Hanley corridor",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org districts/abbey_hulton/Map_NG_1967_2.jpg",
+    "sourceId": "potteries_districts_abbey_hulton_map_ng_1967_2",
+    "creator": "ThePotteries.org / Steven Birks",
+    "date": "1967",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/streets/abbey_hulton/Abbey_Road.htm#ng-1967",
+    "v": {
+      "480": "9d30f4c8",
+      "800": "2a5cd123",
+      "w": 1102,
+      "h": 1113,
+      "p": "p",
+      "f": "960ae89a",
+      "a": {
+        "480": "4f288137",
+        "800": "5d804155",
+        "f": "ed3f5efe"
       }
     }
   },

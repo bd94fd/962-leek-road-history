@@ -8,11 +8,11 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 
 describe('Phase 5A research bundles (Notion Syncs #39–47 & Quarantined Lead Promotions)', () => {
-  it('maintains live count parity for SOURCES_COUNT (4402), GALLERY_COUNT (2434), and TIMELINE (163)', () => {
+  it('maintains live count parity for SOURCES_COUNT (4374), GALLERY_COUNT (2406), and TIMELINE (163)', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(4402);
+    expect(SOURCES_COUNT).toBe(4374);
     expect(imageManifest.length).toBe(GALLERY_COUNT);
-    expect(GALLERY_COUNT).toBe(2434);
+    expect(GALLERY_COUNT).toBe(2406);
     expect(TIMELINE.length).toBe(163);
   });
 

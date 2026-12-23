@@ -555,6 +555,19 @@ describe('Hugging Face open dataset export (offline)', () => {
     expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield Colliery, Longton')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Mossfield, Bucknall')).toBe(false);
     expect(EXCLUDED_HOMONYM_REGEX.test('Blakelow Farm')).toBe(false);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Hartshill, Warwickshire')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Hartshill Quarries, Nuneaton')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test("Jee's Granite")).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Old Basford')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('New Basford')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test("Shipstone's")).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Star Brewery')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Vedonis')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Stevens & Pedley')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Hednesford')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Cannock Chase')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Hartshill, Stoke-on-Trent')).toBe(false);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Basford, Newcastle-under-Lyme')).toBe(false);
   });
 
   it('keeps publish-hf-dataset.yml delegated to verify:hf-dataset with 14-day artifact retention', () => {

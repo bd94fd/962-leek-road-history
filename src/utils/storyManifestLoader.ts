@@ -54,6 +54,15 @@ function hydrateManifestJson(raw: RawStoryManifestJson): StoryManifestPayload {
   };
   const enrichedStory: EnrichedLocalStory = {
     ...raw.story,
+    ...((raw.story.preferredHistoricLayerId ?? summary?.preferredHistoricLayerId)
+      ? {
+          preferredHistoricLayerId:
+            raw.story.preferredHistoricLayerId ?? summary?.preferredHistoricLayerId,
+        }
+      : {}),
+    ...(typeof (raw.story.focalMapYear ?? summary?.focalMapYear) === 'number'
+      ? { focalMapYear: raw.story.focalMapYear ?? summary?.focalMapYear }
+      : {}),
     landmark: landmarkStub,
     walk:
       summary?.walk ??

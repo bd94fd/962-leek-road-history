@@ -25,7 +25,9 @@ import {
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
   GUIDED_TOURS,
+  HISTORIC_OVERLAYS,
   type HistoricAerialView,
+  LOCAL_MAP_PLATES,
   type LocalMapPlate,
   MAP_LANDMARKS,
   type MapComparisonLayerId,
@@ -33,7 +35,7 @@ import {
   type StatutoryHeritageRecord,
 } from '../data/mapData';
 import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
-import type { CanonicalWmsId } from '../data/mapRegistry';
+import type { CanonicalWmsId, HistoricOverlayId } from '../data/mapRegistry';
 import { getStoryMapSpotlightContext } from '../data/storyNarrativePolish';
 import type { GalleryItem } from '../data/types';
 import type { WalkthroughId } from '../data/walkthroughsIndex';
@@ -66,7 +68,7 @@ import {
   type SpyglassLensCoords,
   setHistoricLayerOpacity,
 } from '../utils/splitClip';
-import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
+import { getStoryMapLayerById, selectHistoricLayerForStory } from '../utils/storyMapLayer';
 import {
   computeBearingDegrees,
   formatCardinalDirection,
@@ -98,7 +100,6 @@ import {
   LANDMARK_WALK_BY_ID,
   type MeasureMode,
   matchesPinFilter,
-  PIN_FILTER_COUNTS,
   type PinFilter,
   setMapView,
   syncMarkerA11y,
@@ -437,6 +438,7 @@ function HistoricMapTab({
   const userLocationLayerRef = useRef<L.LayerGroup | null>(null);
   const coordinatePinLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const spotlightLayerRef = useRef<L.LayerGroup | null>(null);
   const rightMapContainerRef = useRef<HTMLDivElement | null>(null);
   const rightMapInstanceRef = useRef<L.Map | null>(null);
   const rightBaseTileRef = useRef<HistoricOverlayInstance | null>(null);
@@ -579,13 +581,20 @@ function HistoricMapTab({
         cleared.push('research pack');
       }
       setPinFilter(filter);
-      const count = PIN_FILTER_COUNTS[filter];
+      const count = filters.pinFilterCounts[filter];
       const baseMsg = label
         ? `Map filter: ${label}.`
         : `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`;
       setLiveStatus(cleared.length > 0 ? `${baseMsg} Cleared ${cleared.join(' and ')}.` : baseMsg);
     },
-    [selectedTrailId, onSelectTrail, tourActive, plottedPackLandmarkIds, onClearPlottedPack]
+    [
+      selectedTrailId,
+      onSelectTrail,
+      tourActive,
+      plottedPackLandmarkIds,
+      onClearPlottedPack,
+      filters.pinFilterCounts,
+    ]
   );
 
   const prepareForGuidedTour = useCallback(() => {
@@ -1135,6 +1144,7 @@ function HistoricMapTab({
     userLocationLayerRef,
     coordinatePinLayerRef,
     markersLayerRef,
+    spotlightLayerRef,
     markerByIdRef,
     clusterMarkerByIdRef,
     prevSpiderfyKeyRef,
@@ -1241,10 +1251,10 @@ function HistoricMapTab({
         );
       } else {
         setTrailStopIndex(0);
-        setLiveStatus(`Showing all ${MAP_LANDMARKS.length} map stops.`);
+        setLiveStatus(`Showing all ${filters.visibleMapLandmarks.length} map stops.`);
       }
     },
-    [onSelectTrail, updateRovingMarkerId]
+    [onSelectTrail, updateRovingMarkerId, filters.visibleMapLandmarks.length]
   );
 
   const isReferenceRecordFocused = Boolean(
@@ -1398,7 +1408,18 @@ function HistoricMapTab({
     if (!focusedStoryId || !spotlightKey || dismissedSpotlightKey === spotlightKey) return null;
     const matchedStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === focusedStoryId);
     if (!matchedStory) return null;
-    const layer = selectHistoricLayerForStory(matchedStory);
+    const fallbackOverlayMeta = HISTORIC_OVERLAYS.find((o) => o.id === historicLayerId);
+    const activeLayer =
+      historicLayerId !== 'osm' && historicLayerId !== 'esri-aerial'
+        ? getStoryMapLayerById(historicLayerId, fallbackOverlayMeta)
+        : null;
+    const layer =
+      activeLayer ??
+      selectHistoricLayerForStory({
+        ...matchedStory,
+        lat: matchedStory.landmark?.lat,
+        lon: matchedStory.landmark?.lon,
+      });
     const context = getStoryMapSpotlightContext(matchedStory, layer);
     return {
       story: matchedStory,
@@ -1406,7 +1427,43 @@ function HistoricMapTab({
       eraWhy: context.eraWhy,
       whereToLook: context.whereToLook,
     };
-  }, [focusedStoryId, spotlightKey, dismissedSpotlightKey]);
+  }, [focusedStoryId, spotlightKey, dismissedSpotlightKey, historicLayerId]);
+
+  const offlineBoundsNotice = useMemo(() => {
+    if (tileMode !== 'local' && isOnline) return null;
+    if (historicLayerId === 'osm' || historicLayerId === 'esri-aerial') return null;
+    const activePlate = LOCAL_MAP_PLATES[historicLayerId];
+    if (!activePlate) return null;
+    const targetLandmark = activeStorySpotlight?.story.landmark ?? filters.selectedLandmark;
+    if (!targetLandmark) return null;
+    const [[south, west], [north, east]] = activePlate.bounds;
+    const isInside =
+      targetLandmark.lat >= south &&
+      targetLandmark.lat <= north &&
+      targetLandmark.lon >= west &&
+      targetLandmark.lon <= east;
+    if (isInside) return null;
+
+    const coveringOverlay = HISTORIC_OVERLAYS.find((overlay) => {
+      if (overlay.id === historicLayerId) return false;
+      const plate = LOCAL_MAP_PLATES[overlay.id];
+      if (!plate) return false;
+      const [[s, w], [n, e]] = plate.bounds;
+      return (
+        targetLandmark.lat >= s &&
+        targetLandmark.lat <= n &&
+        targetLandmark.lon >= w &&
+        targetLandmark.lon <= e
+      );
+    });
+    const activeOverlayMeta = HISTORIC_OVERLAYS.find((o) => o.id === historicLayerId);
+    return {
+      landmarkTitle: targetLandmark.shortTitle,
+      activeLayerLabel: activeOverlayMeta?.shortLabel ?? activePlate.label,
+      fallbackLayerId: coveringOverlay?.id as HistoricOverlayId | undefined,
+      fallbackLayerLabel: coveringOverlay?.shortLabel,
+    };
+  }, [tileMode, isOnline, historicLayerId, activeStorySpotlight, filters.selectedLandmark]);
 
   const handleRecenterStorySpotlight = useCallback(() => {
     if (!activeStorySpotlight) return;
@@ -1429,17 +1486,17 @@ function HistoricMapTab({
     }
   }, [spotlightKey]);
 
+  const spotlightStoryLandmark = activeStorySpotlight?.story.landmark;
   useEffect(() => {
-    if (!isActive || !activeStorySpotlight) return;
-    const lm = activeStorySpotlight.story.landmark;
-    setSelectedId(lm.id);
-    updateRovingMarkerId(lm.id);
+    if (!isActive || !spotlightKey || !spotlightStoryLandmark) return;
+    setSelectedId(spotlightStoryLandmark.id);
+    updateRovingMarkerId(spotlightStoryLandmark.id);
     const map = mapInstanceRef.current;
     if (map) {
       const targetZoom = Math.max(16, mapZoomRef.current || 16);
-      setMapView(map, lm.lat, lm.lon, targetZoom);
+      setMapView(map, spotlightStoryLandmark.lat, spotlightStoryLandmark.lon, targetZoom);
     }
-  }, [isActive, activeStorySpotlight, updateRovingMarkerId]);
+  }, [isActive, spotlightKey, spotlightStoryLandmark, updateRovingMarkerId]);
 
   usePrimaryMapOverlays({
     isPrinting,
@@ -1452,6 +1509,7 @@ function HistoricMapTab({
     outlineLayerRef,
     markersLayerRef,
     spiderfyLayerRef,
+    spotlightLayerRef,
     wmsLayersRef,
     boreholeMarkersByIdRef,
     statutoryHeritageMarkersByIdRef,
@@ -2027,6 +2085,12 @@ function HistoricMapTab({
           tileMode={tileMode}
           setTileMode={setTileMode}
           onClearTileErrors={handleClearTileErrors}
+          visibleLandmarkCount={filters.visibleMapLandmarks.length}
+          offlineBoundsNotice={offlineBoundsNotice}
+          onSelectOfflineFallbackLayer={(layerId) => {
+            setHistoricLayerId(layerId);
+            setLiveStatus(`Switched offline map layer to ${layerId}.`);
+          }}
           includePrivate962={includePrivate962}
         />
 

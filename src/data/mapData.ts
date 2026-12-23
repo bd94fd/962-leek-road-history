@@ -491,8 +491,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1899 OS Map Extract — Ash Hall & Werrington Road, Bucknall',
     imageFile: 'thepotteries_maps_1899_ash_p1.jpg',
     bounds: [
-      [53.0195, -2.133258],
-      [53.0275, -2.123742],
+      [53.0195, -2.113458],
+      [53.0275, -2.103942],
     ],
   },
   'ash-hall-os-1937': {
@@ -500,8 +500,53 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1937 OS Map Extract — Ash Hall & Werrington Road, Bucknall',
     imageFile: 'thepotteries_maps_1937_ash_p1.jpg',
     bounds: [
-      [53.0203, -2.136088],
-      [53.0267, -2.120912],
+      [53.0203, -2.116288],
+      [53.0267, -2.101112],
+    ],
+  },
+  'bl-osd-347-cheadle-1837': {
+    layerId: 'bl-osd-347-cheadle-1837',
+    label: '1837 British Library Ordnance Survey Drawing OSD 347 — Cheadle & Eastern Bucknall',
+    imageFile: 'commons_1837_osd_347_cheadle.jpg',
+    bounds: [
+      [52.9825, -2.139968],
+      [53.0675, -2.010032],
+    ],
+  },
+  'tithe-bucknall-bagnall-1845': {
+    layerId: 'tithe-bucknall-bagnall-1845',
+    label: '1845 Bucknall & Bagnall Tithe Map (Staffordshire Past Track 42601)',
+    imageFile: 'pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg',
+    bounds: [
+      [53.0185, -2.155019],
+      [53.0425, -2.127981],
+    ],
+  },
+  'tithe-botteslow-1849': {
+    layerId: 'tithe-botteslow-1849',
+    label: '1849 Botteslow Tithe Map (Staffordshire Past Track 42602)',
+    imageFile: 'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
+    bounds: [
+      [53.016, -2.169932],
+      [53.027, -2.139068],
+    ],
+  },
+  'os-milton-caldon-1890': {
+    layerId: 'os-milton-caldon-1890',
+    label: '1890 OS Map Overview — Milton & Caldon Canal',
+    imageFile: 'potteries_1890_os_milton_overview.jpg',
+    bounds: [
+      [53.0395, -2.154259],
+      [53.0555, -2.122741],
+    ],
+  },
+  'os-natgrid-abbey-hulton-1967': {
+    layerId: 'os-natgrid-abbey-hulton-1967',
+    label: '1967 OS National Grid Map — Abbey Hulton',
+    imageFile: 'potteries_districts_abbey_hulton_map_ng_1967_2.jpg',
+    bounds: [
+      [53.0285, -2.15032],
+      [53.0465, -2.12068],
     ],
   },
   'hanley-park-plans-1897': {
@@ -912,6 +957,66 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       'Park Plans: <a href="https://www.flickr.com/photos/futurilla/29333544505/" target="_blank" rel="noopener noreferrer">Archival Hanley Park Plans<span class="sr-only"> (opens in new tab)</span></a> (c.1897–1900)',
     maxZoom: 19,
     maxNativeZoom: 18,
+  },
+  {
+    id: 'bl-osd-347-cheadle-1837',
+    label: '1837 BL Ordnance Survey Drawing OSD 347 (Cheadle & Eastern Bucknall)',
+    shortLabel: '1837 OS Drawing (Cheadle)',
+    era: '1837',
+    description:
+      '1837 British Library Ordnance Survey manuscript drawing (OSD 347, Cheadle) extending immediately east of the 1836 Stoke-on-Trent survey across Bucknall, Abbey Hulton, Ash Hall, and Werrington.',
+    attribution:
+      'Survey Drawing: <a href="https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_Cheadle_(OSD_347).jpg" target="_blank" rel="noopener noreferrer">British Library / Wikimedia Commons<span class="sr-only"> (opens in new tab)</span></a> (OSD 347, 1837)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'tithe-bucknall-bagnall-1845',
+    label: '1845 Bucknall & Bagnall Tithe Map (Past Track 42601)',
+    shortLabel: '1845 Bucknall Tithe',
+    era: '1845',
+    description:
+      '1845 tithe commutation map of Bucknall and Bagnall showing pre-terrace field enclosures, farmsteads, and the Leek Road turnpike corridor.',
+    attribution:
+      'Tithe Map: <a href="https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=42601" target="_blank" rel="noopener noreferrer">Staffordshire Past Track<span class="sr-only"> (opens in new tab)</span></a> (42601, 1845)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'tithe-botteslow-1849',
+    label: '1849 Botteslow Tithe Map (Past Track 42602)',
+    shortLabel: '1849 Botteslow Tithe',
+    era: '1849',
+    description:
+      '1849 Botteslow township tithe map detailing the River Trent meadows, Caldon Canal reach, and lower Leek Road plots prior to Victorian housing expansion.',
+    attribution:
+      'Tithe Map: <a href="https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=42602" target="_blank" rel="noopener noreferrer">Staffordshire Past Track<span class="sr-only"> (opens in new tab)</span></a> (42602, 1849)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'os-milton-caldon-1890',
+    label: '1890 OS Map Overview — Milton & Caldon Canal',
+    shortLabel: '1890 Milton OS',
+    era: '1890',
+    description:
+      '1890 Ordnance Survey map extract covering Milton village, Foxley, the Caldon Canal wharf, and the Biddulph Valley railway junction.',
+    attribution:
+      'Map Extract: <a href="https://www.thepotteries.org/" target="_blank" rel="noopener noreferrer">Ordnance Survey / ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1890)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'os-natgrid-abbey-hulton-1967',
+    label: '1967 OS National Grid Map — Abbey Hulton',
+    shortLabel: '1967 Abbey Hulton NG',
+    era: '1967',
+    description:
+      '1967 Ordnance Survey National Grid plan showing the post-war Abbey Hulton estate, Leek Road, and Hulton Abbey site after interwar municipal expansion.',
+    attribution:
+      'Map Extract: <a href="https://www.thepotteries.org/" target="_blank" rel="noopener noreferrer">Ordnance Survey / ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1967)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
   },
 ];
 
@@ -2788,6 +2893,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_6868601',
     ],
   },
+  // Explicit Caldon Canal corridor exception (documented in src/data/homonymExclusions.json#corridorExceptions):
+  // Stockton Brook remains excluded as a residential/Leek New Road address homonym, while this Grade II listed
+  // upper Caldon Canal lock ensemble (NHLE 1374601) is retained as statutory canal-corridor context.
   {
     id: 'stockton-brook-top-lock-group',
     title: 'Stockton Brook Top Lock Group & Caldon Canal Flight (Grade II)',
@@ -5492,6 +5600,11 @@ const NLS_LAYER_CODE: Record<MapComparisonLayerId, string> = {
   'hanley-park-plans-1897': '168',
   'bl-osd-346-stoke-1836': '1',
   'ivy-house-bucknall-1848': '6',
+  'bl-osd-347-cheadle-1837': '1',
+  'tithe-bucknall-bagnall-1845': '6',
+  'tithe-botteslow-1849': '6',
+  'os-milton-caldon-1890': '6',
+  'os-natgrid-abbey-hulton-1967': '193',
   osm: 'OSM',
   'esri-aerial': 'ESRIWorld',
 };
