@@ -814,7 +814,7 @@ describe('vite.config.ts filtered public copy', () => {
       path.join(assetsDir, 'leakedSources-444.js'),
       'export const s="Charges 1607 4040 0001 / 1514 1196 0001 / SF419010";'
     );
-    // HistoricMapTab with landmarkIndex- exclusion passing, plus oversized payload exceeding 500 KiB gzipped
+    // HistoricMapTab with landmarkIndex- exclusion passing, plus oversized payload exceeding 525 KiB gzipped
     fs.writeFileSync(
       path.join(assetsDir, 'HistoricMapTab-abc123.js'),
       'import{x}from"./landmarkIndex-555.js";import{y}from"./hugeMap-666.js";console.log(x,y);'
@@ -823,7 +823,7 @@ describe('vite.config.ts filtered public copy', () => {
       path.join(assetsDir, 'landmarkIndex-555.js'),
       'export const x="property_940_leek_road_floorplan.jpg";'
     );
-    // Incompressible pseudo-random payload > 512 KiB gzipped
+    // Incompressible pseudo-random payload > 525 KiB gzipped
     const bigBuf = Buffer.alloc(700 * 1024);
     let seed = 123456789;
     for (let i = 0; i < bigBuf.length; i += 1) {
@@ -853,7 +853,7 @@ describe('vite.config.ts filtered public copy', () => {
     ).toBe(true);
     expect(
       result.errors.some(
-        (e) => e.includes('HistoricMapTab') && e.includes('exceeds the 500 KiB budget')
+        (e) => e.includes('HistoricMapTab') && e.includes('exceeds the 525 KiB budget')
       )
     ).toBe(true);
     // landmarkIndex- is excluded from secondary-only landmark plates check
