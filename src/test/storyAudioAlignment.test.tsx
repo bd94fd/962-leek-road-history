@@ -114,6 +114,38 @@ function overlapRatio(source: Set<string>, target: Set<string>): number {
   return hits / source.size;
 }
 
+const FOUR_DIGIT_YEAR_RE = /\b(1\d{3}|20\d{2})\b/g;
+
+function extractFourDigitYears(text: string): Set<string> {
+  return new Set(text.match(FOUR_DIGIT_YEAR_RE) ?? []);
+}
+
+function findPhantomSpokenYears(scriptText: string, displayedProseText: string): string[] {
+  const proseYears = extractFourDigitYears(displayedProseText);
+  const spokenYears = extractFourDigitYears(scriptText);
+  return [...spokenYears].filter((year) => !proseYears.has(year));
+}
+
+function evaluateStoryAudioAlignment(
+  story: { title: string; paragraphs: string[] },
+  scriptSegments: string[]
+): {
+  forwardOverlap: number;
+  reverseRecall: number;
+  phantomYears: string[];
+} {
+  const storyProseText = [story.title, ...story.paragraphs].join(' ');
+  const storyProseWords = extractContentWords(storyProseText);
+  const fullScriptText = scriptSegments.join(' ');
+  const fullScriptWords = extractContentWords(fullScriptText);
+
+  return {
+    forwardOverlap: overlapRatio(fullScriptWords, storyProseWords),
+    reverseRecall: overlapRatio(storyProseWords, fullScriptWords),
+    phantomYears: findPhantomSpokenYears(fullScriptText, storyProseText),
+  };
+}
+
 afterEach(() => {
   window.localStorage.clear();
   vi.unstubAllGlobals();
@@ -183,14 +215,22 @@ describe('Story-to-audio alignment & playback integrity', () => {
         `Title narration drifted for ${story.id}: "${story.title}" vs "${script.segments[0]}"`
       ).toBeGreaterThanOrEqual(0.6);
 
-      const fullStoryWords = extractContentWords(
-        [story.title, ...story.paragraphs, story.spotToday, story.didYouKnow].join(' ')
+      const { forwardOverlap, reverseRecall, phantomYears } = evaluateStoryAudioAlignment(
+        story,
+        script.segments
       );
-      const fullScriptWords = extractContentWords(script.segments.join(' '));
       expect(
-        overlapRatio(fullScriptWords, fullStoryWords),
-        `Narration script content drifted from story ${story.id}`
+        forwardOverlap,
+        `Narration script content drifted from displayed prose for ${story.id}`
       ).toBeGreaterThanOrEqual(0.7);
+      expect(
+        reverseRecall,
+        `Displayed prose content dropped from narration script for ${story.id} (reverse recall ${reverseRecall.toFixed(3)} < 0.7)`
+      ).toBeGreaterThanOrEqual(0.7);
+      expect(
+        phantomYears,
+        `Phantom spoken 4-digit year(s) not present in displayed prose for ${story.id}: ${phantomYears.join(', ')}`
+      ).toEqual([]);
 
       story.paragraphs.forEach((paragraph, idx) => {
         const paraWords = extractContentWords(paragraph);
@@ -201,6 +241,41 @@ describe('Story-to-audio alignment & playback integrity', () => {
         ).toBeGreaterThanOrEqual(0.25);
       });
     }
+  });
+
+  it('rejects phantom spoken years and reverse-recall drops in regression fixtures', () => {
+    const baseStory = {
+      title: 'Bucknall Bridge and the 1948 Strengthening Contract',
+      paragraphs: [
+        'In July 1948, engineers strengthened the railway bridge at Bucknall and Northwood station.',
+        'Contractors replaced cast-iron girders and timber flooring with steel joists encased in concrete.',
+      ],
+    };
+
+    const cleanResult = evaluateStoryAudioAlignment(baseStory, [
+      'Bucknall Bridge and the 1948 Strengthening Contract.',
+      'In July 1948, engineers strengthened the railway bridge at Bucknall and Northwood station.',
+      'Contractors replaced cast-iron girders and timber flooring with steel joists encased in concrete.',
+    ]);
+    expect(cleanResult.forwardOverlap).toBeGreaterThanOrEqual(0.7);
+    expect(cleanResult.reverseRecall).toBeGreaterThanOrEqual(0.7);
+    expect(cleanResult.phantomYears).toEqual([]);
+
+    // Phantom spoken year not in displayed prose (e.g. hallucinated 1952) must be flagged
+    const phantomYearResult = evaluateStoryAudioAlignment(baseStory, [
+      'Bucknall Bridge and the 1948 Strengthening Contract.',
+      'In July 1952, engineers strengthened the railway bridge at Bucknall and Northwood station.',
+      'Contractors replaced cast-iron girders and timber flooring with steel joists encased in concrete.',
+    ]);
+    expect(phantomYearResult.phantomYears).toEqual(['1952']);
+
+    // Reverse-recall drop (script omits most displayed prose) must fail the >= 0.7 gate
+    const truncatedScriptResult = evaluateStoryAudioAlignment(baseStory, [
+      'Bucknall Bridge.',
+      'In July 1948, engineers strengthened the bridge.',
+      'Work finished soon after.',
+    ]);
+    expect(truncatedScriptResult.reverseRecall).toBeLessThan(0.7);
   });
 
   it('updates audio.src cleanly when switching stories, switching narrator voice, or priming before play', () => {

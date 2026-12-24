@@ -2321,18 +2321,18 @@
       "id": "cat-ia-1948-1956-bridge-sidings",
       "recordType": "archive_slot",
       "repositoryCode": "IA",
-      "archiveReference": "Engineering Vol. 166 p. 59 (1948); Marketing Survey (1948); Official Hand-Book of Stations (1956)",
+      "archiveReference": "Engineering Vol. 166 p. 58 in OCR (16 July 1948); Marketing Survey (1948); Official Hand-Book of Stations (1956)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Engineering Vol. 166 p. 59 (1948), Marketing Survey of the United Kingdom (1948), and British Transport Commission Official Hand-Book of Stations (1956), Internet Archive.",
+      "sourceCitation": "Engineering Vol. 166 p. 58 in OCR (16 July 1948, CONTRACTS notice), Marketing Survey of the United Kingdom (1948), and British Transport Commission Official Hand-Book of Stations (1956), Internet Archive.",
       "sourceUrl": "https://archive.org/details/sim_engineering_july-2-december-31-1948_166/page/59/mode/1up",
       "sourceIds": [
         "ia_engineering_1948_bridge",
         "ia_marketing_survey_1948",
         "ia_handbook_stations_1956"
       ],
-      "transcriptionText": "1948 A.52 Bucknall bridge strengthening works (Fletcher) and confirmed Bucknall Saw Mills private railway sidings at Bucknall & Northwood Station (1948–1956).",
-      "notes": "Primary post-war civil engineering and railway freight siding records."
+      "transcriptionText": "16 July 1948 Engineering CONTRACTS notice recording that Fletcher & Co. (Contractors) Ltd of Mansfield, Nottinghamshire won a contract placed by the London Midland Region of British Railways on behalf of Stoke-on-Trent Corporation to strengthen the superstructure of the A.52 Bucknall Road bridge over the Biddulph Valley railway line at Bucknall and Northwood station by replacing cast-iron longitudinal girders and timber flooring with a slab deck of rolled steel joists encased in concrete; paired with confirmed Bucknall Saw Mills private railway sidings at Bucknall & Northwood Station (1948–1956).",
+      "notes": "Primary post-war civil engineering contracts notice (p. 58 in OCR) and railway freight siding records."
     },
     {
       "id": "cat-gazette-ea-1972-river-trent",

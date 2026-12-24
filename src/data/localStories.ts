@@ -1441,7 +1441,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     tone: 'tragic',
     paragraphs: [
       'As lorries and buses replaced horse carts in the 1930s, the old Georgian turnpike through Bucknall turned into a deadly bottleneck. Narrow bends, tight stone bridges, and new housing estates packed traffic together. In 1938, engineers drew up an urgent plan to widen Leek Road between Stoke and Milton.',
-      'Then the Second World War froze the roadworks, and post-war spending cuts delayed them again. Engineers strengthened the A52 Bucknall Bridge in 1948 to stop heavy trucks cracking its arches, yet the narrow carriageway itself stayed dangerous. Every wet winter evening brought fresh crashes.',
+      'Then the Second World War froze the roadworks, and post-war spending cuts delayed them again. In July 1948, a contracts notice in Engineering recorded work to strengthen the A52 Bucknall Road bridge over the Biddulph Valley railway at Bucknall and Northwood station. Contractors replaced its old cast-iron girders and timber floor with steel joists encased in concrete. Even so, the narrow carriageway and the separate River Trent crossing stayed tight and dangerous. Every wet winter evening brought fresh crashes.',
       'On 22 July 1959, Stoke-on-Trent MP Dr. Barnett Stross finally forced the issue in the House of Commons. Pressing Transport Secretary Richard Nugent for action, Stross demanded to know why the 1938 widening scheme was still stalled. Nugent read out the stark parliamentary toll since 1938: 432 casualties along the stretch.',
       'Fifteen people had died, 74 suffered serious injuries, and 343 were slightly hurt on that single corridor. Even after £40,000 and £10,000 in government grants were discussed, safety fixes arrived piecemeal. In December 1967 and February 1968, the city council banned dangerous right turns from Leek Road into Heath House Lane.',
       'Later widening and modern junctions finally reshaped the A5009 and A52 crossroads at Bucknall. Yet those 432 names in the 1959 Commons debate remain a sobering reminder of how long it took to make an industrial highway safe for ordinary families.',
@@ -1449,7 +1449,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     spotToday:
       'Look across the wide A5009 and A52 junction at Bucknall just south of the River Trent bridge. Imagine that same stream of buses and heavy lorries squeezing through a narrow pre-war turnpike lane.',
     didYouKnow:
-      "In 1948, the journal Engineering published a special structural paper just on the tricky job of strengthening Bucknall's A52 bridge!",
+      'On 16 July 1948, Engineering printed a contracts notice for Mansfield firm Fletcher and Company. British Railways hired them to rebuild the A52 railway bridge deck beside Bucknall and Northwood station.',
     openQuestions: [
       {
         question:

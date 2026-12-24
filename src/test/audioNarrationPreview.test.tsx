@@ -229,30 +229,22 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
 });
 
 describe('Offline CI Audio QA Gates — Provenance, Revisions, Pauses & Speech Hygiene', () => {
-  const REVOICED_STORY_KEYS = [
-    'story:962-leek-road-trent-terrace',
-    'story:hardmans-tar-works-milton-works',
-    'story:bentilee-ubberley-postwar-renewal',
-    'story:hanley-etruria-gasworks-and-junction',
-    'story:corridor-nonconformist-chapels',
-    'story:corridor-home-front-civil-defence',
-    'story:corridor-post-office-savings-building-societies',
-    'story:shelton-bar-ironworks-and-corridor-industry',
-    'story:corridor-policing-courts-and-elections',
-    'story:corridor-friendly-societies-unions-whitley-council',
-  ];
-
-  it('enforces concise spoken-first speech hygiene across all non-grandfathered story scripts', async () => {
+  it('enforces concise spoken-first speech hygiene across all 45 story scripts with zero allowlist', async () => {
     const { GRANDFATHERED_SPEECH_HYGIENE_TRACKS, validateAudioNarrationScriptHygiene } =
       await loadCheckAssets();
+    expect(GRANDFATHERED_SPEECH_HYGIENE_TRACKS.size).toBe(0);
+
     const scripts = audioNarrationScripts.tracks as Record<
       string,
       { slug: string; segments: string[] }
     >;
-    const errors: string[] = [];
+    const storyTrackKeys = ENRICHED_LOCAL_STORIES.map((story) => `story:${story.id}`);
+    expect(storyTrackKeys).toHaveLength(45);
 
-    for (const [trackId, spec] of Object.entries(scripts)) {
-      if (!trackId.startsWith('story:')) continue;
+    const errors: string[] = [];
+    for (const trackId of storyTrackKeys) {
+      const spec = scripts[trackId];
+      expect(spec, `Missing narration script for ${trackId}`).toBeDefined();
       validateAudioNarrationScriptHygiene({
         trackId,
         segments: spec.segments,
@@ -262,18 +254,18 @@ describe('Offline CI Audio QA Gates — Provenance, Revisions, Pauses & Speech H
     }
     expect(errors).toEqual([]);
 
-    // All 11 rewritten stories strictly enforce <= 35 words per sentence with zero allowlist
-    const rewrittenErrors: string[] = [];
-    for (const key of REVOICED_STORY_KEYS) {
+    // All 45 stories strictly enforce <= 35 words per sentence with zero allowlist
+    const strictErrors: string[] = [];
+    for (const trackId of storyTrackKeys) {
       validateAudioNarrationScriptHygiene({
-        trackId: key,
-        segments: scripts[key].segments,
-        addError: (msg: string) => rewrittenErrors.push(msg),
+        trackId,
+        segments: scripts[trackId].segments,
+        addError: (msg: string) => strictErrors.push(msg),
         allowlist: new Set(),
         maxSentenceWords: 35,
       });
     }
-    expect(rewrittenErrors).toEqual([]);
+    expect(strictErrors).toEqual([]);
   });
 
   it('rejects speech-hygiene regressions on new or edited story scripts', async () => {

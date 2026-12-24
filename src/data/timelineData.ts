@@ -2848,7 +2848,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'A.52 Bucknall Bridge Strengthening & Saw Mills Private Sidings',
     detail:
-      'Engineering (Vol. 166, p. 59, 1948; reporting Fletcher’s structural paper) documents post-war strengthening works on the A.52 Bucknall bridge, the 1948 Marketing Survey of the United Kingdom profiles the Stoke-on-Trent commercial district, and the 1956 British Railways Official Handbook of Stations confirms private rail sidings serving Bucknall Saw Mills on the Biddulph Valley line.',
+      'A CONTRACTS notice in Engineering (Vol. 166, 16 July 1948, p. 58 in OCR) records that Fletcher & Co. (Contractors) Ltd of Mansfield, Nottinghamshire won a contract placed by the London Midland Region of British Railways on behalf of Stoke-on-Trent Corporation to strengthen the superstructure of the A.52 Bucknall Road bridge over the Biddulph Valley railway line at Bucknall and Northwood station, replacing cast-iron longitudinal girders and timber flooring with a slab deck of rolled steel joists encased in concrete; the 1948 Marketing Survey of the United Kingdom profiles the Stoke-on-Trent commercial district, and the 1956 British Railways Official Handbook of Stations confirms private rail sidings serving Bucknall Saw Mills on the Biddulph Valley line.',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     sourceIds: [
       'ia_engineering_1948_bridge',

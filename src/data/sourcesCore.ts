@@ -592,10 +592,11 @@ export const CORE_SOURCES = {
   },
   ia_engineering_1948_bridge: {
     id: 'ia_engineering_1948_bridge',
-    label: 'Engineering, Vol. 166 p. 59 (1948 — A.52 Bucknall Bridge Strengthening, Fletcher)',
+    label:
+      'Engineering, Vol. 166 p. 58 in OCR (16 July 1948 — A.52 Bucknall Road Railway Bridge Strengthening Contracts Notice, Fletcher & Co. Ltd)',
     repository: 'Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'Engineering Vol. 166 (Jul–Dec 1948), p. 59',
+    archiveRef: 'Engineering Vol. 166 (16 July 1948), p. 58 in OCR (CONTRACTS notice)',
     url: 'https://archive.org/details/sim_engineering_july-2-december-31-1948_166/page/59/mode/1up',
   },
   ia_marketing_survey_1948: {

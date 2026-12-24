@@ -474,7 +474,7 @@ describe('check-assets Wave 91 guardrails', () => {
       fs.writeFileSync(path.join(publicAudioDir, 'male', 'gf.mp3'), mp3Buf);
       fs.writeFileSync(path.join(publicAudioDir, 'female', 'gf.mp3'), mp3Buf);
 
-      const gfTrackId = 'story:hanley-park-and-joiners-square';
+      const gfTrackId = 'guided:chronological-era:tour-1840-turnpike-tithe';
       const audioManifestPath = path.join(tmpDir, 'audioManifest.json');
 
       // At pinned revision 2, untagged grandfathered track passes provenance check

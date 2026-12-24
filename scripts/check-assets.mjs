@@ -275,14 +275,10 @@ export const CHATTERBOX_PROVENANCE_TAGS = {
   female: 'chatterbox-turbo:v5:midlands-female',
 };
 
-// Fixed baseline of the 17 remaining pre-provenance MP3 tracks (5 stories + 12 legacy guided:* tracks)
-// pinned to their exact current revision in src/data/audioManifest.json. Any re-voiced track with a
-// bumped or missing revision must carry a verified CHATTERBOX_PROVENANCE_TAGS ID3v2 tag.
+// Fixed baseline of the 12 remaining legacy guided:* pre-provenance MP3 tracks pinned to their
+// exact current revision in src/data/audioManifest.json. All 45 story:* tracks and any re-voiced
+// track with a bumped or missing revision must carry a verified CHATTERBOX_PROVENANCE_TAGS ID3v2 tag.
 export const GRANDFATHERED_PROVENANCE_TRACKS = new Map([
-  ['story:botteslow-eastwood-industrial-corridor', { maxRevision: 2 }],
-  ['story:hanley-park-and-joiners-square', { maxRevision: 2 }],
-  ['story:deep-pit-sneyd-and-mossfield-disasters', { maxRevision: 2 }],
-  ['story:hazelhurst-aqueduct-and-upper-caldon', { maxRevision: 2 }],
   ['guided:chronological-era:tour-1840-turnpike-tithe', { maxRevision: 2 }],
   ['guided:chronological-era:tour-1859-railway-colliery', { maxRevision: 2 }],
   ['guided:chronological-era:tour-1900-trent-terrace', { maxRevision: 2 }],
@@ -297,24 +293,9 @@ export const GRANDFATHERED_PROVENANCE_TRACKS = new Map([
   ['guided:industrial-mining-railway:ind-trent-terrace-miners-railmen', { maxRevision: 2 }],
 ]);
 
-// Narrow baseline allowlist for pre-existing untouched PR #156 scripts so their genuine
-// Midlands MP3 recordings remain byte-identical; all 11 re-voiced and any new stories
-// are strictly enforced with zero allowlist.
-export const GRANDFATHERED_SPEECH_HYGIENE_TRACKS = new Set([
-  'story:statutory-heritage-caldon-and-abbey',
-  'story:secret-wwi-gas-depot',
-  'story:coal-miners-under-bucknall',
-  'story:waterwheel-flint-mill',
-  'story:glowing-steel-ivy-house-foundry',
-  'story:hanley-pottery-bucknall-new-road',
-  'story:eastwood-emma-bridgewater-pottery',
-  'story:hanley-park-and-joiners-square',
-  'story:carmountside-and-bucknall-war-memorials',
-  'story:village-school-and-st-marys',
-  'story:bucknall-hospital-and-ash-hall',
-  'story:bagnall-and-corridor-churches',
-  'story:hazelhurst-aqueduct-and-upper-caldon',
-]);
+// Zero-allowlist speech-hygiene enforcement across all 45 story:* tracks.
+// Retained as an empty exported Set so existing callers/tests importing this symbol remain valid.
+export const GRANDFATHERED_SPEECH_HYGIENE_TRACKS = new Set();
 
 export const SPEECH_HYGIENE_DISCLAIMER_RE =
   /\b(remains unproven pending|remains unproven until|Verified city archives|The National Archives preserves|pending offline Valuation Office|archival verification|catalogue reference|London Gazette notices|Hansard debates)\b/i;

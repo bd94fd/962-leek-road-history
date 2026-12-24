@@ -1713,7 +1713,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1813–2009',
     summary:
-      'Bucknall Bridge crossing where Leek Road (formerly the 1813/1840 turnpike and 1900 Potteries tramway Railway No. 4 terminus at Bucknall Bridge, strengthened 1948 per Engineering Vol. 166 p. 59) and the Biddulph Valley line cross the River Trent (realigned 1972; monitored by EA Station 4040 within Flood Alert 033WAF309 and Flood Warning Area 033FWF3TRENT03).',
+      'Bucknall Bridge crossing where Leek Road (formerly the 1813/1840 turnpike and 1900 Potteries tramway Railway No. 4 terminus at Bucknall Bridge; nearby, the A.52 Bucknall Road bridge over the Biddulph Valley railway at Bucknall and Northwood station was strengthened under a 16 July 1948 Engineering Vol. 166 p. 58 contracts notice) and the Biddulph Valley line cross the River Trent (realigned 1972; monitored by EA Station 4040 within Flood Alert 033WAF309 and Flood Warning Area 033FWF3TRENT03).',
     sourceIds: [
       'ea_flood_warning',
       'ea_station_4040',
@@ -4056,7 +4056,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
-      'In the early 1950s (by Nov 1953), Stoke-on-Trent consolidated Trent Terrace and Abbey Road into Leek Road (938–1018). Following the 1948 A.52 Bucknall bridge strengthening (Engineering Vol. 166 p. 59) and 1956 Bucknall Saw Mills private sidings record, passenger trains ended at Bucknall & Northwood Station in 1956 (closing fully in 1962), Bert Bentley photographed the terrace front and rear in October 1964, and Staffs RO conveyances D4452/2/3/1/10–16 (1963–1967) explicitly record "Leek Road (formerly Abbey Road)".',
+      'In the early 1950s (by Nov 1953), Stoke-on-Trent consolidated Trent Terrace and Abbey Road into Leek Road (938–1018). Following the 16 July 1948 contracts notice for strengthening the A.52 Bucknall Road railway bridge over the Biddulph Valley line (Engineering Vol. 166, p. 58 in OCR) and 1956 Bucknall Saw Mills private sidings record, passenger trains ended at Bucknall & Northwood Station in 1956 (closing fully in 1962), Bert Bentley photographed the terrace front and rear in October 1964, and Staffs RO conveyances D4452/2/3/1/10–16 (1963–1967) explicitly record "Leek Road (formerly Abbey Road)".',
     layerNote: 'OS 6-inch (40% opacity) over Aerial Satellite + Terrace Footprint',
     imageFiles: [
       'commons_1962_bucknall_northwood_station.jpg',
