@@ -6102,6 +6102,36 @@
     }
   },
   {
+    "file": "commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg",
+    "caption": "Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) (1883–1894) — Ordnance Survey (Wikimedia Commons)",
+    "alt": "Archival map (1883–1894) from Wikimedia Commons by Ordnance Survey: Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) in Stoke-on-Trent and Staffordshire",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons",
+    "archiveRef": "Commons: File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg",
+    "sourceId": "commons_trackb_001",
+    "creator": "Ordnance Survey",
+    "date": "1883–1894",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg",
+    "v": {
+      "480": "0ef7ff84",
+      "800": "27dcd4c3",
+      "1200": "6e35b6c9",
+      "1600": "dee9bf01",
+      "w": 2800,
+      "h": 1856,
+      "p": "p",
+      "f": "aa6bcb84",
+      "a": {
+        "480": "3ed8515a",
+        "800": "b243b2bc",
+        "1200": "fa2af502",
+        "1600": "0a1f096b",
+        "f": "9ed61d19"
+      }
+    }
+  },
+  {
     "file": "commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg",
     "caption": "1902 Architectural block plan of Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Bucknall (Wellcome V0047600)",
     "alt": "High-resolution 1902 architectural site and ward block plan of the Hanley, Stoke and Fenton Joint Infectious Diseases Hospital at Bucknall showing pavilions and layout",
