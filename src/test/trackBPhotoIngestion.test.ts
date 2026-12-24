@@ -10,9 +10,9 @@ import { STORY_INLINE_PHOTOS } from '../data/storyNarrativePolish';
 
 describe('Track B Wave ingestion (85 verified Flickr, Geograph & Wikimedia Commons photos)', () => {
   it('maintains exact count parity across manifest, Commons catalog, sources, and constants', () => {
-    expect(imageManifest.length).toBe(2775);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(2775);
-    expect(LANDING_GALLERY_COUNT).toBe(2775);
+    expect(imageManifest.length).toBe(2814);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(2814);
+    expect(LANDING_GALLERY_COUNT).toBe(2814);
     expect(commonsSources.length).toBe(518);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
   });

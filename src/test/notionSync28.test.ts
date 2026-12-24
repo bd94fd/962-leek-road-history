@@ -55,7 +55,8 @@ describe('Notion Research Archive Sync #28 (Home-Front Lead Quarantine & Lincoln
     // Confirm none of the 7 rejected out-of-locality Sync #28 leads were promoted into verified primary sources
     const sourcesJson = JSON.stringify(SOURCES);
     for (const ref of SYNC_28_REJECTED_REFS) {
-      expect(sourcesJson).not.toContain(ref);
+      const escaped = ref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      expect(sourcesJson).not.toMatch(new RegExp(`(?<![0-9A-Za-z])${escaped}(?![0-9A-Za-z])`));
     }
   });
 

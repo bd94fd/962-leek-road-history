@@ -50,9 +50,9 @@ describe('Notion Sync #57 (TNA HO 198 leads & Commons negative control) and 116-
   });
 
   it('maintains exact count parity across manifest, Past Track catalog, and landing/overview constants', () => {
-    expect(imageManifest.length).toBe(2775);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(2775);
-    expect(LANDING_GALLERY_COUNT).toBe(2775);
+    expect(imageManifest.length).toBe(2814);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(2814);
+    expect(LANDING_GALLERY_COUNT).toBe(2814);
     expect(pastTrackSources.length).toBe(817);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
   });

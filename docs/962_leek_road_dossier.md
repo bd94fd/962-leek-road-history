@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2775 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **518 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **243 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2814 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **518 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **250 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5515,6 +5515,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Notion Syncs #58–#66 + City Limits / Norton St Bartholomew & Modern BBC/IWA Corridor Wave (+15 net-new sources; 4,520 total verified sources across `src/data/sources.ts`):** Aligns Hanley & Bucknall Turnpike Trust statutory expiry to 1 May 1878 (`25 & 26 Vict. c. 72`, `40 & 41 Vict. c. 64`, `41 & 42 Vict. c. 62`) and quarantines 4 Tollhouses of Staffordshire + 2 Staffordshire HER leads; downgrades 3 uninspected `D3272` catalogue summaries, fixes `32 Geo. III c. 160` with 1792 Commons Journal Vol. 47 and 2 TNA William Ridgway records, excludes Stone parish Trent Hay (`SJ 90459 33818`) and Norton Green Past Track `33485`, and quarantines 2 Historic England photo leads (`BF101124`, `2K/24866`); fixes Lost Roads 18 `'1440'` date bug and WWI Name Indexes negative controls; separates 1845 Bucknall & Bagnall (`42601`) from 1849 Hanley & Shelton (`42594`) tithe maps with 7 verified Finney plots and NSR date-conflict caveats; enriches 6 verified City Limits / Norton St Bartholomew records (`vch_staffs_vol8_burslem`, `ward_1843_norton_st_bartholomew`, `blb_nhle_1195835_st_bartholomew_norton`, expanded Cooper 1872 pp. 186–202); and integrates 2011–2025 BBC corridor milestones (`rec-modern-corridor-bbc-2015-2025`, `rec-bbc-carmountside-cemetery-2023`, `rec-bbc-bucknall-city-farm-2011`) while keeping uncorroborated leads strictly quarantined.
 - **Track A Historic Photograph Ingestion Wave (+174 net-new sources; 4,694 total verified sources across `src/data/sources.ts`):** Ingests 174 newly verified HTTP 200 historic photographs and archival prints (147 Staffordshire Past Track + 27 ThePotteries.org), preserving explicit photographic capture dates on all 11 post-1960 capture-date traps, wiring 44 curated subject-matched plates into `STORY_INLINE_PHOTOS` across 17 live Local Stories, and isolating gallery-only wider Potteries plates as `wider_potteries_unpinned`.
 - **Track B Historic Photograph Ingestion Wave (+85 net-new sources; 4,779 total verified sources across `src/data/sources.ts`):** Ingests 85 newly verified HTTP 200 historic photographs and maps (36 Flickr, 34 Geograph Britain and Ireland, and 15 Wikimedia Commons), preserving true original capture dates for all 10 vintage Flickr scans, 29 pre-1990 Geograph plates, and the 1883–1894 OS six-inch Sheet 012-SW map, wiring 63 curated subject-matched plates into `STORY_INLINE_PHOTOS` across all 23 matched live Local Stories, and isolating 22 wider Potteries and gallery-only plates as `wider_potteries_unpinned`.
+- **Track C Historic Museum & Archive Visuals Ingestion Wave (+39 net-new sources; 4,818 total verified sources across `src/data/sources.ts`):** Ingests 39 newly verified HTTP 200 museum, canal, library, and broadcast archive visuals (7 Canal & River Trust, 7 Europeana, 6 Science Museum Group / NRM, and 19 MACE Archive, after deduplicating Europeana `9200579/bn4v9ybg` against existing Wellcome `V0047600`), wiring 6 curated subject-matched plates into `STORY_INLINE_PHOTOS` across 3 live Local Stories (`corridor-sanitary-ware-and-china-works`, `deep-pit-sneyd-and-mossfield-disasters`, and `corridor-sporting-grounds-and-clubs`) and isolating 33 wider Potteries archive plates as `wider_potteries_unpinned`.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -6890,6 +6891,124 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, Flickr contributor tarboat) — Flickr archival photograph (Flickr 6815710035)](../public/images/flickr_2009_6815710035_sneyd_collery_burslem.jpg)
 *Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, Flickr contributor tarboat) — Flickr archival photograph (Flickr 6815710035)*
+
+![Trent & Mersey Canal: Trentham Lock in Stoke-on-Trent, 1959 — British Waterways archive photograph (D8439 / EXTRASIMAGE7644)](../public/images/crt_1959_extrasimage7644_trentham_lock.jpg)
+*Trent & Mersey Canal: Trentham Lock in Stoke-on-Trent, 1959 — British Waterways archive photograph (D8439 / EXTRASIMAGE7644)*
+
+![North Staffordshire Railway Canal Department deeds list and attached letter to Watkins, 1894–1895 (BW109/1/1/11)](../public/images/crt_1894_bw109_1_1_11_nsr_canal_dept_deeds.jpg)
+*North Staffordshire Railway Canal Department deeds list and attached letter to Watkins, 1894–1895 (BW109/1/1/11)*
+
+![Trent & Mersey Canal cast-iron milepost at Kidsgrove near Harecastle Tunnel, August 1959 (BW197/2/11/18)](../public/images/crt_1959_bw197_2_11_18_kidsgrove_milepost.jpg)
+*Trent & Mersey Canal cast-iron milepost at Kidsgrove near Harecastle Tunnel, August 1959 (BW197/2/11/18)*
+
+![Paired locks on the Trent & Mersey Canal at Kidsgrove near Harecastle, c.1960s (BW197/2/11/42)](../public/images/crt_1960_bw197_2_11_42_kidsgrove_paired_locks.jpg)
+*Paired locks on the Trent & Mersey Canal at Kidsgrove near Harecastle, c.1960s (BW197/2/11/42)*
+
+![Twentieth-century block prints depicting a narrowboat and child beside a canal in the Staffordshire Potteries (CRT/BW/DDX/6/26)](../public/images/crt_bw_ddx_6_26_potteries_narrowboat_prints.jpg)
+*Twentieth-century block prints depicting a narrowboat and child beside a canal in the Staffordshire Potteries (CRT/BW/DDX/6/26)*
+
+![Potteries canal-side pottery works with former loading doorway converted to a teapot window display, c.1998 (CRT/MOR/2/21)](../public/images/crt_1998_crt_mor_2_21_potteries_canal_pottery_works.jpg)
+*Potteries canal-side pottery works with former loading doorway converted to a teapot window display, c.1998 (CRT/MOR/2/21)*
+
+![Ground paddle mechanism at Trentham on the Trent & Mersey Canal, late 20th-century Peter Wild slide transparency (CRT/WILD/183)](../public/images/crt_wild_183_trentham_ground_paddle.jpg)
+*Ground paddle mechanism at Trentham on the Trent & Mersey Canal, late 20th-century Peter Wild slide transparency (CRT/WILD/183)*
+
+![Trentham engraved view from 'History of Stafford and Guide to the Neighbourhood' (1886) — British Library via Europeana](../public/images/europeana_1886_bl_trentham_engraved_view.jpg)
+*Trentham engraved view from 'History of Stafford and Guide to the Neighbourhood' (1886) — British Library via Europeana*
+
+![Engraved view of Burslem from John Ward's 'The Borough of Stoke-upon-Trent' (1843) — British Library via Europeana](../public/images/europeana_1843_bl_ward_burslem_view.jpg)
+*Engraved view of Burslem from John Ward's 'The Borough of Stoke-upon-Trent' (1843) — British Library via Europeana*
+
+![Map plate from 'Staffordshire Knots: The Book of the Bazaar' (6 November 1895) — British Library via Europeana](../public/images/europeana_1895_bl_staffordshire_knots_map_plate.jpg)
+*Map plate from 'Staffordshire Knots: The Book of the Bazaar' (6 November 1895) — British Library via Europeana*
+
+![St Paul's Church, Burslem illustration from 'Staffordshire Knots: The Book of the Bazaar' (6 November 1895) — British Library via Europeana](../public/images/europeana_1895_bl_st_pauls_church_burslem.jpg)
+*St Paul's Church, Burslem illustration from 'Staffordshire Knots: The Book of the Bazaar' (6 November 1895) — British Library via Europeana*
+
+![Champion Bakery, Trent Vale, Stoke-on-Trent (1958) — Geoff Charles Collection, National Library of Wales via Europeana](../public/images/europeana_1958_nlw_champion_bakery_trent_vale.jpg)
+*Champion Bakery, Trent Vale, Stoke-on-Trent (1958) — Geoff Charles Collection, National Library of Wales via Europeana*
+
+![Nineteenth-century engraved plate of Trentham Hall, Staffordshire — Wellcome Collection via Europeana (9200579/e3k4hhcx)](../public/images/europeana_wellcome_e3k4hhcx_trentham_hall.jpg)
+*Nineteenth-century engraved plate of Trentham Hall, Staffordshire — Wellcome Collection via Europeana (9200579/e3k4hhcx)*
+
+![North Staffordshire New Infirmary, Hartshill, Stoke-upon-Trent (1866 wood engraving) — Wellcome Collection via Europeana (9200579/x7nzww4j)](../public/images/europeana_1866_wellcome_x7nzww4j_north_staffs_infirmary.jpg)
+*North Staffordshire New Infirmary, Hartshill, Stoke-upon-Trent (1866 wood engraving) — Wellcome Collection via Europeana (9200579/x7nzww4j)*
+
+![Twyfords Ltd glazed ceramic sanitary-ware toilet bowl made at Cliffe Vale Works, Hanley / Stoke-on-Trent (1900) — Science Museum Group (Y1988.67)](../public/images/smg_1900_co8406758_twyfords_sanitary_ware_toilet_bowl.jpg)
+*Twyfords Ltd glazed ceramic sanitary-ware toilet bowl made at Cliffe Vale Works, Hanley / Stoke-on-Trent (1900) — Science Museum Group (Y1988.67)*
+
+![Beyer Peacock printing block showing a Beyer-Garratt articulated steam locomotive working at Sneyd Colliery, Burslem (1931–1955) — Science Museum Group / NRM (Y1966.24.1.253)](../public/images/smg_1931_co8594498_beyer_garratt_sneyd_colliery.jpg)
+*Beyer Peacock printing block showing a Beyer-Garratt articulated steam locomotive working at Sneyd Colliery, Burslem (1931–1955) — Science Museum Group / NRM (Y1966.24.1.253)*
+
+![Beyer Peacock printing block showing a 0-4-0+0-4-0 Beyer-Garratt steam locomotive built for Sneyd Collieries Ltd (1931–1955) — Science Museum Group / NRM (Y1966.24.1.748)](../public/images/smg_1931_co8596978_beyer_garratt_sneyd_collieries.jpg)
+*Beyer Peacock printing block showing a 0-4-0+0-4-0 Beyer-Garratt steam locomotive built for Sneyd Collieries Ltd (1931–1955) — Science Museum Group / NRM (Y1966.24.1.748)*
+
+![Used ceramic kiln temperature indicator cone (017, approx. 750°C) in socket made by Wengers Ltd., Etruria, Stoke-on-Trent (1928–1931) — Science Museum Group (1931-619)](../public/images/smg_1928_co2758_wengers_etruria_kiln_cone_017.jpg)
+*Used ceramic kiln temperature indicator cone (017, approx. 750°C) in socket made by Wengers Ltd., Etruria, Stoke-on-Trent (1928–1931) — Science Museum Group (1931-619)*
+
+![Unused ceramic kiln temperature indicator cone No. 6 (1040°C) made by Wengers Ltd., Etruria, Stoke-on-Trent (1925–1931) — Science Museum Group (1931-613/1)](../public/images/smg_1925_co8058312_wengers_etruria_kiln_cone_6.jpg)
+*Unused ceramic kiln temperature indicator cone No. 6 (1040°C) made by Wengers Ltd., Etruria, Stoke-on-Trent (1925–1931) — Science Museum Group (1931-613/1)*
+
+![Scale model (built 1975 by J. P. Richards, depicting 1910 livery) of Sneyd Collieries 6-plank 10-ton private-owner coal wagon No. 412 — National Railway Museum (1998-7802)](../public/images/smg_1975_co439457_sneyd_colliery_coal_wagon_model.jpg)
+*Scale model (built 1975 by J. P. Richards, depicting 1910 livery) of Sneyd Collieries 6-plank 10-ton private-owner coal wagon No. 412 — National Railway Museum (1998-7802)*
+
+![Central News (17 Sep 1982): Mark Chamberlain move from Port Vale to Stoke City — archival television broadcast still from MACE Archive (central-news-17091982-stoke-city-football)](../public/images/mace_1982_central_news_17091982_stoke_city_football.jpg)
+*Central News (17 Sep 1982): Mark Chamberlain move from Port Vale to Stoke City — archival television broadcast still from MACE Archive (central-news-17091982-stoke-city-football)*
+
+![Central News (29 Oct 1982): Port Vale Football Club — archival television broadcast still from MACE Archive (central-news-29101982-port-vale)](../public/images/mace_1982_central_news_29101982_port_vale.jpg)
+*Central News (29 Oct 1982): Port Vale Football Club — archival television broadcast still from MACE Archive (central-news-29101982-port-vale)*
+
+![ATV Today (1 Feb 1979): Arthur Berry, Potteries poet and playwright — archival television broadcast still from MACE Archive (atv-today-01021979-arthur-berry-staffordshire-poet)](../public/images/mace_1979_atv_today_01021979_arthur_berry_staffordshire_poet.jpg)
+*ATV Today (1 Feb 1979): Arthur Berry, Potteries poet and playwright — archival television broadcast still from MACE Archive (atv-today-01021979-arthur-berry-staffordshire-poet)*
+
+![ATV Today (2 Mar 1981): Interview with Potteries playwright Arthur Berry — archival television broadcast still from MACE Archive (atv-today-02031981-arthur-berry)](../public/images/mace_1981_atv_today_02031981_arthur_berry.jpg)
+*ATV Today (2 Mar 1981): Interview with Potteries playwright Arthur Berry — archival television broadcast still from MACE Archive (atv-today-02031981-arthur-berry)*
+
+![ATV Today (2 May 1977): Aftermath of Stoke City match violence — archival television broadcast still from MACE Archive (atv-today-02051977-football-hooligans-victim)](../public/images/mace_1977_atv_today_02051977_football_hooligans_victim.jpg)
+*ATV Today (2 May 1977): Aftermath of Stoke City match violence — archival television broadcast still from MACE Archive (atv-today-02051977-football-hooligans-victim)*
+
+![ATV Today (6 Jul 1970): BBC Radio Stoke two years on — archival television broadcast still from MACE Archive (atv-today-06071970-bbc-radio-stoke)](../public/images/mace_1970_atv_today_06071970_bbc_radio_stoke.jpg)
+*ATV Today (6 Jul 1970): BBC Radio Stoke two years on — archival television broadcast still from MACE Archive (atv-today-06071970-bbc-radio-stoke)*
+
+![ATV Today (11 May 1981): People's March for Jobs arrives in Stoke-on-Trent — archival television broadcast still from MACE Archive (atv-today-11051981-peoples-march-jobs)](../public/images/mace_1981_atv_today_11051981_peoples_march_jobs.jpg)
+*ATV Today (11 May 1981): People's March for Jobs arrives in Stoke-on-Trent — archival television broadcast still from MACE Archive (atv-today-11051981-peoples-march-jobs)*
+
+![ATV Today (23 Apr 1975): Michelin tyre factory workers jogging in Stoke-on-Trent — archival television broadcast still from MACE Archive (atv-today-23041975-jogging-employees-stoke-trent-factory)](../public/images/mace_1975_atv_today_23041975_jogging_employees_stoke_trent_factory.jpg)
+*ATV Today (23 Apr 1975): Michelin tyre factory workers jogging in Stoke-on-Trent — archival television broadcast still from MACE Archive (atv-today-23041975-jogging-employees-stoke-trent-factory)*
+
+![ATV Today (25 Feb 1981): Royal Doulton pottery works, Stoke-on-Trent — archival television broadcast still from MACE Archive (atv-today-25021981-royal-doulton)](../public/images/mace_1981_atv_today_25021981_royal_doulton.jpg)
+*ATV Today (25 Feb 1981): Royal Doulton pottery works, Stoke-on-Trent — archival television broadcast still from MACE Archive (atv-today-25021981-royal-doulton)*
+
+![Central Lobby (29 Nov 1984): Staffordshire miners rally in Stoke-on-Trent — archival television broadcast still from MACE Archive (central-lobby-29111984-staffordshire-miners)](../public/images/mace_1984_central_lobby_29111984_staffordshire_miners.jpg)
+*Central Lobby (29 Nov 1984): Staffordshire miners rally in Stoke-on-Trent — archival television broadcast still from MACE Archive (central-lobby-29111984-staffordshire-miners)*
+
+![Central News (10 Jun 1983): Motorcycle stunt event at Trentham Gardens — archival television broadcast still from MACE Archive (central-news-10061983-motorcycle-jump)](../public/images/mace_1983_central_news_10061983_motorcycle_jump.jpg)
+*Central News (10 Jun 1983): Motorcycle stunt event at Trentham Gardens — archival television broadcast still from MACE Archive (central-news-10061983-motorcycle-jump)*
+
+![Central News (16 Aug 1982): Stoke-on-Trent police youth scheme — archival television broadcast still from MACE Archive (central-news-16081982-newshound-fun-run)](../public/images/mace_1982_central_news_16081982_newshound_fun_run.jpg)
+*Central News (16 Aug 1982): Stoke-on-Trent police youth scheme — archival television broadcast still from MACE Archive (central-news-16081982-newshound-fun-run)*
+
+![Midlands News (2 Nov 1964): Factory fire in Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-02111964-factory-fire-stoke-trent)](../public/images/mace_1964_midlands_news_02111964_factory_fire_stoke_trent.jpg)
+*Midlands News (2 Nov 1964): Factory fire in Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-02111964-factory-fire-stoke-trent)*
+
+![Midlands News (7 Dec 1966): Hem Heath Colliery reaches 1 million tons output — archival television broadcast still from MACE Archive (midlands-news-07121966-coal-production-hem-heath-colliery)](../public/images/mace_1966_midlands_news_07121966_coal_production_hem_heath_colliery.jpg)
+*Midlands News (7 Dec 1966): Hem Heath Colliery reaches 1 million tons output — archival television broadcast still from MACE Archive (midlands-news-07121966-coal-production-hem-heath-colliery)*
+
+![Midlands News (21 Oct 1963): Air Products Ltd. factory opens in Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-21101963-air-products-ltd)](../public/images/mace_1963_midlands_news_21101963_air_products_ltd.jpg)
+*Midlands News (21 Oct 1963): Air Products Ltd. factory opens in Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-21101963-air-products-ltd)*
+
+![Midlands News (22 Aug 1969): Moon-landing mugs at Portmeirion Pottery, Stoke — archival television broadcast still from MACE Archive (midlands-news-22081969-commemorative-moon-landing-mugs)](../public/images/mace_1969_midlands_news_22081969_commemorative_moon_landing_mugs.jpg)
+*Midlands News (22 Aug 1969): Moon-landing mugs at Portmeirion Pottery, Stoke — archival television broadcast still from MACE Archive (midlands-news-22081969-commemorative-moon-landing-mugs)*
+
+![Midlands News (26 Mar 1963): Dispute over listing Stoke-on-Trent Railway Station — archival television broadcast still from MACE Archive (midlands-news-26031963-stoke-station)](../public/images/mace_1963_midlands_news_26031963_stoke_station.jpg)
+*Midlands News (26 Mar 1963): Dispute over listing Stoke-on-Trent Railway Station — archival television broadcast still from MACE Archive (midlands-news-26031963-stoke-station)*
+
+![Midlands News (27 Jun 1966): Railway diversion inaugurated at Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-27061966-inauguration-railways-diversion)](../public/images/mace_1966_midlands_news_27061966_inauguration_railways_diversion.jpg)
+*Midlands News (27 Jun 1966): Railway diversion inaugurated at Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-27061966-inauguration-railways-diversion)*
+
+![Midlands News (29 Jun 1966): Princess Margaret at King's Hall, Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-29061966-princess-margaret-keele-university)](../public/images/mace_1966_midlands_news_29061966_princess_margaret_keele_university.jpg)
+*Midlands News (29 Jun 1966): Princess Margaret at King's Hall, Stoke-on-Trent — archival television broadcast still from MACE Archive (midlands-news-29061966-princess-margaret-keele-university)*
+
 
 ---
 
