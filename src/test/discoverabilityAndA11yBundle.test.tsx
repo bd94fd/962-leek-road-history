@@ -96,7 +96,7 @@ describe('Discoverability & Search + WCAG 2.2 A/AA Bundle', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/49 of 49 stories/i)).toBeTruthy();
+        expect(screen.getByText(/51 of 51 stories/i)).toBeTruthy();
       });
     });
 

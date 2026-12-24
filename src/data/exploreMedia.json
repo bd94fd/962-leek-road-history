@@ -812,5 +812,35 @@
         "w800": "/images/optimized/thepotteries_photo_wk_213_p1.800w.36b1145a.avif"
       }
     }
+  },
+  "pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.jpg": {
+    "file": "pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.jpg",
+    "alt": "October 1963 archival monochrome Bert Bentley photograph depicting Our Lady & St Benedict Roman Catholic Church and Presbytery, Abbey Hulton, Stoke-on-Trent in the Abbey Hulton / Carmountside area along the Leek Road corridor, Stoke-on-Trent",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.full.3dbb2a54.webp",
+      "w480": "/images/optimized/pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.480w.36ddddf4.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.full.1b7b78ae.avif",
+        "w480": "/images/optimized/pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.480w.a28eabcd.avif"
+      }
+    }
+  },
+  "pasttrack_1964_malthouse_road_bucknall_38989.jpg": {
+    "file": "pasttrack_1964_malthouse_road_bucknall_38989.jpg",
+    "alt": "Monochrome October 1964 Bert Bentley photograph taken from the corner of Ruxley Road looking south along Malthouse Road and school buildings in Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_malthouse_road_bucknall_38989.full.44a06587.webp",
+      "w480": "/images/optimized/pasttrack_1964_malthouse_road_bucknall_38989.480w.13ea066f.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_malthouse_road_bucknall_38989.full.0f48ed11.avif",
+        "w480": "/images/optimized/pasttrack_1964_malthouse_road_bucknall_38989.480w.a2b3c96a.avif"
+      }
+    }
   }
 }

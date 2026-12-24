@@ -291,6 +291,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction"
     },
     {
+      "id": "1935-stoke-slaughterhouse-census-and-abattoir-bid",
+      "year": "1935–1947",
+      "title": "Bucknall & Six Towns Slaughterhouse Tally (1935) & Central Abattoir Bid (1939)"
+    },
+    {
       "id": "1935-hanley-slum-clearance-ncb-housing",
       "year": "1935–1972",
       "title": "Hanley Slum Clearance, NHS Clinics & NCB Mineworker Housing"
@@ -313,6 +318,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1784-william-ridgway-keelings-lane",
       "year": "1784–1854",
       "title": "William Ridgway’s Northwood Hamlet & Keelings Lane Deeds"
+    },
+    {
+      "id": "1837-st-peter-cobridge-rc-marriage-registration",
+      "year": "1837–1937",
+      "title": "St Peter’s Cobridge Catholic Mission, Grange Street Chapel & Waterloo Road Church"
     },
     {
       "id": "1857-northwood-schools-chronology",
@@ -356,14 +366,34 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Hanley Market Act (1813), 1849 Museum Trust & Borough Charter (1857)"
     },
     {
+      "id": "1825-burslem-markets-lighting-police-act",
+      "year": "1825",
+      "title": "Burslem Markets, Lighting and Police Act (6 Geo. 4 c. cxxxi)"
+    },
+    {
+      "id": "1861-foundry-lane-to-sacred-heart-hanley",
+      "year": "1861–1891",
+      "title": "St Mary’s & St Patrick’s Foundry Lane Chapel School to Sacred Heart, Hanley"
+    },
+    {
       "id": "1879-hanley-theatres-and-victoria-hall",
       "year": "1879–1949",
       "title": "Theatre Royal Playbills (1879–80), Victoria Hall & Grand Theatre Hanley"
     },
     {
+      "id": "1895-hanley-burslem-bakehouse-abattoir-inspections",
+      "year": "1895–1919",
+      "title": "Hanley, Burslem & Stoke-on-Trent Bakehouse, Food & Abattoir Inspections"
+    },
+    {
       "id": "1993-albion-street-and-hanley-park-conservation",
       "year": "1993–1999",
       "title": "Albion Street Conservation Area (1993) & Hanley Park Designation (1999)"
+    },
+    {
+      "id": "2020-burslem-brewing-and-bucknall-old-road-closure",
+      "year": "2020–2024",
+      "title": "Small Breweries Relief (2020) & Bucknall Old Road Mission Cancellation (2024)"
     }
   ],
   "river-trent-bridge-railway": [
@@ -597,9 +627,19 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Northwood Peel District Order in Council & Holy Trinity Church"
     },
     {
+      "id": "1845-christ-church-cobridge-fenton-parish-orders",
+      "year": "1845–1956",
+      "title": "Christ Church Cobridge, Christ Church Fenton & Corridor Anglican Parish Orders"
+    },
+    {
       "id": "1892-1894-hanley-higher-grade-secondary-school",
       "year": "1892–1894",
       "title": "Hanley School Board Organised Science School (1892) & Municipal Secondary School (1894)"
+    },
+    {
+      "id": "1901-shelton-and-hanley-breweries-markets",
+      "year": "1901–1958",
+      "title": "Dix’s Shelton Brewery, Young’s Hanley Brewery & Hanley/Stoke Market Trading"
     },
     {
       "id": "1903-hanley-stoke-education-act-appointed-day",
@@ -711,6 +751,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1865-potteries-loop-line-act-and-inspections",
       "year": "1865–1873",
       "title": "Potteries Loop Line Act (1865), Hanley Opening & Pinnox Coal Workings (1873)"
+    },
+    {
+      "id": "1951-food-hygiene-baking-and-abattoir-debates",
+      "year": "1951–1970",
+      "title": "Post-War Bread, Meat Hygiene Debates, Hanley Abattoir Replacement & Milton Orders"
     },
     {
       "id": "1969-hanley-loop-line-closure-and-city-sale",
@@ -937,6 +982,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1953-st-john-abbey-hulton-milton-cpo",
       "year": "1953–1957",
       "title": "St John's Abbey Hulton, Milton CPO, Bucknall Burial Ground & 1501 Leek Road"
+    },
+    {
+      "id": "1970-hanley-team-ministry-and-corridor-rc-schools",
+      "year": "1972–1989",
+      "title": "St Michael Fenton Closure, Hanley Team Ministry (1976) & Corridor School Returns"
     }
   ],
   "stockton-brook-top-lock-group": [

@@ -811,6 +811,16 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1825-burslem-markets-lighting-police-act',
+    year: '1825',
+    era: 'Georgian',
+    title: 'Burslem Markets, Lighting and Police Act (6 Geo. 4 c. cxxxi)',
+    detail:
+      'Local Act 6 Geo. 4 c. cxxxi established statutory market regulation, street lighting, and local policing powers for Burslem at the northern edge of the Potteries corridor.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: ['ukla_1825_burslem_markets_act'],
+  },
+  {
     id: '1829-bentilee-bucknall-farm-sales-and-tithes',
     year: '1829–1873',
     era: 'Georgian',
@@ -905,6 +915,22 @@ export const TIMELINE: TimelineEvent[] = [
       'gazette_1894_26583_p7649_stoke_union_order',
       'gazette_1909_28252_p3767_workhouse_stocktaker',
       'gazette_1912_28671_p9486_workhouse_nurses',
+    ],
+  },
+  {
+    id: '1837-st-peter-cobridge-rc-marriage-registration',
+    year: '1837–1937',
+    era: 'Georgian',
+    title: 'St Peter’s Cobridge Catholic Mission, Grange Street Chapel & Waterloo Road Church',
+    detail:
+      'Registered for solemnizing marriages under the Marriage Act 1836 on 24 November 1837 (London Gazette Issue 19562 p. 3081) and documented in the 1876 Catholic Directory (founded 1780–1781, Rev. P. J. Hendren) and VCH Staffordshire Vol. 8, St Peter’s later moved from Grange Street (1936) to its new Waterloo Road church (1937).',
+    landmarkId: 'northwood-school-hanley',
+    sourceIds: [
+      'lg_1837_19562_p3081_st_peter_cobridge',
+      'ia_1876_catholic_directory_cobridge_hanley',
+      'lg_1936_34263_p1601_st_peter_grange_st_cobridge',
+      'lg_1937_34459_p7535_st_peter_waterloo_rd_cobridge',
+      'bho_1963_vch_staffs_vol8_rc_pp271_276',
     ],
   },
   {
@@ -1080,6 +1106,33 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1845_northwood_20499',
       'sro_d3690_northwood_holy_trinity',
       'vch_staffs_vol8_hanley_churches',
+    ],
+  },
+  {
+    id: '1845-christ-church-cobridge-fenton-parish-orders',
+    year: '1845–1956',
+    era: 'Victorian',
+    title: 'Christ Church Cobridge, Christ Church Fenton & Corridor Anglican Parish Orders',
+    detail:
+      'Orders in Council and Ecclesiastical Commissioners grants shaped Anglican parishes across Cobridge, Sneyd Green, Abbey Hulton, Hanley, Bucknall with Bagnall, and Fenton from the January 1845 Cobridge chapelry district through 1952 Northwood and 1956 Burslem boundary orders.',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'lg_1845_20435_p205_christ_church_cobridge',
+      'lg_1861_22556_p4063_christ_church_fenton',
+      'lg_1874_24116_p3675_christ_church_cobridge_grant',
+      'lg_1886_25618_p4072_christ_church_fenton_dissever',
+      'lg_1891_26125_p281_hanley_district_chapelry',
+      'lg_1896_26725_p1974_st_jude_hanley_grant',
+      'lg_1906_27914_p3477_st_jude_hanley_benefaction',
+      'lg_1913_28710_p2713_all_saints_hanley_wellington',
+      'lg_1915_29047_p720_christ_church_cobridge_stipend',
+      'lg_1920_31911_p5731_bucknall_bagnall_deanery',
+      'lg_1921_32360_p4817_fenton_hanley_boundaries',
+      'lg_1941_35196_p3510_hanley_hope_union',
+      'lg_1950_39038_p5027_holy_trinity_hope_hanley',
+      'lg_1952_39678_p5590_northwood_cobridge_boundary',
+      'lg_1956_40706_p822_st_paul_burslem_cobridge',
+      'bho_1963_vch_staffs_vol8_burslem_churches_pp121_125',
     ],
   },
   {
@@ -1352,6 +1405,19 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_27797_light_railway_1905',
       'ukla_1921_north_staffordshire_railway_act',
       'sro_4974_b_4_39_caldon_dane_feeder',
+    ],
+  },
+  {
+    id: '1861-foundry-lane-to-sacred-heart-hanley',
+    year: '1861–1891',
+    era: 'Victorian',
+    title: 'St Mary’s & St Patrick’s Foundry Lane Chapel School to Sacred Heart, Hanley',
+    detail:
+      'St Mary’s & St Patrick’s Catholic Chapel School on Foundry Lane, Hanley was registered for marriages on 13 December 1861 (served by Rev. William Molloy in 1876) and substituted on 27 October 1891 by the permanent Sacred Heart Church on Jasper Street.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'lg_1861_22576_p5378_st_mary_st_patrick_hanley',
+      'lg_1891_26217_p5597_sacred_heart_substitutes_foundry',
     ],
   },
   {
@@ -1903,6 +1969,24 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1895-hanley-burslem-bakehouse-abattoir-inspections',
+    year: '1895–1919',
+    era: 'Victorian',
+    title: 'Hanley, Burslem & Stoke-on-Trent Bakehouse, Food & Abattoir Inspections',
+    detail:
+      'Medical Officer of Health annual reports (1895–1919) trace Hanley’s ban on new underground bakehouses, Burslem’s 1905 Stipendiary Magistrate cellar-bakery appeal, Hanley’s 1909 inventory of 49 bakehouses and 22 slaughterhouses, and post-war calls to abolish private slaughterhouses.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'wellcome_hanley_moh_1895',
+      'wellcome_burslem_moh_1899',
+      'wellcome_burslem_moh_1904',
+      'wellcome_burslem_moh_1905',
+      'wellcome_hanley_moh_1909',
+      'wellcome_stoke_moh_1914',
+      'wellcome_stoke_moh_1919',
+    ],
+  },
+  {
     id: '1895-bucknall-tramway15-parish-orders',
     year: '1895–1907',
     era: 'Victorian',
@@ -2048,6 +2132,24 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_lab83_1692_pottery_north_staffs_1919_1926',
       'hansard_1926_07_05_coal_mines_bill_north_staffs',
       'hansard_1934_02_23_industrial_councils_bill_pottery',
+    ],
+  },
+  {
+    id: '1901-shelton-and-hanley-breweries-markets',
+    year: '1901–1958',
+    era: 'Edwardian & WWI',
+    title: 'Dix’s Shelton Brewery, Young’s Hanley Brewery & Hanley/Stoke Market Trading',
+    detail:
+      'London Gazette notices record Dix & Co.’s 1901 transfer of Shelton Brewery, the 1907–1915 winding-up and dissolution of Young’s Hanley Brewery on Hope Street, 1930 Hanley and Stoke Markets stallholder Albert Matthias, and Anchor Pottery on Brewery Street, Hanley (1958).',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'gazette_1901_dix_shelton_brewery',
+      'gazette_1907_youngs_hanley_brewery_petition',
+      'gazette_1907_youngs_hanley_brewery_hope_street',
+      'gazette_1910_youngs_hanley_brewery_strikeoff',
+      'gazette_1915_youngs_hanley_brewery_dissolved',
+      'gazette_1930_hanley_stoke_markets_stallholder',
+      'gazette_1958_brewery_street_hanley_anchor_pottery',
     ],
   },
   {
@@ -2664,6 +2766,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1935-stoke-slaughterhouse-census-and-abattoir-bid',
+    year: '1935–1947',
+    era: 'Interwar & WWII',
+    title: 'Bucknall & Six Towns Slaughterhouse Tally (1935) & Central Abattoir Bid (1939)',
+    detail:
+      'Stoke-on-Trent MOH reports (1932, 1935, 1947) log 348–381 inspected shops and bakehouses, 48 city slaughterhouses in 1935 (including 2 in Bucknall, 10 in Hanley, and 8 in Burslem), and 92,264 animals inspected in 1947, while Parliament named Stoke-on-Trent a 1939 reserve finalist for experimental central slaughterhouses.',
+    landmarkId: 'a5009-a52-bucknall-junction',
+    sourceIds: [
+      'ukla_1923_stoke_corporation_act',
+      'wellcome_stoke_moh_1932',
+      'wellcome_stoke_moh_1935',
+      'wellcome_stoke_moh_1947',
+      'hansard_1939_central_slaughterhouses_stoke',
+    ],
+  },
+  {
     id: '1935-hanley-slum-clearance-ncb-housing',
     year: '1935–1972',
     era: 'Interwar & WWII',
@@ -3128,6 +3246,28 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1951-food-hygiene-baking-and-abattoir-debates',
+    year: '1951–1970',
+    era: 'Post-War',
+    title: 'Post-War Bread, Meat Hygiene Debates, Hanley Abattoir Replacement & Milton Orders',
+    detail:
+      'Stoke-on-Trent MPs Dr. Barnett Stross and Harriet Slater debated food cleanliness, bread additives, night baking, and meat inspection (1951–1959) alongside MOH reports logging 178 tons of condemned meat (1957), 1960 bakery prosecutions, 1966 Hanley Public Abattoir Civic Centre replacement plans, and 1968–1970 Maunders Road, Milton bridge orders.',
+    landmarkId: 'hanley-railway-station',
+    sourceIds: [
+      'hansard_1951_food_handling_cleanliness',
+      'hansard_1951_food_chemical_additives',
+      'hansard_1954_baking_industry_hours_bill',
+      'hansard_1957_slaughterhouses_bill',
+      'hansard_1958_slaughterhouses_meat_inspection_grant',
+      'hansard_1959_slaughter_of_animals_regulations',
+      'wellcome_stoke_moh_1957',
+      'wellcome_stoke_moh_1960',
+      'wellcome_stoke_moh_1966',
+      'gazette_1968_maunders_road_milton_bridge_order',
+      'gazette_1970_maunders_road_milton_revocation',
+    ],
+  },
+  {
     id: '1953-st-john-abbey-hulton-milton-cpo',
     year: '1953–1957',
     era: 'Post-War',
@@ -3370,6 +3510,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1970-hanley-team-ministry-and-corridor-rc-schools',
+    year: '1972–1989',
+    era: 'Post-War',
+    title: 'St Michael Fenton Closure, Hanley Team Ministry (1976) & Corridor School Returns',
+    detail:
+      'Pastoral Measure schemes closed St Michael & All Angels Fenton (1970–1972) and united 7 corridor parishes into the Hanley Team Ministry (29 Oct 1976), while 1978 and 1989 Hansard Written Answers documented pre-1914 corridor school buildings and voluntary-aided capital expenditure for St Peter’s RC School, Cobridge.',
+    landmarkId: 'st-john-church-abbey-hulton',
+    sourceIds: [
+      'lg_1969_44790_p1706_hanley_hope_variation',
+      'lg_1970_45204_p10764_st_michael_fenton_pastoral',
+      'lg_1972_45662_p5228_st_michael_fenton_redundant',
+      'lg_1976_47054_s14626_hanley_team_ministry',
+      'hansard_1978_07_13_stoke_schools_pre1914',
+      'hansard_1989_12_20_st_peter_cobridge_capital',
+    ],
+  },
+  {
     id: '1980-pastoral-measure-and-chapels',
     year: '1980–2013',
     era: 'Modern',
@@ -3456,6 +3613,19 @@ export const TIMELINE: TimelineEvent[] = [
       'hansard_2021_stoke_leek_rail',
       'hansard_2020_01_23_north_staffs_transport',
       'hansard_2020_10_07_flooding_staffordshire_bucknall',
+    ],
+  },
+  {
+    id: '2020-burslem-brewing-and-bucknall-old-road-closure',
+    year: '2020–2024',
+    era: 'Modern',
+    title: 'Small Breweries Relief (2020) & Bucknall Old Road Mission Cancellation (2024)',
+    detail:
+      'A November 2020 Commons debate highlighted Burslem’s independent Titanic Brewery under Small Breweries Relief, while a 24 June 2024 London Gazette notice cancelled the Marriage Acts registration for Our Lady of Grace, St Michael on Bucknall Old Road, Hanley.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'hansard_2020_small_breweries_relief_titanic_burslem',
+      'lg_2024_4651432_our_lady_st_michael_cancel',
     ],
   },
 ];

@@ -1320,6 +1320,43 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2024_aerial_view_of_fenton_industrial_c.jpg',
     'commons_2024_aerial_view_of_longton_park_pond.jpg',
   ],
+  '1825-burslem-markets-lighting-police-act': ['commons_2016_burslem_sneyd_hill_5209142.jpg'],
+  '1837-st-peter-cobridge-rc-marriage-registration': [
+    'pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.jpg',
+    'potteries_1963_1964_abbey_lane_st_benedict_church.jpg',
+  ],
+  '1845-christ-church-cobridge-fenton-parish-orders': [
+    'pasttrack_1860_christ_church_cobridge_30217.jpg',
+    'pasttrack_st_margaret_s_mission_church_victori_38754.jpg',
+  ],
+  '1861-foundry-lane-to-sacred-heart-hanley': [
+    'pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg',
+    'commons_2012_sacred_heart_church_hanley_3006990.jpg',
+  ],
+  '1895-hanley-burslem-bakehouse-abattoir-inspections': [
+    'potteries_1904_abbey_hulton_corn_mill.jpg',
+    'pasttrack_caudwell_s_bakery_college_road_shelt_35804.jpg',
+  ],
+  '1901-shelton-and-hanley-breweries-markets': [
+    'pasttrack_1964_malthouse_road_bucknall_38989.jpg',
+    'potteries_photo_wk_2010_sids_bott_sid.jpg',
+  ],
+  '1935-stoke-slaughterhouse-census-and-abattoir-bid': [
+    'pasttrack_1985_butchers_shop_near_lichfield_street_hanley_33632.jpg',
+    'commons_2015_corner_shop_werrington_road_4578290.jpg',
+  ],
+  '1951-food-hygiene-baking-and-abattoir-debates': [
+    'pasttrack_1964_bakery_maunders_road_milton_stoke_on_trent_33179.jpg',
+    'pasttrack_caudwell_s_bakery_college_road_shelt_35804.jpg',
+  ],
+  '1970-hanley-team-ministry-and-corridor-rc-schools': [
+    'potteries_1963_1964_abbey_lane_rc_junior_school.jpg',
+    'commons_2006_st_benedict_abbey_hulton_197901.jpg',
+  ],
+  '2020-burslem-brewing-and-bucknall-old-road-closure': [
+    'pasttrack_1963_st_michaels_anglican_mission_church_buckna_38314.jpg',
+    'commons_2016_burslem_sneyd_hill_5209142.jpg',
+  ],
   '1544-eaves-farm-chancery': ['commons_2007_red_bank_farm_milton_339296.jpg'],
   '1618-pirehill-north-alehouses': ['commons_2015_the_travellers_rest_4535448.jpg'],
   '1630-keele-sneyd-deeds-sync16': ['commons_1775_yates_north_staffordshire.jpg'],

@@ -3692,6 +3692,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:corridor-catholic-missions-and-parishes": {
+      "male": {
+        "src": "/audio/male/story-corridor-catholic-missions-and-parishes.mp3",
+        "durationSec": 135.74,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.62
+          },
+          {
+            "startSec": 4.22,
+            "endSec": 24.02
+          },
+          {
+            "startSec": 24.44,
+            "endSec": 51.06
+          },
+          {
+            "startSec": 51.48,
+            "endSec": 78.9
+          },
+          {
+            "startSec": 79.32,
+            "endSec": 107.2
+          },
+          {
+            "startSec": 107.62,
+            "endSec": 135.74
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-catholic-missions-and-parishes.mp3",
+        "durationSec": 127.04,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.11
+          },
+          {
+            "startSec": 3.71,
+            "endSec": 20.65
+          },
+          {
+            "startSec": 21.07,
+            "endSec": 45.56
+          },
+          {
+            "startSec": 45.98,
+            "endSec": 71.81
+          },
+          {
+            "startSec": 72.23,
+            "endSec": 100.23
+          },
+          {
+            "startSec": 100.65,
+            "endSec": 127.04
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:corridor-breweries-bakeries-and-markets": {
+      "male": {
+        "src": "/audio/male/story-corridor-breweries-bakeries-and-markets.mp3",
+        "durationSec": 149.74,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.28
+          },
+          {
+            "startSec": 3.88,
+            "endSec": 32.41
+          },
+          {
+            "startSec": 32.83,
+            "endSec": 61.97
+          },
+          {
+            "startSec": 62.39,
+            "endSec": 92.44
+          },
+          {
+            "startSec": 92.86,
+            "endSec": 120.7
+          },
+          {
+            "startSec": 121.12,
+            "endSec": 149.74
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-breweries-bakeries-and-markets.mp3",
+        "durationSec": 140.72,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.11
+          },
+          {
+            "startSec": 3.71,
+            "endSec": 29.27
+          },
+          {
+            "startSec": 29.69,
+            "endSec": 57.15
+          },
+          {
+            "startSec": 57.57,
+            "endSec": 85.49
+          },
+          {
+            "startSec": 85.91,
+            "endSec": 112.69
+          },
+          {
+            "startSec": 113.11,
+            "endSec": 140.72
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

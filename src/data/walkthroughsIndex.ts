@@ -252,6 +252,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0428,
     lon: -2.1828,
   },
+  'st-benedict-rc-church-abbey-hulton': {
+    shortTitle: 'St Benedict RC Church, Abbey Hulton',
+    lat: 53.0314,
+    lon: -2.144,
+  },
   'st-mary-the-virgin-church-bucknall': {
     shortTitle: 'St Mary the Virgin Church',
     lat: 53.024517,
@@ -266,6 +271,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Trent Sanitary Works & Caldon Canal',
     lat: 53.02063,
     lon: -2.16618,
+  },
+  'werrington-road-a52-finney': {
+    shortTitle: 'Werrington Road (A52)',
+    lat: 53.02382,
+    lon: -2.14895,
   },
 };
 // END GENERATED: WALKTHROUGH_LANDMARK_META
