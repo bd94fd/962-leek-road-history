@@ -144,6 +144,21 @@
       }
     }
   },
+  "commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg": {
+    "file": "commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg",
+    "alt": "2007 archival or documentary photograph showing Severn Trent water reservoir on the Birches Head ridge above the Bucknall corridor, Stoke-on-Trent",
+    "variant": {
+      "width": 640,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.full.c0bb3cd4.webp",
+      "w480": "/images/optimized/commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.480w.f3919743.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.full.f7c1bd8f.avif",
+        "w480": "/images/optimized/commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.480w.6887d978.avif"
+      }
+    }
+  },
   "commons_2009_river_trent_bucknall_park_1501636.jpg": {
     "file": "commons_2009_river_trent_bucknall_park_1501636.jpg",
     "alt": "Colour landscape photograph of the young River Trent winding between grassy tree-lined banks inside Bucknall Park east of Leek Road",
@@ -686,6 +701,36 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.full.ffe34dc5.avif",
         "w480": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.480w.9146189a.avif"
+      }
+    }
+  },
+  "pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.jpg": {
+    "file": "pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.jpg",
+    "alt": "1974 photograph by Phil Hewitt showing two brick calcining bottle ovens on the exterior of a pottery factory along Werrington Road in Bucknall",
+    "variant": {
+      "width": 720,
+      "height": 582,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.full.8f853318.webp",
+      "w480": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.480w.1ed23bc6.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.full.992cba11.avif",
+        "w480": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.480w.f49a5659.avif"
+      }
+    }
+  },
+  "pasttrack_berry_hill_colliery_fenton_7089.jpg": {
+    "file": "pasttrack_berry_hill_colliery_fenton_7089.jpg",
+    "alt": "Berry Hill colliery, Fenton (1863-1960). This colliery occupied three sites in the same area.",
+    "variant": {
+      "width": 720,
+      "height": 545,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_berry_hill_colliery_fenton_7089.full.e1658e07.webp",
+      "w480": "/images/optimized/pasttrack_berry_hill_colliery_fenton_7089.480w.5f82f5b2.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_berry_hill_colliery_fenton_7089.full.8b9e3c65.avif",
+        "w480": "/images/optimized/pasttrack_berry_hill_colliery_fenton_7089.480w.4f2c1f1a.avif"
       }
     }
   },

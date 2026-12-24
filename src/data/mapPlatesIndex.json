@@ -976,6 +976,31 @@
     }
   },
   {
+    "file": "commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg",
+    "caption": "Severn Trent water reservoir on the Birches Head ridge above the Bucknall corridor (Geograph 358730)",
+    "alt": "2007 archival or documentary photograph showing Severn Trent water reservoir on the Birches Head ridge above the Bucknall corridor, Stoke-on-Trent",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 358730 (Wikimedia Commons)",
+    "sourceId": "commons_severn_trent_reservoir_at_birches_head_sne",
+    "date": "8 March 2007",
+    "creator": "Mike Eardley",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Severn_Trent_Reservoir_at_Birches_Head-Sneyd_Green_-_geograph.org.uk_-_358730.jpg",
+    "v": {
+      "480": "f3919743",
+      "w": 640,
+      "h": 480,
+      "p": "p",
+      "f": "c0bb3cd4",
+      "a": {
+        "480": "6887d978",
+        "f": "f7c1bd8f"
+      }
+    }
+  },
+  {
     "file": "commons_2007_st_andrews_sneyd_green_geograph_358924.jpg",
     "caption": "St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
     "alt": "9 March 2007 documentary photograph: St Andrew Parish Church, Sneyd Green serving the northern Leek Road corridor (Geograph 358924)",
@@ -4680,6 +4705,30 @@
       "a": {
         "480": "3360b528",
         "f": "93271fad"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_berry_hill_colliery_fenton_7089.jpg",
+    "caption": "1950–1960 — Berry Hill Colliery, Fenton (Past Track 7089)",
+    "alt": "Berry Hill colliery, Fenton (1863-1960). This colliery occupied three sites in the same area.",
+    "category": "Geology & Mining",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 7089",
+    "sourceId": "pasttrack_7089",
+    "date": "1950–1960",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7089",
+    "v": {
+      "480": "5f82f5b2",
+      "w": 720,
+      "h": 545,
+      "p": "p",
+      "f": "e1658e07",
+      "a": {
+        "480": "4f2c1f1a",
+        "f": "8b9e3c65"
       }
     }
   },

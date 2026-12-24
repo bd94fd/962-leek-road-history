@@ -3372,6 +3372,198 @@
         ],
         "revision": 3
       }
+    },
+    "story:staffordshire-potteries-waterworks": {
+      "male": {
+        "src": "/audio/male/story-staffordshire-potteries-waterworks.mp3",
+        "durationSec": 87.26,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.81
+          },
+          {
+            "startSec": 4.41,
+            "endSec": 18.32
+          },
+          {
+            "startSec": 18.74,
+            "endSec": 35.76
+          },
+          {
+            "startSec": 36.18,
+            "endSec": 56.46
+          },
+          {
+            "startSec": 56.88,
+            "endSec": 71.72
+          },
+          {
+            "startSec": 72.14,
+            "endSec": 87.26
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-staffordshire-potteries-waterworks.mp3",
+        "durationSec": 78.74,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.66
+          },
+          {
+            "startSec": 4.26,
+            "endSec": 16.52
+          },
+          {
+            "startSec": 16.94,
+            "endSec": 32.46
+          },
+          {
+            "startSec": 32.88,
+            "endSec": 49.73
+          },
+          {
+            "startSec": 50.15,
+            "endSec": 64.48
+          },
+          {
+            "startSec": 64.9,
+            "endSec": 78.74
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:potters-lead-poisoning-and-silicosis": {
+      "male": {
+        "src": "/audio/male/story-potters-lead-poisoning-and-silicosis.mp3",
+        "durationSec": 91.1,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.77
+          },
+          {
+            "startSec": 5.37,
+            "endSec": 19.51
+          },
+          {
+            "startSec": 19.93,
+            "endSec": 36.57
+          },
+          {
+            "startSec": 36.99,
+            "endSec": 53.64
+          },
+          {
+            "startSec": 54.06,
+            "endSec": 72.85
+          },
+          {
+            "startSec": 73.27,
+            "endSec": 91.1
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-potters-lead-poisoning-and-silicosis.mp3",
+        "durationSec": 88.8,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.13
+          },
+          {
+            "startSec": 4.73,
+            "endSec": 19.45
+          },
+          {
+            "startSec": 19.87,
+            "endSec": 35.63
+          },
+          {
+            "startSec": 36.05,
+            "endSec": 52.41
+          },
+          {
+            "startSec": 52.83,
+            "endSec": 70.49
+          },
+          {
+            "startSec": 70.91,
+            "endSec": 88.8
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:berry-hill-colliery-and-brickworks": {
+      "male": {
+        "src": "/audio/male/story-berry-hill-colliery-and-brickworks.mp3",
+        "durationSec": 87.19,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.41
+          },
+          {
+            "startSec": 5.01,
+            "endSec": 22.65
+          },
+          {
+            "startSec": 23.07,
+            "endSec": 38.55
+          },
+          {
+            "startSec": 38.97,
+            "endSec": 55.83
+          },
+          {
+            "startSec": 56.25,
+            "endSec": 71.22
+          },
+          {
+            "startSec": 71.64,
+            "endSec": 87.19
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-berry-hill-colliery-and-brickworks.mp3",
+        "durationSec": 80.11,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.83
+          },
+          {
+            "startSec": 4.43,
+            "endSec": 20.11
+          },
+          {
+            "startSec": 20.53,
+            "endSec": 34.47
+          },
+          {
+            "startSec": 34.89,
+            "endSec": 50.57
+          },
+          {
+            "startSec": 50.99,
+            "endSec": 65.91
+          },
+          {
+            "startSec": 66.33,
+            "endSec": 80.11
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

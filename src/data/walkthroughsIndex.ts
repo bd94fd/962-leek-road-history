@@ -37,6 +37,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0145,
     lon: -2.1295,
   },
+  'berry-hill-brickworks': {
+    shortTitle: 'Berry Hill Colliery & Brickworks',
+    lat: 53.0124,
+    lon: -2.1518,
+  },
   'berry-hill-colliery': {
     shortTitle: 'Berry Hill Colliery',
     lat: 53.0198,
@@ -46,6 +51,16 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Birches Head & St Matthew’s Parish Corridor',
     lat: 53.0328,
     lon: -2.1605,
+  },
+  'birches-head-water-reservoir': {
+    shortTitle: 'Birches Head Water Reservoir',
+    lat: 53.0369,
+    lon: -2.1592,
+  },
+  'bucknall-china-works': {
+    shortTitle: 'Bucknall China Works',
+    lat: 53.023547,
+    lon: -2.149402,
   },
   'bucknall-flint-mill': {
     shortTitle: 'Bucknall Flint Mill',

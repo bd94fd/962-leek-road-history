@@ -3430,6 +3430,234 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_ho45_10305_119620_hanley_burials_1904',
     ],
   },
+  'staffordshire-potteries-waterworks': {
+    routeTier: 'extension',
+    themeIds: ['corridor', 'village'],
+    timelineEras: ['Victorian', 'Interwar & WWII', 'Post-War'],
+    tone: 'uplifting',
+    paragraphs: [
+      'In the early Victorian Potteries, clean water was hard to find. Families in Hanley and Bucknall drew buckets from shallow yard wells or smoky streams. As terraced streets packed tighter, dirty water spread fever through every valley.',
+      'In November 1846, engineers published a bold rescue plan. They would tap cold Moorlands springs at Wall Grange and pipe them south over the ridge. Parliament passed the founding Waterworks Act in 1847, and local backers subscribed in full by 1848.',
+      'In July 1850, the Duke of Sutherland conveyed the Wall Grange springs to the young company. Soon cast-iron mains carried fresh water through Abbey Hulton, The Birches, and Northwood into Hanley. By 1852, local potters like Ridgway and Twemlow backed fresh capital to keep the pipes spreading.',
+      'Demand kept growing as the towns boomed. A new extension notice in 1860 linked Ladderedge to the ridge-top reservoir at Birches Head. Deep boreholes followed at Wall Grange in 1890, and a public Water Board took charge in 1924.',
+      'Fresh taps changed daily life across North Staffordshire. Even in 1959 and 1960, MPs still debated cast-iron pipe tenders for the growing network. Today, the covered reservoir above Birches Head still holds clean water high above the valley.',
+    ],
+    spotToday:
+      'Head up the Birches Head ridge near Sneyd Green to spot the grass-banked Severn Trent service reservoir overlooking Bucknall and the Caldon Canal valley.',
+    didYouKnow:
+      'Eight separate Acts of Parliament between 1847 and 1928 expanded the Staffordshire Potteries mains before the network later became part of Severn Trent Water!',
+    openQuestions: [
+      {
+        question:
+          'What exact route did engineers Simpson and Elliot survey for the first 1847 water main through Abbey Hulton and The Birches?',
+        clue: 'The original 1847 deposited plans, sections, and book of reference survive in the Parliamentary Archives (YHL/PO/PB/3/plan1847/S297) alongside Staffordshire Record Office Wall Grange deeds (D5569/1/2–3).',
+      },
+      {
+        question:
+          'When did the first piped standpipes and indoor cold taps reach the terraced streets of Bucknall and Northwood?',
+        clue: 'Stoke-on-Trent City Archives holds the 1848–1852 Staffordshire Potteries Waterworks subscription contracts (SD1256/EMT6/848 and FM8/852) and Water Board supply records.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Caldon Canal — A Cut Above the Rest (1972)',
+        year: '1972',
+        url: 'https://www.macearchive.org/films/caldon-canal-cut-above-rest',
+        matchNote:
+          'Follows the Caldon Canal valley past Hanley, Milton, and the Moorlands corridor from which Wall Grange springs were piped.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE / BFI',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Filmed in the same year MPs debated Staffordshire Potteries Water Board pipe tenders for Stoke-on-Trent.',
+      },
+    ],
+    sourceIds: [
+      'ukla_1847_staffs_potteries_waterworks',
+      'ukla_1849_staffs_potteries_waterworks_ext',
+      'ukla_1853_staffs_potteries_waterworks_consol',
+      'ukla_1888_staffs_potteries_waterworks',
+      'ukla_1912_staffs_potteries_waterworks',
+      'ukla_1922_staffs_potteries_waterworks',
+      'ukla_1924_staffs_potteries_water_board',
+      'ukla_1928_staffs_potteries_water_board',
+      'yhl_po_pb_3_plan1847_s297_waterworks',
+      'sca_sd1256_emt6_848_waterworks_subscription_1848',
+      'sro_d5569_1_2_wall_grange_springs_1850',
+      'sca_sd1256_fm8_852_waterworks_contract_1852',
+      'sro_d5569_1_3_wall_grange_boreholes_1890',
+      'london_gazette_20661_waterworks_bill_1846',
+      'london_gazette_22448_waterworks_ext_1860',
+      'london_gazette_32882_water_board_bill_1923',
+      'london_gazette_33331_water_board_bill_1927',
+      'hansard_1959_04_14_water_board_cast_iron_pipes',
+      'hansard_1960_06_19_water_board_tenders',
+      'commons_severn_trent_reservoir_at_birches_head_sne',
+    ],
+  },
+  'potters-lead-poisoning-and-silicosis': {
+    routeTier: 'extension',
+    themeIds: ['pottery', 'industry'],
+    timelineEras: ['Victorian', 'Edwardian & WWI', 'Interwar & WWII', 'Post-War'],
+    tone: 'tragic',
+    paragraphs: [
+      'Behind every glossy teapot and dinner plate made in Hanley and Bucknall lay two hidden killers. Dippers plunged bare hands into raw lead glaze every shift. Across the yard, crushed flint dust hung in the air and scarred workers’ lungs.',
+      'Government inquiries exposed the toll early. In 1842, inspectors questioned 150 child potters across Staffordshire. By 1864, Dr John Arlidge studied 1,353 male potters in Stoke and Hanley and proved their lungs gave out far too young.',
+      'The Factory Acts Extension Act of 1864 brought potbanks under national rules for the first time. Still, danger raged on. An 1893 inquiry found bronchitis caused 42 per cent of local potters’ deaths, while workers drew blazing ovens at up to 200 degrees.',
+      'Reform came slowly through fierce local pressure. A Lady Factory Inspector arrived in 1898, and chemist William Burton tested safer low-lead glazes across Hanley potbanks in 1899. In 1913, MP Josiah Wedgwood still pressed Parliament over fresh lead-poisoning returns.',
+      'Even as lead cases fell, flint-dust silicosis stayed deadly. Special dust rules took effect in 1932, yet 33 Stoke potters were still certified with silicosis in 1947. Strict 1950 health and welfare rules finally banned raw lead glazes and made dust control mandatory.',
+    ],
+    spotToday:
+      'Look along Werrington Road and Bucknall village near the old Bucknall China Works and Ruxley Road flint mills, where local families worked daily with clay, flint, and glaze.',
+    didYouKnow:
+      'In May 1948, Stoke doctor and MP Barnett Stross told Parliament that the Silicosis Medical Board had certified 73 local workers in one year!',
+    openQuestions: [
+      {
+        question:
+          'Which Bucknall and Hanley workers appear in the surviving 1930s and 1940s pottery silicosis medical registers?',
+        clue: 'Stoke-on-Trent City Archives holds the original bundle of pottery workers’ examination registers kept under the Silicosis and Asbestosis Medical Arrangements Scheme (SD4842/1/61).',
+      },
+      {
+        question:
+          'Which local potbanks were first inspected after the Home Office appointed a Lady Inspector for the Potteries in 1898?',
+        clue: 'Home Office Registered Papers at The National Archives (TNA HO 45/9851–9853/B12393E, HO 45/9933/B26610, and HO 45/9988/X74420) preserve the 1892–1900 inspection files and lead-poisoning inquests.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE / BFI',
+        title: 'Look Around: 23.09.1964: The Potteries (1964)',
+        year: '1964',
+        url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+        matchNote:
+          'Shows Stoke-on-Trent pottery workers, factory floors, and modernised post-war potbanks fourteen years after the 1950 Health and Welfare Regulations.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE / BFI',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Captures the bottle ovens, kiln yards, and pottery communities of Stoke-on-Trent at the end of the smoke-and-dust era.',
+      },
+    ],
+    sourceIds: [
+      'tna_ho45_7570_potteries_factory_acts_1864_1866',
+      'tna_ho45_9851_b12393e_potteries_lead_vol1',
+      'tna_ho45_9852_b12393e_potteries_lead_vol2',
+      'tna_ho45_9853_b12393e_potteries_lead_vol3',
+      'tna_ho45_9933_b26610_potteries_lady_inspector',
+      'tna_ho45_9988_x74420_potteries_lead_inquests',
+      'tna_ho45_10420_r69_lead_poisoning_return',
+      'tna_pin12_25_diseases_pottery_workers',
+      'tna_pin12_26_silicosis_committee_pottery',
+      'tna_pin12_82_silicosis_medical_scheme_pottery',
+      'tna_lab2_2152_shw529084_8_silicosis_draft_1930',
+      'tna_lab2_2152_shw529084_28_bpmf_silicosis_1931',
+      'tna_lab2_2152_shw529084_31_silicosis_agreement_1932',
+      'tna_lab62_36_silicosis_pottery_1942_1943',
+      'tna_lab14_270_draft_pottery_welfare_1938_1947',
+      'tna_lab14_1014_pottery_welfare_inquiry_1949',
+      'tna_lab14_577_pottery_jsc_1954_1959',
+      'tna_lab14_653_pottery_pilot_survey_1956_1958',
+      'sca_sd4842_1_61_pottery_silicosis_registers',
+      'wellcome_qf2g94xt_1843_childrens_employment',
+      'wellcome_ue2au54w_1863_childrens_employment',
+      'wellcome_x8jwujfw_1864_arlidge_stoke_mortality',
+      'wellcome_yb4b65uj_1892_arlidge_occupations',
+      'wellcome_px3u7h7w_1893_potteries_inquiry_c7240',
+      'wellcome_tfgdgda4_1899_burton_lead_pottery',
+      'ukpga_1864_c48_factory_acts_extension',
+      'gazette_1932_33829_p3414_pottery_silicosis_regs',
+      'gazette_1947_38097_p4807_pottery_health_regs',
+      'gazette_1949_38518_p388_draft_pottery_welfare_regs',
+      'gazette_1950_38822_p417_pottery_welfare_regs',
+      'uksi_1950_65_pottery_health_welfare_regs',
+      'hansard_1913_05_01_vol52_potteries_lead_poisoning',
+      'hansard_1948_05_11_vol450_stoke_silicosis',
+      'hansard_1949_02_01_vol460_north_staffs_pneumoconiosis',
+      'hansard_1950_07_13_vol477_north_staffs_disabled_men',
+      'pasttrack_15362',
+    ],
+  },
+  'berry-hill-colliery-and-brickworks': {
+    routeTier: 'extension',
+    themeIds: ['industry', 'corridor'],
+    timelineEras: ['Georgian', 'Victorian', 'Interwar & WWII', 'Post-War'],
+    tone: 'dramatic',
+    paragraphs: [
+      'South of Bucknall and Northwood Station, Berry Hill rose as a powerhouse of coal and fireclay. As early as 1748, Godfrey Clarke leased Berry Hill coal mines to Jeremiah Smith of Great Fenton. By 1803, estate letters already tracked the expanding pits.',
+      'Pottery masters soon saw the value of fuel right beside their ovens. By 1841, William Taylor Copeland was operating Berry Hill Colliery. Across the next century, the colliery spread over three neighbouring sites between Botteslow and Fenton.',
+      'Deep shafts needed heavy steam pumps to keep underground galleries dry. A 1913 parish boundary order even marked Berry Hill Colliery Pumping Station as a landmark beside Leek Road. In 1943, wartime miners transferred here from New Haden Colliery to keep coal flowing.',
+      'Nationalisation brought pithead baths and fresh investment in 1947, while the old private colliery company wound up in 1952. Yet the deep coal seams could not last forever. National Coal Board files closed Berry Hill Colliery for good by 1962.',
+      'Even after the winding wheels stopped, Berry Hill stayed busy. The National Coal Board ran an Area Surveying Office, a Computer Centre, and an Archive Centre there into 1977. Meanwhile, Berry Hill Brickworks kept firing clay bricks well into 1970.',
+    ],
+    spotToday:
+      'Look south from the Bucknall valley toward Berry Hill Fields and Fenton, where green reclaimed slopes now cover the vanished spoil tips, pit yards, and brickworks.',
+    didYouKnow:
+      'In May 1956, Berry Hill Colliery earned a Queen’s Birthday Honours citation just a few years before the deep pit closed for good!',
+    openQuestions: [
+      {
+        question:
+          'Where exactly did Berry Hill Colliery’s three successive shaft sites stand across Botteslow and Fenton?',
+        clue: 'National Coal Board closure and photographic files (TNA COAL 77/559, COAL 80/96, and COAL 80/1293) alongside 19th-century OS 25-inch sheets chart the three pit yards.',
+      },
+      {
+        question:
+          'What survives in the National Coal Board photographic negatives of Berry Hill’s 1962 Computer Centre and 1977 Archive Centre?',
+        clue: 'TNA COAL 80/95 (1962–1963) and COAL 80/1292 (1977) hold official NCB photographs of Berry Hill’s post-closure technical and archive buildings.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: "There's Diamonds Under the Dirt (1972)",
+        year: '1972',
+        url: 'https://www.macearchive.org/films/theres-diamonds-under-dirt',
+        matchNote:
+          'Documents Stoke-on-Trent’s coal-mining heritage and the green reclamation of pit tips like Berry Hill.',
+      },
+      {
+        kind: 'youtube',
+        youtubeId: 'k0Hcpi4JNOg',
+        title: 'Biddulph Valley Coal Train (terminating at Bucknall Station remains)',
+        channel: '@5DVIDEO (YouTube)',
+        matchNote:
+          'Follows the coal-hauling railway corridor immediately north of Berry Hill Colliery and its spoil horizon.',
+      },
+    ],
+    sourceIds: [
+      'sro_dw1733_c_3_96_berry_hill',
+      'london_gazette_1913_all_saints',
+      'hansard_1946_berry_hill_new_haden',
+      'london_gazette_1952_berry_hill_39592',
+      'london_gazette_1956_berry_hill_40787',
+      'london_gazette_1965_berry_hill_43568',
+      'london_gazette_1969_berry_hill_44961',
+      'london_gazette_1970_berry_hill_45024',
+      'tna_coal34_74_berry_hill',
+      'tna_coal34_1049_berry_hill',
+      'tna_coal35_85_berry_hill',
+      'tna_coal38_944_berry_hill',
+      'tna_coal77_558_berry_hill',
+      'tna_coal77_559_berry_hill',
+      'tna_coal80_95_berry_hill',
+      'tna_coal80_96_berry_hill',
+      'tna_coal80_1292_berry_hill',
+      'tna_coal80_1293_berry_hill',
+      'vch_w86_staffs_vol8_fenton',
+      'pasttrack_7089',
+    ],
+  },
 };
 
 export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {
