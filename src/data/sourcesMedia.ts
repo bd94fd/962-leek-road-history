@@ -17016,4 +17016,344 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Flickr 6815710035',
     url: 'https://www.flickr.com/photos/93173492@N00/6815710035',
   },
+  // --- Track C Historic Museum & Archive Visuals (CRT, Europeana, SMG/NRM, MACE) ---
+  crt_trackc_extrasimage7644: {
+    id: 'crt_trackc_extrasimage7644',
+    label: 'Canal & River Trust D8439 — Trent & Mersey Canal: Trentham Lock (1959)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'D8439',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE7644',
+  },
+  crt_trackc_bw109_1_1_11: {
+    id: 'crt_trackc_bw109_1_1_11',
+    label:
+      'Canal & River Trust BW109/1/1/11 — North Staffordshire Railway Canal Department deeds & letter (1894–1895)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW109/1/1/11',
+    url: 'https://collections.canalrivertrust.org.uk/bw109.1.1.11',
+  },
+  crt_trackc_bw197_2_11_18: {
+    id: 'crt_trackc_bw197_2_11_18',
+    label:
+      'Canal & River Trust BW197/2/11/18 — Trent & Mersey Canal milepost at Kidsgrove (August 1959)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/18',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.18',
+  },
+  crt_trackc_bw197_2_11_42: {
+    id: 'crt_trackc_bw197_2_11_42',
+    label:
+      'Canal & River Trust BW197/2/11/42 — Paired locks at Kidsgrove, Trent & Mersey Canal (1960s)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/42',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.42',
+  },
+  crt_trackc_crt_bw_ddx_6_26: {
+    id: 'crt_trackc_crt_bw_ddx_6_26',
+    label:
+      'Canal & River Trust CRT/BW/DDX/6/26 — Block prints of narrowboat and girl by canal in the Potteries',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'CRT/BW/DDX/6/26',
+    url: 'https://collections.canalrivertrust.org.uk/crt.bw.ddx.6.26',
+  },
+  crt_trackc_crt_mor_2_21: {
+    id: 'crt_trackc_crt_mor_2_21',
+    label:
+      'Canal & River Trust CRT/MOR/2/21 — Potteries canal-side pottery works with teapot window display (ca. 1998)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'CRT/MOR/2/21',
+    url: 'https://collections.canalrivertrust.org.uk/crt.mor.2.21',
+  },
+  crt_trackc_crt_wild_183: {
+    id: 'crt_trackc_crt_wild_183',
+    label: 'Canal & River Trust CRT/WILD/183 — Ground paddle at Trentham, Trent & Mersey Canal',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'CRT/WILD/183',
+    url: 'https://collections.canalrivertrust.org.uk/crt.wild.183',
+  },
+  europeana_trackc_2059209_3666_trentham_1886: {
+    id: 'europeana_trackc_2059209_3666_trentham_1886',
+    label:
+      "Europeana (Europeana 2059209/3666_11287604705_fd28b4b954_o_jpg): Trentham engraved view from 'History of Stafford and Guide to the Neighbourhood' (1886)",
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/3666_11287604705_fd28b4b954_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/3666_11287604705_fd28b4b954_o_jpg',
+  },
+  europeana_trackc_2059209_5494_burslem_1843: {
+    id: 'europeana_trackc_2059209_5494_burslem_1843',
+    label:
+      "Europeana (Europeana 2059209/5494_11020867536_2b625b91a0_o_jpg): Burslem view from John Ward's 'The Borough of Stoke-upon-Trent' (1843)",
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/5494_11020867536_2b625b91a0_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/5494_11020867536_2b625b91a0_o_jpg',
+  },
+  europeana_trackc_2059209_7381_staffs_knots_map_1895: {
+    id: 'europeana_trackc_2059209_7381_staffs_knots_map_1895',
+    label:
+      "Europeana (Europeana 2059209/7381_11232240644_7828fcb916_o_jpg): Map from 'Staffordshire Knots: The Book of the Bazaar' (6 Nov 1895)",
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/7381_11232240644_7828fcb916_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/7381_11232240644_7828fcb916_o_jpg',
+  },
+  europeana_trackc_2059209_7414_st_pauls_burslem_1895: {
+    id: 'europeana_trackc_2059209_7414_st_pauls_burslem_1895',
+    label:
+      "Europeana (Europeana 2059209/7414_11133413315_e0e3b2b785_o_jpg): St Paul's Church, Burslem from 'Staffordshire Knots' (1895)",
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/7414_11133413315_e0e3b2b785_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/7414_11133413315_e0e3b2b785_o_jpg',
+  },
+  europeana_trackc_9200182_champion_bakery_1958: {
+    id: 'europeana_trackc_9200182_champion_bakery_1958',
+    label:
+      'Europeana (Europeana 9200182/C9FF9931261778A42A8DAA51F0708BC2B916D5FE): Champion Bakery, Trent Vale, Stoke-on-Trent (1958 photograph)',
+    repository: 'Europeana / National Library of Wales',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 9200182/C9FF9931261778A42A8DAA51F0708BC2B916D5FE',
+    url: 'https://www.europeana.eu/item/9200182/C9FF9931261778A42A8DAA51F0708BC2B916D5FE',
+  },
+  europeana_trackc_9200579_e3k4hhcx_trentham_hall: {
+    id: 'europeana_trackc_9200579_e3k4hhcx_trentham_hall',
+    label: 'Europeana (Europeana 9200579/e3k4hhcx): Engraved plate of Trentham Hall, Staffordshire',
+    repository: 'Europeana / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 9200579/e3k4hhcx',
+    url: 'https://www.europeana.eu/item/9200579/e3k4hhcx',
+  },
+  europeana_trackc_9200579_x7nzww4j_infirmary_1866: {
+    id: 'europeana_trackc_9200579_x7nzww4j_infirmary_1866',
+    label:
+      'Europeana (Europeana 9200579/x7nzww4j): North Staffordshire New Infirmary, Hartshill, Stoke-upon-Trent (1866 wood engraving)',
+    repository: 'Europeana / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 9200579/x7nzww4j',
+    url: 'https://www.europeana.eu/item/9200579/x7nzww4j',
+  },
+  smg_trackc_co8406758: {
+    id: 'smg_trackc_co8406758',
+    label:
+      'Science Museum Group / NRM Y1988.67 (co8406758) — Twyfords Ltd sanitary-ware toilet bowl, Cliffe Vale, Hanley/Stoke-on-Trent (1900)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG Y1988.67 (co8406758)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8406758',
+  },
+  smg_trackc_co8594498: {
+    id: 'smg_trackc_co8594498',
+    label:
+      'Science Museum Group / NRM Y1966.24.1.253 (co8594498) — Beyer Peacock printing block: Beyer-Garratt locomotive at Sneyd Colliery',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG Y1966.24.1.253 (co8594498)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8594498',
+  },
+  smg_trackc_co8596978: {
+    id: 'smg_trackc_co8596978',
+    label:
+      'Science Museum Group / NRM Y1966.24.1.748 (co8596978) — Beyer Peacock printing block: 0-4-0+0-4-0 Beyer-Garratt locomotive for Sneyd Collieries',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG Y1966.24.1.748 (co8596978)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8596978',
+  },
+  smg_trackc_co2758: {
+    id: 'smg_trackc_co2758',
+    label:
+      'Science Museum Group / NRM 1931-619 (co2758) — Wengers Ltd. Etruria fire-clay kiln temperature indicator cone (1928–1931)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1931-619 (co2758)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co2758',
+  },
+  smg_trackc_co8058312: {
+    id: 'smg_trackc_co8058312',
+    label:
+      'Science Museum Group / NRM 1931-613/1 (co8058312) — Wengers Ltd. Etruria fire-clay kiln temperature indicator cone No. 6 (1925–1931)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1931-613/1 (co8058312)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8058312',
+  },
+  smg_trackc_co439457: {
+    id: 'smg_trackc_co439457',
+    label:
+      'Science Museum Group / NRM 1998-7802 (co439457) — Model 6-plank 10-ton private-owner coal wagon, Sneyd Colliery No. 412 of 1910',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1998-7802 (co439457)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co439457',
+  },
+  mace_trackc_central_news_17091982_stoke_city_football: {
+    id: 'mace_trackc_central_news_17091982_stoke_city_football',
+    label:
+      'MACE Archive: Central News (17 Sep 1982): Mark Chamberlain move from Port Vale to Stoke City',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-news-17091982-stoke-city-football',
+    url: 'https://www.macearchive.org/films/central-news-17091982-stoke-city-football',
+  },
+  mace_trackc_central_news_29101982_port_vale: {
+    id: 'mace_trackc_central_news_29101982_port_vale',
+    label: 'MACE Archive: Central News (29 Oct 1982): Port Vale Football Club',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-news-29101982-port-vale',
+    url: 'https://www.macearchive.org/films/central-news-29101982-port-vale',
+  },
+  mace_trackc_atv_today_01021979_arthur_berry_staffordshire_poet: {
+    id: 'mace_trackc_atv_today_01021979_arthur_berry_staffordshire_poet',
+    label: 'MACE Archive: ATV Today (1 Feb 1979): Arthur Berry, Potteries poet and playwright',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-01021979-arthur-berry-staffordshire-poet',
+    url: 'https://www.macearchive.org/films/atv-today-01021979-arthur-berry-staffordshire-poet',
+  },
+  mace_trackc_atv_today_02031981_arthur_berry: {
+    id: 'mace_trackc_atv_today_02031981_arthur_berry',
+    label: 'MACE Archive: ATV Today (2 Mar 1981): Interview with Potteries playwright Arthur Berry',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-02031981-arthur-berry',
+    url: 'https://www.macearchive.org/films/atv-today-02031981-arthur-berry',
+  },
+  mace_trackc_atv_today_02051977_football_hooligans_victim: {
+    id: 'mace_trackc_atv_today_02051977_football_hooligans_victim',
+    label: 'MACE Archive: ATV Today (2 May 1977): Aftermath of Stoke City match violence',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-02051977-football-hooligans-victim',
+    url: 'https://www.macearchive.org/films/atv-today-02051977-football-hooligans-victim',
+  },
+  mace_trackc_atv_today_06071970_bbc_radio_stoke: {
+    id: 'mace_trackc_atv_today_06071970_bbc_radio_stoke',
+    label: 'MACE Archive: ATV Today (6 Jul 1970): BBC Radio Stoke two years on',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-06071970-bbc-radio-stoke',
+    url: 'https://www.macearchive.org/films/atv-today-06071970-bbc-radio-stoke',
+  },
+  mace_trackc_atv_today_11051981_peoples_march_jobs: {
+    id: 'mace_trackc_atv_today_11051981_peoples_march_jobs',
+    label:
+      "MACE Archive: ATV Today (11 May 1981): People's March for Jobs arrives in Stoke-on-Trent",
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-11051981-peoples-march-jobs',
+    url: 'https://www.macearchive.org/films/atv-today-11051981-peoples-march-jobs',
+  },
+  mace_trackc_atv_today_23041975_jogging_employees_stoke_trent_factory: {
+    id: 'mace_trackc_atv_today_23041975_jogging_employees_stoke_trent_factory',
+    label:
+      'MACE Archive: ATV Today (23 Apr 1975): Michelin tyre factory workers jogging in Stoke-on-Trent',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-23041975-jogging-employees-stoke-trent-factory',
+    url: 'https://www.macearchive.org/films/atv-today-23041975-jogging-employees-stoke-trent-factory',
+  },
+  mace_trackc_atv_today_25021981_royal_doulton: {
+    id: 'mace_trackc_atv_today_25021981_royal_doulton',
+    label: 'MACE Archive: ATV Today (25 Feb 1981): Royal Doulton pottery works, Stoke-on-Trent',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-25021981-royal-doulton',
+    url: 'https://www.macearchive.org/films/atv-today-25021981-royal-doulton',
+  },
+  mace_trackc_central_lobby_29111984_staffordshire_miners: {
+    id: 'mace_trackc_central_lobby_29111984_staffordshire_miners',
+    label:
+      'MACE Archive: Central Lobby (29 Nov 1984): Staffordshire miners rally in Stoke-on-Trent',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-lobby-29111984-staffordshire-miners',
+    url: 'https://www.macearchive.org/films/central-lobby-29111984-staffordshire-miners',
+  },
+  mace_trackc_central_news_10061983_motorcycle_jump: {
+    id: 'mace_trackc_central_news_10061983_motorcycle_jump',
+    label: 'MACE Archive: Central News (10 Jun 1983): Motorcycle stunt event at Trentham Gardens',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-news-10061983-motorcycle-jump',
+    url: 'https://www.macearchive.org/films/central-news-10061983-motorcycle-jump',
+  },
+  mace_trackc_central_news_16081982_newshound_fun_run: {
+    id: 'mace_trackc_central_news_16081982_newshound_fun_run',
+    label: 'MACE Archive: Central News (16 Aug 1982): Stoke-on-Trent police youth scheme',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-news-16081982-newshound-fun-run',
+    url: 'https://www.macearchive.org/films/central-news-16081982-newshound-fun-run',
+  },
+  mace_trackc_midlands_news_02111964_factory_fire_stoke_trent: {
+    id: 'mace_trackc_midlands_news_02111964_factory_fire_stoke_trent',
+    label: 'MACE Archive: Midlands News (2 Nov 1964): Factory fire in Stoke-on-Trent',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-02111964-factory-fire-stoke-trent',
+    url: 'https://www.macearchive.org/films/midlands-news-02111964-factory-fire-stoke-trent',
+  },
+  mace_trackc_midlands_news_07121966_coal_production_hem_heath_colliery: {
+    id: 'mace_trackc_midlands_news_07121966_coal_production_hem_heath_colliery',
+    label:
+      'MACE Archive: Midlands News (7 Dec 1966): Hem Heath Colliery reaches 1 million tons output',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-07121966-coal-production-hem-heath-colliery',
+    url: 'https://www.macearchive.org/films/midlands-news-07121966-coal-production-hem-heath-colliery',
+  },
+  mace_trackc_midlands_news_21101963_air_products_ltd: {
+    id: 'mace_trackc_midlands_news_21101963_air_products_ltd',
+    label:
+      'MACE Archive: Midlands News (21 Oct 1963): Air Products Ltd. factory opens in Stoke-on-Trent',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-21101963-air-products-ltd',
+    url: 'https://www.macearchive.org/films/midlands-news-21101963-air-products-ltd',
+  },
+  mace_trackc_midlands_news_22081969_commemorative_moon_landing_mugs: {
+    id: 'mace_trackc_midlands_news_22081969_commemorative_moon_landing_mugs',
+    label:
+      'MACE Archive: Midlands News (22 Aug 1969): Moon-landing mugs at Portmeirion Pottery, Stoke',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-22081969-commemorative-moon-landing-mugs',
+    url: 'https://www.macearchive.org/films/midlands-news-22081969-commemorative-moon-landing-mugs',
+  },
+  mace_trackc_midlands_news_26031963_stoke_station: {
+    id: 'mace_trackc_midlands_news_26031963_stoke_station',
+    label:
+      'MACE Archive: Midlands News (26 Mar 1963): Dispute over listing Stoke-on-Trent Railway Station',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-26031963-stoke-station',
+    url: 'https://www.macearchive.org/films/midlands-news-26031963-stoke-station',
+  },
+  mace_trackc_midlands_news_27061966_inauguration_railways_diversion: {
+    id: 'mace_trackc_midlands_news_27061966_inauguration_railways_diversion',
+    label:
+      'MACE Archive: Midlands News (27 Jun 1966): Railway diversion inaugurated at Stoke-on-Trent',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-27061966-inauguration-railways-diversion',
+    url: 'https://www.macearchive.org/films/midlands-news-27061966-inauguration-railways-diversion',
+  },
+  mace_trackc_midlands_news_29061966_princess_margaret_keele_university: {
+    id: 'mace_trackc_midlands_news_29061966_princess_margaret_keele_university',
+    label:
+      "MACE Archive: Midlands News (29 Jun 1966): Princess Margaret at King's Hall, Stoke-on-Trent",
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-29061966-princess-margaret-keele-university',
+    url: 'https://www.macearchive.org/films/midlands-news-29061966-princess-margaret-keele-university',
+  },
 } as const satisfies Record<string, SourceRecord>;

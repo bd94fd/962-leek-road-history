@@ -1286,6 +1286,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 9 February 2009 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'smg_1931_co8594498_beyer_garratt_sneyd_colliery.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A 1931–1955 Beyer Peacock printing block showing a heavy Beyer-Garratt steam locomotive working at Sneyd Colliery in Burslem (NRM Y1966.24.1.253).',
+      whyItMatters:
+        "Illustrates the sheer industrial haulage power needed to shift coal out of Sneyd Colliery's deep shafts during the pit's peak decades.",
+    },
+    {
+      file: 'smg_1931_co8596978_beyer_garratt_sneyd_collieries.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A 1931–1955 Beyer Peacock works printing block of the 0-4-0+0-4-0 Beyer-Garratt locomotive built for Sneyd Collieries Ltd (NRM Y1966.24.1.748).',
+      whyItMatters:
+        "Documents the specialised colliery locomotive fleet that worked the steep sidings above Sneyd's deep underground seams.",
+    },
+    {
+      file: 'smg_1975_co439457_sneyd_colliery_coal_wagon_model.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1975 National Railway Museum scale model depicting Sneyd Collieries private-owner 10-ton coal wagon No. 412 in its 1910 livery (NRM 1998-7802).',
+      whyItMatters:
+        'Shows the distinctive private-owner coal wagons that carried North Staffordshire coal from Sneyd Colliery across the local rail network.',
+    },
   ],
   'young-river-trent': [
     {
@@ -2277,6 +2301,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Preserves an authentic 12 November 1983 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
     },
+    {
+      file: 'mace_1982_central_news_17091982_stoke_city_football.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Central News television broadcast still (17 September 1982) covering Mark Chamberlain's move from Port Vale to local rivals Stoke City (MACE Archive).",
+      whyItMatters:
+        'Captures the fierce Potteries football rivalry between Port Vale and Stoke City during the early 1980s.',
+    },
+    {
+      file: 'mace_1982_central_news_29101982_port_vale.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Central News broadcast still (29 October 1982) from Bob Hall's television report on Port Vale Football Club in Burslem (MACE Archive).",
+      whyItMatters:
+        "Shows Port Vale at Vale Park in Burslem during a standout 1982 season, three decades after leaving Hanley's Old Recreation Ground.",
+    },
   ],
   'hanley-markets-halls-and-theatres': [
     {
@@ -2515,6 +2555,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022, photographed by Nigel S).',
       whyItMatters:
         'Adds a verified 20 November 2022 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'smg_1900_co8406758_twyfords_sanitary_ware_toilet_bowl.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1900 glazed ceramic sanitary-ware toilet bowl made by Twyfords Ltd at Cliffe Vale Works in Hanley (Science Museum Group Y1988.67).',
+      whyItMatters:
+        'Shows the finished sanitary ware that turned Potteries canal-side works like Twyfords into household names worldwide.',
     },
   ],
 

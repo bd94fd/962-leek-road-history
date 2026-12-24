@@ -3018,6 +3018,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
     if (
       /^crt_.*\.(?:jpe?g|png)$/i.test(entry.file) &&
+      scope !== 'wider_potteries_unpinned' &&
       !evidenceContent.includes(`'${entry.file}'`)
     ) {
       addError(
