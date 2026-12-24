@@ -2716,6 +2716,81 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Marks the former colliery and brickworks landscape where deep shafts once worked coal and fireclay beneath Botteslow and Fenton.',
     },
   ],
+  'milton-fenton-manor-branch-railways': [
+    {
+      file: 'pasttrack_1963_looking_south_from_fenton_manor_station_fe_39859.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'April 1963 Bert Bentley photograph looking south along the tracks from Fenton Manor Station on the Biddulph Valley and Leek branch line.',
+      whyItMatters:
+        'Shows the southern gateway station inspected by the Board of Trade in 1889 that linked Fenton, Bucknall, and Milton.',
+    },
+    {
+      file: 'pasttrack_1963_hanley_station_38311.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'May 1963 view along the platforms, canopies, and trackbed of Hanley Station on the Potteries Loop Line.',
+      whyItMatters:
+        'Captures the heart of the 1865 Potteries Loop Line shortly before passenger trains ended and the city bought the trackbed.',
+    },
+    {
+      file: 'pasttrack_1964_level_crossing_on_the_birches_head_road_st_33169.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'June 1964 Bert Bentley view of the railway level crossing across Birches Head Road near Hanley and Northwood.',
+      whyItMatters:
+        'Illustrates how closely branch-line trains intersected busy residential streets along the corridor.',
+    },
+    {
+      file: 'flickr_29126218976.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        '1975 photograph by David Hancox of the North Staffordshire Railway signal box at Milton Junction.',
+      whyItMatters:
+        'Documents the junction where the Biddulph Valley line split from the Leek branch toward Endon and Wall Grange.',
+    },
+    {
+      file: 'pasttrack_north_staffordshire_lines_timetable_48786.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'North Staffordshire Lines passenger railway timetable valid from 9 September 1963 to 14 June 1964.',
+      whyItMatters:
+        'Shows the final Beeching-era passenger timetable just as MPs debated branch closures and main-line upgrades in 1964.',
+    },
+    {
+      file: 'commons_2018_former_milton_station_building.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'June 2018 photograph of the surviving brick former North Staffordshire Railway station building at Milton.',
+      whyItMatters:
+        'Shows how the Victorian station house still stands beside the old Leek branch trackbed decades after passenger trains ended.',
+    },
+  ],
+  'street-rails-to-motor-buses-pet-pmt': [
+    {
+      file: 'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
+      paragraphIndex: 0,
+      whatItShows:
+        '29 September 1905 County Borough of Hanley engineering section drawing showing Cauldon Bridge raised with tram rails from Chatham Street to Cemetery Road.',
+      whyItMatters:
+        'Documents the exact street-level engineering that carried Potteries Electric Traction rails out of Hanley toward Bucknall.',
+    },
+    {
+      file: 'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'c.1900 Canal & River Trust engineering cross-section drawing of Cauldon Bridge over the Caldon Canal.',
+      whyItMatters:
+        'Shows the masonry canal arch before Hanley Corporation raised the deck in 1905 to carry electric tram rails.',
+    },
+    {
+      file: 'commons_2015_leek_road_joiners_square_4520527.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'June 2015 photograph looking along Leek Road toward Joiners Square and Hanley.',
+      whyItMatters:
+        'Shows the modern road corridor where electric tram rails once ran before PMT buses took over in 1928.',
+    },
+  ],
 };
 
 /**

@@ -1634,6 +1634,45 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1969-mellor-mineral-mills-water-abstraction': [
     'pasttrack_1963_etruria_vale_mills_on_the_caldon_canal_sto_35845.jpg',
   ],
+  '1863-nsr-biddulph-branch-and-leek-acts': [
+    'pasttrack_1964_milton_station_platform_33141.jpg',
+    'flickr_29126218976.jpg',
+  ],
+  '1865-potteries-loop-line-act-and-inspections': [
+    'pasttrack_1963_hanley_station_38311.jpg',
+    'pasttrack_1964_level_crossing_on_the_birches_head_road_st_33169.jpg',
+  ],
+  '1872-cheddleton-junction-accident-and-branch-inspections': [
+    'pasttrack_1963_looking_south_from_fenton_manor_station_fe_39859.jpg',
+    'flickr_1986_51404818747_lms_milton_junction_signal_box_nsr.jpg',
+    'pasttrack_1983_signal_box_ford_green_stoke_on_trent_7079.jpg',
+  ],
+  '1879-north-staffordshire-tramways-orders': [
+    'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
+    'commons_pet_tramway_route_diagram.jpg',
+  ],
+  '1896-potteries-extension-tramways-electrification': [
+    'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
+    'commons_pet_tramway_route_diagram.jpg',
+  ],
+  '1928-potteries-electric-tramway-discontinuance': [
+    'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
+    'flickr_1955_55176585871_fanfare.jpg',
+  ],
+  '1935-stoke-omnibus-fares-commons-debates': [
+    'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
+    'commons_1970_bus_leaving_hanley_bus_station_7052508.jpg',
+    'flickr_2987898748.jpg',
+  ],
+  '1959-leek-stoke-branch-closure-commons-debates': [
+    'pasttrack_1964_milton_station_platform_33141.jpg',
+    'pasttrack_north_staffordshire_lines_timetable_48786.jpg',
+    'pasttrack_1964_resource_details_33686.jpg',
+  ],
+  '1969-hanley-loop-line-closure-and-city-sale': [
+    'pasttrack_1963_hanley_station_38311.jpg',
+    'pasttrack_1964_level_crossing_on_the_birches_head_road_st_33169.jpg',
+  ],
 };
 
 /**

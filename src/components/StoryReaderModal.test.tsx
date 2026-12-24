@@ -104,7 +104,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     );
 
     // Top story progress header (stacked on mobile, inline on sm+)
-    expect(screen.getByText('Story 1 of 12')).toBeTruthy();
+    expect(screen.getByText('Story 1 of 14')).toBeTruthy();
     expect(screen.getByText('Trains & Canal')).toBeTruthy();
 
     // Play read-aloud (spoken-first documentary script via HTML5 <audio>)
@@ -404,7 +404,7 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
     const eyebrowParagraph = header?.querySelector('p');
     expect(eyebrowParagraph?.className).toContain('truncate');
-    expect(eyebrowParagraph?.textContent).toContain('Story 1 of 12');
+    expect(eyebrowParagraph?.textContent).toContain('Story 1 of 14');
     expect(eyebrowParagraph?.textContent).toContain(' · ');
     expect(eyebrowParagraph?.textContent).toContain('Trains & Canal');
 

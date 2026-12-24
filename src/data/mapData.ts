@@ -1673,6 +1673,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'hansard_1963_03_27_caldon_canal_closure',
       'hansard_1968_07_22_transport_bill_caldon_lords',
       'london_gazette_45253_caldon_abstraction_1970',
+      'tna_bt31_30923_12663_nst_co_ltd_1878',
+      'ukla_1896_c166_tramways_orders_confirmation',
+      'ia_mot_tramways_return_1928_29',
     ],
   },
   // Additional geo-tagged corridor photographs & architecture pins from imageManifest.json
@@ -2489,6 +2492,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_milton_station_2018',
       'commons_geograph_6067313',
       'commons_geograph_6411441',
+      'tna_mt6_28_49_nsr_biddulph_branch_1863',
+      'tna_rail532_31_nsr_contract_plans_1864',
+      'hansard_1959_05_13_branch_lines_staffordshire',
+      'hansard_1964_02_12_leek_stoke_line_closure',
     ],
   },
   {
@@ -3087,7 +3094,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1963–2024 (Past Track 38752 / Geograph 5546606)',
     summary:
       'North Staffordshire Railway station on the Biddulph Valley line and Leek branch south of Bucknall & Northwood, photographed by Bert Bentley in April 1963 and paired with modern 2017–2024 views of Victoria Road and Fenton Park.',
-    sourceIds: ['pasttrack_38752', 'commons_2017_victoria_road_fenton_low_5546606'],
+    sourceIds: [
+      'pasttrack_38752',
+      'commons_2017_victoria_road_fenton_low_5546606',
+      'tna_mt6_500_1_nsr_fenton_manor_1889',
+      'tna_mt6_1063_15_nsr_fenton_level_crossing_1897',
+      'tna_rail532_145_fenton_sewers_agreement_1884',
+      'hansard_1964_02_12_leek_stoke_line_closure',
+    ],
   },
   {
     id: 'adderley-green-bucknall-mineral-railway',

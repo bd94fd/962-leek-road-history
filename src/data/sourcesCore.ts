@@ -9372,4 +9372,177 @@ export const CORE_SOURCES = {
     archiveRef: 'BBC News ceqy8wvyrzdo (29 Aug 2025)',
     url: 'https://www.bbc.co.uk/news/articles/ceqy8wvyrzdo',
   },
+  // Track A: London Gazette & Internet Archive NSR branch-line primary records (6 records)
+  london_gazette_22913_potteries_loop_line_1864: {
+    id: 'london_gazette_22913_potteries_loop_line_1864',
+    label:
+      'The London Gazette (18 November 1864, Issue 22913, p. 5556) — Parliamentary Notice for the North Staffordshire Railway (Potteries Loop Line) linking the Pottery towns',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 22913, p. 5556 (18 Nov 1864)',
+    url: 'https://www.thegazette.co.uk/London/issue/22913/page/5556',
+  },
+  london_gazette_23360_nsr_tunstall_loop_1868: {
+    id: 'london_gazette_23360_nsr_tunstall_loop_1868',
+    label:
+      'The London Gazette (10 March 1868, Issue 23360, p. 1599) — Statutory notice referencing works authorised by the North Staffordshire Railway (Tunstall Line) Act 1864 and Potteries Loop Line Act 1865',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23360, p. 1599 (10 Mar 1868)',
+    url: 'https://www.thegazette.co.uk/London/issue/23360/page/1599',
+  },
+  london_gazette_23403_potteries_loop_alignment_1868: {
+    id: 'london_gazette_23403_potteries_loop_alignment_1868',
+    label:
+      'The London Gazette (24 July 1868, Issue 23403, p. 4128) — Statutory notice under the Potteries Loop Line Act 1865 specifying the alignment from Wolstanton to the south side of Waterloo Road, Burslem',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23403, p. 4128 (24 Jul 1868)',
+    url: 'https://www.thegazette.co.uk/London/issue/23403/page/4128',
+  },
+  london_gazette_23497_nsr_branches_loop_1869: {
+    id: 'london_gazette_23497_nsr_branches_loop_1869',
+    label:
+      'The London Gazette (14 May 1869, Issue 23497, p. 2823) — Statutory notice citing the North Staffordshire Railway (New Works) Act 1864, Branches Act 1864, and Potteries Loop Line Act 1865',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23497, p. 2823 (14 May 1869)',
+    url: 'https://www.thegazette.co.uk/London/issue/23497/page/2823',
+  },
+  ia_nsr_official_illustrated_guide_1908: {
+    id: 'ia_nsr_official_illustrated_guide_1908',
+    label:
+      'Internet Archive — The Official Illustrated Guide to the District Adjacent to the North Staffordshire Railway (Wood, Mitchell & Co., Hanley, 1908)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA officialillustr00railgoog (1908)',
+    url: 'https://archive.org/details/officialillustr00railgoog',
+  },
+  ia_bot_railway_returns_1874: {
+    id: 'ia_bot_railway_returns_1874',
+    label:
+      'Internet Archive — Board of Trade Railway Returns: Capital, Traffic, Receipts, and Working Expenditure of the Railway Companies of Great Britain (London, 1874)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA railwayreturnsr00tradgoog (1874)',
+    url: 'https://archive.org/details/railwayreturnsr00tradgoog',
+  },
+  // Track B: London Gazette & Internet Archive Tramways / PET / PMT primary records (13 records)
+  london_gazette_24787_nst_order_1879: {
+    id: 'london_gazette_24787_nst_order_1879',
+    label:
+      'The London Gazette (28 November 1879, Issue 24787, p. 7073) — Board of Trade Session 1880 notice under the Tramways Act 1870 for North Staffordshire Tramways (Hanley, Burslem, Tunstall)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24787, p. 7073 (28 Nov 1879)',
+    url: 'https://www.thegazette.co.uk/London/issue/24787/page/7073',
+  },
+  london_gazette_24908_nst_extensions_1880: {
+    id: 'london_gazette_24908_nst_extensions_1880',
+    label:
+      'The London Gazette (30 November 1880, Issue 24908, p. 6431) — Board of Trade Session 1881 notice for North Staffordshire Tramways Extensions',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24908, p. 6431 (30 Nov 1880)',
+    url: 'https://www.thegazette.co.uk/London/issue/24908/page/6431',
+  },
+  london_gazette_25417_nst_steam_power_1884: {
+    id: 'london_gazette_25417_nst_steam_power_1884',
+    label:
+      'The London Gazette (25 November 1884, Issue 25417, p. 5346) — Notice amending 1880/1881 North Staffordshire Tramways Orders for steam or mechanical power and partial abandonment of unbuilt sections',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25417, p. 5346 (25 Nov 1884)',
+    url: 'https://www.thegazette.co.uk/London/issue/25417/page/5346',
+  },
+  london_gazette_26684_pet_order_1895: {
+    id: 'london_gazette_26684_pet_order_1895',
+    label:
+      'The London Gazette (29 November 1895, Issue 26684, p. 6918) — Board of Trade Session 1896 opening notice for Potteries Extension Tramways (Provisional Order)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26684, p. 6918 (29 Nov 1895)',
+    url: 'https://www.thegazette.co.uk/London/issue/26684/page/6918',
+  },
+  london_gazette_27379_nst_electric_bill_1901: {
+    id: 'london_gazette_27379_nst_electric_bill_1901',
+    label:
+      'The London Gazette (22 November 1901, Issue 27379, p. 7970) — Parliamentary Notice (Session 1902) for North Staffordshire Tramways Bill (electrical power)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27379, p. 7970 (22 Nov 1901)',
+    url: 'https://www.thegazette.co.uk/London/issue/27379/page/7970',
+  },
+  london_gazette_27985_pet_byelaws_1907: {
+    id: 'london_gazette_27985_pet_byelaws_1907',
+    label:
+      'The London Gazette (11 January 1907, Issue 27985, p. 260) — Potteries Electric Traction Company Limited statutory byelaws and passenger liability rules',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27985, p. 260 (11 Jan 1907)',
+    url: 'https://www.thegazette.co.uk/London/issue/27985/page/260',
+  },
+  london_gazette_32770_pet_nst_abandonment_bill_1922: {
+    id: 'london_gazette_32770_pet_nst_abandonment_bill_1922',
+    label:
+      'The London Gazette (24 November 1922, Issue 32770, p. 8340) — Parliamentary Notice (Session 1923) by Potteries Electric Traction and North Staffordshire Tramways for omnibus and tramway abandonment powers',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32770, p. 8340 (24 Nov 1922)',
+    url: 'https://www.thegazette.co.uk/London/issue/32770/page/8340',
+  },
+  london_gazette_33166_pet_abandonment_order_1926: {
+    id: 'london_gazette_33166_pet_abandonment_order_1926',
+    label:
+      'The London Gazette (28 May 1926, Issue 33166, p. 3476) — Ministry of Transport Order: Potteries Electric Traction (Tramways and Light Railways Abandonment) Order 1926 under s. 4(3) of the 1923 Act',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33166, p. 3476 (28 May 1926)',
+    url: 'https://www.thegazette.co.uk/London/issue/33166/page/3476',
+  },
+  london_gazette_33445_pet_nst_abandonment_order_1928: {
+    id: 'london_gazette_33445_pet_nst_abandonment_order_1928',
+    label:
+      'The London Gazette (7 December 1928, Issue 33445, p. 8090) — Ministry of Transport Order: PET & North Staffordshire Tramways (Tramways and Light Railways Abandonment) Order 1928',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33445, p. 8090 (7 Dec 1928)',
+    url: 'https://www.thegazette.co.uk/London/issue/33445/page/8090',
+  },
+  london_gazette_33806_nst_winding_up_1932: {
+    id: 'london_gazette_33806_nst_winding_up_1932',
+    label:
+      'The London Gazette (8 March 1932, Issue 33806, p. 1625) — North Staffordshire Tramways Company Limited special and ordinary resolutions passed 4 March 1932 for winding up following complete replacement by motor omnibuses',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33806, p. 1625 (8 Mar 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33806/page/1625',
+  },
+  london_gazette_34205_nst_books_to_pmt_1935: {
+    id: 'london_gazette_34205_nst_books_to_pmt_1935',
+    label:
+      'The London Gazette (8 October 1935, Issue 34205, p. 6328) — Statutory liquidation notice handing over North Staffordshire Tramways company books and accounts to Potteries Motor Traction Company Limited',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34205, p. 6328 (8 Oct 1935)',
+    url: 'https://www.thegazette.co.uk/London/issue/34205/page/6328',
+  },
+  ia_mot_tramways_return_1927_28: {
+    id: 'ia_mot_tramways_return_1927_28',
+    label:
+      'Internet Archive — Ministry of Transport Return: Tramways and Light Railways (Street and Road) and Trackless Trolley Undertakings (1927–28, pub. 1928), Line 203 "Potteries" (£245,000 shares / £600,000 loans authorized, £735,000 paid-up capital)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA railways00609135 (MoT Return 1927–28)',
+    url: 'https://archive.org/details/railways00609135',
+  },
+  ia_mot_tramways_return_1928_29: {
+    id: 'ia_mot_tramways_return_1928_29',
+    label:
+      'Internet Archive — Ministry of Transport Return: Tramways and Light Railways (1928–29, pub. 1930), official abandonment schedule recording 11 July 1928 as exact discontinuance date for North Staffordshire Tramways Co. Ltd. and Potteries Electric Traction Co. Ltd.',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA railways00609133 (MoT Return 1928–29)',
+    url: 'https://archive.org/details/railways00609133',
+  },
 } as const satisfies Record<string, SourceRecord>;

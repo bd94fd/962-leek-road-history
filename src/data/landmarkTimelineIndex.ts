@@ -553,9 +553,29 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Stafford Special Commission, Prisoner Petitions & 1843–1844 Coalfield Aftermath"
     },
     {
+      "id": "1879-north-staffordshire-tramways-orders",
+      "year": "1878–1884",
+      "title": "North Staffordshire Tramways Incorporation (1878) & Statutory Orders (1879–1884)"
+    },
+    {
+      "id": "1896-potteries-extension-tramways-electrification",
+      "year": "1896–1909",
+      "title": "Potteries Extension Tramways Order (1896) & Overhead Electric Conversion (1899–1909)"
+    },
+    {
+      "id": "1928-potteries-electric-tramway-discontinuance",
+      "year": "11 Jul 1928",
+      "title": "Final Potteries Electric Tram Run (11 July 1928) & Handover to PMT"
+    },
+    {
       "id": "1931-aerofilms-aerial-survey",
       "year": "1931–1937",
       "title": "Interwar Aerofilms Aerial Survey of Hanley, Caldon Canal & Bucknall New Road"
+    },
+    {
+      "id": "1935-stoke-omnibus-fares-commons-debates",
+      "year": "1935–1960",
+      "title": "Commons Omnibus Fares Fight (1935–1936) & Post-War PMT Agreements (1950–1960)"
     }
   ],
   "finney-gardens": [
@@ -667,11 +687,35 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Bucknall Park Opens, Station Closes & Bert Bentley Survey"
     }
   ],
+  "milton-railway-station": [
+    {
+      "id": "1863-nsr-biddulph-branch-and-leek-acts",
+      "year": "1863–1864",
+      "title": "NSR Biddulph Branch Inspections (1863) & Leek / Tunstall Branch Acts (1864)"
+    },
+    {
+      "id": "1959-leek-stoke-branch-closure-commons-debates",
+      "year": "1956–1964",
+      "title": "Leek–Stoke Branch Closure & Commons Debates (1956–1964)"
+    }
+  ],
   "falcon-pot-works-northwood": [
     {
       "id": "1864-potteries-factory-acts-extension",
       "year": "1864",
       "title": "Factory Acts Extension Act 1864 for Potteries Trades & Arlidge Mortality Study"
+    }
+  ],
+  "hanley-railway-station": [
+    {
+      "id": "1865-potteries-loop-line-act-and-inspections",
+      "year": "1865–1873",
+      "title": "Potteries Loop Line Act (1865), Hanley Opening & Pinnox Coal Workings (1873)"
+    },
+    {
+      "id": "1969-hanley-loop-line-closure-and-city-sale",
+      "year": "1969–1972",
+      "title": "Hanley York Street Closure (1969) & Potteries Loop Line Sale to Stoke-on-Trent (1970–1972)"
     }
   ],
   "bucknall-saw-mills-gas-depot": [
@@ -694,6 +738,13 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1948-a52-bridge-sawmills-sidings",
       "year": "1948–1956",
       "title": "A.52 Bucknall Bridge Strengthening & Saw Mills Private Sidings"
+    }
+  ],
+  "fenton-manor-station": [
+    {
+      "id": "1872-cheddleton-junction-accident-and-branch-inspections",
+      "year": "1872–1914",
+      "title": "Cheddleton Junction Accident (1872) & Corridor Station Inspections (1884–1914)"
     }
   ],
   "bucknall-hospital": [

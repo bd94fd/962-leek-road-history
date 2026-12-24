@@ -1377,6 +1377,24 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1863-nsr-biddulph-branch-and-leek-acts',
+    year: '1863–1864',
+    era: 'Victorian',
+    title: 'NSR Biddulph Branch Inspections (1863) & Leek / Tunstall Branch Acts (1864)',
+    detail:
+      'Board of Trade Railway Department inspectors examined the North Staffordshire Railway Biddulph branch in 1863 (TNA MT 6/28/49 & MT 6/28/64) alongside the Additional Powers Act 1863 (26 & 27 Vict. c. 158). In February 1864, engineer Charles Cheffins signed contract plans for the Tunstall and Leek lines (RAIL 532/31), backed by the Tunstall Line, New Works, and Branches Acts of 1864 (27 & 28 Vict. cc. 232, 308, 309).',
+    landmarkId: 'milton-railway-station',
+    sourceIds: [
+      'tna_mt6_28_49_nsr_biddulph_branch_1863',
+      'tna_mt6_28_64_nsr_biddulph_branch_1863',
+      'tna_rail532_31_nsr_contract_plans_1864',
+      'ukla_1863_c158_nsr_additional_powers',
+      'ukla_1864_c232_nsr_tunstall_line',
+      'ukla_1864_c308_nsr_new_works',
+      'ukla_1864_c309_nsr_branches',
+    ],
+  },
+  {
     id: '1864-finney-gardens',
     year: '1864–1942',
     era: 'Victorian',
@@ -1429,6 +1447,28 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: [
       'london_gazette_1865_longton_bucknall_railway_23038',
       'london_gazette_1865_milton_chapelry_23014',
+    ],
+  },
+  {
+    id: '1865-potteries-loop-line-act-and-inspections',
+    year: '1865–1873',
+    era: 'Victorian',
+    title: 'Potteries Loop Line Act (1865), Hanley Opening & Pinnox Coal Workings (1873)',
+    detail:
+      'Following the November 1864 Gazette notice (Issue 22913) and deposited plan (YHL/PO/PB/3/plan1865/N17), Parliament passed the Potteries Loop Line Act 1865 (28 & 29 Vict. c. cccxxxix). London Gazette alignment notices (1868–1869) led to 1873 Board of Trade inspections for the Loop Line and Wall Grange Station (MT 6/108/6, MT 6/109/6, MT 6/109/21) and a December 1873 plan charting Chatterley Company coal workings beneath the Loop Line at Pinnox Colliery (RAIL 532/188).',
+    landmarkId: 'hanley-railway-station',
+    sourceIds: [
+      'london_gazette_22913_potteries_loop_line_1864',
+      'pa_yhl_po_pb_3_plan1865_n17_loop_line',
+      'pa_yhl_po_pb_1_1865_loop_line_act',
+      'london_gazette_23360_nsr_tunstall_loop_1868',
+      'london_gazette_23403_potteries_loop_alignment_1868',
+      'london_gazette_23497_nsr_branches_loop_1869',
+      'tna_mt6_108_6_nsr_wall_grange_station_1873',
+      'tna_mt6_109_6_nsr_potteries_loop_line_1873',
+      'tna_mt6_109_21_nsr_potteries_loop_line_ext_1873',
+      'tna_rail532_188_pinnox_coal_workings_1873',
+      'ia_bot_railway_returns_1874',
     ],
   },
   {
@@ -1564,6 +1604,30 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1872-cheddleton-junction-accident-and-branch-inspections',
+    year: '1872–1914',
+    era: 'Victorian',
+    title: 'Cheddleton Junction Accident (1872) & Corridor Station Inspections (1884–1914)',
+    detail:
+      'On 14 August 1872, the Board of Trade Railway Inspectorate investigated an accident at Cheddleton Junction (RAIL 1053/61/238, pp. 286–287). Subsequent NSR and Board of Trade files record the Fenton sewer agreement (RAIL 532/145, 1884), Hanley Railway Tavern lease (RAIL 532/150, 1887), and inspections at Fenton Manor (1889), Ford Green (1895–96), Hanley (1896), Fenton Level Crossing (1897–1902), Cheddleton Junction (1901), Fenton (1905), Endon (1908), Endon–Leek Brook (1910–11), and Leek Brook East Junction (1914), alongside the 1908 NSR Official Illustrated Guide.',
+    landmarkId: 'fenton-manor-station',
+    sourceIds: [
+      'tna_rail1053_61_238_cheddleton_accident_1872',
+      'tna_rail532_145_fenton_sewers_agreement_1884',
+      'tna_rail532_150_railway_tavern_hanley_1887',
+      'tna_mt6_500_1_nsr_fenton_manor_1889',
+      'tna_mt6_730_1_nsr_ford_green_station_1895',
+      'tna_mt6_735_13_nsr_hanley_1896',
+      'tna_mt6_1063_15_nsr_fenton_level_crossing_1897',
+      'tna_mt6_1035_4_nsr_cheddleton_junction_1901',
+      'tna_mt6_1425_12_nsr_fenton_1905',
+      'tna_mt6_1701_16_nsr_endon_station_1908',
+      'tna_mt6_1958_8_nsr_endon_leek_brook_1910',
+      'tna_mt6_2294_7_nsr_leek_brook_east_junction_1914',
+      'ia_nsr_official_illustrated_guide_1908',
+    ],
+  },
+  {
     id: '1875-shelton-bar-ironworks-electrification',
     year: '1875–1918',
     era: 'Victorian',
@@ -1604,6 +1668,28 @@ export const TIMELINE: TimelineEvent[] = [
       'ukla_1918_representation_of_the_people_act',
       'sro_d4347_b_3_46_lucy_wedgwood_police_court_diary_1920_1924',
       'sca_c_pc_14_stoke_borough_police_1885_1968',
+    ],
+  },
+  {
+    id: '1879-north-staffordshire-tramways-orders',
+    year: '1878–1884',
+    era: 'Victorian',
+    title: 'North Staffordshire Tramways Incorporation (1878) & Statutory Orders (1879–1884)',
+    detail:
+      'North Staffordshire Tramways Company Limited incorporated in 1878 (BT 31/30923/12663) and secured four Tramways Orders Confirmation Acts (1879–1882) backed by deposited parliamentary plans (YHL/PO/PB/3/plan1880/N6), London Gazette notices (Issues 24787, 24908, 25417), and Board of Trade inspections for Stoke-to-Longton steam tramways and bye-laws (MT 6/306/1, MT 6/285/7).',
+    landmarkId: 'cauldon-canal',
+    sourceIds: [
+      'tna_bt31_30923_12663_nst_co_ltd_1878',
+      'ukla_1879_c193_tramways_orders_confirmation',
+      'ukla_1880_c173_tramways_orders_confirmation',
+      'ukla_1881_c105_tramways_orders_confirmation',
+      'ukla_1882_c138_tramways_orders_confirmation',
+      'pa_yhl_po_pb_3_plan1880_n6_nst_order',
+      'tna_mt6_306_1_nst_stoke_longton_1879',
+      'tna_mt6_285_7_nst_byelaws_1881',
+      'london_gazette_24787_nst_order_1879',
+      'london_gazette_24908_nst_extensions_1880',
+      'london_gazette_25417_nst_steam_power_1884',
     ],
   },
   {
@@ -1836,6 +1922,31 @@ export const TIMELINE: TimelineEvent[] = [
       'yhl_po_pb_1_1902_2e7n258_north_staffs_tramways',
       'london_gazette_28083_potteries_tramways_order_1907',
       'tna_w86_mt54_70_pet_1896',
+    ],
+  },
+  {
+    id: '1896-potteries-extension-tramways-electrification',
+    year: '1896–1909',
+    era: 'Victorian',
+    title: 'Potteries Extension Tramways Order (1896) & Overhead Electric Conversion (1899–1909)',
+    detail:
+      'Following the 29 November 1895 Gazette notice (Issue 26684) and deposited plan (YHL/PO/PB/3/plan1896/P10), Parliament passed the Tramways Orders Confirmation (No. 2) Act 1896 (59 & 60 Vict. c. clxvi). Nine Board of Trade MT 6 files (1886–1909) and Gazette notices (1901, 1907) document the shift from steam trams to Potteries Electric Traction overhead electric cars across Hanley, Cauldon Bridge, and Tunstall.',
+    landmarkId: 'cauldon-canal',
+    sourceIds: [
+      'london_gazette_26684_pet_order_1895',
+      'pa_yhl_po_pb_3_plan1896_p10_pet_order',
+      'ukla_1896_c166_tramways_orders_confirmation',
+      'tna_mt6_882_9_nst_steam_electric_1886',
+      'tna_mt6_899_4_pet_extension_time_1897',
+      'tna_mt6_915_6_pet_byelaws_1899',
+      'tna_mt6_932_2_pet_electrification_1899',
+      'tna_mt6_1009_11_pet_construction_1896',
+      'tna_mt6_1158_pet_consolidated_working_1897',
+      'tna_mt6_1423_4_pet_tunstall_extension_1905',
+      'tna_mt6_1455_2_potteries_light_railway_regs_1906',
+      'tna_mt6_1856_potteries_ns_light_railway_1897',
+      'london_gazette_27379_nst_electric_bill_1901',
+      'london_gazette_27985_pet_byelaws_1907',
     ],
   },
   {
@@ -2332,6 +2443,24 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1928-potteries-electric-tramway-discontinuance',
+    year: '11 Jul 1928',
+    era: 'Interwar & WWII',
+    title: 'Final Potteries Electric Tram Run (11 July 1928) & Handover to PMT',
+    detail:
+      'After the 1922 abandonment bill notice (Issue 32770) and 1926 Abandonment Order (Issue 33166), Ministry of Transport Returns record Line 203 "Potteries" at £845,000 authorized capital (£735,000 paid-up in 1927–28) and fix 11 July 1928 as the exact discontinuance date for both North Staffordshire Tramways Co. Ltd. and Potteries Electric Traction Co. Ltd. (IA railways00609133), followed by the December 1928 Abandonment Order (Issue 33445), March 1932 winding up (Issue 33806), and October 1935 transfer of books to Potteries Motor Traction (Issue 34205).',
+    landmarkId: 'cauldon-canal',
+    sourceIds: [
+      'london_gazette_32770_pet_nst_abandonment_bill_1922',
+      'london_gazette_33166_pet_abandonment_order_1926',
+      'ia_mot_tramways_return_1927_28',
+      'ia_mot_tramways_return_1928_29',
+      'london_gazette_33445_pet_nst_abandonment_order_1928',
+      'london_gazette_33806_nst_winding_up_1932',
+      'london_gazette_34205_nst_books_to_pmt_1935',
+    ],
+  },
+  {
     id: '1929-methodist-union-corridor-chapel-closures',
     year: '1929–1971',
     era: 'Interwar & WWII',
@@ -2500,6 +2629,22 @@ export const TIMELINE: TimelineEvent[] = [
       'vch_staffs_vol8_county_borough',
       'vch_staffs_vol8_schools',
       'vch_staffs_vol8_hulton',
+    ],
+  },
+  {
+    id: '1935-stoke-omnibus-fares-commons-debates',
+    year: '1935–1960',
+    era: 'Interwar & WWII',
+    title: 'Commons Omnibus Fares Fight (1935–1936) & Post-War PMT Agreements (1950–1960)',
+    detail:
+      'In three sharp Commons exchanges (11 Dec 1935, 12 Feb 1936, 19 Feb 1936), Potteries MPs Andrew MacLaren, Ellis Smith, Col. Josiah Wedgwood, and Arthur Hollins challenged Minister of Transport Leslie Hore-Belisha over rejected Stoke-on-Trent bus-fare reductions and Sir Henry Wynne’s 1933 refusal to open PMT’s books under Section 20 of the Ministry of Transport Act 1919. Post-war TNA files record the 1950–1954 Stoke-on-Trent Omnibus Group agreement (AN 13/864) and 1959–1960 PMT regulation (BD 23/111).',
+    landmarkId: 'cauldon-canal',
+    sourceIds: [
+      'hansard_1935_12_11_omnibus_fares_stoke',
+      'hansard_1936_02_12_omnibus_fares_stoke',
+      'hansard_1936_02_19_omnibus_fares_stoke',
+      'tna_an13_864_stoke_omnibus_group_1950',
+      'tna_bd23_111_pmt_ltd_1959',
     ],
   },
   {
@@ -3069,6 +3214,20 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1959-leek-stoke-branch-closure-commons-debates',
+    year: '1956–1964',
+    era: 'Post-War',
+    title: 'Leek–Stoke Branch Closure & Commons Debates (1956–1964)',
+    detail:
+      'In Commons debates on 13 May 1959 and 12 February 1964, Leek MP Harold Davies pressed transport ministers over the 1956 passenger closure of the Leek–Stoke-on-Trent branch through Milton, Bucknall & Northwood, and Fenton Manor, drawing confirmation that no social-cost or savings estimates had been prepared under the 1947 Act. On 1 July 1964, Ernest Marples told Ellis Smith MP that £1.75 million was instead going into main-line North Staffordshire station modernisation.',
+    landmarkId: 'milton-railway-station',
+    sourceIds: [
+      'hansard_1959_05_13_branch_lines_staffordshire',
+      'hansard_1964_02_12_leek_stoke_line_closure',
+      'hansard_1964_07_01_north_staffs_stations_modernisation',
+    ],
+  },
+  {
     id: '1959-water-board-tenders-bucknall-chest-ward',
     year: '1959–1963',
     era: 'Post-War',
@@ -3174,6 +3333,20 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_44815_mellor_mineral_mills_1969',
       'london_gazette_25404_flint_grinding_hanley_1884',
       'sro_d5566_42_etruria_vale_mill_hanley_1901_1903',
+    ],
+  },
+  {
+    id: '1969-hanley-loop-line-closure-and-city-sale',
+    year: '1969–1972',
+    era: 'Post-War',
+    title:
+      'Hanley York Street Closure (1969) & Potteries Loop Line Sale to Stoke-on-Trent (1970–1972)',
+    detail:
+      'British Railways Board post-closure files record the final closure of the Etruria to Hanley York Street freight link in 1969 (TNA AN 155/369), followed in 1970–1972 by the sale of the Potteries Loop Line (Tunstall and Newfields Branches) trackbed to the City of Stoke-on-Trent (TNA AN 169/686), paving the way for greenway conversion.',
+    landmarkId: 'hanley-railway-station',
+    sourceIds: [
+      'tna_an155_369_etruria_hanley_york_street_1969',
+      'tna_an169_686_potteries_loop_line_sale_1970',
     ],
   },
   {

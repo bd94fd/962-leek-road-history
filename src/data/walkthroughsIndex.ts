@@ -102,6 +102,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.028031,
     lon: -2.157767,
   },
+  'cauldon-canal': {
+    shortTitle: 'Cauldon Canal',
+    lat: 53.0235,
+    lon: -2.1598,
+  },
   'eastwood-emma-bridgewater-pottery': {
     shortTitle: 'Eastwood & Emma Bridgewater Pottery',
     lat: 53.0209,
@@ -206,6 +211,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Meakin Cricket Club',
     lat: 53.023336,
     lon: -2.159926,
+  },
+  'milton-railway-station': {
+    shortTitle: 'Milton Station',
+    lat: 53.05083,
+    lon: -2.15139,
   },
   'northwood-parish-hall-hanley': {
     shortTitle: 'Northwood Parish Hall & Park Aerials',
