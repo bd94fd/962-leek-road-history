@@ -421,6 +421,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
   'corridor-coops-workingmens-clubs-and-retail': ['ruxley-road-bucknall'],
   'hanley-cemetery-and-victorian-parishes': ['hanley-municipal-cemetery-chapels'],
   'milton-fenton-manor-branch-railways': ['milton-railway-station'],
+  'corridor-catholic-missions-and-parishes': ['st-benedict-church-abbey-hulton'],
 };
 
 /**

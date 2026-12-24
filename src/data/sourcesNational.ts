@@ -16150,4 +16150,555 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'HC Deb 31 Jul 1953, vol. 518, cc1694–1714',
     url: 'https://api.parliament.uk/historic-hansard/commons/1953/jul/31/mining-subsidence',
   },
+  // Corridor Catholic Parishes & Anglican Mission Churches (30 net-new verified primary records, 1837–2024)
+  lg_1837_19562_p3081_st_peter_cobridge: {
+    id: 'lg_1837_19562_p3081_st_peter_cobridge',
+    label:
+      'The London Gazette — Issue 19562, p. 3081 (24 Nov 1837): St Peter’s Roman Catholic Chapel, Cobridge (Burslem), registered for solemnizing marriages under the Marriage Act 1836',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 19562, p. 3081',
+    url: 'https://www.thegazette.co.uk/London/issue/19562/page/3081',
+  },
+  lg_1845_20435_p205_christ_church_cobridge: {
+    id: 'lg_1845_20435_p205_christ_church_cobridge',
+    label:
+      'The London Gazette — Issue 20435, p. 205 (24 Jan 1845): Order in Council assigning a chapelry district to Christ Church, Cobridge (and St Paul, Burslem), Diocese of Lichfield',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 20435, p. 205',
+    url: 'https://www.thegazette.co.uk/London/issue/20435/page/205',
+  },
+  lg_1861_22556_p4063_christ_church_fenton: {
+    id: 'lg_1861_22556_p4063_christ_church_fenton',
+    label:
+      'The London Gazette — Issue 22556, p. 4063 (15 Oct 1861): Order in Council concerning the Perpetual Curacy of Christ Church, Fenton, Staffordshire',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 22556, p. 4063',
+    url: 'https://www.thegazette.co.uk/London/issue/22556/page/4063',
+  },
+  lg_1861_22576_p5378_st_mary_st_patrick_hanley: {
+    id: 'lg_1861_22576_p5378_st_mary_st_patrick_hanley',
+    label:
+      'The London Gazette — Issue 22576, p. 5378 (13 Dec 1861): Marriage Act registration of St Mary’s & St Patrick’s Catholic Chapel School, Foundry Lane, Hanley (precursor to Sacred Heart)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 22576, p. 5378',
+    url: 'https://www.thegazette.co.uk/London/issue/22576/page/5378',
+  },
+  lg_1874_24116_p3675_christ_church_cobridge_grant: {
+    id: 'lg_1874_24116_p3675_christ_church_cobridge_grant',
+    label:
+      'The London Gazette — Issue 24116, p. 3675 (24 Jul 1874): Ecclesiastical Commissioners endowment grant to the vicarage of Christ Church, Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 24116, p. 3675',
+    url: 'https://www.thegazette.co.uk/London/issue/24116/page/3675',
+  },
+  ia_1876_catholic_directory_cobridge_hanley: {
+    id: 'ia_1876_catholic_directory_cobridge_hanley',
+    label:
+      'Internet Archive — The Catholic Directory, Ecclesiastical Register, and Almanac for 1876: St Peter’s, Cobridge (founded 1780 or 1781, Rev. P. J. Hendren M.R.) and Our Blessed Lady and St Patrick, Hanley (1860, Rev. William Molloy)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: '1876catholicdire00cathuoft',
+    url: 'https://archive.org/details/1876catholicdire00cathuoft',
+  },
+  lg_1886_25618_p4072_christ_church_fenton_dissever: {
+    id: 'lg_1886_25618_p4072_christ_church_fenton_dissever',
+    label:
+      'The London Gazette — Issue 25618, p. 4072 (20 Aug 1886): Order in Council dissevering territory from the new parish of Christ Church, Fenton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 25618, p. 4072',
+    url: 'https://www.thegazette.co.uk/London/issue/25618/page/4072',
+  },
+  lg_1891_26125_p281_hanley_district_chapelry: {
+    id: 'lg_1891_26125_p281_hanley_district_chapelry',
+    label:
+      'The London Gazette — Issue 26125, p. 281 (16 Jan 1891): Order in Council assigning a district chapelry to a consecrated church at Hanley in the parish of Stoke-upon-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 26125, p. 281',
+    url: 'https://www.thegazette.co.uk/London/issue/26125/page/281',
+  },
+  lg_1891_26217_p5597_sacred_heart_substitutes_foundry: {
+    id: 'lg_1891_26217_p5597_sacred_heart_substitutes_foundry',
+    label:
+      'The London Gazette — Issue 26217, p. 5597 (27 Oct 1891): Notice by Superintendent Registrar C. Daniel substituting Sacred Heart, Jasper Street, for disused St Mary’s & St Patrick’s Catholic Church School, Lower Foundry Street',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 26217, p. 5597',
+    url: 'https://www.thegazette.co.uk/London/issue/26217/page/5597',
+  },
+  lg_1896_26725_p1974_st_jude_hanley_grant: {
+    id: 'lg_1896_26725_p1974_st_jude_hanley_grant',
+    label:
+      'The London Gazette — Issue 26725, p. 1974 (27 Mar 1896): Ecclesiastical Commissioners grant to the benefice of St Jude, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 26725, p. 1974',
+    url: 'https://www.thegazette.co.uk/London/issue/26725/page/1974',
+  },
+  lg_1906_27914_p3477_st_jude_hanley_benefaction: {
+    id: 'lg_1906_27914_p3477_st_jude_hanley_benefaction',
+    label:
+      'The London Gazette — Issue 27914, p. 3477 (18 May 1906): Ecclesiastical Commissioners £700 matching benefaction grant to the benefice of St Jude, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 27914, p. 3477',
+    url: 'https://www.thegazette.co.uk/London/issue/27914/page/3477',
+  },
+  lg_1913_28710_p2713_all_saints_hanley_wellington: {
+    id: 'lg_1913_28710_p2713_all_saints_hanley_wellington',
+    label:
+      'The London Gazette — Issue 28710, p. 2713 (15 Apr 1913): Order in Council relating to All Saints, Hanley, within the new parish of Wellington',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28710, p. 2713',
+    url: 'https://www.thegazette.co.uk/London/issue/28710/page/2713',
+  },
+  lg_1915_29047_p720_christ_church_cobridge_stipend: {
+    id: 'lg_1915_29047_p720_christ_church_cobridge_stipend',
+    label:
+      'The London Gazette — Issue 29047, p. 720 (22 Jan 1915): Ecclesiastical Commissioners permanent stipend grant to the vicarage of Christ Church, Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 29047, p. 720',
+    url: 'https://www.thegazette.co.uk/London/issue/29047/page/720',
+  },
+  lg_1920_31911_p5731_bucknall_bagnall_deanery: {
+    id: 'lg_1920_31911_p5731_bucknall_bagnall_deanery',
+    label:
+      'The London Gazette — Issue 31911, p. 5731 (21 May 1920): Order in Council transferring the Parish of Bucknall with Bagnall from the Rural Deanery of Stoke-upon-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 31911, p. 5731',
+    url: 'https://www.thegazette.co.uk/London/issue/31911/page/5731',
+  },
+  lg_1921_32360_p4817_fenton_hanley_boundaries: {
+    id: 'lg_1921_32360_p4817_fenton_hanley_boundaries',
+    label:
+      'The London Gazette — Issue 32360, p. 4817 (17 Jun 1921): Order in Council altering parish boundaries among Christ Church Fenton, St John the Baptist Lane End, and St Jude Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 32360, p. 4817',
+    url: 'https://www.thegazette.co.uk/London/issue/32360/page/4817',
+  },
+  lg_1936_34263_p1601_st_peter_grange_st_cobridge: {
+    id: 'lg_1936_34263_p1601_st_peter_grange_st_cobridge',
+    label:
+      'The London Gazette — Issue 34263, p. 1601 (10 Mar 1936): Notice concerning the old 1817 St Peter’s Chapel, Grange Street, Cobridge, preceding the new Waterloo Road church',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 34263, p. 1601',
+    url: 'https://www.thegazette.co.uk/London/issue/34263/page/1601',
+  },
+  lg_1937_34459_p7535_st_peter_waterloo_rd_cobridge: {
+    id: 'lg_1937_34459_p7535_st_peter_waterloo_rd_cobridge',
+    label:
+      'The London Gazette — Issue 34459, p. 7535 (30 Nov 1937): Marriage Act registration of the new St Peter’s Catholic Church, Waterloo Road, Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 34459, p. 7535',
+    url: 'https://www.thegazette.co.uk/London/issue/34459/page/7535',
+  },
+  lg_1941_35196_p3510_hanley_hope_union: {
+    id: 'lg_1941_35196_p3510_hanley_hope_union',
+    label:
+      'The London Gazette — Issue 35196, p. 3510 (20 Jun 1941): Order in Council uniting the Benefice of Hope and the Benefice of Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 35196, p. 3510',
+    url: 'https://www.thegazette.co.uk/London/issue/35196/page/3510',
+  },
+  lg_1950_39038_p5027_holy_trinity_hope_hanley: {
+    id: 'lg_1950_39038_p5027_holy_trinity_hope_hanley',
+    label:
+      'The London Gazette — Issue 39038, p. 5027 (10 Oct 1950): Order in Council authorizing pulling down and sale of the site of Holy Trinity, Hope (parish of Hanley with Hope)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 39038, p. 5027',
+    url: 'https://www.thegazette.co.uk/London/issue/39038/page/5027',
+  },
+  lg_1952_39678_p5590_northwood_cobridge_boundary: {
+    id: 'lg_1952_39678_p5590_northwood_cobridge_boundary',
+    label:
+      'The London Gazette — Issue 39678, p. 5590 (24 Oct 1952): Order in Council altering parish boundaries between Northwood and Christ Church, Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 39678, p. 5590',
+    url: 'https://www.thegazette.co.uk/London/issue/39678/page/5590',
+  },
+  lg_1956_40706_p822_st_paul_burslem_cobridge: {
+    id: 'lg_1956_40706_p822_st_paul_burslem_cobridge',
+    label:
+      'The London Gazette — Issue 40706, p. 822 (10 Feb 1956): Order in Council relating to the parishes of St Paul, Burslem, and Christ Church, Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 40706, p. 822',
+    url: 'https://www.thegazette.co.uk/London/issue/40706/page/822',
+  },
+  bho_1963_vch_staffs_vol8_rc_pp271_276: {
+    id: 'bho_1963_vch_staffs_vol8_rc_pp271_276',
+    label:
+      'British History Online (VCH Staffordshire Vol. 8, 1963, pp. 271–276) — Roman Catholicism in Stoke-on-Trent: 1657 recusants at Bucknall & Cobridge, St Peter’s Cobridge, Sacred Heart Hanley, SS George & Martin Birches Head, and Our Lady & St Benedict Abbey Hulton',
+    repository: 'British History Online (VCH Staffordshire Vol. 8)',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffordshire Vol. 8, pp. 271–276',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp271-276',
+  },
+  bho_1963_vch_staffs_vol8_burslem_churches_pp121_125: {
+    id: 'bho_1963_vch_staffs_vol8_burslem_churches_pp121_125',
+    label:
+      'British History Online (VCH Staffordshire Vol. 8, 1963, pp. 121–125) — Burslem Churches: Christ Church, Cobridge, its 1845 chapelry district spanning Cobridge, Sneyd Green, and Abbey Hulton, and daughter mission churches',
+    repository: 'British History Online (VCH Staffordshire Vol. 8)',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffordshire Vol. 8, pp. 121–125',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp121-125',
+  },
+  lg_1969_44790_p1706_hanley_hope_variation: {
+    id: 'lg_1969_44790_p1706_hanley_hope_variation',
+    label:
+      'The London Gazette — Issue 44790, p. 1706 (14 Feb 1969): Order in Council varying the union of the benefices of Hanley and Hope',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 44790, p. 1706',
+    url: 'https://www.thegazette.co.uk/London/issue/44790/page/1706',
+  },
+  lg_1970_45204_p10764_st_michael_fenton_pastoral: {
+    id: 'lg_1970_45204_p10764_st_michael_fenton_pastoral',
+    label:
+      'The London Gazette — Issue 45204, p. 10764 (2 Oct 1970): Pastoral Measure 1968 scheme for St Michael and All Angels, chapel of ease in Christ Church, Fenton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 45204, p. 10764',
+    url: 'https://www.thegazette.co.uk/London/issue/45204/page/10764',
+  },
+  lg_1972_45662_p5228_st_michael_fenton_redundant: {
+    id: 'lg_1972_45662_p5228_st_michael_fenton_redundant',
+    label:
+      'The London Gazette — Issue 45662, p. 5228 (2 May 1972): Pastoral Measure 1968 redundancy and demolition scheme for St Michael and All Angels chapel of ease, Christ Church, Fenton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 45662, p. 5228',
+    url: 'https://www.thegazette.co.uk/London/issue/45662/page/5228',
+  },
+  lg_1976_47054_s14626_hanley_team_ministry: {
+    id: 'lg_1976_47054_s14626_hanley_team_ministry',
+    label:
+      'The London Gazette — Issue 47054, Supplement p. 14626 (29 Oct 1976): Pastoral Measure 1968 scheme uniting 7 corridor parishes (St Matthew Birches Head, Christ Church Cobridge, Etruria, Hanley with Hope, Northwood, Shelton, Wellington) into the Hanley Team Ministry',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 47054, Supplement p. 14626',
+    url: 'https://www.thegazette.co.uk/London/issue/47054/supplement/14626',
+  },
+  hansard_1978_07_13_stoke_schools_pre1914: {
+    id: 'hansard_1978_07_13_stoke_schools_pre1914',
+    label:
+      'UK Parliament Hansard — HC Deb 13 July 1978 (Written Answers: Schools): DES list of Stoke-on-Trent schools still using pre-1900 buildings (Sacred Heart RC, Birches Head RC) and 1900–1914 buildings (Cobridge RC, Abbey Hulton Middle, Sneyd Green Middle, Milton, Fenton Manor)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 13 July 1978 (Written Answers: Schools)',
+    url: 'https://hansard.parliament.uk/commons/1978-07-13/debates/57d2ac8f-c2d8-4953-b298-37191eefb99c/Schools',
+  },
+  hansard_1989_12_20_st_peter_cobridge_capital: {
+    id: 'hansard_1989_12_20_st_peter_cobridge_capital',
+    label:
+      'UK Parliament Hansard — HC Deb 20 December 1989 (Written Answers: Capital Expenditure): DES Staffordshire LEA £6,375,000 Annual Capital Guideline & £1,068,000 voluntary-aided governors’ allocation naming St Peter’s Roman Catholic, Cobridge',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 20 December 1989 (Written Answers: Capital Expenditure)',
+    url: 'https://hansard.parliament.uk/commons/1989-12-20/debates/840b7591-49c0-4cf7-adca-701996003fed/CapitalExpenditure',
+  },
+  lg_2024_4651432_our_lady_st_michael_cancel: {
+    id: 'lg_2024_4651432_our_lady_st_michael_cancel',
+    label:
+      'The London Gazette — Notice 4651432 (24 Jun 2024): Marriage Acts cancellation notice for Our Lady of Grace, St Michael, Bucknall Old Road, Hanley (former St Michael’s Anglican Mission Church)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Notice 4651432',
+    url: 'https://www.thegazette.co.uk/notice/4651432',
+  },
+  // Corridor Breweries, Malthouses, Bakeries, Abattoirs & Markets (31 net-new verified primary records, 1825–2020; reuses existing ukla_1923_stoke_corporation_act)
+  ukla_1825_burslem_markets_act: {
+    id: 'ukla_1825_burslem_markets_act',
+    label:
+      'UK Legislation — 6 Geo. 4 c. cxxxi (1825): Burslem Markets, Lighting and Police Act 1825 establishing statutory market regulation, lighting, and local policing powers for Burslem',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '6 Geo. 4 c. cxxxi (ukla/Geo4/6/131)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo4/6/131',
+  },
+  wellcome_hanley_moh_1895: {
+    id: 'wellcome_hanley_moh_1895',
+    label:
+      'Wellcome Collection (MOH Reports) — Hanley MOH Report 1895: inspection of Hanley bakehouses under Factory & Workshops Act 1895 s.27 prohibiting new underground bakehouses, 120 Food & Drugs samples (8 adulterated), and 273 Margarine Act visits',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b29409986 / z986cudj',
+    url: 'https://wellcomecollection.org/works/z986cudj',
+  },
+  wellcome_burslem_moh_1899: {
+    id: 'wellcome_burslem_moh_1899',
+    label:
+      'Wellcome Collection (MOH Reports) — Burslem MOH Report 1899: periodic inspection of Burslem slaughter-houses, borough bakehouses (noting poor siting), and cowsheds, milk shops, and dairies',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b28966417 / fayfy6qk',
+    url: 'https://wellcomecollection.org/works/fayfy6qk',
+  },
+  wellcome_burslem_moh_1904: {
+    id: 'wellcome_burslem_moh_1904',
+    label:
+      'Wellcome Collection (MOH Reports) — Burslem MOH Report 1904: sanitary enforcement covering 6 dirty bakehouses, 4 dirty milk-shops, and 4 dirty slaughter-houses',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b28966429 / qfehtr8r',
+    url: 'https://wellcomecollection.org/works/qfehtr8r',
+  },
+  wellcome_burslem_moh_1905: {
+    id: 'wellcome_burslem_moh_1905',
+    label:
+      'Wellcome Collection (MOH Reports) — Burslem MOH Report 1905: 4 dirty bakehouses, 3 dirty slaughter-houses, and contested underground bakehouse certificate refusal appealed to Stipendiary Magistrate',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b28966430 / d8kgfssn',
+    url: 'https://wellcomecollection.org/works/d8kgfssn',
+  },
+  wellcome_hanley_moh_1909: {
+    id: 'wellcome_hanley_moh_1909',
+    label:
+      'Wellcome Collection (MOH Reports) — Hanley MOH Report 1909: final pre-federation food inventory recording Public Abattoirs (5 slaughter-houses), 17 private slaughter-houses, 49 bakehouses (5 with machinery, 0 cellar bakehouses), and 124 Food & Drugs samples',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b2941006x / u7whxrps',
+    url: 'https://wellcomecollection.org/works/u7whxrps',
+  },
+  wellcome_stoke_moh_1914: {
+    id: 'wellcome_stoke_moh_1914',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1914: wartime bakehouse inspections, Food & Drugs sampling, dairies and milkshops oversight, slaughterhouse inspections, and meat and fruit seizures',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139326 / cjx3ajjw',
+    url: 'https://wellcomecollection.org/works/cjx3ajjw',
+  },
+  wellcome_stoke_moh_1919: {
+    id: 'wellcome_stoke_moh_1919',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1919: post-war warning that Public Abattoirs are inadequate and private slaughter-houses should be abolished, plus gut-scraping premises and bakehouse inspections by Inspector Hulme',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139363 / b3jnyhmm',
+    url: 'https://wellcomecollection.org/works/b3jnyhmm',
+  },
+  wellcome_stoke_moh_1932: {
+    id: 'wellcome_stoke_moh_1932',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1932: upgraded machinery at Hanley Public Abattoir, 8 tripe-boiling establishments, Mollart Street Skin Yard in Hanley, and 348 inspected shops and bakehouses',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139430 / drbj39wn',
+    url: 'https://wellcomecollection.org/works/drbj39wn',
+  },
+  wellcome_stoke_moh_1935: {
+    id: 'wellcome_stoke_moh_1935',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1935: full 48-slaughterhouse district breakdown recording 2 in Bucknall (1 registered, 1 licensed), 10 in Hanley, and 8 in Burslem, alongside 381 inspected shops and bakehouses',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139466 / fffjtftt',
+    url: 'https://wellcomecollection.org/works/fffjtftt',
+  },
+  wellcome_stoke_moh_1947: {
+    id: 'wellcome_stoke_moh_1947',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1947: post-war meat control at the Public Abattoir (92,264 animals plus 945 outside carcases inspected), 179 bakehouse visits, and delayed premises repairs',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139582 / ev7qtcdq',
+    url: 'https://wellcomecollection.org/works/ev7qtcdq',
+  },
+  wellcome_stoke_moh_1957: {
+    id: 'wellcome_stoke_moh_1957',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1957: Hanley Public Abattoir, 7 private licensed slaughterhouses, and 1 bacon-pig slaughterhouse examining 51,282 animal units with 178 tons of meat and offal condemned',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139685 / bc37gm97',
+    url: 'https://wellcomecollection.org/works/bc37gm97',
+  },
+  wellcome_stoke_moh_1960: {
+    id: 'wellcome_stoke_moh_1960',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1960: Food Hygiene prosecutions (dirty bakehouses; selling washing soda as pure cane sugar) and new meat staining and sterilising regulations',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139715 / b7mfagu4',
+    url: 'https://wellcomecollection.org/works/b7mfagu4',
+  },
+  wellcome_stoke_moh_1966: {
+    id: 'wellcome_stoke_moh_1966',
+    label:
+      'Wellcome Collection (MOH Reports) — Stoke-on-Trent MOH Report 1966: municipal plans to replace the longstanding Hanley Public Abattoir whose site was required for Hanley Civic Centre Development',
+    repository: 'Wellcome Collection (MOH Reports)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139776 / am5xpz6b',
+    url: 'https://wellcomecollection.org/works/am5xpz6b',
+  },
+  gazette_1901_dix_shelton_brewery: {
+    id: 'gazette_1901_dix_shelton_brewery',
+    label:
+      'The London Gazette — Issue 27372, p. 7167 (5 Nov 1901): Dix and Company Limited, Shelton Brewery partnership dissolution of Alexander Stuart, Reginald Mills, and Harry Stuart Dix and transfer to Dix & Co. Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 27372, p. 7167',
+    url: 'https://www.thegazette.co.uk/London/issue/27372/page/7167',
+  },
+  gazette_1907_youngs_hanley_brewery_petition: {
+    id: 'gazette_1907_youngs_hanley_brewery_petition',
+    label:
+      'The London Gazette — Issue 28069, p. 6913 (15 Oct 1907): Youngs Hanley Brewery Limited winding-up petition at Hanley County Court (No. 1 of 1907)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28069, p. 6913',
+    url: 'https://www.thegazette.co.uk/London/issue/28069/page/6913',
+  },
+  gazette_1907_youngs_hanley_brewery_hope_street: {
+    id: 'gazette_1907_youngs_hanley_brewery_hope_street',
+    label:
+      'The London Gazette — Supplement 28087, p. 8685 (9 Dec 1907): Young’s Hanley Brewery Limited, Hope Street, Hanley, Board of Trade creditors meeting notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Supplement 28087, p. 8685',
+    url: 'https://www.thegazette.co.uk/London/issue/28087/supplement/8685',
+  },
+  gazette_1910_youngs_hanley_brewery_strikeoff: {
+    id: 'gazette_1910_youngs_hanley_brewery_strikeoff',
+    label:
+      'The London Gazette — Issue 28443, p. 9063 (2 Dec 1910): Youngs Hanley Brewery, Limited, Registrar of Joint Stock Companies strike-off notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28443, p. 9063',
+    url: 'https://www.thegazette.co.uk/London/issue/28443/page/9063',
+  },
+  gazette_1915_youngs_hanley_brewery_dissolved: {
+    id: 'gazette_1915_youngs_hanley_brewery_dissolved',
+    label:
+      'The London Gazette — Issue 29390, p. 12099 (3 Dec 1915): Young’s Hanley Brewery Company Limited final dissolution notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 29390, p. 12099',
+    url: 'https://www.thegazette.co.uk/London/issue/29390/page/12099',
+  },
+  gazette_1930_hanley_stoke_markets_stallholder: {
+    id: 'gazette_1930_hanley_stoke_markets_stallholder',
+    label:
+      'The London Gazette — Issue 33615, p. 3778 (13 Jun 1930): Historical 1930 Hanley & Stoke-upon-Trent County Court notice for Albert Matthias (63 Hammersley Street, Hanley), stallholder in Hanley and Stoke Markets',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 33615, p. 3778',
+    url: 'https://www.thegazette.co.uk/London/issue/33615/page/3778',
+  },
+  gazette_1958_brewery_street_hanley_anchor_pottery: {
+    id: 'gazette_1958_brewery_street_hanley_anchor_pottery',
+    label:
+      'The London Gazette — Issue 41362, p. 2394 (15 Apr 1958): Anchor Pottery, Brewery Street, Hanley voluntary liquidation anchoring the mixed industrial street photographed in October 1963',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 41362, p. 2394',
+    url: 'https://www.thegazette.co.uk/London/issue/41362/page/2394',
+  },
+  gazette_1968_maunders_road_milton_bridge_order: {
+    id: 'gazette_1968_maunders_road_milton_bridge_order',
+    label:
+      'The London Gazette — Issue 44609, p. 6500 (7 Jun 1968): City of Stoke-on-Trent (Maunders Road, Milton) Bridge Weight Restriction Order (No. 3) 1968 on the street of Milton’s June 1964 bakery',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 44609, p. 6500',
+    url: 'https://www.thegazette.co.uk/London/issue/44609/page/6500',
+  },
+  gazette_1970_maunders_road_milton_revocation: {
+    id: 'gazette_1970_maunders_road_milton_revocation',
+    label:
+      'The London Gazette — Issue 45176, p. 9268 (20 Aug 1970): Revocation Order 1970 lifting the 1968 bridge weight restriction on Maunders Road, Milton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 45176, p. 9268',
+    url: 'https://www.thegazette.co.uk/London/issue/45176/page/9268',
+  },
+  hansard_1939_central_slaughterhouses_stoke: {
+    id: 'hansard_1939_central_slaughterhouses_stoke',
+    label:
+      'UK Parliament Hansard — HC Deb 10 July 1939 (Central Slaughterhouses): Minister of Agriculture names Stoke-on-Trent Corporation and Swansea as reserve finalists out of 12 national proposals under the Livestock Industry Act 1937',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 10 July 1939, Central Slaughterhouses',
+    url: 'https://hansard.parliament.uk/Commons/1939-07-10/debates/ada8ac6d-d884-47aa-8d78-ae106b4d0c72/CentralSlaughterhouses',
+  },
+  hansard_1951_food_handling_cleanliness: {
+    id: 'hansard_1951_food_handling_cleanliness',
+    label:
+      'UK Parliament Hansard — HC Deb 02 February 1951 (Food Handling (Cleanliness)): Dr. Barnett Stross (Stoke-on-Trent Central) debates national food handling hygiene and local sanitary inspection',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 02 February 1951, Food Handling (Cleanliness)',
+    url: 'https://hansard.parliament.uk/Commons/1951-02-02/debates/d9af4629-f5d4-479b-84ce-7a12adf6cfaa/FoodHandling(Cleanliness)',
+  },
+  hansard_1951_food_chemical_additives: {
+    id: 'hansard_1951_food_chemical_additives',
+    label:
+      'UK Parliament Hansard — HC Deb 25 May 1951 (Food (Chemical Additives)): Dr. Barnett Stross raises public health concerns on chemical additives in bread and processed foods',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 25 May 1951, Food (Chemical Additives)',
+    url: 'https://hansard.parliament.uk/Commons/1951-05-25/debates/7f68ac49-f518-4c5a-ae59-df54d65231a1/Food(ChemicalAdditives)',
+  },
+  hansard_1954_baking_industry_hours_bill: {
+    id: 'hansard_1954_baking_industry_hours_bill',
+    label:
+      'UK Parliament Hansard — HC Deb 25 January 1954 (Baking Industry (Hours Of Work) Bill): Dr. Barnett Stross contrasts industrial plant bakeries with small family and neighbourhood bakers during the night-baking debate',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 25 January 1954, Baking Industry (Hours Of Work) Bill',
+    url: 'https://hansard.parliament.uk/Commons/1954-01-25/debates/764ef769-6198-40e4-98f1-53c81cf25dbc/BakingIndustry(HoursOfWork)Bill',
+  },
+  hansard_1957_slaughterhouses_bill: {
+    id: 'hansard_1957_slaughterhouses_bill',
+    label:
+      'UK Parliament Hansard — HC Deb 14 November 1957 (Slaughterhouses Bill): Dr. Barnett Stross scrutinises meat inspection staffing, municipal abattoir standards, and private slaughterhouses',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 14 November 1957, Slaughterhouses Bill',
+    url: 'https://hansard.parliament.uk/Commons/1957-11-14/debates/bcf3c733-cc07-458b-8f63-524889e8510b/SlaughterhousesBill',
+  },
+  hansard_1958_slaughterhouses_meat_inspection_grant: {
+    id: 'hansard_1958_slaughterhouses_meat_inspection_grant',
+    label:
+      'UK Parliament Hansard — HC Deb 11 November 1958 (Slaughterhouses (Meat Inspection Grant)): Dr. Barnett Stross details Stoke-on-Trent’s meat-inspection burden across its municipal abattoir, Co-operative abattoir, and 5–6 private abattoirs',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 11 November 1958, Slaughterhouses (Meat Inspection Grant)',
+    url: 'https://hansard.parliament.uk/Commons/1958-11-11/debates/b122bd10-8265-499d-aade-3e88a3665510/Slaughterhouses(MeatInspectionGrant)',
+  },
+  hansard_1959_slaughter_of_animals_regulations: {
+    id: 'hansard_1959_slaughter_of_animals_regulations',
+    label:
+      'UK Parliament Hansard — HC Deb 26 February 1959 (Slaughter Of Animals (Regulations)): Dr. Barnett Stross and Mrs. Harriet Slater (Stoke-on-Trent North) press for strict staining, sterilisation, and veterinary supervision of condemned meat',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 26 February 1959, Slaughter Of Animals (Regulations)',
+    url: 'https://hansard.parliament.uk/Commons/1959-02-26/debates/c73960f9-f896-4f78-a2c1-ea02b9b886ef/SlaughterOfAnimals(Regulations)',
+  },
+  hansard_2020_small_breweries_relief_titanic_burslem: {
+    id: 'hansard_2020_small_breweries_relief_titanic_burslem',
+    label:
+      'UK Parliament Hansard — HC Deb 09 November 2020 (Small Breweries Relief): Stoke-on-Trent North MP Jonathan Gullis cites Burslem’s independent Titanic Brewery, connecting modern brewing continuity to 19th-century Burslem and Hanley brewery heritage',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 09 November 2020, Small Breweries Relief',
+    url: 'https://hansard.parliament.uk/Commons/2020-11-09/debates/F1EDB851-91FC-4F38-917A-A6E382D4D9CD/SmallBreweriesRelief',
+  },
 } as const satisfies Record<string, SourceRecord>;

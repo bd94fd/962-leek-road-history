@@ -2835,8 +2835,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: 'Mid-20th Century / 2006',
     summary:
-      'Roman Catholic parish church serving Abbey Hulton and Carmountside alongside interwar municipal housing and school provision (TNA HLG 49/423, ED 77/190), photographed in July 2006 (Geograph 197901).',
-    sourceIds: ['tna_hlg49_423', 'tna_ed77_190', 'commons_geograph_197901'],
+      'Roman Catholic parish church serving Abbey Hulton and Carmountside alongside interwar municipal housing and school provision (TNA HLG 49/423, ED 77/190; VCH Staffordshire Vol. 8 pp. 271–276), photographed in October 1963 and July 2006 (Geograph 197901).',
+    sourceIds: [
+      'tna_hlg49_423',
+      'tna_ed77_190',
+      'commons_geograph_197901',
+      'bho_1963_vch_staffs_vol8_rc_pp271_276',
+      'hansard_1978_07_13_stoke_schools_pre1914',
+      'lg_1976_47054_s14626_hanley_team_ministry',
+      'lg_2024_4651432_our_lady_st_michael_cancel',
+    ],
   },
   {
     id: 'the-foxley-milton',

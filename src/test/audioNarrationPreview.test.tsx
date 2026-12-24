@@ -114,7 +114,7 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
       ...ENRICHED_LOCAL_STORIES.map((story) => `story:${story.id}`),
       ...GUIDED_TOURS.flatMap((tour) => tour.stops.map((stop) => `guided:${tour.id}:${stop.id}`)),
     ];
-    expect(expectedTrackKeys).toHaveLength(62);
+    expect(expectedTrackKeys).toHaveLength(64);
 
     const tracks = audioManifest.tracks as Record<
       string,
@@ -155,7 +155,7 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & 1
       }
     }
 
-    expect(mp3Count).toBe(124);
+    expect(mp3Count).toBe(128);
     // Temporary preview directory has been cleanly removed
     expect(fs.existsSync(path.join(publicDir, 'audio', 'preview'))).toBe(false);
   });
@@ -239,7 +239,7 @@ describe('Offline CI Audio QA Gates — Provenance, Revisions, Pauses & Speech H
       { slug: string; segments: string[] }
     >;
     const storyTrackKeys = ENRICHED_LOCAL_STORIES.map((story) => `story:${story.id}`);
-    expect(storyTrackKeys).toHaveLength(50);
+    expect(storyTrackKeys).toHaveLength(52);
 
     const errors: string[] = [];
     for (const trackId of storyTrackKeys) {

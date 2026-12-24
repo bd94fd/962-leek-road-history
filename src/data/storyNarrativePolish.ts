@@ -3385,6 +3385,111 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows the modern road corridor where electric tram rails once ran before PMT buses took over in 1928.',
     },
   ],
+  'corridor-catholic-missions-and-parishes': [
+    {
+      file: 'pasttrack_1860_christ_church_cobridge_30217.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        '1860 view of Christ Church, Cobridge, fifteen years after its 1845 chapelry district stretched across Sneyd Green and Abbey Hulton.',
+      whyItMatters:
+        'Shows the early Victorian Anglican parish hub that later shared boundary changes with Northwood and Burslem.',
+    },
+    {
+      file: 'pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'October 1963 photograph of Sacred Heart Roman Catholic Church on Jasper Street, Hanley.',
+      whyItMatters:
+        'Documents the permanent church that replaced the old Foundry Lane chapel school in October 1891.',
+    },
+    {
+      file: 'pasttrack_1963_st_michaels_anglican_mission_church_buckna_38314.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'September 1963 Bert Bentley view of St Michael’s Anglican Mission Church on Bucknall Old Road, Hanley.',
+      whyItMatters:
+        'Captures the brick corridor mission whose marriage registration finally closed in June 2024.',
+    },
+    {
+      file: 'pasttrack_st_margaret_s_mission_church_victori_38754.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'December 1962 photograph of St Margaret’s Mission Church on Victoria Road, Fenton Low.',
+      whyItMatters:
+        'Illustrates how small mission churches served terraced industrial streets between Hanley and Fenton.',
+    },
+    {
+      file: 'potteries_1963_1964_abbey_lane_rc_junior_school.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        '1963–1964 view of the Roman Catholic Junior School on Abbey Lane beside Our Lady and St Benedict.',
+      whyItMatters:
+        'Shows the parish classroom life linked to the corridor schools recorded in Parliamentary education returns.',
+    },
+    {
+      file: 'commons_2006_st_benedict_abbey_hulton_197901.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'July 2006 photograph of Our Lady and St Benedict Roman Catholic Church in Abbey Hulton.',
+      whyItMatters:
+        'Shows how the 1938 Abbey Hulton parish church still anchors the neighbourhood decades after 1960s views.',
+    },
+    {
+      file: 'commons_2012_sacred_heart_church_hanley_3006990.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'June 2012 view of Sacred Heart Roman Catholic Church in Hanley.',
+      whyItMatters:
+        'Pairs with the 1963 street view to show the enduring Victorian Catholic landmark serving Hanley.',
+    },
+  ],
+  'corridor-breweries-bakeries-and-markets': [
+    {
+      file: 'potteries_1904_abbey_hulton_corn_mill.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        '1904 photograph of Abbey Hulton Corn Mill along the northern edge of the Bucknall corridor.',
+      whyItMatters:
+        'Anchors the grain-milling end of local bread supply before flour reached nearby village and town bakehouses.',
+    },
+    {
+      file: 'pasttrack_caudwell_s_bakery_college_road_shelt_35804.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'September 1963 photograph of Caudwell’s Bakery on College Road, Shelton.',
+      whyItMatters:
+        'Shows the kind of independent neighbourhood bakery contrasted with industrial plant bakeries in 1954 Commons debates.',
+    },
+    {
+      file: 'pasttrack_1964_bakery_maunders_road_milton_stoke_on_trent_33179.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'June 1964 Bert Bentley photograph of the neighbourhood bakery on Maunders Road, Milton.',
+      whyItMatters:
+        'Documents everyday village baking on the same Milton street later covered by 1968–1970 bridge weight orders.',
+    },
+    {
+      file: 'pasttrack_1985_butchers_shop_near_lichfield_street_hanley_33632.jpg',
+      paragraphIndex: 3,
+      whatItShows: '1985 view of a traditional butcher’s shop near Lichfield Street in Hanley.',
+      whyItMatters:
+        'Shows the retail counter at the end of the meat-inspection chain running from Hanley’s Public Abattoir.',
+    },
+    {
+      file: 'commons_2015_corner_shop_werrington_road_4578290.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'June 2015 photograph of a corner shop frontage on Werrington Road in Bucknall village.',
+      whyItMatters:
+        'Connects historic Bucknall provision rounds to the surviving village streetscape today.',
+    },
+    {
+      file: 'potteries_photo_wk_2010_sids_bott_sid.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        '2010 photograph of the Botteslow Arms public house and Sid’s Shop on the Leek Road corridor.',
+      whyItMatters:
+        'Captures the lasting everyday pairing of local pub and corner provision shop along Leek Road.',
+    },
+  ],
 };
 
 /**

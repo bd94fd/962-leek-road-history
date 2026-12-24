@@ -3833,6 +3833,170 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'ia_mot_tramways_return_1928_29',
     ],
   },
+  'corridor-catholic-missions-and-parishes': {
+    routeTier: 'extension',
+    themeIds: ['village', 'corridor'],
+    timelineEras: ['Georgian', 'Victorian', 'Interwar & WWII', 'Post-War', 'Modern'],
+    tone: 'uplifting',
+    paragraphs: [
+      'Quiet faith took root here long before the first streetcars clanged past. As early as 1657, Catholic families kept their worship alive in Bucknall and Cobridge. By the 1780s, St Peter’s mission had opened in Cobridge. In November 1837, its chapel gained legal power to host weddings.',
+      'As pottery rows climbed the hills, churches followed the workers. In January 1845, Christ Church in Cobridge received its own district reaching across Sneyd Green and Abbey Hulton. Soon after, Hanley’s Catholics gathered in a modest chapel school on Foundry Lane, registered for marriages in 1861. Thirty years later, in October 1891, a grander Sacred Heart church on Jasper Street took its place.',
+      'Parish lines shifted again as streets filled in. Anglican grants strengthened St Jude in Hanley and Christ Church in Cobridge, while Bucknall with Bagnall moved deaneries in 1920. Mission churches like St Michael on Bucknall Old Road and St Margaret on Victoria Road brought Sunday bells close to cramped terraces. Catholic families built new homes of worship at Birches Head in 1928 and at Our Lady and St Benedict in Abbey Hulton by 1938.',
+      'Old brick schools stood beside those altars for generations. St Peter’s moved from Grange Street to a new Waterloo Road church in 1937, yet its classrooms kept serving local children for decades. In July 1978, education ministers still listed Sacred Heart and Birches Head Catholic schools in Victorian buildings, with Cobridge and Abbey Hulton Middle in Edwardian rooms. By December 1989, fresh capital funds still backed St Peter’s governors in Cobridge.',
+      'Some doors eventually closed as congregations shrank and neighbourhoods changed. Holy Trinity at Hope came down in the early post-war years, and St Michael in Fenton closed in 1972. In October 1976, seven Anglican parishes from Birches Head to Cobridge joined forces as the Hanley Team Ministry. Even the old Bucknall Old Road mission saw its marriage licence end in June 2024, leaving brick facades as quiet witnesses to centuries of devotion.',
+    ],
+    didYouKnow:
+      'In 1876, Father Hendren led Cobridge’s Catholic mission while Father William Molloy served Hanley’s Foundry Lane congregation.',
+    spotToday:
+      'Pause by Our Lady and St Benedict on Abbey Lane in Abbey Hulton, then glance down toward Bucknall Old Road where brick church walls still anchor the hillside.',
+    openQuestions: [
+      {
+        question:
+          'Where did Bucknall and Cobridge recusant families gather quietly for Mass between 1657 and the founding of St Peter’s mission in the 1780s?',
+        clue: 'Check Birmingham Archdiocesan Archives mission registers and Staffordshire Quarter Sessions recusant rolls for Cobridge and Bucknall.',
+      },
+      {
+        question:
+          'What happened to the interior fittings and stained glass of St Michael’s mission church on Bucknall Old Road after its marriage licence ended in June 2024?',
+        clue: 'Diocese of Lichfield faculty papers and Stoke-on-Trent planning notices for Bucknall Old Road should record any recent conversion or fittings transfer.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Carnival of the Queens (1937)',
+        year: '1937',
+        url: 'https://www.macearchive.org/films/carnival-queens-1937',
+        matchNote:
+          'Captures Abbey Hulton community processions in 1937, the very year St Peter’s moved to Waterloo Road and Our Lady and St Benedict began rising on Abbey Lane.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Look Around: 23.09.1964: The Potteries (1964)',
+        year: '1964',
+        url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+        matchNote:
+          'Shows the surrounding Hanley, Cobridge, and Bucknall streets in 1964, just months after Bert Bentley photographed these corridor churches and schools.',
+      },
+    ],
+    sourceIds: [
+      'lg_1837_19562_p3081_st_peter_cobridge',
+      'lg_1845_20435_p205_christ_church_cobridge',
+      'lg_1861_22556_p4063_christ_church_fenton',
+      'lg_1861_22576_p5378_st_mary_st_patrick_hanley',
+      'lg_1874_24116_p3675_christ_church_cobridge_grant',
+      'ia_1876_catholic_directory_cobridge_hanley',
+      'lg_1886_25618_p4072_christ_church_fenton_dissever',
+      'lg_1891_26125_p281_hanley_district_chapelry',
+      'lg_1891_26217_p5597_sacred_heart_substitutes_foundry',
+      'lg_1896_26725_p1974_st_jude_hanley_grant',
+      'lg_1906_27914_p3477_st_jude_hanley_benefaction',
+      'lg_1913_28710_p2713_all_saints_hanley_wellington',
+      'lg_1915_29047_p720_christ_church_cobridge_stipend',
+      'lg_1920_31911_p5731_bucknall_bagnall_deanery',
+      'lg_1921_32360_p4817_fenton_hanley_boundaries',
+      'lg_1936_34263_p1601_st_peter_grange_st_cobridge',
+      'lg_1937_34459_p7535_st_peter_waterloo_rd_cobridge',
+      'lg_1941_35196_p3510_hanley_hope_union',
+      'lg_1950_39038_p5027_holy_trinity_hope_hanley',
+      'lg_1952_39678_p5590_northwood_cobridge_boundary',
+      'lg_1956_40706_p822_st_paul_burslem_cobridge',
+      'bho_1963_vch_staffs_vol8_rc_pp271_276',
+      'bho_1963_vch_staffs_vol8_burslem_churches_pp121_125',
+      'lg_1969_44790_p1706_hanley_hope_variation',
+      'lg_1970_45204_p10764_st_michael_fenton_pastoral',
+      'lg_1972_45662_p5228_st_michael_fenton_redundant',
+      'lg_1976_47054_s14626_hanley_team_ministry',
+      'hansard_1978_07_13_stoke_schools_pre1914',
+      'hansard_1989_12_20_st_peter_cobridge_capital',
+      'lg_2024_4651432_our_lady_st_michael_cancel',
+    ],
+  },
+  'corridor-breweries-bakeries-and-markets': {
+    routeTier: 'extension',
+    themeIds: ['village', 'industry'],
+    timelineEras: ['Georgian', 'Victorian', 'Interwar & WWII', 'Post-War', 'Modern'],
+    tone: 'everyday',
+    paragraphs: [
+      'Every shift at the kilns and pits began with warm bread, market meat, and a pint after work. In 1825, a local Act gave Burslem formal rules for its markets and streets. Near Bucknall, corn mills ground grain while Malthouse Road took its name from local brewing. By 1901, Shelton Brewery became Dix and Company Limited. Nearby on Hope Street, Young’s Hanley Brewery ran until creditors wound it up after 1907.',
+      'Keeping food clean in dense terraced streets was a hard daily fight. In 1895, Hanley officers checked bakehouses under new rules banning fresh cellar ovens. They also tested 120 samples of milk, butter, and whiskey. Burslem inspectors tackled dirty bakehouses and yards too, facing a sharp court appeal over a cellar bakery in 1905. By 1909, Hanley counted 49 bakehouses with zero cellar ovens left, beside 22 meat yards.',
+      'After the Six Towns joined together, city officers patrolled hundreds of corner shops and ovens. Fresh powers under the 1923 Act backed their rounds from Milton’s Maunders Road bakery to Caudwell’s in Shelton. In 1930, trader Albert Matthias ran stalls in both Hanley and Stoke Markets. Five years later, in 1935, officers counted 48 slaughterhouses across the city. Two sat right in Bucknall, ten in Hanley, and eight in Burslem.',
+      'Meat supply soon became a national fight. In July 1939, ministers named Stoke-on-Trent a reserve finalist for new central meat plants. War rationing pushed Hanley’s Public Abattoir hard, with over 92,000 animals checked in 1947 alone. Through the 1950s, local MPs Barnett Stross and Harriet Slater spoke up in Parliament. They pressed for cleaner bread, fair night hours for small bakers, and strict checks on bad meat.',
+      'Inspectors stayed busy even as old sites gave way to concrete. In 1957, city officers checked over 51,000 animal units and condemned 178 tons of unfit meat. By 1960, courts fined traders for dirty ovens and for selling washing soda as pure cane sugar. Six years later, civic leaders planned to clear Hanley’s old Public Abattoir for the new Civic Centre. Yet local brewing lived on when Parliament praised Burslem’s Titanic Brewery in 2020.',
+    ],
+    didYouKnow:
+      'In 1932, Stoke-on-Trent inspectors oversaw eight tripe-boiling works, the Mollart Street Skin Yard in Hanley, and 348 shops and bakehouses.',
+    spotToday:
+      'Look along Malthouse Road in Bucknall and Maunders Road in Milton to picture the small bakeries, corner shops, and brewhouses that fed nearby terraces.',
+    openQuestions: [
+      {
+        question:
+          'Which exact Bucknall yards held the one registered and one licensed slaughterhouse recorded in Stoke-on-Trent’s 1935 health tally?',
+        clue: 'Stoke-on-Trent Sanitary Committee slaughterhouse registers at Stoke-on-Trent City Archives should name the Bucknall licensees and street addresses.',
+      },
+      {
+        question:
+          'When did the last independent family bakehouse stop firing its ovens on Maunders Road in Milton?',
+        clue: 'Check 1960s Kelly’s Directories for Milton alongside Stoke-on-Trent planning registers after the 1968–1970 Maunders Road bridge weight orders.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Filmed in 1960, the exact year Stoke-on-Trent’s health officers brought food-hygiene prosecutions over dirty bakehouses and adulterated sugar.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Look Around: 23.09.1964: The Potteries (1964)',
+        year: '1964',
+        url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+        matchNote:
+          'Captures everyday Potteries street markets, corner shops, and working life in the same year Bert Bentley photographed Milton’s bakery and Bucknall’s Malthouse Road.',
+      },
+    ],
+    sourceIds: [
+      'ukla_1825_burslem_markets_act',
+      'ukla_1923_stoke_corporation_act',
+      'wellcome_hanley_moh_1895',
+      'wellcome_burslem_moh_1899',
+      'wellcome_burslem_moh_1904',
+      'wellcome_burslem_moh_1905',
+      'wellcome_hanley_moh_1909',
+      'wellcome_stoke_moh_1914',
+      'wellcome_stoke_moh_1919',
+      'wellcome_stoke_moh_1932',
+      'wellcome_stoke_moh_1935',
+      'wellcome_stoke_moh_1947',
+      'wellcome_stoke_moh_1957',
+      'wellcome_stoke_moh_1960',
+      'wellcome_stoke_moh_1966',
+      'gazette_1901_dix_shelton_brewery',
+      'gazette_1907_youngs_hanley_brewery_petition',
+      'gazette_1907_youngs_hanley_brewery_hope_street',
+      'gazette_1910_youngs_hanley_brewery_strikeoff',
+      'gazette_1915_youngs_hanley_brewery_dissolved',
+      'gazette_1930_hanley_stoke_markets_stallholder',
+      'gazette_1958_brewery_street_hanley_anchor_pottery',
+      'gazette_1968_maunders_road_milton_bridge_order',
+      'gazette_1970_maunders_road_milton_revocation',
+      'hansard_1939_central_slaughterhouses_stoke',
+      'hansard_1951_food_handling_cleanliness',
+      'hansard_1951_food_chemical_additives',
+      'hansard_1954_baking_industry_hours_bill',
+      'hansard_1957_slaughterhouses_bill',
+      'hansard_1958_slaughterhouses_meat_inspection_grant',
+      'hansard_1959_slaughter_of_animals_regulations',
+      'hansard_2020_small_breweries_relief_titanic_burslem',
+    ],
+  },
 };
 
 export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {
