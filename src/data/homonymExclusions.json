@@ -63,7 +63,14 @@
     "\\bTividale\\b",
     "\\bCradley\\s+Park\\b",
     "\\bGlascote\\b",
-    "\\bPotteries,?\\s+Shrewsbury\\s*(?:&|and)\\s*North\\s+Wales\\s+Railway\\b"
+    "\\bPotteries,?\\s+Shrewsbury\\s*(?:&|and)\\s*North\\s+Wales\\s+Railway\\b",
+    "\\bStoke\\s+Damerel\\b",
+    "\\bStoke\\s+Newington\\b",
+    "\\bStockport\\s+(?:Poor\\s+Law\\s+)?Union\\b",
+    "\\bKidderminster\\s+(?:Poor\\s+Law\\s+)?Union\\b",
+    "\\bBromsgrove\\s+(?:Poor\\s+Law\\s+)?Union\\b",
+    "\\bBerry\\s+Hill(?:,\\s*|\\s+(?:in\\s+)?)Mansfield\\b",
+    "\\bBucknall\\s+Steamship\\s+Lines\\b"
   ],
   "corridorExceptions": [
     {

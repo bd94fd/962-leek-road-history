@@ -16701,4 +16701,672 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'HC Deb 09 November 2020, Small Breweries Relief',
     url: 'https://hansard.parliament.uk/Commons/2020-11-09/debates/F1EDB851-91FC-4F38-917A-A6E382D4D9CD/SmallBreweriesRelief',
   },
+  // --- North Staffordshire Infirmary (Hartshill), Spittals Workhouse & Corridor Public Medicine (36 net-new; NHS-10 reuses wellcome_stoke_moh_1947) ---
+  tna_birm_1815_nsi_subscribers_ms3219: {
+    id: 'tna_birm_1815_nsi_subscribers_ms3219',
+    label:
+      'Birmingham Archives (TNA Discovery) — MS 3219/6/1/1/2/19/193b (May 1815): Printed list of subscribers to the North Staffordshire Infirmary preserved in the Boulton & Watt papers (original Etruria founding subscription)',
+    repository: 'Birmingham Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'MS 3219/6/1/1/2/19/193b',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ba57220d-7110-4255-a293-1ffed8368b15',
+  },
+  tna_c54_10321_6_hartshill_infirmary_1825: {
+    id: 'tna_c54_10321_6_hartshill_infirmary_1825',
+    label:
+      'The National Archives, Kew — C 54/10321/6 (1825–1826): Chancery Close Roll charitable trust deed recording lands at Hartshill held for the North Staffordshire Infirmary Charity',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 54/10321/6 (C19010497)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19010497',
+  },
+  tna_c54_16183_16_hartshill_infirmary_1864: {
+    id: 'tna_c54_16183_16_hartshill_infirmary_1864',
+    label:
+      'The National Archives, Kew — C 54/16183/16 (1864): Chancery Close Roll conveyance of land at Hartshill in trust for the new North Staffordshire Infirmary (built 1866–1869)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 54/16183/16 (C19144133)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19144133',
+  },
+  lma_nightingale_1868_harrowby_wardroper: {
+    id: 'lma_nightingale_1868_harrowby_wardroper',
+    label:
+      'The London Archives (Nightingale Fund) — H01/ST/NC/18/009/060 (16 September 1868): Letter from the Earl of Harrowby to Mrs Wardroper, Matron of St Thomas’s Nightingale Training School, seeking trained nursing leadership for the new Hartshill infirmary',
+    repository: 'The London Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'H01/ST/NC/18/009/060',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/60486e75-9291-4e20-b0a5-d91954f6fa54',
+  },
+  lma_nightingale_1868_bishop_wardroper: {
+    id: 'lma_nightingale_1868_bishop_wardroper',
+    label:
+      'The London Archives (Nightingale Fund) — H01/ST/NC/18/009/062 (10 October 1868): Letter from Frederic Bishop (The Mount, Stoke-on-Trent) to Mrs Wardroper regarding nursing recruitment for the new North Staffordshire Infirmary',
+    repository: 'The London Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'H01/ST/NC/18/009/062',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/3245054a-4e26-4a8a-9f04-78c832bb8009',
+  },
+  lma_nightingale_1871_nsi_byelaws: {
+    id: 'lma_nightingale_1871_nsi_byelaws',
+    label:
+      'The London Archives (Nightingale Fund) — H01/ST/NC/18/011/053 (1871): Printed Byelaws of the North Staffordshire Infirmary preserved in the Nightingale Fund governance files',
+    repository: 'The London Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'H01/ST/NC/18/011/053',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/5a693cb3-a976-42eb-85fe-e3959b5c7ee7',
+  },
+  lma_nightingale_1873_wedgwood_bonham_carter: {
+    id: 'lma_nightingale_1873_wedgwood_bonham_carter',
+    label:
+      'The London Archives (Nightingale Fund) — H01/ST/NC/18/011/056 (8 February 1873): Letter from Godfrey Wedgwood (Etruria) to Henry Bonham-Carter regarding the Staffordshire Nursing Institution and North Staffordshire Infirmary',
+    repository: 'The London Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'H01/ST/NC/18/011/056',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/30c109fa-dbe9-4dd1-888e-3d9a70892c1f',
+  },
+  tna_copy1_392_294_nsi_medical_staff_1888: {
+    id: 'tna_copy1_392_294_nsi_medical_staff_1888',
+    label:
+      'The National Archives, Kew — COPY 1/392/294 (16 June 1888): Stationers’ Hall copyright registration of a group photograph of the honorary medical staff of the North Staffordshire Infirmary',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'COPY 1/392/294 (C9083626)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C9083626',
+  },
+  sro_d5188_a_nsri_committee_minutes: {
+    id: 'sro_d5188_a_nsri_committee_minutes',
+    label:
+      'Staffordshire County Record Office — D5188/A (1742–1917): North Staffordshire Royal Infirmary general committee minutes, deeds, and papers relating to Shelton Infirmary',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D5188/A (N13783843)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13783843',
+  },
+  sro_d3357_nsri_institutional_records: {
+    id: 'sro_d3357_nsri_institutional_records',
+    label:
+      'Staffordshire County Record Office — D3357 (1802–1949): North Staffordshire Royal Infirmary core institutional records including committee minutes, accounts, and miscellaneous papers',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3357 (N13628391)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13628391',
+  },
+  sca_sd1321_nsri_admin_records: {
+    id: 'sca_sd1321_nsri_admin_records',
+    label:
+      'Stoke-on-Trent City Archives — SD1321 (1802–1948): North Staffordshire Royal Infirmary administrative and historical records',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD1321 (N13890969)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13890969',
+  },
+  sro_d6140_nsri_hospital_saturday_1935: {
+    id: 'sro_d6140_nsri_hospital_saturday_1935',
+    label:
+      'Staffordshire County Record Office — D6140 (1935–1948): North Staffordshire Royal Infirmary financial records including the Hospital Saturday workers’ subscriptions book',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D6140 (N13860637)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13860637',
+  },
+  epmc_1899_bmj_arlidge_obituary: {
+    id: 'epmc_1899_bmj_arlidge_obituary',
+    label:
+      'Europe PMC (British Medical Journal, 4 November 1899) — PMC2412561: Obituary of Dr. John Thomas Arlidge, M.D., F.R.C.P. (Senior Physician at NSI 1862–1899 and pioneer of Potteries occupational lung and lead-poisoning research)',
+    repository: 'Europe PMC / British Medical Journal',
+    sourceTier: 'primary',
+    archiveRef: 'BMJ 1899;2(2027):1325–1326 (PMC2412561)',
+    url: 'https://europepmc.org/article/PMC/PMC2412561',
+  },
+  epmc_1913_hospital_nsi_remodelling: {
+    id: 'epmc_1913_hospital_nsi_remodelling',
+    label:
+      'Europe PMC (The Hospital, 13 September 1913) — PMC5242829: "Remodelling of North Staffordshire Infirmary: The Raising and Results of a Successful Appeal"',
+    repository: 'Europe PMC / The Hospital',
+    sourceTier: 'primary',
+    archiveRef: 'The Hospital 1913;54(1420):701–702 (PMC5242829)',
+    url: 'https://europepmc.org/article/PMC/PMC5242829',
+  },
+  epmc_1917_hospital_nsi_workers_subscriptions: {
+    id: 'epmc_1917_hospital_nsi_workers_subscriptions',
+    label:
+      'Europe PMC (The Hospital, 20 October 1917) — PMC5233033: T. Basil Rhodes (Secretary & House Governor), "North Staffordshire Infirmary: The Way to Get Money", detailing the workers’ weekly subscription fundraising model',
+    repository: 'Europe PMC / The Hospital',
+    sourceTier: 'primary',
+    archiveRef: 'The Hospital 1917;63(1637):53–54 (PMC5233033)',
+    url: 'https://europepmc.org/article/PMC/PMC5233033',
+  },
+  epmc_1922_bmj_spanton_obituary: {
+    id: 'epmc_1922_bmj_spanton_obituary',
+    label:
+      'Europe PMC (British Medical Journal, 27 May 1922) — PMC2416176: Obituary of W. D. Spanton, F.R.C.S., Senior Surgeon at the North Staffordshire Infirmary, Hartshill',
+    repository: 'Europe PMC / British Medical Journal',
+    sourceTier: 'primary',
+    archiveRef: 'BMJ 1922;1(3204):859 (PMC2416176)',
+    url: 'https://europepmc.org/article/PMC/PMC2416176',
+  },
+  tna_mh13_84_76_stoke_guardians_1853: {
+    id: 'tna_mh13_84_76_stoke_guardians_1853',
+    label:
+      'The National Archives, Kew — MH 13/84/76 (28 November 1853): Letter from the General Board of Health to T. Griffin, Clerk to the Guardians, Stoke-upon-Trent (Hanley 1849–1871 sanitary correspondence)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 13/84/76 (C16291996)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16291996',
+  },
+  tna_mh12_11500_stoke_union_1897: {
+    id: 'tna_mh12_11500_stoke_union_1897',
+    label:
+      'The National Archives, Kew — MH 12/11500 (1897–1900): Local Government Board sanitary papers for Stoke-on-Trent Borough (Stoke-on-Trent Poor Law Union series)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 12/11500 (C3286313)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3286313',
+  },
+  sro_ad12_stoke_wolstanton_poor_law_union: {
+    id: 'sro_ad12_stoke_wolstanton_poor_law_union',
+    label:
+      'Staffordshire & Stoke-on-Trent Archive Service — AD12 (1836–1983): Stoke and Wolstanton Poor Law Union Guardians’ minutes, admissions and discharge registers, baptisms, deaths, and creed registers',
+    repository: 'Staffordshire & Stoke-on-Trent Archive Service (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'AD12 (N13735700)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13735700',
+  },
+  sca_sd1891_city_general_hospital_london_road: {
+    id: 'sca_sd1891_city_general_hospital_london_road',
+    label:
+      'Stoke-on-Trent City Archives — SD 1891 (1919–1962): Additional records of Stoke and Wolstanton Poor Law Union and City General Hospital, London Road (former Spittals Workhouse)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD 1891 (N17869710)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N17869710',
+  },
+  sro_d4883_london_road_chaplain_reports: {
+    id: 'sro_d4883_london_road_chaplain_reports',
+    label:
+      'Staffordshire County Record Office — D4883 (1915–1952): Stoke-upon-Trent City General Hospital (London Road Institution) nonconformist chaplain’s report books',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D4883 (N13952734)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13952734',
+  },
+  tna_mh52_727_london_road_mental_wards_1936: {
+    id: 'tna_mh52_727_london_road_mental_wards_1936',
+    label:
+      'The National Archives, Kew — MH 52/727 (1936): Stoke-on-Trent County Borough London Road Institution (former Spittals Workhouse) mental wards and additional accommodation',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 52/727 (C1883672)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883672',
+  },
+  tna_mh52_728_london_road_maternity_unit_1936: {
+    id: 'tna_mh52_728_london_road_maternity_unit_1936',
+    label:
+      'The National Archives, Kew — MH 52/728 (1936–1942): Stoke-on-Trent County Borough London Road Institution erection of a new maternity unit',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 52/728 (C1883673)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883673',
+  },
+  lg_1875_24233_nsi_rcs_accreditation: {
+    id: 'lg_1875_24233_nsi_rcs_accreditation',
+    label:
+      'The London Gazette — Issue 24233, p. 3886 (3 August 1875): Royal College of Surgeons official notice listing North Staffordshire Infirmary as an accredited provincial hospital for clinical surgical training',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 24233, p. 3886',
+    url: 'https://www.thegazette.co.uk/London/issue/24233/page/3886',
+  },
+  eg_1919_13483_nsi_sister_marian_gilmore: {
+    id: 'eg_1919_13483_nsi_sister_marian_gilmore',
+    label:
+      'The Edinburgh Gazette — Issue 13483, p. 2723 (5 August 1919): First World War nursing honours listing Mrs. Marian Gilmore, Sister at North Staffordshire Infirmary, Stoke-on-Trent',
+    repository: 'The Edinburgh Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 13483, p. 2723',
+    url: 'https://www.thegazette.co.uk/Edinburgh/issue/13483/page/2723',
+  },
+  tna_ho144_5282_nsri_royal_prefix_1925: {
+    id: 'tna_ho144_5282_nsri_royal_prefix_1925',
+    label:
+      'The National Archives, Kew — HO 144/5282 (1925): Home Office file recording the grant of the prefix "Royal" to the North Staffordshire Royal Infirmary',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'HO 144/5282 (C4168751)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4168751',
+  },
+  lg_1925_33057_king_george_v_nsi_stone: {
+    id: 'lg_1925_33057_king_george_v_nsi_stone',
+    label:
+      'The London Gazette — Issue 33057, p. 4020 (16 June 1925): King George V’s official reply on laying the Foundation Stone of the North Staffordshire Infirmary Extensions on 5 June 1925 ("to carry on the work begun by my dear Father in 1866")',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 33057, p. 4020',
+    url: 'https://www.thegazette.co.uk/London/issue/33057/page/4020',
+  },
+  tna_mh66_911_stoke_health_survey_1935: {
+    id: 'tna_mh66_911_stoke_health_survey_1935',
+    label:
+      'The National Archives, Kew — MH 66/911 (1935–1937): Ministry of Health survey of Stoke-on-Trent County Borough examining co-ordination between voluntary and municipal hospitals',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 66/911 (C3214024)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3214024',
+  },
+  tna_dt33_1538_city_general_nurse_training: {
+    id: 'tna_dt33_1538_city_general_nurse_training',
+    label:
+      'The National Archives, Kew — DT 33/1538 (1946–1976): North Staffordshire District, City General Hospital Stoke-on-Trent nurse training and NHS hospital administration',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'DT 33/1538 (C2322821)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2322821',
+  },
+  sca_sd2007_stoke_hmc_nhs_finance_1948: {
+    id: 'sca_sd2007_stoke_hmc_nhs_finance_1948',
+    label:
+      'Stoke-on-Trent City Archives — SD 2007 (1948–1950): Stoke-on-Trent Hospital Management Committee inaugural NHS finance ledger',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD 2007 (N19391733)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N19391733',
+  },
+  tna_mh52_729_national_assistance_scheme_1949: {
+    id: 'tna_mh52_729_national_assistance_scheme_1949',
+    label:
+      'The National Archives, Kew — MH 52/729 (1949): Stoke-on-Trent County Borough National Assistance Act 1948 residential accommodation scheme replacing Poor Law workhouse relief',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'MH 52/729 (C1883674)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883674',
+  },
+  wellcome_stoke_moh_1893: {
+    id: 'wellcome_stoke_moh_1893',
+    label:
+      'Wellcome Collection (Medical Officer of Health Reports) — Annual Report of the Medical Officer of Health for the Borough of Stoke-upon-Trent (1893): Late-Victorian sanitary, infectious-disease, and mortality returns',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome bhnznfkx (b30139181)',
+    url: 'https://wellcomecollection.org/works/bhnznfkx',
+  },
+  hansard_1947_national_assistance_bill_stross: {
+    id: 'hansard_1947_national_assistance_bill_stross',
+    label:
+      'UK Parliament Hansard — HC Deb 24 November 1947 (National Assistance Bill): Second Reading abolishing the Poor Law; Hanley MP Dr. Barnett Stross speaks on pulmonary tuberculosis and post-workhouse welfare',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 24 November 1947, National Assistance Bill',
+    url: 'https://hansard.parliament.uk/commons/1947-11-24/debates/804aa779-0235-429b-a6de-af41bab48cc4/NationalAssistanceBill',
+  },
+  hansard_1956_pneumoconiosis_north_staffs: {
+    id: 'hansard_1956_pneumoconiosis_north_staffs',
+    label:
+      'UK Parliament Hansard — HC Deb 16 March 1956 (Pneumoconiosis, North Staffordshire): Adjournment debate led by Dr. Barnett Stross on pneumoconiosis among North Staffordshire miners and pottery workers treated at local hospitals',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 16 March 1956, Pneumoconiosis, North Staffordshire',
+    url: 'https://hansard.parliament.uk/commons/1956-03-16/debates/b740fa4b-dc3b-4637-86a0-6ec4d4d714de/PneumoconiosisNorthStaffordshire',
+  },
+  hansard_1957_nsi_wooden_huts_extensions: {
+    id: 'hansard_1957_nsi_wooden_huts_extensions',
+    label:
+      'UK Parliament Hansard — HC Deb 4 March 1957 (North Staffordshire Infirmary): Questions by Ellis Smith (Stoke-on-Trent South) and Health Minister Dennis Vosper on wooden hospital huts, Government inspections, and urgent extensions at NSI',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 4 March 1957, North Staffordshire Infirmary',
+    url: 'https://hansard.parliament.uk/commons/1957-03-04/debates/aa0b9ee9-1ca7-4122-8fd8-9331f741732c/NorthStaffordshireInfirmary',
+  },
+  ia_hmso_1959_pottery_industrial_health_survey: {
+    id: 'ia_hmso_1959_pottery_industrial_health_survey',
+    label:
+      'Internet Archive (HMSO, 1959) — Ministry of Labour & National Service: Industrial health: a survey of the pottery industry in Stoke-on-Trent (op1265987-1001, OGL v3.0)',
+    repository: 'Internet Archive / HMSO',
+    sourceTier: 'official',
+    archiveRef: 'op1265987-1001',
+    url: 'https://archive.org/details/op1265987-1001',
+  },
+  // --- Berry Hill, Fenton Manor, Cobridge & Sneyd Brickworks & Marl Holes (38 net-new primary records) ---
+  tna_coal36_96_sneyd_collieries_brickworks: {
+    id: 'tna_coal36_96_sneyd_collieries_brickworks',
+    label:
+      'The National Archives, Kew — COAL 36/96 (1946–1951): National Coal Board Registration of Assets recording Sneyd Collieries Ltd Brickworks nationalisation vesting at Burslem and Sneyd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 36/96 (C330466)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C330466',
+  },
+  sro_d4452_4_12_3_sneyd_brickworks_exchange_1965: {
+    id: 'sro_d4452_4_12_3_sneyd_brickworks_exchange_1965',
+    label:
+      'Staffordshire County Record Office — D4452/4/12/3 (18 March 1965): Deed of exchange at Hot Lane and Sneyd Green between Charles Littleton (builder) and Sneyd Brickworks Ltd (Nile Street, Burslem), with plan',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D4452/4/12/3',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9ef6b318-7a72-46f3-abdc-3f8dd57d6999',
+  },
+  tna_bt31_9325_cobridge_hall_fireclay_1901: {
+    id: 'tna_bt31_9325_cobridge_hall_fireclay_1901',
+    label:
+      'The National Archives, Kew — BT 31/9325/69305 (1901–1916): Board of Trade dissolved company file for Cobridge Hall Fire Clay and Marl Company Ltd (Company No. 69305)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/9325/69305 (C4864720)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4864720',
+  },
+  tna_bt34_1741_cobridge_hall_fireclay_liquidator: {
+    id: 'tna_bt34_1741_cobridge_hall_fireclay_liquidator',
+    label:
+      'The National Archives, Kew — BT 34/1741/69305 (1901–1932): Board of Trade liquidator’s accounts for Cobridge Hall Fire Clay and Marl Company Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 34/1741/69305 (C7085234)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7085234',
+  },
+  cheshire_sp4_4937_7_cobridge_brickworks_lease_1914: {
+    id: 'cheshire_sp4_4937_7_cobridge_brickworks_lease_1914',
+    label:
+      'Cheshire Archives & Local Studies — SP 4/4937/7 (27 March 1914): Lease of 21 acres in Cobridge with mineral and brickworks rights, including a 1:2,500 plan',
+    repository: 'Cheshire Archives & Local Studies (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SP 4/4937/7',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/43f78249-27ff-4a3c-9fdf-f6e9aa0ed6c8',
+  },
+  cheshire_sp4_5098_19_cobridge_mines_barrier_1915: {
+    id: 'cheshire_sp4_5098_19_cobridge_mines_barrier_1915',
+    label:
+      'Cheshire Archives & Local Studies — SP 4/5098/19 (1915–1916): Cobridge Colliery mines barrier agreement with Cobridge Brick and Marl Co Ltd (report, minutes, correspondence, and plan)',
+    repository: 'Cheshire Archives & Local Studies (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SP 4/5098/19',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1850e9be-7544-4009-ba8d-a6701c965adb',
+  },
+  sro_d5102_20_eastwood_mousecroft_brickworks: {
+    id: 'sro_d5102_20_eastwood_mousecroft_brickworks',
+    label:
+      'Staffordshire County Record Office — D5102/20 (to 1938): HSE abandoned non-coal mine plan (OS Staffs 12 SW) for Eastwood & Mousecroft Colliery, Hanley — E. Hampton & Co. brickworks',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D5102/20',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/51ea3d88-2434-4c13-97d6-d62fe9fc875e',
+  },
+  sro_d5102_41_highfield_tileries_etruria_marl_1915: {
+    id: 'sro_d5102_41_highfield_tileries_etruria_marl_1915',
+    label:
+      'Staffordshire County Record Office — D5102/41 (1915): HSE abandoned non-coal mine plan (OS Staffs 11 SE) for Highfield Tileries, Etruria Red Marl workings',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D5102/41',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/356079db-66c7-425b-bfb6-93d40ad4f469',
+  },
+  sro_d5102_69_sun_street_hanley_marl_workings: {
+    id: 'sro_d5102_69_sun_street_hanley_marl_workings',
+    label:
+      'Staffordshire County Record Office — D5102/69: HSE abandoned non-coal mine plan (OS Staffs 12 SW) for Sun Street, Hanley — Weak marl workings',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D5102/69',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f53c5168-f932-432e-8e5f-86e3856ccbff',
+  },
+  sro_d5374_4_22_23_oldfield_brickworks_fenton_1955: {
+    id: 'sro_d5374_4_22_23_oldfield_brickworks_fenton_1955',
+    label:
+      'Staffordshire County Record Office — D5374/4/22–23 (1955): Agreement for sale and conveyance of Oldfield Brickworks and Woodend Farm, Fenton (Paynter’s Estate to D. Duddell Ltd, with plans)',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D5374/4/22-23',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1f36eb4b-a725-4b2d-ad26-c77d83922ff3',
+  },
+  tna_bt31_6624_hanley_brick_co_1896: {
+    id: 'tna_bt31_6624_hanley_brick_co_1896',
+    label:
+      'The National Archives, Kew — BT 31/6624/46616 (1896–1916): Board of Trade dissolved company file for Hanley Brick Company Ltd (Company No. 46616)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/6624/46616 (C4835482)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4835482',
+  },
+  tna_bt31_9419_northwood_brick_marl_1901: {
+    id: 'tna_bt31_9419_northwood_brick_marl_1901',
+    label:
+      'The National Archives, Kew — BT 31/9419/69992 (1901–1916): Board of Trade dissolved company file for Northwood Brick and Marl Company Ltd (Company No. 69992)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/9419/69992 (C4865134)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4865134',
+  },
+  sca_sd4842_1802_fenton_vivian_marl_lease: {
+    id: 'sca_sd4842_1802_fenton_vivian_marl_lease',
+    label:
+      'Stoke-on-Trent City Archives — SD4842/12/3/18 (7 July 1802): Napoleonic-era lease of clay and marl in Little Stockeley, Fenton Vivian (Broade / Hall)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD4842/12/3/18',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/83a9944b-7194-4964-9de2-6f1704e36736',
+  },
+  sro_d3272_3_3_fenton_low_brick_tile_1878: {
+    id: 'sro_d3272_3_3_fenton_low_brick_tile_1878',
+    label:
+      'Staffordshire County Record Office — D3272/3/3 (1878): Co-partnership dissolution agreement for Fenton Low Brick and Tile Co. (Aynsley, Hewitt, and Webberley)',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3272/3/3',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/38357718-8377-49e4-83eb-1406ea050d17',
+  },
+  sro_d3272_1_17_hanley_church_street_marl_1847: {
+    id: 'sro_d3272_1_17_hanley_church_street_marl_1847',
+    label:
+      'Staffordshire County Record Office — D3272/1/17/4/35 (1847): Three-year agreement to dig clay and marl along the line of an intended new street at the top of Church Street, Hanley, and burn bricks on site',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3272/1/17/4/35',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/175d437e-3a21-4054-a2a9-d5833a08c04b',
+  },
+  sro_dw1752_1844_shelton_hanley_marl_bank: {
+    id: 'sro_dw1752_1844_shelton_hanley_marl_bank',
+    label:
+      'Staffordshire County Record Office — D(W) 1752/B/50/1–2 (1844): Conveyance linking potworks, workshops, warehouses, and yards in Shelton and Hanley to an adjoining marl bank',
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D(W) 1752/B/50/1-2',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ff4527ae-33c2-43f1-99e1-cab13d2cae63',
+  },
+  tna_bt31_10240_burslem_brick_marl_1903: {
+    id: 'tna_bt31_10240_burslem_brick_marl_1903',
+    label:
+      'The National Archives, Kew — BT 31/10240/76873 (1903–1916): Board of Trade dissolved company file for Burslem Brick and Marl Company Ltd (Company No. 76873)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/10240/76873 (C4869244)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4869244',
+  },
+  tna_bt34_1898_burslem_brick_marl_liquidator: {
+    id: 'tna_bt34_1898_burslem_brick_marl_liquidator',
+    label:
+      'The National Archives, Kew — BT 34/1898/76873 (1903–1932): Board of Trade liquidator’s accounts for Burslem Brick and Marl Company Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 34/1898/76873 (C7087074)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7087074',
+  },
+  tna_bt51_107_woolliscroft_brick_design_1901: {
+    id: 'tna_bt51_107_woolliscroft_brick_design_1901',
+    label:
+      'The National Archives, Kew — BT 51/107/372095 (29 March 1901): Board of Trade Class 4 registered design 372095 by G. Woolliscroft & Son Ltd, brick and tile manufacturers, Melville Street, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 51/107/372095 (C22085255)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C22085255',
+  },
+  lpl_ece_1930_hanley_rectory_johnson_fireclay: {
+    id: 'lpl_ece_1930_hanley_rectory_johnson_fireclay',
+    label:
+      'Lambeth Palace Library — ECE/6/3/525/CD43184 (17 July 1930): Ecclesiastical Commissioners glebe and land file for Hanley St. John Rectory relating to Johnson Fireclay Co. Ltd',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'ECE/6/3/525/CD43184',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7cf394bd-cc09-4a9c-a202-82d18c446f27',
+  },
+  lg_1878_24565_fenton_low_brick_dissolution: {
+    id: 'lg_1878_24565_fenton_low_brick_dissolution',
+    label:
+      'The London Gazette — Issue 24565, p. 2150 (22 March 1878): Dissolution of partnership for Fenton Low Brick and Tile Company / Messrs. Hewitt & Co., Stoke-upon-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 24565, p. 2150',
+    url: 'https://www.thegazette.co.uk/London/issue/24565/page/2150',
+  },
+  lg_1902_27476_cobridge_hall_fireclay_egm: {
+    id: 'lg_1902_27476_cobridge_hall_fireclay_egm',
+    label:
+      'The London Gazette — Issue 27476, p. 6108 (23 September 1902): Voluntary winding-up Extraordinary General Meeting notice for Cobridge Hall Fire Clay and Marl Company Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 27476, p. 6108',
+    url: 'https://www.thegazette.co.uk/London/issue/27476/page/6108',
+  },
+  lg_1902_27498_cobridge_hall_fireclay_creditors: {
+    id: 'lg_1902_27498_cobridge_hall_fireclay_creditors',
+    label:
+      'The London Gazette — Issue 27498, p. 8203 (25 November 1902): Liquidator’s notice to creditors for Cobridge Hall Fire Clay and Marl Company Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 27498, p. 8203',
+    url: 'https://www.thegazette.co.uk/London/issue/27498/page/8203',
+  },
+  lg_1905_27814_burslem_brick_marl_winding_up: {
+    id: 'lg_1905_27814_burslem_brick_marl_winding_up',
+    label:
+      'The London Gazette — Issue 27814, p. 4718 (7 July 1905): Adjourned Extraordinary General Meeting winding-up resolution for Burslem Brick and Marl Company Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 27814, p. 4718',
+    url: 'https://www.thegazette.co.uk/London/issue/27814/page/4718',
+  },
+  lg_1906_27899_hanley_brick_co_winding_up: {
+    id: 'lg_1906_27899_hanley_brick_co_winding_up',
+    label:
+      'The London Gazette — Issue 27899, p. 2262 (30 March 1906): Extraordinary winding-up resolution for Hanley Brick Company Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 27899, p. 2262',
+    url: 'https://www.thegazette.co.uk/London/issue/27899/page/2262',
+  },
+  lg_1907_28019_northwood_brick_marl_strikeoff: {
+    id: 'lg_1907_28019_northwood_brick_marl_strikeoff',
+    label:
+      'The London Gazette — Issue 28019, p. 3088 (7 May 1907): Registrar of Joint Stock Companies strike-off notice for Northwood Brick and Marl Co. Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28019, p. 3088',
+    url: 'https://www.thegazette.co.uk/London/issue/28019/page/3088',
+  },
+  lg_1966_43946_sneyd_brickworks_water_licence: {
+    id: 'lg_1966_43946_sneyd_brickworks_water_licence',
+    label:
+      'The London Gazette — Issue 43946, p. 4133 (8 April 1966): Water Resources Act 1963 abstraction licence application by Sneyd Brickworks Ltd, Nile Street, Burslem',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 43946, p. 4133',
+    url: 'https://www.thegazette.co.uk/London/issue/43946/page/4133',
+  },
+  lg_1985_50320_berry_hill_brickworks_winding_up: {
+    id: 'lg_1985_50320_berry_hill_brickworks_winding_up',
+    label:
+      'The London Gazette — Issue 50320, p. 16118 (18 November 1985): Special resolution for voluntary winding-up of Berry Hill Brickworks Ltd (Steetley group)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 50320, p. 16118',
+    url: 'https://www.thegazette.co.uk/London/issue/50320/page/16118',
+  },
+  lg_1986_50585_berry_hill_brickworks_final_meeting: {
+    id: 'lg_1986_50585_berry_hill_brickworks_final_meeting',
+    label:
+      'The London Gazette — Issue 50585, p. 8799 (2 July 1986): Final winding-up meeting notice (s.585) for Berry Hill Brickworks Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 50585, p. 8799',
+    url: 'https://www.thegazette.co.uk/London/issue/50585/page/8799',
+  },
+  hansard_1954_marl_holes_sports_facilities: {
+    id: 'hansard_1954_marl_holes_sports_facilities',
+    label:
+      'UK Parliament Hansard — HC Deb 28 July 1954 (Sports Facilities): Mrs. Harriet Slater (Stoke-on-Trent North) testifies that Stoke has "many marl holes and spoil heaps" leaving almost no playing-field space',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 28 July 1954, Sports Facilities',
+    url: 'https://hansard.parliament.uk/commons/1954-07-28/debates/c9b97c6c-4708-4e93-977a-82ea8ee43594/debate',
+  },
+  hansard_1956_marl_holes_housing_subsidies: {
+    id: 'hansard_1956_marl_holes_housing_subsidies',
+    label:
+      'UK Parliament Hansard — HC Deb 15 February 1956 (Housing Subsidies Bill): Mrs. Harriet Slater documents how marl holes and bad levels forced heavy foundation expenditure on post-war municipal housing sites',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 February 1956, Housing Subsidies Bill',
+    url: 'https://hansard.parliament.uk/commons/1956-02-15/debates/df8ac664-c6fb-4e34-96d9-39f2c523ddea/debate',
+  },
+  hansard_1957_berry_hill_brick_stockpiles: {
+    id: 'hansard_1957_berry_hill_brick_stockpiles',
+    label:
+      'UK Parliament Hansard — HC Deb 18 April 1957 (Housing, Stoke-on-Trent): Dr. Barnett Stross cites Berry Hill Works brick stockpiles rising over five months during the 1956–57 housing slowdown',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 18 April 1957, Housing, Stoke-on-Trent',
+    url: 'https://hansard.parliament.uk/commons/1957-04-18/debates/acbc4bfc-4289-4b65-8771-bde54debdf92/debate',
+  },
+  hansard_1959_marl_holes_four_times_chamber: {
+    id: 'hansard_1959_marl_holes_four_times_chamber',
+    label:
+      'UK Parliament Hansard — HC Deb 9 December 1959 (Local Employment Bill): Mr. Ellis Smith describes Stoke-on-Trent’s "large marl holes, about four times the size of this Chamber" and mining subsidence collapsing sewerage',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 9 December 1959, Local Employment Bill',
+    url: 'https://hansard.parliament.uk/commons/1959-12-09/debates/9398d2ec-9a95-4d60-b092-3a9461111342/debate',
+  },
+  hansard_1971_stoke_marl_hole_reclamation: {
+    id: 'hansard_1971_stoke_marl_hole_reclamation',
+    label:
+      'UK Parliament Hansard — HC Deb 16 November 1971 (Local Government Bill): Mr. R. B. Cant records Stoke-on-Trent City Council spending roughly £1 million a year reclaiming mining tips and pottery marl holes',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 16 November 1971, Local Government Bill',
+    url: 'https://hansard.parliament.uk/commons/1971-11-16/debates/dabda8d3-dfad-4c1f-8204-505a8c041ae8/debate',
+  },
+  hansard_1975_etruria_marl_cushion_subsidence: {
+    id: 'hansard_1975_etruria_marl_cushion_subsidence',
+    label:
+      'UK Parliament Hansard — HC Deb 15 July 1975 (Coal Industry Bill): Mr. R. B. Cant explains how "the soft cushion of Etruria marl which, in conjuncture with coal, made the great pottery industry possible" buffered vertical subsidence',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 July 1975, Coal Industry Bill',
+    url: 'https://hansard.parliament.uk/commons/1975-07-15/debates/2e2ceafd-1c70-40f0-8a16-23d97521ef92/debate',
+  },
+  bgs_lexicon_etruria_formation_etm: {
+    id: 'bgs_lexicon_etruria_formation_etm',
+    label:
+      'British Geological Survey Lexicon of Named Rock Units — ETM (Etruria Formation, formerly Etruria Marl): Official stratigraphic definition of Westphalian mudstones with espley sandstones quarried for bricks, tiles, and saggers',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'BGS Lexicon ETM',
+    url: 'https://webapps.bgs.ac.uk/lexicon/lexicon.cfm?pub=ETM',
+  },
+  bgs_borehole_sj94nw17_berry_hill: {
+    id: 'bgs_borehole_sj94nw17_berry_hill',
+    label:
+      'British Geological Survey Onshore Borehole Index — SJ94NW17 (ID 183622): Berry Hill U/BH Colliery borehole log (E 390356, N 345791) documenting subsurface strata at Berry Hill',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ94NW17 (ID 183622)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items/183622?f=json',
+  },
+  bgs_borehole_sj84se76_fenton_manor: {
+    id: 'bgs_borehole_sj84se76_fenton_manor',
+    label:
+      'British Geological Survey Onshore Borehole Index — SJ84SE76 (ID 885084): Fenton Manor BH1 borehole log (E 388730, N 344930) directly along the Fenton Manor marlpit corridor',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84SE76 (ID 885084)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items/885084?f=json',
+  },
 } as const satisfies Record<string, SourceRecord>;

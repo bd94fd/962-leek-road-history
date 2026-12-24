@@ -1710,6 +1710,40 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1963_hanley_station_38311.jpg',
     'pasttrack_1964_level_crossing_on_the_birches_head_road_st_33169.jpg',
   ],
+  '1802-fenton-vivian-and-etruria-marl-leases': [
+    'pasttrack_marl_hole_and_coal_mine_berry_hill_s_11787.jpg',
+    'pasttrack_marl_hole_and_coal_tip_berry_hill_st_10477.jpg',
+  ],
+  '1815-north-staffordshire-infirmary-etruria-founding': [
+    'pasttrack_1819_north_staffordshire_infirmary_etruri_8076.jpg',
+  ],
+  '1864-hartshill-infirmary-pavilion-and-nightingale-nursing': [
+    'wellcome_1866_north_staffs_new_infirmary_hartshill.jpg',
+  ],
+  '1878-fenton-low-hanley-and-cobridge-brick-companies': [
+    'pasttrack_coal_tip_and_marl_hole_berry_hill_st_11242.jpg',
+  ],
+  '1913-nsi-workers-subscriptions-and-royal-charter': [
+    'bfa_1927_epw020009_the_north_staffordshir.jpg',
+    'bfa_1927_epw020014_the_north_staffordshir.jpg',
+  ],
+  '1930-corridor-fireclay-and-sneyd-brickworks-vesting': [
+    'pasttrack_slater_s_brickworks_and_sanitary_war_39160.jpg',
+  ],
+  '1935-spittals-workhouse-to-city-general-hospital': [
+    'bfa_1927_epw020067_public_assistance_inst.jpg',
+  ],
+  '1947-nhs-vesting-national-assistance-and-pottery-health': [
+    'bfa_1927_epw020067_public_assistance_inst.jpg',
+    'bfa_1927_epw020014_the_north_staffordshir.jpg',
+  ],
+  '1954-parliament-on-stoke-marl-holes-and-berry-hill-bricks': [
+    'pasttrack_1963_fenton_manor_marlpit_fenton_38992.jpg',
+    'pasttrack_1963_fireclay_pit_off_waterloo_road_cobridge_35730.jpg',
+  ],
+  '1971-marl-hole-reclamation-and-berry-hill-brickworks-closure': [
+    'pasttrack_1963_cobridge_brick_marl_company_sneyd_bu_35529.jpg',
+  ],
 };
 
 /**
