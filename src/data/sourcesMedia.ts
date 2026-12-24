@@ -2394,6 +2394,18 @@ export const MEDIA_SOURCES = {
     accessNote:
       'Full 1845 Bucknall and Bagnall township tithe map ("Stoke upon Trent, Staffordshire: Bucknall and Bagnall township tithe map", 42 × 66 inches, donor ref. B/A/15/62 [235/42601], linked Tithe Awards Index B/A/15/420), digitised by Staffordshire Record Office / Friends of Staffordshire & Stoke-on-Trent Archives (FoSSA) Tithe Map Digitisation Project. Rights guardrail: do not download, embed, or republish the Past Track map image, apportionment transcript (560.doc), or Staffordshire Name Indexes wholesale. Map is not yet georeferenced, so no indexed parcel (including Plots 1164–1197) is mapped to 962 Leek Road or Trent Terrace, and Finney Gardens / "Sandy Finney" / "Big Finney" township-boundary attribution between Bucknall & Bagnall (B/A/15/420) and Hanley & Shelton remains pending plot-level award comparison. Unresolved date discrepancy noted: the 2020 bridleway applicant statement in the Staffordshire County Council 17 Jan 2025 CROW Panel pack cites 1850 rather than 1845.',
   },
+  pasttrack_42594_hanley_shelton_tithe_map_1849: {
+    id: 'pasttrack_42594_hanley_shelton_tithe_map_1849',
+    label:
+      'Staffordshire Past Track 42594 — Stoke upon Trent, Staffordshire: Hanley and Shelton township tithe map (1849; SRO B/A/15/148, linked Tithe Awards Index B/A/15/515, partial coverage)',
+    repository: 'Staffordshire Past Track / Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef:
+      'Past Track 42594 · Staffs RO B/A/15/148 · Linked Tithe Awards Index B/A/15/515 (1849, partial coverage)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=42594',
+    accessNote:
+      '1849 Hanley and Shelton township tithe map (SRO B/A/15/148, linked Tithe Awards Index B/A/15/515), distinct from the 1845 Bucknall and Bagnall township tithe map (Past Track 42601, B/A/15/62 / B/A/15/420). Partial-coverage note: Hanley & Shelton tithe mapping covers titheable parcels only rather than the entire built-up township, and exact Finney Gardens boundary alignment across Richard Mountford Baddeley plots (228, 230, 232, 243, 246, 250, 251) vs Cartlidge holdings remains unmapped until georeferenced against original award plans.',
+  },
   pasttrack_21375_whites_1851: {
     id: 'pasttrack_21375_whites_1851',
     label:

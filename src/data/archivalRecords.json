@@ -15,7 +15,7 @@
       "name": "Trent Terrace, Ball Lane",
       "location": "Norton Green, Stoke-on-Trent",
       "postcode": "ST6 8PE",
-      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records."
+      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records. Also excludes Past Track 33485 (SD1480/053-11, May 1965 Bert Bentley, \"Trent Terrace and the River Trent, Norton Green\")."
     },
     {
       "name": "Bucknall, Lincolnshire (Lindsey)",
@@ -538,6 +538,12 @@
       "location": "Caverswall, Burton upon Trent & Chebsey, Staffordshire (out-of-corridor)",
       "postcode": "ST11 / DE14 / ST21",
       "reason": "Notion Sync #56 EPNS place-name exclusion: distinct from Bucknall cum Eaves (Stoke upon Trent, 19th c., D593/T/1/2/7); same-collection Bucknall in Caverswall (D593/T/1/36), Bucknall’s Close in Burton upon Trent (SK 25670 22117), and 4 Chebsey Bucknall(s) Piece entries (D615/E/A/4/4, D615/E(A)/4/1/4) are excluded from Bucknall (Stoke-on-Trent) records."
+    },
+    {
+      "name": "Trent Hay, Stone parish (SJ 90459 33818)",
+      "location": "Stone parish, Staffordshire (out-of-corridor)",
+      "postcode": "ST15",
+      "reason": "Notion Sync #59 place-name exclusion: Stone parish Trent Hay (OS grid SJ 90459 33818) is a distinct Trent-valley meadow ~14 km south of Bucknall and must not be conflated with the 1797 Bucknall / Abbey Mill Estate \"Trent Hay\" meadow in SRO D3272/1/21/1/126."
     }
   ],
   "archives": [
@@ -1485,15 +1491,17 @@
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
       "archiveReference": "D3272/1/9/12/1-40 (1846)",
-      "transcriptionStatus": "verified",
-      "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire Record Office, D3272/1/9/12/1-40 (1846), verified via TNA Discovery.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Record Office, D3272/1/9/12/1-40 (1846), TNA Discovery catalogue summary (originals uninspected).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e5648852-6867-46a5-adc7-048bfd215a14",
       "sourceIds": [
-        "sro_d3272_1_9_12"
+        "sro_d3272_1_9_12",
+        "sro_d3272_ridgway_bankruptcy_1846_1849",
+        "sro_d3272_ridgway_title_deeds"
       ],
-      "transcriptionText": "Ridgway and Kinnersley deed bundle (1846) citing the watermill in Bucknall used for grinding flint, together with its dam and Wheatley close.",
-      "notes": "Primary legal deed establishing industrial flint grinding at Bucknall watermill by 1846."
+      "transcriptionText": "Ridgway and Kinnersley deed bundle (1846) citing the watermill in Bucknall used for grinding flint, together with its dam and Wheatley close (TNA Discovery catalogue summary; paired with SRO D3272 William Ridgway bankruptcy 1846–1849 and title-deeds catalogue leads).",
+      "notes": "Notion Sync #59 provenance guardrail: downgraded to pending/unconfirmed because only TNA Discovery catalogue summaries have been inspected; original SRO D3272 deeds remain to be read in person."
     },
     {
       "id": "cat-sro-d3272-1-15-2-3-5",
@@ -1924,15 +1932,15 @@
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
       "archiveReference": "D3272/1/21/1/126 (1797)",
-      "transcriptionStatus": "verified",
-      "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire Record Office D3272/1/21/1/126 (1797), verified via TNA Discovery.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Record Office D3272/1/21/1/126 (1797), TNA Discovery catalogue summary (originals uninspected).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/19c26bb3-46d4-4a7d-8fc0-05f9f32f18d5",
       "sourceIds": [
         "sro_d3272_1_21_1_126"
       ],
-      "transcriptionText": "1797 deed describing land in Stoke-on-Trent forming part of the Bucknall Estate and Abbey Mill Estate, including a meadow called \"Trent Hay\".",
-      "notes": "Documents pre-industrial meadowland and Abbey Mill Estate tenure along the River Trent corridor."
+      "transcriptionText": "1797 deed describing land in Stoke-on-Trent forming part of the Bucknall Estate and Abbey Mill Estate, including a meadow called \"Trent Hay\" (TNA Discovery catalogue summary).",
+      "notes": "Notion Sync #59 provenance guardrail: downgraded to pending/unconfirmed because only the TNA Discovery catalogue summary has been inspected; keep strictly distinct from Stone parish Trent Hay (SJ 90459 33818)."
     },
     {
       "id": "cat-sro-d3272-1-21-1-68-78",
@@ -1953,18 +1961,21 @@
       "id": "cat-gazette-1813-turnpike-trust",
       "recordType": "archive_slot",
       "repositoryCode": "GAZETTE",
-      "archiveReference": "London Gazette 22684 p. 5751 (1862) & 22855 p. 2638 (1864); SRO Q/RUt/3/31/1-51 (1822–1875)",
+      "archiveReference": "London Gazette 22684 p. 5751 (1862) & 22855 p. 2638 (1864); SRO Q/RUt/3/31/1-51 (1822–1875); 25 & 26 Vict. c. 72 (1862); 40 & 41 Vict. c. 64 (1877); 41 & 42 Vict. c. 62 (1878)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The London Gazette Issue 22684 p. 5751 (1862) and Issue 22855 p. 2638 (1864), citing the 1813 Hanley & Bucknall Turnpike Act (53 Geo. III c. 135), paired with Staffs RO Q/RUt/3/31/1-51.",
+      "sourceCitation": "The London Gazette Issue 22684 p. 5751 (1862) and Issue 22855 p. 2638 (1864), citing the 1813 Hanley & Bucknall Turnpike Act (53 Geo. III c. cxxxv), paired with Staffs RO Q/RUt/3/31/1-51 and the Annual Turnpike Acts Continuance Acts of 1862, 1877, and 1878.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/22684/page/5751",
       "sourceIds": [
         "london_gazette_1862_turnpike",
         "london_gazette_1864_turnpike",
-        "sro_qrut_3_31_1_51"
+        "sro_qrut_3_31_1_51",
+        "ukpga_1862_25_26_vict_c72_turnpike_continuance",
+        "ukpga_1877_40_41_vict_c64_turnpike_continuance",
+        "ukpga_1878_41_42_vict_c62_turnpike_continuance"
       ],
-      "transcriptionText": "Statutory notices and Quarter Sessions annual accounts (51 volumes, 1822–1875) governing the Hanley and Bucknall Turnpike Trust established under 53 Geo. III c. 135 (1813).",
-      "notes": "Bridges the 1771/1792 acts to the 1840 Newcastle-under-Lyme Roads Act and 1875 turnpike expiry."
+      "transcriptionText": "Statutory notices, Continuance Acts (1862, 1877, 1878), and Quarter Sessions annual accounts (51 volumes, 1822–1875) governing the Hanley and Bucknall Turnpike Trust established under 53 Geo. III c. cxxxv (1813). Annual Turnpike Acts Continuance Act 1877 (40 & 41 Vict. c. 64, Fourth Schedule entry 45, p. 328) continued 53 Geo. III c. cxxxv until 1 May 1878, and no longer, and the trust is omitted from 41 & 42 Vict. c. 62 (1878, s. 8).",
+      "notes": "Bridges the 1771/1792 acts to the 1840 Newcastle-under-Lyme Roads Act: surviving Quarter Sessions accounts run 1822–1875, while statutory continuation of the Hanley & Bucknall Turnpike Trust ended on 1 May 1878 under 40 & 41 Vict. c. 64."
     },
     {
       "id": "cat-ia-whites-1834-1851",
@@ -3141,15 +3152,15 @@
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
       "archiveReference": "Staffs RO D3272/1/21/1/127-132 (1815–1832)",
-      "transcriptionStatus": "verified",
-      "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire County Record Office D3272/1/21/1/127-132 (1815–1832): Title deeds and mortgages for Townsend Meadow, Bucknall, Stoke-on-Trent.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire County Record Office D3272/1/21/1/127-132 (1815–1832): TNA Discovery catalogue summary (originals uninspected).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/dca1514a-35eb-44f7-8061-c285fd9f087c",
       "sourceIds": [
         "sro_d3272_1_21_1_127_132"
       ],
-      "transcriptionText": "Bundle of title deeds and mortgages (1815–1832) relating to Townsend Meadow in Bucknall, Stoke-on-Trent.",
-      "notes": "Primary Bucknall land title bundle."
+      "transcriptionText": "Bundle of title deeds and mortgages (1815–1832) relating to Townsend Meadow in Bucknall, Stoke-on-Trent (TNA Discovery catalogue summary).",
+      "notes": "Notion Sync #59 provenance guardrail: downgraded to pending/unconfirmed because only the TNA Discovery catalogue summary has been inspected; original deeds remain uninspected."
     },
     {
       "id": "cat-tna-ed70-3776",
@@ -3972,9 +3983,10 @@
         "tna_coal80_95_berry_hill",
         "tna_coal80_96_berry_hill",
         "tna_coal80_1292_berry_hill",
-        "tna_coal80_1293_berry_hill"
+        "tna_coal80_1293_berry_hill",
+        "vch_w86_staffs_vol8_fenton"
       ],
-      "transcriptionText": "Primary records spanning 1803 to 1977 for Berry Hill Colliery and Berry Hill Brickworks, Stoke-on-Trent: 1803 Rowley-to-Sneyd letter (Staffs RO D(W)1733/C/3/96); 15 April 1913 Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714); 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032); TNA NCB nationalisation, pithead baths, closure, and photographic files (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293); 1952 liquidation (Issue 39592, p. 3710); 1956 honours (Supplement 40787, p. 3119); 1965 NCB Area Surveying Office notice (Issue 43568, p. 1276); and 1969–1970 HM Land Registry notices for Berry Hill Brickworks (Issues 44961 & 45024).",
+      "transcriptionText": "Primary records spanning 1748 to 1977 for Berry Hill Colliery and Berry Hill Brickworks, Stoke-on-Trent: VCH Staffordshire Vol. 8 Botteslow (pp. 246–247) and Fenton (pp. 205–224) record Godfrey Clarke leasing Berry Hill coal mines to Jeremiah Smith of Great Fenton in 1748 and W. T. Copeland operating Berry Hill Colliery by 1841 (1841 Staffordshire directory cited in VCH Vol. 8), alongside Vivian of Standon receiving Fenton in 1241, Robert of Standon holding free warren in Fenton Vivian in 1283 and 1297, and the Lawn Farm homestead moat; 1803 Rowley-to-Sneyd letter (Staffs RO D(W)1733/C/3/96); 15 April 1913 Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714); 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032); TNA NCB nationalisation, pithead baths, closure, and photographic files (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293); 1952 liquidation (Issue 39592, p. 3710); 1956 honours (Supplement 40787, p. 3119); 1965 NCB Area Surveying Office notice (Issue 43568, p. 1276); and 1969–1970 HM Land Registry notices for Berry Hill Brickworks (Issues 44961 & 45024).",
       "notes": "Strictly excludes out-of-county Forest of Dean and Mansfield Berry Hill colliery homonyms."
     },
     {
@@ -4106,9 +4118,10 @@
         "tna_coal34_2226_shelton_deep",
         "sro_d4913_b_1_39_hanley_deep",
         "london_gazette_34192_hanley_deep_1935",
-        "hansard_1948_11_15_shelton_steel"
+        "hansard_1948_11_15_shelton_steel",
+        "vch_staffs_vol8_hanley_charter"
       ],
-      "transcriptionText": "Primary National Coal Board, Duchy of Lancaster, and Staffordshire Record Office files documenting Hanley Deep Pit (Shelton Iron, Steel & Coal Co. Ltd.) on the western edge of the Leek Road corridor (later reclaimed as Central Forest Park), corroborated by the 23 August 1935 London Gazette Edward Medal gallantry citation (Issue 34192, p. 5409) and 15 November 1948 House of Commons debate on Shelton Iron, Steel & Coal subsidiaries.",
+      "transcriptionText": "Primary National Coal Board, Duchy of Lancaster, and Staffordshire Record Office files documenting Hanley Deep Pit (Shelton Iron, Steel & Coal Co. Ltd.) on the western edge of the Leek Road corridor (later reclaimed as Central Forest Park), corroborated by VCH Staffordshire Vol. 8 Hanley (pp. 157–173: Far Green Deep Pit open by 1854 and deepest pit in North Staffordshire in 1869), the 23 August 1935 London Gazette Edward Medal gallantry citation (Issue 34192, p. 5409), and the 15 November 1948 House of Commons debate on Shelton Iron, Steel & Coal subsidiaries.",
       "notes": "Establishes primary colliery provenance for Hanley Deep Pit and its post-closure reclamation into Central Forest Park."
     },
     {
@@ -5446,9 +5459,11 @@
         "sro_norton_parish_d3525_d6710",
         "gazette_1876_24377_p5776_norton_school_board",
         "commons_2022_st_bartholomew_norton_7375703",
-        "commons_2006_st_bartholomew_norton_488691"
+        "commons_2006_st_bartholomew_norton_488691",
+        "ward_1843_norton_st_bartholomew",
+        "blb_nhle_1195835_st_bartholomew_norton"
       ],
-      "transcriptionText": "Primary parish and heritage dossier for Norton-in-the-Moors (SJ 893 514): Grade II listed Church of St Bartholomew (NHLE 1195835, listed 2 October 1951 at 53.060487, -2.159572), 1843 Tithe Apportionment and Map (IR 29/32/162, IR 30/32/162), 1851 Religious Census return (HO 129/372/2: erected before 1800, 96 morning / 131 afternoon attendance on 30 March 1851), Staffordshire CRO parish registers starting 1576 (D3525/D5080/D5355/D6126/D6710 — note 1576 archival start date vs GENUKI secondary mention of 1574), and 1876 School Board bye-laws (London Gazette 24377 p. 5776)."
+      "transcriptionText": "Primary parish and heritage dossier for Norton-in-the-Moors (SJ 893 514): Grade II listed Church of St Bartholomew (NHLE 1195835, listed 2 October 1951 at 53.060487, -2.159572; statutory description corroborated via BLB 101195835 and John Ward 1843 pp. 533–534: rebuilt 1738 by Richard Trubshaw, separated as an independent rectory by the 1807 Rectory Act, £457 tithe return in 1831 under Rev. G. B. Wildig, chancel and south chapel rebuilt 1914 and north chapel added 1916 by J. H. Beckett), 1843 Tithe Apportionment and Map (IR 29/32/162, IR 30/32/162), 1851 Religious Census return (HO 129/372/2: erected before 1800, 96 morning / 131 afternoon attendance on 30 March 1851), Staffordshire CRO parish registers starting 1576 (D3525/D5080/D5355/D6126/D6710 — note 1576 archival start date vs GENUKI secondary mention of 1574), and 1876 School Board bye-laws (London Gazette 24377 p. 5776)."
     },
     {
       "id": "w63_sneyd_green_parish_school_primary",
@@ -5457,7 +5472,7 @@
       "archiveReference": "TNA C 54/10240/6 (1824–1825), C 54/16184/3 (1864), ED 21/16159 (1899–1914); SRO D6686 (1845–2000); LPL ECE/11/7/85/28 (1952)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "TNA Chancery Close Rolls & Education files; Staffs CRO D6686; Lambeth Palace Library ECE/11/7/85/28.",
+      "sourceCitation": "TNA Chancery Close Rolls & Education files; Staffs CRO D6686; Lambeth Palace Library ECE/11/7/85/28; VCH Staffs Vol. 8 Hulton & Burslem.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5088660",
       "sourceIds": [
         "tna_c54_10240_6_sneyd_green_methodists",
@@ -5467,9 +5482,11 @@
         "lpl_ece_11_7_85_28_sneyd_green",
         "commons_2010_leek_new_road_sneyd_green_2034183",
         "commons_2013_hanley_road_sneyd_green_3579411",
-        "commons_2013_sneyd_arms_sneyd_green_3579375"
+        "commons_2013_sneyd_arms_sneyd_green_3579375",
+        "vch_staffs_vol8_hulton",
+        "vch_staffs_vol8_burslem"
       ],
-      "transcriptionText": "Primary civic and religious records for Sneyd Green: 1824–1825 Methodist trust deed (C 54/10240/6), 1864 Primitive Methodist Chapel and School deed (C 54/16184/3), 1845–2000 parish records (SRO D6686), 1899–1914 Sneyd Green Council School file (ED 21/16159), and 1952 St Andrew ecclesiastical boundary map (LPL ECE/11/7/85/28)."
+      "transcriptionText": "Primary civic and religious records for Sneyd Green: 1824–1825 Methodist trust deed (C 54/10240/6), 1864 Primitive Methodist Chapel and School deed (C 54/16184/3), 1845–2000 parish records (SRO D6686), 1899–1914 Sneyd Green Council School file (ED 21/16159), and 1952 St Andrew ecclesiastical boundary map (LPL ECE/11/7/85/28). Corroborated by VCH Staffordshire Vol. 8 Hulton (pp. 247–252) and Burslem (pp. 105–121): Hulton Abbey founded 1223 and dissolved 1538, High Lane turnpiked in 1770, William Adams purchased land in 1769 and built Cobridge Hall c.1780, and VCH notes only as a hedged hypothesis a possible monastic trackway along Holden Lane and Sneyd Street toward Rushton Grange."
     },
     {
       "id": "w63_bfi_pre1960_potteries_films",
@@ -5563,16 +5580,16 @@
       "id": "w69_track_a_ia_state_trials_cooper_1842",
       "recordType": "archive_slot",
       "repositoryCode": "IA",
-      "archiveReference": "State Trials, New Series, Vol. IV (1892), cols. 1249–1318 & App. E; Life of Thomas Cooper (1872), Ch. XVIII, pp. 186–196",
+      "archiveReference": "State Trials, New Series, Vol. IV (1892), cols. 1249–1318 & App. E; Life of Thomas Cooper (1872), Ch. XVIII–XIX, pp. 186–202",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Internet Archive digitized full-text official State Trials Vol. IV (reportsofstatetr00grea) and Thomas Cooper autobiography (lifethomascoope02coopgoog).",
+      "sourceCitation": "Internet Archive digitized full-text official State Trials Vol. IV (reportsofstatetr00grea) and Thomas Cooper autobiography (lifethomascoope02coopgoog, Ch. XVIII–XIX, pp. 186–202).",
       "sourceUrl": "https://archive.org/details/reportsofstatetr00grea",
       "sourceIds": [
         "ia_state_trials_ns_vol4_1892_cooper_tindal",
         "ia_life_of_thomas_cooper_1872_crown_bank"
       ],
-      "transcriptionText": "Full-text digitized trial and eyewitness records: Reports of State Trials, New Series, Vol. IV (1892) printing The Queen v. Cooper, Ellis, Capper & Richards (March 1843 Stafford trial) and Chief Justice Tindal’s October 1842 Stafford charge, paired with Thomas Cooper’s 1872 eyewitness account (Ch. XVIII, pp. 186–196) of the 14–15 August 1842 Crown Bank Hanley meeting and burning of Lord Granville’s agent’s house."
+      "transcriptionText": "Full-text digitized trial and eyewitness records: Reports of State Trials, New Series, Vol. IV (1892) printing The Queen v. Cooper, Ellis, Capper & Richards (March 1843 Stafford trial) and Chief Justice Tindal’s October 1842 Stafford charge, paired with Thomas Cooper’s 1872 eyewitness account (Ch. XVIII–XIX, pp. 186–202) recording quiet Saturday 13 August 1842, the 14–15 August Crown Bank Hanley meetings, the burning of Lord Granville’s agent’s house, and Cooper’s midnight flight via Upper Hanley toward Chell before his Burslem detention."
     },
     {
       "id": "w69_track_b_tna_ho45_potteries_lead_1864_1906",
@@ -5965,7 +5982,7 @@
         "tna_w86_sd4842_12_1_34_botteslow_1764",
         "vch_w86_staffs_vol8_fenton"
       ],
-      "transcriptionText": "Primary tithe apportionment (IR 29/32/32, 1849) and tithe map (IR 30/32/32, 1850), tithe files (IR 18/9359–9360), and 1653/1764 Stoke City Archives manorial deeds (SD4842/12/1/32, 34) corroborated by VCH Staffordshire Vol. 8 pp. 205–224."
+      "transcriptionText": "Primary tithe apportionment (IR 29/32/32, 1849) and tithe map (IR 30/32/32, 1850), tithe files (IR 18/9359–9360), and 1653/1764 Stoke City Archives manorial deeds (SD4842/12/1/32, 34) corroborated by VCH Staffordshire Vol. 8 Fenton (pp. 205–224) and Botteslow (pp. 246–247), recording Vivian of Standon receiving Fenton in 1241, Robert of Standon holding free warren in Fenton Vivian in 1283 and 1297, the Lawn Farm homestead moat, Godfrey Clarke's 1748 Berry Hill coal-mine lease to Jeremiah Smith of Great Fenton, and W. T. Copeland operating Berry Hill Colliery by 1841."
     },
     {
       "id": "w86_nhle_pottery_works_1297938_1291067",
@@ -8029,6 +8046,54 @@
       ],
       "transcriptionText": "Seven verified TNA Discovery catalogue leads in the Ministry of Home Security Bomb Census series (Region 9 / Midland, Stoke-on-Trent): HO 198/62 (C4285225), HO 198/63 (C4285226 — linked to the 23/24 August 1942 raid context alongside HO 192/944), HO 198/96 (C4285259), HO 198/224 (C4285387), HO 198/236 (C4285399), HO 198/243 (C4285406), and HO 198/247 (C4285410). All seven pieces are uninspected Kew catalogue leads held at The National Archives, Kew and are not digitised online; no street-level bomb damage at 962 Leek Road or Trent Terrace is claimed from these catalogue entries.",
       "notes": "Notion Sync #57 wartime catalogue leads. Strictly uninspected Kew reading-room targets (not digitised online); do not claim street-level bomb damage at 962 Leek Road or Trent Terrace until original returns are inspected."
+    },
+    {
+      "id": "rec-bbc-carmountside-cemetery-2023",
+      "recordType": "archive_slot",
+      "repositoryCode": "WEB_SECONDARY",
+      "archiveReference": "BBC News uk-england-stoke-staffordshire-67122005 (16 October 2023)",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "BBC News Stoke & Staffordshire (16 October 2023), reporting Stoke-on-Trent City Council cabinet recommendation for Carmountside Cemetery expansion.",
+      "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005",
+      "sourceIds": [
+        "bbc_stoke_carmountside_cemetery_2023"
+      ],
+      "transcriptionText": "BBC News (16 October 2023) reported a Stoke-on-Trent City Council cabinet recommendation for an £850,000 expansion of Carmountside Cemetery on Leek Road to add 1,489 burial plots.",
+      "notes": "Notion Sync #62 secondary news record: framed explicitly as a cabinet recommendation reported by BBC News (formal council cabinet minute/decision notice not yet directly archived)."
+    },
+    {
+      "id": "rec-bbc-bucknall-city-farm-2011",
+      "recordType": "archive_slot",
+      "repositoryCode": "WEB_SECONDARY",
+      "archiveReference": "BBC News uk-england-stoke-staffordshire-15511950 (30 October 2011)",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "BBC News Stoke & Staffordshire (30 October 2011), reporting Bucknall City Farm closure, equipment donation, and Bucknall Park incorporation.",
+      "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-15511950",
+      "sourceIds": [
+        "bbc_bucknall_city_farm_2011"
+      ],
+      "transcriptionText": "BBC News (30 October 2011) reported that council-run Bucknall City Farm closed in March 2011 as part of Stoke-on-Trent City Council's £35.6m savings programme, with stored farming equipment donated to Sherrats Wood Farm, Middleton Green, Leigh. Councillor Janine Bridges is quoted on plans to incorporate the former farm site into Bucknall Park (the article prints a typographical \"£175,00-a-year\" running-cost figure).",
+      "notes": "Notion Sync #63 secondary news record: no new map pin added; notes the printed BBC typo \"£175,00-a-year\"."
+    },
+    {
+      "id": "rec-modern-corridor-bbc-2015-2025",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "NHLE 1001328 (Hanley Park); BBC News uk-england-33290437 (29 Jun 2015), cz68lzyzx80o (28 Nov 2025), ceqy8wvyrzdo (29 Aug 2025)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Historic England NHLE 1001328 (Grade II* Hanley Park) paired with verified BBC News regional reports (2015–2025) for Hanley Park, Carmountside Crematorium, and Abbey Hulton United FC.",
+      "sourceUrl": "https://historicengland.org.uk/listing/the-list/list-entry/1001328",
+      "sourceIds": [
+        "nhle_1001328_hanley_park",
+        "bbc_hanley_park_lottery_grant_2015",
+        "bbc_carmountside_crematorium_2025",
+        "bbc_abbey_hulton_united_fa_cup_2025"
+      ],
+      "transcriptionText": "Modern Leek Road corridor civic and community milestones anchored to Grade II* Hanley Park (NHLE 1001328, listed 12 April 1995) and reported by BBC News (2015–2025): (1) 29 June 2015 confirmed Heritage Lottery & Big Lottery Fund grant of £4,579,300 to Stoke-on-Trent City Council for an 18-month restoration of Grade II* Hanley Park (NHLE 1001328, scheduled from spring 2016; quoting HLF chair Sir Peter Luff); (2) 27 November 2025 official opening of the Paw Print Remembrance Garden at Carmountside Crematorium by Lord Mayor Steve Watkins (reported 28 November 2025, quoting Councillor Majid Khan; ashes vault, scattering area, plaques, recycled-plastic benches, bee-friendly planting, and bug hotel); (3) August 2025 historic FA Cup first qualifying round run by Abbey Hulton United FC (founded 1947, Birches Head Road stadium capacity ~1,300, 3–0 half-time comeback to beat Coventry United 4–3 on 16 August 2025 ahead of the 30 August 2025 Sutton Coldfield Town tie; quoting club secretary John Wightman).",
+      "notes": "Modern BBC regional news milestones (2015–2025) anchored to official Historic England designation NHLE 1001328: framed as a confirmed grant announcement for Hanley Park rather than completed works, excluding out-of-county parks listed in the 2015 BBC roundup."
     }
   ],
   "followUpTasks": [
