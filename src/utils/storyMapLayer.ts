@@ -89,7 +89,6 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
       [53.0395, -2.154259],
       [53.0555, -2.122741],
     ],
-    explicitOnly: true,
   },
   {
     layerId: 'hanley-park-plans-1897',
@@ -164,7 +163,6 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
       [53.0285, -2.15032],
       [53.0465, -2.12068],
     ],
-    explicitOnly: true,
   },
 ];
 
@@ -175,14 +173,14 @@ function isPointWithinBounds(lat: number, lon: number, bounds: PlateBounds): boo
 
 /**
  * Extracts a representative focal year from a story's era string
- * (e.g. "1859–1962", "1940–1945", "c. 1904", "1219–2022", "1950–2019").
+ * (e.g. "1859–1962", "1860s–1935", "1940–1945", "c. 1904", "1219–2022", "1950–2019").
  */
-function extractStoryFocalYear(era: string): number {
-  const matches = era.match(/\b(1\d{3}|20\d{2})\b/g);
-  if (!matches || matches.length === 0) {
+export function extractStoryFocalYear(era: string): number {
+  const matches = [...era.matchAll(/\b(1\d{3}|20\d{2})(s)?\b/g)];
+  if (matches.length === 0) {
     return 1900;
   }
-  const years = matches.map((m) => Number(m)).filter((y) => Number.isFinite(y));
+  const years = matches.map((m) => Number(m[1]) + (m[2] ? 5 : 0)).filter((y) => Number.isFinite(y));
   if (years.length === 0) return 1900;
   if (years.length === 1) return years[0];
 
@@ -196,6 +194,11 @@ function extractStoryFocalYear(era: string): number {
   // Post-war spans (e.g. 1950–2019) should map to the 1950s National Grid layer rather than 1945.
   if (first >= 1950) {
     return Math.max(1955, first);
+  }
+  // Victorian and 20th-century spans starting after 1850 (e.g. 1854–1962, 1860s–1935)
+  // use a representative midpoint so Stories do not snap back to pre-railway 1836–1849 maps.
+  if (first > 1850) {
+    return Math.round((first + last) / 2);
   }
   // For multi-century spans (e.g. 1219–2022 or 1771–1979), anchor to the origin era
   // so visitors see the earliest reliable historic survey map.

@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2522 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **672 entries** in `src/data/pastTrackSources.json`, **244 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2516 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **670 entries** in `src/data/pastTrackSources.json`, **243 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -2235,17 +2235,17 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![ATV Today: 23.06.1980: Railway Line Reopened (1980) — archival film still from MACE Archive](../public/images/mace_1980_atv_today_23061980_railway_line_reop.jpg)
 *ATV Today: 23.06.1980: Railway Line Reopened (1980) — archival film still from MACE Archive*
 
-![Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_central_forest_park.jpg)
-*Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)*
+![Aerial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_central_forest_park.jpg)
+*Aerial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)*
 
 ![Aerial view of Emma Bridgewater (20 September 2026) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2026_aerial_view_of_emma_bridgewater.jpg)
 *Aerial view of Emma Bridgewater (20 September 2026) — modern drone aerial photograph (Wikimedia Commons)*
 
-![Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_holden_lane_pools_nature_r.jpg)
-*Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)*
+![Aerial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_holden_lane_pools_nature_r.jpg)
+*Aerial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)*
 
-![Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg)
-*Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)*
+![Aerial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)](../public/images/commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg)
+*Aerial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)*
 
 ![Cobridge, former Potteries Loop Line railway bridge beside the A53 (24 September 2016, Geograph 5141292)](../public/images/commons_2016_cobridge_former_railway_bridge_5141292.jpg)
 *Cobridge, former Potteries Loop Line railway bridge beside the A53 (24 September 2016, Geograph 5141292)*
@@ -2677,9 +2677,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Black and white photograph showing Rudyard Reservoir and the surrounding area by the Caldon Canal. T (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/6)](../public/images/crt_1900_bw192_3_1_23_1_6_black_and_white_photog.jpg)
 *Black and white photograph showing Rudyard Reservoir and the surrounding area by the Caldon Canal. T (c.1900) — Canal & River Trust Collections (BW192/3/1/23/1/6)*
 
-![Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/3)](../public/images/crt_1900_bw192_3_1_23_5_3_black_and_white_photog.jpg)
-*Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/3)*
-
 ![Black and white photograph showing the front of the Anderton Boat Lift. Taken looking across the can (1910) — Canal & River Trust Collections (BW192/3/1/23/5/7)](../public/images/crt_1910_bw192_3_1_23_5_7_black_and_white_photog.jpg)
 *Black and white photograph showing the front of the Anderton Boat Lift. Taken looking across the can (1910) — Canal & River Trust Collections (BW192/3/1/23/5/7)*
 
@@ -3094,9 +3091,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Britain from Above 1950 EAW027937: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027937_the_richards_tiles_ltd.jpg)
 *Britain from Above 1950 EAW027937: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
 
-![Britain from Above 1951 EAW039842: The Victoria Estate, Kirkhams and environs, Whitefield, 1951](../public/images/bfa_1951_eaw039842_the_victoria_estate_ki.jpg)
-*Britain from Above 1951 EAW039842: The Victoria Estate, Kirkhams and environs, Whitefield, 1951*
-
 ![Britain from Above 1950 EAW027936: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1950_eaw027936_the_richards_tiles_ltd.jpg)
 *Britain from Above 1950 EAW027936: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.*
 
@@ -3118,14 +3112,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Britain from Above 1931 EPW036113: The town, Burslem, 1931. This image has been produced from a copy-negative.](../public/images/bfa_1931_epw036113_the_town_burslem_1931.jpg)
 *Britain from Above 1931 EPW036113: The town, Burslem, 1931. This image has been produced from a copy-negative.*
 
-![Britain from Above 1951 EAW039838: Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951](../public/images/bfa_1951_eaw039838_kirkhams_heaton_park_r.jpg)
-*Britain from Above 1951 EAW039838: Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951*
-
 ![Britain from Above 1951 EAW038493: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.](../public/images/bfa_1951_eaw038493_the_kirkhams_ltd_earth.jpg)
 *Britain from Above 1951 EAW038493: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.*
-
-![Britain from Above 1951 EAW039837: Kirkhams and environs, Whitefield, 1951](../public/images/bfa_1951_eaw039837_kirkhams_and_environs.jpg)
-*Britain from Above 1951 EAW039837: Kirkhams and environs, Whitefield, 1951*
 
 ![Britain from Above 1927 EPW020009: The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927](../public/images/bfa_1927_epw020009_the_north_staffordshir.jpg)
 *Britain from Above 1927 EPW020009: The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927*
@@ -3901,9 +3889,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent (1975–1976) — Staffordshire Past Track (16231)](../public/images/pasttrack_1975_dalehall_mill_s_calcining_kilns_cobr_16231.jpg)
 *Dalehall Mill's Calcining Kilns, Cobridge, Stoke-on-Trent (1975–1976) — Staffordshire Past Track (16231)*
 
-![Gnosall Village (1911) — Staffordshire Past Track (39822)](../public/images/pasttrack_1911_gnosall_village_39822.jpg)
-*Gnosall Village (1911) — Staffordshire Past Track (39822)*
-
 ![Burslem Park (1911) — Staffordshire Past Track (40677)](../public/images/pasttrack_1911_burslem_park_40677.jpg)
 *Burslem Park (1911) — Staffordshire Past Track (40677)*
 
@@ -4039,9 +4024,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Chatterley Whitfield spoil tip, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33353)](../public/images/pasttrack_1964_chatterley_whitfield_spoil_tip_stoke_33353.jpg)
 *Chatterley Whitfield spoil tip, Stoke-on-Trent (May 1964) — Staffordshire Past Track (33353)*
 
-![Stone Senior School Sports Day (1944) — Staffordshire Past Track (24731)](../public/images/pasttrack_1944_stone_senior_school_sports_day_24731.jpg)
-*Stone Senior School Sports Day (1944) — Staffordshire Past Track (24731)*
-
 ![Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)](../public/images/pasttrack_1964_norton_lane_and_leek_new_road_crossr_33184.jpg)
 *Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)*
 
@@ -4144,8 +4126,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Bethel Evangelical Free Church, Hanley (c.2000s) — ThePotteries.org](../public/images/potteries_2000_church_hanley_bethel_interior.jpg)
 *Bethel Evangelical Free Church, Hanley (c.2000s) — ThePotteries.org*
 
-![Northwood Park — plan of the proposed Northwood Park (c.2000s) — ThePotteries.org](../public/images/potteries_2000_parks_northwood_1_plan.jpg)
-*Northwood Park — plan of the proposed Northwood Park (c.2000s) — ThePotteries.org*
+![Northwood Park — plan of the proposed Northwood Park (c.1898–1907) — ThePotteries.org](../public/images/potteries_2000_parks_northwood_1_plan.jpg)
+*Northwood Park — plan of the proposed Northwood Park (c.1898–1907) — ThePotteries.org*
 
 ![Northwood Park — 1898 OS map showing the area where the park was to be laid out (1898) — ThePotteries.org](../public/images/potteries_1898_parks_northwood_1_1898.jpg)
 *Northwood Park — 1898 OS map showing the area where the park was to be laid out (1898) — ThePotteries.org*
@@ -4616,8 +4598,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Yorkshire Engine Co. "Janus" locomotive at Shelton Iron & Steel Works (c. 1956–1959) — ThePotteries.org](../public/images/potteries_1956_yorkshire_engine_co_janus_loco_loco_janus.jpg)
 *Yorkshire Engine Co. "Janus" locomotive at Shelton Iron & Steel Works (c. 1956–1959) — ThePotteries.org*
 
-![Century Street Potteries Loop Line bridge, Hanley (2000) (2000) — ThePotteries.org](../public/images/potteries_2000_century_street_potteries_loop_2000.jpg)
-*Century Street Potteries Loop Line bridge, Hanley (2000) (2000) — ThePotteries.org*
+![Century Street Potteries Loop Line bridge, Hanley (2000) — ThePotteries.org](../public/images/potteries_2000_century_street_potteries_loop_2000.jpg)
+*Century Street Potteries Loop Line bridge, Hanley (2000) — ThePotteries.org*
 
 ![Old railway control room at Shelton Steel Works overlooking Fowlea Brook, April 2000 (April 2000) — ThePotteries.org](../public/images/potteries_2000_old_railway_control_room_at_sh_control_room.jpg)
 *Old railway control room at Shelton Steel Works overlooking Fowlea Brook, April 2000 (April 2000) — ThePotteries.org*
@@ -5007,7 +4989,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 
 - **Phase 5B + Notion Sync #48 & #49 — Bucknall Rural Farms, Hanley Fire Brigade & Berry Hill Mines Rescue, Corridor Sporting Grounds, Hanley Civic Halls, St Mary’s 1718 Rebuilding & White’s 1834 Bucknall Directory (+112 net-new primary & official sources, +13 chronological timeline milestones, +4 Local Stories; 4,244 total verified sources across `src/data/sources.ts`):** Integrates verified Staffordshire primary records spanning Bucknall farms, allotments, and endowed charities (1634–1967), Hanley Fire Brigade and Berry Hill Mines Rescue Station (1808–1996), Port Vale FC, Sun Street Greyhound Stadium, Meakin cricket, and Milton bowling clubs (1885–1999), Hanley Market Hall, Town Hall, Victoria Hall, Museum, and Theatre Royal (1813–2000), Notion Sync #48 refining `village-school-and-st-marys` with Ward (1843, pp. 295 & 527), SPRS 1920, and J. Buckler’s 1848 sepia drawing, and Notion Sync #49 archiving White’s 1834 Directory of Staffordshire p. 579 (Bucknall & Bagnall: John Brownsword beerhouse & blacksmith, Red Lion / Bowling Green / Dog & Partridge inns, George & Jane Bentley joint school, and named Bucknall trades) while keeping 1835 Pigot and 1896 Ubberley Colliery secondary leads strictly quarantined.
 - **Phase 6B + Notion Sync #50 — Corridor Schools, Sanitary-Ware Works, Hanley Power Station & Flint Mills, Co-ops/Clubs/Retail, Hanley Cemetery & Victorian Anglican Parishes (+158 net-new verified primary & official sources, +12 chronological timeline milestones, 6 promoted secondary leads; 4,374 total verified sources across `src/data/sources.ts`):** Integrates verified UK primary records across corridor secondary, nursery, and Catholic schools (1890–1973), Caldon Canal sanitary-ware and china works (1840–1985), Hanley Power Station and flint mills (1884–1969), corridor co-operatives, workingmen’s clubs, and retail stores (1852–2015), and Hanley Cemetery & Victorian Anglican corridor parishes (1833–1912), promotes 6 corroborated leads in `src/data/secondaryLeads.json`, adds Shelton (Shrewsbury), Milton (Gnosall), and LG 22731 homonym exclusions, and applies Notion Sync #50 refinements (Ward 1843 p. 527 interior inscription wording, FreeREG St Mary’s Bucknall register chronology split, and strict quarantine caveats on the Red Lion / Ind Coope 1961 and CAMRA POT/1027 leads).
-- **Notion Syncs #51–#56 + Milton/Bucknall Parish & Job Meigh Ash Hall Primary Promotions (+29 net-new verified primary & official sources, 5 promoted secondary leads, 14 audited quarantined leads; 4,511 total verified sources across `src/data/sources.ts`):** Adds 3 SRO `D5102` Peacock Marl abandoned mine plans (`D5102/65`, `D5102/66`, `D5102/10`) with `Peacock Marl` vs `Peacock Hay` disambiguation and `BT 31/15802/53098` (`1897-[1932]`) no-succession caveat; registers Shropshire Archives `3614/2/105` and SRO `Ex D & C B/A/24` copies of the 1807 five-chapelry Stoke Rectory separation Act alongside pre-1789 Hanley register loss guardrails; adds TNA `RAIL 532/50`, `RAIL 532/67`, and `RAIL 532/26`, aligns `RAIL 532/46–47` to TNA Discovery scope, and excludes off-corridor `RAIL 532/49`; registers official Historic England 2026 Heritage at Risk entry `HAR 4638` (`List_Entry 7527`) for the Caldon Canal Conservation Area; logs Norton-parish `Leek Road` and EPNS Bucknall homonym exclusions; and promotes 5 corroborated leads via 10 Milton/Bucknall primary parish records (`RG 13/2598`, `RG 78/1021`, `RG 15/12641–12642`, `OS 31/2685`, `MS 917/114`, `B/C/12/4/45`, `B/C/12/8/39`, `B/C/12/3/15–16`) and 10 Job Meigh Ash Hall primary deeds/records (`SD1256/EMT` 1789–1836, Keele `UGSD 65`, TNA `C 15/53/M76`, `BT 43/66/100816`).
+- **Notion Syncs #51–#56 + Milton/Bucknall Parish & Job Meigh Ash Hall Primary Promotions (+29 net-new verified primary & official sources, 5 promoted secondary leads, 14 audited quarantined leads; 4,505 total verified sources across `src/data/sources.ts`):** Adds 3 SRO `D5102` Peacock Marl abandoned mine plans (`D5102/65`, `D5102/66`, `D5102/10`) with `Peacock Marl` vs `Peacock Hay` disambiguation and `BT 31/15802/53098` (`1897-[1932]`) no-succession caveat; registers Shropshire Archives `3614/2/105` and SRO `Ex D & C B/A/24` copies of the 1807 five-chapelry Stoke Rectory separation Act alongside pre-1789 Hanley register loss guardrails; adds TNA `RAIL 532/50`, `RAIL 532/67`, and `RAIL 532/26`, aligns `RAIL 532/46–47` to TNA Discovery scope, and excludes off-corridor `RAIL 532/49`; registers official Historic England 2026 Heritage at Risk entry `HAR 4638` (`List_Entry 7527`) for the Caldon Canal Conservation Area; logs Norton-parish `Leek Road` and EPNS Bucknall homonym exclusions; and promotes 5 corroborated leads via 10 Milton/Bucknall primary parish records (`RG 13/2598`, `RG 78/1021`, `RG 15/12641–12642`, `OS 31/2685`, `MS 917/114`, `B/C/12/4/45`, `B/C/12/8/39`, `B/C/12/3/15–16`) and 10 Job Meigh Ash Hall primary deeds/records (`SD1256/EMT` 1789–1836, Keele `UGSD 65`, TNA `C 15/53/M76`, `BT 43/66/100816`).
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)

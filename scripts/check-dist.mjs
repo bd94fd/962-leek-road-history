@@ -12,6 +12,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { validatePublicArtifactIsolation } from './lib/archive-parity.mjs';
 import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import { computeIndexHtmlCacheHash, TRAIL_CODE_CHUNK_PREFIXES } from './lib/sw-precache.mjs';
 
@@ -299,7 +300,7 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
   },
   {
     label: 'ExploreBelowFold',
-    markers: ['Walking Adventures', 'Filter stories by distance', 'Watch Local & Archive Films'],
+    markers: ['explore-first-story-card', 'Watch Local & Archive Films'],
     hint: 'lazy-load src/components/ExploreBelowFold.tsx via createRetryableLazy in ExploreTab.tsx',
   },
   {
@@ -714,6 +715,13 @@ export function verifyDistDirectory({
           }
           return false;
         };
+        for (const marker of FORBIDDEN_EAGER_COMPARISON_MARKERS) {
+          if (!hasMarkerInAnyChunk(marker)) {
+            errors.push(
+              `Dead eager-entry guard marker in FORBIDDEN_EAGER_COMPARISON_MARKERS: "${marker}" matched 0 built chunks in dist/assets/.`
+            );
+          }
+        }
         for (const check of FORBIDDEN_EAGER_ENTRY_CHECKS) {
           for (const marker of check.markers) {
             if (!hasMarkerInAnyChunk(marker)) {
@@ -874,56 +882,67 @@ export function verifyDistDirectory({
   }
 
   // Validate dist/data/stories/ manifests against public/data/stories/
-  if (
-    publicStoriesDir &&
-    fs.existsSync(publicStoriesDir) &&
-    fs.statSync(publicStoriesDir).isDirectory()
-  ) {
-    const expectedStoryFiles = new Set(
-      fs.readdirSync(publicStoriesDir).filter((file) => file.endsWith('.json'))
-    );
-    const distStoriesDir = path.join(distDir, 'data', 'stories');
-    if (!fs.existsSync(distStoriesDir) || !fs.statSync(distStoriesDir).isDirectory()) {
-      errors.push(`Missing production story manifests directory: ${distStoriesDir}`);
+  if (publicStoriesDir) {
+    if (!fs.existsSync(publicStoriesDir) || !fs.statSync(publicStoriesDir).isDirectory()) {
+      errors.push(`Missing configured publicStoriesDir: ${publicStoriesDir}`);
     } else {
-      const actualStoryFiles = new Set(
-        fs.readdirSync(distStoriesDir).filter((file) => file.endsWith('.json'))
+      const expectedStoryFiles = new Set(
+        fs.readdirSync(publicStoriesDir).filter((file) => file.endsWith('.json'))
       );
-      if (actualStoryFiles.size !== expectedStoryFiles.size) {
-        errors.push(
-          `Story manifest count mismatch: dist/data/stories/ has ${actualStoryFiles.size} JSON file(s), expected ${expectedStoryFiles.size} to match public/data/stories/`
-        );
+      if (expectedStoryFiles.size === 0) {
+        errors.push(`Configured publicStoriesDir contains 0 story JSON files: ${publicStoriesDir}`);
       }
-      for (const expectedFile of expectedStoryFiles) {
-        const distFile = path.join(distStoriesDir, expectedFile);
-        if (!actualStoryFiles.has(expectedFile)) {
-          errors.push(`Missing story manifest in dist/data/stories/: ${expectedFile}`);
-        } else if (fs.statSync(distFile).size === 0) {
-          errors.push(`Empty (0-byte) story manifest in dist/data/stories/: ${expectedFile}`);
-        } else {
-          const distRaw = fs.readFileSync(distFile, 'utf8');
-          try {
-            const parsed = JSON.parse(distRaw);
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      const distStoriesDir = path.join(distDir, 'data', 'stories');
+      if (!fs.existsSync(distStoriesDir) || !fs.statSync(distStoriesDir).isDirectory()) {
+        errors.push(`Missing production story manifests directory: ${distStoriesDir}`);
+      } else {
+        const actualStoryFiles = new Set(
+          fs.readdirSync(distStoriesDir).filter((file) => file.endsWith('.json'))
+        );
+        if (actualStoryFiles.size !== expectedStoryFiles.size) {
+          errors.push(
+            `Story manifest count mismatch: dist/data/stories/ has ${actualStoryFiles.size} JSON file(s), expected ${expectedStoryFiles.size} to match public/data/stories/`
+          );
+        }
+        for (const expectedFile of expectedStoryFiles) {
+          const distFile = path.join(distStoriesDir, expectedFile);
+          if (!actualStoryFiles.has(expectedFile)) {
+            errors.push(`Missing story manifest in dist/data/stories/: ${expectedFile}`);
+          } else if (fs.statSync(distFile).size === 0) {
+            errors.push(`Empty (0-byte) story manifest in dist/data/stories/: ${expectedFile}`);
+          } else {
+            const distRaw = fs.readFileSync(distFile, 'utf8');
+            try {
+              const parsed = JSON.parse(distRaw);
+              if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                errors.push(
+                  `Story manifest in dist/data/stories/${expectedFile} must be a JSON object`
+                );
+              }
+            } catch (err) {
               errors.push(
-                `Story manifest in dist/data/stories/${expectedFile} must be a JSON object`
+                `Malformed JSON in dist/data/stories/${expectedFile}: ${err instanceof Error ? err.message : String(err)}`
               );
             }
-          } catch (err) {
-            errors.push(
-              `Malformed JSON in dist/data/stories/${expectedFile}: ${err instanceof Error ? err.message : String(err)}`
-            );
-          }
-          if (distRaw !== fs.readFileSync(path.join(publicStoriesDir, expectedFile), 'utf8')) {
-            errors.push(
-              `Story manifest in dist/data/stories/${expectedFile} drifted from public/data/stories/`
-            );
+            if (expectedFile !== '962-leek-road-trent-terrace.json') {
+              errors.push(
+                ...validatePublicArtifactIsolation({
+                  label: `dist/data/stories/${expectedFile}`,
+                  content: distRaw,
+                })
+              );
+            }
+            if (distRaw !== fs.readFileSync(path.join(publicStoriesDir, expectedFile), 'utf8')) {
+              errors.push(
+                `Story manifest in dist/data/stories/${expectedFile} drifted from public/data/stories/`
+              );
+            }
           }
         }
-      }
-      for (const actualFile of actualStoryFiles) {
-        if (!expectedStoryFiles.has(actualFile)) {
-          errors.push(`Unexpected orphan story manifest in dist/data/stories/: ${actualFile}`);
+        for (const actualFile of actualStoryFiles) {
+          if (!expectedStoryFiles.has(actualFile)) {
+            errors.push(`Unexpected orphan story manifest in dist/data/stories/: ${actualFile}`);
+          }
         }
       }
     }
@@ -1140,6 +1159,12 @@ export function verifyDistDirectory({
   } else {
     try {
       const manifestRaw = fs.readFileSync(distManifestPath, 'utf8');
+      errors.push(
+        ...validatePublicArtifactIsolation({
+          label: 'dist/manifest.webmanifest',
+          content: manifestRaw,
+        })
+      );
       const manifest = JSON.parse(manifestRaw);
       if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
         errors.push('dist/manifest.webmanifest: must be a JSON object');

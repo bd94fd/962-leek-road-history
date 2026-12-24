@@ -1026,6 +1026,58 @@ export function validateSourceCatalog({
  * @param {string} [rootDir]
  * @returns {{ diskFiles: Set<string>, errors: string[], hashedCount: number }}
  */
+/**
+ * Validates `src/data/imageManifest.json` entries (`file`, `caption`, `alt`, `sourceUrl`)
+ * against `src/data/homonymExclusions.json` while honoring `corridorExceptions`
+ * (e.g. Stockton Brook Caldon Canal photographs).
+ */
+export function validateImageManifestHomonyms({
+  manifestEntries,
+  homonymConfig = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'homonymExclusions.json'), 'utf8')
+  ),
+  addError,
+}) {
+  const patterns = (homonymConfig?.homonymPatterns || []).map((raw) => ({
+    raw,
+    regex: new RegExp(raw, 'i'),
+  }));
+  const exceptions = (homonymConfig?.corridorExceptions || []).map((ex) => ({
+    pattern: ex.pattern,
+    requiredContext: ex.requiredContext ? new RegExp(ex.requiredContext, 'i') : null,
+  }));
+
+  for (const entry of manifestEntries || []) {
+    const file = entry?.file || '(unknown)';
+    const combinedContext = [entry?.file, entry?.caption, entry?.alt, entry?.sourceUrl]
+      .filter((v) => typeof v === 'string' && v.trim())
+      .join(' ');
+    const fields = [
+      ['file', entry?.file],
+      ['caption', entry?.caption],
+      ['alt', entry?.alt],
+      ['sourceUrl', entry?.sourceUrl],
+    ];
+    for (const [fieldName, rawValue] of fields) {
+      if (typeof rawValue !== 'string' || !rawValue.trim()) continue;
+      // Strip explicit disambiguation caveats like "(exclude ...)" or "(distinct from ...)"
+      const cleaned = rawValue.replace(/\((?:exclude|distinct from)[^)]*\)/gi, '');
+      for (const { raw, regex } of patterns) {
+        if (!regex.test(cleaned)) continue;
+        const isExcepted = exceptions.some(
+          (ex) =>
+            ex.pattern === raw && ex.requiredContext && ex.requiredContext.test(combinedContext)
+        );
+        if (isExcepted) continue;
+        addError(
+          `src/data/imageManifest.json (${file}): ${fieldName} matched excluded homonym pattern ${raw}`
+        );
+        break;
+      }
+    }
+  }
+}
+
 export function validateImageLinkageScope({
   manifestEntries,
   mappedFiles,
@@ -1237,6 +1289,8 @@ async function runCheckAssets() {
   const ANNOTATED_FILENAME_YEAR_EXCEPTIONS = new Set([
     // Filename preserves thepotteries.org source slug (1670); Plot's Natural History of Staffordshire map was surveyed 1682–1686.
     'potteries_walks_abbey_hulton_plot_1670.jpg',
+    // Filename preserves thepotteries.org ingestion slug (2000); Northwood Park layout plan dates to 1898–1907.
+    'potteries_2000_parks_northwood_1_plan.jpg',
     'commons_2007_ivy_house_road_lift_bridge_hanley_geograph_34457.jpg',
     'commons_2019_old_milemarker_by_the_caldon_canal_milton_geogra.jpg',
     'commons_2019_replica_milemarker_by_the_caldon_canal_stoke_on.jpg',
@@ -2341,6 +2395,7 @@ async function runCheckAssets() {
       }
     }
     validateImageLinkageScope({ manifestEntries, mappedFiles, linkedFiles, storyFiles, addError });
+    validateImageManifestHomonyms({ manifestEntries, addError });
   }
 
   // 7. Validate PWA assets (public/manifest.webmanifest, public/sw.js) and theme_color parity across manifest, index.html, and DESIGN.md

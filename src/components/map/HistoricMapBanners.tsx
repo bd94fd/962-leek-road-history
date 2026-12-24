@@ -338,7 +338,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       prev === storySpotlight.story.id ? null : storySpotlight.story.id
                     )
                   }
-                  className="md:hidden inline-flex items-center gap-1 px-2 py-1.5 min-h-[36px] text-micro-label text-potteries-brick hover:underline font-sans cursor-pointer"
+                  className="md:hidden inline-flex items-center gap-1 px-2 py-1.5 min-h-[44px] text-micro-label text-potteries-brick hover:underline font-sans cursor-pointer"
                 >
                   <span>{spotlightDetailsExpanded ? 'Hide guide' : 'Why & where to look'}</span>
                   <ChevronDown
@@ -493,7 +493,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
             <MapPin className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
             <span className="font-semibold truncate">
               Plotted pack: {plottedPackTitle || 'Saved Collection'} ({filteredLandmarksCount}{' '}
-              {filteredLandmarksCount === 1 ? 'stop' : 'stops'})
+              {filteredLandmarksCount === 1 ? 'place' : 'places'})
             </span>
           </div>
           {onClearPlottedPack && (
@@ -503,7 +503,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[30px] rounded-lg bg-card-surface text-ink-primary border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Show all stops</span>
+              <span>Show all places</span>
             </button>
           )}
         </div>

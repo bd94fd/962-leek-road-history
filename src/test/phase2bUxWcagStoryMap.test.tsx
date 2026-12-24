@@ -77,10 +77,10 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     expect(selectHistoricLayerForStory({ era: '1223–1538', lat: 53.1, lon: -2.0 }).layerId).toBe(
       'nls-6inch-1st'
     );
-    // Victorian railway era (1864-1962) prefers 1880s OS over pre-railway 1848 plate
+    // Victorian-to-postwar railway era (1864-1962) uses representative midpoint (1913) and selects 1919 OS Popular Edition over pre-railway 1848 plate
     expect(
       selectHistoricLayerForStory({ era: '1864–1962', lat: 53.0252, lon: -2.1422 }).layerId
-    ).toBe('nls-6inch-1st');
+    ).toBe('nls-popular-1919');
   });
 
   it('falls back to a wider bundled plate for off-corridor remote layers while preserving local-only archival plates', () => {

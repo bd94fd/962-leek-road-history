@@ -503,8 +503,8 @@
     "licenseFallback": "Public domain",
     "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)",
     "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 012-SW detailing Hanley, Bucknall, collieries and the Biddulph Valley railway line",
-    "geoLat": 0,
-    "geoLon": 0
+    "geoLat": null,
+    "geoLon": null
   },
   {
     "file": "commons_1947_os_one_inch_sheet_110.jpg",
@@ -587,8 +587,8 @@
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Filling the ladle at Goodwin Steel Castings (Ivy House Foundry, Hanley — established 1883)",
     "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing glowing molten steel pouring from an electric arc furnace into a ladle",
-    "geoLat": 0,
-    "geoLon": 0
+    "geoLat": 53.0226,
+    "geoLon": -2.1604
   },
   {
     "file": "commons_2020_bucknall_northwood_station_6486867.jpg",
@@ -1553,8 +1553,8 @@
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "26 June 2018 view of the surviving former North Staffordshire Railway station building at Milton",
     "alt": "Colour 2018 photograph of the surviving brick former railway station building on the closed Stoke to Leek line at Milton in Stoke-on-Trent",
-    "geoLat": 0,
-    "geoLon": 0
+    "geoLat": 53.05083,
+    "geoLon": -2.15139
   },
   {
     "file": "commons_2019_milton_disused_station_6067313.jpg",
@@ -6207,8 +6207,8 @@
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Bethesda Methodist Church, Hanley (18 June 2012) — Wikimedia Commons",
     "alt": "Wikimedia Commons photograph (18 June 2012): Bethesda Methodist Church, Hanley in Stoke-on-Trent and the Bucknall–Hanley corridor",
-    "geoLat": 0,
-    "geoLon": 0
+    "geoLat": 53.0236,
+    "geoLon": -2.1772
   },
   {
     "file": "commons_2014_caldon_canal_passes_through_hanley_park_st.jpg",
@@ -6358,8 +6358,8 @@
     "creatorFallback": "Gkbediako",
     "licenseFallback": "CC BY 4.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by/4.0/",
-    "caption": "Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
-    "alt": "Modern drone aerial photograph (1 August 2024) from Wikimedia Commons: Arial view of Central Forest Park in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Aerial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
+    "alt": "Modern drone aerial photograph (1 August 2024) from Wikimedia Commons: Aerial view of Central Forest Park in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "geoLat": 0,
     "geoLon": 0
   },
@@ -6392,8 +6392,8 @@
     "creatorFallback": "Gkbediako",
     "licenseFallback": "CC BY 4.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by/4.0/",
-    "caption": "Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
-    "alt": "Modern drone aerial photograph (6 August 2024) from Wikimedia Commons: Arial view of Holden Lane Pools Nature Reserve in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Aerial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
+    "alt": "Modern drone aerial photograph (6 August 2024) from Wikimedia Commons: Aerial view of Holden Lane Pools Nature Reserve in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "geoLat": 0,
     "geoLon": 0
   },
@@ -6409,8 +6409,8 @@
     "creatorFallback": "Gkbediako",
     "licenseFallback": "CC BY 4.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by/4.0/",
-    "caption": "Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)",
-    "alt": "Modern drone aerial photograph (31 July 2024) from Wikimedia Commons: Arial view of Longton Park Stoke-On-Trent in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Aerial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)",
+    "alt": "Modern drone aerial photograph (31 July 2024) from Wikimedia Commons: Aerial view of Longton Park Stoke-On-Trent in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "geoLat": 0,
     "geoLon": 0
   },

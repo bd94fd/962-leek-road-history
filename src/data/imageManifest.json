@@ -17928,8 +17928,7 @@
     "creator": "Brian Deegan",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lawn_Farm_Moated_Site,_Berryhill_Fields_(geograph_5770179).jpg",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lawn_Farm_Moated_Site,_Berryhill_Fields_(geograph_5770179).jpg"
   },
   {
     "file": "potteries_ash_hall_new_houses.jpg",
@@ -22045,15 +22044,14 @@
     "file": "wellcome_1846_rxkff3kw_v0041158.jpg",
     "caption": "Proposed Derbyshire, Staffordshire and Worcestershire railway, from Uttoxeter to Walsall: enlarged plan. Lithograph, 1846. (1846) — Wellcome Collection (Wellcome rxkff3kw (V0041158))",
     "alt": "1846 North Staffordshire Railway lithograph from the Wellcome Collection: Proposed Derbyshire, Staffordshire and Worcestershire railway, from Uttoxeter to Walsall: enlarged plan. Lithograph, 1846. in Stoke-on-Trent and the Bucknall–Hanley corridor",
-    "category": "Historic Photographs",
+    "category": "Maps & Aerials",
     "source": "Wellcome Collection",
     "archiveRef": "Wellcome rxkff3kw (V0041158)",
     "sourceId": "wellcome_rxkff3kw",
     "date": "1846",
     "creator": "Wellcome Collection / 1846 Lithographer",
     "license": "Public domain",
-    "sourceUrl": "https://wellcomecollection.org/works/rxkff3kw",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://wellcomecollection.org/works/rxkff3kw"
   },
   {
     "file": "wellcome_1846_ynmvxb3e_v0041157.jpg",
@@ -22704,8 +22702,8 @@
   },
   {
     "file": "commons_2024_arial_view_of_central_forest_park.jpg",
-    "caption": "Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
-    "alt": "Modern drone aerial photograph (1 August 2024) from Wikimedia Commons: Arial view of Central Forest Park in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Aerial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
+    "alt": "Modern drone aerial photograph (1 August 2024) from Wikimedia Commons: Aerial view of Central Forest Park in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Maps & Aerials",
     "source": "Wikimedia Commons",
     "archiveRef": "Commons Arial view of Central Forest Park.jpg",
@@ -22732,8 +22730,8 @@
   },
   {
     "file": "commons_2024_arial_view_of_holden_lane_pools_nature_r.jpg",
-    "caption": "Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
-    "alt": "Modern drone aerial photograph (6 August 2024) from Wikimedia Commons: Arial view of Holden Lane Pools Nature Reserve in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Aerial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)",
+    "alt": "Modern drone aerial photograph (6 August 2024) from Wikimedia Commons: Aerial view of Holden Lane Pools Nature Reserve in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Maps & Aerials",
     "source": "Wikimedia Commons",
     "archiveRef": "Commons Arial view of Holden Lane Pools Nature Reserve.jpg",
@@ -22747,8 +22745,8 @@
   },
   {
     "file": "commons_2024_arial_view_of_longton_park_stoke_on_tren.jpg",
-    "caption": "Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)",
-    "alt": "Modern drone aerial photograph (31 July 2024) from Wikimedia Commons: Arial view of Longton Park Stoke-On-Trent in Stoke-on-Trent and the Bucknall–Hanley corridor",
+    "caption": "Aerial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)",
+    "alt": "Modern drone aerial photograph (31 July 2024) from Wikimedia Commons: Aerial view of Longton Park Stoke-On-Trent in Stoke-on-Trent and the Bucknall–Hanley corridor",
     "category": "Maps & Aerials",
     "source": "Wikimedia Commons",
     "archiveRef": "Commons Arial view of Longton Park Stoke-On-Trent.jpg",
@@ -25291,20 +25289,6 @@
     "linkageScope": "story_only_corridor"
   },
   {
-    "file": "crt_1900_bw192_3_1_23_5_3_black_and_white_photog.jpg",
-    "caption": "Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta (c.1900) — Canal & River Trust Collections (BW192/3/1/23/5/3)",
-    "alt": "Archival canal photograph or record (c.1900) from Canal & River Trust Collections (BW192/3/1/23/5/3): Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta",
-    "category": "Historic Photographs",
-    "source": "Canal & River Trust Collections",
-    "archiveRef": "BW192/3/1/23/5/3",
-    "sourceId": "crt_bw192_3_1_23_5_3",
-    "creator": "British Waterways Archive / Canal & River Trust Collections",
-    "date": "c.1900",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://collections.canalrivertrust.org.uk/bw192.3.1.23.5.3",
-    "linkageScope": "wider_potteries_unpinned"
-  },
-  {
     "file": "crt_1910_bw192_3_1_23_5_7_black_and_white_photog.jpg",
     "caption": "Black and white photograph showing the front of the Anderton Boat Lift. Taken looking across the can (1910) — Canal & River Trust Collections (BW192/3/1/23/5/7)",
     "alt": "Archival canal photograph or record (1910) from Canal & River Trust Collections (BW192/3/1/23/5/7): Black and white photograph showing the front of the Anderton Boat Lift. Taken looking across the can",
@@ -27237,20 +27221,6 @@
     "linkageScope": "story_only_corridor"
   },
   {
-    "file": "bfa_1951_eaw039842_the_victoria_estate_ki.jpg",
-    "caption": "Britain from Above 1951 EAW039842: The Victoria Estate, Kirkhams and environs, Whitefield, 1951",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1951, EAW039842) from Britain from Above showing The Victoria Estate, Kirkhams and environs, Whitefield, 1951 in Stoke-on-Trent",
-    "category": "Maps & Aerials",
-    "source": "Historic England / Britain from Above (Aerofilms)",
-    "archiveRef": "EAW039842",
-    "sourceId": "bfa_eaw039842",
-    "creator": "Aerofilms Ltd",
-    "date": "1951",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW039842",
-    "linkageScope": "story_only_corridor"
-  },
-  {
     "file": "bfa_1950_eaw027936_the_richards_tiles_ltd.jpg",
     "caption": "Britain from Above 1950 EAW027936: The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing.",
     "alt": "Oblique monochrome Aerofilms aerial photograph (1950, EAW027936) from Britain from Above showing The Richards Tiles Ltd Flint Mill, Burslem, 1950. This image was marked by Aerofilms Ltd for photo editing. in Stoke-on-Trent",
@@ -27349,20 +27319,6 @@
     "linkageScope": "story_only_corridor"
   },
   {
-    "file": "bfa_1951_eaw039838_kirkhams_heaton_park_r.jpg",
-    "caption": "Britain from Above 1951 EAW039838: Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1951, EAW039838) from Britain from Above showing Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951 in Stoke-on-Trent",
-    "category": "Maps & Aerials",
-    "source": "Historic England / Britain from Above (Aerofilms)",
-    "archiveRef": "EAW039838",
-    "sourceId": "bfa_eaw039838",
-    "creator": "Aerofilms Ltd",
-    "date": "1951",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW039838",
-    "linkageScope": "story_only_corridor"
-  },
-  {
     "file": "bfa_1951_eaw038493_the_kirkhams_ltd_earth.jpg",
     "caption": "Britain from Above 1951 EAW038493: The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked by Aerofilms Ltd for photo editing.",
     "alt": "Oblique monochrome Aerofilms aerial photograph (1951, EAW038493) from Britain from Above showing The Kirkhams Ltd Earthenware Factory and environs, Stoke-on-Trent, 1951. This image has been produced from a print marked (EAW038493)",
@@ -27374,20 +27330,6 @@
     "date": "1951",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW038493",
-    "linkageScope": "story_only_corridor"
-  },
-  {
-    "file": "bfa_1951_eaw039837_kirkhams_and_environs.jpg",
-    "caption": "Britain from Above 1951 EAW039837: Kirkhams and environs, Whitefield, 1951",
-    "alt": "Oblique monochrome Aerofilms aerial photograph (1951, EAW039837) from Britain from Above showing Kirkhams and environs, Whitefield, 1951 in Stoke-on-Trent",
-    "category": "Maps & Aerials",
-    "source": "Historic England / Britain from Above (Aerofilms)",
-    "archiveRef": "EAW039837",
-    "sourceId": "bfa_eaw039837",
-    "creator": "Aerofilms Ltd",
-    "date": "1951",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW039837",
     "linkageScope": "story_only_corridor"
   },
   {
@@ -29377,8 +29319,7 @@
     "creator": "William Blake",
     "date": "1900–1940",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12246",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12246"
   },
   {
     "file": "pasttrack_1965_bagnall_road_baddeley_edge_stoke_on_33202.jpg",
@@ -31061,20 +31002,6 @@
     "linkageScope": "story_only_corridor"
   },
   {
-    "file": "pasttrack_1911_gnosall_village_39822.jpg",
-    "caption": "Gnosall Village (1911) — Staffordshire Past Track (39822)",
-    "alt": "Archival photograph (1911) from Staffordshire Past Track record 39822 showing Gnosall Village, Stoke-on-Trent corridor.",
-    "category": "Historic Photographs",
-    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
-    "archiveRef": "Past Track 39822 (A Lloyd-059a (232/39822))",
-    "sourceId": "pasttrack_p6a3_39822",
-    "creator": "The Arthur Lloyd Collection",
-    "date": "1911",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39822",
-    "linkageScope": "wider_potteries_unpinned"
-  },
-  {
     "file": "pasttrack_1911_burslem_park_40677.jpg",
     "caption": "Burslem Park (1911) — Staffordshire Past Track (40677)",
     "alt": "Archival photograph (1911) from Staffordshire Past Track record 40677 showing Burslem Park, Stoke-on-Trent corridor.",
@@ -31705,20 +31632,6 @@
     "linkageScope": "wider_potteries_unpinned"
   },
   {
-    "file": "pasttrack_1944_stone_senior_school_sports_day_24731.jpg",
-    "caption": "Stone Senior School Sports Day (1944) — Staffordshire Past Track (24731)",
-    "alt": "Archival photograph (1944) from Staffordshire Past Track record 24731 showing Stone Senior School Sports Day, Stoke-on-Trent corridor.",
-    "category": "Historic Photographs",
-    "source": "Miscellaneous Collection / Staffordshire Past Track",
-    "archiveRef": "Past Track 24731 (MSE01.jpg (55/24731))",
-    "sourceId": "pasttrack_p6a3_24731",
-    "creator": "Mrs Sheila Evans",
-    "date": "1944",
-    "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=24731",
-    "linkageScope": "wider_potteries_unpinned"
-  },
-  {
     "file": "pasttrack_1964_norton_lane_and_leek_new_road_crossr_33184.jpg",
     "caption": "Norton Lane and Leek New Road crossroads, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33184)",
     "alt": "Archival photograph (June 1964) from Staffordshire Past Track record 33184 showing Norton Lane and Leek New Road crossroads, Stoke-on-Trent, Stoke-on-Trent corridor.",
@@ -32196,31 +32109,29 @@
   },
   {
     "file": "potteries_2000_parks_northwood_1_plan.jpg",
-    "caption": "Northwood Park — plan of the proposed Northwood Park (c.2000s) — ThePotteries.org",
-    "alt": "Local heritage photograph (c.2000s) from ThePotteries.org showing Northwood Park (plan view), Stoke-on-Trent.",
-    "category": "Historic Photographs",
+    "caption": "Northwood Park — plan of the proposed Northwood Park (c.1898–1907) — ThePotteries.org",
+    "alt": "Historic layout plan (c.1898–1907) from ThePotteries.org showing the proposed Northwood Park, Hanley, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
     "source": "ThePotteries.org",
     "archiveRef": "ThePotteries.org parks/northwood/1.htm (plan.jpg)",
     "sourceId": "thepotteries_parks_northwood_1",
     "creator": "Steven Birks / ThePotteries.org",
-    "date": "c.2000s",
+    "date": "1898–1907",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/parks/northwood/1.htm",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://www.thepotteries.org/parks/northwood/1.htm"
   },
   {
     "file": "potteries_1898_parks_northwood_1_1898.jpg",
     "caption": "Northwood Park — 1898 OS map showing the area where the park was to be laid out (1898) — ThePotteries.org",
-    "alt": "Local heritage photograph (1898) from ThePotteries.org showing Northwood Park (1898 view), Stoke-on-Trent.",
-    "category": "Historic Photographs",
+    "alt": "1898 Ordnance Survey map from ThePotteries.org showing the area where Northwood Park, Hanley was to be laid out.",
+    "category": "Maps & Aerials",
     "source": "ThePotteries.org",
     "archiveRef": "ThePotteries.org parks/northwood/1.htm (1898.jpg)",
     "sourceId": "thepotteries_parks_northwood_1",
     "creator": "Steven Birks / ThePotteries.org",
     "date": "1898",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/parks/northwood/1.htm",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://www.thepotteries.org/parks/northwood/1.htm"
   },
   {
     "file": "potteries_2000_church_hanley_tabernacle_tabernacle.jpg",
@@ -32261,8 +32172,7 @@
     "creator": "Steven Birks / ThePotteries.org",
     "date": "c.2000s",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.thepotteries.org/streets/hanley/albion_st/index.htm",
-    "linkageScope": "wider_potteries_unpinned"
+    "sourceUrl": "https://www.thepotteries.org/streets/hanley/albion_st/index.htm"
   },
   {
     "file": "potteries_2000_streets_hanley_balfour_st_index_street.jpg",
@@ -34329,7 +34239,7 @@
   },
   {
     "file": "potteries_2000_century_street_potteries_loop_2000.jpg",
-    "caption": "Century Street Potteries Loop Line bridge, Hanley (2000) (2000) — ThePotteries.org",
+    "caption": "Century Street Potteries Loop Line bridge, Hanley (2000) — ThePotteries.org",
     "alt": "Archival photograph (2000) from ThePotteries.org showing Century Street Potteries Loop Line bridge, Hanley (2000).",
     "category": "Historic Photographs",
     "source": "ThePotteries.org",
