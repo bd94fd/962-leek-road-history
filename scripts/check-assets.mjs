@@ -75,6 +75,7 @@ const CANONICAL_LICENSE_URLS = new Map([
   ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'],
   ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'],
   ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+  ['CC BY-ND 2.0', 'https://creativecommons.org/licenses/by-nd/2.0/'],
   ['CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/'],
   [
     'Open Government Licence v1.0',

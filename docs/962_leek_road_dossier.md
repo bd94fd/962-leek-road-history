@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2814 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **518 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **250 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2870 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **250 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5527,6 +5527,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Track C Historic Museum & Archive Visuals Ingestion Wave (+39 net-new sources; 4,818 total verified sources across `src/data/sources.ts`):** Ingests 39 newly verified HTTP 200 museum, canal, library, and broadcast archive visuals (7 Canal & River Trust, 7 Europeana, 6 Science Museum Group / NRM, and 19 MACE Archive, after deduplicating Europeana `9200579/bn4v9ybg` against existing Wellcome `V0047600`), wiring 6 curated subject-matched plates into `STORY_INLINE_PHOTOS` across 3 live Local Stories (`corridor-sanitary-ware-and-china-works`, `deep-pit-sneyd-and-mossfield-disasters`, and `corridor-sporting-grounds-and-clubs`) and isolating 33 wider Potteries archive plates as `wider_potteries_unpinned`.
 - **Corridor Railways, Trams & PMT Primary-Record Wave (+73 net-new verified primary & official sources, +9 chronological timeline milestones, +2 From-0 Local Stories, +4 Midlands Chatterbox-Turbo MP3 tracks; 4,891 total verified sources across `src/data/sources.ts`):** Bundles Track A (+36 verified NSR branch-line records from 1863 to 1972 covering Milton Station, Fenton Manor, and the Biddulph Valley & Leek branch. Track A also archives wider Potteries Loop Line statutory notices and establishes the new Local Story `milton-fenton-manor-branch-railways`) and Track B (+37 verified North Staffordshire Tramways, Potteries Electric Traction, and PMT motor-bus records from 1878 to 1960 anchoring the exact 11 July 1928 tramway discontinuance date; new Local Story `street-rails-to-motor-buses-pet-pmt`) while keeping `turnpike-road-and-buses` untouched, enriching 3 map landmarks, adding 9 safe homonym exclusions, and preserving all 120 existing MP3 tracks and 2,814 image binaries untouched.
 - **Notion Sync #69 — Hansard Ingestion, Factual Wording Corrections & Single-Story Re-Voice (+2 net-new verified UK Parliament Hansard records; 4,893 total verified sources across `src/data/sources.ts`):** Ingests HC Deb 3 March 1954 vol. 524 c93W (314 casualties over 20 years on Leek Road from the lime kiln to Milton Cross Roads, kept strictly separate from the 22 July 1959 return) and HC Deb 31 July 1953 vol. 518 cc1694–1714 (Mining Subsidence city-level corridor context, excluding `"Northwood Road, Fenton"`), corrects factual wording and adds `ia_engineering_1948_bridge` attribution in `potteries-unrest-1842-and-clean-air`, updates quarantined metadata in `src/data/secondaryLeads.json` without premature promotion, and re-voices ONLY `story:potteries-unrest-1842-and-clean-air` (male & female Chatterbox-Turbo v5 + Whisper-verified MP3 tracks).
+- **Wave 2 — Historic Photo Batch A (+56 net-new sources; 4,949 total verified sources across `src/data/sources.ts`):** Ingests 56 newly verified HTTP 200 historic and corridor photographs (23 Flickr, 18 Geograph Britain and Ireland, and 15 Wikimedia Commons), wiring all 48 corridor plates into `STORY_INLINE_PHOTOS` across 17 matching Local Stories and 18 exact-match plates onto 12 landmarks in `LANDMARK_INDEX`, while isolating 8 wider-Potteries rail and industrial plates as `wider_potteries_unpinned`.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -7022,6 +7023,175 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 
 ---
+
+
+![Milton Junction Signal Box Stoke On Trent (April 1976, David Hancox) — Flickr archival photograph (Flickr 26283610392)](../public/images/flickr_1976_26283610392_milton_junction_signal_box_stoke_on_tren.jpg)
+*Milton Junction Signal Box Stoke On Trent (April 1976, David Hancox) — Flickr archival photograph (Flickr 26283610392)*
+
+![British Rail 25247 at Milton Junction Stoke On Trent (April 1976, David Hancox) — Flickr archival photograph (Flickr 27425956632)](../public/images/flickr_1976_27425956632_british_rail_25247_at_milton_junction_st.jpg)
+*British Rail 25247 at Milton Junction Stoke On Trent (April 1976, David Hancox) — Flickr archival photograph (Flickr 27425956632)*
+
+![Milton Junction Stoke on Trent (April 1976, David Hancox) — Flickr archival photograph (Flickr 26385983625)](../public/images/flickr_1976_26385983625_milton_junction_stoke_on_trent.jpg)
+*Milton Junction Stoke on Trent (April 1976, David Hancox) — Flickr archival photograph (Flickr 26385983625)*
+
+![British Rail 24056 Biddulph Valley Branch Stoke On Trent (1975, David Hancox) — Flickr archival photograph (Flickr 26547559771)](../public/images/flickr_1975_26547559771_british_rail_24056_biddulph_valley_branc.jpg)
+*British Rail 24056 Biddulph Valley Branch Stoke On Trent (1975, David Hancox) — Flickr archival photograph (Flickr 26547559771)*
+
+![British Rail 24057 Norton Colliery Stoke On Trent (1977, David Hancox) — Flickr archival photograph (Flickr 26289429540)](../public/images/flickr_1977_26289429540_british_rail_24057_norton_colliery_stoke.jpg)
+*British Rail 24057 Norton Colliery Stoke On Trent (1977, David Hancox) — Flickr archival photograph (Flickr 26289429540)*
+
+![Norton Colliery Stoke On Trent Exchange Sidings (1977, David Hancox) — Flickr archival photograph (Flickr 25703497683)](../public/images/flickr_1977_25703497683_norton_colliery_stoke_on_trent_exchange.jpg)
+*Norton Colliery Stoke On Trent Exchange Sidings (1977, David Hancox) — Flickr archival photograph (Flickr 25703497683)*
+
+![Etruria (former) Junction (1975, David Blower) — Flickr archival photograph (Flickr 40239873532)](../public/images/flickr_1975_40239873532_etruria_former_junction.jpg)
+*Etruria (former) Junction (1975, David Blower) — Flickr archival photograph (Flickr 40239873532)*
+
+![Bucknall and Northwood Station (2026, Roger Parks) — Flickr archival photograph (Flickr 55300414397)](../public/images/flickr_2026_55300414397_bucknall_and_northwood_station.jpg)
+*Bucknall and Northwood Station (2026, Roger Parks) — Flickr archival photograph (Flickr 55300414397)*
+
+![On rail level at Bucknall and Northwood Station (2017, Simon C-S) — Flickr archival photograph (Flickr 35122612585)](../public/images/flickr_2017_35122612585_on_rail_level_at_bucknall_and_northwood.jpg)
+*On rail level at Bucknall and Northwood Station (2017, Simon C-S) — Flickr archival photograph (Flickr 35122612585)*
+
+![Bucknall Hospital, Stoke on Trent, Staffordshire (2016, Jenna Goodwin) — Flickr archival photograph (Flickr 29314085563)](../public/images/flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg)
+*Bucknall Hospital, Stoke on Trent, Staffordshire (2016, Jenna Goodwin) — Flickr archival photograph (Flickr 29314085563)*
+
+![Mary Church, Bucknall (2015, Jenna Goodwin) — Flickr archival photograph (Flickr 22822366463)](../public/images/flickr_2015_22822366463_mary_church_bucknall.jpg)
+*Mary Church, Bucknall (2015, Jenna Goodwin) — Flickr archival photograph (Flickr 22822366463)*
+
+![Botteslow Arms (2009, Hobo style) — Flickr archival photograph (Flickr 4241152513)](../public/images/flickr_2009_4241152513_botteslow_arms.jpg)
+*Botteslow Arms (2009, Hobo style) — Flickr archival photograph (Flickr 4241152513)*
+
+![Botteslow Street (2013, javanec) — Flickr archival photograph (Flickr 10333928535)](../public/images/flickr_2013_10333928535_botteslow_street.jpg)
+*Botteslow Street (2013, javanec) — Flickr archival photograph (Flickr 10333928535)*
+
+![Whatever happened to Waterside? (2014, Gary Sheldon) — Flickr archival photograph (Flickr 12778680173)](../public/images/flickr_2014_12778680173_whatever_happened_to_waterside.jpg)
+*Whatever happened to Waterside? (2014, Gary Sheldon) — Flickr archival photograph (Flickr 12778680173)*
+
+![Looking along the canal towards the Ivy House Road lift bridge. (2011, Gary Sheldon) — Flickr archival photograph (Flickr 6255529106)](../public/images/flickr_2011_6255529106_looking_along_the_canal_towards_the_ivy.jpg)
+*Looking along the canal towards the Ivy House Road lift bridge. (2011, Gary Sheldon) — Flickr archival photograph (Flickr 6255529106)*
+
+![HANLEY..EAGLE POTTERY DEMOLISHED 2005 (2010, JOHN ROBERTSON) — Flickr archival photograph (Flickr 7603342780)](../public/images/flickr_2010_7603342780_hanley_eagle_pottery_demolished_2005.jpg)
+*HANLEY..EAGLE POTTERY DEMOLISHED 2005 (2010, JOHN ROBERTSON) — Flickr archival photograph (Flickr 7603342780)*
+
+![Berry Hill Brickworks, Stoke On Trent (2008, Pitheadgear) — Flickr archival photograph (Flickr 2688382747)](../public/images/flickr_2008_2688382747_berry_hill_brickworks_stoke_on_trent.jpg)
+*Berry Hill Brickworks, Stoke On Trent (2008, Pitheadgear) — Flickr archival photograph (Flickr 2688382747)*
+
+![Bullers & Co, Joiners Sq, Hanley (2023, Nigel S) — Flickr archival photograph (Flickr 52841101782)](../public/images/flickr_2023_52841101782_bullers_co_joiners_sq_hanley.jpg)
+*Bullers & Co, Joiners Sq, Hanley (2023, Nigel S) — Flickr archival photograph (Flickr 52841101782)*
+
+![Grey Day Modernism - Carmountside Crematorium Stoke-on-Trent (2022, Nigel Dale) — Flickr archival photograph (Flickr 52066686095)](../public/images/flickr_2022_52066686095_grey_day_modernism_carmountside_cremator.jpg)
+*Grey Day Modernism - Carmountside Crematorium Stoke-on-Trent (2022, Nigel Dale) — Flickr archival photograph (Flickr 52066686095)*
+
+![Carmountside WW2 Fallen Panel 3 (2010, The fallen and other military) — Flickr archival photograph (Flickr 39205758552)](../public/images/flickr_2010_39205758552_carmountside_ww2_fallen_panel_3.jpg)
+*Carmountside WW2 Fallen Panel 3 (2010, The fallen and other military) — Flickr archival photograph (Flickr 39205758552)*
+
+![Hanley Park, Stoke-On-Trent 6 (2008, Learn something new today) — Flickr archival photograph (Flickr 2334828464)](../public/images/flickr_2008_2334828464_hanley_park_stoke_on_trent_6.jpg)
+*Hanley Park, Stoke-On-Trent 6 (2008, Learn something new today) — Flickr archival photograph (Flickr 2334828464)*
+
+![Etruria Junction (2014, Dr Hilary Rhodes) — Flickr archival photograph (Flickr 16057313410)](../public/images/flickr_2014_16057313410_etruria_junction.jpg)
+*Etruria Junction (2014, Dr Hilary Rhodes) — Flickr archival photograph (Flickr 16057313410)*
+
+![LAST WEEK OF FIRST POTTERIES AT ABBEY HULTON. (2022, Cliff Beeton.) — Flickr archival photograph (Flickr 52018245804)](../public/images/flickr_2022_52018245804_last_week_of_first_potteries_at_abbey_hu.jpg)
+*LAST WEEK OF FIRST POTTERIES AT ABBEY HULTON. (2022, Cliff Beeton.) — Flickr archival photograph (Flickr 52018245804)*
+
+![Up express to London Euston entering Stoke-on-Trent station, 1957 (18 June 1957, Ben Brooksbank, Geograph 4259241 (SJ8745)) — Geograph Britain and Ireland](../public/images/geograph_1957_up_express_to_london_euston_entering_sto_4259241.jpg)
+*Up express to London Euston entering Stoke-on-Trent station, 1957 (18 June 1957, Ben Brooksbank, Geograph 4259241 (SJ8745)) — Geograph Britain and Ireland*
+
+![Locomotives at Stoke Shed in latter days of steam (1966, Ben Brooksbank, Geograph 2822439 (SJ8844)) — Geograph Britain and Ireland](../public/images/geograph_1966_locomotives_at_stoke_shed_in_latter_days_2822439.jpg)
+*Locomotives at Stoke Shed in latter days of steam (1966, Ben Brooksbank, Geograph 2822439 (SJ8844)) — Geograph Britain and Ireland*
+
+![Locomotive Yard at Stoke in latter days of Steam, with just 'Black 8s' (1966, Ben Brooksbank, Geograph 2943918 (SJ8844)) — Geograph Britain and Ireland](../public/images/geograph_1966_locomotive_yard_at_stoke_in_latter_days_2943918.jpg)
+*Locomotive Yard at Stoke in latter days of Steam, with just 'Black 8s' (1966, Ben Brooksbank, Geograph 2943918 (SJ8844)) — Geograph Britain and Ireland*
+
+![Cheddleton station, 1983 (1983, Ben Brooksbank, Geograph 3846882 (SJ9852)) — Geograph Britain and Ireland](../public/images/geograph_1983_cheddleton_station_1983_3846882.jpg)
+*Cheddleton station, 1983 (1983, Ben Brooksbank, Geograph 3846882 (SJ9852)) — Geograph Britain and Ireland*
+
+![Fenton: near site of former Fenton Manor station, 1995 (1995, Ben Brooksbank, Geograph 3516018 (SJ8945)) — Geograph Britain and Ireland](../public/images/geograph_1995_fenton_near_site_of_former_fenton_manor_3516018.jpg)
+*Fenton: near site of former Fenton Manor station, 1995 (1995, Ben Brooksbank, Geograph 3516018 (SJ8945)) — Geograph Britain and Ireland*
+
+![Disused railway north of Bucknall, Stoke-on-Trent (2011, Roger D Kidd, Geograph 2484157 (SJ9048)) — Geograph Britain and Ireland](../public/images/geograph_2011_disused_railway_north_of_bucknall_stoke_2484157.jpg)
+*Disused railway north of Bucknall, Stoke-on-Trent (2011, Roger D Kidd, Geograph 2484157 (SJ9048)) — Geograph Britain and Ireland*
+
+![Ivy House Lift Bridge near Hanley, Stoke-on-Trent (2015, Roger D Kidd, Geograph 5579115 (SJ8947)) — Geograph Britain and Ireland](../public/images/geograph_2015_ivy_house_lift_bridge_near_hanley_stoke_5579115.jpg)
+*Ivy House Lift Bridge near Hanley, Stoke-on-Trent (2015, Roger D Kidd, Geograph 5579115 (SJ8947)) — Geograph Britain and Ireland*
+
+![Planet Lock north of Shelton in Stoke-on-Trent (2019, Roger D Kidd, Geograph 6386500 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2019_planet_lock_north_of_shelton_in_stoke_on_6386500.jpg)
+*Planet Lock north of Shelton in Stoke-on-Trent (2019, Roger D Kidd, Geograph 6386500 (SJ8746)) — Geograph Britain and Ireland*
+
+![Planet Lock, Caldon Canal (2010, Stephen McKay, Geograph 1684316 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2010_planet_lock_caldon_canal_1684316.jpg)
+*Planet Lock, Caldon Canal (2010, Stephen McKay, Geograph 1684316 (SJ8746)) — Geograph Britain and Ireland*
+
+![Caldon Canal (Main Line) near Hazelhurst Locks, Staffordshire (2019, Roger D Kidd, Geograph 6294540 (SJ9553)) — Geograph Britain and Ireland](../public/images/geograph_2019_caldon_canal_main_line_near_hazelhurst_l_6294540.jpg)
+*Caldon Canal (Main Line) near Hazelhurst Locks, Staffordshire (2019, Roger D Kidd, Geograph 6294540 (SJ9553)) — Geograph Britain and Ireland*
+
+![Demolition of Unity House, Hanley (2005, Steven Birks, Geograph 343830 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2005_demolition_of_unity_house_hanley_343830.jpg)
+*Demolition of Unity House, Hanley (2005, Steven Birks, Geograph 343830 (SJ8847)) — Geograph Britain and Ireland*
+
+![Dudson Pottery, Hanley (1999, Steven Birks, Geograph 342665 (SJ8848)) — Geograph Britain and Ireland](../public/images/geograph_1999_dudson_pottery_hanley_342665.jpg)
+*Dudson Pottery, Hanley (1999, Steven Birks, Geograph 342665 (SJ8848)) — Geograph Britain and Ireland*
+
+![Etruria Industrial Museum - Etruscan Bone & Stone Mill (2019, Chris Allen, Geograph 6334017 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2019_etruria_industrial_museum_etruscan_bone_6334017.jpg)
+*Etruria Industrial Museum - Etruscan Bone & Stone Mill (2019, Chris Allen, Geograph 6334017 (SJ8746)) — Geograph Britain and Ireland*
+
+![Caldon Canal south-east of Hanley in Stoke-on-Trent (2019, Roger D Kidd, Geograph 6370225 (SJ8947)) — Geograph Britain and Ireland](../public/images/geograph_2019_caldon_canal_south_east_of_hanley_in_sto_6370225.jpg)
+*Caldon Canal south-east of Hanley in Stoke-on-Trent (2019, Roger D Kidd, Geograph 6370225 (SJ8947)) — Geograph Britain and Ireland*
+
+![The Tontines, Hanley (2026, Alan Murray-Rust, Geograph 8455831 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2026_the_tontines_hanley_8455831.jpg)
+*The Tontines, Hanley (2026, Alan Murray-Rust, Geograph 8455831 (SJ8847)) — Geograph Britain and Ireland*
+
+![Hanley War Memorial (2026, Alan Murray-Rust, Geograph 8455784 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2026_hanley_war_memorial_8455784.jpg)
+*Hanley War Memorial (2026, Alan Murray-Rust, Geograph 8455784 (SJ8847)) — Geograph Britain and Ireland*
+
+![Canal Bridge in Etruria, Stoke-on-Trent (2015, Roger D Kidd, Geograph 6883423 (SJ8647)) — Geograph Britain and Ireland](../public/images/geograph_2015_canal_bridge_in_etruria_stoke_on_trent_6883423.jpg)
+*Canal Bridge in Etruria, Stoke-on-Trent (2015, Roger D Kidd, Geograph 6883423 (SJ8647)) — Geograph Britain and Ireland*
+
+![The abutments of Chadwicks Bridge (no. 46), Caldon Canal (2020, Christine Johnstone, Geograph 6638889 (SJ9851)) — Geograph Britain and Ireland](../public/images/geograph_2020_the_abutments_of_chadwicks_bridge_no_46_6638889.jpg)
+*The abutments of Chadwicks Bridge (no. 46), Caldon Canal (2020, Christine Johnstone, Geograph 6638889 (SJ9851)) — Geograph Britain and Ireland*
+
+![Leek railway station 1910 (1910) — Unknown author (Wikimedia Commons)](../public/images/commons_1910_leek_railway_station_1910_w2a42.jpg)
+*Leek railway station 1910 (1910) — Unknown author (Wikimedia Commons)*
+
+![Stoke Garden Festival 1986 (July 1986) — Carol Walker (Wikimedia Commons)](../public/images/commons_1986_stoke_garden_festival_1986_280767.jpg)
+*Stoke Garden Festival 1986 (July 1986) — Carol Walker (Wikimedia Commons)*
+
+![Etruria Industrial Museum (1990) — Chris Allen (Wikimedia Commons)](../public/images/commons_1990_etruria_industrial_museum_6904428.jpg)
+*Etruria Industrial Museum (1990) — Chris Allen (Wikimedia Commons)*
+
+![Etruria Industrial Museum - boiler (1990) — Chris Allen (Wikimedia Commons)](../public/images/commons_1990_etruria_industrial_museum_boiler_6904468.jpg)
+*Etruria Industrial Museum - boiler (1990) — Chris Allen (Wikimedia Commons)*
+
+![Caldon Canal (1993) — David Stowell (Wikimedia Commons)](../public/images/commons_1993_caldon_canal_604021.jpg)
+*Caldon Canal (1993) — David Stowell (Wikimedia Commons)*
+
+![Etruria station (1995) — Ben Brooksbank (Wikimedia Commons)](../public/images/commons_1995_etruria_station_3461833.jpg)
+*Etruria station (1995) — Ben Brooksbank (Wikimedia Commons)*
+
+![Bottle Kilns Hartley Court from the Trent and Mersey Canal (1997) — Jo Turner (Wikimedia Commons)](../public/images/commons_1997_bottle_kilns_hartley_court_from_the_tren_3380668.jpg)
+*Bottle Kilns Hartley Court from the Trent and Mersey Canal (1997) — Jo Turner (Wikimedia Commons)*
+
+!["The Steel Man", Hanley (1999) — Steven Birks (Wikimedia Commons)](../public/images/commons_1999_the_steel_man_hanley_272800.jpg)
+*"The Steel Man", Hanley (1999) — Steven Birks (Wikimedia Commons)*
+
+![Cheddleton Flint Mill (2003) — Martin Clark (Wikimedia Commons)](../public/images/commons_2003_cheddleton_flint_mill_3893.jpg)
+*Cheddleton Flint Mill (2003) — Martin Clark (Wikimedia Commons)*
+
+![Replica milemarker by Caldon Canal, north of Stanley Road bridge (2003) — Milestone Society (Wikimedia Commons)](../public/images/commons_2003_replica_milemarker_by_caldon_canal_north_6076486.jpg)
+*Replica milemarker by Caldon Canal, north of Stanley Road bridge (2003) — Milestone Society (Wikimedia Commons)*
+
+![Replica milemarker by the Caldon Canal, Stoke on Trent (2003) — Milestone Society (Wikimedia Commons)](../public/images/commons_2003_replica_milemarker_by_the_caldon_canal_s_6076500.jpg)
+*Replica milemarker by the Caldon Canal, Stoke on Trent (2003) — Milestone Society (Wikimedia Commons)*
+
+![The start of the Caldon Canal (2004) — Andy Beecroft (Wikimedia Commons)](../public/images/commons_2004_the_start_of_the_caldon_canal_315837.jpg)
+*The start of the Caldon Canal (2004) — Andy Beecroft (Wikimedia Commons)*
+
+![Bottle kilns next to Cauldon Canal in Hanley (2005) — John Lloyd (Wikimedia Commons)](../public/images/commons_2005_bottle_kilns_next_to_cauldon_canal_in_ha_73625.jpg)
+*Bottle kilns next to Cauldon Canal in Hanley (2005) — John Lloyd (Wikimedia Commons)*
+
+![1901 Dübs No. 4101 0-4-0CT Crane Tank, ex-Shelton Steel works (2023) — kitmasterbloke (Wikimedia Commons)](../public/images/commons_2023_1901_dubs_no_4101_0_4_0ct_crane_tank_ex_w2a55.jpg)
+*1901 Dübs No. 4101 0-4-0CT Crane Tank, ex-Shelton Steel works (2023) — kitmasterbloke (Wikimedia Commons)*
+
+![Below Hazelhurst Locks (2004) — Andy Beecroft (Wikimedia Commons)](../public/images/commons_2004_below_hazelhurst_locks_61740.jpg)
+*Below Hazelhurst Locks (2004) — Andy Beecroft (Wikimedia Commons)*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 
