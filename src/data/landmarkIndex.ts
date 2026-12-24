@@ -2570,6 +2570,20 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_beverley_drive_willfield_bentilee_28417.jpg',
     ],
   },
+  {
+    id: 'birches-head-water-reservoir',
+    shortTitle: 'Birches Head Water Reservoir',
+    lat: 53.0369,
+    lon: -2.1592,
+    imageFile: 'commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg',
+  },
+  {
+    id: 'berry-hill-brickworks',
+    shortTitle: 'Berry Hill Colliery & Brickworks',
+    lat: 53.0124,
+    lon: -2.1518,
+    imageFile: 'pasttrack_berry_hill_colliery_fenton_7089.jpg',
+  },
 ];
 
 export const LANDMARK_INDEX_BY_ID: ReadonlyMap<string, LandmarkIndexEntry> = new Map(

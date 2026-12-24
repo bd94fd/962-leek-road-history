@@ -2662,6 +2662,60 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
+  'staffordshire-potteries-waterworks': [
+    {
+      file: 'pasttrack_1950_caldon_canal_at_wall_grange_30528.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A 1950–1960 view along the Caldon Canal valley at Wall Grange in the Staffordshire Moorlands.',
+      whyItMatters:
+        'Shows the Wall Grange valley where the Duke of Sutherland conveyed clean spring water to the Staffordshire Potteries Waterworks in July 1850.',
+    },
+    {
+      file: 'pasttrack_1963_staffordshire_water_board_offices_al_38272.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The Staffordshire Potteries Water Board offices on Albion Street in Hanley, photographed in October 1963.',
+      whyItMatters:
+        'Anchors the public Water Board created in 1924 to manage piped water supplies from Wall Grange and Birches Head across the Six Towns.',
+    },
+  ],
+  'potters-lead-poisoning-and-silicosis': [
+    {
+      file: 'pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'October 1964 Bert Bentley photograph of calcining kilns at Bucknall Flint Mill on Ruxley Road.',
+      whyItMatters:
+        'Shows where raw flint was roasted and crushed into fine white silica dust for Potteries clay bodies—the exact airborne hazard behind potters’ silicosis.',
+    },
+    {
+      file: 'commons_2007_preserved_bottle_kilns_hanley_staffordshire_geog.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Preserved brick pottery bottle kilns standing in Hanley, photographed in October 2007.',
+      whyItMatters:
+        'Reminds modern visitors of the Hanley kiln yards where generations of oven men, dippers, and placers fought for safer lead-free and dust-controlled workshops.',
+    },
+  ],
+  'berry-hill-colliery-and-brickworks': [
+    {
+      file: 'pasttrack_1963_bucknall_station_south_38374.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A September 1963 view looking south from Bucknall and Northwood Station toward the Berry Hill spoil tip.',
+      whyItMatters:
+        'Captures the towering colliery spoil horizon rising just south of Bucknall at the close of deep mining at Berry Hill.',
+    },
+    {
+      file: 'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'The colliery pithead wheels monument standing on the reclaimed slopes of Berryhill Fields in December 2015.',
+      whyItMatters:
+        'Marks the former colliery and brickworks landscape where deep shafts once worked coal and fireclay beneath Botteslow and Fenton.',
+    },
+  ],
 };
 
 /**

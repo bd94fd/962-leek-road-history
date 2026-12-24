@@ -3889,6 +3889,34 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'Central boulevard of Stoke-on-Trent’s post-war Bentilee municipal housing estate built east of Bucknall in the early 1950s.',
     sourceIds: ['nls_os_natgrid_10k', 'commons_w88_geograph_3562856'],
   },
+  {
+    id: 'birches-head-water-reservoir',
+    title: 'Birches Head Water Reservoir & Staffordshire Potteries Waterworks',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1846–1960 / 2007',
+    summary:
+      'Ridge-top service reservoir above Birches Head and Sneyd Green fed by Moorlands springs from Wall Grange under the Staffordshire Potteries Waterworks Acts (1847–1928) and Water Board supply network.',
+    sourceIds: [
+      'ukla_1847_staffs_potteries_waterworks',
+      'london_gazette_22448_waterworks_ext_1860',
+      'commons_severn_trent_reservoir_at_birches_head_sne',
+    ],
+  },
+  {
+    id: 'berry-hill-brickworks',
+    title: 'Berry Hill Colliery & Brickworks (Fenton)',
+    category: 'Geology & Mining',
+    isCoreLandmark: false,
+    era: '1748–1977',
+    summary:
+      'Historic North Staffordshire deep colliery and fireclay brickworks complex spanning Botteslow and Fenton south of Bucknall & Northwood Station.',
+    sourceIds: [
+      'sro_dw1733_c_3_96_berry_hill',
+      'london_gazette_1969_berry_hill_44961',
+      'pasttrack_7089',
+    ],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {

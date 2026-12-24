@@ -42,7 +42,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(44);
+    expect(allCards.length).toBe(47);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
@@ -894,7 +894,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(44);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(47);
       });
       const desktopHazelhurst = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
@@ -918,7 +918,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(44);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(47);
       });
       const mobileHazelhurst = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')

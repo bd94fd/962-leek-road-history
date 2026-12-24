@@ -591,6 +591,39 @@
         "That same year, Hanley Municipal Cemetery opened on a quiet slope above the Trent and Mersey Canal. Twin Gothic chapels and matching stone lodges rose in pale ashlar among dark cypress trees. From its hillside paths, mourners could still hear narrowboats and watch Cliffe Vale's bottle ovens smoking below.",
         "Even decades later, the sealed churchyards did not rest entirely undisturbed. In 1904, Home Office papers still recorded formal removals of human remains from Hanley's closed Victorian burial grounds. Today, weathered angels and mossy headstones keep silent watch above the canal."
       ]
+    },
+    "story:staffordshire-potteries-waterworks": {
+      "slug": "story-staffordshire-potteries-waterworks",
+      "segments": [
+        "Pure Spring Water Over the Ridge: Staffordshire Potteries Waterworks.",
+        "In the early Victorian Potteries, clean water was hard to find. Families in Hanley and Bucknall drew buckets from shallow yard wells or smoky streams. As terraced streets packed tighter, dirty water spread fever through every valley.",
+        "In November 1846, engineers published a bold rescue plan. They would tap cold Moorlands springs at Wall Grange and pipe them south over the ridge. Parliament passed the founding Waterworks Act in 1847, and local backers subscribed in full by 1848.",
+        "In July 1850, the Duke of Sutherland conveyed the Wall Grange springs to the young company. Soon cast-iron mains carried fresh water through Abbey Hulton, The Birches, and Northwood into Hanley. By 1852, local potters like Ridgway and Twemlow backed fresh capital to keep the pipes spreading.",
+        "Demand kept growing as the towns boomed. A new extension notice in 1860 linked Ladderedge to the ridge-top reservoir at Birches Head. Deep boreholes followed at Wall Grange in 1890, and a public Water Board took charge in 1924.",
+        "Fresh taps changed daily life across North Staffordshire. Even in 1959 and 1960, MPs still debated cast-iron pipe tenders for the growing network. Today, the covered reservoir above Birches Head still holds clean water high above the valley."
+      ]
+    },
+    "story:potters-lead-poisoning-and-silicosis": {
+      "slug": "story-potters-lead-poisoning-and-silicosis",
+      "segments": [
+        "Lead Glaze and Flint Dust: Fighting Potters' Disease in Hanley and Bucknall.",
+        "Behind every glossy teapot and dinner plate made in Hanley and Bucknall lay two hidden killers. Dippers plunged bare hands into raw lead glaze every shift. Across the yard, crushed flint dust hung in the air and scarred workers' lungs.",
+        "Government inquiries exposed the toll early. In 1842, inspectors questioned 150 child potters across Staffordshire. By 1864, Doctor John Arlidge studied 1,353 male potters in Stoke and Hanley and proved their lungs gave out far too young.",
+        "The Factory Acts Extension Act of 1864 brought potbanks under national rules for the first time. Still, danger raged on. An 1893 inquiry found bronchitis caused 42 per cent of local potters' deaths, while workers drew blazing ovens at up to 200 degrees.",
+        "Reform came slowly through fierce local pressure. A Lady Factory Inspector arrived in 1898, and chemist William Burton tested safer low-lead glazes across Hanley potbanks in 1899. In 1913, MP Josiah Wedgwood still pressed Parliament over fresh lead-poisoning returns.",
+        "Even as lead cases fell, flint-dust silicosis stayed deadly. Special dust rules took effect in 1932, yet 33 Stoke potters were still certified with silicosis in 1947. Strict 1950 health and welfare rules finally banned raw lead glazes and made dust control mandatory."
+      ]
+    },
+    "story:berry-hill-colliery-and-brickworks": {
+      "slug": "story-berry-hill-colliery-and-brickworks",
+      "segments": [
+        "Coal Shafts and Clay Pits: Berry Hill Colliery and Brickworks.",
+        "South of Bucknall and Northwood Station, Berry Hill rose as a powerhouse of coal and fireclay. As early as 1748, Godfrey Clarke leased Berry Hill coal mines to Jeremiah Smith of Great Fenton. By 1803, estate letters already tracked the expanding pits.",
+        "Pottery masters soon saw the value of fuel right beside their ovens. By 1841, William Taylor Copeland was operating Berry Hill Colliery. Across the next century, the colliery spread over three neighbouring sites between Botteslow and Fenton.",
+        "Deep shafts needed heavy steam pumps to keep underground galleries dry. A 1913 parish boundary order even marked Berry Hill Colliery Pumping Station as a landmark beside Leek Road. In 1943, wartime miners transferred here from New Haden Colliery to keep coal flowing.",
+        "Nationalisation brought pithead baths and fresh investment in 1947, while the old private colliery company wound up in 1952. Yet the deep coal seams could not last forever. National Coal Board files closed Berry Hill Colliery for good by 1962.",
+        "Even after the winding wheels stopped, Berry Hill stayed busy. The National Coal Board ran an Area Surveying Office, a Computer Centre, and an Archive Centre there into 1977. Meanwhile, Berry Hill Brickworks kept firing clay bricks well into 1970."
+      ]
     }
   }
 }
