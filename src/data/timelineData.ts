@@ -2738,15 +2738,16 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1938-hanley-mining-subsidence-debates',
-    year: '1938–1939',
+    year: '1938–1953',
     era: 'Interwar & WWII',
     title: 'Commons Debates on Hanley & Stoke-on-Trent Mining Subsidence',
     detail:
-      'Parliamentary debates on the Coal Bill (8 February 1938) and Mining Subsidence Bill (17 February 1939) highlighted acute coal-mining subsidence across Hanley and Stoke-on-Trent, citing the £60,000 replacement cost of Hanley High School and damage to Fenton sewage works.',
+      'Parliamentary debates on the Coal Bill (8 February 1938) and Mining Subsidence Bill (17 February 1939) highlighted acute coal-mining subsidence across Hanley and Stoke-on-Trent, citing the £60,000 replacement cost of Hanley High School and damage to Fenton sewage works. In the 31 July 1953 Mining Subsidence debate (HC Deb vol. 518, cc1694–1714), Ellis Smith delivered his "Stoke-under-Trent" warning detailing subsidence effects on the River Trent, sewers, and brooks, £36,000/yr Corporation sewer maintenance, £100/house concrete rafts, Mossfield seams, and the £4,000 Eastern Valley sewer repair, while Parliamentary Secretary Joynson-Hicks cited £1.2m NCB and £600k Government expenditure under the 1950 Act (city-level corridor context; excluding Fenton homonym references).',
     landmarkId: 'hanley-bucknall-colliery',
     sourceIds: [
       'hansard_1938_02_08_coal_bill_mining_subsidence',
       'hansard_1939_02_17_mining_subsidence_hanley_high_school',
+      'hansard_1953_07_31_vol518_mining_subsidence',
     ],
   },
   {
@@ -3247,9 +3248,10 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'Leek Road Widening Plan (Since 1938) & 432 Casualties Road-Safety Debate',
     detail:
-      'In the House of Commons on 22 July 1959 (HC Deb vol. 609), Dr. Barnett Stross and Parliamentary Secretary Richard Nugent debated the Leek Road widening scheme between Stoke and Milton—planned since 1938 with £40,000 plus £10,000 in grants—with Nugent’s Commons reply citing 432 casualties (15 fatal, 74 serious, 343 slight since 1938) along the corridor (parliamentary figures rather than independently audited police returns). Paired with Hansard debates on the Remploy Factory on Leek Road, Hanley (22 Mar 1949, vol. 463), the 2020 Clean Air & Stoke–Leek railway debate (20 Oct 2020, vol. 682), 1956 Bucknall Church Hall plans (CC/ARCH/4/20/11), and corridor military/directory records (1805–1945).',
+      'Two separate parliamentary returns document the stalled Leek Road widening scheme: an earlier 3 March 1954 written answer (HC Deb vol. 524, c93W) reported 314 casualties over 20 years from the lime kiln to Milton Cross Roads (10 fatal, 56 serious, 248 slight), noting widening had been delayed 20 years by war and financial stringency; separately, in the House of Commons on 22 July 1959 (HC Deb vol. 609, c1267), Dr. Barnett Stross and Parliamentary Secretary Richard Nugent debated the Stoke-to-Milton widening scheme planned since 1938 (£40,000 plus £10,000 in grants), with Nugent’s Commons reply citing 432 casualties (15 fatal, 74 serious, 343 slight since 1938) as aggregate parliamentary figures rather than independently audited police returns. Paired with Hansard debates on the Remploy Factory on Leek Road, Hanley (22 Mar 1949, vol. 463), the 2020 Clean Air & Stoke–Leek railway debate (20 Oct 2020, vol. 682), 1956 Bucknall Church Hall plans (CC/ARCH/4/20/11), and corridor military/directory records (1805–1945).',
     landmarkId: 'a5009-a52-bucknall-junction',
     sourceIds: [
+      'hansard_1954_03_03_vol524_leek_road',
       'hansard_1959_07_22_vol609_stoke_milton_road',
       'hansard_1949_03_22_vol463_remploy_leek_road',
       'hansard_2020_10_20_vol682_local_clean_air_bucknall',

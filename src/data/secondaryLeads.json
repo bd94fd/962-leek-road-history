@@ -791,10 +791,10 @@
       "citedPrimaryReferences": [
         {
           "repository": "Church of England",
-          "reference": "ACNY Church ID 4187 About Us"
+          "reference": "ACNY Church ID 4187 (/about-us/, /more-information/, /find-us/; Church Code 620390; Bucknall Team Ministry 20-055X)"
         }
       ],
-      "notes": "Quarantined parish contact lead."
+      "notes": "Notion Sync #69 quarantined current C of E directory lead (no premature promotion). Verified live ACNY /about-us/, /more-information/ (https://www.achurchnearyou.com/church/4187/more-information/), and /find-us/ record current directory data only: Church Code 620390, Bucknall Team Ministry 20-055X, Marychurch Road ST2 9BJ, Werrington Road parish office/hall ~200 yards away, and related churches Bentilee S.Stephen and St John's Abbey Hulton; kept strictly separate from promoted 1963 faculties."
     },
     {
       "id": "lead_acny_milton_st_philip_james",
@@ -1330,7 +1330,7 @@
           "reference": "North Staffordshire abandonment plans"
         }
       ],
-      "notes": "Quarantined local blog lead."
+      "notes": "Notion Sync #69 quarantine retained: secondary local blog lead kept strictly unverified for its unverified shaft/adit counts, Culshaw 8 cm figure, and unverified 3 Dec 1903 Thomas Holland pit-shaft fatality narrative; excludes Fenton homonym references ('Northwood Road, Fenton')."
     },
     {
       "id": "lead_red_haired_stokie_navigation_inn_froghall",
@@ -8515,7 +8515,7 @@
           "notes": "Secondary turnpike-trust dataset candidate; verify against OS 25-inch maps and SRO turnpike accounts before promotion."
         }
       ],
-      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 176, Ivy House SJ 893 4755); unverified secondary dataset entry."
+      "notes": "Notion Sync #58 / Sync #69 quarantined tollhouse candidate (ST 176, Ivy House SJ 893 4755): kept quarantined as secondary-supported via The Red Haired Stokie's 2024 Ivy House Trough article (https://www.theredhairedstokie.co.uk/the-ivy-house-trough-bucknall-a-monument-to-man-beast-and-community/), not a verified building location."
     },
     {
       "id": "lead_sync58_tollhouse_st1_abbey_hulton",
@@ -8579,7 +8579,7 @@
           "notes": "Uninspected HER monument reference quarantined pending direct HER extract."
         }
       ],
-      "notes": "Notion Sync #58 quarantined Staffordshire HER lead (MST22343)."
+      "notes": "Notion Sync #58 / Sync #69 quarantined Staffordshire HER lead (MST22343): route-level corridor scope note only (turnpike/tollhouse corridor lead); kept quarantined pending direct primary Staffordshire HER monument confirmation."
     },
     {
       "id": "lead_sync58_staffs_her_mst22374",
@@ -8611,7 +8611,7 @@
           "notes": "Uninspected HER monument reference quarantined pending direct HER extract."
         }
       ],
-      "notes": "Notion Sync #58 quarantined Staffordshire HER lead (MST22374)."
+      "notes": "Notion Sync #58 / Sync #69 quarantined Staffordshire HER lead (MST22374): route-level corridor scope note only (turnpike/tollhouse corridor lead); kept quarantined pending direct primary Staffordshire HER monument confirmation."
     },
     {
       "id": "lead_sync59_he_bf101124_bucknall_hospital_1993",

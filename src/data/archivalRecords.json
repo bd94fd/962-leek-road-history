@@ -568,6 +568,12 @@
       "location": "Shropshire / Wales / modern Companies House shell",
       "postcode": "N/A",
       "reason": "Track B tramway/omnibus audit exclusion: the Potteries, Shrewsbury & North Wales Railway operated in Shropshire/Wales rather than Stoke-on-Trent, and 2013–2026 dormant shell notices are unrelated to the historic 1898–1960 PMT bus undertaking."
+    },
+    {
+      "name": "Northwood Road, Fenton",
+      "location": "Fenton, Stoke-on-Trent",
+      "postcode": "ST4",
+      "reason": "Notion Sync #69 homonym exclusion: street-name homonym in Fenton (distinct from Northwood, Bucknall / Hanley) mentioned in mining-subsidence context; strictly excluded from Bucknall / Northwood corridor attributions."
     }
   ],
   "archives": [

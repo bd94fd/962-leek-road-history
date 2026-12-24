@@ -30,7 +30,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     },
     {
       "id": "1938-hanley-mining-subsidence-debates",
-      "year": "1938–1939",
+      "year": "1938–1953",
       "title": "Commons Debates on Hanley & Stoke-on-Trent Mining Subsidence"
     },
     {
