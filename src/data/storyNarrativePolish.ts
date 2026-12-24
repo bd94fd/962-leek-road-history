@@ -504,6 +504,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the quiet trackbed and road bridge just as steam-era traffic was fading from the corridor.',
     },
+    {
+      file: 'commons_2009_biddulph_valley_way_1342722.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Biddulph Valley Way (7 June 2009, photographed by Jonathan Kington).',
+      whyItMatters:
+        'Adds a verified 7 June 2009 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_1910_20536537186_north_staffordshire_railway.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'North Staffordshire Railway Class E 0-6-0 locomotive No. 120, built by Beyer Peacock in 1874 (vintage pre-grouping print scan, c. 1874–1923).',
+      whyItMatters:
+        'Shows the sturdy freight steam power that hauled coal and pottery traffic past Bucknall and Northwood before the 1923 grouping.',
+    },
   ],
   'turnpike-road-and-buses': [
     {
@@ -544,6 +559,45 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the central interchange where Leek Road and Bucknall services converged every few minutes.',
     },
+    {
+      file: 'flickr_1958_30203869274_beckett_of_bucknall.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Beckett of Bucknall fleet vehicles including ex-London Transport RT1430 and a Guy Arab bus (vintage print scan, c. 1954–1960s).',
+      whyItMatters:
+        "Preserves a rare period view of Bucknall's own independent bus operator working the corridor alongside Potteries Motor Traction.",
+    },
+    {
+      file: 'flickr_1974_35804211013_pmt_trainers.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Potteries Motor Traction AEC Reliance and lowbridge PD2 training buses in Stoke-on-Trent (October 1974).',
+      whyItMatters:
+        'Documents the everyday fleet training vehicles that kept Hanley and Leek Road bus services running through the 1970s.',
+    },
+    {
+      file: 'flickr_1980_8486191535_hanley_bus_station_in_the_nbc_era.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Hanley bus station in the NBC era (c.1980, photographed by Martyn Hearson).',
+      whyItMatters:
+        'Preserves an authentic c.1980 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'flickr_1986_36915393992_slide_102_98.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Hanley Bus Station (scanned slide 102-98) (May 1986, photographed by Steve Guess).',
+      whyItMatters:
+        'Preserves an authentic May 1986 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'flickr_2013_43990652505_hanley_bus_station.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Preserved 1959 PMT Leyland Atlantean 766 EVT at Hanley Bus Station (17 February 2013, photographed by Flickr contributor tarboat).',
+      whyItMatters:
+        'Adds a verified 17 February 2013 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'narrowboats-caldon-canal': [
     {
@@ -576,6 +630,45 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Punting along a quiet stretch of the Caldon Canal around 1925–1930.',
       whyItMatters:
         'Shows that even during its working commercial era, the Caldon Canal offered rural leisure outings just beyond Hanley and Bucknall.',
+    },
+    {
+      file: 'commons_2007_caldon_canal_hanley_staffordshire_591213.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal, Hanley, Staffordshire (16 October 2007, photographed by Roger Kidd).',
+      whyItMatters:
+        'Adds a verified 16 October 2007 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'commons_2007_engine_lock_no_20_caldon_canal_staffor_591169.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Engine Lock (No 20), Caldon Canal, Staffordshire (16 October 2007, photographed by Roger Kidd).',
+      whyItMatters:
+        'Adds a verified 16 October 2007 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'commons_2009_canal_junction_at_etruria_6906569.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Canal junction at Etruria (14 November 2009, photographed by Chris Allen).',
+      whyItMatters:
+        'Adds a verified 14 November 2009 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2011_6540186167_broken_reflections.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Botteslow Street Bridge over the Caldon Canal, Hanley (18 December 2011, photographed by Gary Sheldon).',
+      whyItMatters:
+        'Adds a verified 18 December 2011 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2023_52638498243_caldon_canal.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023, photographed by Nigel S).',
+      whyItMatters:
+        'Adds a verified 20 January 2023 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'northwood-park-schools-and-loop-line': [
@@ -633,6 +726,38 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The Newfield branch line cutting through Tunstall in March 1964.',
       whyItMatters:
         'Shows the industrial mineral spurs that fed coal and clay off the main Loop Line tracks.',
+    },
+    {
+      file: 'flickr_1975_38492975082_hanley.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Hanley Station on the Potteries Loop Line (27 April 1975, photographed by David Blower).',
+      whyItMatters:
+        'Preserves an authentic 27 April 1975 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'flickr_2011_5979091487_potteries_loop_line_burlsem_station.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Potteries Loop Line Burlsem station looking south 260711 (26 July 2011, photographed by Flickr contributor fugly ucker).',
+      whyItMatters:
+        'Adds a verified 26 July 2011 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2011_5979095295_potteries_loop_line_cobridge_station.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Potteries Loop Line Cobridge Station looking south 260711 (26 July 2011, photographed by Flickr contributor fugly ucker).',
+      whyItMatters:
+        'Adds a verified 26 July 2011 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2011_5980919709_potteries_loop_line_etruria_station.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Potteries Loop Line etruria station looking north 270711 (27 July 2011, photographed by Flickr contributor fugly ucker).',
+      whyItMatters:
+        'Adds a verified 27 July 2011 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'statutory-heritage-caldon-and-abbey': [
@@ -814,6 +939,45 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Contrasts today’s leafy towpath with the grinding flint mills and boat basins that once lined this bank.',
     },
+    {
+      file: 'geograph_1978_cheddleton_church_from_the_flint_mill_1612166.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Cheddleton church from the flint mill (29 May 1978, photographed by Robin Webster).',
+      whyItMatters:
+        'Preserves an authentic 29 May 1978 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1978_waterwheel_cheddleton_flint_mill_1978_6996211.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Waterwheel, Cheddleton Flint Mill, 1978 (29 May 1978, photographed by Robin Webster).',
+      whyItMatters:
+        'Preserves an authentic 29 May 1978 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1978_waterwheels_cheddleton_flint_mill_1978_6996229.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Waterwheels, Cheddleton Flint Mill, 1978 (29 May 1978, photographed by Robin Webster).',
+      whyItMatters:
+        'Preserves an authentic 29 May 1978 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1987_steam_engine_cheddleton_flint_mill_656247.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Steam engine, Cheddleton Flint Mill (19 July 1987, photographed by Chris Allen).',
+      whyItMatters:
+        'Preserves an authentic 19 July 1987 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'flickr_2017_33974298204_cheddleton_flint_mills.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Cheddleton Flint Mills (18 May 2017, photographed by Blue-Pelican).',
+      whyItMatters:
+        'Adds a verified 18 May 2017 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'potteries-unrest-1842-and-clean-air': [
     {
@@ -953,6 +1117,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the traditional coal-fired kilns that dominated the Potteries skyline until mid-century smoke laws.',
     },
+    {
+      file: 'geograph_1999_remains_of_bottle_kiln_hanley_344579.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Remains of Bottle Kiln, Hanley (13 November 1999, photographed by Steven Birks).',
+      whyItMatters:
+        'Adds a verified 13 November 1999 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'botteslow-eastwood-industrial-corridor': [
     {
@@ -1004,6 +1176,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Bert Bentley’s 1963 photograph of the Caldon Canal skirting the edge of Hanley Park.',
       whyItMatters:
         'Captures how the working waterway and Mawson’s landscaped parkland met right beside Joiners Square.',
+    },
+    {
+      file: 'commons_2006_hanley_park_lake_129296.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hanley Park Lake (27 February 2006, photographed by Phil Eptlett).',
+      whyItMatters:
+        'Adds a verified 27 February 2006 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
@@ -1083,6 +1262,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Members of the Mossfield Colliery First Aid Team photographed in 1965.',
       whyItMatters:
         "Highlights the pit-head rescue and medical training that grew directly out of North Staffordshire's mining tragedies.",
+    },
+    {
+      file: 'commons_2005_central_forest_park_hanley_83578.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Central Forest Park, Hanley (24 November 2005, photographed by Phil Eptlett).',
+      whyItMatters:
+        'Adds a verified 24 November 2005 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2020_50633007617_disaster_memorial.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Memorial to the 57 men killed in the 1942 Sneyd Colliery explosion, Burslem (15 October 2020, photographed by Flickr contributor tarboat).',
+      whyItMatters:
+        'Adds a verified 15 October 2020 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2009_6815710035_sneyd_collery_burslem.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, photographed by Flickr contributor tarboat).',
+      whyItMatters:
+        'Adds a verified 9 February 2009 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'young-river-trent': [
@@ -1175,6 +1377,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Illustrates the older rural village fabric that existed around Bucknall’s endowed 1719 charity school.',
     },
+    {
+      file: 'flickr_2009_3635409014_staffordshire_bagnall.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        "St Chad's Church, Bagnall exterior (16 May 2009, photographed by jmc4 (Church Explorer)).",
+      whyItMatters:
+        'Adds a verified 16 May 2009 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'corridor-inns-and-pubs': [
     {
@@ -1220,6 +1430,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the timbered coaching-era Potteries inn architecture that preceded the Victorian street-corner pubs.',
     },
+    {
+      file: 'geograph_2007_sign_at_stafford_arms_pub_bagnall_341556.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Sign at Stafford Arms pub, Bagnall (15 February 2007, photographed by Steven Birks).',
+      whyItMatters:
+        'Adds a verified 15 February 2007 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2019_46813995314_are_you_ready_for_an_unusual_greetin.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Masons Arms public house, Dilke Street, Northwood (2 April 2019, photographed by Gary Sheldon).',
+      whyItMatters:
+        'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'bucknall-hospital-and-ash-hall': [
     {
@@ -1244,6 +1470,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
       whyItMatters:
         "Preserves a final glimpse of the hospital's pavilion design before demolition.",
+    },
+    {
+      file: 'flickr_2016_29646633540_bucknall_hospital_stoke_on_trent_sta.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bucknall Isolation Hospital, Eaves Lane (pre-demolition view, founded 1886) (22 September 2016, photographed by Jenna Goodwin).',
+      whyItMatters:
+        'Documents the 1886 Bucknall Isolation Hospital buildings off Eaves Lane in September 2016 shortly before demolition.',
+    },
+    {
+      file: 'flickr_2016_29940589385_bucknall_hospital_stoke_on_trent_sta.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Bucknall Isolation Hospital, Eaves Lane ward block (pre-demolition view, founded 1886) (22 September 2016, photographed by Jenna Goodwin).',
+      whyItMatters:
+        'Documents the 1886 Bucknall Isolation Hospital buildings off Eaves Lane in September 2016 shortly before demolition.',
     },
   ],
   'medieval-buckenhale-manor-and-subsidies': [
@@ -1295,6 +1537,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'A tangible reminder of the masonry dismantled after the 1538 surrender and reused across local farms.',
     },
+    {
+      file: 'flickr_2008_2318069179_hulton_abbey_stoke_on_trent.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hulton Abbey Stoke-on-Trent (8 March 2008, photographed by Nick Barber).',
+      whyItMatters:
+        'Adds a verified 8 March 2008 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'bagnall-and-corridor-churches': [
     {
@@ -1334,6 +1583,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The entrance gates and Victorian chapels of Hanley Municipal Cemetery on Cemetery Road, Shelton, photographed around 2000–2005.',
       whyItMatters:
         'Opened in 1860 to relieve overcrowded parish churchyards, the cemetery became the resting place for generations of Hanley and corridor families.',
+    },
+    {
+      file: 'commons_2017_st_matthew_birches_head_012.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'St Matthew Birches Head (25 May 2017, photographed by AtticTapestry).',
+      whyItMatters:
+        'Adds a verified 25 May 2017 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'commons_2019_st_stephens_bentilee_013.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'St Stephens Bentilee (4 July 2019, photographed by AtticTapestry).',
+      whyItMatters:
+        'Adds a verified 4 July 2019 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'hazelhurst-aqueduct-and-upper-caldon': [
@@ -1430,6 +1693,54 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the heavy metalworks that depended on Caldon Canal narrowboats and the Froghall wharf.',
     },
+    {
+      file: 'commons_2005_caldon_canal_froghall_1537238.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal at Froghall (view 1, Geograph 1537238) (15 August 2005, photographed by Paul Buckingham).',
+      whyItMatters:
+        'Adds a verified 15 August 2005 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'geograph_1978_navigating_the_caldon_canal_leek_branc_2457310.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Navigating the Caldon Canal, Leek branch, 1978 (28 May 1978, photographed by Robin Webster).',
+      whyItMatters:
+        'Preserves an authentic 28 May 1978 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1978_lock_7_railway_lock_caldon_canal_1978_6995605.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Lock 7, Railway Lock, Caldon Canal, 1978 (28 May 1978, photographed by Robin Webster).',
+      whyItMatters:
+        'Preserves an authentic 28 May 1978 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1978_hazelhurst_aqueduct_caldon_canal_1978_6995862.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Hazelhurst Aqueduct, Caldon Canal. 1978 (28 May 1978, photographed by Robin Webster).',
+      whyItMatters:
+        'Captures Hazelhurst Aqueduct in May 1978 where the Leek Branch crosses over the main Caldon Canal line.',
+    },
+    {
+      file: 'geograph_1983_site_of_consall_station_churnet_valley_3317768.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Site of Consall station, Churnet Valley Railway, 1983 (27 August 1983, photographed by Ben Brooksbank).',
+      whyItMatters:
+        'Preserves an authentic 27 August 1983 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1983_caldon_canal_and_river_churnet_at_cons_3434393.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal and River Churnet at Consall Wharf, 1983 (27 August 1983, photographed by Ben Brooksbank).',
+      whyItMatters:
+        'Preserves an authentic 27 August 1983 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
   ],
   '962-leek-road-trent-terrace': [
     {
@@ -1504,6 +1815,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'An early twentieth-century postcard looking along Anchor Road at Adderley Green towards Dividy and Park Hall Road.',
       whyItMatters:
         'Shows the semi-rural colliery lanes along the southern edge of Bucknall and Ubberley decades before the post-war Bentilee estate transformed the hillside.',
+    },
+    {
+      file: 'commons_2019_bentilee_shopping_centre_014.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Bentilee shopping centre (4 July 2019, photographed by AtticTapestry).',
+      whyItMatters:
+        'Adds a verified 4 July 2019 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'geograph_2006_bentilee_342697.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Bentilee (21 January 2006, photographed by Steven Birks).',
+      whyItMatters:
+        'Adds a verified 21 January 2006 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'hanley-etruria-gasworks-and-junction': [
@@ -1594,6 +1919,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Birch Terrace Synagogue in Hanley, photographed in February 1964.',
       whyItMatters:
         'Broadens the corridor’s religious history beyond Methodism and Anglicanism to include Stoke-on-Trent’s historic Jewish community.',
+    },
+    {
+      file: 'flickr_2008_35489064615_51635_stoke_on_trent_bethesda_chapel.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bethesda Methodist Chapel, Albion Street, Hanley — Nuttall Window (built 1819, remodelled 1859) (8 November 2008, photographed by Budby).',
+      whyItMatters:
+        'Adds a verified 8 November 2008 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2019_40558125583_cubs_scouts_and_jumble_sales.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Trinity Wesleyan Methodist Chapel, Keelings Road, Northwood (2 April 2019, photographed by Gary Sheldon).',
+      whyItMatters:
+        'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'corridor-home-front-civil-defence': [
@@ -1686,6 +2027,45 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shelton Iron and Steel Works rising behind Etruria Park (photographed in 1968, depicting the early-1900s ironworks).',
       whyItMatters:
         "Shows how closely Shelton's blast furnaces and chimneys loomed over the neighbouring Victorian park.",
+    },
+    {
+      file: 'commons_2005_yorkshire_engine_janus_2787_at_shelton_002.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Yorkshire Engine Janus 2787 at Shelton (29 October 2005, photographed by AHEMSLTD (Wikimedia Commons)).',
+      whyItMatters:
+        'Adds a verified 29 October 2005 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'geograph_1982_on_the_trent_mersey_canal_passing_thro_6437837.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'On the Trent & Mersey Canal passing through Shelton Steel Works (13 September 1982, photographed by Colin Park).',
+      whyItMatters:
+        'Shows the Trent and Mersey Canal cutting straight through the working Shelton Steel Works in September 1982 before clearance.',
+    },
+    {
+      file: 'flickr_1994_49153332017_0_6_0de_atlas_ye_2787_1961_at_shelto.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        "0-6-0DE 'Atlas' (YE 2787/1961) at Shelton Bar Steelworks (7 March 1994, photographed by Adrian Nicholls).",
+      whyItMatters:
+        'Adds a verified 7 March 1994 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_1999_52649066935_bsc_shelton_bar_steelworks_locoshed.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'BSC Shelton Bar Steelworks Locoshed - Steam Locomotive Preparations! - 28.iii.1999 (28 March 1999, photographed by Robin Stewart-Smith).',
+      whyItMatters:
+        'Preserves an authentic 28 March 1999 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'flickr_2000_32591709140_shelton_steelworks.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Shelton Steelworks (7 April 2000, photographed by Michael Atkinson).',
+      whyItMatters:
+        'Adds a verified 7 April 2000 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'corridor-policing-courts-and-elections': [
@@ -1890,6 +2270,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the enduring pride that North Staffordshire felt for its local sporting heroes.',
     },
+    {
+      file: 'geograph_1983_the_bycars_end_at_vale_park_6103371.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The Bycars End at Vale Park (12 November 1983, photographed by Steve Daniels).',
+      whyItMatters:
+        'Preserves an authentic 12 November 1983 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
   ],
   'hanley-markets-halls-and-theatres': [
     {
@@ -1960,6 +2347,46 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Captures the grand concert hall acoustic that still anchors Hanley's Cultural Quarter today.",
     },
+    {
+      file: 'flickr_1989_337326732_89_hanley_theatre_royal_26.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Hanley Theatre Royal exterior (scanned negative frame 26) (May 1989, photographed by Ian).',
+      whyItMatters:
+        'Preserves rare May 1989 scanned-negative views of Hanley Theatre Royal while it was still open as a working theatre.',
+    },
+    {
+      file: 'flickr_1989_337326730_89_hanley_theatre_royal_30.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Hanley Theatre Royal auditorium (scanned negative frame 30) (May 1989, photographed by Ian).',
+      whyItMatters:
+        'Preserves rare May 1989 scanned-negative views of Hanley Theatre Royal while it was still open as a working theatre.',
+    },
+    {
+      file: 'flickr_1989_2670352621_89_hanley_theatre_royal_34.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Hanley Theatre Royal steep balcony and dress circle (scanned negative frame 34) (May 1989, photographed by Ian).',
+      whyItMatters:
+        'Preserves rare May 1989 scanned-negative views of Hanley Theatre Royal while it was still open as a working theatre.',
+    },
+    {
+      file: 'flickr_2008_2603979424_0806_stoke_victoria_hall_10.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Victoria Hall, Hanley auditorium (built 1888) (9 June 2008, photographed by Ian).',
+      whyItMatters:
+        'Adds a verified 9 June 2008 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2008_2603149169_0806_stoke_victoria_hall_41.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Victoria Hall, Hanley choir stalls and concert organ (9 June 2008, photographed by Ian).',
+      whyItMatters:
+        'Adds a verified 9 June 2008 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'corridor-secondary-nursery-catholic-schools': [
     {
@@ -1984,6 +2411,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Oak Street in Birches Head photographed in August 2013 along the Grove School and Catholic parish corridor.',
       whyItMatters:
         'Connects the twentieth-century school catchment of Northwood and Birches Head to the neighbourhood streets still walked today.',
+    },
+    {
+      file: 'geograph_2006_berry_hill_high_school_342681.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Berry Hill High School (21 January 2006, photographed by Steven Birks).',
+      whyItMatters:
+        'Adds a verified 21 January 2006 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
   'corridor-sanitary-ware-and-china-works': [
@@ -2042,6 +2476,46 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Marks the post-war wave of demolition that reshaped Hanley's old industrial pottery quarter.",
     },
+    {
+      file: 'geograph_1984_royal_doulton_fine_china_nile_street_b_386027.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Royal Doulton Fine China, Nile Street, Burslem (5 January 1984, photographed by Chris Allen).',
+      whyItMatters:
+        'Preserves an authentic 5 January 1984 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1984_royal_doulton_fine_china_nile_street_b_6458788.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Royal Doulton Fine China, Nile Street, Burslem - boiler house (5 January 1984, photographed by Chris Allen).',
+      whyItMatters:
+        'Preserves an authentic 5 January 1984 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1989_cliffe_vale_pottery_765286.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Cliffe Vale Pottery (Caradon Twyfords) bottle ovens and yard (11 February 1989, photographed by Chris Allen).',
+      whyItMatters:
+        'Preserves an authentic 11 February 1989 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'geograph_1989_cliffe_vale_pottery_1464245.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Cliffe Vale Pottery (Caradon Twyfords) surviving listed bottle ovens (11 February 1989, photographed by Chris Allen).',
+      whyItMatters:
+        'Preserves an authentic 11 February 1989 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+    },
+    {
+      file: 'flickr_2022_52511448841_trent_sanitary_works.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022, photographed by Nigel S).',
+      whyItMatters:
+        'Adds a verified 20 November 2022 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
 
   'corridor-coops-workingmens-clubs-and-retail': [
@@ -2090,6 +2564,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the landmark department-store arcade that drew shoppers up from Bucknall and Abbey Hulton.',
     },
+    {
+      file: 'flickr_2019_46765134074_one_of_these_days_these_boots_are_go.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Brassington Brothers historic shoe shop, Northwood and Hanley (24 March 2019, photographed by Gary Sheldon).',
+      whyItMatters:
+        'Adds a verified 24 March 2019 visual record directly connected to the local landmark and history described in this story.',
+    },
   ],
   'hanley-cemetery-and-victorian-parishes': [
     {
@@ -2122,6 +2604,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A pottery factory seen rising directly behind the headstones of Hanley Cemetery in 1976.',
       whyItMatters:
         'Captures the stark Potteries contrast between quiet Victorian burial grounds and working potbanks.',
+    },
+    {
+      file: 'flickr_2019_47471487672_built_in_the_early_english_style.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Holy Trinity Parish Church, Lower Mayer Street, Northwood (2 April 2019, photographed by Gary Sheldon).',
+      whyItMatters:
+        'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
     },
   ],
 };

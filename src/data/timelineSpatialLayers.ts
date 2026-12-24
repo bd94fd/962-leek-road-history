@@ -1077,6 +1077,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     alternateMapFiles: [
       'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
+      'commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
       'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
       'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
@@ -1557,6 +1558,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         },
       ],
     },
+    plateCoverageByFile: {
+      'commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: 'OS Six-Inch Staffs 012-SW (1883–1894, Wider Potteries)',
+        notice:
+          'Wider Potteries Ordnance Survey six-inch Sheet 012-SW covering Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem (unpinned archive sheet).',
+      },
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-6inch',
@@ -1570,6 +1579,10 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         opacity: 80,
       },
       'commons_1883_1894_os_six_inch_staffs_012_ne.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg': {
         historic: 'nls-6inch',
         opacity: 80,
       },

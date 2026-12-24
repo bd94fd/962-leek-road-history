@@ -80,6 +80,7 @@ export function isApprovedLicense(licenseName) {
 export function normalizeLicense(rawLicense, fallbackLicense) {
   const candidate = String(rawLicense || fallbackLicense || '').trim();
   if (/^cc[- ]by\s*2\.0\b/i.test(candidate)) return 'CC BY 2.0';
+  if (/^cc[- ]by\s*2\.5\b/i.test(candidate)) return 'CC BY 2.5';
   if (/^cc[- ]by\s*3\.0\b/i.test(candidate)) return 'CC BY 3.0';
   if (/^cc[- ]by\s*4\.0\b/i.test(candidate)) return 'CC BY 4.0';
   if (/^cc[- ]by-sa\s*2\.0\b/i.test(candidate)) return 'CC BY-SA 2.0';

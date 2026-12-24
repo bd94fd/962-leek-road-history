@@ -69,6 +69,7 @@ const REQUIRED_PROVENANCE_FIELDS = [
 ];
 const CANONICAL_LICENSE_URLS = new Map([
   ['CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/'],
+  ['CC BY 2.5', 'https://creativecommons.org/licenses/by/2.5/'],
   ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'],
   ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
   ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'],

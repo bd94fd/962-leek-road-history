@@ -16256,4 +16256,764 @@ export const MEDIA_SOURCES = {
     archiveRef: 'ThePotteries.org walks/etruria/o',
     url: 'https://www.thepotteries.org/walks/etruria/o.htm',
   },
+  commons_trackb_001: {
+    id: 'commons_trackb_001',
+    label:
+      'Wikimedia Commons (Commons: File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg): Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) (1883–1894)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef:
+      'Commons: File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg',
+  },
+  commons_trackb_002: {
+    id: 'commons_trackb_002',
+    label:
+      'Wikimedia Commons (Commons: File:Yorkshire_Engine_Janus_2787_at_Shelton.jpeg): Yorkshire Engine Janus 2787 at Shelton (29 October 2005)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Yorkshire_Engine_Janus_2787_at_Shelton.jpeg',
+    url: 'https://commons.wikimedia.org/wiki/File:Yorkshire_Engine_Janus_2787_at_Shelton.jpeg',
+  },
+  commons_trackb_003: {
+    id: 'commons_trackb_003',
+    label:
+      'Wikimedia Commons (Commons: File:Central_Forest_Park,_Hanley_-_geograph.org.uk_-_83578.jpg): Central Forest Park, Hanley (24 November 2005)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Central_Forest_Park,_Hanley_-_geograph.org.uk_-_83578.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Central_Forest_Park,_Hanley_-_geograph.org.uk_-_83578.jpg',
+  },
+  commons_trackb_004: {
+    id: 'commons_trackb_004',
+    label:
+      'Wikimedia Commons (Commons: File:Hanley_Park_Lake_-_geograph.org.uk_-_129296.jpg): Hanley Park Lake (27 February 2006)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Hanley_Park_Lake_-_geograph.org.uk_-_129296.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park_Lake_-_geograph.org.uk_-_129296.jpg',
+  },
+  commons_trackb_005: {
+    id: 'commons_trackb_005',
+    label:
+      'Wikimedia Commons (Commons: File:Caldon_Canal,_Froghall_-_geograph.org.uk_-_1537238.jpg): Caldon Canal at Froghall (view 1, Geograph 1537238) (15 August 2005)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Caldon_Canal,_Froghall_-_geograph.org.uk_-_1537238.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Froghall_-_geograph.org.uk_-_1537238.jpg',
+  },
+  commons_trackb_006: {
+    id: 'commons_trackb_006',
+    label:
+      'Wikimedia Commons (Commons: File:Caldon_Canal,_Froghall_-_geograph.org.uk_-_1537241.jpg): Caldon Canal at Froghall (view 2, Geograph 1537241) (15 August 2005)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Caldon_Canal,_Froghall_-_geograph.org.uk_-_1537241.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Froghall_-_geograph.org.uk_-_1537241.jpg',
+  },
+  commons_trackb_007: {
+    id: 'commons_trackb_007',
+    label:
+      'Wikimedia Commons (Commons: File:Confluence_of_River_Churnet_and_the_Caldon_Canal_-_geograph.org.uk_-_1576275.jpg): Confluence of River Churnet and the Caldon Canal (4 April 2006)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Commons: File:Confluence_of_River_Churnet_and_the_Caldon_Canal_-_geograph.org.uk_-_1576275.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Confluence_of_River_Churnet_and_the_Caldon_Canal_-_geograph.org.uk_-_1576275.jpg',
+  },
+  commons_trackb_008: {
+    id: 'commons_trackb_008',
+    label:
+      'Wikimedia Commons (Commons: File:Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_591213.jpg): Caldon Canal, Hanley, Staffordshire (16 October 2007)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_591213.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_591213.jpg',
+  },
+  commons_trackb_009: {
+    id: 'commons_trackb_009',
+    label:
+      'Wikimedia Commons (Commons: File:Engine_Lock_(No_20),_Caldon_Canal,_Staffordshire_-_geograph.org.uk_-_591169.jpg): Engine Lock (No 20), Caldon Canal, Staffordshire (16 October 2007)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Commons: File:Engine_Lock_(No_20),_Caldon_Canal,_Staffordshire_-_geograph.org.uk_-_591169.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Engine_Lock_(No_20),_Caldon_Canal,_Staffordshire_-_geograph.org.uk_-_591169.jpg',
+  },
+  commons_trackb_010: {
+    id: 'commons_trackb_010',
+    label:
+      'Wikimedia Commons (Commons: File:Canal_junction_at_Etruria_-_geograph.org.uk_-_6906569.jpg): Canal junction at Etruria (14 November 2009)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Canal_junction_at_Etruria_-_geograph.org.uk_-_6906569.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_junction_at_Etruria_-_geograph.org.uk_-_6906569.jpg',
+  },
+  commons_trackb_011: {
+    id: 'commons_trackb_011',
+    label:
+      'Wikimedia Commons (Commons: File:Biddulph_Valley_Way_-_geograph.org.uk_-_1342722.jpg): Biddulph Valley Way (7 June 2009)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Biddulph_Valley_Way_-_geograph.org.uk_-_1342722.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Biddulph_Valley_Way_-_geograph.org.uk_-_1342722.jpg',
+  },
+  commons_trackb_012: {
+    id: 'commons_trackb_012',
+    label:
+      'Wikimedia Commons (Commons: File:St_Matthew_Birches_Head.jpg): St Matthew Birches Head (25 May 2017)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:St_Matthew_Birches_Head.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Matthew_Birches_Head.jpg',
+  },
+  commons_trackb_013: {
+    id: 'commons_trackb_013',
+    label:
+      'Wikimedia Commons (Commons: File:St_Stephens_Bentilee.jpg): St Stephens Bentilee (4 July 2019)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:St_Stephens_Bentilee.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Stephens_Bentilee.jpg',
+  },
+  commons_trackb_014: {
+    id: 'commons_trackb_014',
+    label:
+      'Wikimedia Commons (Commons: File:Bentilee_shopping_centre.jpg): Bentilee shopping centre (4 July 2019)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Bentilee_shopping_centre.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Bentilee_shopping_centre.jpg',
+  },
+  commons_trackb_015: {
+    id: 'commons_trackb_015',
+    label:
+      'Wikimedia Commons (Commons: File:Consall_Forge_Station_-_geograph.org.uk_-_3929.jpg): Consall Forge Station (August 2003)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: File:Consall_Forge_Station_-_geograph.org.uk_-_3929.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Consall_Forge_Station_-_geograph.org.uk_-_3929.jpg',
+  },
+  geograph_trackb_2129470: {
+    id: 'geograph_trackb_2129470',
+    label:
+      'Geograph Britain and Ireland (Geograph 2129470 (Geograph Britain and Ireland)): The canal at Middleport, 1961 (10 April 1961)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2129470 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/2129470',
+  },
+  geograph_trackb_6801020: {
+    id: 'geograph_trackb_6801020',
+    label:
+      'Geograph Britain and Ireland (Geograph 6801020 (Geograph Britain and Ireland)): Stoke locomotive depot — steam and diesel locomotives before closure (15 October 1967)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6801020 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6801020',
+  },
+  geograph_trackb_6801026: {
+    id: 'geograph_trackb_6801026',
+    label:
+      'Geograph Britain and Ireland (Geograph 6801026 (Geograph Britain and Ireland)): Stoke locomotive depot — BR Standard 4MT 4-6-0 before closure (15 October 1967)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6801026 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6801026',
+  },
+  geograph_trackb_1612166: {
+    id: 'geograph_trackb_1612166',
+    label:
+      'Geograph Britain and Ireland (Geograph 1612166 (Geograph Britain and Ireland)): Cheddleton church from the flint mill (29 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1612166 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/1612166',
+  },
+  geograph_trackb_2457310: {
+    id: 'geograph_trackb_2457310',
+    label:
+      'Geograph Britain and Ireland (Geograph 2457310 (Geograph Britain and Ireland)): Navigating the Caldon Canal, Leek branch, 1978 (28 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2457310 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/2457310',
+  },
+  geograph_trackb_4361181: {
+    id: 'geograph_trackb_4361181',
+    label:
+      'Geograph Britain and Ireland (Geograph 4361181 (Geograph Britain and Ireland)): Pound below lock 8, Caldon Canal, 1978 (28 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4361181 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/4361181',
+  },
+  geograph_trackb_6995503: {
+    id: 'geograph_trackb_6995503',
+    label:
+      'Geograph Britain and Ireland (Geograph 6995503 (Geograph Britain and Ireland)): Caldon Canal, Leek Branch, 1978 (28 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6995503 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6995503',
+  },
+  geograph_trackb_6995605: {
+    id: 'geograph_trackb_6995605',
+    label:
+      'Geograph Britain and Ireland (Geograph 6995605 (Geograph Britain and Ireland)): Lock 7, Railway Lock, Caldon Canal, 1978 (28 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6995605 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6995605',
+  },
+  geograph_trackb_6995862: {
+    id: 'geograph_trackb_6995862',
+    label:
+      'Geograph Britain and Ireland (Geograph 6995862 (Geograph Britain and Ireland)): Hazelhurst Aqueduct, Caldon Canal. 1978 (28 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6995862 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6995862',
+  },
+  geograph_trackb_6996211: {
+    id: 'geograph_trackb_6996211',
+    label:
+      'Geograph Britain and Ireland (Geograph 6996211 (Geograph Britain and Ireland)): Waterwheel, Cheddleton Flint Mill, 1978 (29 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6996211 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6996211',
+  },
+  geograph_trackb_6996229: {
+    id: 'geograph_trackb_6996229',
+    label:
+      'Geograph Britain and Ireland (Geograph 6996229 (Geograph Britain and Ireland)): Waterwheels, Cheddleton Flint Mill, 1978 (29 May 1978)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6996229 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6996229',
+  },
+  geograph_trackb_6437837: {
+    id: 'geograph_trackb_6437837',
+    label:
+      'Geograph Britain and Ireland (Geograph 6437837 (Geograph Britain and Ireland)): On the Trent & Mersey Canal passing through Shelton Steel Works (13 September 1982)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6437837 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6437837',
+  },
+  geograph_trackb_3317768: {
+    id: 'geograph_trackb_3317768',
+    label:
+      'Geograph Britain and Ireland (Geograph 3317768 (Geograph Britain and Ireland)): Site of Consall station, Churnet Valley Railway, 1983 (27 August 1983)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3317768 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/3317768',
+  },
+  geograph_trackb_3434393: {
+    id: 'geograph_trackb_3434393',
+    label:
+      'Geograph Britain and Ireland (Geograph 3434393 (Geograph Britain and Ireland)): Caldon Canal and River Churnet at Consall Wharf, 1983 (27 August 1983)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3434393 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/3434393',
+  },
+  geograph_trackb_6103371: {
+    id: 'geograph_trackb_6103371',
+    label:
+      'Geograph Britain and Ireland (Geograph 6103371 (Geograph Britain and Ireland)): The Bycars End at Vale Park (12 November 1983)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6103371 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6103371',
+  },
+  geograph_trackb_386027: {
+    id: 'geograph_trackb_386027',
+    label:
+      'Geograph Britain and Ireland (Geograph 386027 (Geograph Britain and Ireland)): Royal Doulton Fine China, Nile Street, Burslem (5 January 1984)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 386027 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/386027',
+  },
+  geograph_trackb_388342: {
+    id: 'geograph_trackb_388342',
+    label:
+      'Geograph Britain and Ireland (Geograph 388342 (Geograph Britain and Ireland)): Doulton Fine China, Nile Street (5 January 1984)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 388342 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/388342',
+  },
+  geograph_trackb_388397: {
+    id: 'geograph_trackb_388397',
+    label:
+      'Geograph Britain and Ireland (Geograph 388397 (Geograph Britain and Ireland)): Dalehall works, Burslem (5 January 1984)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 388397 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/388397',
+  },
+  geograph_trackb_2098391: {
+    id: 'geograph_trackb_2098391',
+    label:
+      'Geograph Britain and Ireland (Geograph 2098391 (Geograph Britain and Ireland)): Dalehall Works, Burslem, steam engine (5 January 1984)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2098391 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/2098391',
+  },
+  geograph_trackb_6458788: {
+    id: 'geograph_trackb_6458788',
+    label:
+      'Geograph Britain and Ireland (Geograph 6458788 (Geograph Britain and Ireland)): Royal Doulton Fine China, Nile Street, Burslem - boiler house (5 January 1984)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6458788 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6458788',
+  },
+  geograph_trackb_6504835: {
+    id: 'geograph_trackb_6504835',
+    label:
+      'Geograph Britain and Ireland (Geograph 6504835 (Geograph Britain and Ireland)): Chatterley Whitfield Colliery - Hesketh Shaft winding engine (5 February 1984)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6504835 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/6504835',
+  },
+  geograph_trackb_654702: {
+    id: 'geograph_trackb_654702',
+    label:
+      'Geograph Britain and Ireland (Geograph 654702 (Geograph Britain and Ireland)): Cheddleton Flint Mills (19 July 1987)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 654702 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/654702',
+  },
+  geograph_trackb_656247: {
+    id: 'geograph_trackb_656247',
+    label:
+      'Geograph Britain and Ireland (Geograph 656247 (Geograph Britain and Ireland)): Steam engine, Cheddleton Flint Mill (19 July 1987)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 656247 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/656247',
+  },
+  geograph_trackb_686600: {
+    id: 'geograph_trackb_686600',
+    label:
+      'Geograph Britain and Ireland (Geograph 686600 (Geograph Britain and Ireland)): Steam winch, Chatterley Whitfield (17 April 1988)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 686600 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/686600',
+  },
+  geograph_trackb_765286: {
+    id: 'geograph_trackb_765286',
+    label:
+      'Geograph Britain and Ireland (Geograph 765286 (Geograph Britain and Ireland)): Cliffe Vale Pottery (Caradon Twyfords) bottle ovens and yard (11 February 1989)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 765286 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/765286',
+  },
+  geograph_trackb_766645: {
+    id: 'geograph_trackb_766645',
+    label:
+      'Geograph Britain and Ireland (Geograph 766645 (Geograph Britain and Ireland)): Caradon Twyford, Cliffe Vale Pottery (11 February 1989)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 766645 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/766645',
+  },
+  geograph_trackb_766655: {
+    id: 'geograph_trackb_766655',
+    label:
+      'Geograph Britain and Ireland (Geograph 766655 (Geograph Britain and Ireland)): Steam engine, Cliffe Vale Pottery (11 February 1989)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 766655 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/766655',
+  },
+  geograph_trackb_770642: {
+    id: 'geograph_trackb_770642',
+    label:
+      'Geograph Britain and Ireland (Geograph 770642 (Geograph Britain and Ireland)): Beam engine Princess (11 February 1989)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 770642 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/770642',
+  },
+  geograph_trackb_1464245: {
+    id: 'geograph_trackb_1464245',
+    label:
+      'Geograph Britain and Ireland (Geograph 1464245 (Geograph Britain and Ireland)): Cliffe Vale Pottery (Caradon Twyfords) surviving listed bottle ovens (11 February 1989)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1464245 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/1464245',
+  },
+  geograph_trackb_344579: {
+    id: 'geograph_trackb_344579',
+    label:
+      'Geograph Britain and Ireland (Geograph 344579 (Geograph Britain and Ireland)): Remains of Bottle Kiln, Hanley (13 November 1999)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 344579 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/344579',
+  },
+  geograph_trackb_136969: {
+    id: 'geograph_trackb_136969',
+    label:
+      'Geograph Britain and Ireland (Geograph 136969 (Geograph Britain and Ireland)): Hazelhurst Top Lock (12 August 2004)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 136969 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/136969',
+  },
+  geograph_trackb_342681: {
+    id: 'geograph_trackb_342681',
+    label:
+      'Geograph Britain and Ireland (Geograph 342681 (Geograph Britain and Ireland)): Berry Hill High School (21 January 2006)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 342681 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/342681',
+  },
+  geograph_trackb_342697: {
+    id: 'geograph_trackb_342697',
+    label:
+      'Geograph Britain and Ireland (Geograph 342697 (Geograph Britain and Ireland)): Bentilee (21 January 2006)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 342697 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/342697',
+  },
+  geograph_trackb_341556: {
+    id: 'geograph_trackb_341556',
+    label:
+      'Geograph Britain and Ireland (Geograph 341556 (Geograph Britain and Ireland)): Sign at Stafford Arms pub, Bagnall (15 February 2007)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 341556 (Geograph Britain and Ireland)',
+    url: 'https://www.geograph.org.uk/photo/341556',
+  },
+  flickr_trackb_20536537186: {
+    id: 'flickr_trackb_20536537186',
+    label:
+      'Flickr (Flickr 20536537186): North Staffordshire Railway Class E 0-6-0 No. 120 (built 1874, Bucknall Collection) (c.1910)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 20536537186',
+    url: 'https://www.flickr.com/photos/116071498@N08/20536537186',
+  },
+  flickr_trackb_30203869274: {
+    id: 'flickr_trackb_30203869274',
+    label:
+      'Flickr (Flickr 30203869274): Beckett of Bucknall bus fleet (ex-London Transport RT1430 and Guy Arab) (c.1958)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 30203869274',
+    url: 'https://www.flickr.com/photos/116071498@N08/30203869274',
+  },
+  flickr_trackb_35804211013: {
+    id: 'flickr_trackb_35804211013',
+    label:
+      'Flickr (Flickr 35804211013): Potteries Motor Traction (PMT) AEC Reliance and lowbridge PD2 trainers in Stoke-on-Trent (October 1974)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 35804211013',
+    url: 'https://www.flickr.com/photos/9003948@N05/35804211013',
+  },
+  flickr_trackb_38492975082: {
+    id: 'flickr_trackb_38492975082',
+    label: 'Flickr (Flickr 38492975082): Hanley Station on the Potteries Loop Line (27 April 1975)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 38492975082',
+    url: 'https://www.flickr.com/photos/90214143@N04/38492975082',
+  },
+  flickr_trackb_8486191535: {
+    id: 'flickr_trackb_8486191535',
+    label: 'Flickr (Flickr 8486191535): Hanley bus station in the NBC era (c.1980)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 8486191535',
+    url: 'https://www.flickr.com/photos/22455491@N02/8486191535',
+  },
+  flickr_trackb_36915393992: {
+    id: 'flickr_trackb_36915393992',
+    label: 'Flickr (Flickr 36915393992): Hanley Bus Station (scanned slide 102-98) (May 1986)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 36915393992',
+    url: 'https://www.flickr.com/photos/steves-travels/36915393992',
+  },
+  flickr_trackb_337326732: {
+    id: 'flickr_trackb_337326732',
+    label:
+      'Flickr (Flickr 337326732): Hanley Theatre Royal exterior (scanned negative frame 26) (May 1989)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 337326732',
+    url: 'https://www.flickr.com/photos/stagedoor/337326732',
+  },
+  flickr_trackb_337326730: {
+    id: 'flickr_trackb_337326730',
+    label:
+      'Flickr (Flickr 337326730): Hanley Theatre Royal auditorium (scanned negative frame 30) (May 1989)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 337326730',
+    url: 'https://www.flickr.com/photos/stagedoor/337326730',
+  },
+  flickr_trackb_2671174058: {
+    id: 'flickr_trackb_2671174058',
+    label:
+      'Flickr (Flickr 2671174058): Hanley Theatre Royal interior view (scanned negative frame 31) (May 1989)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2671174058',
+    url: 'https://www.flickr.com/photos/stagedoor/2671174058',
+  },
+  flickr_trackb_2670352621: {
+    id: 'flickr_trackb_2670352621',
+    label:
+      'Flickr (Flickr 2670352621): Hanley Theatre Royal steep balcony and dress circle (scanned negative frame 34) (May 1989)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2670352621',
+    url: 'https://www.flickr.com/photos/stagedoor/2670352621',
+  },
+  flickr_trackb_49153332017: {
+    id: 'flickr_trackb_49153332017',
+    label:
+      "Flickr (Flickr 49153332017): 0-6-0DE 'Atlas' (YE 2787/1961) at Shelton Bar Steelworks (7 March 1994)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 49153332017',
+    url: 'https://www.flickr.com/photos/36034969@N08/49153332017',
+  },
+  flickr_trackb_52649066935: {
+    id: 'flickr_trackb_52649066935',
+    label:
+      'Flickr (Flickr 52649066935): BSC Shelton Bar Steelworks Locoshed - Steam Locomotive Preparations! - 28.iii.1999 (28 March 1999)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52649066935',
+    url: 'https://www.flickr.com/photos/robin_47_sherwood/52649066935',
+  },
+  flickr_trackb_32591709140: {
+    id: 'flickr_trackb_32591709140',
+    label: 'Flickr (Flickr 32591709140): Shelton Steelworks (7 April 2000)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 32591709140',
+    url: 'https://www.flickr.com/photos/124407684@N03/32591709140',
+  },
+  flickr_trackb_2318069179: {
+    id: 'flickr_trackb_2318069179',
+    label: 'Flickr (Flickr 2318069179): Hulton Abbey Stoke-on-Trent (8 March 2008)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2318069179',
+    url: 'https://www.flickr.com/photos/efsb/2318069179',
+  },
+  flickr_trackb_2603979424: {
+    id: 'flickr_trackb_2603979424',
+    label:
+      'Flickr (Flickr 2603979424): Victoria Hall, Hanley auditorium (built 1888) (9 June 2008)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2603979424',
+    url: 'https://www.flickr.com/photos/stagedoor/2603979424',
+  },
+  flickr_trackb_2603149169: {
+    id: 'flickr_trackb_2603149169',
+    label:
+      'Flickr (Flickr 2603149169): Victoria Hall, Hanley choir stalls and concert organ (9 June 2008)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 2603149169',
+    url: 'https://www.flickr.com/photos/stagedoor/2603149169',
+  },
+  flickr_trackb_35489064615: {
+    id: 'flickr_trackb_35489064615',
+    label:
+      'Flickr (Flickr 35489064615): Bethesda Methodist Chapel, Albion Street, Hanley — Nuttall Window (built 1819, remodelled 1859) (8 November 2008)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 35489064615',
+    url: 'https://www.flickr.com/photos/30120216@N07/35489064615',
+  },
+  flickr_trackb_3635409014: {
+    id: 'flickr_trackb_3635409014',
+    label: "Flickr (Flickr 3635409014): St Chad's Church, Bagnall exterior (16 May 2009)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 3635409014',
+    url: 'https://www.flickr.com/photos/52219527@N00/3635409014',
+  },
+  flickr_trackb_3635409002: {
+    id: 'flickr_trackb_3635409002',
+    label:
+      "Flickr (Flickr 3635409002): St Chad's Church, Bagnall architectural detail (16 May 2009)",
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 3635409002',
+    url: 'https://www.flickr.com/photos/52219527@N00/3635409002',
+  },
+  flickr_trackb_5979091487: {
+    id: 'flickr_trackb_5979091487',
+    label:
+      'Flickr (Flickr 5979091487): Potteries Loop Line Burlsem station looking south 260711 (26 July 2011)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 5979091487',
+    url: 'https://www.flickr.com/photos/fuglyucker/5979091487',
+  },
+  flickr_trackb_5979095295: {
+    id: 'flickr_trackb_5979095295',
+    label:
+      'Flickr (Flickr 5979095295): Potteries Loop Line Cobridge Station looking south 260711 (26 July 2011)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 5979095295',
+    url: 'https://www.flickr.com/photos/fuglyucker/5979095295',
+  },
+  flickr_trackb_5980919709: {
+    id: 'flickr_trackb_5980919709',
+    label:
+      'Flickr (Flickr 5980919709): Potteries Loop Line etruria station looking north 270711 (27 July 2011)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 5980919709',
+    url: 'https://www.flickr.com/photos/fuglyucker/5980919709',
+  },
+  flickr_trackb_6540186167: {
+    id: 'flickr_trackb_6540186167',
+    label:
+      'Flickr (Flickr 6540186167): Botteslow Street Bridge over the Caldon Canal, Hanley (18 December 2011)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 6540186167',
+    url: 'https://www.flickr.com/photos/64109888@N02/6540186167',
+  },
+  flickr_trackb_43990652505: {
+    id: 'flickr_trackb_43990652505',
+    label:
+      'Flickr (Flickr 43990652505): Preserved 1959 PMT Leyland Atlantean 766 EVT at Hanley Bus Station (17 February 2013)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 43990652505',
+    url: 'https://www.flickr.com/photos/93173492@N00/43990652505',
+  },
+  flickr_trackb_20896425098: {
+    id: 'flickr_trackb_20896425098',
+    label: 'Flickr (Flickr 20896425098): Caldon Canal at Froghall Wharf (19 August 2015)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 20896425098',
+    url: 'https://www.flickr.com/photos/joans_stuff/20896425098',
+  },
+  flickr_trackb_29646633540: {
+    id: 'flickr_trackb_29646633540',
+    label:
+      'Flickr (Flickr 29646633540): Bucknall Isolation Hospital, Eaves Lane (pre-demolition view, founded 1886) (22 September 2016)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 29646633540',
+    url: 'https://www.flickr.com/photos/ravenphotography2012/29646633540',
+  },
+  flickr_trackb_29940589385: {
+    id: 'flickr_trackb_29940589385',
+    label:
+      'Flickr (Flickr 29940589385): Bucknall Isolation Hospital, Eaves Lane ward block (pre-demolition view, founded 1886) (22 September 2016)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 29940589385',
+    url: 'https://www.flickr.com/photos/ravenphotography2012/29940589385',
+  },
+  flickr_trackb_33974298204: {
+    id: 'flickr_trackb_33974298204',
+    label: 'Flickr (Flickr 33974298204): Cheddleton Flint Mills (18 May 2017)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 33974298204',
+    url: 'https://www.flickr.com/photos/pelirail/33974298204',
+  },
+  flickr_trackb_46765134074: {
+    id: 'flickr_trackb_46765134074',
+    label:
+      'Flickr (Flickr 46765134074): Brassington Brothers historic shoe shop, Northwood and Hanley (24 March 2019)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 46765134074',
+    url: 'https://www.flickr.com/photos/64109888@N02/46765134074',
+  },
+  flickr_trackb_46813995314: {
+    id: 'flickr_trackb_46813995314',
+    label:
+      'Flickr (Flickr 46813995314): The Masons Arms public house, Dilke Street, Northwood (2 April 2019)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 46813995314',
+    url: 'https://www.flickr.com/photos/64109888@N02/46813995314',
+  },
+  flickr_trackb_47471487672: {
+    id: 'flickr_trackb_47471487672',
+    label:
+      'Flickr (Flickr 47471487672): Holy Trinity Parish Church, Lower Mayer Street, Northwood (2 April 2019)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 47471487672',
+    url: 'https://www.flickr.com/photos/64109888@N02/47471487672',
+  },
+  flickr_trackb_40558125583: {
+    id: 'flickr_trackb_40558125583',
+    label:
+      'Flickr (Flickr 40558125583): Trinity Wesleyan Methodist Chapel, Keelings Road, Northwood (2 April 2019)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 40558125583',
+    url: 'https://www.flickr.com/photos/64109888@N02/40558125583',
+  },
+  flickr_trackb_50633007617: {
+    id: 'flickr_trackb_50633007617',
+    label:
+      'Flickr (Flickr 50633007617): Memorial to the 57 men killed in the 1942 Sneyd Colliery explosion, Burslem (15 October 2020)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 50633007617',
+    url: 'https://www.flickr.com/photos/93173492@N00/50633007617',
+  },
+  flickr_trackb_52511448841: {
+    id: 'flickr_trackb_52511448841',
+    label:
+      'Flickr (Flickr 52511448841): Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52511448841',
+    url: 'https://www.flickr.com/photos/nigelphoto2011/52511448841',
+  },
+  flickr_trackb_52638498243: {
+    id: 'flickr_trackb_52638498243',
+    label:
+      'Flickr (Flickr 52638498243): Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 52638498243',
+    url: 'https://www.flickr.com/photos/nigelphoto2011/52638498243',
+  },
+  flickr_trackb_6815710035: {
+    id: 'flickr_trackb_6815710035',
+    label:
+      'Flickr (Flickr 6815710035): Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009)',
+    repository: 'Flickr',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr 6815710035',
+    url: 'https://www.flickr.com/photos/93173492@N00/6815710035',
+  },
 } as const satisfies Record<string, SourceRecord>;

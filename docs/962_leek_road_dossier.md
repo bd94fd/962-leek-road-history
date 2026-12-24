@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2690 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **503 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **243 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2775 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **518 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **243 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5514,6 +5514,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Notion Syncs #51–#56 + Milton/Bucknall Parish & Job Meigh Ash Hall Primary Promotions (+29 net-new verified primary & official sources, 5 promoted secondary leads, 14 audited quarantined leads; 4,505 total verified sources across `src/data/sources.ts`):** Adds 3 SRO `D5102` Peacock Marl abandoned mine plans (`D5102/65`, `D5102/66`, `D5102/10`) with `Peacock Marl` vs `Peacock Hay` disambiguation and `BT 31/15802/53098` (`1897-[1932]`) no-succession caveat; registers Shropshire Archives `3614/2/105` and SRO `Ex D & C B/A/24` copies of the 1807 five-chapelry Stoke Rectory separation Act alongside pre-1789 Hanley register loss guardrails; adds TNA `RAIL 532/50`, `RAIL 532/67`, and `RAIL 532/26`, aligns `RAIL 532/46–47` to TNA Discovery scope, and excludes off-corridor `RAIL 532/49`; registers official Historic England 2026 Heritage at Risk entry `HAR 4638` (`List_Entry 7527`) for the Caldon Canal Conservation Area; logs Norton-parish `Leek Road` and EPNS Bucknall homonym exclusions; and promotes 5 corroborated leads via 10 Milton/Bucknall primary parish records (`RG 13/2598`, `RG 78/1021`, `RG 15/12641–12642`, `OS 31/2685`, `MS 917/114`, `B/C/12/4/45`, `B/C/12/8/39`, `B/C/12/3/15–16`) and 10 Job Meigh Ash Hall primary deeds/records (`SD1256/EMT` 1789–1836, Keele `UGSD 65`, TNA `C 15/53/M76`, `BT 43/66/100816`).
 - **Notion Syncs #58–#66 + City Limits / Norton St Bartholomew & Modern BBC/IWA Corridor Wave (+15 net-new sources; 4,520 total verified sources across `src/data/sources.ts`):** Aligns Hanley & Bucknall Turnpike Trust statutory expiry to 1 May 1878 (`25 & 26 Vict. c. 72`, `40 & 41 Vict. c. 64`, `41 & 42 Vict. c. 62`) and quarantines 4 Tollhouses of Staffordshire + 2 Staffordshire HER leads; downgrades 3 uninspected `D3272` catalogue summaries, fixes `32 Geo. III c. 160` with 1792 Commons Journal Vol. 47 and 2 TNA William Ridgway records, excludes Stone parish Trent Hay (`SJ 90459 33818`) and Norton Green Past Track `33485`, and quarantines 2 Historic England photo leads (`BF101124`, `2K/24866`); fixes Lost Roads 18 `'1440'` date bug and WWI Name Indexes negative controls; separates 1845 Bucknall & Bagnall (`42601`) from 1849 Hanley & Shelton (`42594`) tithe maps with 7 verified Finney plots and NSR date-conflict caveats; enriches 6 verified City Limits / Norton St Bartholomew records (`vch_staffs_vol8_burslem`, `ward_1843_norton_st_bartholomew`, `blb_nhle_1195835_st_bartholomew_norton`, expanded Cooper 1872 pp. 186–202); and integrates 2011–2025 BBC corridor milestones (`rec-modern-corridor-bbc-2015-2025`, `rec-bbc-carmountside-cemetery-2023`, `rec-bbc-bucknall-city-farm-2011`) while keeping uncorroborated leads strictly quarantined.
 - **Track A Historic Photograph Ingestion Wave (+174 net-new sources; 4,694 total verified sources across `src/data/sources.ts`):** Ingests 174 newly verified HTTP 200 historic photographs and archival prints (147 Staffordshire Past Track + 27 ThePotteries.org), preserving explicit photographic capture dates on all 11 post-1960 capture-date traps, wiring 44 curated subject-matched plates into `STORY_INLINE_PHOTOS` across 17 live Local Stories, and isolating gallery-only wider Potteries plates as `wider_potteries_unpinned`.
+- **Track B Historic Photograph Ingestion Wave (+85 net-new sources; 4,779 total verified sources across `src/data/sources.ts`):** Ingests 85 newly verified HTTP 200 historic photographs and maps (36 Flickr, 34 Geograph Britain and Ireland, and 15 Wikimedia Commons), preserving true original capture dates for all 10 vintage Flickr scans, 29 pre-1990 Geograph plates, and the 1883–1894 OS six-inch Sheet 012-SW map, wiring 63 curated subject-matched plates into `STORY_INLINE_PHOTOS` across all 23 matched live Local Stories, and isolating 22 wider Potteries and gallery-only plates as `wider_potteries_unpinned`.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -6633,6 +6634,262 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![1 December 2017 oblique view of the boarded-up Red Lion public house sign and facade, 266 Ruxley Road, Bucknall (Geograph 5618068; unlisted building per Planning Data API)](../public/images/commons_2017_red_lion_bucknall_5618068.jpg)
 *1 December 2017 oblique view of the boarded-up Red Lion public house sign and facade, 266 Ruxley Road, Bucknall (Geograph 5618068; unlisted building per Planning Data API)*
+
+
+![Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) (1883–1894) — Ordnance Survey (Wikimedia Commons)](../public/images/commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg)
+*Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) (1883–1894) — Ordnance Survey (Wikimedia Commons)*
+
+![Yorkshire Engine Janus 2787 at Shelton (29 October 2005) — AHEMSLTD (Wikimedia Commons) (Wikimedia Commons)](../public/images/commons_2005_yorkshire_engine_janus_2787_at_shelton_002.jpg)
+*Yorkshire Engine Janus 2787 at Shelton (29 October 2005) — AHEMSLTD (Wikimedia Commons) (Wikimedia Commons)*
+
+![Central Forest Park, Hanley (24 November 2005) — Phil Eptlett (Wikimedia Commons)](../public/images/commons_2005_central_forest_park_hanley_83578.jpg)
+*Central Forest Park, Hanley (24 November 2005) — Phil Eptlett (Wikimedia Commons)*
+
+![Hanley Park Lake (27 February 2006) — Phil Eptlett (Wikimedia Commons)](../public/images/commons_2006_hanley_park_lake_129296.jpg)
+*Hanley Park Lake (27 February 2006) — Phil Eptlett (Wikimedia Commons)*
+
+![Caldon Canal at Froghall (view 1, Geograph 1537238) (15 August 2005) — Paul Buckingham (Wikimedia Commons)](../public/images/commons_2005_caldon_canal_froghall_1537238.jpg)
+*Caldon Canal at Froghall (view 1, Geograph 1537238) (15 August 2005) — Paul Buckingham (Wikimedia Commons)*
+
+![Caldon Canal at Froghall (view 2, Geograph 1537241) (15 August 2005) — Paul Buckingham (Wikimedia Commons)](../public/images/commons_2005_caldon_canal_froghall_1537241.jpg)
+*Caldon Canal at Froghall (view 2, Geograph 1537241) (15 August 2005) — Paul Buckingham (Wikimedia Commons)*
+
+![Confluence of River Churnet and the Caldon Canal (4 April 2006) — Paul Buckingham (Wikimedia Commons)](../public/images/commons_2006_confluence_of_river_churnet_and_the_ca_1576275.jpg)
+*Confluence of River Churnet and the Caldon Canal (4 April 2006) — Paul Buckingham (Wikimedia Commons)*
+
+![Caldon Canal, Hanley, Staffordshire (16 October 2007) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2007_caldon_canal_hanley_staffordshire_591213.jpg)
+*Caldon Canal, Hanley, Staffordshire (16 October 2007) — Roger Kidd (Wikimedia Commons)*
+
+![Engine Lock (No 20), Caldon Canal, Staffordshire (16 October 2007) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2007_engine_lock_no_20_caldon_canal_staffor_591169.jpg)
+*Engine Lock (No 20), Caldon Canal, Staffordshire (16 October 2007) — Roger Kidd (Wikimedia Commons)*
+
+![Canal junction at Etruria (14 November 2009) — Chris Allen (Wikimedia Commons)](../public/images/commons_2009_canal_junction_at_etruria_6906569.jpg)
+*Canal junction at Etruria (14 November 2009) — Chris Allen (Wikimedia Commons)*
+
+![Biddulph Valley Way (7 June 2009) — Jonathan Kington (Wikimedia Commons)](../public/images/commons_2009_biddulph_valley_way_1342722.jpg)
+*Biddulph Valley Way (7 June 2009) — Jonathan Kington (Wikimedia Commons)*
+
+![St Matthew Birches Head (25 May 2017) — AtticTapestry (Wikimedia Commons)](../public/images/commons_2017_st_matthew_birches_head_012.jpg)
+*St Matthew Birches Head (25 May 2017) — AtticTapestry (Wikimedia Commons)*
+
+![St Stephens Bentilee (4 July 2019) — AtticTapestry (Wikimedia Commons)](../public/images/commons_2019_st_stephens_bentilee_013.jpg)
+*St Stephens Bentilee (4 July 2019) — AtticTapestry (Wikimedia Commons)*
+
+![Bentilee shopping centre (4 July 2019) — AtticTapestry (Wikimedia Commons)](../public/images/commons_2019_bentilee_shopping_centre_014.jpg)
+*Bentilee shopping centre (4 July 2019) — AtticTapestry (Wikimedia Commons)*
+
+![Consall Forge Station (August 2003) — Martin Clark (Wikimedia Commons)](../public/images/commons_2003_consall_forge_station_3929.jpg)
+*Consall Forge Station (August 2003) — Martin Clark (Wikimedia Commons)*
+
+![The canal at Middleport, 1961 (captured 10 April 1961, Robin Webster, Geograph 2129470) — Geograph Britain and Ireland](../public/images/geograph_1961_the_canal_at_middleport_1961_2129470.jpg)
+*The canal at Middleport, 1961 (captured 10 April 1961, Robin Webster, Geograph 2129470) — Geograph Britain and Ireland*
+
+![Stoke locomotive depot — steam and diesel locomotives before closure (captured 15 October 1967, Ian Taylor, Geograph 6801020) — Geograph Britain and Ireland](../public/images/geograph_1967_stoke_locomotive_depot_6801020.jpg)
+*Stoke locomotive depot — steam and diesel locomotives before closure (captured 15 October 1967, Ian Taylor, Geograph 6801020) — Geograph Britain and Ireland*
+
+![Stoke locomotive depot — BR Standard 4MT 4-6-0 before closure (captured 15 October 1967, Ian Taylor, Geograph 6801026) — Geograph Britain and Ireland](../public/images/geograph_1967_stoke_locomotive_depot_6801026.jpg)
+*Stoke locomotive depot — BR Standard 4MT 4-6-0 before closure (captured 15 October 1967, Ian Taylor, Geograph 6801026) — Geograph Britain and Ireland*
+
+![Cheddleton church from the flint mill (captured 29 May 1978, Robin Webster, Geograph 1612166) — Geograph Britain and Ireland](../public/images/geograph_1978_cheddleton_church_from_the_flint_mill_1612166.jpg)
+*Cheddleton church from the flint mill (captured 29 May 1978, Robin Webster, Geograph 1612166) — Geograph Britain and Ireland*
+
+![Navigating the Caldon Canal, Leek branch, 1978 (captured 28 May 1978, Robin Webster, Geograph 2457310) — Geograph Britain and Ireland](../public/images/geograph_1978_navigating_the_caldon_canal_leek_branc_2457310.jpg)
+*Navigating the Caldon Canal, Leek branch, 1978 (captured 28 May 1978, Robin Webster, Geograph 2457310) — Geograph Britain and Ireland*
+
+![Pound below lock 8, Caldon Canal, 1978 (captured 28 May 1978, Robin Webster, Geograph 4361181) — Geograph Britain and Ireland](../public/images/geograph_1978_pound_below_lock_8_caldon_canal_1978_4361181.jpg)
+*Pound below lock 8, Caldon Canal, 1978 (captured 28 May 1978, Robin Webster, Geograph 4361181) — Geograph Britain and Ireland*
+
+![Caldon Canal, Leek Branch, 1978 (captured 28 May 1978, Robin Webster, Geograph 6995503) — Geograph Britain and Ireland](../public/images/geograph_1978_caldon_canal_leek_branch_1978_6995503.jpg)
+*Caldon Canal, Leek Branch, 1978 (captured 28 May 1978, Robin Webster, Geograph 6995503) — Geograph Britain and Ireland*
+
+![Lock 7, Railway Lock, Caldon Canal, 1978 (captured 28 May 1978, Robin Webster, Geograph 6995605) — Geograph Britain and Ireland](../public/images/geograph_1978_lock_7_railway_lock_caldon_canal_1978_6995605.jpg)
+*Lock 7, Railway Lock, Caldon Canal, 1978 (captured 28 May 1978, Robin Webster, Geograph 6995605) — Geograph Britain and Ireland*
+
+![Hazelhurst Aqueduct, Caldon Canal. 1978 (captured 28 May 1978, Robin Webster, Geograph 6995862) — Geograph Britain and Ireland](../public/images/geograph_1978_hazelhurst_aqueduct_caldon_canal_1978_6995862.jpg)
+*Hazelhurst Aqueduct, Caldon Canal. 1978 (captured 28 May 1978, Robin Webster, Geograph 6995862) — Geograph Britain and Ireland*
+
+![Waterwheel, Cheddleton Flint Mill, 1978 (captured 29 May 1978, Robin Webster, Geograph 6996211) — Geograph Britain and Ireland](../public/images/geograph_1978_waterwheel_cheddleton_flint_mill_1978_6996211.jpg)
+*Waterwheel, Cheddleton Flint Mill, 1978 (captured 29 May 1978, Robin Webster, Geograph 6996211) — Geograph Britain and Ireland*
+
+![Waterwheels, Cheddleton Flint Mill, 1978 (captured 29 May 1978, Robin Webster, Geograph 6996229) — Geograph Britain and Ireland](../public/images/geograph_1978_waterwheels_cheddleton_flint_mill_1978_6996229.jpg)
+*Waterwheels, Cheddleton Flint Mill, 1978 (captured 29 May 1978, Robin Webster, Geograph 6996229) — Geograph Britain and Ireland*
+
+![On the Trent & Mersey Canal passing through Shelton Steel Works (captured 13 September 1982, Colin Park, Geograph 6437837) — Geograph Britain and Ireland](../public/images/geograph_1982_on_the_trent_mersey_canal_passing_thro_6437837.jpg)
+*On the Trent & Mersey Canal passing through Shelton Steel Works (captured 13 September 1982, Colin Park, Geograph 6437837) — Geograph Britain and Ireland*
+
+![Site of Consall station, Churnet Valley Railway, 1983 (captured 27 August 1983, Ben Brooksbank, Geograph 3317768) — Geograph Britain and Ireland](../public/images/geograph_1983_site_of_consall_station_churnet_valley_3317768.jpg)
+*Site of Consall station, Churnet Valley Railway, 1983 (captured 27 August 1983, Ben Brooksbank, Geograph 3317768) — Geograph Britain and Ireland*
+
+![Caldon Canal and River Churnet at Consall Wharf, 1983 (captured 27 August 1983, Ben Brooksbank, Geograph 3434393) — Geograph Britain and Ireland](../public/images/geograph_1983_caldon_canal_and_river_churnet_at_cons_3434393.jpg)
+*Caldon Canal and River Churnet at Consall Wharf, 1983 (captured 27 August 1983, Ben Brooksbank, Geograph 3434393) — Geograph Britain and Ireland*
+
+![The Bycars End at Vale Park (captured 12 November 1983, Steve Daniels, Geograph 6103371) — Geograph Britain and Ireland](../public/images/geograph_1983_the_bycars_end_at_vale_park_6103371.jpg)
+*The Bycars End at Vale Park (captured 12 November 1983, Steve Daniels, Geograph 6103371) — Geograph Britain and Ireland*
+
+![Royal Doulton Fine China, Nile Street, Burslem (captured 5 January 1984, Chris Allen, Geograph 386027) — Geograph Britain and Ireland](../public/images/geograph_1984_royal_doulton_fine_china_nile_street_b_386027.jpg)
+*Royal Doulton Fine China, Nile Street, Burslem (captured 5 January 1984, Chris Allen, Geograph 386027) — Geograph Britain and Ireland*
+
+![Doulton Fine China, Nile Street (captured 5 January 1984, Chris Allen, Geograph 388342) — Geograph Britain and Ireland](../public/images/geograph_1984_doulton_fine_china_nile_street_388342.jpg)
+*Doulton Fine China, Nile Street (captured 5 January 1984, Chris Allen, Geograph 388342) — Geograph Britain and Ireland*
+
+![Dalehall works, Burslem (captured 5 January 1984, Chris Allen, Geograph 388397) — Geograph Britain and Ireland](../public/images/geograph_1984_dalehall_works_burslem_388397.jpg)
+*Dalehall works, Burslem (captured 5 January 1984, Chris Allen, Geograph 388397) — Geograph Britain and Ireland*
+
+![Dalehall Works, Burslem, steam engine (captured 5 January 1984, Chris Allen, Geograph 2098391) — Geograph Britain and Ireland](../public/images/geograph_1984_dalehall_works_burslem_steam_engine_2098391.jpg)
+*Dalehall Works, Burslem, steam engine (captured 5 January 1984, Chris Allen, Geograph 2098391) — Geograph Britain and Ireland*
+
+![Royal Doulton Fine China, Nile Street, Burslem - boiler house (captured 5 January 1984, Chris Allen, Geograph 6458788) — Geograph Britain and Ireland](../public/images/geograph_1984_royal_doulton_fine_china_nile_street_b_6458788.jpg)
+*Royal Doulton Fine China, Nile Street, Burslem - boiler house (captured 5 January 1984, Chris Allen, Geograph 6458788) — Geograph Britain and Ireland*
+
+![Chatterley Whitfield Colliery - Hesketh Shaft winding engine (captured 5 February 1984, Chris Allen, Geograph 6504835) — Geograph Britain and Ireland](../public/images/geograph_1984_chatterley_whitfield_colliery_hesketh_6504835.jpg)
+*Chatterley Whitfield Colliery - Hesketh Shaft winding engine (captured 5 February 1984, Chris Allen, Geograph 6504835) — Geograph Britain and Ireland*
+
+![Cheddleton Flint Mills (captured 19 July 1987, Chris Allen, Geograph 654702) — Geograph Britain and Ireland](../public/images/geograph_1987_cheddleton_flint_mills_654702.jpg)
+*Cheddleton Flint Mills (captured 19 July 1987, Chris Allen, Geograph 654702) — Geograph Britain and Ireland*
+
+![Steam engine, Cheddleton Flint Mill (captured 19 July 1987, Chris Allen, Geograph 656247) — Geograph Britain and Ireland](../public/images/geograph_1987_steam_engine_cheddleton_flint_mill_656247.jpg)
+*Steam engine, Cheddleton Flint Mill (captured 19 July 1987, Chris Allen, Geograph 656247) — Geograph Britain and Ireland*
+
+![Steam winch, Chatterley Whitfield (captured 17 April 1988, Chris Allen, Geograph 686600) — Geograph Britain and Ireland](../public/images/geograph_1988_steam_winch_chatterley_whitfield_686600.jpg)
+*Steam winch, Chatterley Whitfield (captured 17 April 1988, Chris Allen, Geograph 686600) — Geograph Britain and Ireland*
+
+![Cliffe Vale Pottery (Caradon Twyfords) bottle ovens and yard (captured 11 February 1989, Chris Allen, Geograph 765286) — Geograph Britain and Ireland](../public/images/geograph_1989_cliffe_vale_pottery_765286.jpg)
+*Cliffe Vale Pottery (Caradon Twyfords) bottle ovens and yard (captured 11 February 1989, Chris Allen, Geograph 765286) — Geograph Britain and Ireland*
+
+![Caradon Twyford, Cliffe Vale Pottery (captured 11 February 1989, Chris Allen, Geograph 766645) — Geograph Britain and Ireland](../public/images/geograph_1989_caradon_twyford_cliffe_vale_pottery_766645.jpg)
+*Caradon Twyford, Cliffe Vale Pottery (captured 11 February 1989, Chris Allen, Geograph 766645) — Geograph Britain and Ireland*
+
+![Steam engine, Cliffe Vale Pottery (captured 11 February 1989, Chris Allen, Geograph 766655) — Geograph Britain and Ireland](../public/images/geograph_1989_steam_engine_cliffe_vale_pottery_766655.jpg)
+*Steam engine, Cliffe Vale Pottery (captured 11 February 1989, Chris Allen, Geograph 766655) — Geograph Britain and Ireland*
+
+![Beam engine Princess (captured 11 February 1989, Chris Allen, Geograph 770642) — Geograph Britain and Ireland](../public/images/geograph_1989_beam_engine_princess_770642.jpg)
+*Beam engine Princess (captured 11 February 1989, Chris Allen, Geograph 770642) — Geograph Britain and Ireland*
+
+![Cliffe Vale Pottery (Caradon Twyfords) surviving listed bottle ovens (captured 11 February 1989, Chris Allen, Geograph 1464245) — Geograph Britain and Ireland](../public/images/geograph_1989_cliffe_vale_pottery_1464245.jpg)
+*Cliffe Vale Pottery (Caradon Twyfords) surviving listed bottle ovens (captured 11 February 1989, Chris Allen, Geograph 1464245) — Geograph Britain and Ireland*
+
+![Remains of Bottle Kiln, Hanley (13 November 1999, Steven Birks, Geograph 344579) — Geograph Britain and Ireland](../public/images/geograph_1999_remains_of_bottle_kiln_hanley_344579.jpg)
+*Remains of Bottle Kiln, Hanley (13 November 1999, Steven Birks, Geograph 344579) — Geograph Britain and Ireland*
+
+![Hazelhurst Top Lock (12 August 2004, Andy Beecroft, Geograph 136969) — Geograph Britain and Ireland](../public/images/geograph_2004_hazelhurst_top_lock_136969.jpg)
+*Hazelhurst Top Lock (12 August 2004, Andy Beecroft, Geograph 136969) — Geograph Britain and Ireland*
+
+![Berry Hill High School (21 January 2006, Steven Birks, Geograph 342681) — Geograph Britain and Ireland](../public/images/geograph_2006_berry_hill_high_school_342681.jpg)
+*Berry Hill High School (21 January 2006, Steven Birks, Geograph 342681) — Geograph Britain and Ireland*
+
+![Bentilee (21 January 2006, Steven Birks, Geograph 342697) — Geograph Britain and Ireland](../public/images/geograph_2006_bentilee_342697.jpg)
+*Bentilee (21 January 2006, Steven Birks, Geograph 342697) — Geograph Britain and Ireland*
+
+![Sign at Stafford Arms pub, Bagnall (15 February 2007, Steven Birks, Geograph 341556) — Geograph Britain and Ireland](../public/images/geograph_2007_sign_at_stafford_arms_pub_bagnall_341556.jpg)
+*Sign at Stafford Arms pub, Bagnall (15 February 2007, Steven Birks, Geograph 341556) — Geograph Britain and Ireland*
+
+![North Staffordshire Railway Class E 0-6-0 No. 120 (built 1874, Bucknall Collection) (captured c. 1874–1923, Alan Farrow) — Flickr archival print scan (Flickr 20536537186)](../public/images/flickr_1910_20536537186_north_staffordshire_railway.jpg)
+*North Staffordshire Railway Class E 0-6-0 No. 120 (built 1874, Bucknall Collection) (captured c. 1874–1923, Alan Farrow) — Flickr archival print scan (Flickr 20536537186)*
+
+![Beckett of Bucknall bus fleet (ex-London Transport RT1430 and Guy Arab) (captured c. 1954–1960s, Alan Farrow) — Flickr archival print scan (Flickr 30203869274)](../public/images/flickr_1958_30203869274_beckett_of_bucknall.jpg)
+*Beckett of Bucknall bus fleet (ex-London Transport RT1430 and Guy Arab) (captured c. 1954–1960s, Alan Farrow) — Flickr archival print scan (Flickr 30203869274)*
+
+![Potteries Motor Traction (PMT) AEC Reliance and lowbridge PD2 trainers in Stoke-on-Trent (captured October 1974, David Flett) — Flickr vintage archival scan (Flickr 35804211013)](../public/images/flickr_1974_35804211013_pmt_trainers.jpg)
+*Potteries Motor Traction (PMT) AEC Reliance and lowbridge PD2 trainers in Stoke-on-Trent (captured October 1974, David Flett) — Flickr vintage archival scan (Flickr 35804211013)*
+
+![Hanley Station on the Potteries Loop Line (captured 27 April 1975, David Blower) — Flickr vintage archival scan (Flickr 38492975082)](../public/images/flickr_1975_38492975082_hanley.jpg)
+*Hanley Station on the Potteries Loop Line (captured 27 April 1975, David Blower) — Flickr vintage archival scan (Flickr 38492975082)*
+
+![Hanley bus station in the NBC era (captured c.1980, Martyn Hearson) — Flickr vintage archival scan (Flickr 8486191535)](../public/images/flickr_1980_8486191535_hanley_bus_station_in_the_nbc_era.jpg)
+*Hanley bus station in the NBC era (captured c.1980, Martyn Hearson) — Flickr vintage archival scan (Flickr 8486191535)*
+
+![Hanley Bus Station (scanned slide 102-98) (captured May 1986, Steve Guess) — Flickr vintage archival scan (Flickr 36915393992)](../public/images/flickr_1986_36915393992_slide_102_98.jpg)
+*Hanley Bus Station (scanned slide 102-98) (captured May 1986, Steve Guess) — Flickr vintage archival scan (Flickr 36915393992)*
+
+![Hanley Theatre Royal exterior (scanned negative frame 26) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 337326732)](../public/images/flickr_1989_337326732_89_hanley_theatre_royal_26.jpg)
+*Hanley Theatre Royal exterior (scanned negative frame 26) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 337326732)*
+
+![Hanley Theatre Royal auditorium (scanned negative frame 30) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 337326730)](../public/images/flickr_1989_337326730_89_hanley_theatre_royal_30.jpg)
+*Hanley Theatre Royal auditorium (scanned negative frame 30) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 337326730)*
+
+![Hanley Theatre Royal interior view (scanned negative frame 31) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 2671174058)](../public/images/flickr_1989_2671174058_89_hanley_theatre_royal_31.jpg)
+*Hanley Theatre Royal interior view (scanned negative frame 31) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 2671174058)*
+
+![Hanley Theatre Royal steep balcony and dress circle (scanned negative frame 34) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 2670352621)](../public/images/flickr_1989_2670352621_89_hanley_theatre_royal_34.jpg)
+*Hanley Theatre Royal steep balcony and dress circle (scanned negative frame 34) (captured May 1989, Ian) — Flickr vintage archival scan (Flickr 2670352621)*
+
+![0-6-0DE 'Atlas' (YE 2787/1961) at Shelton Bar Steelworks (7 March 1994, Adrian Nicholls) — Flickr archival photograph (Flickr 49153332017)](../public/images/flickr_1994_49153332017_0_6_0de_atlas_ye_2787_1961_at_shelto.jpg)
+*0-6-0DE 'Atlas' (YE 2787/1961) at Shelton Bar Steelworks (7 March 1994, Adrian Nicholls) — Flickr archival photograph (Flickr 49153332017)*
+
+![BSC Shelton Bar Steelworks Locoshed - Steam Locomotive Preparations! - 28.iii.1999 (captured 28 March 1999, Robin Stewart-Smith) — Flickr vintage archival scan (Flickr 52649066935)](../public/images/flickr_1999_52649066935_bsc_shelton_bar_steelworks_locoshed.jpg)
+*BSC Shelton Bar Steelworks Locoshed - Steam Locomotive Preparations! - 28.iii.1999 (captured 28 March 1999, Robin Stewart-Smith) — Flickr vintage archival scan (Flickr 52649066935)*
+
+![Shelton Steelworks (7 April 2000, Michael Atkinson) — Flickr archival photograph (Flickr 32591709140)](../public/images/flickr_2000_32591709140_shelton_steelworks.jpg)
+*Shelton Steelworks (7 April 2000, Michael Atkinson) — Flickr archival photograph (Flickr 32591709140)*
+
+![Hulton Abbey Stoke-on-Trent (8 March 2008, Nick Barber) — Flickr archival photograph (Flickr 2318069179)](../public/images/flickr_2008_2318069179_hulton_abbey_stoke_on_trent.jpg)
+*Hulton Abbey Stoke-on-Trent (8 March 2008, Nick Barber) — Flickr archival photograph (Flickr 2318069179)*
+
+![Victoria Hall, Hanley auditorium (built 1888) (9 June 2008, Ian) — Flickr archival photograph (Flickr 2603979424)](../public/images/flickr_2008_2603979424_0806_stoke_victoria_hall_10.jpg)
+*Victoria Hall, Hanley auditorium (built 1888) (9 June 2008, Ian) — Flickr archival photograph (Flickr 2603979424)*
+
+![Victoria Hall, Hanley choir stalls and concert organ (9 June 2008, Ian) — Flickr archival photograph (Flickr 2603149169)](../public/images/flickr_2008_2603149169_0806_stoke_victoria_hall_41.jpg)
+*Victoria Hall, Hanley choir stalls and concert organ (9 June 2008, Ian) — Flickr archival photograph (Flickr 2603149169)*
+
+![Bethesda Methodist Chapel, Albion Street, Hanley — Nuttall Window (built 1819, remodelled 1859) (8 November 2008, Budby) — Flickr archival photograph (Flickr 35489064615)](../public/images/flickr_2008_35489064615_51635_stoke_on_trent_bethesda_chapel.jpg)
+*Bethesda Methodist Chapel, Albion Street, Hanley — Nuttall Window (built 1819, remodelled 1859) (8 November 2008, Budby) — Flickr archival photograph (Flickr 35489064615)*
+
+![St Chad's Church, Bagnall exterior (16 May 2009, jmc4 (Church Explorer)) — Flickr archival photograph (Flickr 3635409014)](../public/images/flickr_2009_3635409014_staffordshire_bagnall.jpg)
+*St Chad's Church, Bagnall exterior (16 May 2009, jmc4 (Church Explorer)) — Flickr archival photograph (Flickr 3635409014)*
+
+![St Chad's Church, Bagnall architectural detail (16 May 2009, jmc4 (Church Explorer)) — Flickr archival photograph (Flickr 3635409002)](../public/images/flickr_2009_3635409002_staffordshire_bagnall.jpg)
+*St Chad's Church, Bagnall architectural detail (16 May 2009, jmc4 (Church Explorer)) — Flickr archival photograph (Flickr 3635409002)*
+
+![Potteries Loop Line Burlsem station looking south 260711 (26 July 2011, Flickr contributor fugly ucker) — Flickr archival photograph (Flickr 5979091487)](../public/images/flickr_2011_5979091487_potteries_loop_line_burlsem_station.jpg)
+*Potteries Loop Line Burlsem station looking south 260711 (26 July 2011, Flickr contributor fugly ucker) — Flickr archival photograph (Flickr 5979091487)*
+
+![Potteries Loop Line Cobridge Station looking south 260711 (26 July 2011, Flickr contributor fugly ucker) — Flickr archival photograph (Flickr 5979095295)](../public/images/flickr_2011_5979095295_potteries_loop_line_cobridge_station.jpg)
+*Potteries Loop Line Cobridge Station looking south 260711 (26 July 2011, Flickr contributor fugly ucker) — Flickr archival photograph (Flickr 5979095295)*
+
+![Potteries Loop Line etruria station looking north 270711 (27 July 2011, Flickr contributor fugly ucker) — Flickr archival photograph (Flickr 5980919709)](../public/images/flickr_2011_5980919709_potteries_loop_line_etruria_station.jpg)
+*Potteries Loop Line etruria station looking north 270711 (27 July 2011, Flickr contributor fugly ucker) — Flickr archival photograph (Flickr 5980919709)*
+
+![Botteslow Street Bridge over the Caldon Canal, Hanley (18 December 2011, Gary Sheldon) — Flickr archival photograph (Flickr 6540186167)](../public/images/flickr_2011_6540186167_broken_reflections.jpg)
+*Botteslow Street Bridge over the Caldon Canal, Hanley (18 December 2011, Gary Sheldon) — Flickr archival photograph (Flickr 6540186167)*
+
+![Preserved 1959 PMT Leyland Atlantean 766 EVT at Hanley Bus Station (17 February 2013, Flickr contributor tarboat) — Flickr archival photograph (Flickr 43990652505)](../public/images/flickr_2013_43990652505_hanley_bus_station.jpg)
+*Preserved 1959 PMT Leyland Atlantean 766 EVT at Hanley Bus Station (17 February 2013, Flickr contributor tarboat) — Flickr archival photograph (Flickr 43990652505)*
+
+![Caldon Canal at Froghall Wharf (19 August 2015, Joan Disley) — Flickr archival photograph (Flickr 20896425098)](../public/images/flickr_2015_20896425098_caldon_canal_at_froghall_wharf.jpg)
+*Caldon Canal at Froghall Wharf (19 August 2015, Joan Disley) — Flickr archival photograph (Flickr 20896425098)*
+
+![Bucknall Isolation Hospital, Eaves Lane (pre-demolition view, founded 1886) (22 September 2016, Jenna Goodwin) — Flickr archival photograph (Flickr 29646633540)](../public/images/flickr_2016_29646633540_bucknall_hospital_stoke_on_trent_sta.jpg)
+*Bucknall Isolation Hospital, Eaves Lane (pre-demolition view, founded 1886) (22 September 2016, Jenna Goodwin) — Flickr archival photograph (Flickr 29646633540)*
+
+![Bucknall Isolation Hospital, Eaves Lane ward block (pre-demolition view, founded 1886) (22 September 2016, Jenna Goodwin) — Flickr archival photograph (Flickr 29940589385)](../public/images/flickr_2016_29940589385_bucknall_hospital_stoke_on_trent_sta.jpg)
+*Bucknall Isolation Hospital, Eaves Lane ward block (pre-demolition view, founded 1886) (22 September 2016, Jenna Goodwin) — Flickr archival photograph (Flickr 29940589385)*
+
+![Cheddleton Flint Mills (18 May 2017, Blue-Pelican) — Flickr archival photograph (Flickr 33974298204)](../public/images/flickr_2017_33974298204_cheddleton_flint_mills.jpg)
+*Cheddleton Flint Mills (18 May 2017, Blue-Pelican) — Flickr archival photograph (Flickr 33974298204)*
+
+![Brassington Brothers historic shoe shop, Northwood and Hanley (24 March 2019, Gary Sheldon) — Flickr archival photograph (Flickr 46765134074)](../public/images/flickr_2019_46765134074_one_of_these_days_these_boots_are_go.jpg)
+*Brassington Brothers historic shoe shop, Northwood and Hanley (24 March 2019, Gary Sheldon) — Flickr archival photograph (Flickr 46765134074)*
+
+![The Masons Arms public house, Dilke Street, Northwood (2 April 2019, Gary Sheldon) — Flickr archival photograph (Flickr 46813995314)](../public/images/flickr_2019_46813995314_are_you_ready_for_an_unusual_greetin.jpg)
+*The Masons Arms public house, Dilke Street, Northwood (2 April 2019, Gary Sheldon) — Flickr archival photograph (Flickr 46813995314)*
+
+![Holy Trinity Parish Church, Lower Mayer Street, Northwood (2 April 2019, Gary Sheldon) — Flickr archival photograph (Flickr 47471487672)](../public/images/flickr_2019_47471487672_built_in_the_early_english_style.jpg)
+*Holy Trinity Parish Church, Lower Mayer Street, Northwood (2 April 2019, Gary Sheldon) — Flickr archival photograph (Flickr 47471487672)*
+
+![Trinity Wesleyan Methodist Chapel, Keelings Road, Northwood (2 April 2019, Gary Sheldon) — Flickr archival photograph (Flickr 40558125583)](../public/images/flickr_2019_40558125583_cubs_scouts_and_jumble_sales.jpg)
+*Trinity Wesleyan Methodist Chapel, Keelings Road, Northwood (2 April 2019, Gary Sheldon) — Flickr archival photograph (Flickr 40558125583)*
+
+![Memorial to the 57 men killed in the 1942 Sneyd Colliery explosion, Burslem (15 October 2020, Flickr contributor tarboat) — Flickr archival photograph (Flickr 50633007617)](../public/images/flickr_2020_50633007617_disaster_memorial.jpg)
+*Memorial to the 57 men killed in the 1942 Sneyd Colliery explosion, Burslem (15 October 2020, Flickr contributor tarboat) — Flickr archival photograph (Flickr 50633007617)*
+
+![Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022, Nigel S) — Flickr archival photograph (Flickr 52511448841)](../public/images/flickr_2022_52511448841_trent_sanitary_works.jpg)
+*Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022, Nigel S) — Flickr archival photograph (Flickr 52511448841)*
+
+![Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023, Nigel S) — Flickr archival photograph (Flickr 52638498243)](../public/images/flickr_2023_52638498243_caldon_canal.jpg)
+*Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023, Nigel S) — Flickr archival photograph (Flickr 52638498243)*
+
+![Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, Flickr contributor tarboat) — Flickr archival photograph (Flickr 6815710035)](../public/images/flickr_2009_6815710035_sneyd_collery_burslem.jpg)
+*Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, Flickr contributor tarboat) — Flickr archival photograph (Flickr 6815710035)*
 
 ---
 
