@@ -462,6 +462,23 @@
       }
     }
   },
+  "flickr_2987898748.jpg": {
+    "file": "flickr_2987898748.jpg",
+    "alt": "Archival photograph titled Smoky departure (PMT bus) (July 1978) by Renown documenting the Bucknall, Abbey Hulton, Milton and Hanley corridor in Stoke-on-Trent",
+    "variant": {
+      "width": 1024,
+      "height": 672,
+      "profile": "photo",
+      "full": "/images/optimized/flickr_2987898748.full.0594d048.webp",
+      "w480": "/images/optimized/flickr_2987898748.480w.f0d31466.webp",
+      "w800": "/images/optimized/flickr_2987898748.800w.8f7bd0b3.webp",
+      "avif": {
+        "full": "/images/optimized/flickr_2987898748.full.4257c9d9.avif",
+        "w480": "/images/optimized/flickr_2987898748.480w.6c818455.avif",
+        "w800": "/images/optimized/flickr_2987898748.800w.ddf5cc04.avif"
+      }
+    }
+  },
   "nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg": {
     "file": "nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg",
     "alt": "Black-and-white Daily Herald press photograph showing industrial iron and steel production inside Shelton Bar works in Stoke-on-Trent",
@@ -641,6 +658,21 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1964_hanley_high_school_causley_brook_38980.full.321f8fbd.avif",
         "w480": "/images/optimized/pasttrack_1964_hanley_high_school_causley_brook_38980.480w.c0b42ecf.avif"
+      }
+    }
+  },
+  "pasttrack_1964_milton_station_platform_33141.jpg": {
+    "file": "pasttrack_1964_milton_station_platform_33141.jpg",
+    "alt": "Black-and-white June 1964 Bert Bentley photograph looking north along the single platform and tracks of closed Milton Station towards the Leek New Road overbridge",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_milton_station_platform_33141.full.62ff780f.webp",
+      "w480": "/images/optimized/pasttrack_1964_milton_station_platform_33141.480w.5325323a.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_milton_station_platform_33141.full.7ea29719.avif",
+        "w480": "/images/optimized/pasttrack_1964_milton_station_platform_33141.480w.e51b9834.avif"
       }
     }
   },

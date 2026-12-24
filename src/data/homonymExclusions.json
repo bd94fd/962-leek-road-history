@@ -54,7 +54,16 @@
     "\\bWhitefield\\b",
     "\\bHeaton\\s+Park\\b",
     "\\bPreston\\s+Brook\\b",
-    "\\bGnosall\\b"
+    "\\bGnosall\\b",
+    "\\bHuntingdonshire\\b",
+    "\\bCaerphilly\\b",
+    "\\bHebble\\s+Motor\\s+Services\\b",
+    "\\bDublin\\s*(?:&|and)\\s*Blessington\\b",
+    "\\bWhittington\\s+Heath\\b",
+    "\\bTividale\\b",
+    "\\bCradley\\s+Park\\b",
+    "\\bGlascote\\b",
+    "\\bPotteries,?\\s+Shrewsbury\\s*(?:&|and)\\s*North\\s+Wales\\s+Railway\\b"
   ],
   "corridorExceptions": [
     {

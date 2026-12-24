@@ -15644,4 +15644,492 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'TNA HO 198/247 (TNA Discovery C4285410)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C4285410',
   },
+  // Track A: Milton Station, Fenton Manor & Biddulph Valley / Leek Branch / Loop Line Railways (30 TNA, Parliamentary Archives, UK Legislation & Hansard records)
+  tna_mt6_28_49_nsr_biddulph_branch_1863: {
+    id: 'tna_mt6_28_49_nsr_biddulph_branch_1863',
+    label:
+      'The National Archives, Kew — MT 6/28/49 (1863, Top File No: 2837): North Staffordshire Railway, Biddulph branch — pre-opening Board of Trade Railway Department inspection file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/28/49 (TNA Discovery C1029536)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1029536',
+  },
+  tna_mt6_28_64_nsr_biddulph_branch_1863: {
+    id: 'tna_mt6_28_64_nsr_biddulph_branch_1863',
+    label:
+      'The National Archives, Kew — MT 6/28/64 (1863, Top File No: 2911): North Staffordshire Railway, Biddulph branch — follow-up Board of Trade Railway Department inspection file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/28/64 (TNA Discovery C1029551)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1029551',
+  },
+  tna_mt6_108_6_nsr_wall_grange_station_1873: {
+    id: 'tna_mt6_108_6_nsr_wall_grange_station_1873',
+    label:
+      'The National Archives, Kew — MT 6/108/6 (1873, Top File No: R. 6342): North Staffordshire Railway, Wall Grange Station — Board of Trade inspection file on the Milton–Leek branch',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/108/6 (TNA Discovery C1030641)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1030641',
+  },
+  tna_mt6_109_6_nsr_potteries_loop_line_1873: {
+    id: 'tna_mt6_109_6_nsr_potteries_loop_line_1873',
+    label:
+      'The National Archives, Kew — MT 6/109/6 (1873, Top File No: R. 7072): North Staffordshire Railway, Potteries Loop Line — Board of Trade opening and signalling inspection file through Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/109/6 (TNA Discovery C1030660)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1030660',
+  },
+  tna_mt6_109_21_nsr_potteries_loop_line_ext_1873: {
+    id: 'tna_mt6_109_21_nsr_potteries_loop_line_ext_1873',
+    label:
+      'The National Archives, Kew — MT 6/109/21 (1873, Top File No: R. 7757): North Staffordshire Railway, Potteries Loop Line — statutory extension-of-time file during completion',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/109/21 (TNA Discovery C1030675)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1030675',
+  },
+  tna_mt6_500_1_nsr_fenton_manor_1889: {
+    id: 'tna_mt6_500_1_nsr_fenton_manor_1889',
+    label:
+      'The National Archives, Kew — MT 6/500/1 (1889, Top File No: R14398): North Staffordshire Railway, Fenton Manor Station — Board of Trade Railway Department inspection file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/500/1 (TNA Discovery C1036242)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1036242',
+  },
+  tna_mt6_730_1_nsr_ford_green_station_1895: {
+    id: 'tna_mt6_730_1_nsr_ford_green_station_1895',
+    label:
+      'The National Archives, Kew — MT 6/730/1 (1895–1896, Top File No: R 1321): North Staffordshire Railway, Ford Green (& Smallthorne) Station — Board of Trade inspection file on the Biddulph Valley line',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/730/1 (TNA Discovery C1039070)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1039070',
+  },
+  tna_mt6_735_13_nsr_hanley_1896: {
+    id: 'tna_mt6_735_13_nsr_hanley_1896',
+    label:
+      'The National Archives, Kew — MT 6/735/13 (1896, Top File No: R 4210): North Staffordshire Railway, Hanley Station and Potteries Loop Line works — Board of Trade inspection file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/735/13 (TNA Discovery C1039131)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1039131',
+  },
+  tna_mt6_1063_15_nsr_fenton_level_crossing_1897: {
+    id: 'tna_mt6_1063_15_nsr_fenton_level_crossing_1897',
+    label:
+      'The National Archives, Kew — MT 6/1063/15 (1897–1902, Top File No: R 3974): North Staffordshire Railway, Fenton Level Crossing — Board of Trade safety and signalling file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1063/15 (TNA Discovery C1042220)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1042220',
+  },
+  tna_mt6_1035_4_nsr_cheddleton_junction_1901: {
+    id: 'tna_mt6_1035_4_nsr_cheddleton_junction_1901',
+    label:
+      'The National Archives, Kew — MT 6/1035/4 (1901, Top File No: R 15218): North Staffordshire Railway, Cheddleton Junction — Board of Trade signalling inspection at the Leek Branch / Churnet Valley junction',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1035/4 (TNA Discovery C1041984)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041984',
+  },
+  tna_mt6_1425_12_nsr_fenton_1905: {
+    id: 'tna_mt6_1425_12_nsr_fenton_1905',
+    label:
+      'The National Archives, Kew — MT 6/1425/12 (1905, Top File No: R14489): North Staffordshire Railway, Fenton — Edwardian Board of Trade Railway Department inspection file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1425/12 (TNA Discovery C1044738)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1044738',
+  },
+  tna_mt6_1701_16_nsr_endon_station_1908: {
+    id: 'tna_mt6_1701_16_nsr_endon_station_1908',
+    label:
+      'The National Archives, Kew — MT 6/1701/16 (1908, Top File No: R5656): North Staffordshire Railway, Endon Station — Board of Trade inspection file on the Milton–Leek branch',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1701/16 (TNA Discovery C1046465)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1046465',
+  },
+  tna_mt6_1958_8_nsr_endon_leek_brook_1910: {
+    id: 'tna_mt6_1958_8_nsr_endon_leek_brook_1910',
+    label:
+      'The National Archives, Kew — MT 6/1958/8 (1910–1911, Top File No: R2055): North Staffordshire Railway, Endon to Leek Brook Junction — Board of Trade inspection of the Leek branch section',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1958/8 (TNA Discovery C1048095)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1048095',
+  },
+  tna_mt6_2294_7_nsr_leek_brook_east_junction_1914: {
+    id: 'tna_mt6_2294_7_nsr_leek_brook_east_junction_1914',
+    label:
+      'The National Archives, Kew — MT 6/2294/7 (1914, Top File No: R8212): North Staffordshire Railway, Leek Brook East Junction — Board of Trade inspection where the Leek branch met the Churnet Valley line',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/2294/7 (TNA Discovery C1050300)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1050300',
+  },
+  tna_rail532_31_nsr_contract_plans_1864: {
+    id: 'tna_rail532_31_nsr_contract_plans_1864',
+    label:
+      'The National Archives, Kew — RAIL 532/31 (Feb 1864): North Staffordshire Railway contract plans for the Tunstall and Leek lines, signed by Charles Cheffins',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/31 (TNA Discovery C1843428)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1843428',
+  },
+  pa_yhl_po_pb_3_plan1865_n17_loop_line: {
+    id: 'pa_yhl_po_pb_3_plan1865_n17_loop_line',
+    label:
+      'Parliamentary Archives (via TNA Discovery) — YHL/PO/PB/3/plan1865/N17 (1865): North Staffordshire Railway — Potteries Loop Line deposited plan, section, book of reference, map, and estimate',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1865/N17',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/33daac4f-82f4-41ed-888c-646a04482701',
+  },
+  pa_yhl_po_pb_1_1865_loop_line_act: {
+    id: 'pa_yhl_po_pb_1_1865_loop_line_act',
+    label:
+      'Parliamentary Archives (via TNA Discovery) — YHL/PO/PB/1/1865/28and29V1n471 (1865): Original Local Act, 28 & 29 Vict. c. cccxxxix, authorizing the North Staffordshire Railway Potteries Loop Line',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1865/28and29V1n471',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/01934a54-e05a-4ceb-bc68-75827f52ed25',
+  },
+  tna_rail1053_61_238_cheddleton_accident_1872: {
+    id: 'tna_rail1053_61_238_cheddleton_accident_1872',
+    label:
+      'The National Archives, Kew — RAIL 1053/61/238 (1872): Board of Trade Railway Inspectorate report on the accident at Cheddleton Junction on 14 August 1872 (pp. 286–287)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 1053/61/238 (TNA Discovery C10277422)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10277422',
+  },
+  tna_rail532_188_pinnox_coal_workings_1873: {
+    id: 'tna_rail532_188_pinnox_coal_workings_1873',
+    label:
+      'The National Archives, Kew — RAIL 532/188 (Dec 1873): Plan showing Chatterley Company underground coal workings beneath the Potteries Loop Line at Pinnox Colliery',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/188 (TNA Discovery C6091279)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6091279',
+  },
+  tna_rail532_145_fenton_sewers_agreement_1884: {
+    id: 'tna_rail532_145_fenton_sewers_agreement_1884',
+    label:
+      'The National Archives, Kew — RAIL 532/145 (Nov 1884): Agreement between the North Staffordshire Railway Company and Fenton Local Board for building over sewers along the Fenton corridor',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/145 (TNA Discovery C6091236)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6091236',
+  },
+  tna_rail532_150_railway_tavern_hanley_1887: {
+    id: 'tna_rail532_150_railway_tavern_hanley_1887',
+    label:
+      'The National Archives, Kew — RAIL 532/150 (Oct 1887): Lease from North Staffordshire Railway Company to Northampton Brewery Co Ltd of the Railway Tavern, Mill Street, Hanley, for seven years',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/150 (TNA Discovery C6091241)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6091241',
+  },
+  tna_an155_369_etruria_hanley_york_street_1969: {
+    id: 'tna_an155_369_etruria_hanley_york_street_1969',
+    label:
+      'The National Archives, Kew — AN 155/369 (1969): British Railways Board post-closure line file for Etruria – Hanley York Street (final freight and line closure record for Hanley)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA AN 155/369 (TNA Discovery C6000339)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6000339',
+  },
+  tna_an169_686_potteries_loop_line_sale_1970: {
+    id: 'tna_an169_686_potteries_loop_line_sale_1970',
+    label:
+      'The National Archives, Kew — AN 169/686 (1970–1972): British Railways Board property disposal file for the Potteries Loop Line (Tunstall and Newfields Branches), sale to City of Stoke-on-Trent, with plans',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA AN 169/686 (TNA Discovery C10880064)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10880064',
+  },
+  ukla_1863_c158_nsr_additional_powers: {
+    id: 'ukla_1863_c158_nsr_additional_powers',
+    label:
+      'UK Legislation — 26 & 27 Vict. c. 158 (1863): North Staffordshire Railway (Additional Powers) Act 1863',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '26 & 27 Vict. c. 158 (1863)',
+    url: 'https://www.legislation.gov.uk/ukla/Vict/26-27/158',
+  },
+  ukla_1864_c232_nsr_tunstall_line: {
+    id: 'ukla_1864_c232_nsr_tunstall_line',
+    label:
+      'UK Legislation — 27 & 28 Vict. c. 232 (1864): North Staffordshire Railway (Tunstall Line) Act 1864',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '27 & 28 Vict. c. 232 (1864)',
+    url: 'https://www.legislation.gov.uk/ukla/Vict/27-28/232',
+  },
+  ukla_1864_c308_nsr_new_works: {
+    id: 'ukla_1864_c308_nsr_new_works',
+    label:
+      'UK Legislation — 27 & 28 Vict. c. 308 (1864): North Staffordshire Railway (New Works) Act 1864',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '27 & 28 Vict. c. 308 (1864)',
+    url: 'https://www.legislation.gov.uk/ukla/Vict/27-28/308',
+  },
+  ukla_1864_c309_nsr_branches: {
+    id: 'ukla_1864_c309_nsr_branches',
+    label:
+      'UK Legislation — 27 & 28 Vict. c. 309 (1864): North Staffordshire Railway Branches Act 1864',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '27 & 28 Vict. c. 309 (1864)',
+    url: 'https://www.legislation.gov.uk/ukla/Vict/27-28/309',
+  },
+  hansard_1959_05_13_branch_lines_staffordshire: {
+    id: 'hansard_1959_05_13_branch_lines_staffordshire',
+    label:
+      'UK Parliament Hansard — HC Deb 13 May 1959 (Branch Lines, Staffordshire): Harold Davies MP challenges the Minister of Transport on branch-line closures isolating Leek from Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 13 May 1959 (Branch Lines, Staffordshire)',
+    url: 'https://hansard.parliament.uk/Commons/1959-05-13/debates/00613c46-bdbf-4b4f-abe8-e887c4136831/debate',
+  },
+  hansard_1964_02_12_leek_stoke_line_closure: {
+    id: 'hansard_1964_02_12_leek_stoke_line_closure',
+    label:
+      'UK Parliament Hansard — HC Deb 12 February 1964 (Leek—Stoke-On-Trent Line (Closure)): Harold Davies MP questions savings and social-cost estimates for the 1956 passenger closure via Milton, Bucknall & Northwood, and Fenton Manor',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 Feb 1964 (Leek—Stoke-On-Trent Line Closure)',
+    url: 'https://hansard.parliament.uk/Commons/1964-02-12/debates/277a8731-6115-4b1e-9ea4-ab9972d21f1f/debate',
+  },
+  hansard_1964_07_01_north_staffs_stations_modernisation: {
+    id: 'hansard_1964_07_01_north_staffs_stations_modernisation',
+    label:
+      'UK Parliament Hansard — HC Deb 1 July 1964 (Stations, North Staffordshire (Modernisation)): Ellis Smith MP questions Ernest Marples on £1.75 million electrification, platform lengthening, and signalling works',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1 Jul 1964 (Stations, North Staffordshire Modernisation)',
+    url: 'https://hansard.parliament.uk/Commons/1964-07-01/debates/c3e96436-caf7-4b60-b9cb-5874518e8136/debate',
+  },
+  // Track B: Corridor Trams, Potteries Electric Traction & PMT Omnibuses (24 TNA, Parliamentary Archives, UK Legislation & Hansard records)
+  tna_bt31_30923_12663_nst_co_ltd_1878: {
+    id: 'tna_bt31_30923_12663_nst_co_ltd_1878',
+    label:
+      'The National Archives, Kew — BT 31/30923/12663 (1878–[1948]): Company No. 12663, North Staffordshire Tramways Company Limited (incorporated 1878; dissolved 1933–1948)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/30923/12663 (TNA Discovery C5009842)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5009842',
+  },
+  tna_mt6_306_1_nst_stoke_longton_1879: {
+    id: 'tna_mt6_306_1_nst_stoke_longton_1879',
+    label:
+      'The National Archives, Kew — MT 6/306/1 (1879–1882, Top File R 4091): Board of Trade Railway Department inspection and opening file for North Staffordshire Tramways, Stoke to Longton',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/306/1 (TNA Discovery C1033695)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1033695',
+  },
+  tna_mt6_285_7_nst_byelaws_1881: {
+    id: 'tna_mt6_285_7_nst_byelaws_1881',
+    label:
+      'The National Archives, Kew — MT 6/285/7 (1881, Top File R 8938): Board of Trade Railway Department file for North Staffordshire Tramways Bye-laws',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/285/7 (TNA Discovery C1033488)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1033488',
+  },
+  tna_mt6_882_9_nst_steam_electric_1886: {
+    id: 'tna_mt6_882_9_nst_steam_electric_1886',
+    label:
+      'The National Archives, Kew — MT 6/882/9 (1886–1899, Top File R 7270): Board of Trade Railway Department correspondence and inspections for the North Staffordshire Tramways steam-to-electric transition',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/882/9 (TNA Discovery C1040656)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1040656',
+  },
+  tna_mt6_899_4_pet_extension_time_1897: {
+    id: 'tna_mt6_899_4_pet_extension_time_1897',
+    label:
+      'The National Archives, Kew — MT 6/899/4 (1897–1899, Top File R 11241): Board of Trade Railway Department file for Potteries Extension Tramways extension of time',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/899/4 (TNA Discovery C1040819)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1040819',
+  },
+  tna_mt6_915_6_pet_byelaws_1899: {
+    id: 'tna_mt6_915_6_pet_byelaws_1899',
+    label:
+      'The National Archives, Kew — MT 6/915/6 (1899, Top File R 14296): Board of Trade Railway Department file for Potteries Extension Tramways Byelaws',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/915/6 (TNA Discovery C1040928)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1040928',
+  },
+  tna_mt6_932_2_pet_electrification_1899: {
+    id: 'tna_mt6_932_2_pet_electrification_1899',
+    label:
+      'The National Archives, Kew — MT 6/932/2 (1899–1900, Top File R 2001): Board of Trade Railway Department inspection and electrification file for Potteries Extension Tramways',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/932/2 (TNA Discovery C1041080)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041080',
+  },
+  tna_mt6_1009_11_pet_construction_1896: {
+    id: 'tna_mt6_1009_11_pet_construction_1896',
+    label:
+      'The National Archives, Kew — MT 6/1009/11 (1896–1901, Top File 7756): Board of Trade Railway Department construction and opening file for Potteries Extension Tramways',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1009/11 (TNA Discovery C1041738)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1041738',
+  },
+  tna_mt6_1158_pet_consolidated_working_1897: {
+    id: 'tna_mt6_1158_pet_consolidated_working_1897',
+    label:
+      'The National Archives, Kew — MT 6/1158 (1897–1903, Top File R 5383): Board of Trade Railway Department consolidated working file for Potteries Extension Tramways',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1158 (TNA Discovery C1042901)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1042901',
+  },
+  tna_mt6_1423_4_pet_tunstall_extension_1905: {
+    id: 'tna_mt6_1423_4_pet_tunstall_extension_1905',
+    label:
+      'The National Archives, Kew — MT 6/1423/4 (1905, Top File R 14078): Board of Trade Railway Department file for Potteries Extension Tramways, Tunstall extension',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1423/4 (TNA Discovery C1044709)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1044709',
+  },
+  tna_mt6_1455_2_potteries_light_railway_regs_1906: {
+    id: 'tna_mt6_1455_2_potteries_light_railway_regs_1906',
+    label:
+      'The National Archives, Kew — MT 6/1455/2 (1906, Top File R 3283): Board of Trade Railway Department file for Potteries and District Light Railway regulations',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1455/2 (TNA Discovery C1044937)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1044937',
+  },
+  tna_mt6_1856_potteries_ns_light_railway_1897: {
+    id: 'tna_mt6_1856_potteries_ns_light_railway_1897',
+    label:
+      'The National Archives, Kew — MT 6/1856 (1897–1909, Top File R 13082): Board of Trade Railway Department file for Potteries and North Staffordshire Light Railway',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1856 (TNA Discovery C1047377)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1047377',
+  },
+  tna_an13_864_stoke_omnibus_group_1950: {
+    id: 'tna_an13_864_stoke_omnibus_group_1950',
+    label:
+      'The National Archives, Kew — AN 13/864 (Feb 1950–Feb 1954): British Transport Commission / British Railways file for Stoke-on-Trent Omnibus Group, including agreement with the Potteries Group',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA AN 13/864 (TNA Discovery C5956323)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5956323',
+  },
+  tna_bd23_111_pmt_ltd_1959: {
+    id: 'tna_bd23_111_pmt_ltd_1959',
+    label:
+      'The National Archives, Kew — BD 23/111 (1959–1960): Ministry of Transport / Welsh Office file for The Potteries Motor Traction Company Limited',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BD 23/111 (TNA Discovery C472587)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C472587',
+  },
+  pa_yhl_po_pb_3_plan1880_n6_nst_order: {
+    id: 'pa_yhl_po_pb_3_plan1880_n6_nst_order',
+    label:
+      'Parliamentary Archives (via TNA Discovery) — YHL/PO/PB/3/plan1880/N6 (1880): Deposited parliamentary plan for North Staffordshire Tramways (Provisional Order), Session 1880',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1880/N6',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/769216ee-bee4-48aa-b477-4ebb38924471',
+  },
+  pa_yhl_po_pb_3_plan1896_p10_pet_order: {
+    id: 'pa_yhl_po_pb_3_plan1896_p10_pet_order',
+    label:
+      'Parliamentary Archives (via TNA Discovery) — YHL/PO/PB/3/plan1896/P10 (1896): Deposited parliamentary plan for Potteries Extension Tramways (Provisional Order), Session 1896',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1896/P10',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/aaf33c66-e6ba-4156-9800-8a07ac2b4664',
+  },
+  ukla_1879_c193_tramways_orders_confirmation: {
+    id: 'ukla_1879_c193_tramways_orders_confirmation',
+    label:
+      'UK Legislation — 42 & 43 Vict. c. cxciii (1879): Tramways Orders Confirmation Act 1879 (Stoke-upon-Trent, Fenton, Longton, and District Tramways Order 1879)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '42 & 43 Vict. c. cxciii (1879)',
+    url: 'https://www.legislation.gov.uk/ukla/1879/193',
+  },
+  ukla_1880_c173_tramways_orders_confirmation: {
+    id: 'ukla_1880_c173_tramways_orders_confirmation',
+    label:
+      'UK Legislation — 43 & 44 Vict. c. clxxiii (1880): Tramways Orders Confirmation (No. 2) Act 1880 (North Staffordshire Tramways Order 1880)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '43 & 44 Vict. c. clxxiii (1880)',
+    url: 'https://www.legislation.gov.uk/ukla/1880/173',
+  },
+  ukla_1881_c105_tramways_orders_confirmation: {
+    id: 'ukla_1881_c105_tramways_orders_confirmation',
+    label:
+      'UK Legislation — 44 & 45 Vict. c. cv (1881): Tramways Orders Confirmation (No. 1) Act 1881 (North Staffordshire Tramways Extensions Order 1881)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '44 & 45 Vict. c. cv (1881)',
+    url: 'https://www.legislation.gov.uk/ukla/1881/105',
+  },
+  ukla_1882_c138_tramways_orders_confirmation: {
+    id: 'ukla_1882_c138_tramways_orders_confirmation',
+    label:
+      'UK Legislation — 45 & 46 Vict. c. cxxxviii (1882): Tramways Orders Confirmation (No. 1) Act 1882 (mechanical traction and time extensions)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '45 & 46 Vict. c. cxxxviii (1882)',
+    url: 'https://www.legislation.gov.uk/ukla/1882/138',
+  },
+  ukla_1896_c166_tramways_orders_confirmation: {
+    id: 'ukla_1896_c166_tramways_orders_confirmation',
+    label:
+      'UK Legislation — 59 & 60 Vict. c. clxvi (1896): Tramways Orders Confirmation (No. 2) Act 1896 (Potteries Extension Tramways Order 1896)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: '59 & 60 Vict. c. clxvi (1896)',
+    url: 'https://www.legislation.gov.uk/ukla/1896/166',
+  },
+  hansard_1935_12_11_omnibus_fares_stoke: {
+    id: 'hansard_1935_12_11_omnibus_fares_stoke',
+    label:
+      'UK Parliament Hansard — HC Deb 11 December 1935 (Omnibus Fares, Stoke-on-Trent): Andrew MacLaren MP presses Minister of Transport Leslie Hore-Belisha under Section 81 of the Road Traffic Act 1930',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 11 Dec 1935 (Omnibus Fares, Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/Commons/1935-12-11/debates/5f2e7cc0-e7fe-43de-9a57-35468bf7e4bf/debate',
+  },
+  hansard_1936_02_12_omnibus_fares_stoke: {
+    id: 'hansard_1936_02_12_omnibus_fares_stoke',
+    label:
+      'UK Parliament Hansard — HC Deb 12 February 1936 (Omnibus Fares, Stoke-on-Trent): Ellis Smith MP and Col. Josiah Wedgwood MP challenge refusal of Stoke-on-Trent and Newcastle joint application for reduced bus fares',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 Feb 1936 (Omnibus Fares, Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/Commons/1936-02-12/debates/9f251b37-7f86-4bed-aa7b-53f7dc8409da/debate',
+  },
+  hansard_1936_02_19_omnibus_fares_stoke: {
+    id: 'hansard_1936_02_19_omnibus_fares_stoke',
+    label:
+      'UK Parliament Hansard — HC Deb 19 February 1936 (Omnibus Fares, Stoke-on-Trent): Arthur Hollins MP cites the 1933 fare appeal; Hore-Belisha confirms Sir Henry Wynne declined to inspect company books under s. 20 of the Ministry of Transport Act 1919',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 Feb 1936 (Omnibus Fares, Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/Commons/1936-02-19/debates/1b81f84b-a9b0-406c-9079-a0b8fcfa9bb0/debate',
+  },
 } as const satisfies Record<string, SourceRecord>;

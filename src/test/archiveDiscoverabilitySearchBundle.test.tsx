@@ -55,7 +55,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
         finalStopStory.landmarkId,
         finalStopStory.adventureId,
         finalStopStory.id,
-        'bl-osd-346-stoke-1836'
+        'nls-25inch'
       );
     });
   });

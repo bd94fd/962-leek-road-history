@@ -1301,6 +1301,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 86,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'milton-railway-station',
+        label: 'Milton Station',
+        xPercent: 56,
+        yPercent: 12,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'hanley-railway-station',
+        label: 'Hanley Station',
+        xPercent: 14,
+        yPercent: 48,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'fenton-manor-station',
+        label: 'Fenton Manor',
+        xPercent: 32,
+        yPercent: 88,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png': [
@@ -2589,6 +2610,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 80,
         yPercent: 46,
         labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'milton-railway-station',
+        label: 'Milton Station',
+        xPercent: 56,
+        yPercent: 12,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'hanley-railway-station',
+        label: 'Hanley Station',
+        xPercent: 14,
+        yPercent: 48,
+        labelPlacement: 'right',
       },
     ],
     pinsByMapFile: {
