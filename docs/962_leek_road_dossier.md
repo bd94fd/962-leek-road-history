@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2870 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **250 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2978 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5528,6 +5528,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Corridor Railways, Trams & PMT Primary-Record Wave (+73 net-new verified primary & official sources, +9 chronological timeline milestones, +2 From-0 Local Stories, +4 Midlands Chatterbox-Turbo MP3 tracks; 4,891 total verified sources across `src/data/sources.ts`):** Bundles Track A (+36 verified NSR branch-line records from 1863 to 1972 covering Milton Station, Fenton Manor, and the Biddulph Valley & Leek branch. Track A also archives wider Potteries Loop Line statutory notices and establishes the new Local Story `milton-fenton-manor-branch-railways`) and Track B (+37 verified North Staffordshire Tramways, Potteries Electric Traction, and PMT motor-bus records from 1878 to 1960 anchoring the exact 11 July 1928 tramway discontinuance date; new Local Story `street-rails-to-motor-buses-pet-pmt`) while keeping `turnpike-road-and-buses` untouched, enriching 3 map landmarks, adding 9 safe homonym exclusions, and preserving all 120 existing MP3 tracks and 2,814 image binaries untouched.
 - **Notion Sync #69 — Hansard Ingestion, Factual Wording Corrections & Single-Story Re-Voice (+2 net-new verified UK Parliament Hansard records; 4,893 total verified sources across `src/data/sources.ts`):** Ingests HC Deb 3 March 1954 vol. 524 c93W (314 casualties over 20 years on Leek Road from the lime kiln to Milton Cross Roads, kept strictly separate from the 22 July 1959 return) and HC Deb 31 July 1953 vol. 518 cc1694–1714 (Mining Subsidence city-level corridor context, excluding `"Northwood Road, Fenton"`), corrects factual wording and adds `ia_engineering_1948_bridge` attribution in `potteries-unrest-1842-and-clean-air`, updates quarantined metadata in `src/data/secondaryLeads.json` without premature promotion, and re-voices ONLY `story:potteries-unrest-1842-and-clean-air` (male & female Chatterbox-Turbo v5 + Whisper-verified MP3 tracks).
 - **Wave 2 — Historic Photo Batch A (+56 net-new sources; 4,949 total verified sources across `src/data/sources.ts`):** Ingests 56 newly verified HTTP 200 historic and corridor photographs (23 Flickr, 18 Geograph Britain and Ireland, and 15 Wikimedia Commons), wiring all 48 corridor plates into `STORY_INLINE_PHOTOS` across 17 matching Local Stories and 18 exact-match plates onto 12 landmarks in `LANDMARK_INDEX`, while isolating 8 wider-Potteries rail and industrial plates as `wider_potteries_unpinned`.
+- **Wave 3 — Remaining 108 CRT, MACE & Europeana Visuals (+108 net-new sources; 5,057 total verified sources across `src/data/sources.ts`):** Ingests all 108 remaining verified historic visuals (78 Canal & River Trust, 21 MACE Archive broadcast stills, and 9 Europeana records), wiring 31 unique Story-matched plates into `STORY_INLINE_PHOTOS` across 6 matching Local Stories (`hazelhurst-aqueduct-and-upper-caldon`, `narrowboats-caldon-canal`, `coal-miners-under-bucknall`, `corridor-sporting-grounds-and-clubs`, `bentilee-ubberley-postwar-renewal`, and `hanley-pottery-bucknall-new-road`) while isolating 77 wider-Potteries / duplicate-scan plates (including CRT 992.0755, a second scan of postcard 212330 J.V already shown via R0402) cleanly under `wider_potteries_unpinned`.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -7192,6 +7193,333 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Below Hazelhurst Locks (2004) — Andy Beecroft (Wikimedia Commons)](../public/images/commons_2004_below_hazelhurst_locks_61740.jpg)
 *Below Hazelhurst Locks (2004) — Andy Beecroft (Wikimedia Commons)*
+
+
+### Wave 3 — Remaining 108 Verified CRT (78), MACE Archive (21) & Europeana (9) Historic Visuals
+
+![Caldon Canal main line waterworks at Stockton Brook, 1900–1975 — Canal & River Trust Collections (992.0756)](../public/images/crt_w3_001_992_0756_caldon_canal_main_line_waterwork.jpg)
+*Caldon Canal main line waterworks at Stockton Brook, 1900–1975 — Canal & River Trust Collections (992.0756)*
+
+![Caldon Canal/ Endon stone chute, 1917 — Canal & River Trust Collections (R0396)](../public/images/crt_w3_002_r0396_caldon_canal_endon_stone_chute.jpg)
+*Caldon Canal/ Endon stone chute, 1917 — Canal & River Trust Collections (R0396)*
+
+![Caldon Canal/ Endon stone chute, 1917 — Canal & River Trust Collections (R0397)](../public/images/crt_w3_003_r0397_caldon_canal_endon_stone_chute.jpg)
+*Caldon Canal/ Endon stone chute, 1917 — Canal & River Trust Collections (R0397)*
+
+![Caldon Canal/ Endon stone chute, 1900–1975 — Canal & River Trust Collections (R0398)](../public/images/crt_w3_004_r0398_caldon_canal_endon_stone_chute.jpg)
+*Caldon Canal/ Endon stone chute, 1900–1975 — Canal & River Trust Collections (R0398)*
+
+![Caldon Canal/ Endon stone chute/ boat.n loaded under chute, 1900–1975 — Canal & River Trust Collections (R0399)](../public/images/crt_w3_005_r0399_caldon_canal_endon_stone_chute_b.jpg)
+*Caldon Canal/ Endon stone chute/ boat.n loaded under chute, 1900–1975 — Canal & River Trust Collections (R0399)*
+
+![Caldon Canal/ Stockton Brook, 1900–1975 — Canal & River Trust Collections (R0402)](../public/images/crt_w3_006_r0402_caldon_canal_stockton_brook.jpg)
+*Caldon Canal/ Stockton Brook, 1900–1975 — Canal & River Trust Collections (R0402)*
+
+![Caldon Canal/ Stockton Brook, 1900–1975 — Canal & River Trust Collections (R0403)](../public/images/crt_w3_007_r0403_caldon_canal_stockton_brook.jpg)
+*Caldon Canal/ Stockton Brook, 1900–1975 — Canal & River Trust Collections (R0403)*
+
+![The Caldon Canal Uttoxeter Branch, July 1968 — Canal & River Trust Collections (BW200/1/18/11)](../public/images/crt_w3_008_bw200_1_18_11_the_caldon_canal_uttoxeter_branc.jpg)
+*The Caldon Canal Uttoxeter Branch, July 1968 — Canal & River Trust Collections (BW200/1/18/11)*
+
+![The Caldon Canal near Stanley, June 1962 — Canal & River Trust Collections (BW200/1/18/8)](../public/images/crt_w3_009_bw200_1_18_8_the_caldon_canal_near_stanley.jpg)
+*The Caldon Canal near Stanley, June 1962 — Canal & River Trust Collections (BW200/1/18/8)*
+
+![Stockton Brook locks on the Caldon Canal, June 1962 — Canal & River Trust Collections (BW200/1/18/9)](../public/images/crt_w3_010_bw200_1_18_9_stockton_brook_locks_on_the_cald.jpg)
+*Stockton Brook locks on the Caldon Canal, June 1962 — Canal & River Trust Collections (BW200/1/18/9)*
+
+![Caldon Canal, 1958–1971 — Canal & River Trust Collections (BW200/1/18)](../public/images/crt_w3_011_bw200_1_18_caldon_canal.jpg)
+*Caldon Canal, 1958–1971 — Canal & River Trust Collections (BW200/1/18)*
+
+![Lift up bridge near Stockton Brook on the Trent and Mersey Canal on the Caldon Canal, c.1960 — Canal & River Trust Collections (BW192/3/2/1/30/57)](../public/images/crt_w3_012_bw192_3_2_1_30_57_lift_up_bridge_near_stockton_bro.jpg)
+*Lift up bridge near Stockton Brook on the Trent and Mersey Canal on the Caldon Canal, c.1960 — Canal & River Trust Collections (BW192/3/2/1/30/57)*
+
+![Oak Meadow Ford lift bridge on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/21)](../public/images/crt_w3_013_bw192_3_2_1_5_21_oak_meadow_ford_lift_bridge_on_t.jpg)
+*Oak Meadow Ford lift bridge on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/21)*
+
+![Men on a boat near Consall Bridge on the River Churnet section of the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/23)](../public/images/crt_w3_014_bw192_3_2_1_5_23_men_on_a_boat_near_consall_bridg.jpg)
+*Men on a boat near Consall Bridge on the River Churnet section of the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/23)*
+
+![View of the River Churnet section of the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/22)](../public/images/crt_w3_015_bw192_3_2_1_5_22_view_of_the_river_churnet_sectio.jpg)
+*View of the River Churnet section of the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/22)*
+
+![Woods Lock Bridge No. 45 on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/19)](../public/images/crt_w3_016_bw192_3_2_1_5_19_woods_lock_bridge_no_45_on_the_c.jpg)
+*Woods Lock Bridge No. 45 on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/19)*
+
+![Stockton Brook top lock and Bridge No. 26 on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/14)](../public/images/crt_w3_017_bw192_3_2_1_5_14_stockton_brook_top_lock_and_brid.jpg)
+*Stockton Brook top lock and Bridge No. 26 on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/14)*
+
+![Depot dilapidations at Stockton Brook top lock on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/13)](../public/images/crt_w3_018_bw192_3_2_1_5_13_depot_dilapidations_at_stockton.jpg)
+*Depot dilapidations at Stockton Brook top lock on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/13)*
+
+![Railway Bridge and lock on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/12)](../public/images/crt_w3_019_bw192_3_2_1_5_12_railway_bridge_and_lock_on_the_c.jpg)
+*Railway Bridge and lock on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/12)*
+
+![Bottom lock leaking at Stockton Brook on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/11)](../public/images/crt_w3_020_bw192_3_2_1_5_11_bottom_lock_leaking_at_stockton.jpg)
+*Bottom lock leaking at Stockton Brook on the Caldon Canal, 19 September 1954 — Canal & River Trust Collections (BW192/3/2/1/5/11)*
+
+![Panorama of Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/8)](../public/images/crt_w3_021_bw192_3_2_1_5_8_panorama_of_rudyard_lake_near_th.jpg)
+*Panorama of Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/8)*
+
+![Reservoir Dam at Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/7)](../public/images/crt_w3_022_bw192_3_2_1_5_7_reservoir_dam_at_rudyard_lake_ne.jpg)
+*Reservoir Dam at Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/7)*
+
+![Boat house on Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/6)](../public/images/crt_w3_023_bw192_3_2_1_5_6_boat_house_on_rudyard_lake_near.jpg)
+*Boat house on Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/6)*
+
+![Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/5)](../public/images/crt_w3_024_bw192_3_2_1_5_5_rudyard_lake_near_the_caldon_can.jpg)
+*Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/5)*
+
+![Rudyard Village on the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/4)](../public/images/crt_w3_025_bw192_3_2_1_5_4_rudyard_village_on_the_caldon_ca.jpg)
+*Rudyard Village on the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/4)*
+
+![Landing stage at Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/3)](../public/images/crt_w3_026_bw192_3_2_1_5_3_landing_stage_at_rudyard_lake_ne.jpg)
+*Landing stage at Rudyard Lake near the Caldon Canal, c.1920 — Canal & River Trust Collections (BW192/3/2/1/5/3)*
+
+![Trent & Mersey Canal, Harecastle Tunnel Notebooks showing northbound and southbound traffic, 1970–2002 — Canal & River Trust Collections (CRT/TMER)](../public/images/crt_w3_027_crt_tmer_trent_mersey_canal_harecastle_tu.jpg)
+*Trent & Mersey Canal, Harecastle Tunnel Notebooks showing northbound and southbound traffic, 1970–2002 — Canal & River Trust Collections (CRT/TMER)*
+
+![Trent & Mersey Canal (T&M)/ Harecastle tunnel horse drawn narrowboat 'Westwood' carrier J & G Meakin horses be, 1905 — Canal & River Trust Collections (D5535)](../public/images/crt_w3_028_d5535_trent_mersey_canal_t_m_harecastl.jpg)
+*Trent & Mersey Canal (T&M)/ Harecastle tunnel horse drawn narrowboat 'Westwood' carrier J & G Meakin horses be, 1905 — Canal & River Trust Collections (D5535)*
+
+![Trent & Mersey Canal (T&M)/ Harecastle tunnel: horse drawn narrowboat 'Westwood' carrier J & G Meakin entering, 1905 — Canal & River Trust Collections (D5536)](../public/images/crt_w3_029_d5536_trent_mersey_canal_t_m_harecastl.jpg)
+*Trent & Mersey Canal (T&M)/ Harecastle tunnel: horse drawn narrowboat 'Westwood' carrier J & G Meakin entering, 1905 — Canal & River Trust Collections (D5536)*
+
+![Trent & Mersey Canal (T&M)/ horse drawn narrow boat nr Harecastle tunnel with cargo of coal, 1900–1975 — Canal & River Trust Collections (R2056)](../public/images/crt_w3_030_r2056_trent_mersey_canal_t_m_horse_dra.jpg)
+*Trent & Mersey Canal (T&M)/ horse drawn narrow boat nr Harecastle tunnel with cargo of coal, 1900–1975 — Canal & River Trust Collections (R2056)*
+
+![Trent & Mersey Canal (T&M)/ Harecastle tunnel, 1900–1975 — Canal & River Trust Collections (R2074)](../public/images/crt_w3_031_r2074_trent_mersey_canal_t_m_harecastl.jpg)
+*Trent & Mersey Canal (T&M)/ Harecastle tunnel, 1900–1975 — Canal & River Trust Collections (R2074)*
+
+![horses/ Harecastle, 1900–1975 — Canal & River Trust Collections (R2543)](../public/images/crt_w3_032_r2543_horses_harecastle.jpg)
+*horses/ Harecastle, 1900–1975 — Canal & River Trust Collections (R2543)*
+
+![Between Hardings Wood & Harecastle Tunnel., 1954 — Canal & River Trust Collections (D1322)](../public/images/crt_w3_033_d1322_between_hardings_wood_harecastle.jpg)
+*Between Hardings Wood & Harecastle Tunnel., 1954 — Canal & River Trust Collections (D1322)*
+
+![Harecastle Tunnel at Kidsgrove on the Trent & Mersey Canal, May 1959 — Canal & River Trust Collections (BW200/1/99/57)](../public/images/crt_w3_034_bw200_1_99_57_harecastle_tunnel_at_kidsgrove_o.jpg)
+*Harecastle Tunnel at Kidsgrove on the Trent & Mersey Canal, May 1959 — Canal & River Trust Collections (BW200/1/99/57)*
+
+![Harecastle Tunnel on the Trent & Mersey Canal at Kidsgrove, August 1952 — Canal & River Trust Collections (BW200/1/99/8)](../public/images/crt_w3_035_bw200_1_99_8_harecastle_tunnel_on_the_trent_m.jpg)
+*Harecastle Tunnel on the Trent & Mersey Canal at Kidsgrove, August 1952 — Canal & River Trust Collections (BW200/1/99/8)*
+
+![Harecastle Tunnel on the Trent & Mersey Canal at Tunstall, August 1952 — Canal & River Trust Collections (BW200/1/99/7)](../public/images/crt_w3_036_bw200_1_99_7_harecastle_tunnel_on_the_trent_m.jpg)
+*Harecastle Tunnel on the Trent & Mersey Canal at Tunstall, August 1952 — Canal & River Trust Collections (BW200/1/99/7)*
+
+![Electric tug at Harecastle Tunnel, c.1940s — Canal & River Trust Collections (BW197/4/2/2/22)](../public/images/crt_w3_037_bw197_4_2_2_22_electric_tug_at_harecastle_tunne.jpg)
+*Electric tug at Harecastle Tunnel, c.1940s — Canal & River Trust Collections (BW197/4/2/2/22)*
+
+![T&M, c.1970s — Canal & River Trust Collections (BW197/2/21/31)](../public/images/crt_w3_038_bw197_2_21_31_t_m.jpg)
+*T&M, c.1970s — Canal & River Trust Collections (BW197/2/21/31)*
+
+![T&M Harecastle 8/59, August 1959 — Canal & River Trust Collections (BW197/2/11/17)](../public/images/crt_w3_039_bw197_2_11_17_t_m_harecastle_8_59.jpg)
+*T&M Harecastle 8/59, August 1959 — Canal & River Trust Collections (BW197/2/11/17)*
+
+![Tunnel doors at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/133)](../public/images/crt_w3_040_bw192_3_2_1_30_133_tunnel_doors_at_harecastle_tunne.jpg)
+*Tunnel doors at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/133)*
+
+![Tunnel doors inside Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/132)](../public/images/crt_w3_041_bw192_3_2_1_30_132_tunnel_doors_inside_harecastle_t.jpg)
+*Tunnel doors inside Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/132)*
+
+![Chatterley ventilation house at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/131)](../public/images/crt_w3_042_bw192_3_2_1_30_131_chatterley_ventilation_house_at.jpg)
+*Chatterley ventilation house at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/131)*
+
+![Inside Chatterley ventilation house at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/130)](../public/images/crt_w3_043_bw192_3_2_1_30_130_inside_chatterley_ventilation_ho.jpg)
+*Inside Chatterley ventilation house at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/130)*
+
+![Chatterley ventilation house at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/129)](../public/images/crt_w3_044_bw192_3_2_1_30_129_chatterley_ventilation_house_at.jpg)
+*Chatterley ventilation house at Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/129)*
+
+![Broken towpath repair in Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/128)](../public/images/crt_w3_045_bw192_3_2_1_30_128_broken_towpath_repair_in_harecas.jpg)
+*Broken towpath repair in Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/128)*
+
+![Broken towpath repair in Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/127)](../public/images/crt_w3_046_bw192_3_2_1_30_127_broken_towpath_repair_in_harecas.jpg)
+*Broken towpath repair in Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/127)*
+
+![Inspection inside Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/126)](../public/images/crt_w3_047_bw192_3_2_1_30_126_inspection_inside_harecastle_tun.jpg)
+*Inspection inside Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/126)*
+
+![Inspection inside Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/125)](../public/images/crt_w3_048_bw192_3_2_1_30_125_inspection_inside_harecastle_tun.jpg)
+*Inspection inside Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/125)*
+
+![T&M Harecastle T, 1959 — Canal & River Trust Collections (BW197/2/11/43)](../public/images/crt_w3_049_bw197_2_11_43_t_m_harecastle_t.jpg)
+*T&M Harecastle T, 1959 — Canal & River Trust Collections (BW197/2/11/43)*
+
+![Construction of a fan house at Harecastle Tunnel on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/68)](../public/images/crt_w3_050_bw192_3_2_1_30_68_construction_of_a_fan_house_at_h.jpg)
+*Construction of a fan house at Harecastle Tunnel on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/68)*
+
+![Entrance to Harecastle Tunnel on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/69)](../public/images/crt_w3_051_bw192_3_2_1_30_69_entrance_to_harecastle_tunnel_on.jpg)
+*Entrance to Harecastle Tunnel on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/69)*
+
+![Electric tug near Harecastle Tunnel on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/67)](../public/images/crt_w3_052_bw192_3_2_1_30_67_electric_tug_near_harecastle_tun.jpg)
+*Electric tug near Harecastle Tunnel on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/67)*
+
+![Scene at Harecastle Tunnel on the Trent and Mersey Canal, 1935 — Canal & River Trust Collections (BW192/3/2/1/30/63)](../public/images/crt_w3_053_bw192_3_2_1_30_63_scene_at_harecastle_tunnel_on_th.jpg)
+*Scene at Harecastle Tunnel on the Trent and Mersey Canal, 1935 — Canal & River Trust Collections (BW192/3/2/1/30/63)*
+
+![Scene near Harecastle Tunnel on the Trent and Mersey Canal, 1935 — Canal & River Trust Collections (BW192/3/2/1/30/62)](../public/images/crt_w3_054_bw192_3_2_1_30_62_scene_near_harecastle_tunnel_on.jpg)
+*Scene near Harecastle Tunnel on the Trent and Mersey Canal, 1935 — Canal & River Trust Collections (BW192/3/2/1/30/62)*
+
+![Chatterley End of Harecastle Tunnel on the Trent and Mersey Canal, 1935 — Canal & River Trust Collections (BW192/3/2/1/30/61)](../public/images/crt_w3_055_bw192_3_2_1_30_61_chatterley_end_of_harecastle_tun.jpg)
+*Chatterley End of Harecastle Tunnel on the Trent and Mersey Canal, 1935 — Canal & River Trust Collections (BW192/3/2/1/30/61)*
+
+![Removing the towpath inside Harecastle Tunnel on the Trent and Mersey Canal, 1940–1960 — Canal & River Trust Collections (BW192/3/2/1/30/59)](../public/images/crt_w3_056_bw192_3_2_1_30_59_removing_the_towpath_inside_hare.jpg)
+*Removing the towpath inside Harecastle Tunnel on the Trent and Mersey Canal, 1940–1960 — Canal & River Trust Collections (BW192/3/2/1/30/59)*
+
+![Air gauge marker at Harecastle Tunnel on the Trent and Mersey Canal, c.1950 — Canal & River Trust Collections (BW192/3/2/1/30/58)](../public/images/crt_w3_057_bw192_3_2_1_30_58_air_gauge_marker_at_harecastle_t.jpg)
+*Air gauge marker at Harecastle Tunnel on the Trent and Mersey Canal, c.1950 — Canal & River Trust Collections (BW192/3/2/1/30/58)*
+
+![Harecastle electric tunnel tug at the tunnel entrance on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/47)](../public/images/crt_w3_058_bw192_3_2_1_30_47_harecastle_electric_tunnel_tug_a.jpg)
+*Harecastle electric tunnel tug at the tunnel entrance on the Trent and Mersey Canal, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/47)*
+
+![Towpath repairs in Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/46)](../public/images/crt_w3_059_bw192_3_2_1_30_46_towpath_repairs_in_harecastle_tu.jpg)
+*Towpath repairs in Harecastle Tunnel on the Trent and Mersey Canal, 20 October 1954 — Canal & River Trust Collections (BW192/3/2/1/30/46)*
+
+![Boats on the Trent and Mersey Canal near Harecastle Tunnel, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/45)](../public/images/crt_w3_060_bw192_3_2_1_30_45_boats_on_the_trent_and_mersey_ca.jpg)
+*Boats on the Trent and Mersey Canal near Harecastle Tunnel, c.1950s — Canal & River Trust Collections (BW192/3/2/1/30/45)*
+
+![Repairs inside Harecastle Tunnel on the Trent and Mersey Canal, c.1970s — Canal & River Trust Collections (BW192/3/2/1/30/43)](../public/images/crt_w3_061_bw192_3_2_1_30_43_repairs_inside_harecastle_tunnel.jpg)
+*Repairs inside Harecastle Tunnel on the Trent and Mersey Canal, c.1970s — Canal & River Trust Collections (BW192/3/2/1/30/43)*
+
+![Narrowboat 'Sunshine', towing loaded boats, at the southern portal of Harecastle Tunnel on the Trent and Mersey Canal, c.1930s — Canal & River Trust Collections (BW192/3/2/2/4/1)](../public/images/crt_w3_062_bw192_3_2_2_4_1_narrowboat_sunshine_towing_loade.jpg)
+*Narrowboat 'Sunshine', towing loaded boats, at the southern portal of Harecastle Tunnel on the Trent and Mersey Canal, c.1930s — Canal & River Trust Collections (BW192/3/2/2/4/1)*
+
+![Gathering at the Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/14)](../public/images/crt_w3_063_bw192_3_1_29_15_14_gathering_at_the_chatterley_end.jpg)
+*Gathering at the Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/14)*
+
+![Gathering at the Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/13)](../public/images/crt_w3_064_bw192_3_1_29_15_13_gathering_at_the_chatterley_end.jpg)
+*Gathering at the Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/13)*
+
+![Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/12)](../public/images/crt_w3_065_bw192_3_1_29_15_12_chatterley_end_of_the_harecastle.jpg)
+*Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/12)*
+
+![Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/11)](../public/images/crt_w3_066_bw192_3_1_29_15_11_chatterley_end_of_the_harecastle.jpg)
+*Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/11)*
+
+![Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/10)](../public/images/crt_w3_067_bw192_3_1_29_15_10_chatterley_end_of_the_harecastle.jpg)
+*Chatterley end of the Harecastle Tunnel on the Trent and Mersey Canal, 1953 — Canal & River Trust Collections (BW192/3/1/29/15/10)*
+
+![Entrance to the Brindley Tunnel at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/29)](../public/images/crt_w3_068_bw192_3_1_2_13_29_entrance_to_the_brindley_tunnel.jpg)
+*Entrance to the Brindley Tunnel at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/29)*
+
+![Tunnel tug and battery boat waiting to enter the Harecastle Tunnel at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/28)](../public/images/crt_w3_069_bw192_3_1_2_13_28_tunnel_tug_and_battery_boat_wait.jpg)
+*Tunnel tug and battery boat waiting to enter the Harecastle Tunnel at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/28)*
+
+![Narrowboats entering the Harecastle Tunnel at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/27)](../public/images/crt_w3_070_bw192_3_1_2_13_27_narrowboats_entering_the_harecas.jpg)
+*Narrowboats entering the Harecastle Tunnel at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/27)*
+
+![Narrowboats on the canal at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/26)](../public/images/crt_w3_071_bw192_3_1_2_13_26_narrowboats_on_the_canal_at_kids.jpg)
+*Narrowboats on the canal at Kidsgrove, c.1930s — Canal & River Trust Collections (BW192/3/1/2/13/26)*
+
+![Canal and Golf House, Stockton Brook on the Caldon Canal, 1900–1975 — Canal & River Trust Collections (992.0755)](../public/images/crt_w3_072_992_0755_canal_and_golf_house_stockton_br.jpg)
+*Canal and Golf House, Stockton Brook on the Caldon Canal, 1900–1975 — Canal & River Trust Collections (992.0755)*
+
+![Trent & Mersey Canal.proposed improvement of the waterway between the River Weaver & Stoke-on-Trent c.1913, c.1913 — Canal & River Trust Collections (D6036)](../public/images/crt_w3_073_d6036_trent_mersey_canal_proposed_impr.jpg)
+*Trent & Mersey Canal.proposed improvement of the waterway between the River Weaver & Stoke-on-Trent c.1913, c.1913 — Canal & River Trust Collections (D6036)*
+
+![Etching 2. Burslem and Longport, 1800–1899 — Canal & River Trust Collections (CRT/BW/DDX/6/9)](../public/images/crt_w3_074_crt_bw_ddx_6_9_etching_2_burslem_and_longport.jpg)
+*Etching 2. Burslem and Longport, 1800–1899 — Canal & River Trust Collections (CRT/BW/DDX/6/9)*
+
+![The Trent and Mersey Canal, c.1998 — Canal & River Trust Collections (CRT/MOR/2/3)](../public/images/crt_w3_075_crt_mor_2_3_the_trent_and_mersey_canal.jpg)
+*The Trent and Mersey Canal, c.1998 — Canal & River Trust Collections (CRT/MOR/2/3)*
+
+![Trent & Mersey Canal (T&M)/ Burslem/ potteries/ bottle ovens, 1900–1975 — Canal & River Trust Collections (R2040)](../public/images/crt_w3_076_r2040_trent_mersey_canal_t_m_burslem_p.jpg)
+*Trent & Mersey Canal (T&M)/ Burslem/ potteries/ bottle ovens, 1900–1975 — Canal & River Trust Collections (R2040)*
+
+![T&M Burslem 8/59, August 1959 — Canal & River Trust Collections (BW197/2/11/15)](../public/images/crt_w3_077_bw197_2_11_15_t_m_burslem_8_59.jpg)
+*T&M Burslem 8/59, August 1959 — Canal & River Trust Collections (BW197/2/11/15)*
+
+![Alice Lawton and a dog on a narrowboat at Burslem on the Trent and Mersey Canal, 1900–1930 — Canal & River Trust Collections (BW192/3/2/1/30/39)](../public/images/crt_w3_078_bw192_3_2_1_30_39_alice_lawton_and_a_dog_on_a_narr.jpg)
+*Alice Lawton and a dog on a narrowboat at Burslem on the Trent and Mersey Canal, 1900–1930 — Canal & River Trust Collections (BW192/3/2/1/30/39)*
+
+![ATV Today: 10.02.1970: Ice Cream Manufacturers Exhibition (1970) — archival television broadcast still from MACE Archive (atv-today-10021970-ice-cream-manufacturers-exhibition)](../public/images/mace_w3_atv_today_10021970_ice_cream_manufacturers_exhibition.jpg)
+*ATV Today: 10.02.1970: Ice Cream Manufacturers Exhibition (1970) — archival television broadcast still from MACE Archive (atv-today-10021970-ice-cream-manufacturers-exhibition)*
+
+![ATV Today: 15.10.1975: Large Family (1975) — archival television broadcast still from MACE Archive (atv-today-15101975-large-family)](../public/images/mace_w3_atv_today_15101975_large_family.jpg)
+*ATV Today: 15.10.1975: Large Family (1975) — archival television broadcast still from MACE Archive (atv-today-15101975-large-family)*
+
+![ATV Today: 21.01.1972: Miners Welfare Club (1972) — archival television broadcast still from MACE Archive (atv-today-21011972-miners-welfare-club)](../public/images/mace_w3_atv_today_21011972_miners_welfare_club.jpg)
+*ATV Today: 21.01.1972: Miners Welfare Club (1972) — archival television broadcast still from MACE Archive (atv-today-21011972-miners-welfare-club)*
+
+![ATV Today: 30.04.1974: Football Hooliganism (1974) — archival television broadcast still from MACE Archive (atv-today-30041974-football-hooliganism)](../public/images/mace_w3_atv_today_30041974_football_hooliganism.jpg)
+*ATV Today: 30.04.1974: Football Hooliganism (1974) — archival television broadcast still from MACE Archive (atv-today-30041974-football-hooliganism)*
+
+![I Didn't Do it (1960–1985) — archival television broadcast still from MACE Archive (i-didnt-do-it)](../public/images/mace_w3_i_didnt_do_it.jpg)
+*I Didn't Do it (1960–1985) — archival television broadcast still from MACE Archive (i-didnt-do-it)*
+
+![Midlands News: 17.05.1965: Miniature ice cream van (1965) — archival television broadcast still from MACE Archive (midlands-news-17051965-miniature-ice-cream-van)](../public/images/mace_w3_midlands_news_17051965_miniature_ice_cream_van.jpg)
+*Midlands News: 17.05.1965: Miniature ice cream van (1965) — archival television broadcast still from MACE Archive (midlands-news-17051965-miniature-ice-cream-van)*
+
+![ATV Today: 23.06.1980: Tennis Clothes (1980) — archival television broadcast still from MACE Archive (atv-today-23061980-tennis-clothes)](../public/images/mace_w3_atv_today_23061980_tennis_clothes.jpg)
+*ATV Today: 23.06.1980: Tennis Clothes (1980) — archival television broadcast still from MACE Archive (atv-today-23061980-tennis-clothes)*
+
+![ATV Today: 01.07.1975: Princess Margaret in Staffordshire (1975) — archival television broadcast still from MACE Archive (atv-today-01071975-princess-margaret-staffordshire)](../public/images/mace_w3_atv_today_01071975_princess_margaret_staffordshire.jpg)
+*ATV Today: 01.07.1975: Princess Margaret in Staffordshire (1975) — archival television broadcast still from MACE Archive (atv-today-01071975-princess-margaret-staffordshire)*
+
+![ATV Today: 04.04.1978: Portmeirion Pottery works, Stoke on Trent (1978) — archival television broadcast still from MACE Archive (atv-today-04041978-portmeirion-pottery-works-stoke-trent)](../public/images/mace_w3_atv_today_04041978_portmeirion_pottery_works_stoke_trent.jpg)
+*ATV Today: 04.04.1978: Portmeirion Pottery works, Stoke on Trent (1978) — archival television broadcast still from MACE Archive (atv-today-04041978-portmeirion-pottery-works-stoke-trent)*
+
+![ATV Today: 04.09.1975: Pottery workers to go on export drive to USA (1975) — archival television broadcast still from MACE Archive (atv-today-04091975-pottery-workers-go-export-drive-usa)](../public/images/mace_w3_atv_today_04091975_pottery_workers_go_export_drive_usa.jpg)
+*ATV Today: 04.09.1975: Pottery workers to go on export drive to USA (1975) — archival television broadcast still from MACE Archive (atv-today-04091975-pottery-workers-go-export-drive-usa)*
+
+![Crocks and Crazes (1960–1985) — archival television broadcast still from MACE Archive (crocks-and-crazes)](../public/images/mace_w3_crocks_and_crazes.jpg)
+*Crocks and Crazes (1960–1985) — archival television broadcast still from MACE Archive (crocks-and-crazes)*
+
+![ATV Today: 01.06.1972: Report on Hunt for Ghost (1972) — archival television broadcast still from MACE Archive (atv-today-01061972-report-hunt-ghost)](../public/images/mace_w3_atv_today_01061972_report_hunt_ghost.jpg)
+*ATV Today: 01.06.1972: Report on Hunt for Ghost (1972) — archival television broadcast still from MACE Archive (atv-today-01061972-report-hunt-ghost)*
+
+![ATV Today: 25.05.1967: Arnold Bennett (1967) — archival television broadcast still from MACE Archive (atv-today-25051967-arnold-bennett)](../public/images/mace_w3_atv_today_25051967_arnold_bennett.jpg)
+*ATV Today: 25.05.1967: Arnold Bennett (1967) — archival television broadcast still from MACE Archive (atv-today-25051967-arnold-bennett)*
+
+![Central News: 02.09.1982: Tiger Rail (1982) — archival television broadcast still from MACE Archive (central-news-02091982-tiger-rail)](../public/images/mace_w3_central_news_02091982_tiger_rail.jpg)
+*Central News: 02.09.1982: Tiger Rail (1982) — archival television broadcast still from MACE Archive (central-news-02091982-tiger-rail)*
+
+![ATV Today: 08.05.1967: Royal Doulton (1967) — archival television broadcast still from MACE Archive (atv-today-08051967-royal-doulton)](../public/images/mace_w3_atv_today_08051967_royal_doulton.jpg)
+*ATV Today: 08.05.1967: Royal Doulton (1967) — archival television broadcast still from MACE Archive (atv-today-08051967-royal-doulton)*
+
+![Midlands News: 08.02.1966: Appeal to preserve Josiah Wedgwood's house (1966) — archival television broadcast still from MACE Archive (midlands-news-08021966-appeal-preserve-josiah-wedgwoods-house)](../public/images/mace_w3_midlands_news_08021966_appeal_preserve_josiah_wedgwoods.jpg)
+*Midlands News: 08.02.1966: Appeal to preserve Josiah Wedgwood's house (1966) — archival television broadcast still from MACE Archive (midlands-news-08021966-appeal-preserve-josiah-wedgwoods-house)*
+
+![ATV Today: 06.10.1972: Ugandan Asians - North Staffordshire emergency camp (1972) — archival television broadcast still from MACE Archive (atv-today-06101972-ugandan-asians-north-staffordshire-emergency-camp)](../public/images/mace_w3_atv_today_06101972_ugandan_asians_north_staffordshire_em.jpg)
+*ATV Today: 06.10.1972: Ugandan Asians - North Staffordshire emergency camp (1972) — archival television broadcast still from MACE Archive (atv-today-06101972-ugandan-asians-north-staffordshire-emergency-camp)*
+
+![ATV Today: 24.01.1975: Newchapel Observatory (1975) — archival television broadcast still from MACE Archive (atv-today-24011975-newchapel-observatory)](../public/images/mace_w3_atv_today_24011975_newchapel_observatory.jpg)
+*ATV Today: 24.01.1975: Newchapel Observatory (1975) — archival television broadcast still from MACE Archive (atv-today-24011975-newchapel-observatory)*
+
+![ATV Today: 28.11.1967: Newchapel Observatory (1967) — archival television broadcast still from MACE Archive (atv-today-28111967-newchapel-observatory)](../public/images/mace_w3_atv_today_28111967_newchapel_observatory.jpg)
+*ATV Today: 28.11.1967: Newchapel Observatory (1967) — archival television broadcast still from MACE Archive (atv-today-28111967-newchapel-observatory)*
+
+![Midlands News: 21.04.1964: Garfield Sobers Joins Norton Cricket Club (1964) — archival television broadcast still from MACE Archive (midlands-news-21041964-garfield-sobers-joins-norton-cricket-club)](../public/images/mace_w3_midlands_news_21041964_garfield_sobers_joins_norton_cric.jpg)
+*Midlands News: 21.04.1964: Garfield Sobers Joins Norton Cricket Club (1964) — archival television broadcast still from MACE Archive (midlands-news-21041964-garfield-sobers-joins-norton-cricket-club)*
+
+![ATV Today: 27.11.1969: UFO Sightings at Stoke on Trent (1969) — archival television broadcast still from MACE Archive (atv-today-27111969-ufo-sightings-stoke-trent)](../public/images/mace_w3_atv_today_27111969_ufo_sightings_stoke_trent.jpg)
+*ATV Today: 27.11.1969: UFO Sightings at Stoke on Trent (1969) — archival television broadcast still from MACE Archive (atv-today-27111969-ufo-sightings-stoke-trent)*
+
+![Biddulph Grange Garden near Stoke-on-Trent (1800–1899) — Europeana / Europa Nostra Heritage Awards Archive (Europeana 945/EUROPEANHERITAGEAWARDSXARCHIVEXEUX2603)](../public/images/europeana_w3_100_biddulph_grange_garden_near_stoke_on.jpg)
+*Biddulph Grange Garden near Stoke-on-Trent (1800–1899) — Europeana / Europa Nostra Heritage Awards Archive (Europeana 945/EUROPEANHERITAGEAWARDSXARCHIVEXEUX2603)*
+
+![Staffordshire pottery (1850–1980) — Europeana / TopFoto (Europeana 2024904/https___www_topfoto_co_uk_Europeana_EuropeanKaleidoscope_1200px_1404004_jpg)](../public/images/europeana_w3_101_staffordshire_pottery.jpg)
+*Staffordshire pottery (1850–1980) — Europeana / TopFoto (Europeana 2024904/https___www_topfoto_co_uk_Europeana_EuropeanKaleidoscope_1200px_1404004_jpg)*
+
+![Potteries in Hanley (1850–1980) — Europeana / International Institute of Social History (Europeana 180/10622_7B2FB575_F1DA_4D40_B909_2B2AC78B7398_cho)](../public/images/europeana_w3_102_potteries_in_hanley.jpg)
+*Potteries in Hanley (1850–1980) — Europeana / International Institute of Social History (Europeana 180/10622_7B2FB575_F1DA_4D40_B909_2B2AC78B7398_cho)*
+
+![Keele University (1850–1980) — Europeana / TopFoto (Europeana 2024904/https___www_topfoto_co_uk_Europeana_EuropeanKaleidoscope_1200px_1310472_jpg)](../public/images/europeana_w3_103_keele_university.jpg)
+*Keele University (1850–1980) — Europeana / TopFoto (Europeana 2024904/https___www_topfoto_co_uk_Europeana_EuropeanKaleidoscope_1200px_1310472_jpg)*
+
+![Keele University (1850–1980) — Europeana / TopFoto (Europeana 2024904/https___www_topfoto_co_uk_Europeana_EuropeanKaleidoscope_1200px_1310470_jpg)](../public/images/europeana_w3_104_keele_university.jpg)
+*Keele University (1850–1980) — Europeana / TopFoto (Europeana 2024904/https___www_topfoto_co_uk_Europeana_EuropeanKaleidoscope_1200px_1310470_jpg)*
+
+![Design drawing for teacups by the Daniel Factory, Stoke on Trent, about 1840-46. (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O116956)](../public/images/europeana_w3_105_design_drawing_for_teacups_by_the_da.jpg)
+*Design drawing for teacups by the Daniel Factory, Stoke on Trent, about 1840-46. (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O116956)*
+
+![Brook Motors Limited: E Brook with other staff at WR Renshaws, Stoke on Trent (1850–1980) — Europeana / Kirklees Museums & Galleries (Europeana 2022320/1DBC9889A8F4756ABA6A2D6DBD4FEDC486EA55B3)](../public/images/europeana_w3_106_brook_motors_limited_e_brook_with_ot.jpg)
+*Brook Motors Limited: E Brook with other staff at WR Renshaws, Stoke on Trent (1850–1980) — Europeana / Kirklees Museums & Galleries (Europeana 2022320/1DBC9889A8F4756ABA6A2D6DBD4FEDC486EA55B3)*
+
+![Design drawing for teacups and plates by the Daniel Factory, Stoke on Trent, about 1840-46 (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O117545)](../public/images/europeana_w3_107_design_drawing_for_teacups_and_plate.jpg)
+*Design drawing for teacups and plates by the Daniel Factory, Stoke on Trent, about 1840-46 (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O117545)*
+
+![Design drawing for teacups and plates by the Daniel Factory, Stoke on Trent, about 1840-1846. (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O117861)](../public/images/europeana_w3_108_design_drawing_for_teacups_and_plate.jpg)
+*Design drawing for teacups and plates by the Daniel Factory, Stoke on Trent, about 1840-1846. (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O117861)*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 

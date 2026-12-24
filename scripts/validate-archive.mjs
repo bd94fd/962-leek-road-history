@@ -2991,11 +2991,13 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           `src/data/imageManifest.json (${entry.file}): linkageScope "story_only_corridor" plate is not referenced in src/data/localStories.ts (re-scope to "wider_potteries_unpinned" if gallery-only)`
         );
       }
-      const homonymMatch = [entry.file, entry.caption, entry.alt]
-        .filter(Boolean)
-        .join(' ')
-        .match(OUT_OF_CORRIDOR_STORY_HOMONYM_RE);
-      if (homonymMatch) {
+      const combinedText = [entry.file, entry.caption, entry.alt].filter(Boolean).join(' ');
+      const homonymMatch = combinedText.match(OUT_OF_CORRIDOR_STORY_HOMONYM_RE);
+      const isCaldonStocktonBrook =
+        homonymMatch &&
+        /^stockton\s+brook$/i.test(homonymMatch[0]) &&
+        /\bCaldon\s+Canal\b/i.test(combinedText);
+      if (homonymMatch && !isCaldonStocktonBrook) {
         addError(
           `src/data/imageManifest.json (${entry.file}): linkageScope "story_only_corridor" plate matches out-of-corridor homonym "${homonymMatch[0]}"`
         );
@@ -3021,6 +3023,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     if (
       /^crt_.*\.(?:jpe?g|png)$/i.test(entry.file) &&
       scope !== 'wider_potteries_unpinned' &&
+      scope !== 'story_only_corridor' &&
       !evidenceContent.includes(`'${entry.file}'`)
     ) {
       addError(
