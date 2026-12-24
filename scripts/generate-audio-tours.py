@@ -13,10 +13,10 @@ and applies British English date/number normalization plus a North Staffordshire
 story/walk text in `src/data/` remains untouched.
 
 Outputs:
-  - Clean 160 kbps mono MP3 tracks (44.1 kHz, -16 LUFS integrated loudness,
+  - Clean 64 kbps mono MP3 tracks (24 kHz, -16 LUFS integrated loudness,
     -1.0 dB true-peak limiter, natural documentary pauses, 10ms cosine edge fades)
     under `public/audio/{male,female}/`
-  - `src/data/audioManifest.json` (version 4) with per-segment exact
+  - `src/data/audioManifest.json` (version 5) with per-segment exact
     [startSec, endSec] timings and voice metadata
 
 Usage:
@@ -24,6 +24,7 @@ Usage:
   python3 scripts/generate-audio-tours.py --only-missing
   python3 scripts/generate-audio-tours.py --voice male
   python3 scripts/generate-audio-tours.py --track story:steam-trains-down-the-road
+  python3 scripts/generate-audio-tours.py --whisper-verify --whisper-model small.en
   npm run generate:audio
 """
 
@@ -60,6 +61,7 @@ TARGET_BITRATE = "64k"
 TARGET_LUFS = -16.0
 TRUE_PEAK_LINEAR = 0.89125  # -1.0 dBFS
 PROVENANCE_TAG_PREFIX = "chatterbox-turbo:v5:"
+DEFAULT_WHISPER_MODEL = "small.en"
 
 # Natural documentary breathing pauses (in seconds)
 TITLE_PAUSE_SEC = 0.60
@@ -554,11 +556,142 @@ def _find_repeated_ngrams(tokens: list[str], min_n: int = 3) -> list[str]:
     return repeats
 
 
+_YEAR_ONES = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+}
+_YEAR_TEENS = {
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+}
+_YEAR_TENS = {
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+    "sixty": 60,
+    "seventy": 70,
+    "eighty": 80,
+    "ninety": 90,
+}
+_YEAR_CENTURIES = {**_YEAR_TEENS, "twenty": 20}
+
+_ONES_PAT = "|".join(_YEAR_ONES)
+_TEENS_PAT = "|".join(_YEAR_TEENS)
+_TENS_PAT = "|".join(_YEAR_TENS)
+_CENTURY_PAT = "|".join(_YEAR_CENTURIES)
+_SEP = r"(?:[\s\-\u2013]+)"
+_TAIL_1_TO_99_PAT = (
+    rf"(?:(?:{_TENS_PAT})(?:{_SEP}(?:{_ONES_PAT}))?|(?:{_TEENS_PAT})|(?:{_ONES_PAT}))"
+)
+_TAIL_10_TO_99_PAT = (
+    rf"(?:(?:{_TENS_PAT})(?:{_SEP}(?:{_ONES_PAT}))?|(?:{_TEENS_PAT}))"
+)
+
+_SPELLED_YEAR_RE = re.compile(
+    rf"\b(?:"
+    # 1100-1999: "one thousand eight hundred [and ninety-eight]"
+    rf"(?P<ot_full>one{_SEP}thousand{_SEP}(?P<ot_h>{_ONES_PAT}){_SEP}hundred"
+    rf"(?:(?:{_SEP}and)?{_SEP}(?P<ot_full_tail>{_TAIL_1_TO_99_PAT}))?)"
+    # 1000-1099 / 2000-2099: "(one|two) thousand [and <1-99>]"
+    rf"|(?P<thou_base>(?P<thou_lead>one|two){_SEP}thousand"
+    rf"(?:(?:{_SEP}and)?{_SEP}(?P<thou_tail>{_TAIL_1_TO_99_PAT}))?)"
+    # 1000-2000(+99): "(ten..twenty) hundred [and <1-99>]"
+    rf"|(?P<cent_hund>(?P<ch_cent>{_CENTURY_PAT}){_SEP}hundred"
+    rf"(?:(?:{_SEP}and)?{_SEP}(?P<ch_tail>{_TAIL_1_TO_99_PAT}))?)"
+    # 1001-2009: "(ten..twenty) (oh|o|zero) <1-9>"
+    rf"|(?P<cent_oh>(?P<co_cent>{_CENTURY_PAT}){_SEP}(?:oh|o'?|zero){_SEP}(?P<co_one>{_ONES_PAT}))"
+    # 1010-2099: "(ten..twenty) (<10-19> | <20-99>)"
+    rf"|(?P<cent_pair>(?P<cp_cent>{_CENTURY_PAT}){_SEP}(?P<cp_tail>{_TAIL_10_TO_99_PAT}))"
+    rf")\b",
+    re.IGNORECASE,
+)
+
+_PRECEDING_COMPOUND_NUM_RE = re.compile(
+    rf"(?:{_TENS_PAT}|hundred|thousand|million|billion)[\s\-\u2013]+$",
+    re.IGNORECASE,
+)
+_FOLLOWING_SCALE_RE = re.compile(
+    rf"^{_SEP}(?:(?:{_ONES_PAT}){_SEP})?(?:hundred|thousand|million|billion)\b",
+    re.IGNORECASE,
+)
+
+
+def _parse_year_sub_99(phrase: str) -> int:
+    parts = [p for p in re.split(r"[\s\-\u2013]+", phrase.strip().lower()) if p]
+    if len(parts) == 1:
+        word = parts[0]
+        if word in _YEAR_ONES:
+            return _YEAR_ONES[word]
+        if word in _YEAR_TEENS:
+            return _YEAR_TEENS[word]
+        if word in _YEAR_TENS:
+            return _YEAR_TENS[word]
+    if len(parts) == 2 and parts[0] in _YEAR_TENS and parts[1] in _YEAR_ONES:
+        return _YEAR_TENS[parts[0]] + _YEAR_ONES[parts[1]]
+    raise ValueError(f"Unrecognized year tail: {phrase!r}")
+
+
+def _normalize_spelled_out_years(text: str) -> str:
+    """Normalize spelled-out English years across 1000-2099 to 4-digit strings."""
+
+    def _replace(match: re.Match[str]) -> str:
+        prefix = text[: match.start()]
+        suffix = text[match.end() :]
+        if _PRECEDING_COMPOUND_NUM_RE.search(prefix):
+            return match.group(0)
+        if _FOLLOWING_SCALE_RE.search(suffix):
+            return match.group(0)
+
+        if match.group("ot_full"):
+            hundreds = _YEAR_ONES[match.group("ot_h").lower()]
+            tail = _parse_year_sub_99(match.group("ot_full_tail")) if match.group("ot_full_tail") else 0
+            year = 1000 + hundreds * 100 + tail
+        elif match.group("thou_base"):
+            lead = 1000 if match.group("thou_lead").lower() == "one" else 2000
+            tail = _parse_year_sub_99(match.group("thou_tail")) if match.group("thou_tail") else 0
+            year = lead + tail
+        elif match.group("cent_hund"):
+            cent = _YEAR_CENTURIES[match.group("ch_cent").lower()]
+            tail = _parse_year_sub_99(match.group("ch_tail")) if match.group("ch_tail") else 0
+            year = cent * 100 + tail
+        elif match.group("cent_oh"):
+            cent = _YEAR_CENTURIES[match.group("co_cent").lower()]
+            one = _YEAR_ONES[match.group("co_one").lower()]
+            year = cent * 100 + one
+        elif match.group("cent_pair"):
+            cent = _YEAR_CENTURIES[match.group("cp_cent").lower()]
+            tail = _parse_year_sub_99(match.group("cp_tail"))
+            year = cent * 100 + tail
+        else:  # pragma: no cover
+            return match.group(0)
+
+        if 1000 <= year <= 2099:
+            return str(year)
+        return match.group(0)
+
+    return _SPELLED_YEAR_RE.sub(_replace, text)
+
+
 def _extract_four_digit_years(text: str) -> list[str]:
-    """Extract all 4-digit historical years (1200-2099) from text, including spelled-out hints."""
-    normalized = re.sub(r"\bthirteen\s+(?:oh|o)\s+two\b", "1302", text, flags=re.IGNORECASE)
-    normalized = re.sub(r"\beighteen\s+eighty\b", "1880", normalized, flags=re.IGNORECASE)
-    return re.findall(r"\b(?:1[2-9]\d{2}|20\d{2})\b", normalized)
+    """Extract all 4-digit historical years (1000-2099) from text, including spelled-out forms."""
+    normalized = _normalize_spelled_out_years(text)
+    return re.findall(r"\b(?:1\d{3}|20\d{2})\b", normalized)
 
 
 def _find_immediate_stutters(tokens: list[str]) -> list[str]:
@@ -626,14 +759,20 @@ def synthesize_chunk_safe(
     text: str,
     max_attempts: int = 3,
     whisper_model=None,
-) -> np.ndarray:
-    """Synthesize a single concise chunk with duration-rate and optional Whisper anomaly retries."""
+) -> tuple[np.ndarray, bool, str | None]:
+    """Synthesize a single concise chunk with duration-rate and optional Whisper anomaly retries.
+
+    Returns ``(audio, whisper_passed, failure_reason)``. When ``whisper_model`` is
+    ``None``, ``whisper_passed`` is always ``True`` and ``failure_reason`` is ``None``.
+    """
     import torch
 
     words = max(1, len(text.split()))
     attempts = max(max_attempts, 6) if whisper_model is not None else max_attempts
     best_arr: np.ndarray | None = None
     best_score = float("inf")
+    last_whisper_reason: str | None = None
+    last_rate_reason: str | None = None
 
     for attempt in range(attempts):
         if attempt > 0:
@@ -655,6 +794,7 @@ def synthesize_chunk_safe(
             best_arr = arr
             best_score = score
         if not (min_wps <= wps <= max_wps and dur > 0.3):
+            last_rate_reason = f"speech-rate check failed (wps={wps:.2f}, {words}w / {dur:.2f}s)"
             print(
                 f"    [retry {attempt + 1}/{attempts}] wps={wps:.2f} ({words}w / {dur:.2f}s) for: {text[:60]}...",
                 flush=True,
@@ -663,14 +803,22 @@ def synthesize_chunk_safe(
         if whisper_model is not None:
             ok, reason = _verify_chunk_with_whisper(whisper_model, arr, model.sr, text)
             if not ok:
+                last_whisper_reason = reason
                 print(
                     f"    [whisper retry {attempt + 1}/{attempts}] {reason[:120]}",
                     flush=True,
                 )
                 continue
-        return arr
+        return arr, True, None
     assert best_arr is not None
-    return best_arr
+    if whisper_model is not None:
+        failure_reason = (
+            last_whisper_reason
+            or last_rate_reason
+            or f"whisper verification failed after {attempts} attempts"
+        )
+        return best_arr, False, failure_reason
+    return best_arr, True, None
 
 
 def generate_track(
@@ -681,8 +829,15 @@ def generate_track(
     voice_key: str,
     ffmpeg_exe: str,
     whisper_model=None,
-) -> dict:
-    """Synthesize all segments of a track, polish audio, encode MP3, and return manifest entry."""
+    allow_unverified_whisper: bool = False,
+) -> tuple[dict | None, list[dict]]:
+    """Synthesize all segments of a track, polish audio, encode MP3, and return manifest entry.
+
+    Returns ``(manifest_entry, unverified_chunks)``. When ``whisper_model`` is active,
+    any chunks that fail verification after all retries are recorded in
+    ``unverified_chunks``; unless ``allow_unverified_whisper`` is True, the MP3 is NOT
+    written and ``manifest_entry`` is ``None``.
+    """
     import soundfile as sf
 
     out_dir = AUDIO_DIR / voice_key
@@ -696,6 +851,7 @@ def generate_track(
 
     audio_parts: list[np.ndarray] = []
     raw_timings: list[tuple[float, float]] = []
+    unverified_chunks: list[dict] = []
     cursor = 0.0
 
     for idx, seg_text in enumerate(segments):
@@ -703,7 +859,25 @@ def generate_track(
         sub_chunks = split_into_synth_chunks(spoken)
         sub_waves: list[np.ndarray] = []
         for c_idx, chunk in enumerate(sub_chunks):
-            chunk_wav = synthesize_chunk_safe(model, chunk, whisper_model=whisper_model)
+            chunk_wav, whisper_ok, failure_reason = synthesize_chunk_safe(
+                model, chunk, whisper_model=whisper_model
+            )
+            if whisper_model is not None and not whisper_ok:
+                reason = failure_reason or "whisper verification failed"
+                unverified_chunks.append(
+                    {
+                        "track_key": track_key,
+                        "voice": voice_key,
+                        "segment_index": idx,
+                        "chunk_index": c_idx,
+                        "text": chunk,
+                        "reason": reason,
+                    }
+                )
+                print(
+                    f"    [UNVERIFIED] {track_key} ({voice_key}) seg {idx} chunk {c_idx}: {reason}",
+                    flush=True,
+                )
             chunk_wav = apply_cosine_edge_fades(chunk_wav, sr)
             sub_waves.append(chunk_wav)
             if c_idx < len(sub_chunks) - 1:
@@ -719,6 +893,9 @@ def generate_track(
             gap = title_gap if idx == 0 else para_gap
             audio_parts.append(gap)
             cursor += len(gap) / float(sr)
+
+    if whisper_model is not None and unverified_chunks and not allow_unverified_whisper:
+        return None, unverified_chunks
 
     combined = np.concatenate(audio_parts).astype(np.float32)
     polished = normalize_and_limit(combined, sr)
@@ -774,11 +951,14 @@ def generate_track(
         seg_timings.append({"startSec": start_sec, "endSec": end_sec})
         prev_end = end_sec
 
-    return {
-        "src": f"/audio/{voice_key}/{slug}.mp3",
-        "durationSec": total_dur,
-        "segments": seg_timings,
-    }
+    return (
+        {
+            "src": f"/audio/{voice_key}/{slug}.mp3",
+            "durationSec": total_dur,
+            "segments": seg_timings,
+        },
+        unverified_chunks,
+    )
 
 
 def resolve_track_revision(
@@ -825,14 +1005,14 @@ def write_manifest(scripts_tracks: dict[str, dict], manifest_tracks: dict[str, d
     tmp_path.replace(MANIFEST_PATH)
 
 
-def main() -> None:
+def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Generate British Midlands audio tour tracks using ResembleAI Chatterbox-Turbo."
     )
     parser.add_argument(
         "--only-missing",
         action="store_true",
-        help="Skip tracks already recorded in v4 audioManifest.json with non-empty MP3s on disk.",
+        help="Skip tracks already recorded in v5 audioManifest.json with non-empty MP3s on disk.",
     )
     parser.add_argument(
         "--voice",
@@ -872,15 +1052,63 @@ def main() -> None:
     parser.add_argument(
         "--whisper-verify",
         action="store_true",
-        help="Verify every synthesized chunk with local faster-whisper (base.en) and retry loops/wrong years.",
+        help=(
+            "Verify every synthesized chunk with local faster-whisper "
+            f"(model set by --whisper-model, default: {DEFAULT_WHISPER_MODEL}) "
+            "and retry loops/stutters/wrong years. Fails closed by default."
+        ),
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--whisper-model",
+        default=DEFAULT_WHISPER_MODEL,
+        help=(
+            "Local faster-whisper model name for --whisper-verify "
+            f"(default: {DEFAULT_WHISPER_MODEL}; e.g., base.en for low-RAM runs)."
+        ),
+    )
+    parser.add_argument(
+        "--allow-unverified-whisper",
+        action="store_true",
+        help=(
+            "Debugging opt-out: commit tracks even if chunks still fail --whisper-verify "
+            "after all retries (still prints the run-end unverified-chunk summary)."
+        ),
+    )
+    return parser
+
+
+def print_unverified_whisper_summary(
+    unverified_chunks: list[dict], *, strict_failed: bool
+) -> None:
+    """Print a run-end summary of chunks that failed Whisper verification."""
+    if not unverified_chunks:
+        return
+    affected_tracks = sorted({(item["track_key"], item["voice"]) for item in unverified_chunks})
+    mode_label = "FAILED CLOSED (not committed)" if strict_failed else "ALLOWED (--allow-unverified-whisper)"
+    print(
+        f"\nWhisper verification summary [{mode_label}]: "
+        f"{len(unverified_chunks)} unverified chunk(s) across {len(affected_tracks)} track(s):",
+        flush=True,
+    )
+    for item in unverified_chunks:
+        snippet = item["text"][:80]
+        print(
+            f"  - {item['track_key']} ({item['voice']}) "
+            f"seg {item['segment_index']} chunk {item['chunk_index']}: "
+            f"{item['reason']} | text={snippet!r}",
+            flush=True,
+        )
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = build_arg_parser()
+    args = parser.parse_args(argv)
 
     ffmpeg_exe = resolve_ffmpeg_exe()
     scripts_data = json.loads(SCRIPTS_PATH.read_text(encoding="utf-8"))
     scripts_tracks: dict[str, dict] = scripts_data["tracks"]
 
-    # Load existing v4 manifest entries if resuming or partially regenerating
+    # Load existing v5 manifest entries if resuming or partially regenerating
     manifest_tracks: dict[str, dict] = {}
     if MANIFEST_PATH.exists():
         existing = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -947,11 +1175,21 @@ def main() -> None:
         from faster_whisper import WhisperModel
 
         whisper_model = WhisperModel(
-            "base.en", device="cpu", compute_type="int8", cpu_threads=max(1, args.threads)
+            args.whisper_model,
+            device="cpu",
+            compute_type="int8",
+            cpu_threads=max(1, args.threads),
         )
-        print(f"Loaded faster-whisper base.en in {time.time() - t_w:.1f}s.", flush=True)
+        print(
+            f"Loaded faster-whisper {args.whisper_model} in {time.time() - t_w:.1f}s.",
+            flush=True,
+        )
 
     done = 0
+    attempted = 0
+    failed_tracks = 0
+    all_unverified_chunks: list[dict] = []
+    reached_max_tracks = False
     t_start = time.time()
     for voice_key in selected_voices:
         voice_jobs = jobs_by_voice[voice_key]
@@ -969,7 +1207,7 @@ def main() -> None:
             spec = scripts_tracks[track_key]
             existing_entry = manifest_tracks.get(track_key, {}).get(voice_key)
             revision = resolve_track_revision(existing_entry, bump_revision=args.bump_revision)
-            entry = generate_track(
+            entry, track_unverified = generate_track(
                 model=model,
                 track_key=track_key,
                 slug=spec["slug"],
@@ -977,17 +1215,38 @@ def main() -> None:
                 voice_key=voice_key,
                 ffmpeg_exe=ffmpeg_exe,
                 whisper_model=whisper_model,
+                allow_unverified_whisper=args.allow_unverified_whisper,
             )
-            if revision is not None:
-                entry["revision"] = revision
-            manifest_tracks.setdefault(track_key, {})[voice_key] = entry
-            # Keep male/female revision parity in audioManifest.json when re-voicing a single voice
-            if args.bump_revision and len(selected_voices) == 1 and revision is not None:
-                sibling_voice = "female" if voice_key == "male" else "male"
-                sibling_entry = manifest_tracks.get(track_key, {}).get(sibling_voice)
-                if isinstance(sibling_entry, dict):
-                    sibling_entry["revision"] = revision
-            write_manifest(scripts_tracks, manifest_tracks)
+            all_unverified_chunks.extend(track_unverified)
+            attempted += 1
+            if entry is not None:
+                if revision is not None:
+                    entry["revision"] = revision
+                manifest_tracks.setdefault(track_key, {})[voice_key] = entry
+                # Keep male/female revision parity in audioManifest.json when re-voicing a single voice
+                if args.bump_revision and len(selected_voices) == 1 and revision is not None:
+                    sibling_voice = "female" if voice_key == "male" else "male"
+                    sibling_entry = manifest_tracks.get(track_key, {}).get(sibling_voice)
+                    if isinstance(sibling_entry, dict):
+                        sibling_entry["revision"] = revision
+                write_manifest(scripts_tracks, manifest_tracks)
+                done += 1
+                dt = time.time() - t_track
+                elapsed = time.time() - t_start
+                eta_min = ((elapsed / attempted) * (total_jobs - attempted)) / 60.0
+                print(
+                    f"[{attempted}/{total_jobs}] {track_key} ({voice_key}) -> "
+                    f"{entry['durationSec']}s audio in {dt:.1f}s (ETA ~{eta_min:.1f}m)",
+                    flush=True,
+                )
+            else:
+                failed_tracks += 1
+                dt = time.time() - t_track
+                print(
+                    f"[{attempted}/{total_jobs}] FAILED {track_key} ({voice_key}) -> "
+                    f"skipped writing MP3/manifest ({len(track_unverified)} unverified chunk(s)) in {dt:.1f}s",
+                    flush=True,
+                )
             gc.collect()
             try:
                 import ctypes
@@ -995,21 +1254,31 @@ def main() -> None:
                 ctypes.CDLL("libc.so.6").malloc_trim(0)
             except Exception:
                 pass
-            done += 1
-            dt = time.time() - t_track
-            elapsed = time.time() - t_start
-            eta_min = ((elapsed / done) * (total_jobs - done)) / 60.0
-            print(
-                f"[{done}/{total_jobs}] {track_key} ({voice_key}) -> "
-                f"{entry['durationSec']}s audio in {dt:.1f}s (ETA ~{eta_min:.1f}m)",
-                flush=True,
-            )
-            if args.max_tracks > 0 and done >= args.max_tracks:
-                print(
-                    f"Reached --max-tracks={args.max_tracks}; exiting cleanly so caller can resume.",
-                    flush=True,
-                )
-                return
+            if args.max_tracks > 0 and attempted >= args.max_tracks:
+                reached_max_tracks = True
+                break
+        if reached_max_tracks:
+            break
+
+    strict_failed = bool(
+        args.whisper_verify and all_unverified_chunks and not args.allow_unverified_whisper
+    )
+    print_unverified_whisper_summary(all_unverified_chunks, strict_failed=strict_failed)
+
+    if strict_failed:
+        print(
+            f"ERROR: {len(all_unverified_chunks)} unverified chunk(s) across {failed_tracks} track(s); "
+            "skipped committing failed track(s). Re-run or pass --allow-unverified-whisper for debugging.",
+            flush=True,
+        )
+        raise SystemExit(1)
+
+    if reached_max_tracks:
+        print(
+            f"Reached --max-tracks={args.max_tracks}; exiting cleanly so caller can resume.",
+            flush=True,
+        )
+        return
 
     total_bytes = sum(p.stat().st_size for p in (AUDIO_DIR / "male").glob("*.mp3")) + sum(
         p.stat().st_size for p in (AUDIO_DIR / "female").glob("*.mp3")
