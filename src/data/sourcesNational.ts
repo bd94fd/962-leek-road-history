@@ -16132,4 +16132,22 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'HC Deb 19 Feb 1936 (Omnibus Fares, Stoke-on-Trent)',
     url: 'https://hansard.parliament.uk/Commons/1936-02-19/debates/1b81f84b-a9b0-406c-9079-a0b8fcfa9bb0/debate',
   },
+  hansard_1954_03_03_vol524_leek_road: {
+    id: 'hansard_1954_03_03_vol524_leek_road',
+    label:
+      'UK Parliament Hansard — HC Deb 3 March 1954, vol. 524, c93W (Leek Road, Stoke-on-Trent): Written answer reporting 314 casualties over 20 years from the lime kiln to Milton Cross Roads (10 fatal, 56 serious, 248 slight), with widening delayed 20 years by war and financial stringency (separate from the 22 July 1959 return)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 3 Mar 1954, vol. 524, c93W',
+    url: 'https://api.parliament.uk/historic-hansard/written_answers/1954/mar/03/leek-road-stoke-on-trent',
+  },
+  hansard_1953_07_31_vol518_mining_subsidence: {
+    id: 'hansard_1953_07_31_vol518_mining_subsidence',
+    label:
+      'UK Parliament Hansard — HC Deb 31 July 1953, vol. 518, cc1694–1714 (Mining Subsidence): City-level corridor context recording Ellis Smith’s "Stoke-under-Trent" warning, subsidence effects on the River Trent, sewers, and brooks, £36,000/yr Corporation sewer maintenance, £100/house concrete rafts, Mossfield seams, Eastern Valley sewer £4,000 repair, and Joynson-Hicks’s £1.2m NCB / £600k Government 1950 Act figures',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 Jul 1953, vol. 518, cc1694–1714',
+    url: 'https://api.parliament.uk/historic-hansard/commons/1953/jul/31/mining-subsidence',
+  },
 } as const satisfies Record<string, SourceRecord>;
