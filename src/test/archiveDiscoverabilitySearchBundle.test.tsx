@@ -222,7 +222,7 @@ describe('Enhance Archive Discoverability & Search — 6-Fix Regression Bundle',
 
     it('verifies gallery decades and source page bounds asynchronously', async () => {
       expect(await hasDeepLinkGalleryDecade('1960s')).toBe(true);
-      expect(await hasDeepLinkGalleryDecade('1750s')).toBe(false);
+      expect(await hasDeepLinkGalleryDecade('1650s')).toBe(false);
 
       const maxPage = await resolveDeepLinkSourcesMaxPage(25);
       expect(maxPage).toBeGreaterThanOrEqual(2);
