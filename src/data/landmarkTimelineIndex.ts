@@ -369,7 +369,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   "river-trent-bridge-railway": [
     {
       "id": "1813-turnpike-trust-bridge-directories",
-      "year": "1813–1875",
+      "year": "1813–1878",
       "title": "Turnpike Trust Accounts, 1830 Bucknall Bridge & White’s Directories"
     },
     {
@@ -561,7 +561,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   "finney-gardens": [
     {
       "id": "1845-tithe-apportionment-finney",
-      "year": "1845–1846",
+      "year": "1845–1849",
       "title": "Tithe Apportionment — Finney Fields & Bucknall Plots"
     },
     {
@@ -663,7 +663,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
     },
     {
       "id": "1956-bucknall-park-bentley-survey",
-      "year": "1956–1964",
+      "year": "1956–2011",
       "title": "Bucknall Park Opens, Station Closes & Bert Bentley Survey"
     }
   ],
@@ -837,8 +837,8 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   "carmountside-crematorium-cemetery": [
     {
       "id": "1930-carmountside-estates-school-crematorium",
-      "year": "1930–1973",
-      "title": "Carmountside Estates, Senior Council School & Crematorium (1930–1973)"
+      "year": "1930–2023",
+      "title": "Carmountside Estates, Senior Council School & Crematorium (1930–2023)"
     },
     {
       "id": "1954-1979-carmountside-methodist-registration",

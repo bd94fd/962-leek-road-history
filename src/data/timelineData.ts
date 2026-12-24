@@ -530,9 +530,14 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: 'Early Hanley–Bucknall–Leek Turnpike Acts (11 Geo. 3 & 32 Geo. 3)',
     detail:
-      'Parliamentary Archives Acts of 1771 (11 Geo. 3 c. 87, YHL/PO/PU/1/1771/11G3n135) and 1792 (32 Geo. 3 c. 157, YHL/PO/PU/1/1792/32G3n229) established and renewed turnpike powers over the Newcastle-under-Lyme, Hanley, Bucknall, and Leek road corridor seven decades before the 1840 Act.',
+      'Parliamentary Archives Acts of 1771 (11 Geo. III c. 87, YHL/PO/PU/1/1771/11G3n135) and 1792 (32 Geo. III c. 160, YHL/PO/PU/1/1792/32G3n229; traced from the 24 February 1792 First District petition through 15 June 1792 Royal Assent in House of Commons Journal Vol. 47) established and renewed turnpike powers over the Newcastle-under-Lyme, Hanley, Bucknall, and Leek road corridor seven decades before the 1840 Act.',
     landmarkId: 'a5009-a52-bucknall-junction',
-    sourceIds: ['yhl_po_pu_1771_11g3n135', 'yhl_po_pu_1792_32g3n229', 'vch_staffs_vol8_turnpike'],
+    sourceIds: [
+      'yhl_po_pu_1771_11g3n135',
+      'yhl_po_pu_1792_32g3n229',
+      'ia_hc_journal_1792_vol47_turnpike',
+      'vch_staffs_vol8_turnpike',
+    ],
   },
   {
     id: '1777-caldon-canal-corridor',
@@ -713,16 +718,19 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1813-turnpike-trust-bridge-directories',
-    year: '1813–1875',
+    year: '1813–1878',
     era: 'Georgian',
     title: 'Turnpike Trust Accounts, 1830 Bucknall Bridge & White’s Directories',
     detail:
-      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. 135), annual accounts of the Hanley & Bucknall Turnpike Trust survive for 1822–1875 (Staffs RO Q/RUt/3/31/1-51), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8). W. Kelly & Co.’s 1850 Post Office Directory (printed p. 320, predating White’s 1851 Directory by one year) lists Bucknall inns, beer retailers, wheelwright Abraham Leese, blacksmith John Moreton, and nearby Botslow and Eaves farmers, while William White’s 1834 and visually inspected 1851 Staffordshire Directory pages 236–237 (Past Track 21375) confirm 1841 population counts (Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214; total 1,608) alongside village trades, inns, and mills.',
+      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. cxxxv), annual accounts of the Hanley & Bucknall Turnpike Trust survive for 1822–1875 (Staffs RO Q/RUt/3/31/1-51), while statutory continuation under the Annual Turnpike Acts Continuance Acts (1862, 25 & 26 Vict. c. 72; 1877, 40 & 41 Vict. c. 64, Fourth Schedule entry 45) ended on 1 May 1878 (omitted from 41 & 42 Vict. c. 62, s. 8), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8). W. Kelly & Co.’s 1850 Post Office Directory (printed p. 320, predating White’s 1851 Directory by one year) lists Bucknall inns, beer retailers, wheelwright Abraham Leese, blacksmith John Moreton, and nearby Botslow and Eaves farmers, while William White’s 1834 and visually inspected 1851 Staffordshire Directory pages 236–237 (Past Track 21375) confirm 1841 population counts (Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214; total 1,608) alongside village trades, inns, and mills.',
     landmarkId: 'river-trent-bridge-railway',
     sourceIds: [
       'sro_qrut_3_31_1_51',
       'london_gazette_1862_turnpike',
       'london_gazette_1864_turnpike',
+      'ukpga_1862_25_26_vict_c72_turnpike_continuance',
+      'ukpga_1877_40_41_vict_c64_turnpike_continuance',
+      'ukpga_1878_41_42_vict_c62_turnpike_continuance',
       'vch_staffs_vol8_turnpike',
       'ia_whites_1834_staffs',
       'leicester_post_office_1850_staffs_p320',
@@ -1037,16 +1045,17 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1845-tithe-apportionment-finney',
-    year: '1845–1846',
+    year: '1845–1849',
     era: 'Victorian',
     title: 'Tithe Apportionment — Finney Fields & Bucknall Plots',
     detail:
-      'Tithe apportionment (29 May 1845) and map (1846; SRO / FoSSA digitisation in Past Track 42601, B/A/15/62, 42 × 66 in, noting an unresolved 1845 vs 1850 date discrepancy in the 2020 bridleway applicant statement in Staffs County Council’s 17 Jan 2025 CROW Panel pack) for Bucknall, Bagnall & Eaves (B/A/15/420, Past Track 21355; Past Track 21120’s listed 25 KB attachment did not return a readable plain transcript on inspection) and Hanley & Shelton (B/A/15/515). Distinct from B/A/15/420, the separate Abbey Hulton Tithe Map & Apportionment (Past Track 60/12905 / ResourceID 12855, Lichfield B/A/15; linked RTF transcript currently returns HTTP 404) covers Abbey Pool and Abbey Farm only, with surrounding areas tithe-free. Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, John Timmis occupying 24 plots in Bucknall, and Plot 823 (John James / Joseph Wilshaw, 16 perches). Verified Staffordshire Name Indexes (B/A/15/420) entries also record the Ridgway / Harrison Goodwin & Co leasehold group (Plots 1305–1321, including Plot 1310 "Mill Pool, Garden etc" and Plot 1318 "Engine, Yard, Road, Cottages, Buildings etc"), William Ridgway’s Plot 1248 ("Mill, Mill Pool & Plantation"), John Ridgway’s "Mill Holme" plots (1238–1239), and the Trent & Mersey Canal Company’s Stanley Reservoir (Plots 153 & 153a). Provenance caveats: plot positions on modern maps, engine power type on Plot 1318 (not confirmed as steam-powered, a paper mill, or a flint mill), identity of the indexed John & William Ridgway as specific master potters, and any direct linkage to the 1846–1862 Ridgway flint-mill deeds (D3272/1/9/12/1-40, D3272/1/15/2/3-5) remain unconfirmed until original map and deed plans are inspected; Stanley Reservoir and other pool/well tithe parcels must be kept distinct from Pool House Farm, John Smith’s 1820 waterworks, and the Ivy House Paper Mill reservoir.',
+      'Two separate township tithe series cover the corridor: (1) Bucknall, Bagnall & Eaves (apportionment 29 May 1845, B/A/15/420, Past Track 21355; 1845 map SRO B/A/15/62 / Past Track 42601, 42 × 66 in, noting an unresolved 1845 vs 1850 date discrepancy in the 2020 bridleway applicant statement in Staffs County Council’s 17 Jan 2025 CROW Panel pack; Past Track 21120’s listed 25 KB attachment did not return a readable plain transcript on inspection); and (2) Hanley & Shelton (1849 map SRO B/A/15/148 / Past Track 42594, partial coverage of titheable parcels only; linked Tithe Awards Index B/A/15/515). Distinct from both, the Abbey Hulton Tithe Map & Apportionment (Past Track 60/12905 / ResourceID 12855, Lichfield B/A/15; linked RTF transcript returns HTTP 404) covers Abbey Pool and Abbey Farm only, with surrounding areas tithe-free. Verified Finney entries record 7 Richard Mountford Baddeley plots (228, 230, 232, 243, 246, 250, 251, including "Sandy Finney" and "Big Finney", with John Leese occupying plots 250–251), alongside John Timmis occupying 24 plots in Bucknall and Plot 823 (John James / Joseph Wilshaw, 16 perches); Baddeley-vs-Cartlidge ownership boundaries and modern map alignment remain unmapped until the tithe maps are georeferenced. Verified Staffordshire Name Indexes (B/A/15/420) entries also record the Ridgway / Harrison Goodwin & Co leasehold group (Plots 1305–1321, including Plot 1310 "Mill Pool, Garden etc" and Plot 1318 "Engine, Yard, Road, Cottages, Buildings etc"), William Ridgway’s Plot 1248 ("Mill, Mill Pool & Plantation"), John Ridgway’s "Mill Holme" plots (1238–1239), and the Trent & Mersey Canal Company’s Stanley Reservoir (Plots 153 & 153a). Provenance caveats: plot positions on modern maps, engine power type on Plot 1318 (not confirmed as steam-powered, a paper mill, or a flint mill), identity of the indexed John & William Ridgway as specific master potters, and any direct linkage to the 1846–1862 Ridgway flint-mill deeds (D3272/1/9/12/1-40, D3272/1/15/2/3-5) remain unconfirmed until original map and deed plans are inspected; Stanley Reservoir and other pool/well tithe parcels must be kept distinct from Pool House Farm, John Smith’s 1820 waterworks, and the Ivy House Paper Mill reservoir.',
     landmarkId: 'finney-gardens',
     sourceIds: [
       'tna_tithe_1845',
       'pasttrack_21355_tithe_1845',
       'pasttrack_42601_tithe_map_1845',
+      'pasttrack_42594_hanley_shelton_tithe_map_1849',
       'pasttrack_12855_abbey_hulton_tithe',
       'staffs_name_index_tithe_1845_ridgway_1305_1321',
       'staffs_name_index_tithe_1845_ridgway_1248',
@@ -2351,11 +2360,11 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1930-carmountside-estates-school-crematorium',
-    year: '1930–1973',
+    year: '1930–2023',
     era: 'Interwar & WWII',
-    title: 'Carmountside Estates, Senior Council School & Crematorium (1930–1973)',
+    title: 'Carmountside Estates, Senior Council School & Crematorium (1930–2023)',
     detail:
-      'Attested as a farming locality in 1861 (TNA MH 12/11200/343) and marked by OS triangulation station SJ/95/T54 (TNA OS 69/10481, 1935–2008), Carmountside’s municipal transformation is recorded in Ministry of Health housing files (1930–1931, TNA HLG 49/423), Carmountside Senior Council School files and the 9 December 1937 Hansard Coal Bill debate citing £6,500 in coal-subsidence costs (TNA ED 21/61015, ED 77/190), Home Office / Ministry of Health cemetery & crematorium files (TNA HO 45/21602, HO 45/18583, HLG 45/1283), the 1973 Lichfield Consistory Court faculty (Staffs RO B/C/12/13/57), Parks & Gardens UK (29.7-hectare municipal site), and the CWGC Crematorium Screen Wall (WMO 255614 / IWM 38416).',
+      'Attested as a farming locality in 1861 (TNA MH 12/11200/343) and marked by OS triangulation station SJ/95/T54 (TNA OS 69/10481, 1935–2008), Carmountside’s municipal transformation is recorded in Ministry of Health housing files (1930–1931, TNA HLG 49/423), Carmountside Senior Council School files and the 9 December 1937 Hansard Coal Bill debate citing £6,500 in coal-subsidence costs (TNA ED 21/61015, ED 77/190), Home Office / Ministry of Health cemetery & crematorium files (TNA HO 45/21602, HO 45/18583, HLG 45/1283), the 1973 Lichfield Consistory Court faculty (Staffs RO B/C/12/13/57), Parks & Gardens UK (29.7-hectare municipal site), and the CWGC Crematorium Screen Wall (WMO 255614 / IWM 38416). On 16 October 2023, BBC News reported a Stoke-on-Trent City Council cabinet recommendation for an £850,000 expansion of Carmountside Cemetery on Leek Road adding 1,489 burial plots.',
     landmarkId: 'carmountside-crematorium-cemetery',
     sourceIds: [
       'tna_mh12_11200_343_carmountside',
@@ -2370,6 +2379,7 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ho45_21602',
       'tna_ho45_18583',
       'tna_hlg45_1283',
+      'bbc_stoke_carmountside_cemetery_2023',
     ],
   },
   {
@@ -3043,11 +3053,11 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1956-bucknall-park-bentley-survey',
-    year: '1956–1964',
+    year: '1956–2011',
     era: 'Post-War',
     title: 'Bucknall Park Opens, Station Closes & Bert Bentley Survey',
     detail:
-      'Bucknall Park opened 1956 (17 acres). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (goods/mineral traffic continued on the line after passenger closure). Bert Bentley photographed Trent Terrace front and rear in 1963–64, alongside nearby Bucknall streets including Ruxley Road in October 1964 (SD1480/194-04, Past Track 38933, looking west along Ruxley Road), whose Staffordshire Past Track catalogue note records: "Ruxley Road was originally known as High Street until the 1950s renaming." (secondary archive catalogue caption rather than the formal council street-renaming order, which remains to be located).',
+      'Bucknall Park opened 1956 (17 acres); later, council-run Bucknall City Farm closed in March 2011 under Stoke-on-Trent City Council’s £35.6m savings programme, donating equipment to Sherrats Wood Farm (Middleton Green, Leigh) with Councillor Janine Bridges outlining plans to incorporate the site into Bucknall Park (BBC News, 30 October 2011). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (goods/mineral traffic continued on the line after passenger closure). Bert Bentley photographed Trent Terrace front and rear in 1963–64, alongside nearby Bucknall streets including Ruxley Road in October 1964 (SD1480/194-04, Past Track 38933, looking west along Ruxley Road), whose Staffordshire Past Track catalogue note records: "Ruxley Road was originally known as High Street until the 1950s renaming." (secondary archive catalogue caption rather than the formal council street-renaming order, which remains to be located).',
     landmarkId: 'bucknall-northwood-station',
     sourceIds: [
       'pasttrack_38889_38886',
@@ -3055,6 +3065,7 @@ export const TIMELINE: TimelineEvent[] = [
       'pasttrack_38374',
       'pasttrack_38933',
       'commons_brooksbank_1962',
+      'bbc_bucknall_city_farm_2011',
     ],
   },
   {

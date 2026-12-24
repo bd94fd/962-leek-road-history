@@ -6118,10 +6118,10 @@ export const CORE_SOURCES = {
   ia_life_of_thomas_cooper_1872_crown_bank: {
     id: 'ia_life_of_thomas_cooper_1872_crown_bank',
     label:
-      "The Life of Thomas Cooper: Written by Himself (1872), Ch. XVIII, pp. 186–196 — Eyewitness account of 14–15 Aug 1842 Crown Bank Hanley meeting & burning of Lord Granville's agent's house",
+      "The Life of Thomas Cooper: Written by Himself (1872), Ch. XVIII–XIX, pp. 186–202 — Eyewitness account of quiet Saturday 13 Aug, 14–15 Aug 1842 Crown Bank Hanley meetings, burning of Lord Granville's agent's house, and midnight flight via Upper Hanley toward Chell & Burslem detention",
     repository: 'Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'Life of Thomas Cooper (1872), Ch. XVIII, pp. 186-196',
+    archiveRef: 'Life of Thomas Cooper (1872), Ch. XVIII–XIX, pp. 186-202',
     url: 'https://archive.org/details/lifethomascoope02coopgoog',
   },
   sca_sd4842_1_61_pottery_silicosis_registers: {
@@ -9244,5 +9244,131 @@ export const CORE_SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Keele UGSD 65 (TNA Discovery 0987a0a1-6105-4a24-9330-b79d62a6ab08, 1750–1834)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/0987a0a1-6105-4a24-9330-b79d62a6ab08',
+  },
+  ukpga_1862_25_26_vict_c72_turnpike_continuance: {
+    id: 'ukpga_1862_25_26_vict_c72_turnpike_continuance',
+    label:
+      'Annual Turnpike Acts Continuance Act 1862 (25 & 26 Vict. c. 72, p. 723) — Confirms 1771, 1792 & 1813 Hanley & Bucknall turnpike statutory sequence',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '25 & 26 Vict. c. 72 (1862), p. 723',
+    url: 'https://www.legislation.gov.uk/ukpga/Vict/25-26/72/enacted',
+  },
+  ukpga_1877_40_41_vict_c64_turnpike_continuance: {
+    id: 'ukpga_1877_40_41_vict_c64_turnpike_continuance',
+    label:
+      'Annual Turnpike Acts Continuance Act 1877 (40 & 41 Vict. c. 64, Fourth Schedule entry 45, p. 328) — Continues 53 Geo. III c. cxxxv (1813 Hanley & Bucknall Turnpike Act) until 1 May 1878, and no longer',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '40 & 41 Vict. c. 64 (1877), Fourth Schedule entry 45, p. 328',
+    url: 'https://www.legislation.gov.uk/ukpga/Vict/40-41/64/pdfs/ukpga_18770064_en.pdf',
+  },
+  ukpga_1878_41_42_vict_c62_turnpike_continuance: {
+    id: 'ukpga_1878_41_42_vict_c62_turnpike_continuance',
+    label:
+      'Annual Turnpike Acts Continuance Act 1878 (41 & 42 Vict. c. 62, s. 8) — Omits Hanley & Bucknall Turnpike Trust following its 1 May 1878 statutory expiry',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '41 & 42 Vict. c. 62 (1878), s. 8',
+    url: 'https://www.legislation.gov.uk/ukpga/Vict/41-42/62/enacted',
+  },
+  ia_hc_journal_1792_vol47_turnpike: {
+    id: 'ia_hc_journal_1792_vol47_turnpike',
+    label:
+      'Journals of the House of Commons, Vol. 47 (1792), pp. 427, 793, 798, 807, 1025, 1029–1030, 1088 & 1090 — 24 Feb 1792 First District petition through 15 June 1792 Royal Assent for 32 Geo. III c. 160',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'HC Journal Vol. 47 (1792), pp. 427, 793, 798, 807, 1025, 1029–1030, 1088, 1090',
+    url: 'https://archive.org/details/sim_great-britain-house-of-commons-journal_january-31-november-15-1792_47',
+  },
+  sro_d3272_ridgway_bankruptcy_1846_1849: {
+    id: 'sro_d3272_ridgway_bankruptcy_1846_1849',
+    label:
+      'Staffordshire Record Office D3272 — Bankruptcy of William Ridgway of Hanley (1846–1849, TNA Discovery catalogue lead)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272 (TNA Discovery f9d88959-ec04-4171-b5b7-5eb135649c6f, 1846–1849)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f9d88959-ec04-4171-b5b7-5eb135649c6f',
+  },
+  sro_d3272_ridgway_title_deeds: {
+    id: 'sro_d3272_ridgway_title_deeds',
+    label:
+      'Staffordshire Record Office D3272 — Title deeds of William Ridgway (TNA Discovery catalogue lead)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272 (TNA Discovery 1eda4865-496e-442b-8f19-444c7f034272)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1eda4865-496e-442b-8f19-444c7f034272',
+  },
+  bbc_stoke_carmountside_cemetery_2023: {
+    id: 'bbc_stoke_carmountside_cemetery_2023',
+    label:
+      'BBC News Stoke & Staffordshire (16 October 2023) — Cabinet recommendation for £850,000 Carmountside Cemetery expansion adding 1,489 burial plots on Leek Road',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News uk-england-stoke-staffordshire-67122005 (16 Oct 2023)',
+    url: 'https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005',
+  },
+  bbc_bucknall_city_farm_2011: {
+    id: 'bbc_bucknall_city_farm_2011',
+    label:
+      'BBC News Stoke & Staffordshire (30 October 2011) — Bucknall City Farm March 2011 closure, £35.6m council savings, equipment donation to Sherrats Wood Farm (Leigh) & incorporation into Bucknall Park',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News uk-england-stoke-staffordshire-15511950 (30 Oct 2011)',
+    url: 'https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-15511950',
+  },
+  vch_staffs_vol8_burslem: {
+    id: 'vch_staffs_vol8_burslem',
+    label:
+      'VCH Staffordshire Vol. 8 pp. 105–121 (Burslem — High Lane 1770 turnpike, William Adams 1769 purchase & Cobridge Hall c.1780)',
+    repository: 'British History Online',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffs Vol. 8 pp. 105–121',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp105-121',
+  },
+  ward_1843_norton_st_bartholomew: {
+    id: 'ward_1843_norton_st_bartholomew',
+    label:
+      'John Ward, The Borough of Stoke-upon-Trent (1843), pp. 533–534 — Norton-in-the-Moors Domesday entry, 1738 parish church rebuild, 1807 Rectory Act separation & 1831 £457 rectory tithe return under Rev. G. B. Wildig',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Ward (1843), pp. 533–534 (IA boroughstokeupo01wardgoog)',
+    url: 'https://archive.org/details/boroughstokeupo01wardgoog/page/533/mode/2up',
+  },
+  blb_nhle_1195835_st_bartholomew_norton: {
+    id: 'blb_nhle_1195835_st_bartholomew_norton',
+    label:
+      'British Listed Buildings (NHLE 1195835 mirror) — Church of St Bartholomew, Norton-in-the-Moors (1738 rebuild by Richard Trubshaw; 1914 chancel/south chapel & 1916 north chapel by J. H. Beckett)',
+    repository: 'British Listed Buildings (Historic England NHLE mirror)',
+    sourceTier: 'secondary',
+    archiveRef: 'NHLE 1195835 / BLB 101195835',
+    url: 'https://britishlistedbuildings.co.uk/101195835-church-of-st-bartholomew-baddeley-milton-and-norton-ward',
+  },
+  bbc_hanley_park_lottery_grant_2015: {
+    id: 'bbc_hanley_park_lottery_grant_2015',
+    label:
+      'BBC News (29 June 2015) — Confirmed £4,579,300 Heritage Lottery & Big Lottery Fund grant for Hanley Park restoration (18-month works scheduled spring 2016)',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News uk-england-33290437 (29 Jun 2015)',
+    url: 'https://www.bbc.co.uk/news/uk-england-33290437',
+  },
+  bbc_carmountside_crematorium_2025: {
+    id: 'bbc_carmountside_crematorium_2025',
+    label:
+      'BBC News West Midlands (28 November 2025) — Official opening of Paw Print Remembrance Garden at Carmountside Crematorium on 27 November 2025',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News cz68lzyzx80o (28 Nov 2025)',
+    url: 'https://www.bbc.co.uk/news/articles/cz68lzyzx80o',
+  },
+  bbc_abbey_hulton_united_fa_cup_2025: {
+    id: 'bbc_abbey_hulton_united_fa_cup_2025',
+    label:
+      'BBC News West Midlands (29 August 2025) — Abbey Hulton United FC historic FA Cup first qualifying round run (founded 1947; Birches Head Road stadium)',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News ceqy8wvyrzdo (29 Aug 2025)',
+    url: 'https://www.bbc.co.uk/news/articles/ceqy8wvyrzdo',
   },
 } as const satisfies Record<string, SourceRecord>;

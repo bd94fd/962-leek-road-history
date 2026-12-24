@@ -1873,14 +1873,19 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Reprints the 1978 Cherry Eye article documenting Johnson Brothers narrowboats Milton Maid (1965), Milton Queen (2 July 1973), and Milton Princess (October 1978, Bedford Street locks) carrying tableware 4 miles along the Caldon Canal from Hanley to Milton."
+        "Reprints the 1978 Cherry Eye article documenting Johnson Brothers narrowboats Milton Maid (launch year varies as 1965 vs 1966 across secondary accounts), Milton Queen (2 July 1973), and Milton Princess (October 1978 maiden voyage through Bedford Street locks) carrying tableware 4 miles along the Caldon Canal from Hanley to Milton.",
+        "Names David E. D. Johnson and M. E. Braine in connection with the October 1978 Milton Princess maiden-voyage report."
       ],
       "dates": [
         "1965",
+        "1966",
         "1973",
-        "1978"
+        "1978-10"
       ],
-      "personalNames": [],
+      "personalNames": [
+        "David E. D. Johnson",
+        "M. E. Braine"
+      ],
       "placeNames": [
         "Caldon Canal",
         "Hanley",
@@ -1904,7 +1909,7 @@
           "notes": "Royal Warrant listings for Johnson Brothers (Hanley) Ltd."
         }
       ],
-      "notes": "Qualified & kept quarantined (Track B): Johnson Brothers / Wedgwood freehold (Gazette 45662) and Caldon Canal commercial decline (Hansard HL Deb 25 Jul 1983) are verified, but specific 1965–1978 CUCT cargo boat tonnage anecdotes for Milton Maid, Milton Queen, and Milton Princess remain unconfirmed pending primary carrying ledgers."
+      "notes": "Qualified & kept quarantined (Track B & Notion Sync #62): enriched with October 1978 Milton Princess maiden-voyage details and named personnel (David E. D. Johnson, M. E. Braine), plus 1965-vs-1966 Milton Maid launch-year caveat. Johnson Brothers / Wedgwood freehold (Gazette 45662) and Caldon Canal commercial decline (Hansard HL Deb 25 Jul 1983) are verified, but specific 1965–1978 CUCT cargo boat tonnage anecdotes remain unconfirmed pending primary carrying ledgers."
     },
     {
       "id": "lead_phs_abbey_hulton",
@@ -2564,7 +2569,7 @@
           "reference": "North Staffordshire Railway Acts & engineering notes"
         }
       ],
-      "notes": "Quarantined industrial heritage entry."
+      "notes": "Quarantined industrial heritage entry. Notion Sync #66 NSR date-conflict caveats: secondary summaries conflict on incorporation (1845 vs 1846), initial line opening (3 April vs 17 April 1848), and LMS grouping effective date (1 January vs 1 July 1923); verify against primary Acts and TNA RAIL 532 before promotion."
     },
     {
       "id": "lead_graces_guide_caldon_canal",
@@ -3155,14 +3160,14 @@
       "sourceTitle": "BBC News Stoke & Staffordshire — Carmountside Cemetery Expansion on Leek Road (2023)",
       "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "in_review",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Reports Stoke-on-Trent City Council £850,000 expansion of Carmountside Cemetery on Leek Road adding 1,489 burial plots (16 October 2023)."
+        "Reports Stoke-on-Trent City Council cabinet recommendation (16 October 2023) for an £850,000 expansion of Carmountside Cemetery on Leek Road adding 1,489 burial plots."
       ],
       "dates": [
-        "2023"
+        "2023-10-16"
       ],
       "personalNames": [],
       "placeNames": [
@@ -3181,7 +3186,7 @@
           "reference": "uk-england-stoke-staffordshire-67122005 (16 October 2023)"
         }
       ],
-      "notes": "Quarantined regional news article."
+      "notes": "Notion Sync #62: promoted to rec-bbc-carmountside-cemetery-2023 (WEB_SECONDARY) and bbc_stoke_carmountside_cemetery_2023; framed explicitly as a 16 October 2023 cabinet recommendation reported by BBC News."
     },
     {
       "id": "lead_fred_hughes_hulton_abbey_excavations",
@@ -3733,12 +3738,12 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         },
         {
-          "repository": "Historic England (NHLE)",
-          "reference": "Historic England National Heritage List Entry 1195835 (listed 2 October 1951)",
-          "notes": "NHLE 1195835 is verified in primary record w63_norton_st_bartholomew_primary; the remaining 1180, 1609, 1737, and 1915 parish narrative dates remain unverified."
+          "repository": "Historic England (NHLE) & John Ward (1843)",
+          "reference": "NHLE 1195835 (BLB 101195835) & Ward (1843) pp. 533–534",
+          "notes": "Corroborated in w63_norton_st_bartholomew_primary: rebuild was 1738 by Richard Trubshaw (not 1737), chancel/south chapel 1914 and north chapel 1916 by J. H. Beckett (not 1915), and £457 was the 1831 tithe return under Rev. G. B. Wildig rather than an immediate 1807 stipend jump; 1180 and 1609 remain unverified."
         }
       ],
-      "notes": "NHLE 1195835 is verified in archivalRecords.json (w63_norton_st_bartholomew_primary); lead remains quarantined (verificationStatus: unverified, promotedRecordId: null) because the 1180, 1609, 1737, and 1915 narrative dates still require primary archive verification."
+      "notes": "NHLE 1195835 and Ward (1843, pp. 533–534) are verified in archivalRecords.json (w63_norton_st_bartholomew_primary); lead remains quarantined (verificationStatus: unverified, promotedRecordId: null) because primary sources refute 1737 (1738 by Richard Trubshaw), 1915 (1914 and 1916 by J. H. Beckett), and the 1807 stipend jump (1831 £457 tithe return), while 1180 and 1609 remain unverified."
     },
     {
       "id": "lead_acny_shelton_st_mark",
@@ -5739,21 +5744,24 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Investigates the historic footpath and monastic route linking Hulton Abbey, Birches Head Road, Sneyd Green (Northam Road to Buxton Street), and Cobridge Grange, drawing on 1850s Ordnance Survey maps.",
-        "Records oral history from Sneyd Green residents Alma and Kenneth Stonior regarding open fields (King George VI playing fields), Hanley Deep Colliery waste tips, and the Brocklehurst family who ran the local inn and owned the large farm on Birches Head Road."
+        "Investigates the historic footpath between Hulton Abbey, Birches Head Road, Sneyd Green (Northam Road to Buxton Street), and Cobridge Grange; monastic origin remains unproven (citing Steve Birks and Paul Pearce's 2005 definitive map reference alongside 1850s OS mapping).",
+        "Records oral history from Sneyd Green residents Alma and Kenneth Stonior regarding open fields / 1900–1920 recreation ground (King George VI playing fields), Hanley Deep Colliery waste tips, and secondary 1905 Parkers inn attribution / Brocklehurst family tenancy on Birches Head Road."
       ],
       "dates": [
-        "1440",
         "1775",
         "1850s",
         "1880",
         "1898",
+        "1900–1920",
+        "1905",
         "1938",
+        "2005",
         "2008-09-02"
       ],
       "personalNames": [
         "Fred Hughes",
         "Steve Birks",
+        "Paul Pearce",
         "Alma Stonior",
         "Kenneth Stonior",
         "Brocklehurst"
@@ -5774,13 +5782,13 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Ordnance Survey",
-          "reference": "1850s Ordnance Survey maps of Sneyd Green / Birches Head",
-          "notes": "Secondary local-history feature citing 1850s OS mapping and resident interviews; verify Brocklehurst tenancy against census and licensing records."
+          "repository": "Ordnance Survey / Staffordshire Definitive Map",
+          "reference": "1850s Ordnance Survey maps of Sneyd Green / Birches Head; Paul Pearce 2005 definitive map note",
+          "notes": "Secondary local-history feature; verify Brocklehurst tenancy, 1900–1920 recreation ground, and secondary 1905 Parkers inn attribution against primary licensing and map records."
         }
       ],
       "promotedRecordId": null,
-      "notes": "Fills the gap between already-indexed Fred Hughes Lost Roads 17 (Hulton Abbey) and 19 (Rushton Grange)."
+      "notes": "Notion Sync #60 correction: removed spurious \"1440\" date (not a year — article text refers to \"some 1440 similar lanes\"). Monastic origin of the footpath remains unproven; Steve Birks, Paul Pearce (2005 definitive map), 1900–1920 recreation ground, and secondary 1905 Parkers inn attribution stay quarantined."
     },
     {
       "id": "lead_tp_lost_roads_11_ford_hayes_bourne",
@@ -5928,13 +5936,13 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Stoke-on-Trent Archaeology / c.1902 Mining Map",
-          "reference": "July 2000 Berryhill Fields manor excavation; c.1902 Berryhill collieries map",
-          "notes": "Corroborate medieval manor findings against Stoke-on-Trent Historic Environment Record (HER) and 1841 colliery ownership against Staffordshire RO / BGS mine plans."
+          "repository": "VCH Staffordshire Vol. 8 (Botteslow & Fenton) / Stoke-on-Trent Archaeology",
+          "reference": "VCH Staffs Vol. 8 pp. 205–224 & 246–247; July 2000 Berryhill Fields manor excavation; c.1902 Berryhill collieries map",
+          "notes": "VCH Vol. 8 confirms W. T. Copeland operated Berry Hill Colliery by 1841 and Godfrey Clarke leased Berry Hill coal mines to Jeremiah Smith in 1748 (refuting the 1628 vs 1748 conflation with Robert Bagnall's 1628 Fenton Park purchase). 1998 dovecote, July 2000 hall dig, 1790 map, and 1872 explosion remain unverified."
         }
       ],
       "promotedRecordId": null,
-      "notes": "Rich corridor article linking Berry Hill, Botteslow, Bucknall, and Eastwood mining and manorial history."
+      "notes": "Quarantined with factual-error caveats: article conflates Robert Bagnall's 1628 Fenton Park land purchase with Jeremiah Smith's 1748 Berry Hill coal-mine lease (verified in VCH Vol. 8 Botteslow pp. 246–247 and Fenton pp. 205–224 and promoted to cat-berry-hill-colliery-brickworks-1803-1977 & w86_fenton_botteslow_tithes_vch). 1998 dovecote, July 2000 hall dig, 1790 map, and 1872 explosion remain unverified."
     },
     {
       "id": "lead_tp_city_limits_017_sneyd_green",
@@ -5946,7 +5954,7 @@
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "Traces Sneyd Green crossroads to medieval routes used by the Cistercian monks of Hulton Abbey travelling between Abbey Hulton, Chell, and Cobridge Grange.",
-        "Notes High Lane originally stretched from Chell to Sneyd Green and tracks the district's development from monastic era (1223–1536) through 1960s residential growth."
+        "Notes High Lane originally stretched from Chell to Sneyd Green and tracks the district's development from monastic era (1223–1536, erroneous Dissolution date corrected to 1538 by VCH Hulton) through 1960s residential growth."
       ],
       "dates": [
         "1223",
@@ -5977,9 +5985,15 @@
         "Abbey Hulton",
         "Milton"
       ],
-      "citedPrimaryReferences": [],
+      "citedPrimaryReferences": [
+        {
+          "repository": "VCH Staffordshire Vol. 8 (Hulton & Burslem)",
+          "reference": "VCH Staffs Vol. 8 pp. 247–252 (Hulton) & pp. 105–121 (Burslem)",
+          "notes": "Confirms 1223 founding and 1538 Dissolution of Hulton Abbey (refuting 1536), 1770 High Lane turnpike, 1769 William Adams purchase, and c.1780 Cobridge Hall; treats Holden Lane / Sneyd Street Rushton Grange monastic trackway only as a scholarly hypothesis."
+        }
+      ],
       "promotedRecordId": null,
-      "notes": "Companion Fred Hughes City Limits feature covering the Sneyd Green / Abbey Hulton / Milton boundary."
+      "notes": "Quarantined with factual-error caveats: 1536 Dissolution date is an error corrected to 1538 by VCH Hulton (pp. 247–252); Rushton Grange monastic trackway is only a hedged scholarly hypothesis; verified VCH facts promoted to w63_sneyd_green_parish_school_primary while unverified local lore stays quarantined."
     },
     {
       "id": "lead_tp_city_limits_007_bentilee_bucknall",
@@ -5990,8 +6004,8 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Discusses the etymology of Bucknall (Bucen-knoll, a prominence with beech trees), Bertram de Verdon as Lord of Ubberley and founder of Croxden Abbey under Henry II, and Thomas Bucknall as principal landowner in the reign of Elizabeth I.",
-        "Records the Ridgeway family's Industrial Revolution coalmining across the Bentilee/Ubberley area, Bucknall Old Road / Back Gate Street slum clearances, and Stoke-on-Trent City Council's 1950s acquisition of Bentilee Farm and Ubberley Farm to build 2,586 council houses (population over 7,000), noting 10,800 properties still deemed unfit in 1956."
+        "Discusses popular etymology of Bucknall (\"Bucen-knoll\", unestablished), Bertram de Verdon as \"Lord of Ubberley\" / \"Ubberley Hall\" (absent from VCH Croxden Vol. 3 pp. 226–230), and unsourced Thomas Bucknall / Ridgeway landholding and mining claims.",
+        "Records 1950s Bentilee \"Sunshine Houses\" oral-history context, Bucknall Old Road / Back Gate Street slum clearances, and Stoke-on-Trent City Council's 1950s acquisition of Bentilee Farm and Ubberley Farm to build 2,586 council houses (population over 7,000), noting 10,800 properties still deemed unfit in 1956."
       ],
       "dates": [
         "1807",
@@ -6023,9 +6037,15 @@
       "localityTags": [
         "Bucknall"
       ],
-      "citedPrimaryReferences": [],
+      "citedPrimaryReferences": [
+        {
+          "repository": "VCH Staffordshire Vol. 3 (Croxden Abbey)",
+          "reference": "VCH Staffs Vol. 3 pp. 226–230",
+          "notes": "Negative check: \"Lord of Ubberley\" and \"Ubberley Hall\" are absent from VCH Croxden Vol. 3 pp. 226–230."
+        }
+      ],
       "promotedRecordId": null,
-      "notes": "Provides direct Bucknall toponymy, medieval de Verdon / Thomas Bucknall landholding notes, and post-war slum-clearance context adjacent to Bucknall."
+      "notes": "Notion Sync #63 quarantine caveats: keep quarantined against unestablished claims (popular \"Bucen-knoll\" etymology, \"Lord of Ubberley\" / \"Ubberley Hall\" absent from VCH Croxden Vol. 3 pp. 226–230, and unsourced Thomas Bucknall / Ridgeway claims); preserve only verified 1950s Bentilee \"Sunshine Houses\" oral-history context."
     },
     {
       "id": "lead_tp_city_limits_006_hanley_deep_lane",
@@ -6036,7 +6056,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Recounts Chartist leader Thomas Cooper's 13 August 1842 address to striking coalminers on the fields now occupied by Hanley Forest Park, preceding the Burslem Chartist Riots two days later.",
+        "Recounts Chartist leader Thomas Cooper's alleged 13 August 1842 address to striking coalminers on the fields now occupied by Hanley Forest Park (date and venue refuted by Cooper 1872 pp. 186–202, which records quiet Saturday 13 August, Crown Bank meetings on 14–15 August, and midnight flight via Upper Hanley toward Chell).",
         "Documents Hanley Deep Pit on Town Road (with photographs of the pithead gear and reclaimed spoil heaps) and the converging historic boundaries of Sneyd Green, Birches Head, Northwood, Abbey Hulton, and Hanley."
       ],
       "dates": [
@@ -6066,9 +6086,15 @@
         "Bucknall",
         "Abbey Hulton"
       ],
-      "citedPrimaryReferences": [],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Internet Archive / VCH Staffordshire Vol. 8",
+          "reference": "The Life of Thomas Cooper (1872), Ch. XVIII–XIX, pp. 186–202; VCH Staffs Vol. 8 Hanley pp. 157–173",
+          "notes": "Refutes 13 August 1842 date and Hanley Forest Park venue in favour of 14–15 August 1842 at Crown Bank and midnight flight via Upper Hanley toward Chell; VCH Hanley confirms Far Green Deep Pit open by 1854 and deepest in North Staffordshire in 1869."
+        }
+      ],
       "promotedRecordId": null,
-      "notes": "Connects Hanley Deep Pit and the 1842 Chartist rally to the Birches Head / Northwood / Sneyd Green boundary."
+      "notes": "Quarantined with factual-error caveats: 13 August 1842 date and Hanley Forest Park venue are refuted by Cooper (1872, pp. 186–202) in favour of 14–15 August 1842 at Crown Bank and flight via Upper Hanley toward Chell; verified facts promoted to rec-hanley-deep-pit-and-shelton-colliery and w69_track_a_ia_state_trials_cooper_1842."
     },
     {
       "id": "lead_tp_potworks_087_johnson_bros_imperial",
@@ -6135,10 +6161,11 @@
       "sourceTitle": "BBC News Stoke & Staffordshire — Stoke-on-Trent's Bucknall City Farm donates equipment (30 October 2011)",
       "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-15511950",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "in_review",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Reports the closure of council-run City Farm in Bucknall in March 2011 (which had cost £175,000 a year to run) as part of Stoke-on-Trent City Council's £35.6m 2011–12 savings, and the donation of its stored farming equipment to Sherrats Wood Farm in Leigh."
+        "Reports the March 2011 closure of council-run Bucknall City Farm as part of Stoke-on-Trent City Council's £35.6m 2011–12 savings programme, and the donation of its stored farming equipment to Sherrats Wood Farm, Middleton Green, Leigh.",
+        "Quotes Councillor Janine Bridges on incorporating the former farm site into Bucknall Park (article prints typographical running-cost figure \"£175,00-a-year\")."
       ],
       "dates": [
         "2011-03",
@@ -6149,15 +6176,25 @@
       ],
       "placeNames": [
         "Bucknall",
-        "City Farm",
+        "Bucknall City Farm",
+        "Bucknall Park",
+        "Sherrats Wood Farm",
+        "Middleton Green",
+        "Leigh",
         "Stoke-on-Trent"
       ],
       "localityTags": [
         "Bucknall"
       ],
-      "citedPrimaryReferences": [],
+      "citedPrimaryReferences": [
+        {
+          "repository": "BBC News Stoke & Staffordshire",
+          "reference": "uk-england-stoke-staffordshire-15511950 (30 October 2011)",
+          "notes": "Notes printed typo \"£175,00-a-year\" in BBC article; no map pin added."
+        }
+      ],
       "promotedRecordId": null,
-      "notes": "Regional BBC News record of the 2011 closure of Bucknall City Farm."
+      "notes": "Notion Sync #63: promoted to rec-bbc-bucknall-city-farm-2011 (WEB_SECONDARY) and bbc_bucknall_city_farm_2011; notes printed typo \"£175,00-a-year\", Cllr Janine Bridges quote on incorporating into Bucknall Park, and no map pin."
     },
     {
       "id": "lead_bbc_botteslow_street_factory_fire_2011",
@@ -6165,10 +6202,11 @@
       "sourceTitle": "BBC News Stoke & Staffordshire — Major fire at former bathroom factory Botteslow Street (28 July 2011)",
       "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-14334565",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "in_review",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Reports a major fire on 28 July 2011 involving over 40 Staffordshire Fire Service firefighters at a disused three-storey former bathroom factory on Botteslow Street in Hanley, drawing water from the nearby canal."
+        "Reports a major fire on 28 July 2011 (shortly before 18:00 BST) at a disused three-storey former bathroom factory on Botteslow Street in Hanley, with conflicting firefighter counts in the BBC report (\"Up to 40\" vs \"More then 40\").",
+        "BBC article erroneously states water was drawn from the Trent and Mersey Canal rather than the adjacent Caldon Canal."
       ],
       "dates": [
         "2011-07-28"
@@ -6178,6 +6216,7 @@
         "Botteslow Street",
         "Botteslow",
         "Hanley",
+        "Caldon Canal",
         "Stoke-on-Trent"
       ],
       "localityTags": [
@@ -6186,24 +6225,26 @@
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Regional BBC News report documenting the 2011 fire at the disused Botteslow Street sanitaryware/bathroom works."
+      "notes": "Quarantined (in_review): HTTP 200 verified 2026-12-23, but BBC article misnames the adjacent Caldon Canal as the Trent and Mersey Canal and uses inconsistent \"Up to 40\" vs \"More then 40\" firefighter wording; keep unpromoted pending Staffordshire Fire & Rescue incident log."
     },
     {
       "id": "lead_bbc_hanley_park_lottery_grant_2015",
       "sourceCategory": "regional_article",
-      "sourceTitle": "BBC News — English parks set to benefit from £24m grants (£4.5m for Hanley Park, 29 June 2015)",
+      "sourceTitle": "BBC News — English parks set to benefit from £24m grants (£4,579,300 confirmed for Hanley Park, 29 June 2015)",
       "sourceUrl": "https://www.bbc.co.uk/news/uk-england-33290437",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Reports a £4.5m Heritage Lottery and Big Lottery Fund grant awarded in June 2015 to Stoke-on-Trent City Council to restore Hanley Park's 19th-century pavilion, boathouse, canal bridges, lake, and fountains across the 60-acre Victorian park built for local miners, with works scheduled to begin in spring 2016."
+        "Reports an exact £4,579,300 confirmed Heritage Lottery and Big Lottery Fund grant awarded on 29 June 2015 to Stoke-on-Trent City Council to restore Grade II* Hanley Park (NHLE 1001328), including its 19th-century pavilion, boathouse, canal bridges, lake, and fountains, with 18-month works scheduled to begin in spring 2016; quotes HLF chair Sir Peter Luff."
       ],
       "dates": [
         "2015-06-29",
         "2016"
       ],
-      "personalNames": [],
+      "personalNames": [
+        "Sir Peter Luff"
+      ],
       "placeNames": [
         "Hanley Park",
         "Stoke-on-Trent"
@@ -6214,13 +6255,13 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Heritage Lottery Fund / Stoke-on-Trent City Council",
-          "reference": "June 2015 £4.5m Hanley Park restoration grant announcement",
-          "notes": "Primary grant documentation held by National Lottery Heritage Fund and Stoke-on-Trent City Council."
+          "repository": "Historic England / Heritage Lottery Fund",
+          "reference": "nhle_1001328_hanley_park (Grade II* Registered Park & Garden, listed 1995-04-12); June 2015 £4,579,300 confirmed grant announcement",
+          "notes": "Cross-linked to existing official record nhle_1001328_hanley_park; framed as confirmed grant announcement rather than completed works."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Regional BBC News report documenting the major 2015–2016 heritage restoration of Hanley Park and its Caldon Canal bridges."
+      "promotedRecordId": "rec-modern-corridor-bbc-2015-2025",
+      "notes": "Promoted to rec-modern-corridor-bbc-2015-2025 (WEB_SECONDARY) and bbc_hanley_park_lottery_grant_2015; exact confirmed grant £4,579,300, 18-month spring 2016 schedule, Sir Peter Luff, cross-linked to nhle_1001328_hanley_park."
     },
     {
       "id": "lead_bbc_bucknall_queen_of_hearts_2011",
@@ -6257,16 +6298,18 @@
       "sourceTitle": "BBC News West Midlands — New pet garden officially opens at Carmountside Crematorium (28 November 2025)",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cz68lzyzx80o",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Reports the official opening in November 2025 of the Paw Print Remembrance Garden at Carmountside Crematorium in Stoke-on-Trent by Lord Mayor Steve Watkins."
+        "Reports the official opening on Thursday 27 November 2025 of the Paw Print Remembrance Garden at Carmountside Crematorium in Stoke-on-Trent by Lord Mayor Steve Watkins, quoting cabinet member Councillor Majid Khan and detailing the ashes vault, scattering area, plaques, recycled-plastic benches, bee-friendly planting, and bug hotel."
       ],
       "dates": [
+        "2025-11-27",
         "2025-11-28"
       ],
       "personalNames": [
         "Steve Watkins",
+        "Majid Khan",
         "Richard Price"
       ],
       "placeNames": [
@@ -6278,8 +6321,8 @@
         "Carmountside"
       ],
       "citedPrimaryReferences": [],
-      "promotedRecordId": null,
-      "notes": "Contemporary BBC News update on Carmountside Crematorium grounds (complementing the 2023 Leek Road cemetery expansion article)."
+      "promotedRecordId": "rec-modern-corridor-bbc-2015-2025",
+      "notes": "Promoted to rec-modern-corridor-bbc-2015-2025 (WEB_SECONDARY) and bbc_carmountside_crematorium_2025; confirms 27 November 2025 opening date, Councillor Majid Khan quote, and Paw Print Remembrance Garden facility details."
     },
     {
       "id": "lead_bbc_abbey_hulton_united_fa_cup_2025",
@@ -6287,17 +6330,19 @@
       "sourceTitle": "BBC News West Midlands — 'Dream' FA Cup run for non-league Abbey Hulton United FC (29 August 2025)",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/ceqy8wvyrzdo",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Reports Abbey Hulton United FC reaching the FA Cup first qualifying round for the first time in the club's 78-year history (founded c.1947) in August 2025, following a 4–3 preliminary-round comeback win over Coventry United."
+        "Reports Abbey Hulton United FC (founded 1947; Birches Head Road stadium capacity ~1,300; Step 5 promotion) reaching the FA Cup first qualifying round for the first time in the club's 78-year history in August 2025, following a 3–0 half-time comeback to beat Coventry United 4–3 on 16 August 2025 ahead of the 30 August 2025 away tie at Sutton Coldfield Town; quotes 71-year club secretary John Wightman."
       ],
       "dates": [
         "1947",
         "2025-08-16",
-        "2025-08-29"
+        "2025-08-29",
+        "2025-08-30"
       ],
       "personalNames": [
+        "John Wightman",
         "Simon Laidler",
         "Alex McIntyre",
         "Nick Clitheroe"
@@ -6305,6 +6350,7 @@
       "placeNames": [
         "Abbey Hulton",
         "Birches Head",
+        "Birches Head Road",
         "Stoke-on-Trent"
       ],
       "localityTags": [
@@ -6312,8 +6358,8 @@
         "Birches Head"
       ],
       "citedPrimaryReferences": [],
-      "promotedRecordId": null,
-      "notes": "Regional BBC News feature noting Abbey Hulton United FC's 78-year community history in Abbey Hulton / Birches Head."
+      "promotedRecordId": "rec-modern-corridor-bbc-2015-2025",
+      "notes": "Promoted to rec-modern-corridor-bbc-2015-2025 (WEB_SECONDARY) and bbc_abbey_hulton_united_fa_cup_2025; adds club secretary John Wightman, 2025-08-30 Sutton Coldfield Town tie, 3–0 half-time comeback, Step 5 promotion, and Birches Head Road stadium capacity of 1,300."
     },
     {
       "id": "lead_iwa_caldon_canal_heritage_2022",
@@ -6321,16 +6367,18 @@
       "sourceTitle": "Inland Waterways Association — Successful campaign to protect Caldon Canal heritage (25 October 2022)",
       "sourceUrl": "https://waterways.org.uk/about-us/news/successful-campaign-to-protect-caldon-canal-heritage",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "unverified",
+      "verificationStatus": "in_review",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Documents the October 2022 heritage conservation campaign by the Inland Waterways Association (IWA), Caldon and Uttoxeter Canals Trust (CUCT), and Historic Narrow Boat Club objecting to a Canal & River Trust Listed Building Consent application proposing fabricated balance-beam restrictors at Listed Hazelhurst Top Lock (Lock 10) on the Caldon Canal.",
-        "Records that Canal & River Trust withdrew the balance-beam restrictor element following the joint heritage and navigation-safety objections."
+        "Documents the October 2022 heritage conservation campaign by IWA North Staffordshire & South Cheshire Branch, endorsed by IWA's national Navigation Committee alongside Caldon and Uttoxeter Canals Trust (CUCT) and Historic Narrow Boat Club, objecting to a Canal & River Trust Listed Building Consent application proposing fabricated balance-beam restrictors at Grade II Listed Hazelhurst Top Lock (Lock 10, NHLE 1294551) on the Caldon Canal (author Amy Tillson).",
+        "Records the long balance-beam root cause and that Canal & River Trust submitted a revised plan withdrawing the fabricated balance-beam restrictor element following the joint heritage and navigation-safety objections."
       ],
       "dates": [
         "2022-10-25"
       ],
-      "personalNames": [],
+      "personalNames": [
+        "Amy Tillson"
+      ],
       "placeNames": [
         "Caldon Canal",
         "Hazelhurst Top Lock",
@@ -6341,13 +6389,13 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Staffordshire Moorlands / Canal & River Trust Planning Application",
-          "reference": "Listed Building Consent application & Heritage Design and Access Statement for Hazelhurst Top Lock (Lock 10), 2022",
-          "notes": "Joint heritage objection by IWA, CUCT, and Historic Narrow Boat Club."
+          "repository": "Historic England (NHLE) / Staffordshire Moorlands District Council",
+          "reference": "nhle_w86_1294551 (Grade II Listed Hazelhurst Top Lock, listed 1986-12-15); 2022 Listed Building Consent application & revised CRT plan",
+          "notes": "Cross-linked to existing official record nhle_w86_1294551; joint objection by IWA North Staffordshire & South Cheshire Branch, IWA national Navigation Committee, CUCT, and Historic Narrow Boat Club."
         }
       ],
       "promotedRecordId": null,
-      "notes": "Regional waterways heritage article documenting active Listed Building conservation on the Caldon Canal."
+      "notes": "Quarantined (in_review): HTTP 200 verified 2026-12-23 and linked to official record nhle_w86_1294551; awaits Staffordshire Moorlands District Council Listed Building Consent decision notice before promotion."
     },
     {
       "id": "lead_wave6_thepotteries_hanley_bucknall_colliery",
@@ -7050,7 +7098,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new society_page lead verified HTTP 200; frames the Leek Branch and Biddulph Valley junction at Milton."
+      "notes": "Wave 6 net-new society_page lead verified HTTP 200; frames the Leek Branch and Biddulph Valley junction at Milton. Notion Sync #66 NSR date-conflict caveats: secondary summaries conflict on incorporation (1845 vs 1846), initial line opening (3 April vs 17 April 1848), and LMS grouping effective date (1 January vs 1 July 1923); verify against primary Acts and TNA RAIL 532 before promotion."
     },
     {
       "id": "lead_wave6_iwa_trent_mersey_caldon_junction",
@@ -7705,7 +7753,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Quarantined (Phase 5A): TNA Discovery returned no SCA SD WWI tribunal files; Stoke-on-Trent WWI Military Service Tribunal proceedings are independently verified via UK Parliament Hansard HC Deb 25 July 1916 (William Halliwell) & 2 August 1916 (W. H. Thompson) in rec-phase5a-wartime-home-guard-wvs-wla-tribunals."
+      "notes": "Quarantined (Phase 5A & Notion Sync #60): TNA Discovery returned no SCA SD WWI tribunal files; verified negative controls on Staffordshire Name Indexes Index=O returned 0 hits for Bucknall, Hanley, Abbey Hulton, Birches Head, and Trent Terrace (homonym warnings: Bagnall = Bagnall, Eccleshall; Norton = Kings Norton & Norton Canes), and Index=M lacks a place/street field. Stoke-on-Trent WWI Military Service Tribunal proceedings remain independently verified via UK Parliament Hansard HC Deb 25 July 1916 (William Halliwell) & 2 August 1916 (W. H. Thompson) in rec-phase5a-wartime-home-guard-wvs-wla-tribunals."
     },
     {
       "id": "lead_gazette_1999_heath_house_lane_stopping_up",
@@ -8341,6 +8389,266 @@
         }
       ],
       "notes": "Notion Sync #57 negative control: exhaustive 74-file audit of Wikimedia Commons Category:Bucknall, Staffordshire found 0 photographs of Leek Road, Trent Terrace, Abbey Road, or 962 Leek Road (7 unindexed files are modern low-value retail/street scenes unrelated to 962 Leek Road). Logged to prevent duplicate re-checking; 0 images added."
+    },
+    {
+      "id": "lead_sync58_tollhouse_st43_bucknall",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Tollhouses of Staffordshire (wpexeter.com) — Candidate ST 43: Bucknall Tollhouse (SJ 9057 4707)",
+      "sourceUrl": "https://turnpikes.wpexeter.com/spreadsheet/tollhouses-of-staffordshire/",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Lists demolished candidate tollhouse ST 43 at Bucknall (OS grid SJ 9057 4707) in the Tollhouses of Staffordshire secondary dataset."
+      ],
+      "dates": [
+        "1813–1878"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "SJ 9057 4707"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Tollhouses of Staffordshire (wpexeter.com)",
+          "reference": "ST 43 (Bucknall, SJ 9057 4707)",
+          "notes": "Secondary turnpike-trust dataset candidate; verify against OS 25-inch maps and SRO Q/RUt turnpike accounts before promotion."
+        }
+      ],
+      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 43, Bucknall SJ 9057 4707); unverified secondary dataset entry."
+    },
+    {
+      "id": "lead_sync58_tollhouse_st53_canal_bridge",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Tollhouses of Staffordshire (wpexeter.com) — Candidate ST 53: Canal Bridge Tollhouse (SJ 894 474)",
+      "sourceUrl": "https://turnpikes.wpexeter.com/spreadsheet/tollhouses-of-staffordshire/",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Lists demolished candidate tollhouse ST 53 at Canal Bridge (OS grid SJ 894 474) in the Tollhouses of Staffordshire secondary dataset."
+      ],
+      "dates": [
+        "1813–1878"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Canal Bridge",
+        "Caldon Canal",
+        "SJ 894 474"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Tollhouses of Staffordshire (wpexeter.com)",
+          "reference": "ST 53 (Canal bridge, SJ 894 474)",
+          "notes": "Secondary turnpike-trust dataset candidate; verify against OS 25-inch maps and SRO turnpike accounts before promotion."
+        }
+      ],
+      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 53, Canal bridge SJ 894 474); unverified secondary dataset entry."
+    },
+    {
+      "id": "lead_sync58_tollhouse_st176_ivy_house",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Tollhouses of Staffordshire (wpexeter.com) — Candidate ST 176: Ivy House Tollhouse (SJ 893 4755)",
+      "sourceUrl": "https://turnpikes.wpexeter.com/spreadsheet/tollhouses-of-staffordshire/",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Lists demolished candidate tollhouse ST 176 at Ivy House (OS grid SJ 893 4755) in the Tollhouses of Staffordshire secondary dataset."
+      ],
+      "dates": [
+        "1813–1878"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Ivy House",
+        "Hanley",
+        "SJ 893 4755"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Tollhouses of Staffordshire (wpexeter.com)",
+          "reference": "ST 176 (Ivy House, SJ 893 4755)",
+          "notes": "Secondary turnpike-trust dataset candidate; verify against OS 25-inch maps and SRO turnpike accounts before promotion."
+        }
+      ],
+      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 176, Ivy House SJ 893 4755); unverified secondary dataset entry."
+    },
+    {
+      "id": "lead_sync58_tollhouse_st1_abbey_hulton",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Tollhouses of Staffordshire (wpexeter.com) — Candidate ST 1: Abbey Hulton Tollhouse (distinct trust, SJ 905 487)",
+      "sourceUrl": "https://turnpikes.wpexeter.com/spreadsheet/tollhouses-of-staffordshire/",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Lists demolished candidate tollhouse ST 1 at Abbey Hulton (OS grid SJ 905 487) belonging to a distinct turnpike trust in the Tollhouses of Staffordshire secondary dataset."
+      ],
+      "dates": [
+        "1813–1878"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton",
+        "SJ 905 487"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Tollhouses of Staffordshire (wpexeter.com)",
+          "reference": "ST 1 (Abbey Hulton, SJ 905 487 — distinct turnpike trust)",
+          "notes": "Distinct turnpike trust from Hanley & Bucknall (53 Geo. III c. cxxxv); verify against primary trust records before promotion."
+        }
+      ],
+      "notes": "Notion Sync #58 quarantined tollhouse candidate (distinct-trust ST 1, Abbey Hulton SJ 905 487); unverified secondary dataset entry."
+    },
+    {
+      "id": "lead_sync58_staffs_her_mst22343",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire Historic Environment Record — MST22343 (Turnpike / Tollhouse Corridor Lead)",
+      "sourceUrl": "https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?uid=MST22343&resourceID=1010",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Staffordshire HER reference MST22343 noted in Notion Sync #58 turnpike tollhouse corridor audit; full HER monument text not yet directly inspected."
+      ],
+      "dates": [
+        "1813–1878"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Historic Environment Record",
+          "reference": "MST22343",
+          "notes": "Uninspected HER monument reference quarantined pending direct HER extract."
+        }
+      ],
+      "notes": "Notion Sync #58 quarantined Staffordshire HER lead (MST22343)."
+    },
+    {
+      "id": "lead_sync58_staffs_her_mst22374",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire Historic Environment Record — MST22374 (Turnpike / Tollhouse Corridor Lead)",
+      "sourceUrl": "https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?uid=MST22374&resourceID=1010",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Staffordshire HER reference MST22374 noted in Notion Sync #58 turnpike tollhouse corridor audit; full HER monument text not yet directly inspected."
+      ],
+      "dates": [
+        "1813–1878"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Historic Environment Record",
+          "reference": "MST22374",
+          "notes": "Uninspected HER monument reference quarantined pending direct HER extract."
+        }
+      ],
+      "notes": "Notion Sync #58 quarantined Staffordshire HER lead (MST22374)."
+    },
+    {
+      "id": "lead_sync59_he_bf101124_bucknall_hospital_1993",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Historic England Archive — Bucknall Hospital 1993 RCHME Volume BF101124 (Job 93/01786, BB93/35235–35249)",
+      "sourceUrl": "https://historicengland.org.uk/images-books/photos/volume/BF101124",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Historic England Archive RCHME photographic survey volume BF101124 (1993, job 93/01786, frames BB93/35235–35249) recording Bucknall Hospital; bot-blocked online and uninspected."
+      ],
+      "dates": [
+        "1993"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall Hospital",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Historic England Archive (Swindon)",
+          "reference": "RCHME BF101124 (job 93/01786, BB93/35235–35249, 1993)",
+          "notes": "Bot-blocked Historic England photo-archive lead quarantined pending direct archive enquiry or inspection."
+        }
+      ],
+      "notes": "Notion Sync #59 quarantined Historic England photo lead: Bucknall Hospital 1993 RCHME volume BF101124 (job 93/01786, BB93/35235–35249)."
+    },
+    {
+      "id": "lead_sync59_he_2k24866_hulton_abbey_2025",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Historic England Archive — Hulton Abbey 2025 HAR Drone Survey Job 2K/24866 (DP574526–DP574537)",
+      "sourceUrl": "https://historicengland.org.uk/images-books/photos/item/DP574526",
+      "retrievedDate": "2026-12-23",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Historic England Archive 12-item Heritage at Risk (HAR) drone survey job 2K/24866 (2025, frames DP574526–DP574537) recording Hulton Abbey; bot-blocked online and uninspected."
+      ],
+      "dates": [
+        "2025"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Historic England Archive (Swindon)",
+          "reference": "HAR drone job 2K/24866 (DP574526–DP574537, 2025)",
+          "notes": "Bot-blocked Historic England photo-archive lead quarantined pending direct archive enquiry or inspection."
+        }
+      ],
+      "notes": "Notion Sync #59 quarantined Historic England photo lead: 12-item Hulton Abbey 2025 HAR drone survey job 2K/24866 (DP574526–DP574537)."
     }
   ]
 }

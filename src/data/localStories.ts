@@ -745,6 +745,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'flickr_35887536884',
       'flickr_35913183623',
       'pasttrack_42601_tithe_map_1845',
+      'pasttrack_42594_hanley_shelton_tithe_map_1849',
       'thepotteries_hanley_bucknall',
       'musical_times_1877_finney',
       'the_builder_1899_finney',

@@ -421,7 +421,7 @@
       "name": "Trent Terrace, Ball Lane",
       "location": "Norton Green, Stoke-on-Trent",
       "postcode": "ST6 8PE",
-      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records."
+      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records. Also excludes Past Track 33485 (SD1480/053-11, May 1965 Bert Bentley, \"Trent Terrace and the River Trent, Norton Green\")."
     },
     {
       "name": "Bucknall, Lincolnshire (Lindsey)",
@@ -944,6 +944,12 @@
       "location": "Caverswall, Burton upon Trent & Chebsey, Staffordshire (out-of-corridor)",
       "postcode": "ST11 / DE14 / ST21",
       "reason": "Notion Sync #56 EPNS place-name exclusion: distinct from Bucknall cum Eaves (Stoke upon Trent, 19th c., D593/T/1/2/7); same-collection Bucknall in Caverswall (D593/T/1/36), Bucknall’s Close in Burton upon Trent (SK 25670 22117), and 4 Chebsey Bucknall(s) Piece entries (D615/E/A/4/4, D615/E(A)/4/1/4) are excluded from Bucknall (Stoke-on-Trent) records."
+    },
+    {
+      "name": "Trent Hay, Stone parish (SJ 90459 33818)",
+      "location": "Stone parish, Staffordshire (out-of-corridor)",
+      "postcode": "ST15",
+      "reason": "Notion Sync #59 place-name exclusion: Stone parish Trent Hay (OS grid SJ 90459 33818) is a distinct Trent-valley meadow ~14 km south of Bucknall and must not be conflated with the 1797 Bucknall / Abbey Mill Estate \"Trent Hay\" meadow in SRO D3272/1/21/1/126."
     }
   ]
 }
