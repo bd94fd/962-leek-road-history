@@ -1249,6 +1249,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2019_lock_8_caldon_canal_6105681.jpg',
       'commons_2013_caldon_canal_stockton_brook_3716907.jpg',
       'commons_2019_caldon_canal_stockton_brook_6105684.jpg',
+
+      'pasttrack_1910_working_narrow_boat_caldon_canal_stockto_30468.jpg',
+      'pasttrack_1960_stockton_brook_top_lock_endon_13520.jpg',
+      'pasttrack_1965_the_railway_at_stockton_brook_33133.jpg',
     ],
   },
   {
