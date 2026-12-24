@@ -656,65 +656,65 @@
     "story:potteries-unrest-1842-and-clean-air": {
       "male": {
         "src": "/audio/male/story-potteries-unrest-1842-and-clean-air.mp3",
-        "durationSec": 102.31,
+        "durationSec": 118.84,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.41
+            "endSec": 5.01
           },
           {
-            "startSec": 6.01,
-            "endSec": 23.29
+            "startSec": 5.61,
+            "endSec": 23.93
           },
           {
-            "startSec": 23.71,
-            "endSec": 40.82
+            "startSec": 24.35,
+            "endSec": 55.24
           },
           {
-            "startSec": 41.24,
-            "endSec": 63.51
+            "startSec": 55.66,
+            "endSec": 78.02
           },
           {
-            "startSec": 63.93,
-            "endSec": 86.24
+            "startSec": 78.44,
+            "endSec": 102.14
           },
           {
-            "startSec": 86.66,
-            "endSec": 102.31
+            "startSec": 102.56,
+            "endSec": 118.84
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-potteries-unrest-1842-and-clean-air.mp3",
-        "durationSec": 99.64,
+        "durationSec": 111.39,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.79
+            "endSec": 4.62
           },
           {
-            "startSec": 4.39,
-            "endSec": 22.11
+            "startSec": 5.22,
+            "endSec": 22.78
           },
           {
-            "startSec": 22.53,
-            "endSec": 39.04
+            "startSec": 23.2,
+            "endSec": 52.55
           },
           {
-            "startSec": 39.46,
-            "endSec": 61.26
+            "startSec": 52.97,
+            "endSec": 73.5
           },
           {
-            "startSec": 61.68,
-            "endSec": 83.08
+            "startSec": 73.92,
+            "endSec": 95.59
           },
           {
-            "startSec": 83.5,
-            "endSec": 99.64
+            "startSec": 96.01,
+            "endSec": 111.39
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:glowing-steel-ivy-house-foundry": {
