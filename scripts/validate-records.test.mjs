@@ -222,7 +222,7 @@ describe('validateStorySamePlaceSliders CI guard', () => {
 
     expect(activeSlots.length).toBeGreaterThanOrEqual(49);
     const uniqueStories = new Set(activeSlots.map((s) => s.storyId));
-    expect(uniqueStories.size).toBeGreaterThanOrEqual(31);
+    expect(uniqueStories.size).toBeGreaterThanOrEqual(30);
 
     const errors = validateStorySamePlaceSliders(
       activeSlots,
@@ -288,5 +288,56 @@ describe('validateStorySamePlaceSliders CI guard', () => {
       errors.some((e) => e.includes('bad-undated') && e.includes('unparseable or undated'))
     ).toBe(true);
     expect(errors.some((e) => e.includes('orphan-pair'))).toBe(false);
+  });
+
+  it('rejects wider_potteries_unpinned photos wired into beforeFile or afterFile of an active story slider', () => {
+    const pairsById = new Map([
+      ['unpinned-before', { id: 'unpinned-before', beforeFile: 'u1.jpg', afterFile: 'ok1.jpg' }],
+      ['unpinned-after', { id: 'unpinned-after', beforeFile: 'ok2.jpg', afterFile: 'u2.jpg' }],
+    ]);
+    const variants = {
+      'u1.jpg': { w: 720, h: 480 },
+      'ok1.jpg': { w: 720, h: 480 },
+      'ok2.jpg': { w: 720, h: 480 },
+      'u2.jpg': { w: 720, h: 480 },
+    };
+    const manifest = [
+      {
+        file: 'u1.jpg',
+        date: '1900',
+        category: 'Historic Photographs',
+        linkageScope: 'wider_potteries_unpinned',
+      },
+      { file: 'ok1.jpg', date: '2018', category: 'Historic Photographs' },
+      { file: 'ok2.jpg', date: '1906', category: 'Historic Photographs' },
+      {
+        file: 'u2.jpg',
+        date: '2019',
+        category: 'Historic Photographs',
+        linkageScope: 'wider_potteries_unpinned',
+      },
+    ];
+    const activeSlots = [
+      { storyId: 's1', pairId: 'unpinned-before' },
+      { storyId: 's2', pairId: 'unpinned-after' },
+    ];
+
+    const errors = validateStorySamePlaceSliders(activeSlots, pairsById, variants, manifest);
+    expect(
+      errors.some(
+        (e) =>
+          e.includes('unpinned-before') &&
+          e.includes('beforeFile') &&
+          e.includes('wider_potteries_unpinned')
+      )
+    ).toBe(true);
+    expect(
+      errors.some(
+        (e) =>
+          e.includes('unpinned-after') &&
+          e.includes('afterFile') &&
+          e.includes('wider_potteries_unpinned')
+      )
+    ).toBe(true);
   });
 });

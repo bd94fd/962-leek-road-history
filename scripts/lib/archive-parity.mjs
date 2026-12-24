@@ -554,6 +554,29 @@ export function validateStoryNarrativePolish({
 
 const PUBLIC_PRIVATE_LEAK_RE = /\b(?:Trent Terrace|962 Leek Road)\b/i;
 const PUBLIC_WALK_PROMPT_RE = /\b(?:walk|walking|stroll|strolling)\b/i;
+const PUBLIC_ARTIFACT_RETIRED_WALK_COPY_RE =
+  /\b(?:Local History on Foot|family walking trails|walking stories)\b/i;
+
+/**
+ * Validate a public build artifact (such as a public `dist/data/stories/*.json`
+ * manifest or `manifest.webmanifest`) against private `#private/962` leaks
+ * (`Trent Terrace`, `962 Leek Road`) and retired walking-trail framing.
+ */
+export function validatePublicArtifactIsolation({ label, content, checkRetiredWalkCopy = true }) {
+  const errors = [];
+  if (typeof content !== 'string' || !content) return errors;
+  if (PUBLIC_PRIVATE_LEAK_RE.test(content)) {
+    errors.push(
+      `Public isolation guard (${label}): must not mention "Trent Terrace" or "962 Leek Road"`
+    );
+  }
+  if (checkRetiredWalkCopy && PUBLIC_ARTIFACT_RETIRED_WALK_COPY_RE.test(content)) {
+    errors.push(
+      `Public walk-copy guard (${label}): contains retired walking-trail copy ("Local History on Foot", "family walking trails", or "walking stories")`
+    );
+  }
+  return errors;
+}
 
 const SPOTLIGHT_ERA_YEAR_LABELS = [
   '1836',

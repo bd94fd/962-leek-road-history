@@ -68,7 +68,11 @@ import {
   type SpyglassLensCoords,
   setHistoricLayerOpacity,
 } from '../utils/splitClip';
-import { getStoryMapLayerById, selectHistoricLayerForStory } from '../utils/storyMapLayer';
+import {
+  extractStoryFocalYear,
+  getStoryMapLayerById,
+  selectHistoricLayerForStory,
+} from '../utils/storyMapLayer';
 import {
   computeBearingDegrees,
   formatCardinalDirection,
@@ -1436,27 +1440,45 @@ function HistoricMapTab({
     if (!activePlate) return null;
     const targetLandmark = activeStorySpotlight?.story.landmark ?? filters.selectedLandmark;
     if (!targetLandmark) return null;
-    const [[south, west], [north, east]] = activePlate.bounds;
-    const isInside =
-      targetLandmark.lat >= south &&
-      targetLandmark.lat <= north &&
-      targetLandmark.lon >= west &&
-      targetLandmark.lon <= east;
-    if (isInside) return null;
 
-    const coveringOverlay = HISTORIC_OVERLAYS.find((overlay) => {
+    const isPointInPlate = (plate: (typeof LOCAL_MAP_PLATES)[keyof typeof LOCAL_MAP_PLATES]) => {
+      const boxes =
+        plate.sheets && plate.sheets.length > 0
+          ? plate.sheets.map((sheet) => sheet.bounds)
+          : [plate.bounds];
+      return boxes.some(([[south, west], [north, east]]) => {
+        return (
+          targetLandmark.lat >= south &&
+          targetLandmark.lat <= north &&
+          targetLandmark.lon >= west &&
+          targetLandmark.lon <= east
+        );
+      });
+    };
+
+    if (isPointInPlate(activePlate)) return null;
+
+    const activeOverlayMeta = HISTORIC_OVERLAYS.find((o) => o.id === historicLayerId);
+    const targetFocalYear =
+      typeof activeStorySpotlight?.story.focalMapYear === 'number' &&
+      Number.isFinite(activeStorySpotlight.story.focalMapYear)
+        ? activeStorySpotlight.story.focalMapYear
+        : activeStorySpotlight
+          ? extractStoryFocalYear(activeStorySpotlight.story.era)
+          : extractStoryFocalYear(activeOverlayMeta?.era ?? '1900');
+
+    const coveringOverlays = HISTORIC_OVERLAYS.filter((overlay) => {
       if (overlay.id === historicLayerId) return false;
       const plate = LOCAL_MAP_PLATES[overlay.id];
       if (!plate) return false;
-      const [[s, w], [n, e]] = plate.bounds;
-      return (
-        targetLandmark.lat >= s &&
-        targetLandmark.lat <= n &&
-        targetLandmark.lon >= w &&
-        targetLandmark.lon <= e
-      );
+      return isPointInPlate(plate);
     });
-    const activeOverlayMeta = HISTORIC_OVERLAYS.find((o) => o.id === historicLayerId);
+    coveringOverlays.sort((a, b) => {
+      const distA = Math.abs(extractStoryFocalYear(a.era) - targetFocalYear);
+      const distB = Math.abs(extractStoryFocalYear(b.era) - targetFocalYear);
+      return distA - distB;
+    });
+    const coveringOverlay = coveringOverlays[0];
     return {
       landmarkTitle: targetLandmark.shortTitle,
       activeLayerLabel: activeOverlayMeta?.shortLabel ?? activePlate.label,

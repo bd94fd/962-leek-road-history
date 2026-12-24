@@ -209,4 +209,122 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
 
     expect(violations).toEqual([]);
   });
+
+  it('keeps public map overlays, crt-fowler-caldon-1932 label, and manifest.webmanifest free of private leaks and retired walk copy', async () => {
+    const { GEOLOGY_WMS_OVERLAYS, HISTORIC_OVERLAYS, LOCAL_MAP_PLATES } = await import(
+      '../data/mapData'
+    );
+    const { validatePublicArtifactIsolation } = await import(
+      // @ts-expect-error -- .mjs validator script has no declaration file
+      '../../scripts/lib/archive-parity.mjs'
+    );
+    const violations: string[] = [];
+
+    for (const overlay of [...GEOLOGY_WMS_OVERLAYS, ...HISTORIC_OVERLAYS]) {
+      if (PRIVATE_LEAK_RE.test(overlay.description)) {
+        violations.push(`overlay:${overlay.id}`);
+      }
+    }
+    const fowlerPlate = LOCAL_MAP_PLATES['crt-fowler-caldon-1932'];
+    if (fowlerPlate && PRIVATE_LEAK_RE.test(fowlerPlate.label)) {
+      violations.push(`plate:crt-fowler-caldon-1932`);
+    }
+
+    const manifestContent = fs.readFileSync(
+      path.join(process.cwd(), 'public', 'manifest.webmanifest'),
+      'utf8'
+    );
+    const manifestErrors = validatePublicArtifactIsolation({
+      label: 'public/manifest.webmanifest',
+      content: manifestContent,
+      checkRetiredWalkCopy: true,
+    });
+    expect(manifestErrors).toEqual([]);
+    expect(violations).toEqual([]);
+
+    // Verify helper catches injected leaks and retired walk copy
+    const injectedErrors = validatePublicArtifactIsolation({
+      label: 'synthetic.json',
+      content: 'Trent Terrace Local History on Foot',
+      checkRetiredWalkCopy: true,
+    });
+    expect(injectedErrors.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('parses decade strings and post-1850 midpoints in extractStoryFocalYear and selects Milton 1890 / Abbey Hulton 1967 plates', async () => {
+    const { extractStoryFocalYear, selectHistoricLayerForStory } = await import(
+      '../utils/storyMapLayer'
+    );
+
+    expect(extractStoryFocalYear('1860s')).toBe(1865);
+    expect(extractStoryFocalYear('1876–1986')).toBe(1931);
+    expect(extractStoryFocalYear('1841–1992')).toBe(1841);
+
+    const miltonStory = LOCAL_STORIES.find((s) => s.id === 'hardmans-tar-works-milton-works');
+    const postOfficeStory = LOCAL_STORIES.find(
+      (s) => s.id === 'corridor-post-office-savings-building-societies'
+    );
+    expect(miltonStory?.preferredHistoricLayerId).toBe('os-milton-caldon-1890');
+    expect(postOfficeStory?.preferredHistoricLayerId).toBe('os-natgrid-abbey-hulton-1967');
+    if (miltonStory) {
+      expect(selectHistoricLayerForStory(miltonStory).layerId).toBe('os-milton-caldon-1890');
+    }
+    if (postOfficeStory) {
+      expect(selectHistoricLayerForStory(postOfficeStory).layerId).toBe(
+        'os-natgrid-abbey-hulton-1967'
+      );
+    }
+  });
+
+  it('rejects out-of-county homonyms in imageManifest via validateImageManifestHomonyms while honoring corridor exceptions', async () => {
+    // @ts-expect-error -- .mjs validator script has no declaration file
+    const { validateImageManifestHomonyms } = await import('../../scripts/check-assets.mjs');
+    const homonymConfig = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'homonymExclusions.json'), 'utf8')
+    );
+
+    const badEntries = [
+      {
+        file: 'bfa_1951_eaw039842.jpg',
+        caption: 'The Victoria Estate, Kirkhams, Whitefield (1951)',
+        alt: 'Aerial view near Heaton Park',
+        sourceUrl: 'https://example.org/whitefield',
+      },
+      {
+        file: 'crt_1900_preston_brook.jpg',
+        caption: 'Bridge at Preston Brook (1900)',
+        alt: 'Preston Brook canal',
+        sourceUrl: 'https://example.org/preston-brook',
+      },
+      {
+        file: 'pasttrack_1911_gnosall.jpg',
+        caption: 'Gnosall village street (1911)',
+        alt: 'Gnosall',
+        sourceUrl: 'https://example.org/gnosall',
+      },
+    ];
+    const errors: string[] = [];
+    validateImageManifestHomonyms({
+      manifestEntries: badEntries,
+      homonymConfig,
+      addError: (msg: string) => errors.push(msg),
+    });
+    expect(errors.length).toBeGreaterThanOrEqual(3);
+
+    const exceptionEntry = [
+      {
+        file: 'commons_2018_stockton_brook_caldon_canal.jpg',
+        caption: 'Stockton Brook locks on the Caldon Canal (2018)',
+        alt: 'Caldon Canal at Stockton Brook',
+        sourceUrl: 'https://example.org/caldon',
+      },
+    ];
+    const exceptionErrors: string[] = [];
+    validateImageManifestHomonyms({
+      manifestEntries: exceptionEntry,
+      homonymConfig,
+      addError: (msg: string) => exceptionErrors.push(msg),
+    });
+    expect(exceptionErrors).toEqual([]);
+  });
 });

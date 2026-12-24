@@ -956,7 +956,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
                 <button
                   type="button"
                   onClick={loadAllFilms}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                 >
                   Retry
                 </button>

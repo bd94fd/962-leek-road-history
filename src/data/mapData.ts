@@ -450,7 +450,7 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   'crt-fowler-caldon-1932': {
     layerId: 'crt-fowler-caldon-1932',
     label:
-      '1932 Fowler Caldon Canal Survey Plans (CRT BW109/1/2/5 Sheets 1 & 8; 890m un-digitized gap over 962 Leek Road)',
+      '1932 Fowler Caldon Canal Survey Plans (CRT BW109/1/2/5 Sheets 1 & 8; 890m un-digitized gap along Leek Road)',
     imageFile: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
     bounds: [
       [53.01675, -2.178446],
@@ -619,7 +619,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: '1848 Ivy House & Bucknall Plan',
     era: '1848',
     description:
-      'Mid-19th-century pre-OS corridor plan of Ivy House, Hanley, and Bucknall showing the Caldon Canal, Leek Road, and fields decades before Trent Terrace was built.',
+      'Mid-19th-century pre-OS corridor plan of Ivy House, Hanley, and Bucknall showing the Caldon Canal, Leek Road, and open valley meadows before Edwardian terrace development.',
     attribution:
       'Archival Plan: <a href="https://www.thepotteries.org/maps/ivy_house.htm" target="_blank" rel="noopener noreferrer">ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1848 Ivy House Map)',
     maxZoom: 19,
@@ -644,7 +644,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 6-inch 1st Ed. (1874–1890)',
     era: '1874–1890',
     description:
-      'First Edition Ordnance Survey Six-inch Staffordshire sheet (Staffs XII.SW) showing Bucknall, Abbey Hulton, and Leek Road before Trent Terrace was built.',
+      'First Edition Ordnance Survey Six-inch Staffordshire sheet (Staffs XII.SW) showing Bucknall, Abbey Hulton, and Leek Road before Edwardian terrace housing along the valley.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/six-inch-staffordshire/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch 1st Ed., 1874–1890)',
@@ -657,7 +657,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 25-inch (1898–1900)',
     era: '1898–1900',
     description:
-      'Large-scale 1:2,500 Ordnance Survey County Series (Staffs XII.14) depicting plot 610 (1.407 acres), the Biddulph Valley Railway, and Signal Post immediately before Trent Terrace was built.',
+      'Large-scale 1:2,500 Ordnance Survey County Series (Staffs XII.14) depicting plot 610 (1.407 acres), the Biddulph Valley Railway, and Signal Post along Leek Road in the Bucknall valley.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/25_inch/stafford/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 25-inch Staffordshire, 1898–1900)',
@@ -711,7 +711,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS Popular (1919–1926)',
     era: '1919–1926',
     description:
-      'Interwar Ordnance Survey One-Inch Popular Edition (England & Wales) capturing completed Trent Terrace and Bucknall Hospital before the 1927–1939 Abbey Hulton council estate.',
+      'Interwar Ordnance Survey One-Inch Popular Edition (England & Wales) capturing Edwardian Leek Road housing and Bucknall Hospital before the 1927–1939 Abbey Hulton council estate.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/popular-england/{z}/{x}/{y}.png',
     tms: false,
     attribution:
@@ -725,7 +725,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: '1930s Land Use',
     era: '1930s',
     description:
-      'Colour-coded 1930s Land Utilisation Survey of Britain showing urban housing, industrial workings, meadows, and pasture across Hanley, Trent Terrace, Birches Head, and the River Trent valley.',
+      'Colour-coded 1930s Land Utilisation Survey of Britain showing urban housing, industrial workings, meadows, and pasture across Hanley, Leek Road, Birches Head, and the River Trent valley.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/land_uti_eng/{z}/{x}/{y}.png',
     tms: false,
     attribution:
@@ -739,7 +739,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 1:25k Colour (1937–1961)',
     era: '1937–1961',
     description:
-      'Coloured interwar and post-war Ordnance Survey 1:25,000 Provisional / First Series (sheets SJ 84 & SJ 94) showing Trent Terrace, Bucknall Park, and the Caldon Canal.',
+      'Coloured interwar and post-war Ordnance Survey 1:25,000 Provisional / First Series (sheets SJ 84 & SJ 94) showing Leek Road, Bucknall Park, and the Caldon Canal.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/25000/{z}/{x}/{y}.png',
     tms: true,
     attribution:
@@ -767,7 +767,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 1:10,560 Nat. Grid (1949–1969)',
     era: '1949–1969',
     description:
-      'Post-war Ordnance Survey Six-inch National Grid series (sheets SJ84NE & SJ94NW) showing completed Trent Terrace, Heath House Lane, and Bucknall Park.',
+      'Post-war Ordnance Survey Six-inch National Grid series (sheets SJ84NE & SJ94NW) showing Leek Road, Heath House Lane, and Bucknall Park across the Bucknall valley.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/britain10knatgrid/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 1:10,560 National Grid, 1949–1969)',
@@ -780,7 +780,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 1:1,250 Plots (1944–1972)',
     era: '1944–1972',
     description:
-      'Large-scale 1:1,250 Ordnance Survey National Grid town plans (SJ8947) resolving individual post-war Trent Terrace house plots and numbers up to zoom level 20.',
+      'Large-scale 1:1,250 Ordnance Survey National Grid town plans (SJ8947) resolving individual post-war Leek Road house plots and numbers up to zoom level 20.',
     url: 'https://geo.nls.uk/mapdata3/os/1250_A_2/{z}/{x}/{y}.png',
     tms: false,
     attribution:
@@ -856,7 +856,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: '1979 BGS SJ94NW',
     era: '1979',
     description:
-      '1979 British Geological Survey 1:10,000 Solid & Drift sheet SJ94NW (Scan 13588412) covering Bucknall Village, Abbey Hulton, Ash Hall, and Ubberley east of Trent Terrace.',
+      '1979 British Geological Survey 1:10,000 Solid & Drift sheet SJ94NW (Scan 13588412) covering Bucknall Village, Abbey Hulton, Ash Hall, and Ubberley east of Leek Road.',
     attribution:
       'Geology Sheet: <a href="https://largeimages.bgs.ac.uk/iip/mapsportal.html?id=13588412" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> (SJ94NW, 1979, OGL v3.0)',
     maxZoom: 18,
@@ -904,7 +904,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: '1932 Fowler Canal Survey',
     era: '1932',
     description:
-      'Two-sheet 1932 Fowler engineering survey of the Caldon Canal (BW109/1/2/5 Sheets 1 & 8) documenting locks, bridges, and waterside wharves between Etruria and Milton. Note: Sheets 2–7 are not digitized in the CRT online archive, leaving an ~890m gap over 962 Leek Road (use the 1890–1947 Caldon Strip Plans Sheet 2 for the intervening Bucknall reach).',
+      'Two-sheet 1932 Fowler engineering survey of the Caldon Canal (BW109/1/2/5 Sheets 1 & 8) documenting locks, bridges, and waterside wharves between Etruria and Milton. Note: Sheets 2–7 are not digitized in the CRT online archive, leaving an ~890m gap across the Bucknall valley along Leek Road (use the 1890–1947 Caldon Strip Plans Sheet 2 for the intervening Bucknall reach).',
     attribution:
       'Canal Survey: <a href="https://collections.canalrivertrust.org.uk/bw109.1.2.5" target="_blank" rel="noopener noreferrer">Canal &amp; River Trust Collections<span class="sr-only"> (opens in new tab)</span></a> (BW109/1/2/5)',
     maxZoom: 19,
@@ -1192,7 +1192,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     label: 'Environment Agency 1m LiDAR DSM Hillshade (Roofs & Trees)',
     shortLabel: 'Rooftop & Tree Relief (1m Surface)',
     description:
-      'Environment Agency 1-metre Digital Surface Model (DSM) hillshade showing individual Trent Terrace rooflines, garden walls, chimneys, and valley tree canopy.',
+      'Environment Agency 1-metre Digital Surface Model (DSM) hillshade showing Leek Road terrace rooflines, garden walls, chimneys, and Bucknall valley tree canopy.',
     wmsUrl:
       'https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wms',
     layers: 'Lidar_Composite_Hillshade_LZ_DSM_1m',
@@ -1207,7 +1207,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     label: 'Environment Agency River Flood Zones (Zones 2 & 3)',
     shortLabel: 'River Flood Zones (2 & 3)',
     description:
-      'Environment Agency Flood Map for Planning showing River Trent Flood Zones 2 and 3 along the valley floor beside Trent Terrace.',
+      'Environment Agency Flood Map for Planning showing River Trent Flood Zones 2 and 3 along the Bucknall valley floor beside Leek Road.',
     wmsUrl: 'https://environment.data.gov.uk/spatialdata/flood-map-for-planning-flood-zones/wms',
     layers: 'Flood_Zones_2_3_Rivers_and_Sea',
     version: '1.3.0',
@@ -1295,7 +1295,7 @@ export const ARCGIS_GEOJSON_OVERLAYS: readonly ArcGisGeoJsonOverlay[] = [
     label: 'Coal Authority Development High Risk Area (Live Vector)',
     shortLabel: 'Coal Mining High Risk Zones',
     description:
-      'Live Coal Authority Development High Risk Area polygons showing recorded shallow coal mining and mine-entry risk zones across the corridor, including directly over 962 Leek Road.',
+      'Live Coal Authority Development High Risk Area polygons showing recorded shallow coal mining and mine-entry risk zones across the Leek Road and Bucknall valley corridor.',
     attribution:
       'Contains <a href="https://www.gov.uk/government/organisations/the-coal-authority" target="_blank" rel="noopener noreferrer">Mining Remediation Authority / Coal Authority<span class="sr-only"> (opens in new tab)</span></a> data &copy; Crown copyright (OGL v3.0)',
     legendColor: ARCHIVAL_PALETTE.potteriesBrick,

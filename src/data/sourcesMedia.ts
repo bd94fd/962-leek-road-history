@@ -8470,7 +8470,7 @@ export const MEDIA_SOURCES = {
   commons_drone_commons_2024_arial_view_of_central_forest_: {
     id: 'commons_drone_commons_2024_arial_view_of_central_forest_',
     label:
-      'Arial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)',
+      'Aerial view of Central Forest Park (1 August 2024) — modern drone aerial photograph (Wikimedia Commons)',
     repository: 'Wikimedia Commons',
     sourceTier: 'secondary',
     archiveRef: 'Commons Arial view of Central Forest Park.jpg',
@@ -8488,7 +8488,7 @@ export const MEDIA_SOURCES = {
   commons_drone_commons_2024_arial_view_of_holden_lane_poo: {
     id: 'commons_drone_commons_2024_arial_view_of_holden_lane_poo',
     label:
-      'Arial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)',
+      'Aerial view of Holden Lane Pools Nature Reserve (6 August 2024) — modern drone aerial photograph (Wikimedia Commons)',
     repository: 'Wikimedia Commons',
     sourceTier: 'secondary',
     archiveRef: 'Commons Arial view of Holden Lane Pools Nature Reserve.jpg',
@@ -8497,7 +8497,7 @@ export const MEDIA_SOURCES = {
   commons_drone_commons_2024_arial_view_of_longton_park_st: {
     id: 'commons_drone_commons_2024_arial_view_of_longton_park_st',
     label:
-      'Arial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)',
+      'Aerial view of Longton Park Stoke-On-Trent (31 July 2024) — modern drone aerial photograph (Wikimedia Commons)',
     repository: 'Wikimedia Commons',
     sourceTier: 'secondary',
     archiveRef: 'Commons Arial view of Longton Park Stoke-On-Trent.jpg',
@@ -9713,15 +9713,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'BW192/3/1/23/1/6',
     url: 'https://collections.canalrivertrust.org.uk/bw192.3.1.23.1.6',
   },
-  crt_bw192_3_1_23_5_3: {
-    id: 'crt_bw192_3_1_23_5_3',
-    label:
-      'Canal & River Trust BW192/3/1/23/5/3: Black and white photograph showing a scene at Preston Brook Bridge on the Trent and Mersey Canal. Ta (c.1900)',
-    repository: 'Canal & River Trust Collections',
-    sourceTier: 'primary',
-    archiveRef: 'BW192/3/1/23/5/3',
-    url: 'https://collections.canalrivertrust.org.uk/bw192.3.1.23.5.3',
-  },
   crt_bw192_3_1_23_5_7: {
     id: 'crt_bw192_3_1_23_5_7',
     label:
@@ -10908,15 +10899,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'EAW027937',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW027937',
   },
-  bfa_eaw039842: {
-    id: 'bfa_eaw039842',
-    label:
-      'Britain from Above EAW039842: The Victoria Estate, Kirkhams and environs, Whitefield, 1951 (1951)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EAW039842',
-    url: 'https://www.britainfromabove.org.uk/en/image/EAW039842',
-  },
   bfa_eaw027936: {
     id: 'bfa_eaw027936',
     label:
@@ -10980,15 +10962,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'EPW036113',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW036113',
   },
-  bfa_eaw039838: {
-    id: 'bfa_eaw039838',
-    label:
-      'Britain from Above EAW039838: Kirkhams, Heaton Park Reservoir and environs, Whitefield, 1951 (1951)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EAW039838',
-    url: 'https://www.britainfromabove.org.uk/en/image/EAW039838',
-  },
   bfa_eaw038493: {
     id: 'bfa_eaw038493',
     label:
@@ -10997,14 +10970,6 @@ export const MEDIA_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'EAW038493',
     url: 'https://www.britainfromabove.org.uk/en/image/EAW038493',
-  },
-  bfa_eaw039837: {
-    id: 'bfa_eaw039837',
-    label: 'Britain from Above EAW039837: Kirkhams and environs, Whitefield, 1951 (1951)',
-    repository: 'Historic England / Britain from Above (Aerofilms)',
-    sourceTier: 'official',
-    archiveRef: 'EAW039837',
-    url: 'https://www.britainfromabove.org.uk/en/image/EAW039837',
   },
   bfa_epw020009: {
     id: 'bfa_epw020009',
@@ -13211,14 +13176,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Past Track 16231 ((88/16231))',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16231',
   },
-  pasttrack_p6a3_39822: {
-    id: 'pasttrack_p6a3_39822',
-    label: 'Staffordshire Past Track 39822: Gnosall Village (1911)',
-    repository: 'Staffordshire Past Track',
-    sourceTier: 'primary',
-    archiveRef: 'Past Track 39822 (A Lloyd-059a (232/39822))',
-    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39822',
-  },
   pasttrack_p6a3_40677: {
     id: 'pasttrack_p6a3_40677',
     label: 'Staffordshire Past Track 40677: Burslem Park (1911)',
@@ -13600,14 +13557,6 @@ export const MEDIA_SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Past Track 33353 (SD1480/047-19 (204/33353))',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33353',
-  },
-  pasttrack_p6a3_24731: {
-    id: 'pasttrack_p6a3_24731',
-    label: 'Staffordshire Past Track 24731: Stone Senior School Sports Day (1944)',
-    repository: 'Staffordshire Past Track',
-    sourceTier: 'primary',
-    archiveRef: 'Past Track 24731 (MSE01.jpg (55/24731))',
-    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=24731',
   },
   pasttrack_p6a3_33184: {
     id: 'pasttrack_p6a3_33184',
@@ -14824,7 +14773,7 @@ export const MEDIA_SOURCES = {
   },
   thepotteries_sync57_2000_century_street_potteries_loop_2000: {
     id: 'thepotteries_sync57_2000_century_street_potteries_loop_2000',
-    label: 'ThePotteries.org: Century Street Potteries Loop Line bridge, Hanley (2000) (2000)',
+    label: 'ThePotteries.org: Century Street Potteries Loop Line bridge, Hanley (2000)',
     repository: 'ThePotteries.org',
     sourceTier: 'secondary',
     archiveRef: 'ThePotteries.org loop_line/hanley_4.htm (2000.jpg)',

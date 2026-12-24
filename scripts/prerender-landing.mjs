@@ -87,7 +87,10 @@ export async function prerenderLanding({ distDir = DEFAULT_DIST_DIR } = {}) {
     );
   }
 
-  const finalHtml = templateHtml.replace(ROOT_PLACEHOLDER, `<div id="root">${renderedHtml}</div>`);
+  const finalHtml = templateHtml.replace(
+    ROOT_PLACEHOLDER,
+    () => `<div id="root">${renderedHtml}</div>`
+  );
   fs.writeFileSync(indexHtmlPath, finalHtml, 'utf8');
   const swStamp = stampServiceWorkerAppCache(distDir);
   return {

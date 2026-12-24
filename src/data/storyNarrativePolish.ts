@@ -109,14 +109,12 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
       whyItChanged:
         'Now protected within the Caldon Canal Conservation Area, the historic canal bridge and towpath masonry remain intact while surrounding industrial yards gave way to leafy banks.',
     },
-  ],
-  'canal-milemarker-winding-hole': [
     {
       pairId: 'caldon-canal-cast-iron-milestones',
       whatYouAreLookingAt:
         'Cast-iron Caldon Canal towpath milemarkers recorded in September 1954 and in 2003 along the Bucknall–Northwood reach.',
       whyItChanged:
-        'Originally cast to calculate boatmen’s toll charges to Etruria and Uttoxeter, the surviving markers have been repainted and preserved as listed-style heritage features along the walking towpath.',
+        'Originally cast to calculate boatmen’s toll charges to Etruria and Uttoxeter, the surviving markers have been repainted and preserved as listed-style heritage features along the towpath.',
     },
   ],
 
@@ -138,15 +136,6 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Cladding, signage, and modern casting bays updated the street elevation over half a century, yet Goodwin’s remains an active heavy steel foundry on the exact same canalside site.',
     },
   ],
-  'hanley-pottery-bucknall-new-road': [
-    {
-      pairId: 'falcon-works-weatherby-hanley',
-      whatYouAreLookingAt:
-        'J. H. Weatherby & Sons’ Falcon Pottery Works in Hanley (Grade II listed) in October 1963 and August 2010.',
-      whyItChanged:
-        'While neighbouring potbanks were demolished after the Clean Air Act and industry contraction, Falcon Works’ Victorian brick ranges survived as a rare listed landmark.',
-    },
-  ],
   'eastwood-emma-bridgewater-pottery': [
     {
       pairId: 'eastwood-emma-bridgewater-pottery',
@@ -154,6 +143,13 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Eastwood Pottery on Lichfield Street beside the Caldon Canal in August 1963 and May 2024.',
       whyItChanged:
         'Instead of being cleared like nearby factories, the Victorian red-brick works was revived as Emma Bridgewater Pottery—keeping active ceramic production and its canal courtyard alive.',
+    },
+    {
+      pairId: 'falcon-works-weatherby-hanley',
+      whatYouAreLookingAt:
+        'J. H. Weatherby & Sons’ Falcon Pottery Works in Hanley (Grade II listed) in October 1963 and August 2010.',
+      whyItChanged:
+        'While neighbouring potbanks were demolished after the Clean Air Act and industry contraction, Falcon Works’ Victorian brick ranges survived as a rare listed landmark.',
     },
     {
       pairId: 'nelson-pottery-caldon-canal-hanley',
@@ -222,6 +218,13 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
       whyItChanged:
         'Forty years of tree growth have turned freshly sculpted colliery spoil heaps into mature woodland, lakes, and public parkland.',
     },
+    {
+      pairId: 'sneyd-colliery-sneyd-hill-park',
+      whatYouAreLookingAt:
+        'Sneyd Colliery and its towering spoil tip seen from Sneyd Street in November 1963 compared with the reclaimed green hillside at Sneyd Hill in November 2016.',
+      whyItChanged:
+        'After the deep pit closed, the industrial tip and pithead buildings were landscaped into public parkland overlooking Burslem and the northern corridor.',
+    },
   ],
   'young-river-trent': [
     {
@@ -248,6 +251,13 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'St Mary the Virgin Parish Church on the hilltop at Bucknall—photographed in winter 1955–1956 and again in May 2020.',
       whyItChanged:
         'Ward & Son’s 1856 stone church stands virtually untouched on the ridge, surrounded today by fuller mature trees across the churchyard.',
+    },
+    {
+      pairId: 'st-chads-church-bagnall-1857-2024',
+      whatYouAreLookingAt:
+        'St. Chad’s Parish Church in Bagnall (historic parish of Bucknall-cum-Bagnall)—recorded in 1857 and photographed again in December 2024.',
+      whyItChanged:
+        'Set on the moorland ridge above Bucknall, the stone village church retains its nineteenth-century silhouette across 167 years while churchyard trees have matured around it.',
     },
   ],
   'corridor-inns-and-pubs': [
@@ -305,13 +315,6 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Sacred Heart Catholic Church on Jasper Street in Hanley—captured by Bert Bentley in October 1963 and photographed again in July 2022.',
       whyItChanged:
         'The Victorian brick church remains an active listed landmark on Jasper Street, with cleaner masonry and surrounding trees replacing the smoky mid-century streetscape.',
-    },
-    {
-      pairId: 'st-chads-church-bagnall-1857-2024',
-      whatYouAreLookingAt:
-        'St. Chad’s Parish Church in Bagnall (historic parish of Bucknall-cum-Bagnall)—recorded in 1857 and photographed again in December 2024.',
-      whyItChanged:
-        'Set on the moorland ridge above Bucknall, the stone village church retains its nineteenth-century silhouette across 167 years while churchyard trees have matured around it.',
     },
   ],
   '962-leek-road-trent-terrace': [
@@ -409,13 +412,22 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'The working colliery headstocks and coal wagons that once dominated Adderley Green have vanished, leaving a surfaced commuter road bordered by modern housing and green verges.',
     },
   ],
-  'hanley-markets-halls-and-theatres': [
+  'corridor-policing-courts-and-elections': [
     {
-      pairId: 'bethesda-chapel-albion-street-1963-2017',
+      pairId: 'hanley-town-hall-albion-street',
       whatYouAreLookingAt:
-        'The monumental classical frontage of Bethesda Methodist Chapel on Albion Street, Hanley—photographed in October 1963 and again in November 2017.',
+        'Hanley Town Hall at the top of Albion Street—photographed by Bert Bentley in October 1963 and seen along the conserved civic frontage around 2000.',
       whyItChanged:
-        'Built to seat over 2,000 people for worship, lectures, and civic gatherings in central Hanley, the Grade II* frontage survived surrounding post-war redevelopment through dedicated heritage restoration.',
+        'Originally built as the Queen’s Hotel in 1869 before serving as Hanley’s municipal offices and courts, the grand Victorian stone facade survived surrounding town-centre redevelopment.',
+    },
+  ],
+  'shelton-bar-ironworks-and-corridor-industry': [
+    {
+      pairId: 'etruria-park-fountain-shelton-bar',
+      whatYouAreLookingAt:
+        'The ornamental drinking fountain in Etruria Park—captured on a 1906 postcard with Wedgwood’s Etruria Works and Shelton industry behind, and photographed again around 2000–2005.',
+      whyItChanged:
+        'The heavy furnaces and pottery ranges across the Etruria valley have disappeared, leaving the restored Victorian park fountain framed by open trees.',
     },
   ],
   'bucknall-farms-allotments-charities': [

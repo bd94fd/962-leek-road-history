@@ -211,7 +211,7 @@ export function useHistoricMapGps({
         typeof navigator.geolocation.getCurrentPosition !== 'function')
     ) {
       setLocationStatus(
-        'Location isn’t available in this browser — you can still explore every Bucknall stop freely.'
+        'Location isn’t available in this browser — you can still explore every Bucknall place freely.'
       );
       return;
     }
@@ -236,7 +236,7 @@ export function useHistoricMapGps({
       if (!isWatching || consecutiveGpsErrorsRef.current >= 3) {
         stopGpsTracking(false);
         setLocationStatus(
-          'Couldn’t determine your location right now — you can still browse all stops on the map.'
+          'Couldn’t determine your location right now — you can still browse all places on the map.'
         );
       } else {
         setIsLocating(false);

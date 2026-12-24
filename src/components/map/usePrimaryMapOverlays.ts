@@ -910,9 +910,7 @@ export function usePrimaryMapOverlays({
     ) => {
       const meta = buildLandmarkMarkerMeta(landmark);
       const coords: [number, number] = overrideLatLng ?? [landmark.lat, landmark.lon];
-      const isSpotlighted = Boolean(
-        spotlightLandmarkIdRef.current && spotlightLandmarkIdRef.current === landmark.id
-      );
+      const isSpotlighted = Boolean(spotlightLandmarkId && spotlightLandmarkId === landmark.id);
       const marker = L.marker(coords, {
         icon: meta.createIcon(),
         title: meta.stopNumber ? `Stop ${meta.stopNumber}: ${landmark.title}` : landmark.title,
@@ -1137,7 +1135,17 @@ export function usePrimaryMapOverlays({
           fanOutSpiderfyPins(groupPins, { x: cx, y: cy }, [hubLat, hubLon], '3 3', 0.75, 32);
         }
       } else {
-        const nodes = clusterProjectedPins(projected, radius);
+        const activeSpotlightId = spotlightLandmarkId;
+        const clusterCandidates = activeSpotlightId
+          ? projected.filter((pin) => pin.id !== activeSpotlightId)
+          : projected;
+        if (activeSpotlightId) {
+          const spotlightPin = projected.find((pin) => pin.id === activeSpotlightId);
+          if (spotlightPin) {
+            desiredLandmarks.set(spotlightPin.item.id, { landmark: spotlightPin.item });
+          }
+        }
+        const nodes = clusterProjectedPins(clusterCandidates, radius);
         for (const node of nodes) {
           if (node.kind === 'single') {
             desiredLandmarks.set(node.pin.item.id, { landmark: node.pin.item });
@@ -1352,6 +1360,7 @@ export function usePrimaryMapOverlays({
     tourStepIndex,
     mapZoom,
     expandedClusterId,
+    spotlightLandmarkId,
     updateRovingMarkerId,
     markersLayerRef,
     spiderfyLayerRef,

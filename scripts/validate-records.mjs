@@ -929,6 +929,17 @@ export function validateStorySamePlaceSliders(
     }
 
     if (beforeMeta && afterMeta) {
+      if (beforeMeta.linkageScope === 'wider_potteries_unpinned') {
+        errors.push(
+          `${label}: beforeFile "${pair.beforeFile}" has linkageScope "wider_potteries_unpinned" and must not be used in an in-story Then & Now slider`
+        );
+      }
+      if (afterMeta.linkageScope === 'wider_potteries_unpinned') {
+        errors.push(
+          `${label}: afterFile "${pair.afterFile}" has linkageScope "wider_potteries_unpinned" and must not be used in an in-story Then & Now slider`
+        );
+      }
+
       const cats = new Set([beforeMeta.category, afterMeta.category]);
       if (cats.has('Maps & Aerials') && cats.has('Historic Photographs')) {
         errors.push(

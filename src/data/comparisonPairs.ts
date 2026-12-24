@@ -1215,7 +1215,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the 19 September 1954 British Waterways inspection photograph of a Caldon Canal cast-iron milestone against a surviving historic cast-iron milemarker along the towpath.',
     landmarkId: 'trent-valley-caldon-canal-panorama',
-    storyId: 'canal-milemarker-winding-hole',
+    storyId: 'statutory-heritage-caldon-and-abbey',
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: ['crt_bw192_3_2_1_5_20', 'commons_caldon_milemarker_2003'],
   },
@@ -1324,19 +1324,19 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'sneyd-colliery-sneyd-hill-park',
-    title: 'Sneyd Colliery & Sneyd Hill Park (1946 vs 2016)',
-    shortLabel: 'Sneyd Colliery (1946 vs 2016)',
+    title: 'Sneyd Colliery & Sneyd Hill Park (1963 vs 2016)',
+    shortLabel: 'Sneyd Colliery (1963 vs 2016)',
     location: 'Sneyd Hill, Burslem / Hanley North Corridor',
-    beforeFile: 'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
+    beforeFile: 'pasttrack_1963_sneyd_colliery_and_spoil_tip_from_33449.jpg',
     afterFile: 'commons_2016_burslem_sneyd_hill_5209142.jpg',
-    beforeLabel: '12 Jul 1946 (Sneyd Colliery, Aerofilms EAW001875)',
+    beforeLabel: 'Nov 1963 (Sneyd Colliery & Spoil Tip, Past Track 33449)',
     afterLabel: '19 Nov 2016 (Sneyd Hill, Burslem)',
     notes:
-      'Compare the 12 July 1946 Aerofilms aerial view of Sneyd Colliery and its sprawling spoil tips against the reclaimed green slopes of Sneyd Hill seventy years later.',
+      'Compare the November 1963 ground-level view of Sneyd Colliery and its spoil tip from Sneyd Street against the reclaimed green slopes of Sneyd Hill fifty-three years later.',
     landmarkId: 'sneyd-colliery-sneyd-hill',
     storyId: 'deep-pit-sneyd-and-mossfield-disasters',
     timelineEventId: '1942-sneyd-colliery-disaster',
-    sourceIds: ['bfa_eaw001875', 'commons_2016_burslem_sneyd_hill_5209142'],
+    sourceIds: ['pasttrack_sync57_33449', 'commons_2016_burslem_sneyd_hill_5209142'],
   },
   {
     id: 'millrise-congregational-milton-baptist-chapel',
@@ -1534,7 +1534,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare Bert Bentley’s October 1963 photograph of J. H. Weatherby & Sons’ Falcon Pottery Works in Hanley against the surviving red-brick works elevation forty-seven years later.',
     landmarkId: 'falcon-works-hanley',
-    storyId: 'hanley-pottery-bucknall-new-road',
+    storyId: 'eastwood-emma-bridgewater-pottery',
     timelineEventId: '1931-aerofilms-aerial-survey',
     sourceIds: ['pasttrack_32786', 'commons_geograph_1992584'],
   },
@@ -2217,7 +2217,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '24 Nov 2012 (Former Ground off Trentmill Road)',
     notes:
       'Compare Eastwood Hanley F.C.’s May 1989 matchday pitch off Trentmill Road against the cleared former football ground site twenty-three years later.',
-    landmarkId: 'joiners-square-caldon-gateway',
+    landmarkId: 'all-saints-church-joiners-square',
     storyId: 'corridor-sporting-grounds-and-clubs',
     sourceIds: [
       'nls_os_natgrid_10k',
@@ -2282,7 +2282,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare Bert Bentley’s October 1963 portrait view of the Bethesda New Connexion Methodist Chapel frontage on Albion Street against the conserved Grade II* classical facade in November 2017.',
     landmarkId: 'bethesda-methodist-chapel-hanley',
-    storyId: 'hanley-markets-halls-and-theatres',
+    storyId: 'corridor-nonconformist-chapels',
     sourceIds: ['pasttrack_p6a3_38280', 'commons_w88_geograph_5614250'],
   },
   {
@@ -2327,7 +2327,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the 1857 archival view of St. Chad’s Church in Bagnall against the Grade II listed village parish church 167 years later.',
     landmarkId: 'bagnall-st-chads-church',
-    storyId: 'bagnall-and-corridor-churches',
+    storyId: 'village-school-and-st-marys',
     sourceIds: ['pasttrack_p6a3_28136', 'commons_w86_geograph_7949254'],
   },
   {
@@ -2390,6 +2390,43 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     landmarkId: 'moorcroft-pottery-cobridge',
     storyId: 'northwood-park-schools-and-loop-line',
     sourceIds: ['pasttrack_p6a3_315', 'commons_2018_moorcroft_pottery_cobridge_5867573'],
+  },
+  {
+    id: 'hanley-town-hall-albion-street',
+    title: 'Hanley Town Hall, Albion Street (1963 vs c.2000)',
+    shortLabel: 'Hanley Town Hall (1963 vs c.2000)',
+    location: 'Albion Street, Hanley',
+    beforeFile: 'pasttrack_1963_hanley_town_hall_38270.jpg',
+    afterFile: 'potteries_2000_streets_hanley_albion_st_index_hanley_th.jpg',
+    beforeLabel: 'Oct 1963 (Hanley Town Hall, Past Track 38270)',
+    afterLabel: 'c.2000 (Hanley Town Hall, Albion Street)',
+    notes:
+      'Compare Bert Bentley’s October 1963 photograph of Hanley Town Hall at the head of Albion Street against the conserved Victorian civic frontage around 2000.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    storyId: 'corridor-policing-courts-and-elections',
+    sourceIds: [
+      'pasttrack_sync57_38270',
+      'thepotteries_p6a3_streets_hanley_albion_st_index_hanley_th',
+    ],
+  },
+  {
+    id: 'etruria-park-fountain-shelton-bar',
+    title: 'Etruria Park Fountain & Industrial Valley (1906 vs 2000–2005)',
+    shortLabel: 'Etruria Park Fountain (1906 vs 2000s)',
+    location: 'Etruria Park / Shelton Bar Valley, Stoke-on-Trent',
+    beforeFile: 'potteries_1906_1906_postcard_of_the_fountain_1906_postcard.jpg',
+    afterFile: 'potteries_2000_ornamental_drinking_fountain_e_fountain.jpg',
+    beforeLabel: '1906 (Etruria Park Fountain & Works Postcard)',
+    afterLabel: 'c.2000–2005 (Etruria Park Ornamental Fountain)',
+    notes:
+      'Compare the 1906 postcard of Etruria Park’s ornamental drinking fountain with industrial chimneys behind against the restored park fountain around 2000–2005.',
+    landmarkId: 'etruria-staircase-lock-caldon-junction',
+    storyId: 'shelton-bar-ironworks-and-corridor-industry',
+    sourceIds: [
+      'thepotteries_sync57_1906_1906_postcard_of_the_fountain_1906_postcard',
+      'thepotteries_sync57_1998_the_bridge_inn_next_to_the_can_bridge',
+      'tna_c16_1065_s14a_shelton_bar_iron_1875',
+    ],
   },
 ];
 

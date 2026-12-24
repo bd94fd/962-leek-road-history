@@ -396,7 +396,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02397,
     lon: -2.1559,
     imageFile: 'commons_2014_a5009_junction_a52_4074863.jpg',
-    secondaryImageFiles: [],
+    secondaryImageFiles: [
+      'pasttrack_1964_werrington_rd_finney_39146.png',
+      'potteries_1950s_aerial_leek_road_finney.png',
+    ],
   },
   {
     id: 'new-finney-gardens-pub',
@@ -897,6 +900,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.023336,
     lon: -2.159926,
     imageFile: 'commons_2015_meakin_cricket_club_5078882.jpg',
+    secondaryImageFiles: ['potteries_1950s_aerial_goodwin.png'],
   },
   {
     id: 'bucknall-china-works',
@@ -1041,6 +1045,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'bfa_1937_epw053359_broom_street_northwood.jpg',
       'flickr_14952632061.jpg',
       'flickr_53413828477.jpg',
+      'potteries_2000_parks_northwood_1_plan.jpg',
+      'potteries_1898_parks_northwood_1_1898.jpg',
     ],
   },
   {
@@ -1093,6 +1099,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
+      'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
     ],
   },
   {
@@ -1250,7 +1257,11 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.046141,
     lon: -2.113883,
     imageFile: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
-    secondaryImageFiles: ['commons_2007_stone_cottage_jack_hays_lane_339376.jpg'],
+    secondaryImageFiles: [
+      'commons_2007_stone_cottage_jack_hays_lane_339376.jpg',
+      'pasttrack_1964_pool_house_farm_bucknall_38852.jpg',
+      'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
+    ],
   },
   {
     id: 'lillydale-colliery',
@@ -1426,6 +1437,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.12677,
     imageFile: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
     secondaryImageFiles: [
+      'commons_2018_lawn_farm_moated_site.jpg',
       'pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg',
       'commons_2006_berryhill_pithead_wheels_331953.jpg',
       'commons_2015_berryhill_pithead_wheels_4769094.jpg',
@@ -1948,6 +1960,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1213,
     imageFile: 'potteries_1925_adderley_green_colliery.jpg',
     secondaryImageFiles: [
+      'pasttrack_1900_anchor_road_adderley_green_photograp_12246.jpg',
       'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
       'commons_2014_anchor_road_adderley_green_4068718.jpg',
       'potteries_1960_anchor_road_adderley_green_loo_adderley_green.jpg',
@@ -2005,6 +2018,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_2000_ornamental_drinking_fountain_e_fountain.jpg',
       'potteries_2000_footbridge_over_the_trent_mers_walk_bridge.jpg',
       'potteries_2000_cast_iron_canal_milepost_by_sh_mile_post.jpg',
+      'wellcome_1846_rxkff3kw_v0041158.jpg',
     ],
   },
   {
@@ -2492,6 +2506,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1772,
     imageFile: 'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
     secondaryImageFiles: [
+      'potteries_2000_streets_hanley_albion_st_index_hanley_th.jpg',
       'bfa_1929_epw028010_hanley_town_centre.jpg',
       'bfa_1934_epw045335_fairfield_britannia_and_vulcan_potte.jpg',
       'bfa_1934_epw045337_fairfield_britannia_and_vulcan_potte.jpg',
