@@ -6,6 +6,7 @@ import { LOCAL_STORIES } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { parseHashState } from '../utils/hashState';
 import { resolveLocalPlateForPoint } from '../utils/leafletLayerHelper';
+import { filterPublicStories } from '../utils/publicVisibility';
 import { selectHistoricLayerForStory } from '../utils/storyMapLayer';
 
 describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
@@ -103,7 +104,7 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     expect(hospitalPlate?.imageFile).toContain('commons_1902_bucknall_hospital_plan');
   });
 
-  it('uses verified photographic covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 3 paragraphs', () => {
+  it('uses verified photographic covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 4–6 paragraphs', () => {
     const expectedCovers: Record<string, { file: string; landscape: boolean }> = {
       'corridor-nonconformist-chapels': {
         file: 'pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg',
@@ -175,7 +176,8 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
       render(<App />);
 
       const playButtons = await screen.findAllByTestId(/^story-card-play-/, {}, { timeout: 5000 });
-      expect(playButtons.length).toBeGreaterThanOrEqual(38);
+      const expectedPublicCount = filterPublicStories(LOCAL_STORY_SUMMARIES, false).length;
+      expect(playButtons.length).toBe(expectedPublicCount);
 
       for (const btn of playButtons) {
         const visibleText = (btn.textContent ?? '').replace(/\s+/g, ' ').trim();

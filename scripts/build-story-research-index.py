@@ -135,7 +135,9 @@ const payload = {
     url: src.url || '',
     accessNote: src.accessNote || '',
   })),
-  archivalRecordsCount: Array.isArray(archivalRecords.records) ? archivalRecords.records.length : 0,
+  archivalRecordsCount: Array.isArray(archivalRecords.transcriptions)
+    ? archivalRecords.transcriptions.length
+    : 0,
   timeline: (timelineMod.TIMELINE || []).map((ev) => ({
     id: ev.id,
     year: ev.year || '',

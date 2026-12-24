@@ -4694,14 +4694,17 @@ export interface StatutoryHeritageRecord {
 }
 
 /**
- * 65 official statutory heritage designations across the Bucknall, Northwood,
+ * 66 official statutory heritage designations across the Bucknall, Northwood,
  * Bagnall, Upper Caldon Canal, and Trent Valley corridor around 962 Leek Road
- * (ST1 6AT): 3 Conservation Areas (Caldon Canal Refs 21 & 469, Hanley Park Ref 22),
- * 1 Grade II* Registered Park and Garden (Hanley Park NHLE 1001328), 6 Grade II*
- * listed buildings (Cheddleton Flint Mill), 51 Historic England Grade II listed
- * buildings, and 4 Scheduled Monuments (Hulton Abbey NHLE 1021284, Simfields
- * Moated Site NHLE 1009965, Lawn Farm Moated Site NHLE 1011060, and Consall Lime
- * Kilns NHLE 1021002), verified via planning.data.gov.uk & Historic England.
+ * (ST1 6AT): 3 Conservation Areas — only 2 Stoke-on-Trent City Council
+ * conservation areas touch the corridor (Caldon Canal Ref 21 and Hanley Park
+ * Ref 22), while Ref 469 is the Staffordshire Moorlands upper reach of the
+ * Caldon Canal — plus 1 Grade II* Registered Park and Garden (Hanley Park
+ * NHLE 1001328), 6 Grade II* listed buildings, 52 Historic England Grade II
+ * listed buildings, and 4 Scheduled Monuments (Hulton Abbey NHLE 1021284,
+ * Simfields Moated Site NHLE 1009965, Lawn Farm Moated Site NHLE 1011060, and
+ * Consall Lime Kilns NHLE 1021002), verified via planning.data.gov.uk &
+ * Historic England.
  */
 export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
   {

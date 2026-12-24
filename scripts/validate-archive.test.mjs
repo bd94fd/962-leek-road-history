@@ -2,12 +2,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   collectActiveSourceIds,
+  validateArchiveHomonymScreening,
   validateCrossStoryUniqueCovers,
   validateDossierLiveSummaryParity,
   validateDossierSection9Parity,
   validateLandingCounts,
   validatePr176StoriesUiRegressions,
   validatePublicIsolationAndWalkCopy,
+  validateStatutoryHeritageStoryParity,
   validateStoryNarrativePolish,
   validateTwoTabDocsParity,
   validateWiderPotteriesIsolation,
@@ -330,5 +332,141 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     expect(leakyPublicErrs.some((e) => e.includes('src/App.tsx'))).toBe(true);
     expect(leakyPublicErrs.some((e) => e.includes('HistoricMapBanners.tsx'))).toBe(true);
     expect(leakyPublicErrs.some((e) => e.includes('HistoricMapRightRail.tsx'))).toBe(true);
+  });
+
+  it('Check 13g matches statutory-heritage-caldon-and-abbey by story ID unconditionally and checks totals only when cited', () => {
+    const records = [
+      { designation: 'Grade II Listed Building' },
+      { designation: 'Grade II Listed Building' },
+      { designation: 'Scheduled Monument' },
+    ];
+    // Narrative without raw counts passes even when title has no "Statutory|Protected Heritage"
+    const cleanNarrativeStory = {
+      id: 'statutory-heritage-caldon-and-abbey',
+      title: 'A Cut Above the Rest: The Battle to Save the Caldon Canal',
+      hook: 'Volunteers saved the canal lock by lock.',
+      paragraphs: ['The canal survives beside the Abbey ruins.'],
+      spotToday: 'Walk along the towpath.',
+      didYouKnow: 'Volunteers cleared the silt by hand.',
+    };
+    expect(
+      validateStatutoryHeritageStoryParity({
+        story: cleanNarrativeStory,
+        storySummary: { id: cleanNarrativeStory.id, hook: cleanNarrativeStory.hook },
+        statutoryRecords: records,
+      })
+    ).toEqual([]);
+
+    // Stale sub-count is caught unconditionally regardless of title
+    const staleStory = {
+      ...cleanNarrativeStory,
+      paragraphs: ['The corridor lists 22 Grade II buildings and three Scheduled Monuments.'],
+    };
+    const staleErrs = validateStatutoryHeritageStoryParity({
+      story: staleStory,
+      storySummary: { id: staleStory.id, hook: 'Covers 29 protected sites.' },
+      statutoryRecords: records,
+    });
+    expect(staleErrs.some((e) => e.includes('stale statutory heritage sub-count'))).toBe(true);
+    expect(staleErrs.some((e) => e.includes('Grade II count (2)'))).toBe(true);
+    expect(staleErrs.some((e) => e.includes('localStoriesIndex.ts'))).toBe(true);
+  });
+
+  it('Check 13b screens all homonymExclusions.json patterns while honoring Caldon Canal Stockton Brook exceptions and caveats', () => {
+    const policy = {
+      homonymPatterns: [
+        '\\bLincolnshire\\b(?!\\s+Regiment)',
+        '\\bStockton\\s+Brook\\b',
+        '\\bSneyd\\s+Park\\b',
+        '\\bHednesford\\b',
+      ],
+      corridorExceptions: [
+        {
+          id: 'caldon-canal-stockton-brook-flight',
+          pattern: '\\bStockton\\s+Brook\\b',
+          requiredContext: '\\bCaldon\\s+Canal\\b',
+        },
+      ],
+    };
+
+    // Allowed: Caldon Canal Stockton Brook exception and explicit disambiguation caveat
+    expect(
+      validateArchiveHomonymScreening({
+        manifestEntries: [
+          {
+            file: 'caldon_lock.jpg',
+            caption: 'Grade II Stockton Brook Top Lock on the Caldon Canal',
+          },
+        ],
+        sources: [
+          {
+            id: 'src_ok',
+            label: 'Bucknall parish (distinct from Lincolnshire homonym)',
+          },
+        ],
+        stories: [
+          {
+            id: 'story_ok',
+            title: 'Canal Locks',
+            paragraphs: ['Boats climbed the Caldon Canal locks at Stockton Brook.'],
+          },
+        ],
+        homonymPolicy: policy,
+      })
+    ).toEqual([]);
+
+    // Rejected: residential Stockton Brook, Lincolnshire, Bristol Sneyd Park, Hednesford
+    const badErrs = validateArchiveHomonymScreening({
+      manifestEntries: [
+        { file: 'bad_house.jpg', caption: 'Cottage in Stockton Brook' },
+        { file: 'bad_hednesford.jpg', caption: 'Chapel in Hednesford' },
+      ],
+      sources: [{ id: 'src_bad', label: 'Bucknall, Lincolnshire parish register' }],
+      stories: [
+        {
+          id: 'story_bad',
+          title: 'Sneyd Park Villa',
+          paragraphs: ['Near Sneyd Park in Bristol.'],
+        },
+      ],
+      homonymPolicy: policy,
+    });
+    expect(badErrs).toHaveLength(4);
+    expect(badErrs.some((e) => e.includes('bad_house.jpg'))).toBe(true);
+    expect(badErrs.some((e) => e.includes('bad_hednesford.jpg'))).toBe(true);
+    expect(badErrs.some((e) => e.includes('src_bad'))).toBe(true);
+    expect(badErrs.some((e) => e.includes('story_bad'))).toBe(true);
+  });
+
+  it('rejects cross-story inline and hero photo reuse in validateStoryNarrativePolish', () => {
+    const manifest = [
+      { file: 'cover_a.jpg' },
+      { file: 'cover_b.jpg' },
+      { file: 'shared_inline.jpg' },
+    ];
+    const manifestByFile = new Map(manifest.map((entry) => [entry.file, entry]));
+    const errs = validateStoryNarrativePolish({
+      stories: [
+        { id: 'story-a', heroImageFile: 'cover_a.jpg', paragraphs: ['P1', 'P2'] },
+        { id: 'story-b', heroImageFile: 'cover_b.jpg', paragraphs: ['P1', 'P2'] },
+      ],
+      manifestByFile,
+      comparisonPairIds: new Set(),
+      storyInlinePhotos: {
+        'story-a': [
+          { file: 'shared_inline.jpg', paragraphIndex: 0, whatItShows: 'A', whyItMatters: 'B' },
+        ],
+        'story-b': [
+          { file: 'shared_inline.jpg', paragraphIndex: 0, whatItShows: 'C', whyItMatters: 'D' },
+          { file: 'cover_a.jpg', paragraphIndex: 1, whatItShows: 'E', whyItMatters: 'F' },
+        ],
+      },
+    });
+    expect(
+      errs.some((e) => e.includes('shared_inline.jpg') && e.includes('reused across stories'))
+    ).toBe(true);
+    expect(errs.some((e) => e.includes('cover_a.jpg') && e.includes('reused across stories'))).toBe(
+      true
+    );
   });
 });

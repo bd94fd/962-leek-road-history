@@ -674,4 +674,59 @@ describe('Hugging Face open dataset export (offline)', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('populates gallery_image_files, emits uniform matched_films structs, and preserves audio manifest revision/bytes', async () => {
+    const { mapAudioManifestRows, mapLocalStoryRows } = await import('./hfDatasetMappers');
+    const { STORY_INLINE_PHOTOS } = await import('./storyNarrativePolish');
+
+    const storyRows = mapLocalStoryRows(LOCAL_STORIES, STORY_INLINE_PHOTOS);
+    expect(storyRows.length).toBe(LOCAL_STORIES.length);
+    const storiesWithGallery = storyRows.filter((row) => row.gallery_image_files.length > 0);
+    expect(storiesWithGallery.length).toBe(LOCAL_STORIES.length);
+
+    const expectedFilmKeys = [
+      'archive',
+      'channel',
+      'kind',
+      'match_note',
+      'start_seconds',
+      'still_image_file',
+      'title',
+      'url',
+      'year',
+      'youtube_id',
+    ];
+    let totalFilms = 0;
+    for (const row of storyRows) {
+      for (const film of row.matched_films) {
+        totalFilms += 1;
+        expect(Object.keys(film).sort()).toEqual(expectedFilmKeys);
+      }
+    }
+    expect(totalFilms).toBeGreaterThan(0);
+
+    const audioRows = mapAudioManifestRows(audioManifestJson);
+    expect(audioRows.length).toBeGreaterThan(0);
+    for (const row of audioRows) {
+      expect('revision' in row).toBe(true);
+      expect('bytes' in row).toBe(true);
+    }
+    const syntheticAudioRows = mapAudioManifestRows({
+      version: 5,
+      voices: { male: { id: 'male', label: 'Midlands Male', engine: 'chatterbox-turbo' } },
+      tracks: {
+        'story:test': {
+          male: {
+            src: '/audio/male/test.mp3',
+            durationSec: 12.5,
+            revision: 4,
+            bytes: 98765,
+            segments: [{ startSec: 0, endSec: 12.5 }],
+          },
+        },
+      },
+    });
+    expect(syntheticAudioRows[0].revision).toBe(4);
+    expect(syntheticAudioRows[0].bytes).toBe(98765);
+  });
 });

@@ -3,8 +3,9 @@
 Free Local Story Prose, Photo & Film QA Audit Script
 ====================================================
 
-Zero-budget reproducible local QA helper for bd94fd/962-leek-road-history.
-Kept outside `npm run verify` so CI remains 100% offline and deterministic.
+Zero-budget reproducible local & CI QA gate for bd94fd/962-leek-road-history.
+Runs 100% offline inside `npm run verify` and `.github/workflows/ci.yml` using
+zero-dependency Python stdlib fallbacks when optional ML/image libraries are absent.
 
 Checks:
   1. Readability & spoken-rhythm metrics:
@@ -359,7 +360,13 @@ def check_catalogue_clutter(story: dict[str, Any]) -> list[str]:
     fields: list[tuple[str, str]] = [
         ("hook", story["hook"]),
         *[(f"paragraphs[{i}]", p) for i, p in enumerate(story["paragraphs"])],
+        ("spotToday", story.get("spotToday", "")),
         ("didYouKnow", story["didYouKnow"]),
+        *[
+            (f"openQuestions[{i}].question", q.get("question", ""))
+            for i, q in enumerate(story.get("openQuestions") or [])
+            if isinstance(q, dict) and q.get("question")
+        ],
     ]
     for field_name, text in fields:
         for label, pat in RAW_ARCHIVAL_PATTERNS:
@@ -503,17 +510,22 @@ def run_perceptual_dedup(
         if len({u.split(":")[0] for u in uses}) > 1
     }
 
+    missing_files: list[str] = []
     if not has_pil and not has_imagehash:
+        for fname in sorted(file_usages):
+            if not (IMAGES_DIR / fname).exists():
+                missing_files.append(fname)
         return {
-            "backend": "unavailable",
+            "backend": "stdlib-fallback",
+            "threshold": threshold,
             "uniqueFilesChecked": len(file_usages),
+            "missingFiles": missing_files,
             "duplicateCovers": duplicate_covers,
             "sharedAcrossStories": shared_across_stories,
             "nearDuplicates": [],
         }
 
     hashes: dict[str, tuple[int, int]] = {}
-    missing_files: list[str] = []
 
     if has_imagehash:
         import imagehash  # type: ignore
@@ -623,6 +635,10 @@ def audit_films(stories: list[dict[str, Any]], videos: list[dict[str, Any]]) -> 
                     issues.append(f"{st['id']}: archive url '{url}' not in overviewData.ts VIDEOS")
                 else:
                     used_archive.add(url)
+            else:
+                issues.append(
+                    f"{st['id']}: unknown matchedFilms kind {film.get('kind')!r} (expected 'youtube' or 'archive')"
+                )
 
     return {
         "catalogTotal": len(videos),
@@ -690,6 +706,53 @@ def run_optional_ytdlp_timestamps(videos: list[dict[str, Any]]) -> dict[str, Any
             meta = json.loads(proc.stdout)
             chapters[yt_id] = meta.get("chapters") or []
     return {"available": True, "chapters": chapters}
+
+
+def collect_hard_failures(
+    stories: list[dict[str, Any]],
+    craft_gate_failures_total: int,
+    audio_failures: int,
+    dedup: dict[str, Any],
+    films: dict[str, Any],
+) -> list[str]:
+    """Return every hard-failure reason across craft gates, audio, photo dedup, films, tone, and enrichments."""
+    reasons: list[str] = []
+    if craft_gate_failures_total > 0:
+        reasons.append(f"craftGateFailuresTotal={craft_gate_failures_total}")
+    if audio_failures > 0:
+        reasons.append(f"audioAlignmentFailures={audio_failures}")
+    if films.get("issues"):
+        reasons.append(f"filmIssues={len(films['issues'])}")
+    if dedup.get("duplicateCovers"):
+        reasons.append(f"duplicateCovers={len(dedup['duplicateCovers'])}")
+    if dedup.get("sharedAcrossStories"):
+        reasons.append(f"sharedAcrossStories={len(dedup['sharedAcrossStories'])}")
+    if dedup.get("missingFiles"):
+        reasons.append(f"missingFiles={len(dedup['missingFiles'])}")
+    if dedup.get("nearDuplicates"):
+        reasons.append(f"nearDuplicates={len(dedup['nearDuplicates'])}")
+
+    valid_tones = set(ALL_TONES)
+    for st in stories:
+        sid = st.get("id", "<unknown>")
+        tone = st.get("tone")
+        if not tone or tone not in valid_tones:
+            reasons.append(f"{sid}: invalid or missing tone {tone!r} (expected one of {list(ALL_TONES)})")
+        if not st.get("openQuestions"):
+            reasons.append(f"{sid}: missing openQuestions")
+        if not st.get("matchedFilms"):
+            reasons.append(f"{sid}: missing matchedFilms")
+    return reasons
+
+
+def has_hard_failures(
+    stories: list[dict[str, Any]],
+    craft_gate_failures_total: int,
+    audio_failures: int,
+    dedup: dict[str, Any],
+    films: dict[str, Any],
+) -> bool:
+    return bool(collect_hard_failures(stories, craft_gate_failures_total, audio_failures, dedup, films))
 
 
 def main() -> int:
@@ -827,11 +890,19 @@ def main() -> int:
     if args.fetch_timestamps:
         report["ytDlpTimestamps"] = run_optional_ytdlp_timestamps(data["videos"])
 
-    has_hard_failures = craft_gate_failures_total > 0 or bool(films["issues"])
+    hard_failure_reasons = collect_hard_failures(
+        stories,
+        craft_gate_failures_total,
+        audio_failures,
+        dedup,
+        films,
+    )
+    failed = bool(hard_failure_reasons)
+    report["summary"]["hardFailureReasons"] = hard_failure_reasons
 
     if args.json:
         print(json.dumps(report, indent=2))
-        return 0 if (args.warn_only or not has_hard_failures) else 1
+        return 0 if (args.warn_only or not failed) else 1
 
     s = report["summary"]
     print("=== 962 Leek Road — Story Craft, Photo & Film QA Audit ===")
@@ -894,7 +965,12 @@ def main() -> int:
             if not item["audioAlignment"]["ok"]:
                 print(f"      audio: {item['audioAlignment']}")
 
-    return 0 if (args.warn_only or not has_hard_failures) else 1
+    if hard_failure_reasons:
+        print(f"Hard failures ({len(hard_failure_reasons)}):")
+        for reason in hard_failure_reasons:
+            print(f"  - {reason}")
+
+    return 0 if (args.warn_only or not failed) else 1
 
 
 if __name__ == "__main__":

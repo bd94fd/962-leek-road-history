@@ -1949,24 +1949,33 @@
     {
       "id": "lead_phs_conservation_areas",
       "sourceCategory": "society_page",
-      "sourceTitle": "Potteries Heritage Society — Conservation Areas of Stoke-on-Trent (6-Mile Caldon Canal Conservation Area)",
+      "sourceTitle": "Potteries Heritage Society — Conservation Areas of Stoke-on-Trent (Data Directory Summary)",
       "sourceUrl": "https://potteries.org.uk/conservation-areas-stoke-trent",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-23",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Profiles Stoke-on-Trent conservation areas including the 6-mile Caldon Canal Conservation Area spanning Etruria, Hanley, Birches Head, and Milton."
+        "Reproduces Stoke-on-Trent City Council's Data Directory of conservation areas (22 rows: 20 current + 2 superseded — Hitchman Street and Victoria Place, Fenton, absorbed into Victoria Road, Fenton in 2023).",
+        "Confirms the 6-mile Caldon Canal Conservation Area (CAA 2012; Ref 21 originally designated 30 September 1993), the 8-mile Trent and Mersey Canal Conservation Area (CAA 2011), and Hanley Park Conservation Area (CAA 2013), with no conservation area covering Leek Road or 962 Trent Terrace.",
+        "CAA years listed on the directory (2011, 2012, 2013) are Conservation Area Appraisal dates rather than statutory designation dates."
       ],
       "dates": [
-        "1993"
+        "1993",
+        "2011",
+        "2012",
+        "2013",
+        "2023"
       ],
       "personalNames": [],
       "placeNames": [
         "Caldon Canal",
+        "Trent and Mersey Canal",
+        "Hanley Park",
         "Stoke-on-Trent",
         "Birches Head",
-        "Milton"
+        "Milton",
+        "Fenton"
       ],
       "localityTags": [
         "Caldon Canal",
@@ -1976,10 +1985,10 @@
       "citedPrimaryReferences": [
         {
           "repository": "Stoke-on-Trent City Council / Potteries Heritage Society",
-          "reference": "Caldon Canal Conservation Area appraisal"
+          "reference": "Stoke-on-Trent Conservation Areas Data Directory (22 rows: 20 current + 2 superseded); Caldon Canal CAA 2012 (Ref 21 designated 30 Sep 1993); Trent and Mersey Canal CAA 2011; Hanley Park CAA 2013"
         }
       ],
-      "notes": "Quarantined conservation society summary. Phase 5A: Net-new statutory Caldon Canal & Hanley Park notices promoted via London Gazette 54183 (1995) & Notice 4245098 (2022) in rec-phase5a-ind-coope-sport-conservation-statutory; secondary PHS summary stays quarantined."
+      "notes": "Notion Sync #67 clarification: kept quarantined at secondary level. Reproduces Stoke-on-Trent City Council's Data Directory (22 rows: 20 current + 2 superseded — Hitchman Street & Victoria Place, Fenton, absorbed into Victoria Road, Fenton in 2023); confirms 6-mile Caldon Canal (CAA 2012, Ref 21 designated 30 Sep 1993), 8-mile Trent and Mersey Canal (CAA 2011), and Hanley Park (CAA 2013), with no conservation area covering Leek Road or 962 Trent Terrace; CAA years are appraisal dates, not designation dates. Phase 5A statutory Caldon Canal & Hanley Park notices remain verified via London Gazette 54183 (1995) & Notice 4245098 (2022) in rec-phase5a-ind-coope-sport-conservation-statutory."
     },
     {
       "id": "lead_phs_how_created_caldon_canal",
@@ -2097,24 +2106,42 @@
     {
       "id": "lead_greatorme_knottystudy",
       "sourceCategory": "society_page",
-      "sourceTitle": "North Staffordshire Railway Study Group — The Knotty (NSR Milton Junction & Potteries Loop Line)",
+      "sourceTitle": "Noel R. Walley — North Staffordshire Railway Passenger Services 1910–1999 (greatorme.org.uk, Jan 2000 / May 2003)",
       "sourceUrl": "https://greatorme.org.uk/knottystudy.htm",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-23",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Documents the North Staffordshire Railway (Knotty) branches through Bucknall, Milton Junction, and the Potteries Loop Line."
+        "Authored by Noel R. Walley (January 2000, updated May 2003), not the North Staffordshire Railway Study Group; contains 0 mentions of Bucknall.",
+        "Corroborates the 1927 Biddulph Valley line passenger closure (citing Rex Christiansen 1973, p. 153) and notes the Milton Junction convergence.",
+        "Records Mon–Fri Stoke-on-Trent passenger train-frequency figures: Biddulph branch 2 trains/day in 1887 & 1910 (closed 1927); Leek branch 7/8/7 trains/day (closed 1956); Churnet Valley 3/3/6/3 trains/day (closed 1965); Hanley/Burslem/Tunstall Potteries Loop Line 46/44/16/5 trains/day (closed 1964).",
+        "Cites April 1845 NSR incorporation, leaving an open citation conflict with Grace's Guide's 1846 Act date pending primary parliamentary Act inspection."
       ],
       "dates": [
-        "1864",
-        "1875",
-        "1923"
+        "1845",
+        "1887",
+        "1910",
+        "1927",
+        "1956",
+        "1964",
+        "1965",
+        "2000",
+        "2003"
       ],
-      "personalNames": [],
+      "personalNames": [
+        "Noel R. Walley",
+        "Rex Christiansen"
+      ],
       "placeNames": [
-        "Milton",
-        "Bucknall",
+        "Milton Junction",
+        "Stoke-on-Trent",
+        "Biddulph",
+        "Leek",
+        "Churnet Valley",
+        "Hanley",
+        "Burslem",
+        "Tunstall",
         "North Staffordshire Railway"
       ],
       "localityTags": [
@@ -2124,11 +2151,11 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "North Staffordshire Railway Study Group",
-          "reference": "NSR Potteries Loop & Leek branch notes"
+          "repository": "Noel R. Walley (greatorme.org.uk)",
+          "reference": "North Staffordshire Railway Passenger Services 1910–1999 (Jan 2000 / May 2003), citing Rex Christiansen (1973), p. 153"
         }
       ],
-      "notes": "Quarantined railway society page."
+      "notes": "Notion Sync #67 correction: kept quarantined at secondary level. Fixed prior misattribution to the North Staffordshire Railway Study Group (actual author: Noel R. Walley, Jan 2000 / May 2003; 0 mentions of Bucknall). Corroborates 1927 Biddulph line passenger closure (citing Rex Christiansen 1973 p. 153), notes Milton Junction convergence, and records Mon–Fri Stoke-on-Trent frequency figures (Biddulph 2 in 1887 & 1910 closed 1927; Leek 7/8/7 closed 1956; Churnet Valley 3/3/6/3 closed 1965; Hanley/Burslem/Tunstall loop 46/44/16/5 closed 1964). April 1845 incorporation citation conflict with Grace's Guide (1846) remains open."
     },
     {
       "id": "lead_potteries_abbey_hulton_district",

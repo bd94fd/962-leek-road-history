@@ -14,6 +14,7 @@ import HistoricMapTab from '../components/HistoricMapTab';
 import LookAroundYouPanel from '../components/LookAroundYouPanel';
 import StoryReaderModal from '../components/StoryReaderModal';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
+import { filterPublicStories } from '../utils/publicVisibility';
 
 describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
   const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
@@ -128,15 +129,18 @@ describe('Story-First Mobile Redesign — 5 Pillars Verification', () => {
     });
   });
 
-  it('Pillar 2: Stories tab provides local theme filter pills alongside walking-time filters', async () => {
+  it('Pillar 2: Stories tab provides local theme filter pills for the live public story corpus', async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    const expectedPublicCount = filterPublicStories(ENRICHED_LOCAL_STORIES, false).length;
     const themeGroup = await screen.findByRole('group', { name: 'Filter stories by local theme' });
     const canalPill = within(themeGroup).getByRole('button', { name: 'Caldon Canal & Trent' });
     await user.click(canalPill);
     expect(canalPill.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText(/Showing \d+ of 44 stories/i)).toBeTruthy();
+    expect(
+      screen.getByText(new RegExp(`Showing \\d+ of ${expectedPublicCount} stories`, 'i'))
+    ).toBeTruthy();
   });
 
   it('Pillar 3: Map defaults to simplified Tap & See mode with Historic era vs Today toggle, colour-coded local theme pills, and collapsed Era & Fade tools', async () => {

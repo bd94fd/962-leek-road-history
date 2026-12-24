@@ -81,7 +81,7 @@ describe('962 Leek Road public privacy isolation & #private/962 access', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('filters 962-leek-road-trent-terrace out of public Stories feed and search (38 public stories)', async () => {
+  it('filters 962-leek-road-trent-terrace out of public Stories feed and search dynamically', async () => {
     const user = userEvent.setup();
     render(
       <ExploreBelowFold

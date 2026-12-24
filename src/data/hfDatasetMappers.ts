@@ -64,6 +64,8 @@ export interface AudioManifestJson {
         src: string;
         durationSec: number;
         segments: Array<{ startSec: number; endSec: number }>;
+        revision?: number;
+        bytes?: number;
       }
     >
   >;
@@ -498,32 +500,51 @@ export function mapImageManifestRows(manifest: readonly ImageManifestRecord[]) {
   }));
 }
 
-export function mapLocalStoryRows(stories: readonly LocalStory[]) {
-  return stories.map((story, index) => ({
-    order: index + 1,
-    id: story.id,
-    title: story.title,
-    hook: story.hook,
-    adventure_id: story.adventureId,
-    route_tier: story.routeTier ?? null,
-    theme_ids: [...(story.themeIds ?? [])],
-    timeline_eras: [...(story.timelineEras ?? [])],
-    era: story.era,
-    landmark_id: story.landmarkId,
-    hero_image_file: story.heroImageFile,
-    gallery_image_files: [],
-    gallery_query: story.galleryQuery ?? null,
-    tone: story.tone ?? null,
-    paragraphs: story.paragraphs,
-    spot_today: story.spotToday,
-    did_you_know: story.didYouKnow,
-    open_questions: (story.openQuestions ?? []).map(({ question, clue }) => ({
-      question,
-      ...(clue ? { clue } : {}),
-    })),
-    matched_films: story.matchedFilms ?? [],
-    source_ids: story.sourceIds,
-  }));
+export function mapLocalStoryRows(
+  stories: readonly LocalStory[],
+  inlinePhotosByStory: Readonly<Record<string, readonly { file: string }[]>> = {}
+) {
+  return stories.map((story, index) => {
+    const inlineFiles = Array.from(
+      new Set((inlinePhotosByStory[story.id] ?? []).map((cue) => cue.file).filter(Boolean))
+    );
+    return {
+      order: index + 1,
+      id: story.id,
+      title: story.title,
+      hook: story.hook,
+      adventure_id: story.adventureId,
+      route_tier: story.routeTier ?? null,
+      theme_ids: [...(story.themeIds ?? [])],
+      timeline_eras: [...(story.timelineEras ?? [])],
+      era: story.era,
+      landmark_id: story.landmarkId,
+      hero_image_file: story.heroImageFile,
+      gallery_image_files: inlineFiles,
+      gallery_query: story.galleryQuery ?? null,
+      tone: story.tone ?? null,
+      paragraphs: story.paragraphs,
+      spot_today: story.spotToday,
+      did_you_know: story.didYouKnow,
+      open_questions: (story.openQuestions ?? []).map(({ question, clue }) => ({
+        question,
+        ...(clue ? { clue } : {}),
+      })),
+      matched_films: (story.matchedFilms ?? []).map((film) => ({
+        kind: film.kind,
+        title: film.title,
+        match_note: film.matchNote,
+        youtube_id: film.kind === 'youtube' ? film.youtubeId : null,
+        channel: film.kind === 'youtube' ? (film.channel ?? null) : null,
+        start_seconds: film.kind === 'youtube' ? (film.startSeconds ?? null) : null,
+        archive: film.kind === 'archive' ? film.archive : null,
+        year: film.kind === 'archive' ? (film.year ?? null) : null,
+        url: film.kind === 'archive' ? film.url : null,
+        still_image_file: film.kind === 'archive' ? (film.stillImageFile ?? null) : null,
+      })),
+      source_ids: story.sourceIds,
+    };
+  });
 }
 
 export function mapWalkingAdventureRows(adventures: readonly WalkingAdventure[]) {
@@ -962,6 +983,8 @@ export function mapAudioManifestRows(manifest: AudioManifestJson) {
         engine: voiceMeta?.engine ?? null,
         src: track.src,
         duration_sec: track.durationSec,
+        revision: track.revision ?? null,
+        bytes: track.bytes ?? null,
         segment_count: track.segments.length,
         segments: track.segments.map((seg) => ({
           start_sec: seg.startSec,

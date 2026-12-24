@@ -55,6 +55,12 @@ jobs:
           npm run check:archive
           npm run check:tokens
           npm run check:exports
+          npm run audit:story-craft
+
+      - name: Export and verify Hugging Face dataset (offline)
+        run: |
+          npm run export:hf-dataset
+          npm run verify:hf-dataset
 
       - name: Build production bundle
         run: npm run build:bundle
@@ -85,8 +91,8 @@ jobs:
       - name: Run unit & UI tests
         run: npm test
 
-      - name: Run Python audio generator unit tests
-        run: npm run test:audio
+      - name: Run Python QA & audio generator unit tests
+        run: npm run test:python
 
   verify:
     name: Verify

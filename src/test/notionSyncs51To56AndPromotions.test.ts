@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import archivalRecords from '../data/archivalRecords.json';
 import homonymExclusions from '../data/homonymExclusions.json';

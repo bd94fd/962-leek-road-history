@@ -18,7 +18,8 @@
     "build": "npm run validate:records && npm run typecheck && npm run build:bundle",
     "test": "vitest run",
     "test:audio": "python3 -B -m unittest scripts/test_generate_audio_tours.py",
-    "test:smoke": "vitest run src/test/storiesFirstRebuildPreview.test.tsx src/test/storyAudioAlignment.test.tsx src/test/storyFirstRedesign.test.tsx src/test/storyPolishWave.test.tsx src/test/privacy962Isolation.test.tsx src/test/phase2bUxWcagStoryMap.test.tsx src/test/phase3StoriesPhotosMapOverlays.test.tsx src/test/wave13AppSmoke.test.tsx src/test/wave62AppFlowsSmoke.test.tsx src/test/wave70OfflineMapBannerSmoke.test.tsx src/test/wave75To89AppFlowsSmoke.test.tsx src/test/wave95AppFlowsSmoke.test.tsx",
+    "test:python": "python3 -B -m unittest scripts/test_generate_audio_tours.py scripts/test_audit_story_craft.py scripts/test_build_story_research_index.py",
+    "test:smoke": "vitest run src/test/storiesFirstRebuildPreview.test.tsx src/test/storyAudioAlignment.test.tsx src/test/storyFirstRedesign.test.tsx src/test/storyPolishWave.test.tsx src/test/privacy962Isolation.test.tsx src/test/publicIsolationAndWalkCleanup.test.ts src/test/mapHomonymsSpotlightMobileWcag.test.tsx src/test/storyReaderRealDataSmoke.test.tsx src/test/phase2bUxWcagStoryMap.test.tsx src/test/phase3StoriesPhotosMapOverlays.test.tsx src/test/wave13AppSmoke.test.tsx src/test/wave62AppFlowsSmoke.test.tsx src/test/wave70OfflineMapBannerSmoke.test.tsx src/test/wave75To89AppFlowsSmoke.test.tsx src/test/wave95AppFlowsSmoke.test.tsx",
     "check:assets": "node scripts/check-assets.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:links:live": "node scripts/check-links.mjs --live",
@@ -45,7 +46,7 @@
     "export:hf-dataset": "node scripts/export-hf-dataset.mjs",
     "verify:hf-dataset": "node scripts/verify-hf-dataset.mjs",
     "generate:audio": "python3 scripts/generate-audio-tours.py",
-    "verify": "npm run validate:records && npm run typecheck && npm run check && npm run check:assets && npm run check:links && npm run check:citations && npm run check:archive && npm run check:tokens && npm run check:exports && npm test && npm run test:audio && npm run build:bundle && npm run check:dist",
+    "verify": "npm run validate:records && npm run typecheck && npm run check && npm run check:assets && npm run check:links && npm run check:citations && npm run check:archive && npm run check:tokens && npm run check:exports && npm run audit:story-craft && npm test && npm run test:python && npm run export:hf-dataset && npm run verify:hf-dataset && npm run build:bundle && npm run check:dist",
     "preview": "vite preview",
     "prepare": "husky"
   },

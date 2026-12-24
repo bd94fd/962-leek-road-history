@@ -73,13 +73,9 @@ describe('Wave 70 — App OfflineStatusBanner Use Local Plates smoke test', () =
         ).toBeNull();
       });
     } finally {
+      delete (navigator as { onLine?: boolean }).onLine;
       if (originalOnLineDescriptor) {
         Object.defineProperty(Navigator.prototype, 'onLine', originalOnLineDescriptor);
-      } else {
-        Object.defineProperty(navigator, 'onLine', {
-          value: true,
-          configurable: true,
-        });
       }
     }
   });
