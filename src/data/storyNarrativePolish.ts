@@ -3490,6 +3490,106 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Captures the lasting everyday pairing of local pub and corner provision shop along Leek Road.',
     },
   ],
+  'corridor-hartshill-infirmary-and-workhouse': [
+    {
+      file: 'pasttrack_1819_north_staffordshire_infirmary_etruri_8076.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        '1819 line engraving of the original North Staffordshire Infirmary at Etruria, launched by public subscription in 1815.',
+      whyItMatters:
+        'Shows the crowded early building that pushed local trustees to buy higher ground at Hartshill in the 1860s.',
+    },
+    {
+      file: 'bfa_1927_epw020009_the_north_staffordshir.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        '1927 aerial view looking across the North Staffordshire Royal Infirmary from the south-west, two years after it won its Royal title.',
+      whyItMatters:
+        'Reveals the pavilion wards and expanding extensions paid for by generations of workers’ weekly pennies.',
+    },
+    {
+      file: 'bfa_1927_epw020014_the_north_staffordshir.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        '1927 aerial photograph of the full Hartshill Royal Infirmary grounds and ward blocks.',
+      whyItMatters:
+        'Captures the voluntary hospital at its interwar peak before the post-war transition to the National Health Service.',
+    },
+    {
+      file: 'bfa_1927_epw020067_public_assistance_inst.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        '1927 aerial view of the London Road Public Assistance Institution, formerly Spittals Workhouse and later City General Hospital.',
+      whyItMatters:
+        'Documents the vast Poor Law complex just as civic reforms began turning workhouse wards into a public hospital.',
+    },
+    {
+      file: 'commons_2025_aerial_view_of_royal_stoke_univers.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'January 2025 aerial view of Royal Stoke University Hospital on the combined Hartshill Infirmary and City General footprint.',
+      whyItMatters:
+        'Shows how the nineteenth-century voluntary infirmary and former Poor Law institution merged into one modern NHS acute campus.',
+    },
+  ],
+  'corridor-brickworks-and-marl-holes': [
+    {
+      file: 'pasttrack_marl_hole_and_coal_tip_berry_hill_st_10477.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Edwardian view (1900–1910) of a deep marl hole and neighbouring coal tip at Berry Hill.',
+      whyItMatters:
+        'Shows how Etruria clay extraction and coal mining worked side by side on the edge of the corridor.',
+    },
+    {
+      file: 'pasttrack_coal_tip_and_marl_hole_berry_hill_st_11242.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Early twentieth-century photograph of the coal tip and terraced clay pit at Berry Hill.',
+      whyItMatters:
+        'Captures the sheer depth of the open-cast excavations that supplied bricks and saggers for the Six Towns.',
+    },
+    {
+      file: 'pasttrack_1963_fenton_manor_marlpit_fenton_38992.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'May 1963 Bert Bentley photograph of the Fenton Manor marlpit alongside the railway corridor.',
+      whyItMatters:
+        'Documents one of the steepest surviving clay excavations right along the Fenton Manor borehole belt.',
+    },
+    {
+      file: 'pasttrack_slater_s_brickworks_and_sanitary_war_39160.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'May 1963 view of Slater’s Brickworks and Sanitary Ware works in Stoke-on-Trent.',
+      whyItMatters:
+        'Shows the brick kilns and heavy clayware yards that turned local mudstone into pipes, bricks, and tiles.',
+    },
+    {
+      file: 'pasttrack_1963_fireclay_pit_off_waterloo_road_cobridge_35730.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'October 1963 Bert Bentley photograph of the fireclay pit off Waterloo Road in Cobridge.',
+      whyItMatters:
+        'Illustrates the steep-walled craters that Stoke MPs warned Parliament left children with almost no playing fields.',
+    },
+    {
+      file: 'pasttrack_1963_cobridge_brick_marl_company_sneyd_bu_35529.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'November 1963 photograph of the Cobridge Brick and Marl Company works at Sneyd, Burslem.',
+      whyItMatters:
+        'Captures a working brick and marl site on the northern corridor just years before city-wide land reclamation began.',
+    },
+    {
+      file: 'geograph_2006_footpath_berryhill_fields_345823.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'January 2006 footpath view across the reclaimed green landscape of Berryhill Fields.',
+      whyItMatters:
+        'Shows the post-reclamation green space that replaced the deep clay pits and brickworks tips along the corridor ridge.',
+    },
+  ],
 };
 
 /**

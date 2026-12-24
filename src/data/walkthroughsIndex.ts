@@ -32,6 +32,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02344,
     lon: -2.1087,
   },
+  'bedford-street-locks-caldon-canal': {
+    shortTitle: 'Bedford Street & Planet Locks',
+    lat: 53.0153,
+    lon: -2.1833,
+  },
   'bentilee-ubberley-postwar-estate': {
     shortTitle: 'Bentilee, Ubberley & Bucknall New Rd Renewal',
     lat: 53.0145,
@@ -116,6 +121,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Etruria Staircase Lock & Junction',
     lat: 53.0191,
     lon: -2.1901,
+  },
+  'fenton-manor-station': {
+    shortTitle: 'Fenton Manor Station',
+    lat: 53.0047,
+    lon: -2.164,
   },
   'fenton-town-hall-court-house': {
     shortTitle: 'Fenton Town Hall & Court House',

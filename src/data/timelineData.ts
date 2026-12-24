@@ -627,6 +627,23 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22', 'sro_qrpl_5_18_botteslow_land_tax_1781_1831'],
   },
   {
+    id: '1802-fenton-vivian-and-etruria-marl-leases',
+    year: '1802–1847',
+    era: 'Georgian',
+    title: 'Etruria Marl Leases: Fenton Vivian, Shelton & Hanley Brickfields',
+    detail:
+      'Napoleonic-era and early Victorian deeds record clay and marl extraction across Little Stockeley in Fenton Vivian (1802), Shelton and Hanley potworks marl banks (1844), and on-site brick-burning along Church Street, Hanley (1847), grounded in the Westphalian Etruria Formation mudstones logged by BGS boreholes at Berry Hill and Fenton Manor.',
+    landmarkId: 'berry-hill-colliery',
+    sourceIds: [
+      'sca_sd4842_1802_fenton_vivian_marl_lease',
+      'sro_dw1752_1844_shelton_hanley_marl_bank',
+      'sro_d3272_1_17_hanley_church_street_marl_1847',
+      'bgs_lexicon_etruria_formation_etm',
+      'bgs_borehole_sj94nw17_berry_hill',
+      'bgs_borehole_sj84se76_fenton_manor',
+    ],
+  },
+  {
     id: '1803-berry-hill-colliery-brickworks',
     year: '1803–1977',
     era: 'Georgian',
@@ -808,6 +825,22 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_mh13_84_56_hanley_town_hall_1853',
       'tna_mh13_84_192_hanley_market_trustees_1861',
       'ia_beresford_hope_1863_hanley_town_hall_lecture',
+    ],
+  },
+  {
+    id: '1815-north-staffordshire-infirmary-etruria-founding',
+    year: '1815–1826',
+    era: 'Georgian',
+    title: 'Founding of North Staffordshire Infirmary at Etruria & Hartshill Trust Deeds',
+    detail:
+      'Printed May 1815 subscription lists preserved in the Boulton & Watt papers launched the original North Staffordshire Infirmary at Etruria, followed by 1825–1826 Chancery Close Roll charitable trust deeds securing lands at Hartshill alongside core institutional minute and account books.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'tna_birm_1815_nsi_subscribers_ms3219',
+      'tna_c54_10321_6_hartshill_infirmary_1825',
+      'sro_d5188_a_nsri_committee_minutes',
+      'sro_d3357_nsri_institutional_records',
+      'sca_sd1321_nsri_admin_records',
     ],
   },
   {
@@ -1503,6 +1536,29 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1864-hartshill-infirmary-pavilion-and-nightingale-nursing',
+    year: '1864–1899',
+    era: 'Victorian',
+    title: 'New Hartshill Pavilion, Nightingale Nursing & Dr. Arlidge’s Lung Research',
+    detail:
+      'Chancery Close Roll deeds (1864) conveyed Hartshill land for the new pavilion infirmary built 1866–1869, while Nightingale Fund letters (1868–1873) recruited trained St Thomas’s matrons. Accredited by the Royal College of Surgeons in 1875, the hospital saw Dr. John Thomas Arlidge (Senior Physician 1862–1899) pioneer Potteries occupational lung and lead-poisoning research alongside Stoke Poor Law Union sanitary and Guardians records.',
+    landmarkId: 'hanley-municipal-cemetery',
+    sourceIds: [
+      'tna_c54_16183_16_hartshill_infirmary_1864',
+      'lma_nightingale_1868_harrowby_wardroper',
+      'lma_nightingale_1868_bishop_wardroper',
+      'lma_nightingale_1871_nsi_byelaws',
+      'lma_nightingale_1873_wedgwood_bonham_carter',
+      'lg_1875_24233_nsi_rcs_accreditation',
+      'tna_copy1_392_294_nsi_medical_staff_1888',
+      'wellcome_stoke_moh_1893',
+      'epmc_1899_bmj_arlidge_obituary',
+      'tna_mh13_84_76_stoke_guardians_1853',
+      'tna_mh12_11500_stoke_union_1897',
+      'sro_ad12_stoke_wolstanton_poor_law_union',
+    ],
+  },
+  {
     id: '1865-longton-bucknall-railway-bill-milton-chapelry',
     year: '1865',
     era: 'Victorian',
@@ -1734,6 +1790,34 @@ export const TIMELINE: TimelineEvent[] = [
       'ukla_1918_representation_of_the_people_act',
       'sro_d4347_b_3_46_lucy_wedgwood_police_court_diary_1920_1924',
       'sca_c_pc_14_stoke_borough_police_1885_1968',
+    ],
+  },
+  {
+    id: '1878-fenton-low-hanley-and-cobridge-brick-companies',
+    year: '1878–1916',
+    era: 'Victorian',
+    title: 'Boom and Bust of Corridor Brick, Tile & Marl Companies',
+    detail:
+      'Partnership dissolutions, Board of Trade company files, and London Gazette winding-up notices trace Fenton Low Brick & Tile (1878), G. Woolliscroft & Son’s 1901 Hanley brick design, and the rapid turnover of Cobridge Hall Fire Clay & Marl, Burslem Brick & Marl, Hanley Brick Co., and Northwood Brick & Marl (1896–1907), alongside 1914–1916 Cobridge mineral leases, colliery barrier agreements, and Highfield Tileries Red Marl plans.',
+    landmarkId: 'fenton-manor-station',
+    sourceIds: [
+      'sro_d3272_3_3_fenton_low_brick_tile_1878',
+      'lg_1878_24565_fenton_low_brick_dissolution',
+      'tna_bt31_6624_hanley_brick_co_1896',
+      'tna_bt51_107_woolliscroft_brick_design_1901',
+      'tna_bt31_9325_cobridge_hall_fireclay_1901',
+      'tna_bt34_1741_cobridge_hall_fireclay_liquidator',
+      'tna_bt31_9419_northwood_brick_marl_1901',
+      'lg_1902_27476_cobridge_hall_fireclay_egm',
+      'lg_1902_27498_cobridge_hall_fireclay_creditors',
+      'tna_bt31_10240_burslem_brick_marl_1903',
+      'tna_bt34_1898_burslem_brick_marl_liquidator',
+      'lg_1905_27814_burslem_brick_marl_winding_up',
+      'lg_1906_27899_hanley_brick_co_winding_up',
+      'lg_1907_28019_northwood_brick_marl_strikeoff',
+      'cheshire_sp4_4937_7_cobridge_brickworks_lease_1914',
+      'cheshire_sp4_5098_19_cobridge_mines_barrier_1915',
+      'sro_d5102_41_highfield_tileries_etruria_marl_1915',
     ],
   },
   {
@@ -2301,6 +2385,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1913-nsi-workers-subscriptions-and-royal-charter',
+    year: '1913–1925',
+    era: 'Edwardian & WWI',
+    title: 'Workers’ Weekly Pennies, WWI Nursing Honours & King George V’s Royal Title',
+    detail:
+      'Hospital appeals in 1913 and House Governor T. Basil Rhodes’s 1917 workers’ weekly subscription model kept Hartshill wards funded through the Great War, when Sister Marian Gilmore earned nursing honours (1919) and Senior Surgeon W. D. Spanton closed a long career (1922). In June 1925 the Home Office granted the "Royal" prefix and King George V laid the extension foundation stone, continuing the work begun by his father in 1866.',
+    landmarkId: 'hanley-etruria-gasworks-utilities',
+    sourceIds: [
+      'epmc_1913_hospital_nsi_remodelling',
+      'epmc_1917_hospital_nsi_workers_subscriptions',
+      'eg_1919_13483_nsi_sister_marian_gilmore',
+      'epmc_1922_bmj_spanton_obituary',
+      'tna_ho144_5282_nsri_royal_prefix_1925',
+      'lg_1925_33057_king_george_v_nsi_stone',
+    ],
+  },
+  {
     id: '1914-corridor-war-memorials-rmlc',
     year: '1914–1919',
     era: 'Edwardian & WWI',
@@ -2614,6 +2715,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1930-corridor-fireclay-and-sneyd-brickworks-vesting',
+    year: '1930–1955',
+    era: 'Interwar & WWII',
+    title: 'Hanley Fireclay Plans, Sneyd Brickworks Vesting & Oldfield Sale',
+    detail:
+      'Ecclesiastical glebe files for Johnson Fireclay Co. (1930) and HSE abandoned mine plans for Eastwood & Mousecroft and Sun Street marl workings precede the 1946–1951 National Coal Board vesting of Sneyd Collieries Brickworks and the 1955 conveyance of Oldfield Brickworks and Woodend Farm in Fenton.',
+    landmarkId: 'berry-hill-colliery',
+    sourceIds: [
+      'lpl_ece_1930_hanley_rectory_johnson_fireclay',
+      'sro_d5102_20_eastwood_mousecroft_brickworks',
+      'sro_d5102_69_sun_street_hanley_marl_workings',
+      'tna_coal36_96_sneyd_collieries_brickworks',
+      'sro_d5374_4_22_23_oldfield_brickworks_fenton_1955',
+    ],
+  },
+  {
     id: '1931-aerofilms-aerial-survey',
     year: '1931–1937',
     era: 'Interwar & WWII',
@@ -2803,6 +2920,23 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_hlg23_28853_nelson_place_hanley_cpo_1950',
       'tna_powe52_5_ncb_stoke_mineworker_housing_1962_1963',
       'hansard_1972_11_27_stoke_urban_renewal_cant',
+    ],
+  },
+  {
+    id: '1935-spittals-workhouse-to-city-general-hospital',
+    year: '1935–1942',
+    era: 'Interwar & WWII',
+    title: 'From Spittals Workhouse to City General Hospital on London Road',
+    detail:
+      'As the 1935–1937 Ministry of Health survey examined co-ordination between voluntary and municipal beds alongside Hospital Saturday workers’ books (1935–1948), Stoke-on-Trent transformed the former Spittals Workhouse (London Road Institution) with new mental wards (1936) and a maternity unit (1936–1942), documented in chaplain reports and City General archives.',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'tna_mh66_911_stoke_health_survey_1935',
+      'sro_d6140_nsri_hospital_saturday_1935',
+      'sro_d4883_london_road_chaplain_reports',
+      'sca_sd1891_city_general_hospital_london_road',
+      'tna_mh52_727_london_road_mental_wards_1936',
+      'tna_mh52_728_london_road_maternity_unit_1936',
     ],
   },
   {
@@ -3107,6 +3241,25 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1947-nhs-vesting-national-assistance-and-pottery-health',
+    year: '1947–1959',
+    era: 'Post-War',
+    title: 'Abolition of the Poor Law, 1948 NHS Vesting & Pottery Health Surveys',
+    detail:
+      'Following Stoke’s 1947 pre-NHS Medical Officer of Health baseline and Dr. Barnett Stross’s November 1947 Commons speech abolishing the Poor Law, the 1948 Hospital Management Committee ledger and 1949 National Assistance residential scheme brought Hartshill and City General into the NHS. Post-war debates exposed North Staffordshire pneumoconiosis (1956), aging wooden hospital huts at NSI (1957), and industrial pottery health hazards (HMSO 1959).',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'wellcome_stoke_moh_1947',
+      'hansard_1947_national_assistance_bill_stross',
+      'sca_sd2007_stoke_hmc_nhs_finance_1948',
+      'tna_mh52_729_national_assistance_scheme_1949',
+      'tna_dt33_1538_city_general_nurse_training',
+      'hansard_1956_pneumoconiosis_north_staffs',
+      'hansard_1957_nsi_wooden_huts_extensions',
+      'ia_hmso_1959_pottery_industrial_health_survey',
+    ],
+  },
+  {
     id: '1948-a52-bridge-sawmills-sidings',
     year: '1948–1956',
     era: 'Post-War',
@@ -3313,6 +3466,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1954-parliament-on-stoke-marl-holes-and-berry-hill-bricks',
+    year: '1954–1966',
+    era: 'Post-War',
+    title: 'Commons Warnings on Giant Marl Holes, Berry Hill Brick Stocks & Sneyd Water Rights',
+    detail:
+      'Between 1954 and 1959 Stoke MPs Harriet Slater, Dr. Barnett Stross, and Ellis Smith warned Parliament of marl holes "four times the size of this Chamber", costly post-war housing foundations, and rising Berry Hill Works brick stockpiles, while Sneyd Brickworks Ltd exchanged Hot Lane land (1965) and applied for water abstraction rights (1966).',
+    landmarkId: 'berry-hill-colliery',
+    sourceIds: [
+      'hansard_1954_marl_holes_sports_facilities',
+      'hansard_1956_marl_holes_housing_subsidies',
+      'hansard_1957_berry_hill_brick_stockpiles',
+      'hansard_1959_marl_holes_four_times_chamber',
+      'sro_d4452_4_12_3_sneyd_brickworks_exchange_1965',
+      'lg_1966_43946_sneyd_brickworks_water_licence',
+    ],
+  },
+  {
     id: '1955-building-society-trustee-transfers',
     year: '1955–1980',
     era: 'Post-War',
@@ -3489,6 +3659,21 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: [
       'tna_an155_369_etruria_hanley_york_street_1969',
       'tna_an169_686_potteries_loop_line_sale_1970',
+    ],
+  },
+  {
+    id: '1971-marl-hole-reclamation-and-berry-hill-brickworks-closure',
+    year: '1971–1986',
+    era: 'Post-War',
+    title: '£1 Million Annual Marl-Hole Reclamation & Berry Hill Brickworks Winding-Up',
+    detail:
+      'MP R. B. Cant told the Commons in 1971 that Stoke-on-Trent was spending roughly £1 million a year reclaiming mining tips and pottery marl holes, and in 1975 explained how the soft Etruria marl cushioned vertical subsidence. A decade later, London Gazette notices (1985–1986) recorded the voluntary winding-up of Berry Hill Brickworks Ltd.',
+    landmarkId: 'berry-hill-colliery',
+    sourceIds: [
+      'hansard_1971_stoke_marl_hole_reclamation',
+      'hansard_1975_etruria_marl_cushion_subsidence',
+      'lg_1985_50320_berry_hill_brickworks_winding_up',
+      'lg_1986_50585_berry_hill_brickworks_final_meeting',
     ],
   },
   {

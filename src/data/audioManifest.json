@@ -3820,6 +3820,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:corridor-hartshill-infirmary-and-workhouse": {
+      "male": {
+        "src": "/audio/male/story-corridor-hartshill-infirmary-and-workhouse.mp3",
+        "durationSec": 122.37,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.69
+          },
+          {
+            "startSec": 4.29,
+            "endSec": 25.32
+          },
+          {
+            "startSec": 25.74,
+            "endSec": 53.26
+          },
+          {
+            "startSec": 53.68,
+            "endSec": 77.53
+          },
+          {
+            "startSec": 77.95,
+            "endSec": 98.93
+          },
+          {
+            "startSec": 99.35,
+            "endSec": 122.37
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-hartshill-infirmary-and-workhouse.mp3",
+        "durationSec": 113.11,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.64
+          },
+          {
+            "startSec": 4.24,
+            "endSec": 23.8
+          },
+          {
+            "startSec": 24.22,
+            "endSec": 47.74
+          },
+          {
+            "startSec": 48.16,
+            "endSec": 70.11
+          },
+          {
+            "startSec": 70.53,
+            "endSec": 90.82
+          },
+          {
+            "startSec": 91.24,
+            "endSec": 113.11
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:corridor-brickworks-and-marl-holes": {
+      "male": {
+        "src": "/audio/male/story-corridor-brickworks-and-marl-holes.mp3",
+        "durationSec": 127.67,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.24
+          },
+          {
+            "startSec": 4.84,
+            "endSec": 28.55
+          },
+          {
+            "startSec": 28.97,
+            "endSec": 51.4
+          },
+          {
+            "startSec": 51.82,
+            "endSec": 75.69
+          },
+          {
+            "startSec": 76.11,
+            "endSec": 101.93
+          },
+          {
+            "startSec": 102.35,
+            "endSec": 127.67
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-brickworks-and-marl-holes.mp3",
+        "durationSec": 118.46,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.86
+          },
+          {
+            "startSec": 4.46,
+            "endSec": 25.53
+          },
+          {
+            "startSec": 25.95,
+            "endSec": 46.93
+          },
+          {
+            "startSec": 47.35,
+            "endSec": 71.15
+          },
+          {
+            "startSec": 71.57,
+            "endSec": 94.38
+          },
+          {
+            "startSec": 94.8,
+            "endSec": 118.46
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

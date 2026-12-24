@@ -422,6 +422,8 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
   'hanley-cemetery-and-victorian-parishes': ['hanley-municipal-cemetery-chapels'],
   'milton-fenton-manor-branch-railways': ['milton-railway-station'],
   'corridor-catholic-missions-and-parishes': ['st-benedict-church-abbey-hulton'],
+  'corridor-hartshill-infirmary-and-workhouse': ['planet-lock-shelton-caldon-canal'],
+  'corridor-brickworks-and-marl-holes': ['fenton-manor-station-victoria-road'],
 };
 
 /**

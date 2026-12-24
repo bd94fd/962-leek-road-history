@@ -332,9 +332,19 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   ],
   "berry-hill-colliery": [
     {
+      "id": "1802-fenton-vivian-and-etruria-marl-leases",
+      "year": "1802–1847",
+      "title": "Etruria Marl Leases: Fenton Vivian, Shelton & Hanley Brickfields"
+    },
+    {
       "id": "1803-berry-hill-colliery-brickworks",
       "year": "1803–1977",
       "title": "Berry Hill Colliery & Brickworks (Primary Records)"
+    },
+    {
+      "id": "1930-corridor-fireclay-and-sneyd-brickworks-vesting",
+      "year": "1930–1955",
+      "title": "Hanley Fireclay Plans, Sneyd Brickworks Vesting & Oldfield Sale"
     },
     {
       "id": "1937-holditch-mines-rescue-and-wartime-fire-force",
@@ -345,6 +355,16 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1953-fire-honours-and-berry-hill-rescue-station",
       "year": "1953–1996",
       "title": "Berry Hill Mines Rescue Station (c. 1956), Fire Honours & 1996 Combination Order"
+    },
+    {
+      "id": "1954-parliament-on-stoke-marl-holes-and-berry-hill-bricks",
+      "year": "1954–1966",
+      "title": "Commons Warnings on Giant Marl Holes, Berry Hill Brick Stocks & Sneyd Water Rights"
+    },
+    {
+      "id": "1971-marl-hole-reclamation-and-berry-hill-brickworks-closure",
+      "year": "1971–1986",
+      "title": "£1 Million Annual Marl-Hole Reclamation & Berry Hill Brickworks Winding-Up"
     }
   ],
   "ivy-house-lift-bridge": [
@@ -364,6 +384,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1813-hanley-market-charter-and-museum-trust",
       "year": "1813–1863",
       "title": "Hanley Market Act (1813), 1849 Museum Trust & Borough Charter (1857)"
+    },
+    {
+      "id": "1815-north-staffordshire-infirmary-etruria-founding",
+      "year": "1815–1826",
+      "title": "Founding of North Staffordshire Infirmary at Etruria & Hartshill Trust Deeds"
     },
     {
       "id": "1825-burslem-markets-lighting-police-act",
@@ -703,6 +728,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1858-hanley-cemetery-and-utilities",
       "year": "1858–1927",
       "title": "Hanley Municipal Cemetery (1860), Bucknall Gas Supply & Municipal Utilities"
+    },
+    {
+      "id": "1864-hartshill-infirmary-pavilion-and-nightingale-nursing",
+      "year": "1864–1899",
+      "title": "New Hartshill Pavilion, Nightingale Nursing & Dr. Arlidge’s Lung Research"
     }
   ],
   "bucknall-northwood-station": [
@@ -790,6 +820,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1872-cheddleton-junction-accident-and-branch-inspections",
       "year": "1872–1914",
       "title": "Cheddleton Junction Accident (1872) & Corridor Station Inspections (1884–1914)"
+    },
+    {
+      "id": "1878-fenton-low-hanley-and-cobridge-brick-companies",
+      "year": "1878–1916",
+      "title": "Boom and Bust of Corridor Brick, Tile & Marl Companies"
     }
   ],
   "bucknall-hospital": [
@@ -826,6 +861,16 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move"
     },
     {
+      "id": "1935-spittals-workhouse-to-city-general-hospital",
+      "year": "1935–1942",
+      "title": "From Spittals Workhouse to City General Hospital on London Road"
+    },
+    {
+      "id": "1947-nhs-vesting-national-assistance-and-pottery-health",
+      "year": "1947–1959",
+      "title": "Abolition of the Poor Law, 1948 NHS Vesting & Pottery Health Surveys"
+    },
+    {
       "id": "1969-mellor-mineral-mills-water-abstraction",
       "year": "25 Mar 1969",
       "title": "Mellor Mineral Mills Ltd Canal Water Abstraction Licence at Etruria Vale"
@@ -841,6 +886,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1913-stoke-electricity-central-station-amalgamation",
       "year": "1913",
       "title": "Stoke-on-Trent Electricity Accounts Amalgamated Around Hanley Central Station"
+    },
+    {
+      "id": "1913-nsi-workers-subscriptions-and-royal-charter",
+      "year": "1913–1925",
+      "title": "Workers’ Weekly Pennies, WWI Nursing Honours & King George V’s Royal Title"
     },
     {
       "id": "1928-nwmjea-hanley-cooling-water-grid",
