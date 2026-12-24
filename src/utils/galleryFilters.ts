@@ -167,6 +167,9 @@ export function normalizeGallerySourceFamily(rawSource: string): string {
   if (trimmed.includes('Wikimedia Commons')) {
     return 'Wikimedia Commons';
   }
+  if (trimmed.startsWith('Europeana')) {
+    return 'Europeana';
+  }
   if (
     trimmed.startsWith('Rightmove') ||
     trimmed.startsWith('Debra Timmis Estate Agents') ||

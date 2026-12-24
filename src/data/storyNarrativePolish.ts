@@ -751,6 +751,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Records the canal corridor two decades after its 1974 reopening to navigation.',
     },
+    {
+      file: 'crt_w3_011_bw200_1_18_caldon_canal.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Historic view of the Caldon Canal (1958–1971) from the Canal & River Trust archive (BW200/1/18).',
+      whyItMatters:
+        'Shows the working character of the Caldon Canal during the mid-twentieth-century transition from commercial freight narrowboats to restoration.',
+    },
   ],
   'northwood-park-schools-and-loop-line': [
     {
@@ -1001,6 +1009,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the chimneys, marl holes, and colliery skyline that surrounded the Bucknall and Hanley coalfield.',
     },
+    {
+      file: 'mace_w3_atv_today_21011972_miners_welfare_club.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'ATV Today television broadcast still (21 January 1972) filmed inside a North Staffordshire Miners Welfare Club during the 1972 national coal strike (MACE Archive).',
+      whyItMatters:
+        'Captures the everyday solidarity and welfare-club social life of North Staffordshire colliery communities during the winter 1972 miners strike.',
+    },
   ],
   'waterwheel-flint-mill': [
     {
@@ -1178,6 +1194,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Dudson Pottery works in Hanley photographed in 1999.',
       whyItMatters:
         'Documents one of the longest-running family potteries in the Hanley ceramic district.',
+    },
+    {
+      file: 'europeana_w3_101_staffordshire_pottery.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Atmospheric monochrome photograph of Staffordshire pottery bottle ovens, terraced roofs, and a streetlamp across the smoky Potteries skyline (Europeana / TopFoto).',
+      whyItMatters:
+        'Conveys the dense skyline of bottle kilns and industrial smoke that framed Hanley and the Bucknall New Road approach for generations.',
+    },
+    {
+      file: 'europeana_w3_102_potteries_in_hanley.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Historic archival photograph of pottery works and bottle kilns in Hanley, Stoke-on-Trent (Europeana / International Institute of Social History).',
+      whyItMatters:
+        'Documents the tightly packed Hanley potbanks that sat just up the hill from Bucknall New Road and employed families across the corridor.',
     },
   ],
   'eastwood-emma-bridgewater-pottery': [
@@ -1988,6 +2020,206 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the lock flight descending toward the Churnet valley where the canal meets the river.',
     },
+    {
+      file: 'crt_w3_001_992_0756_caldon_canal_main_line_waterwork.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal main line waterworks at Stockton Brook (1900–1975), photographed in the Canal & River Trust archive (992.0756).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_002_r0396_caldon_canal_endon_stone_chute.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Caldon Canal/ Endon stone chute (1917), photographed in the Canal & River Trust archive (R0396).',
+      whyItMatters:
+        'Illustrates how limestone and quarry stone were loaded straight into narrowboats along the upper Caldon Canal between Endon and Stockton Brook.',
+    },
+    {
+      file: 'crt_w3_003_r0397_caldon_canal_endon_stone_chute.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Caldon Canal/ Endon stone chute (1917), photographed in the Canal & River Trust archive (R0397).',
+      whyItMatters:
+        'Illustrates how limestone and quarry stone were loaded straight into narrowboats along the upper Caldon Canal between Endon and Stockton Brook.',
+    },
+    {
+      file: 'crt_w3_004_r0398_caldon_canal_endon_stone_chute.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Caldon Canal/ Endon stone chute (1900–1975), photographed in the Canal & River Trust archive (R0398).',
+      whyItMatters:
+        'Illustrates how limestone and quarry stone were loaded straight into narrowboats along the upper Caldon Canal between Endon and Stockton Brook.',
+    },
+    {
+      file: 'crt_w3_005_r0399_caldon_canal_endon_stone_chute_b.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Caldon Canal/ Endon stone chute/ boat.n loaded under chute (1900–1975), photographed in the Canal & River Trust archive (R0399).',
+      whyItMatters:
+        'Illustrates how limestone and quarry stone were loaded straight into narrowboats along the upper Caldon Canal between Endon and Stockton Brook.',
+    },
+    {
+      file: 'crt_w3_006_r0402_caldon_canal_stockton_brook.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal/ Stockton Brook (1900–1975), photographed in the Canal & River Trust archive (R0402).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_007_r0403_caldon_canal_stockton_brook.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Caldon Canal/ Stockton Brook (1900–1975), photographed in the Canal & River Trust archive (R0403).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_008_bw200_1_18_11_the_caldon_canal_uttoxeter_branc.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Caldon Canal Uttoxeter Branch (July 1968), photographed in the Canal & River Trust archive (BW200/1/18/11).',
+      whyItMatters:
+        'Preserves a mid-twentieth-century view of the upper Caldon Canal and its historic Uttoxeter branch before full leisure restoration.',
+    },
+    {
+      file: 'crt_w3_009_bw200_1_18_8_the_caldon_canal_near_stanley.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The Caldon Canal near Stanley (June 1962), photographed in the Canal & River Trust archive (BW200/1/18/8).',
+      whyItMatters:
+        'Preserves a mid-twentieth-century view of the upper Caldon Canal and its historic Uttoxeter branch before full leisure restoration.',
+    },
+    {
+      file: 'crt_w3_010_bw200_1_18_9_stockton_brook_locks_on_the_cald.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Stockton Brook locks on the Caldon Canal (June 1962), photographed in the Canal & River Trust archive (BW200/1/18/9).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_012_bw192_3_2_1_30_57_lift_up_bridge_near_stockton_bro.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Lift up bridge near Stockton Brook on the Trent and Mersey Canal on the Caldon Canal (c.1960), photographed in the Canal & River Trust archive (BW192/3/2/1/30/57).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_013_bw192_3_2_1_5_21_oak_meadow_ford_lift_bridge_on_t.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Oak Meadow Ford lift bridge on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/21).',
+      whyItMatters:
+        'Records the rural Churnet Valley reach of the Caldon Canal where working locks and timber lift bridges linked industrial Stoke with the Staffordshire Moorlands.',
+    },
+    {
+      file: 'crt_w3_014_bw192_3_2_1_5_23_men_on_a_boat_near_consall_bridg.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Men on a boat near Consall Bridge on the River Churnet section of the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/23).',
+      whyItMatters:
+        'Records the rural Churnet Valley reach of the Caldon Canal where working locks and timber lift bridges linked industrial Stoke with the Staffordshire Moorlands.',
+    },
+    {
+      file: 'crt_w3_015_bw192_3_2_1_5_22_view_of_the_river_churnet_sectio.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'View of the River Churnet section of the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/22).',
+      whyItMatters:
+        'Records the rural Churnet Valley reach of the Caldon Canal where working locks and timber lift bridges linked industrial Stoke with the Staffordshire Moorlands.',
+    },
+    {
+      file: 'crt_w3_016_bw192_3_2_1_5_19_woods_lock_bridge_no_45_on_the_c.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Woods Lock Bridge No. 45 on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/19).',
+      whyItMatters:
+        'Records the rural Churnet Valley reach of the Caldon Canal where working locks and timber lift bridges linked industrial Stoke with the Staffordshire Moorlands.',
+    },
+    {
+      file: 'crt_w3_017_bw192_3_2_1_5_14_stockton_brook_top_lock_and_brid.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Stockton Brook top lock and Bridge No. 26 on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/14).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_018_bw192_3_2_1_5_13_depot_dilapidations_at_stockton.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Depot dilapidations at Stockton Brook top lock on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/13).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_019_bw192_3_2_1_5_12_railway_bridge_and_lock_on_the_c.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Railway Bridge and lock on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/12).',
+      whyItMatters:
+        'Documents the working locks, bridges, and water-supply engineering along the upper Caldon Canal corridor above Bucknall and Milton.',
+    },
+    {
+      file: 'crt_w3_020_bw192_3_2_1_5_11_bottom_lock_leaking_at_stockton.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Bottom lock leaking at Stockton Brook on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/11).',
+      whyItMatters:
+        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
+    },
+    {
+      file: 'crt_w3_021_bw192_3_2_1_5_8_panorama_of_rudyard_lake_near_th.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Panorama of Rudyard Lake near the Caldon Canal (c.1920), photographed in the Canal & River Trust archive (BW192/3/2/1/5/8).',
+      whyItMatters:
+        'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
+    },
+    {
+      file: 'crt_w3_022_bw192_3_2_1_5_7_reservoir_dam_at_rudyard_lake_ne.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Reservoir Dam at Rudyard Lake near the Caldon Canal (c.1920), photographed in the Canal & River Trust archive (BW192/3/2/1/5/7).',
+      whyItMatters:
+        'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
+    },
+    {
+      file: 'crt_w3_023_bw192_3_2_1_5_6_boat_house_on_rudyard_lake_near.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Boat house on Rudyard Lake near the Caldon Canal (c.1920), photographed in the Canal & River Trust archive (BW192/3/2/1/5/6).',
+      whyItMatters:
+        'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
+    },
+    {
+      file: 'crt_w3_024_bw192_3_2_1_5_5_rudyard_lake_near_the_caldon_can.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Rudyard Lake near the Caldon Canal (c.1920), photographed in the Canal & River Trust archive (BW192/3/2/1/5/5).',
+      whyItMatters:
+        'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
+    },
+    {
+      file: 'crt_w3_025_bw192_3_2_1_5_4_rudyard_village_on_the_caldon_ca.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Rudyard Village on the Caldon Canal (c.1920), photographed in the Canal & River Trust archive (BW192/3/2/1/5/4).',
+      whyItMatters:
+        'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
+    },
+    {
+      file: 'crt_w3_026_bw192_3_2_1_5_3_landing_stage_at_rudyard_lake_ne.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Landing stage at Rudyard Lake near the Caldon Canal (c.1920), photographed in the Canal & River Trust archive (BW192/3/2/1/5/3).',
+      whyItMatters:
+        'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
+    },
   ],
   '962-leek-road-trent-terrace': [
     {
@@ -2076,6 +2308,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Bentilee (21 January 2006, photographed by Steven Birks).',
       whyItMatters:
         'Adds a verified 21 January 2006 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'mace_w3_atv_today_27111969_ufo_sightings_stoke_trent.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'ATV Today television broadcast still (27 November 1969) interviewing Stoke-on-Trent residents about reported UFO sightings over the postwar estates (MACE Archive).',
+      whyItMatters:
+        'Preserves a candid late-1960s local news snapshot of everyday voices and streetscapes across postwar eastern Stoke-on-Trent.',
     },
   ],
   'hanley-etruria-gasworks-and-junction': [
@@ -2626,6 +2866,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         "Central News broadcast still (29 October 1982) from Bob Hall's television report on Port Vale Football Club in Burslem (MACE Archive).",
       whyItMatters:
         "Shows Port Vale at Vale Park in Burslem during a standout 1982 season, three decades after leaving Hanley's Old Recreation Ground.",
+    },
+    {
+      file: 'mace_w3_midlands_news_21041964_garfield_sobers_joins_norton_cric.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Midlands News television broadcast still (21 April 1964) reporting West Indies cricket legend Garfield Sobers joining Norton Cricket Club in North Staffordshire (MACE Archive).',
+      whyItMatters:
+        'Highlights the remarkable stature of local North Staffordshire league cricket just north of Bucknall and Abbey Hulton in the 1960s.',
     },
   ],
   'hanley-markets-halls-and-theatres': [
