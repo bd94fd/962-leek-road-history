@@ -39,10 +39,13 @@ function walkRelativePosixFiles(baseDir, currentDir = baseDir, acc = []) {
   const entries = fs.readdirSync(currentDir, { withFileTypes: true });
   for (const entry of entries) {
     const fullPath = path.join(currentDir, entry.name);
+    const rel = path.relative(baseDir, fullPath).split(path.sep).join('/');
+    if (entry.isSymbolicLink()) {
+      throw new Error(`Refusing to publish: symbolic link detected in ${baseDir}: ${rel}`);
+    }
     if (entry.isDirectory()) {
       walkRelativePosixFiles(baseDir, fullPath, acc);
     } else if (entry.isFile()) {
-      const rel = path.relative(baseDir, fullPath).split(path.sep).join('/');
       acc.push(rel);
     }
   }
@@ -87,6 +90,7 @@ export async function verifyHfDatasetExport(options = {}) {
     const text = fs.readFileSync(path.join(exportDir, rel), 'utf8');
     if (rel.endsWith('.jsonl')) {
       const lines = text.split(/\r?\n/);
+      let rowCount = 0;
       for (let i = 0; i < lines.length; i += 1) {
         const trimmed = lines[i].trim();
         if (!trimmed) continue;
@@ -101,6 +105,10 @@ export async function verifyHfDatasetExport(options = {}) {
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
           throw new Error(`Expected JSON object row in ${rel} at line ${i + 1}`);
         }
+        rowCount += 1;
+      }
+      if (rowCount === 0) {
+        throw new Error(`Expected at least one JSON object row in ${rel}, found 0 rows`);
       }
     }
     if (allowedSet.has(rel)) {

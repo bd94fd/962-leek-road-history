@@ -219,5 +219,25 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
     } finally {
       fs.rmSync(dupSumDir, { recursive: true, force: true });
     }
+
+    // 4. Rejects 0-row whitespace-only .jsonl file
+    const emptyJsonlDir = buildValidDir();
+    try {
+      fs.writeFileSync(path.join(emptyJsonlDir, HF_EXPORT_SPLIT_FILES[0]), '   \n\n  \n', 'utf8');
+      await expect(verifyHfDatasetExport({ dir: emptyJsonlDir })).rejects.toThrow(/found 0 rows/);
+    } finally {
+      fs.rmSync(emptyJsonlDir, { recursive: true, force: true });
+    }
+
+    // 5. Rejects symbolic links inside export directory
+    const symlinkDir = buildValidDir();
+    try {
+      fs.symlinkSync(path.join(symlinkDir, 'README.md'), path.join(symlinkDir, 'sneaky-link.txt'));
+      await expect(verifyHfDatasetExport({ dir: symlinkDir })).rejects.toThrow(
+        /symbolic link detected/
+      );
+    } finally {
+      fs.rmSync(symlinkDir, { recursive: true, force: true });
+    }
   });
 });

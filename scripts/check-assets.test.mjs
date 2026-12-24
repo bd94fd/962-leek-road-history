@@ -4,7 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  GRANDFATHERED_SPEECH_HYGIENE_TRACKS,
   validateAudioManifest,
+  validateAudioNarrationScriptHygiene,
   validateDocDerivativeSubCounts,
   validateDocImageCountMentions,
   validateGalleryMetadataHygiene,
@@ -547,5 +549,20 @@ describe('check-assets Wave 91 guardrails', () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('keeps GRANDFATHERED_SPEECH_HYGIENE_TRACKS empty and enforces speech hygiene on all story tracks', () => {
+    expect(GRANDFATHERED_SPEECH_HYGIENE_TRACKS.size).toBe(0);
+    const errors = [];
+    validateAudioNarrationScriptHygiene({
+      trackId: 'story:steam-trains-down-the-road',
+      segments: ['Bucknall-cum-Bagnall parish 962’s John H. Davis catalogue reference.'],
+      addError: (msg) => errors.push(msg),
+    });
+    expect(errors.length).toBeGreaterThanOrEqual(4);
+    expect(errors.some((e) => e.includes('raw Latin "-cum-"'))).toBe(true);
+    expect(errors.some((e) => e.includes('numeric possessive'))).toBe(true);
+    expect(errors.some((e) => e.includes('middle-initial period'))).toBe(true);
+    expect(errors.some((e) => e.includes('catalogue meta-talk'))).toBe(true);
   });
 });

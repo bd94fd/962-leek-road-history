@@ -109,7 +109,7 @@ describe('Phase 3 — Stories, Photos, Then & Now Comparisons & Map Overlays', (
     );
   });
 
-  it('Item 4: gives all 39 stories at least 2 inline cues and paired pre-2000 & 2000+ visible coverage', () => {
+  it('Item 4: gives all live stories at least 2 inline cues and paired pre-2000 & 2000+ visible coverage', () => {
     for (const story of LOCAL_STORIES) {
       const cues = getInlinePhotosForStory(story.id);
       expect(cues.length, `${story.id} must have >= 2 inline cues`).toBeGreaterThanOrEqual(2);

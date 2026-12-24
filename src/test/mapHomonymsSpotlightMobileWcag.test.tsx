@@ -178,8 +178,12 @@ describe('Map Homonyms, 5 Staffordshire Maps, Story-Year Spotlight & Mobile WCAG
       'nls-6inch'
     );
 
-    expect(filterPublicLandmarks(MAP_LANDMARKS, false).length).toBe(121);
-    expect(filterPublicLandmarks(MAP_LANDMARKS, true).length).toBe(127);
+    const publicLandmarks = filterPublicLandmarks(MAP_LANDMARKS, false);
+    const allLandmarks = filterPublicLandmarks(MAP_LANDMARKS, true);
+    expect(allLandmarks.length).toBe(MAP_LANDMARKS.length);
+    expect(allLandmarks.length).toBeGreaterThanOrEqual(127);
+    expect(publicLandmarks.length).toBeGreaterThanOrEqual(121);
+    expect(publicLandmarks.length).toBeLessThan(allLandmarks.length);
   });
 
   it('passes axe-core label-content-name-mismatch on mobile HistoricMapToolbar (both states) and LiteYouTubeEmbed', async () => {

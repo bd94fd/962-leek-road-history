@@ -1,6 +1,14 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 import App from '../App';
 import { ArchiveSearch } from '../components/ArchiveSearch';
 import ChecklistTab from '../components/ChecklistTab';

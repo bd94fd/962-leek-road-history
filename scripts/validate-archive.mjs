@@ -4,12 +4,14 @@ import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
 import {
   collectActiveSourceIds,
+  validateArchiveHomonymScreening,
   validateCrossStoryUniqueCovers,
   validateDossierLiveSummaryParity,
   validateDossierSection9Parity,
   validateLandingCounts,
   validatePr176StoriesUiRegressions,
   validatePublicIsolationAndWalkCopy,
+  validateStatutoryHeritageStoryParity,
   validateStoryNarrativePolish,
   validateTwoTabDocsParity,
   validateWiderPotteriesIsolation,
@@ -3678,6 +3680,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
 
   const linkedStoryFiles = new Set();
   const linkedSourceFamilies = new Set();
+  const globalStoryPhotoOwners = new Map();
   for (let i = 0; i < storiesList.length; i++) {
     const story = storiesList[i];
     const summary = summariesList[i];
@@ -3713,6 +3716,14 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         `Story coverage guardrail (${story.id}): heroImageFile "${story.heroImageFile}" not found in imageManifest.json`
       );
     } else {
+      const priorHeroOwner = globalStoryPhotoOwners.get(story.heroImageFile);
+      if (priorHeroOwner && priorHeroOwner !== story.id) {
+        addError(
+          `Story coverage guardrail (${story.id}): heroImageFile "${story.heroImageFile}" is reused across stories (already used by "${priorHeroOwner}")`
+        );
+      } else {
+        globalStoryPhotoOwners.set(story.heroImageFile, story.id);
+      }
       linkedStoryFiles.add(story.heroImageFile);
       linkedSourceFamilies.add(story.heroImageFile.split('_')[0]);
     }
@@ -3735,6 +3746,14 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           `Story coverage guardrail (${story.id}): duplicate image "${extra}" within story hero/inline photos`
         );
       } else {
+        const priorInlineOwner = globalStoryPhotoOwners.get(extra);
+        if (priorInlineOwner && priorInlineOwner !== story.id) {
+          addError(
+            `Story coverage guardrail (${story.id}): inline photo "${extra}" is reused across stories (already used by "${priorInlineOwner}")`
+          );
+        } else {
+          globalStoryPhotoOwners.set(extra, story.id);
+        }
         const extraEntry = galleryItemsList.find((item) => item.file === extra);
         if (extraEntry?.linkageScope === 'wider_potteries_unpinned') {
           addError(
@@ -3872,32 +3891,17 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 13b. Bristol / out-of-county homonym checks across imageManifest.json, sources.ts, and localStories.ts
-  const BRISTOL_HOMONYM_RE = /\b(?:Sneyd\s+Park|Avon\s+Gorge|Clifton\s+Suspension\s+Bridge)\b/i;
-  for (const entry of manifestEntriesW86) {
-    const text = [entry.caption, entry.alt, entry.archiveRef].filter(Boolean).join(' ');
-    if (BRISTOL_HOMONYM_RE.test(text)) {
-      addError(
-        `src/data/imageManifest.json (${entry.file}): contains excluded Bristol homonym reference`
-      );
-    }
-  }
-  for (const src of combinedSources) {
-    const text = [src.label, src.archiveRef, src.accessNote].filter(Boolean).join(' ');
-    if (BRISTOL_HOMONYM_RE.test(text)) {
-      addError(`src/data/sources.ts (${src.id}): contains excluded Bristol homonym reference`);
-    }
-  }
-  for (const story of localStoriesMod.ENRICHED_LOCAL_STORIES) {
-    const text = [story.title, story.didYouKnow, story.spotToday, ...(story.paragraphs || [])]
-      .filter(Boolean)
-      .join(' ');
-    if (BRISTOL_HOMONYM_RE.test(text)) {
-      addError(
-        `src/data/localStories.ts (${story.id}): contains excluded Bristol homonym reference`
-      );
-    }
-  }
+  // 13b. Full out-of-county homonym checks from src/data/homonymExclusions.json across imageManifest.json, sources.ts, and localStories.ts
+  const homonymPolicy = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'homonymExclusions.json'), 'utf8')
+  );
+  const homonymErrors = validateArchiveHomonymScreening({
+    manifestEntries: manifestEntriesW86,
+    sources: combinedSources,
+    stories: localStoriesMod.ENRICHED_LOCAL_STORIES,
+    homonymPolicy,
+  });
+  for (const err of homonymErrors) addError(err);
 
   // 13c. Story-media scope guard for confirmed off-topic attachments
   const BLOCKED_STORY_ATTACHMENTS = {
@@ -4074,7 +4078,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 13g. Story 5 statutory heritage count parity against STATUTORY_HERITAGE_RECORDS
+  // 13g. Story 5 statutory heritage count parity against STATUTORY_HERITAGE_RECORDS (matched by story ID)
   const statutoryRecords = mapDataMod.STATUTORY_HERITAGE_RECORDS || [];
   const totalStatutory = statutoryRecords.length;
   const gradeIICount = statutoryRecords.filter(
@@ -4086,42 +4090,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const story5Summary = (localStoriesIndexMod.LOCAL_STORY_SUMMARIES || []).find(
     (s) => s.id === 'statutory-heritage-caldon-and-abbey'
   );
-  if (story5 && /Statutory|Protected Heritage/i.test(story5.title)) {
-    const story5Text = [story5.didYouKnow, story5.spotToday, ...(story5.paragraphs || [])].join(
-      ' '
-    );
-    if (!story5Text.includes(String(totalStatutory))) {
-      addError(
-        `Story 5 (statutory-heritage-caldon-and-abbey): prose does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
-      );
-    }
-    if (!story5Text.includes(String(gradeIICount))) {
-      addError(
-        `Story 5 (statutory-heritage-caldon-and-abbey): prose does not state current Grade II count (${gradeIICount})`
-      );
-    }
-    const staleStatutoryPatterns = [
-      /\b22\s+Grade\s+II\b/i,
-      /\bthree\s+Scheduled\s+Monuments\b/i,
-      /\b29\s+(?:protected\s+sites|designations)\b/i,
-    ];
-    for (const pat of staleStatutoryPatterns) {
-      if (pat.test(story5Text)) {
-        addError(
-          `Story 5 (statutory-heritage-caldon-and-abbey): contains stale statutory heritage sub-count matching ${pat}`
-        );
-      }
-    }
-  }
-  if (
-    story5Summary &&
-    /Statutory|Protected Heritage/i.test(story5Summary.title) &&
-    !String(story5Summary.hook ?? '').includes(String(totalStatutory))
-  ) {
-    addError(
-      `src/data/localStoriesIndex.ts (statutory-heritage-caldon-and-abbey): hook does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
-    );
-  }
+  const statutoryStoryErrors = validateStatutoryHeritageStoryParity({
+    story: story5,
+    storySummary: story5Summary,
+    statutoryRecords,
+  });
+  for (const err of statutoryStoryErrors) addError(err);
 
   // 13h. PR #176 Stories-first UI regression & storyNarrativePolish guards
   const pr176FilesMap = {};

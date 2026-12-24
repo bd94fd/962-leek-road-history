@@ -325,6 +325,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     walkthroughsMod,
     localGlossaryMod,
     storyThemesMod,
+    storyNarrativePolishMod,
     mappersMod,
   ] = await Promise.all([
     loadTsModule(path.join(ROOT, 'src', 'data', 'terraceLedger.ts')),
@@ -340,6 +341,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     loadTsModule(path.join(ROOT, 'src', 'data', 'walkthroughs.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'localGlossary.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'storyThemes.ts')),
+    loadTsModule(path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')),
     loadTsModule(path.join(ROOT, 'src', 'data', 'hfDatasetMappers.ts')),
   ]);
 
@@ -379,7 +381,10 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   );
   const guidedTourRows = mappersMod.mapGuidedTourRows(mapMod.GUIDED_TOURS ?? [], landmarksById);
   const imageManifestRows = mappersMod.mapImageManifestRows(imageManifest);
-  const localStoryRows = mappersMod.mapLocalStoryRows(localStoriesMod.LOCAL_STORIES ?? []);
+  const localStoryRows = mappersMod.mapLocalStoryRows(
+    localStoriesMod.LOCAL_STORIES ?? [],
+    storyNarrativePolishMod.STORY_INLINE_PHOTOS ?? {}
+  );
   const walkingAdventureRows = mappersMod.mapWalkingAdventureRows(
     localStoriesMod.WALKING_ADVENTURES ?? []
   );

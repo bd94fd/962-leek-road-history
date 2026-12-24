@@ -35,7 +35,7 @@ describe('Story Photos, Same-Place Sliders, Map Spotlight & Audio-Sync Polish', 
     cleanup();
   });
 
-  it('maintains 100% referential integrity across all 39 stories for same-place comparisons, inline photos, and map spotlight copy', () => {
+  it('maintains 100% referential integrity across all live stories for same-place comparisons, inline photos, and map spotlight copy', () => {
     const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
     const manifestFiles = new Set(manifestByFile.keys());
     const nonPhotoCoverRe = /\b(watercolour|watercolor|painting|drawing|diagram)\b/i;

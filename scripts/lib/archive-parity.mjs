@@ -482,8 +482,20 @@ export function validateStoryNarrativePolish({
   }
 
   const allPairIds = [...comparisonPairIds];
+  const globalStoryPhotoOwners = new Map();
 
   for (const story of stories || []) {
+    if (story.heroImageFile) {
+      const priorOwner = globalStoryPhotoOwners.get(story.heroImageFile);
+      if (priorOwner && priorOwner !== story.id) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): hero photo "${story.heroImageFile}" is reused across stories (already used by "${priorOwner}")`
+        );
+      } else {
+        globalStoryPhotoOwners.set(story.heroImageFile, story.id);
+      }
+    }
+
     const inlinePhotos =
       storyInlinePhotos?.[story.id] ||
       (typeof getInlinePhotosForStory === 'function' ? getInlinePhotosForStory(story.id) : []) ||
@@ -508,6 +520,14 @@ export function validateStoryNarrativePolish({
         );
       }
       seenInlineFiles.add(cue.file);
+      const priorOwner = globalStoryPhotoOwners.get(cue.file);
+      if (priorOwner && priorOwner !== story.id) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" is reused across stories (already used by "${priorOwner}")`
+        );
+      } else {
+        globalStoryPhotoOwners.set(cue.file, story.id);
+      }
       if (
         !Number.isInteger(cue.paragraphIndex) ||
         cue.paragraphIndex < 0 ||
@@ -762,6 +782,170 @@ export function validatePublicIsolationAndWalkCopy({
       .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
     if (rule.pattern.test(stripped)) {
       errors.push(`Public walk-copy guard (${rule.file}): forbidden ${rule.label}`);
+    }
+  }
+
+  return errors;
+}
+
+const DISAMBIGUATION_CAVEAT_RE =
+  /\((?:[^)]*\b(?:exclud(?:e|ed|ing)|distinct\s+from|not\s+(?:the\s+)?(?:Lincolnshire|Lindsey|Shropshire|Cambridgeshire|Kent|Lancashire|Essex|Nottinghamshire|Bristol|Warwickshire|Norton\s+Green|Baddeley\s+Green|Stockton\s+Brook)|homonym)[^)]*)\)/gi;
+
+/**
+ * Screens imageManifest.json entries, sources.ts entries, and localStories.ts stories
+ * against all homonym patterns in src/data/homonymExclusions.json, honoring
+ * corridorExceptions (e.g. Caldon Canal Stockton Brook lock flight) and explicit
+ * disambiguation caveats.
+ */
+export function validateArchiveHomonymScreening({
+  manifestEntries = [],
+  sources = [],
+  stories = [],
+  homonymPolicy,
+}) {
+  const errors = [];
+  const patterns = Array.isArray(homonymPolicy?.homonymPatterns)
+    ? homonymPolicy.homonymPatterns
+    : [];
+  if (patterns.length === 0) return errors;
+
+  const homonymRe = new RegExp(patterns.join('|'), 'i');
+  const exceptions = (homonymPolicy?.corridorExceptions || []).map((exc) => ({
+    id: exc.id,
+    patternRe: new RegExp(exc.pattern, 'gi'),
+    requiredContextRe: new RegExp(exc.requiredContext, 'i'),
+  }));
+
+  const STOCKTON_BROOK_CORRIDOR_CONTEXT_RE =
+    /\b(?:Caldon\s+Canal|Stockton\s+Brook\s+(?:Top\s+)?Lock|Trent\s+valley\s+between\s+Bucknall\s+(?:&|and)\s+Stockton\s+Brook)\b/i;
+
+  const findHomonymMatch = (rawText) => {
+    if (!rawText || typeof rawText !== 'string') return null;
+    let cleaned = rawText.replace(DISAMBIGUATION_CAVEAT_RE, ' ');
+    for (const exc of exceptions) {
+      if (
+        exc.requiredContextRe.test(rawText) ||
+        (exc.id === 'caldon-canal-stockton-brook-flight' &&
+          STOCKTON_BROOK_CORRIDOR_CONTEXT_RE.test(rawText))
+      ) {
+        cleaned = cleaned.replace(exc.patternRe, ' ');
+      }
+    }
+    const match = cleaned.match(homonymRe);
+    return match ? match[0] : null;
+  };
+
+  for (const entry of manifestEntries) {
+    const text = [entry.caption, entry.alt, entry.archiveRef].filter(Boolean).join(' ');
+    const hit = findHomonymMatch(text);
+    if (hit) {
+      errors.push(
+        `src/data/imageManifest.json (${entry.file}): contains excluded homonym reference ("${hit}")`
+      );
+    }
+  }
+
+  for (const src of sources) {
+    const text = [src.label, src.archiveRef, src.accessNote].filter(Boolean).join(' ');
+    const hit = findHomonymMatch(text);
+    if (hit) {
+      errors.push(
+        `src/data/sources.ts (${src.id}): contains excluded homonym reference ("${hit}")`
+      );
+    }
+  }
+
+  for (const story of stories) {
+    const text = [
+      story.title,
+      story.hook,
+      story.didYouKnow,
+      story.spotToday,
+      ...(story.paragraphs || []),
+    ]
+      .filter(Boolean)
+      .join(' ');
+    const hit = findHomonymMatch(text);
+    if (hit) {
+      errors.push(
+        `src/data/localStories.ts (${story.id}): contains excluded homonym reference ("${hit}")`
+      );
+    }
+  }
+
+  return errors;
+}
+
+const STALE_STATUTORY_PATTERNS = [
+  /\b22\s+Grade\s+II\b/i,
+  /\bthree\s+Scheduled\s+Monuments\b/i,
+  /\b29\s+(?:protected\s+sites|designations)\b/i,
+];
+
+const CITES_STATUTORY_TOTAL_RE =
+  /\b\d+\s+(?:statutory\s+heritage\s+(?:records|designations|sites)|protected\s+sites|designations)\b/i;
+const CITES_GRADE_II_COUNT_RE = /\b\d+\s+Grade\s+II(?:\s+Listed\s+Buildings?)?\b/i;
+
+/**
+ * Check 13g: Validates statutory-heritage-caldon-and-abbey by story ID unconditionally.
+ * Rejects stale statutory sub-counts unconditionally, and asserts totalStatutory /
+ * gradeIICount parity whenever the story text or hook cites statutory counts.
+ */
+export function validateStatutoryHeritageStoryParity({
+  story,
+  storySummary,
+  statutoryRecords = [],
+}) {
+  const errors = [];
+  if (!story && !storySummary) return errors;
+
+  const totalStatutory = statutoryRecords.length;
+  const gradeIICount = statutoryRecords.filter(
+    (r) => r.designation === 'Grade II Listed Building'
+  ).length;
+
+  if (story && story.id === 'statutory-heritage-caldon-and-abbey') {
+    const storyText = [story.hook, story.didYouKnow, story.spotToday, ...(story.paragraphs || [])]
+      .filter(Boolean)
+      .join(' ');
+
+    for (const pat of STALE_STATUTORY_PATTERNS) {
+      if (pat.test(storyText)) {
+        errors.push(
+          `Story 5 (statutory-heritage-caldon-and-abbey): contains stale statutory heritage sub-count matching ${pat}`
+        );
+      }
+    }
+
+    const totalRe = new RegExp(`\\b${totalStatutory}\\b`);
+    const gradeIIRe = new RegExp(`\\b${gradeIICount}\\b`);
+
+    if (CITES_STATUTORY_TOTAL_RE.test(storyText) && !totalRe.test(storyText)) {
+      errors.push(
+        `Story 5 (statutory-heritage-caldon-and-abbey): prose cites a statutory total but does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
+      );
+    }
+    if (CITES_GRADE_II_COUNT_RE.test(storyText) && !gradeIIRe.test(storyText)) {
+      errors.push(
+        `Story 5 (statutory-heritage-caldon-and-abbey): prose cites a Grade II count but does not state current Grade II count (${gradeIICount})`
+      );
+    }
+  }
+
+  if (storySummary && storySummary.id === 'statutory-heritage-caldon-and-abbey') {
+    const hookText = String(storySummary.hook ?? '');
+    const totalRe = new RegExp(`\\b${totalStatutory}\\b`);
+    for (const pat of STALE_STATUTORY_PATTERNS) {
+      if (pat.test(hookText)) {
+        errors.push(
+          `src/data/localStoriesIndex.ts (statutory-heritage-caldon-and-abbey): hook contains stale statutory heritage sub-count matching ${pat}`
+        );
+      }
+    }
+    if (CITES_STATUTORY_TOTAL_RE.test(hookText) && !totalRe.test(hookText)) {
+      errors.push(
+        `src/data/localStoriesIndex.ts (statutory-heritage-caldon-and-abbey): hook cites a statutory total but does not state current STATUTORY_HERITAGE_RECORDS total (${totalStatutory})`
+      );
     }
   }
 

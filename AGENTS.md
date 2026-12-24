@@ -23,9 +23,13 @@ npm run verify
 7. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
 8. `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities across `src/` and `index.html`.
 9. `npm run check:exports` — Statically verify that every runtime export in production `src/` modules has at least one non-test caller (preventing dead or test-only exports).
-10. `npm test` — Run the Vitest unit, security, export, and UI test suite (`npm run test:smoke` runs the fast `<App />` smoke test subset).
-11. `npm run build:bundle` — Run `node scripts/generate-storytelling-indexes.mjs --backlinks` followed by `vite build` and `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
-12. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
+10. `npm run audit:story-craft` — Offline Story prose, readability, tonal variety, audio-alignment, archival film-matching, and photo deduplication QA gate (`scripts/audit-story-craft.py`, using zero-dependency Python stdlib fallbacks when optional ML/image packages are absent).
+11. `npm test` — Run the Vitest unit, security, export, and UI test suite (`npm run test:smoke` runs the curated fast `<App />` & Stories-first smoke test subset).
+12. `npm run test:python` — Run all offline Python stdlib `unittest` suites (`scripts/test_generate_audio_tours.py`, `scripts/test_audit_story_craft.py`, and `scripts/test_build_story_research_index.py`).
+13. `npm run export:hf-dataset` — Deterministically export all 31 normalized `.jsonl` splits, Dataset Card `README.md`, and `SHA256SUMS.txt` into `dist/hf-dataset/`.
+14. `npm run verify:hf-dataset` — Verify `dist/hf-dataset/` offline (zero image/audio/PDF binaries, zero symlinks, zero 0-row `.jsonl` files, zero quarantined `secondaryLeads.json` IDs, exact allowlist parity, and valid SHA-256 digests).
+15. `npm run build:bundle` — Run `node scripts/generate-storytelling-indexes.mjs --backlinks` followed by `vite build` and `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
+16. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 
 ## CI & Deployment Gates
 - **Authoritative PR merge gate:** GitHub Actions **`Verify`** (`.github/workflows/ci.yml`) is the sole authoritative merge gate for pull requests into `main`. Once `npm run verify` passes locally and GitHub Actions `Verify` succeeds on the PR head commit, the PR is verified for merge.
