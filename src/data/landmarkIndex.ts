@@ -112,6 +112,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'thepotteries_photo_wk_042_p1.jpg',
       'thepotteries_photo_wk_042_p2.jpg',
       'pasttrack_north_staffordshire_lines_timetable_48786.jpg',
+      'flickr_2026_55300414397_bucknall_and_northwood_station.jpg',
+      'flickr_2017_35122612585_on_rail_level_at_bucknall_and_northwood.jpg',
     ],
   },
   {
@@ -376,6 +378,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'crt_20022_0745.jpg',
       'crt_r0391.jpg',
       'commons_2003_caldon_canal_replica_milemarker_6076505.jpg',
+      'flickr_2011_6255529106_looking_along_the_canal_towards_the_ivy.jpg',
+      'geograph_2015_ivy_house_lift_bridge_near_hanley_stoke_5579115.jpg',
     ],
   },
   {
@@ -698,6 +702,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'flickr_1496456952.jpg',
       'commons_2017_st_marys_church_bucknall_2.jpg',
       'pasttrack_1871_extract_from_the_census_return_for_21370.jpg',
+      'flickr_2015_22822366463_mary_church_bucknall.jpg',
     ],
   },
   {
@@ -855,6 +860,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2012_bucknall_hospital_4255312.jpg',
       'commons_2015_bucknall_hospital_wall_4397935.jpg',
       'wellcome_1902_bucknall_hospital_plan_hcb634vq.jpg',
+      'flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg',
     ],
   },
   {
@@ -922,6 +928,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2011_disused_railway_north_bucknall_2484135.jpg',
       'geograph_1421605_bucknall_abbey_hulton.jpg',
       'commons_2019_disused_railway_bridge_canal_6080362.jpg',
+      'geograph_2011_disused_railway_north_of_bucknall_stoke_2484157.jpg',
     ],
   },
   {
@@ -1176,6 +1183,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2006_carmountside_cemetery_197894.jpg',
       'flickr_39205757732.jpg',
       'pasttrack_1965_view_from_carmount_head_near_bagna_33075.jpg',
+      'flickr_2022_52066686095_grey_day_modernism_carmountside_cremator.jpg',
+      'flickr_2010_39205758552_carmountside_ww2_fallen_panel_3.jpg',
     ],
   },
   {
@@ -1466,6 +1475,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1970_1972_caldon_canal_shelton_bar_17685.jpg',
       'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
       'commons_2024_caldon_canal_bridge_no_4_geograph_7788193.jpg',
+      'geograph_2019_planet_lock_north_of_shelton_in_stoke_on_6386500.jpg',
+      'geograph_2010_planet_lock_caldon_canal_1684316.jpg',
     ],
   },
   {
@@ -1747,6 +1758,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'flickr_8149094138_map_of_hanley_park.jpg',
       'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      'flickr_2008_2334828464_hanley_park_stoke_on_trent_6.jpg',
     ],
   },
   {
@@ -2023,6 +2035,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_2000_footbridge_over_the_trent_mers_walk_bridge.jpg',
       'potteries_2000_cast_iron_canal_milepost_by_sh_mile_post.jpg',
       'wellcome_1846_rxkff3kw_v0041158.jpg',
+      'flickr_2014_16057313410_etruria_junction.jpg',
+      'commons_2004_the_start_of_the_caldon_canal_315837.jpg',
     ],
   },
   {
@@ -2436,6 +2450,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1965_inside_victoria_mill_stanley_moss_33328.jpg',
       'pasttrack_1965_victoria_mill_stanley_moss_lane_st_33330.jpg',
       'pasttrack_1925_punting_on_the_caldon_canal_30453.jpg',
+      'geograph_2019_caldon_canal_main_line_near_hazelhurst_l_6294540.jpg',
+      'commons_2004_below_hazelhurst_locks_61740.jpg',
     ],
   },
   {
@@ -2454,6 +2470,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'crt_bw200_1_18_19.jpg',
       'crt_bw200_1_18_2.jpg',
       'crt_bw192_3_1_23_1_1.jpg',
+      'commons_2003_cheddleton_flint_mill_3893.jpg',
     ],
   },
   {
@@ -2583,6 +2600,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0124,
     lon: -2.1518,
     imageFile: 'pasttrack_berry_hill_colliery_fenton_7089.jpg',
+    secondaryImageFiles: ['flickr_2008_2688382747_berry_hill_brickworks_stoke_on_trent.jpg'],
   },
 ];
 

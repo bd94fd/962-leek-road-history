@@ -519,6 +519,37 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the sturdy freight steam power that hauled coal and pottery traffic past Bucknall and Northwood before the 1923 grouping.',
     },
+    {
+      file: 'flickr_1975_26547559771_british_rail_24056_biddulph_valley_branc.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'British Rail Class 24 locomotive 24056 hauling wagons on the Biddulph Valley Branch in 1975.',
+      whyItMatters:
+        'Documents late mineral freight still using the Bucknall and Milton rail corridor long after passenger services ended in 1956.',
+    },
+    {
+      file: 'flickr_2026_55300414397_bucknall_and_northwood_station.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'The site of Bucknall & Northwood Station along the former Biddulph Valley line in 2026.',
+      whyItMatters:
+        'Shows how the old station cutting near Leek Road has matured into a quiet green corridor.',
+    },
+    {
+      file: 'flickr_2017_35122612585_on_rail_level_at_bucknall_and_northwood.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Standing at rail level along the former trackbed of Bucknall & Northwood Station in 2017.',
+      whyItMatters:
+        'Lets readers picture the exact platform level where Bucknall commuters once boarded trains for Stoke and Leek.',
+    },
+    {
+      file: 'geograph_2011_disused_railway_north_of_bucknall_stoke_2484157.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'The disused Biddulph Valley railway trackbed north of Bucknall in 2011.',
+      whyItMatters:
+        'Traces the greened cutting just north of Bucknall where mineral trains ran until the 1980s.',
+    },
   ],
   'turnpike-road-and-buses': [
     {
@@ -598,6 +629,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 17 February 2013 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'flickr_2022_52018245804_last_week_of_first_potteries_at_abbey_hu.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'First Potteries buses operating through Abbey Hulton during their final week in 2022.',
+      whyItMatters:
+        'Records a modern turning point in the long Leek Road bus corridor from PMT red buses to today.',
+    },
   ],
   'narrowboats-caldon-canal': [
     {
@@ -669,6 +708,48 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023, photographed by Nigel S).',
       whyItMatters:
         'Adds a verified 20 January 2023 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2011_6255529106_looking_along_the_canal_towards_the_ivy.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Looking along the Caldon Canal toward Ivy House Road Lift Bridge in 2011.',
+      whyItMatters:
+        'Shows the working canal approach just west of Bucknall where narrowboats still wait for the counterbalanced bridge.',
+    },
+    {
+      file: 'geograph_2015_ivy_house_lift_bridge_near_hanley_stoke_5579115.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Ivy House Lift Bridge spanning the Caldon Canal near Hanley in 2015.',
+      whyItMatters:
+        'Shows the steel counterbalanced road bridge carrying Ivy House Road over the busy narrowboat cut.',
+    },
+    {
+      file: 'geograph_2019_planet_lock_north_of_shelton_in_stoke_on_6386500.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Planet Lock on the Caldon Canal north of Shelton in 2019.',
+      whyItMatters:
+        'Captures the restored lock chamber that lifts boats up from Etruria toward Hanley Park and Bucknall.',
+    },
+    {
+      file: 'geograph_2010_planet_lock_caldon_canal_1684316.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Planet Lock on the Caldon Canal photographed in 2010.',
+      whyItMatters:
+        'Gives a clear view of the stone lock gates and towpath that volunteers helped rescue from 1960s dereliction.',
+    },
+    {
+      file: 'geograph_2019_caldon_canal_south_east_of_hanley_in_sto_6370225.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The Caldon Canal south-east of Hanley photographed in 2019.',
+      whyItMatters:
+        'Shows the quiet tree-lined towpath linking Hanley Park toward Ivy House and Bucknall.',
+    },
+    {
+      file: 'commons_1993_caldon_canal_604021.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The Caldon Canal photographed in 1993.',
+      whyItMatters:
+        'Records the canal corridor two decades after its 1974 reopening to navigation.',
     },
   ],
   'northwood-park-schools-and-loop-line': [
@@ -809,6 +890,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The Caldon Canal near Joiners Square in July 2015 after industrial clearance.',
       whyItMatters:
         "Contrasts today's calm waterside gateway with the crowded nineteenth-century mill yard.",
+    },
+    {
+      file: 'commons_2003_replica_milemarker_by_caldon_canal_north_6076486.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Replica cast-iron milemarker beside the Caldon Canal north of Stanley Road bridge in 2003.',
+      whyItMatters:
+        'Shows how traditional canal distance posts guided boatmen along the cut toward Leek and Froghall.',
+    },
+    {
+      file: 'commons_2003_replica_milemarker_by_the_caldon_canal_s_6076500.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Replica Caldon Canal milemarker in Stoke-on-Trent photographed in 2003.',
+      whyItMatters:
+        'Highlights the restored milepost series matching the historic milemarker near Bucknall.',
     },
   ],
 
@@ -1069,6 +1165,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Highlights the specialist lithographic transfer printers who supplied decorative patterns to potbanks across Hanley and Bucknall.',
     },
+    {
+      file: 'flickr_2010_7603342780_hanley_eagle_pottery_demolished_2005.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Eagle Pottery in Hanley, demolished in 2005, recorded from archival imagery.',
+      whyItMatters:
+        'Preserves a lost Hanley potbank from the dense ceramic belt beside Bucknall New Road.',
+    },
+    {
+      file: 'geograph_1999_dudson_pottery_hanley_342665.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Dudson Pottery works in Hanley photographed in 1999.',
+      whyItMatters:
+        'Documents one of the longest-running family potteries in the Hanley ceramic district.',
+    },
   ],
   'eastwood-emma-bridgewater-pottery': [
     {
@@ -1125,6 +1235,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 13 November 1999 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'commons_2005_bottle_kilns_next_to_cauldon_canal_in_ha_73625.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Bottle kilns standing beside the Caldon Canal in Hanley in 2005.',
+      whyItMatters:
+        'Captures the unmistakable silhouette of surviving Hanley bottle ovens reflected in the canal beside Eastwood.',
+    },
   ],
   'botteslow-eastwood-industrial-corridor': [
     {
@@ -1150,6 +1267,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Looking west down Ruxley Road toward Bucknall village and the green valley slopes.',
       whyItMatters:
         "Shows how close the quiet village streets sat to the coal seams and St Mary's churchyard where Samuel Biddulph was laid to rest.",
+    },
+    {
+      file: 'flickr_2013_10333928535_botteslow_street.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Botteslow Street in Hanley photographed in 2013.',
+      whyItMatters:
+        'Captures the brick industrial streetscape linking Hanley town centre to the Caldon Canal and Eastwood works.',
+    },
+    {
+      file: 'flickr_2014_12778680173_whatever_happened_to_waterside.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Waterside and Botteslow in Hanley photographed in 2014.',
+      whyItMatters:
+        'Shows the changing face of the canal-side industrial district where potbanks and wharves once crowded the water.',
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -1183,6 +1314,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Hanley Park Lake (27 February 2006, photographed by Phil Eptlett).',
       whyItMatters:
         'Adds a verified 27 February 2006 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2023_52841101782_bullers_co_joiners_sq_hanley.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Bullers & Co electrical porcelain premises at Joiners Square, Hanley, in 2023.',
+      whyItMatters:
+        'Links the Joiners Square industrial hub to the wider Hanley and Milton electrical-porcelain trade.',
+    },
+    {
+      file: 'flickr_2008_2334828464_hanley_park_stoke_on_trent_6.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Hanley Park grounds and mature trees photographed in 2008.',
+      whyItMatters:
+        'Highlights the Victorian public park laid out right beside the Caldon Canal between Shelton and Joiners Square.',
     },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
@@ -1384,6 +1529,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Reflects the local wartime fundraising and remembrance culture that touched families across the Potteries.',
     },
+    {
+      file: 'flickr_2022_52066686095_grey_day_modernism_carmountside_cremator.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Modernist brick chapels and tower of Carmountside Crematorium in 2022.',
+      whyItMatters:
+        'Shows the distinctive 1938 civic architecture designed for Stoke-on-Trent on the hillside north of Bucknall.',
+    },
+    {
+      file: 'flickr_2010_39205758552_carmountside_ww2_fallen_panel_3.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Panel 3 of the Second World War Roll of Honour at Carmountside.',
+      whyItMatters:
+        'Records individual local names commemorated on the hillside memorial panels serving Bucknall and Stoke-on-Trent.',
+    },
+    {
+      file: 'geograph_2026_hanley_war_memorial_8455784.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Hanley War Memorial photographed in 2026.',
+      whyItMatters:
+        'Pairs Hanley civic remembrance with the Bucknall and Carmountside war memorials along the corridor.',
+    },
   ],
   'village-school-and-st-marys': [
     {
@@ -1408,6 +1574,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         "St Chad's Church, Bagnall exterior (16 May 2009, photographed by jmc4 (Church Explorer)).",
       whyItMatters:
         'Adds a verified 16 May 2009 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2015_22822366463_mary_church_bucknall.jpg',
+      paragraphIndex: 2,
+      whatItShows: "St Mary's Church in Bucknall village photographed in 2015.",
+      whyItMatters:
+        'Shows the parish church that anchored Bucknall village life beside the school and churchyard.',
     },
   ],
   'corridor-inns-and-pubs': [
@@ -1470,6 +1643,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'flickr_2009_4241152513_botteslow_arms.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The Botteslow Arms public house in Botteslow photographed in 2009.',
+      whyItMatters:
+        'Documents one of the working-class corridor inns that served pottery and canal workers between Hanley and Bucknall.',
+    },
   ],
   'bucknall-hospital-and-ash-hall': [
     {
@@ -1510,6 +1690,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Bucknall Isolation Hospital, Eaves Lane ward block (pre-demolition view, founded 1886) (22 September 2016, photographed by Jenna Goodwin).',
       whyItMatters:
         'Documents the 1886 Bucknall Isolation Hospital buildings off Eaves Lane in September 2016 shortly before demolition.',
+    },
+    {
+      file: 'flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Bucknall Hospital buildings on Eaves Lane photographed in 2016.',
+      whyItMatters:
+        'Preserves the look of the former isolation hospital complex on the ridge above Bucknall before modern redevelopment.',
     },
   ],
   'medieval-buckenhale-manor-and-subsidies': [
@@ -1765,6 +1952,42 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Preserves an authentic 27 August 1983 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
     },
+    {
+      file: 'geograph_1983_cheddleton_station_1983_3846882.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Cheddleton Station on the Churnet Valley and upper Caldon corridor in 1983.',
+      whyItMatters:
+        'Shows the preserved North Staffordshire Railway station that once shared coal and limestone traffic with the canal.',
+    },
+    {
+      file: 'geograph_2019_caldon_canal_main_line_near_hazelhurst_l_6294540.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The Caldon Canal Main Line approaching Hazelhurst Locks in 2019.',
+      whyItMatters:
+        'Shows the rural upper reach where the Leek Branch splits away above the Churnet valley.',
+    },
+    {
+      file: 'geograph_2020_the_abutments_of_chadwicks_bridge_no_46_6638889.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Stone abutments of Chadwicks Bridge (No. 46) on the upper Caldon Canal in 2020.',
+      whyItMatters:
+        'Reveals the masonry engineering that carried rural lanes across the limestone-carrying canal.',
+    },
+    {
+      file: 'commons_2003_cheddleton_flint_mill_3893.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Cheddleton Flint Mill beside the upper Caldon Canal and River Churnet in 2003.',
+      whyItMatters:
+        'Shows the twin waterwheels and drying kilns that ground flint for Stoke-on-Trent potteries.',
+    },
+    {
+      file: 'commons_2004_below_hazelhurst_locks_61740.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The Caldon Canal looking below Hazelhurst Locks in 2004.',
+      whyItMatters:
+        'Shows the lock flight descending toward the Churnet valley where the canal meets the river.',
+    },
   ],
   '962-leek-road-trent-terrace': [
     {
@@ -1903,6 +2126,71 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The canal near Stoke Station with electric railway gantries and the tall gasworks holder behind (c.1970s).',
       whyItMatters:
         'Shows how canals, gasworks, and electrified railways shared the same narrow industrial valley.',
+    },
+    {
+      file: 'flickr_1975_40239873532_etruria_former_junction.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Former Etruria Junction railway lines and industrial backdrop in 1975.',
+      whyItMatters:
+        'Records the rail interchange that linked Hanley, Shelton Bar, and the Caldon Canal corridor to the main line.',
+    },
+    {
+      file: 'flickr_2014_16057313410_etruria_junction.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Etruria Junction where the Caldon Canal leaves the Trent & Mersey Canal in 2014.',
+      whyItMatters:
+        'Marks the western gateway of the Caldon Canal corridor that runs east past Hanley and Bucknall.',
+    },
+    {
+      file: 'geograph_2019_etruria_industrial_museum_etruscan_bone_6334017.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Etruria Industrial Museum and the Etruscan Bone & Stone Mill in 2019.',
+      whyItMatters:
+        'Shows the surviving steam-powered flint and bone mill right beside Etruria Junction on the Caldon Canal.',
+    },
+    {
+      file: 'geograph_2015_canal_bridge_in_etruria_stoke_on_trent_6883423.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Canal bridge in Etruria, Stoke-on-Trent, photographed in 2015.',
+      whyItMatters:
+        'Illustrates the brick and iron crossings threading the Etruria canal and gasworks basin.',
+    },
+    {
+      file: 'commons_1986_stoke_garden_festival_1986_280767.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Stoke-on-Trent National Garden Festival on the reclaimed Etruria and Shelton Bar site in July 1986.',
+      whyItMatters:
+        'Captures the landmark 1986 regeneration that transformed heavy steelworks ground into Festival Park.',
+    },
+    {
+      file: 'commons_1990_etruria_industrial_museum_6904428.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Etruria Industrial Museum buildings beside the canal junction in 1990.',
+      whyItMatters:
+        'Shows the restored nineteenth-century bone and stone mill soon after its preservation as a working museum.',
+    },
+    {
+      file: 'commons_1990_etruria_industrial_museum_boiler_6904468.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The historic coal-fired boiler at Etruria Industrial Museum in 1990.',
+      whyItMatters:
+        'Reveals the steam plant that powered grinding pans preparing raw materials for Potteries potbanks.',
+    },
+    {
+      file: 'commons_1995_etruria_station_3461833.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Etruria Station photographed by Ben Brooksbank in 1995.',
+      whyItMatters:
+        'Documents the West Coast Main Line station beside Etruria Junction a decade before its 2005 closure.',
+    },
+    {
+      file: 'commons_2004_the_start_of_the_caldon_canal_315837.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The start of the Caldon Canal at Etruria Junction in 2004.',
+      whyItMatters:
+        'Frames the exact basin where the Caldon Canal branches east off the Trent & Mersey Canal.',
     },
   ],
 
@@ -2090,6 +2378,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Shelton Steelworks (7 April 2000, photographed by Michael Atkinson).',
       whyItMatters:
         'Adds a verified 7 April 2000 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'flickr_2008_2688382747_berry_hill_brickworks_stoke_on_trent.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Berry Hill Brickworks in Stoke-on-Trent photographed in 2008.',
+      whyItMatters:
+        'Illustrates the heavy clay and marl extraction industry that operated right across the valley from Shelton Bar.',
+    },
+    {
+      file: 'commons_1999_the_steel_man_hanley_272800.jpg',
+      paragraphIndex: 4,
+      whatItShows: '"The Steel Man" sculpture in Hanley photographed in 1999.',
+      whyItMatters:
+        'Shows the public tribute honouring generations of Shelton Bar iron and steelworkers.',
+    },
+    {
+      file: 'commons_2023_1901_dubs_no_4101_0_4_0ct_crane_tank_ex_w2a55.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Preserved 1901 D\u00fcbs No. 4101 0-4-0CT crane tank locomotive, formerly of Shelton Steelworks, in 2023.',
+      whyItMatters:
+        'Brings to life the heavy industrial steam locomotives that shunted hot metal and slag around Shelton Bar.',
     },
   ],
   'corridor-policing-courts-and-elections': [
@@ -2426,6 +2736,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Victoria Hall, Hanley choir stalls and concert organ (9 June 2008, photographed by Ian).',
       whyItMatters:
         'Adds a verified 9 June 2008 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'geograph_2005_demolition_of_unity_house_hanley_343830.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Demolition of Unity House in Hanley during 2005.',
+      whyItMatters:
+        'Marks the disappearance of a familiar twentieth-century landmark from Hanley town centre.',
+    },
+    {
+      file: 'geograph_2026_the_tontines_hanley_8455831.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The Tontines in Hanley photographed in 2026.',
+      whyItMatters: 'Captures the historic civic square at the commercial heart of Hanley.',
     },
   ],
   'corridor-secondary-nursery-catholic-schools': [
@@ -2764,6 +3087,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'June 2018 photograph of the surviving brick former North Staffordshire Railway station building at Milton.',
       whyItMatters:
         'Shows how the Victorian station house still stands beside the old Leek branch trackbed decades after passenger trains ended.',
+    },
+    {
+      file: 'flickr_1976_26283610392_milton_junction_signal_box_stoke_on_tren.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Milton Junction Signal Box beside the Biddulph Valley and Stoke-to-Leekbrook lines in April 1976.',
+      whyItMatters:
+        'Shows the surviving North Staffordshire Railway signalling hub that controlled freight and branch traffic north of Bucknall.',
+    },
+    {
+      file: 'flickr_1976_27425956632_british_rail_25247_at_milton_junction_st.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'British Rail Class 25 locomotive 25247 working through Milton Junction in April 1976.',
+      whyItMatters:
+        'Captures post-steam diesel haulage keeping the Milton branch tracks alive two decades after passenger trains stopped.',
+    },
+    {
+      file: 'flickr_1976_26385983625_milton_junction_stoke_on_trent.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Trackside view across Milton Junction in Stoke-on-Trent during April 1976.',
+      whyItMatters:
+        'Illustrates the junction layout where branch tracks split toward the Biddulph Valley and the Churnet line.',
     },
   ],
   'street-rails-to-motor-buses-pet-pmt': [
