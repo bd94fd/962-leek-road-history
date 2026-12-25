@@ -20,9 +20,9 @@ function extractGeographId(text: string | undefined): string | null {
 
 describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commons (31) Historic Photos', () => {
   it('maintains exact count parity across manifest, Commons catalog, sources, and constants', () => {
-    expect(imageManifest.length).toBe(3234);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(3234);
-    expect(LANDING_GALLERY_COUNT).toBe(3234);
+    expect(imageManifest.length).toBe(3315);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(3315);
+    expect(LANDING_GALLERY_COUNT).toBe(3315);
     expect(commonsSources.length).toBe(564);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
 

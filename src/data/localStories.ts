@@ -1426,6 +1426,26 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
         matchNote:
           "Includes historic 1960s views along Werrington Road past Bucknall's village centre.",
       },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield',
+        year: '1957',
+        url: 'https://www.macearchive.org/films/midlands-news-03091957-north-staffordshire-regiment-lichfield',
+        matchNote:
+          '1957 Midlands News film showing the North Staffordshire Regiment parading in Lichfield.',
+        stillImageFile: 'mace_b4c_75_midlands_news_03091957_north_staffor.jpg',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments',
+        year: '1959',
+        url: 'https://www.macearchive.org/films/midlands-news-02021959-amalgamation-north-south-staffs-regiments',
+        matchNote:
+          '1959 Midlands News film recording the amalgamation of the North and South Staffordshire Regiments.',
+        stillImageFile: 'mace_b4c_74_midlands_news_02021959_amalgamation.jpg',
+      },
     ],
     sourceIds: [
       'wmo_110138_bucknall_war_memorial',

@@ -1487,6 +1487,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the water-powered flint and paper mills along the Cheddleton and Caldon valley that supplied materials to Potteries workshops.',
     },
+    {
+      file: 'va_b4c_58_o596451_inside_a_mill_grinding_bone_ne.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A 1943 watercolour painting showing the interior of a traditional Staffordshire bone-grinding mill near Moddershall.',
+      whyItMatters:
+        'Gives a rare colour glimpse inside the wet-grinding pan mills that prepared bone and flint for Potteries clay bodies, just like Bucknall’s own waterwheel flint mill.',
+    },
   ],
   'potteries-unrest-1842-and-clean-air': [
     {
@@ -1756,6 +1764,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Former Smithfield pottery, Hanley in Hanley, Stoke-on-Trent (August 2010).',
       whyItMatters:
         'Preserves surviving bottle kilns and former pottery works around Hanley and Bucknall New Road.',
+    },
+    {
+      file: 'europeana_b4c_32_potters.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Early twentieth-century Staffordshire potters photographed at work in the Potteries.',
+      whyItMatters:
+        'Grounds the 1842 Hanley uprising story in the skilled working community whose wages and livelihoods depended on local potbanks.',
+    },
+    {
+      file: 'va_b4c_55_o1078396_pattern_book_by_the_decorative.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'An 1881–1887 pattern book produced by the Decorative Art Tile Company in Hanley.',
+      whyItMatters:
+        'Shows the intricate glazed-tile trade that flourished in Hanley’s potteries in the decades following the 1842 unrest.',
     },
   ],
   'eastwood-emma-bridgewater-pottery': [
@@ -2385,6 +2409,43 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'kelsall - Ernest Kelsall - BUCKNALL (ST. MARY) CHURCHYARD in Bucknall, Stoke-on-Trent (April 2016).',
       whyItMatters:
         'Preserves the individual headstones at St Mary’s churchyard in Bucknall honoring local men lost in wartime.',
+    },
+    {
+      file: 'europeana_b4c_38_harry_coppelman.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'A First World War portrait of Harry Coppelman from Hanley.',
+      whyItMatters:
+        'Puts a human face to the local Hanley families whose sons marched away between 1914 and 1918.',
+    },
+    {
+      file: 'europeana_b4c_39_alexander_solomon_schwartz.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'A First World War portrait of Alexander Solomon Schwartz from Hanley.',
+      whyItMatters:
+        'Remembers one of the young Hanley men who served during the First World War alongside neighbours from Bucknall and Northwood.',
+    },
+    {
+      file: 'europeana_b4c_40_isaac_solomon_schwartz.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'A First World War portrait of Isaac Solomon Schwartz from Hanley.',
+      whyItMatters:
+        'Highlights how the Great War reached into every corner of Hanley and its neighbouring valley communities.',
+    },
+    {
+      file: 'mace_b4c_74_midlands_news_02021959_amalgamation.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1959 Midlands News television still showing the formal amalgamation of the North and South Staffordshire Regiments.',
+      whyItMatters:
+        'Marks the historic closing chapter of the North Staffordshire Regiment in which so many Bucknall, Hanley, and Milton soldiers served.',
+    },
+    {
+      file: 'mace_b4c_75_midlands_news_03091957_north_staffor.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A 1957 Midlands News television still showing the North Staffordshire Regiment parading in Lichfield.',
+      whyItMatters:
+        'Captures the county regiment on parade just over a decade after the Second World War names were carved onto the Carmountside memorial panels.',
     },
   ],
   'village-school-and-st-marys': [
@@ -4369,6 +4430,37 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
     },
+    {
+      file: 'va_b4c_51_o1167425_the_eternal_city_poster.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'A colourful 1904 theatrical poster advertising The Eternal City at Hanley.',
+      whyItMatters:
+        'Captures the bold Edwardian street publicity that filled Hanley playhouses night after night.',
+    },
+    {
+      file: 'va_b4c_52_o1168121_poster_advertising_mrs_wiggs_o.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A 1904 playbill advertising Mrs. Wiggs of the Cabbage Patch at the Theatre Royal in Hanley.',
+      whyItMatters:
+        'Shows touring stage productions drawing packed audiences to Hanley just up the hill from Bucknall New Road.',
+    },
+    {
+      file: 'va_b4c_53_o90429_album_compiled_by_the_commerci.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A page from commercial artist George Cooke’s 1903–1905 album sketching performers who appeared at the Grand Theatre of Varieties in Hanley.',
+      whyItMatters:
+        'Preserves lively firsthand caricatures of the variety acts who entertained Potteries crowds in Edwardian Hanley.',
+    },
+    {
+      file: 'va_b4c_54_o93807_album_compiled_by_the_commerci.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A second volume of George Cooke’s 1905–1907 caricatures of variety performers at Hanley’s Grand Theatre.',
+      whyItMatters:
+        'Documents the sustained golden age of live entertainment in Hanley’s theatre district.',
+    },
   ],
   'corridor-secondary-nursery-catholic-schools': [
     {
@@ -4521,6 +4613,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Twyfords Sanitary Ware Bottle Kilns, Cliff Vale in Stoke-on-Trent (The Potteries) (c. 1900–1950, ThePotteries.org).',
       whyItMatters:
         'Documents the bottle kilns and glost ovens at Twyfords’ famous Cliff Vale sanitary-ware works.',
+    },
+    {
+      file: 'va_b4c_56_o201891_advertising_broadsheet_for_stu.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A mid-1930s advertising broadsheet issued by the Stuart Tile Works in Stoke-on-Trent.',
+      whyItMatters:
+        'Illustrates how Potteries tile and sanitary-ware makers marketed modern hygienic ceramics across Britain.',
+    },
+    {
+      file: 'va_b4c_66_o1769115_painting_showing_construction.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1948 watercolour by Eric Owen showing post-war construction at the modern Barlaston pottery factory.',
+      whyItMatters:
+        'Contrasts the clean, spacious post-war ceramics factories with the cramped Victorian potbanks where dust and lead had taken such a heavy toll.',
     },
   ],
 
@@ -4847,6 +4955,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
     },
+    {
+      file: 'europeana_b4c_34_gums_and_tongue_from_a_case_of_lea.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A nineteenth-century medical illustration showing the characteristic dark gum line caused by chronic lead poisoning.',
+      whyItMatters:
+        'Illustrates the unmistakable physical symptom that doctors and factory inspectors looked for among Potteries glaze dippers exposed to raw lead.',
+    },
   ],
   'berry-hill-colliery-and-brickworks': [
     {
@@ -5022,6 +5138,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Disused railway track bed near Milton, Stoke-on-Trent in Milton, Stoke-on-Trent (May 2011).',
       whyItMatters:
         'Traces the branch railway junctions and tree-lined trackbeds that carried coal and pottery past Milton and Leek Brook.',
+    },
+    {
+      file: 'crt_b4c_29_bwwn_22_24_railway_rate_newton_abbot_to.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A 1937 freight-rate sheet comparing railway charges for carrying china clay from Newton Abbot in Devon to the Potteries.',
+      whyItMatters:
+        'Shows how tightly North Staffordshire branch lines and local canal wharves competed to deliver raw china clay into Hanley, Milton, and Fenton.',
     },
   ],
   'street-rails-to-motor-buses-pet-pmt': [
