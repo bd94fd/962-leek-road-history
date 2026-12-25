@@ -64,7 +64,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Medieval',
     title: 'Domesday Book — Bucknall ("Buchenole"), Abbey Hulton & Norton-in-the-Moors',
     detail:
-      'Held in 1066 by Ketil (also rendered Chetel) of Bucknall and by 1086 directly by King William (Great Domesday TNA E 31/2/2/1840, fol. 246v; Pirehill Hundred, 0.33 geld units, 3 ploughlands; recorded as fiscal "waste", which in Domesday denotes nil taxable assessment rather than necessarily total depopulation). Neighbouring Abbey Hulton (E 31/2/2/2067, fol. 249r) and Norton-in-the-Moors (E 31/2/2/2088, fol. 249r; Open Domesday SJ8951, Phillimore 11,19) appear on the adjacent Staffordshire folios.',
+      'Held in 1066 by Ketil (also rendered Chetel) of Bucknall and by 1086 directly by King William (Great Domesday TNA E 31/2/2/1840, fol. 246v; Pirehill Hundred, 0.33 geld units, 3 ploughlands; recorded as fiscal "waste", which in Domesday denotes nil taxable assessment rather than necessarily total depopulation). Neighbouring Abbey Hulton (E 31/2/2/2067, fol. 249r) — grouped in 1086 with Rushton under Robert de Stafford (held before 1066 by Ulviet / Wulfgeat), assessed at ⅓ hide with 3 villeins and 3 bordars (VCH Staffs Vol. 8, pp. 247–252) — and Norton-in-the-Moors (E 31/2/2/2088, fol. 249r; Open Domesday SJ8951, Phillimore 11,19) appear on the adjacent Staffordshire folios.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
       'open_domesday_bucknall',
@@ -73,6 +73,7 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_e31_2_2_2067_domesday_hulton',
       'tna_e31_2_2_2088_domesday_norton',
       'open_domesday_norton_sj8951',
+      'vch_staffs_vol8_hulton',
     ],
   },
   {
@@ -99,7 +100,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Medieval',
     title: 'Hulton Abbey Cistercian Monastery, Dissolution Accounts & Excavations',
     detail:
-      'Cistercian monks arrived at Hulton Abbey (Scheduled Monument 1021284) in 1219 under Henry de Audley; the traditional 1223 foundation charter transcript has been challenged as a likely later forgery by Tomkinson (1994) and The Place-Names of Staffordshire vol. II (noting also the Parker 1909 p. 8 citation mismatch). Independent 1204 and 1272 records document de Verdon landholding in Bucknall without proving an abbey gift; a separate 1232 charter (BL Cotton Ch XI/38) records a Mixon/Bradnop grant, and the cited 1256 royal confirmation remains unlocated. Primary records trace Hulton Abbey from its 1306 Bradnop deed (WSAS 1921 No. 64), 1331–32 Croxden inquisition (C 143/216/19), 1343 Olvehawe deed (D3272/5/13/6), 1400 ecclesiastical roll (E 135/1/6), 1438–48 acquittance (C 146/3967), and Tudor Star Chamber suit (STAC 2/21/230) through the Court of Augmentations valor (E 315/398) and 1538–1541 Dissolution receiver accounts (E 315/293/1–2). Excavations by Klemperer & Boothroyd (2004, SMA Monograph 21) recovered 91 individuals, a wax chalice, wooden wands, flax/hemp/hops pollen, and prehistoric flint tools. Later Hulton manor court frankpledge (1611) covered Bucknall, and "Abbey Bridge" carried the Hanley road over the Trent by 1733.',
+      'Cistercian monks arrived at Hulton Abbey (Scheduled Monument 1021284) in 1219 under Henry de Audley; the traditional 1223 foundation charter transcript has been challenged as a likely later forgery by Tomkinson (1994) and The Place-Names of Staffordshire vol. II (noting also the Parker 1909 p. 8 citation mismatch). Independent 1204 and 1272 records document de Verdon landholding in Bucknall without proving an abbey gift; a separate 1232 charter (BL Cotton Ch XI/38) records a Mixon/Bradnop grant, and the cited 1256 royal confirmation remains unlocated. Primary records trace Hulton Abbey from its 1306 Bradnop deed (WSAS 1921 No. 64), 1331–32 Croxden inquisition (C 143/216/19), 1343 Olvehawe deed (D3272/5/13/6), Black Death income collapse from £26 17s 6d (1291) to £14 (1354) (VCH Vol. 3), 1400 ecclesiastical roll (E 135/1/6), 1438–48 acquittance (C 146/3967), and Tudor Star Chamber suit (STAC 2/21/230) through the Court of Augmentations valor (E 315/398), Abbot Edward Wilkyns’s £20 pension, and 1538–1541 Dissolution receiver accounts (E 315/293/1–2). Excavations by Klemperer & Boothroyd (2004, SMA Monograph 21) recovered 91 individuals, a wax chalice, wooden wands, flax/hemp/hops pollen, and prehistoric flint tools. Later Hulton manor passed from Sir Walter Aston to William Sneyd in 1611 (frankpledge covering Bucknall), Ralph Sneyd held ~1,100 of ~1,400 Abbey Hulton acres in 1838, Carmountside farmhouse was rebuilt over the abbey chancel in 1856 (exposed 1884), and the 1951 Keele estate break-up sold the last three Sneyd family farms (150-acre Abbey Farm, 26-acre Mill Farm, and 78-acre Birches Head Farm).',
     landmarkId: 'hulton-abbey-scheduled-monument',
     sourceIds: [
       'historic_england_hulton_abbey',
@@ -1053,7 +1054,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Royal Proclamation & Hanley Crown Bank Chartist Riots',
     detail:
-      'Two days after Queen Victoria’s Royal Proclamation against riotous assemblies entering mines, mills, and manufactories with a £50 reward (London Gazette Issue 20129, p. 2211, 13 Aug 1842), Chartist meetings at Crown Bank, Hanley on 14–15 August 1842 erupted into arson across Hanley, Shelton, and Stoke—including the burning of Earl Granville’s Stoke colliery office (TNA HO 18/89/62, James Slack) and the house of his agent Mr. Forrester (Thomas Cooper, 1872, Ch. XVIII, pp. 186–196), recorded in Home Office disturbance files and entry books (HO 45/260, HO 45/260a, HO 45/270A, HO 41/16–17). Wider Hanley/Shelton/Bucknall coalfield context.',
+      'Two days after Queen Victoria’s Royal Proclamation against riotous assemblies entering mines, mills, and manufactories with a £50 reward (London Gazette Issue 20129, p. 2211, 13 Aug 1842), Chartist meetings at Crown Bank, Hanley on 14–15 August 1842 (including the Monday morning 15 Aug gathering of 8,000–10,000 where 70-year-old John Richards proposed the general-strike resolution) erupted into arson across Hanley, Shelton, and Stoke—including the burning of Earl Granville’s Stoke colliery office (TNA HO 18/89/62, James Slack), the home of his agent Mr. Forrester, and magistrate William Parker’s Hanley house (while Thomas Cooper was three miles away in Parker’s bedroom at Burslem being discharged, before Cooper travelled via Crewe and Manchester to Leicester, where he was arrested and committed to Stafford Gaol on 18 Aug 1842; Cooper 1872/1873). Recorded in Home Office disturbance files and entry books (HO 45/260, HO 45/260a, HO 45/270A, HO 41/16–17). Wider Hanley/Shelton/Bucknall coalfield context.',
     landmarkId: 'cauldon-canal',
     sourceIds: [
       'gazette_1842_20129_p2211_royal_proclamation',
@@ -1064,6 +1065,7 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ho41_17_disturbance_entry_book_1842_1843',
       'tna_ho18_89_62_james_slack_1842',
       'ia_life_of_thomas_cooper_1872_crown_bank',
+      'ia_life_of_thomas_cooper_1873_hodder',
     ],
   },
   {
@@ -3117,9 +3119,10 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'WWII Stoke-on-Trent Shelters, OKW Target Maps, Evacuation & Civil Defence Honours',
     detail:
-      'Home Office and Ministry of Works files document public air-raid shelter conversion of Campbell Place tunnel (TNA HO 207/1071; WORK 28/178), Slippery Pit tunnel (HO 207/1144), Clough Street covered footpath (WORK 28/179), and disposal of Staffordshire wardens posts (HO 207/1142), alongside Board of Education evacuation files (ED 134/186, ED 66/137), 13th Bn North Staffordshire Home Guard (WO 199/3365), ROF Swynnerton accident report (SUPP 5/1212), National Farm Survey (MAF 32/606/117), and wartime planning (HLG 82/21). Stoke-on-Trent MOH reports (1940–1942) log 2,323 A.R.P. shelter inspections in 1940, 146 in 1941, and 20 shelters plus 246 static water supplies in 1942, while the 1940 Cassel Hospital (b3029907x) and Haywood Hospital (b31684993) reports record the Ash Hall evacuation and Hanley Air Raid Warden’s Service as German OKW target maps (1941–1942) plotted Industriestadt Hanley. Gazette honours (35095, 35111, 35184, 35460, 35843, 36312) recognise Deputy A.R.P. Controller Capt. Thomas Lockett, Insp. William Edward Singleton, W. A. Calderbank, and Etruria/Stoke gallantry awardees.',
+      'Home Office and Ministry of Works files document public air-raid shelter conversion of Campbell Place tunnel (TNA HO 207/1071; WORK 28/178), Slippery Pit tunnel (HO 207/1144), Clough Street covered footpath (WORK 28/179), and disposal of Staffordshire wardens posts (HO 207/1142), alongside Board of Education evacuation files (ED 134/186, ED 66/137), 13th Bn North Staffordshire Home Guard (WO 199/3365), ROF Swynnerton accident report (SUPP 5/1212), National Farm Survey (MAF 32/606/117), and wartime planning (HLG 82/21). Peer-reviewed geophysical fieldwork in March 2017 (Ainsworth et al. 2018, Journal of Conflict Archaeology 13(3), pp. 167–197) further confirmed three intact, partially buried Stanton-type half-sunken pre-cast reinforced concrete air-raid shelters (each 9 m × 2.3 m; middle shelter retaining its concrete escape hatch and metal ladder) built for Carmountside School pupils beside the Hulton Abbey ruins (two inside Scheduled area NHLE 1021284). Stoke-on-Trent MOH reports (1940–1942) log 2,323 A.R.P. shelter inspections in 1940, 146 in 1941, and 20 shelters plus 246 static water supplies in 1942, while the 1940 Cassel Hospital (b3029907x) and Haywood Hospital (b31684993) reports record the Ash Hall evacuation and Hanley Air Raid Warden’s Service as German OKW target maps (1941–1942) plotted Industriestadt Hanley. Gazette honours (35095, 35111, 35184, 35460, 35843, 36312) recognise Deputy A.R.P. Controller Capt. Thomas Lockett, Insp. William Edward Singleton, W. A. Calderbank, and Etruria/Stoke gallantry awardees.',
     landmarkId: 'bucknall-war-memorial',
     sourceIds: [
+      'academic_ainsworth_2018_abbey_hulton_shelters',
       'tna_ho207_1071',
       'tna_ho207_1144',
       'tna_ho207_1142_staffs_wardens_posts_1944_1950',
@@ -3232,9 +3235,10 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Sneyd Colliery Explosion (57 Fatalities) & Mines Department Inquiry',
     detail:
-      'On 1 January 1942 an explosion at Sneyd Colliery in Burslem claimed 57 North Staffordshire miners. Primary evidence is preserved across the seven-volume Mines Department inquiry (TNA POWE 8/1087–1093), disaster relief file (AST 7/586), Command Paper Cmd. 6412 (NMRS digest), six House of Commons Hansard proceedings (1925–2025), and the 1945 BEM awarded to Sneyd Collieries repairer John Edmunds (Gazette 37412).',
+      'Forty-one years after Sneyd Colliery in Burslem pioneered deep-mine three-phase electrification under consulting engineer Dr. J. A. Fleming — running a British Westinghouse 50-kW 440 V alternator, Callender armored cables down its 1,900-ft shaft, Uskside haulage driven by two 20-hp induction motors, and a 30-hp ram pump lifting 62 gpm against a 780-ft head (The Engineering and Mining Journal, 9 March 1901, pp. 301–302) — a catastrophic underground explosion on 1 January 1942 claimed 57 North Staffordshire miners. Primary evidence is preserved across the seven-volume Mines Department inquiry (TNA POWE 8/1087–1093), disaster relief file (AST 7/586), Command Paper Cmd. 6412 (NMRS digest), six House of Commons Hansard proceedings (1925–2025), and the 1945 BEM awarded to Sneyd Collieries repairer John Edmunds (Gazette 37412).',
     landmarkId: 'sneyd-colliery-sneyd-hill',
     sourceIds: [
+      'commons_emj_1901_03_09_sneyd_electrical_plant',
       'tna_powe8_1087_sneyd_1942',
       'tna_powe8_1088_sneyd_1942',
       'tna_ast7_586_sneyd_1942',

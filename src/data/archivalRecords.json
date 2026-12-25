@@ -5617,9 +5617,10 @@
       "sourceUrl": "https://archive.org/details/reportsofstatetr00grea",
       "sourceIds": [
         "ia_state_trials_ns_vol4_1892_cooper_tindal",
-        "ia_life_of_thomas_cooper_1872_crown_bank"
+        "ia_life_of_thomas_cooper_1872_crown_bank",
+        "ia_life_of_thomas_cooper_1873_hodder"
       ],
-      "transcriptionText": "Full-text digitized trial and eyewitness records: Reports of State Trials, New Series, Vol. IV (1892) printing The Queen v. Cooper, Ellis, Capper & Richards (March 1843 Stafford trial) and Chief Justice Tindal’s October 1842 Stafford charge, paired with Thomas Cooper’s 1872 eyewitness account (Ch. XVIII–XIX, pp. 186–202) recording quiet Saturday 13 August 1842, the 14–15 August Crown Bank Hanley meetings, the burning of Lord Granville’s agent’s house, and Cooper’s midnight flight via Upper Hanley toward Chell before his Burslem detention."
+      "transcriptionText": "Full-text digitized trial and eyewitness records: Reports of State Trials, New Series, Vol. IV (1892) printing The Queen v. Cooper, Ellis, Capper & Richards (March 1843 Stafford trial) and Chief Justice Tindal’s October 1842 Stafford charge, paired with Thomas Cooper’s 1872 eyewitness account (Ch. XVIII–XIX, pp. 186–202) recording quiet Saturday 13 August 1842, the 14–15 August Crown Bank Hanley meetings, the burning of Lord Granville’s agent’s house, and Cooper’s midnight flight via Upper Hanley toward Chell before his Burslem detention. The Hodder & Stoughton 1873 edition (lifethomascoope00coopgoog) likewise confirms Hanley was 'perfectly quiet' on Saturday 13 August 1842, Cooper chaired the 8,000–10,000 Crown Bank mass meeting on Monday morning 15 August (70-year-old John Richards proposing the general-strike resolution), left the George and Dragon after midnight toward Chell/Burslem, was discharged in Burslem by magistrate Mr. Parker ('His house was being burnt at Hanley while I was in his bedroom at Burslem'), travelled via Crewe to Manchester and Leicester, and was arrested in Leicester (committed to Stafford Gaol 18 August 1842)."
     },
     {
       "id": "w69_track_b_tna_ho45_potteries_lead_1864_1906",
@@ -8253,6 +8254,54 @@
       ],
       "transcriptionText": "Twelve verified primary records trace the end of electric trams in the Potteries and the rise of Potteries Motor Traction (PMT) buses: the 1922 Parliamentary notice for omnibus and abandonment powers (LG 32770 p. 8340), the 1926 and 1928 Ministry of Transport abandonment orders (LG 33166 p. 3476; LG 33445 p. 8090), Ministry of Transport Returns recording Line 203 'Potteries' (£245,000 shares and £600,000 loans authorized, £735,000 paid-up capital in 1927–28) and fixing 11 July 1928 as the exact discontinuance date for both North Staffordshire Tramways Co. Ltd. and Potteries Electric Traction Co. Ltd. (IA railways00609133), the 4 March 1932 winding-up resolutions (LG 33806 p. 1625) and 8 October 1935 handover of company books to PMT (LG 34205 p. 6328), three Commons Hansard debates (11 Dec 1935, 12 Feb 1936, 19 Feb 1936) in which MPs Andrew MacLaren, Ellis Smith, Col. Josiah Wedgwood, and Arthur Hollins pressed Minister of Transport Leslie Hore-Belisha over Stoke-on-Trent bus fares and Sir Henry Wynne's 1933 refusal to order inspection of company books, and post-war TNA files AN 13/864 (1950–1954) and BD 23/111 (1959–1960).",
       "notes": "Verified across The London Gazette, Internet Archive Ministry of Transport Returns, UK Parliament Hansard, and TNA Discovery."
+    },
+    {
+      "id": "rec-sneyd-colliery-1901-electrical-plant",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Engineering and Mining Journal, Vol. 71, No. 10 (9 March 1901), pp. 301–302",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Engineering and Mining Journal, Vol. 71, No. 10 (9 March 1901), pp. 301–302 — 'The Electrical Plant at the Sneyd Collieries, England' (Wikimedia Commons PDF, PD-US-expired).",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/The_Engineering_and_Mining_Journal_1901-03-09-_Vol_71_Iss_10_%28IA_sim_engineering-and-mining-journal_1901-03-09_71_10%29.pdf#page=5",
+      "sourceIds": [
+        "commons_emj_1901_03_09_sneyd_electrical_plant"
+      ],
+      "transcriptionText": "Primary technical report on the pre-war electrification of the Sneyd Coal Mines at Burslem, Staffordshire. Designed under consulting engineer Dr. J. A. Fleming, the electrical and steam plant was supplied by British Westinghouse Electric and Manufacturing Company, with main three-core concentric lock-coil steel-armored cables by Messrs. Callender and hauling gears by Uskside Engineering and Rivet Company. Positioned in an engine room 150 ft from the 1,900-ft shaft, a Westinghouse engine running at 300 rpm on 75 psi steam drove a 50-kW three-phase alternator (440 V, 3,000 alternations/min, 2-hp exciter, marble switchboard), powering two 20-hp Westinghouse induction motors (720 rpm) for main-and-tail (4-ft drums) and endless haulage plus a 30-hp induction motor driving a single-acting ram pump rated at 62 gpm against a 780-ft vertical head.",
+      "notes": "Verified 1901 engineering primary source for Burslem / Sneyd Colliery corridor industrial context; zero 962 Leek Road / Trent Terrace claim."
+    },
+    {
+      "id": "rec-ainsworth-2018-abbey-hulton-stanton-shelters",
+      "recordType": "archive_slot",
+      "repositoryCode": "ACADEMIC",
+      "archiveReference": "Journal of Conflict Archaeology, Vol. 13, Issue 3 (2018), pp. 167–197 (Site 1: Abbey Hulton)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Ainsworth, J., Pringle, J. K., Doyle, P., Stringfellow, M., Roberts, D., Stimpson, I. G., Wisniewski, K. D. & Goodwin, J. (2018), 'Geophysical investigations of WWII air-raid shelters in the UK', Journal of Conflict Archaeology 13(3), pp. 167–197 (DOI 10.1080/15740773.2018.1583472; open-access EarthArXiv DOI 10.31223/osf.io/udk46).",
+      "sourceUrl": "https://doi.org/10.1080/15740773.2018.1583472",
+      "sourceIds": [
+        "academic_ainsworth_2018_abbey_hulton_shelters",
+        "historic_england_hulton_abbey"
+      ],
+      "transcriptionText": "Peer-reviewed geophysical survey (March 2017 fieldwork, with Stoke-on-Trent City Council access and Historic England permission under the Ancient Monuments and Archaeological Areas Act 1979) at Abbey Hulton (53°02'22\"N, 2°08'33\"W) confirmed three intact, partially buried Stanton-type half-sunken pre-cast reinforced concrete air-raid shelters (each 9 m long × 2.3 m wide, evenly spaced, with the middle shelter retaining an exposed concrete escape hatch and metal ladder) beside the Hulton Abbey ruins, two lying inside the Scheduled area (NHLE 1021284). Manufactured by Stanton Ironworks Co. (rare in civilian locations; principally Air Ministry), the shelters are visible on 1963 and 1974 aerial photographs (citing Wise 1985) and were built for pupils of Carmountside School (1938–1987; Ainsworth et al. refer to Carmountside Primary School, while local accounts describe Carmountside Secondary / Junior High School). School-log details cited in the paper (17 Sept 1940 first air-raid warning, seven wartime uses, 4 July 1941 gas-mask inspections) derive from the secondary 2010 school history (Carmountside Primary School 75 Glorious Years 1935–2010, Anon 2010).",
+      "notes": "Verified peer-reviewed civil-defence archaeology for Abbey Hulton corridor context; zero 962 Leek Road / Trent Terrace claim."
+    },
+    {
+      "id": "rec-hulton-domesday-and-vch-estate-1086-1951",
+      "recordType": "archive_slot",
+      "repositoryCode": "BHO",
+      "archiveReference": "VCH Staffordshire Vol. 8 (1963), pp. 247–252 & Vol. 3 (1970), pp. 235–237; Domesday Book TNA E 31/2/2/2067 (1086)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Victoria County History, Staffordshire, Vol. 8 (1963), pp. 247–252 & Vol. 3 (1970), pp. 235–237 (British History Online).",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252",
+      "sourceIds": [
+        "vch_staffs_vol8_hulton",
+        "vch_staffs_vol3_hulton_abbey",
+        "tna_e31_2_2_2067_domesday_hulton"
+      ],
+      "transcriptionText": "In the 1086 Domesday survey, Hulton was grouped with Rushton under Robert de Stafford (held before 1066 by Ulviet / Wulfgeat), assessed at 1/3 hide with 3 villeins and 3 bordars. VCH Vol. 3 records Hulton Abbey's Black Death income collapse from £26 17s 6d (1291) to £14 (1354), Abbot Edward Wilkyns's £20 Dissolution pension, and notes that while monks appear to have produced encaustic tiles there is no evidence they made pottery (though Potter was a 15th-century family name). VCH Vol. 8 confirms Sir Walter Aston (great-grandson of Sir Edward Aston) conveyed the estate to William Sneyd in 1611, John Heath held the farm by 1697 (until at least 1748), Robert Clark held it c. 1758 followed by the Worthington family, Ralph Sneyd owned roughly 1,100 of ~1,400 acres in Abbey Hulton in 1838, Carmountside farmhouse was rebuilt in 1856 over the abbey chancel (exposed 1884), and the 1951 Keele estate break-up sold the last three Sneyd family farms (150-acre Abbey Farm, 26-acre Mill Farm, and 78-acre Birches Head Farm).",
+      "notes": "Verified VCH Vol. 3 & Vol. 8 Hulton Abbey and Abbey Hulton estate sequence; zero 962 Leek Road / Trent Terrace claim."
     }
   ],
   "followUpTasks": [
