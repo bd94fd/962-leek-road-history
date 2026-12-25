@@ -29,6 +29,21 @@
       }
     }
   },
+  "bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg": {
+    "file": "bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg",
+    "alt": "Oblique monochrome Aerofilms aerial photograph taken in August 1933 showing Harrison and Son Phoenix Chemical Works, Hanley around National Grid reference SJ886477 west of OS Easting 389000 (EPW042672)",
+    "variant": {
+      "width": 580,
+      "height": 486,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.full.b54e13ca.webp",
+      "w480": "/images/optimized/bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.480w.10307b83.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.full.2e573656.avif",
+        "w480": "/images/optimized/bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.480w.878bdf0c.avif"
+      }
+    }
+  },
   "bfa_1937_epw053355_port_vale_ground_hanley.jpg": {
     "file": "bfa_1937_epw053355_port_vale_ground_hanley.jpg",
     "alt": "Interwar 30 May 1937 Aerofilms oblique monochrome aerial photograph depicting Port Vale Football Club Old Recreation Ground stands, pitch, and adjacent Hanley streets and potbanks",
@@ -540,6 +555,21 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1930_1940_brook_house_bucknall_12310.full.75ddc2f2.avif",
         "w480": "/images/optimized/pasttrack_1930_1940_brook_house_bucknall_12310.480w.369a3b53.avif"
+      }
+    }
+  },
+  "pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.jpg": {
+    "file": "pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.jpg",
+    "alt": "May 1930 archival photograph depicting Stoke-on-Trent Historical Pageant & Wedgwood Bicentenary Celebrations, Hanley Park in the Hanley Park / Northwood area along the Leek Road corridor, Stoke-on-Trent (Past Track 22176)",
+    "variant": {
+      "width": 720,
+      "height": 456,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.full.51633eff.webp",
+      "w480": "/images/optimized/pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.480w.0c76cc6a.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.full.9ab0f921.avif",
+        "w480": "/images/optimized/pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.480w.92c42229.avif"
       }
     }
   },

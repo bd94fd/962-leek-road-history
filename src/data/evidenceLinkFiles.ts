@@ -1387,6 +1387,38 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1964_carmountside_junior_high_school_beard_grov_33147.jpg',
     'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
   ],
+  '1779-1842-wedgwood-etruria-hall-and-methodist-village': [
+    'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
+    'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
+  ],
+  '1846-1907-etruria-registered-designs-and-railway-junction': [
+    'pasttrack_1964_etruria_station_stoke_on_trent_35909.jpg',
+  ],
+  '1878-1900-caldon-canal-colour-and-chemical-works': [
+    'bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg',
+    'pasttrack_harrison_sons_mill_lichfield_street_38601.jpg',
+  ],
+  '1899-1914-fritted-lead-glaze-inquiries-and-wengers-etruria': [
+    'bfa_epw038485.jpg',
+    'pasttrack_1963_etruria_vale_mills_on_the_caldon_canal_sto_35845.jpg',
+  ],
+  '1918-1947-wartime-colour-works-and-wages-arbitration': [
+    'pasttrack_1963_goodwins_potters_millers_on_the_caldon_can_32698.jpg',
+    'bfa_eaw021617.jpg',
+  ],
+  '1920-1942-wedgwood-bicentenary-pageant-and-baronetcy': [
+    'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.jpg',
+    'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22181.jpg',
+    'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22184.jpg',
+  ],
+  '1958-1972-alkali-works-order-and-phoenix-chemical-closure': [
+    'bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg',
+    'bfa_eaw021617.jpg',
+  ],
+  '1972-1991-etruria-listings-garden-festival-and-festival-park': [
+    'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
+    'pasttrack_1964_etruria_station_stoke_on_trent_35909.jpg',
+  ],
   '1544-eaves-farm-chancery': ['commons_2007_red_bank_farm_milton_339296.jpg'],
   '1618-pirehill-north-alehouses': ['commons_2015_the_travellers_rest_4535448.jpg'],
   '1630-keele-sneyd-deeds-sync16': ['commons_1775_yates_north_staffordshire.jpg'],

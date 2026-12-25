@@ -90,7 +90,7 @@ describe('Corridor Infirmary/Workhouse & Brickworks/Marl Holes Stories regressio
   it('registers all 75 cited primary records (74 net-new + reused 1947 MOH) with synced counts', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
-    expect(STORIES_COUNT).toBe(62);
+    expect(STORIES_COUNT).toBe(64);
 
     for (const sid of [...STORY_A_SOURCE_IDS, ...STORY_B_SOURCE_IDS]) {
       expect(sid in SOURCES, `Missing sourceId: ${sid}`).toBe(true);

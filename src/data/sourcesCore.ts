@@ -9764,4 +9764,79 @@ export const CORE_SOURCES = {
     archiveRef: 'Wellcome b30139491 (j2zz7ad4)',
     url: 'https://wellcomecollection.org/works/j2zz7ad4',
   },
+  // Wave 4 Part 1 — Caldon Canal Colour, Glaze & Chemical Works (5 core records)
+  ia_1914_specimens_of_wengers_collection_etruria: {
+    id: 'ia_1914_specimens_of_wengers_collection_etruria',
+    label:
+      'Internet Archive — Specimens of Wengers Collection of Pottery at Etruria (1914) illustrated colour and glaze museum catalogue',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive specimensofwenge00weng (1914)',
+    url: 'https://archive.org/details/specimensofwenge00weng',
+  },
+  wellcome_b22428707_thomason_fritted_lead_1910: {
+    id: 'wellcome_b22428707_thomason_fritted_lead_1910',
+    label:
+      'Wellcome Collection — W. Thomason (1910): fritted lead glazes, white lead, and plumbism in pottery manufacture',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b22428707 (pxr72txu)',
+    url: 'https://wellcomecollection.org/works/pxr72txu',
+  },
+  ia_1919_ceramic_society_vol19_wengers_ramsden: {
+    id: 'ia_1919_ceramic_society_vol19_wengers_ramsden',
+    label:
+      'Internet Archive — Transactions of the Ceramic Society, Vol. 19 (1919–1920): visit to Wengers Ltd at Etruria and paper by C. E. Ramsden',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive transactionsofce19stok (1919–1920)',
+    url: 'https://archive.org/details/transactionsofce19stok',
+  },
+  wellcome_b30139697_stoke_moh_1958_alkali: {
+    id: 'wellcome_b30139697_stoke_moh_1958_alkali',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1958): H.M. Alkali Inspectorate and pottery smoke control',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139697 (nej8ruer)',
+    url: 'https://wellcomecollection.org/works/nej8ruer',
+  },
+  wellcome_b30139703_stoke_moh_1959_kiln_reg: {
+    id: 'wellcome_b30139703_stoke_moh_1959_kiln_reg',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1959): pottery kiln registration under the 1958 Alkali Order',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139703 (xfaexucj)',
+    url: 'https://wellcomecollection.org/works/xfaexucj',
+  },
+  // Wave 4 Part 2 — Etruria Hall, Wedgwood & 1930 Historical Pageant (3 core records)
+  ia_1779_wedgwood_bentley_intaglios_catalogue: {
+    id: 'ia_1779_wedgwood_bentley_intaglios_catalogue',
+    label:
+      'Internet Archive — Wedgwood and Bentley (1779): A Catalogue of Intaglios sold in Soho, London, and at Etruria, Staffordshire',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'Internet Archive bim_eighteenth-century_a-catalogue-of-intaglios_wedgwood-and-bentley_1779',
+    url: 'https://archive.org/details/bim_eighteenth-century_a-catalogue-of-intaglios_wedgwood-and-bentley_1779',
+  },
+  ia_1920_barnard_hodgkiss_artes_etruriae: {
+    id: 'ia_1920_barnard_hodgkiss_artes_etruriae',
+    label:
+      'Internet Archive — Harry Barnard & James Hodgkiss (1920): Artes Etruriae Renascuntur, documenting the Old Works at Etruria',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive artes_etruriae (1920)',
+    url: 'https://archive.org/details/artes_etruriae',
+  },
+  ia_1924_wedgwood_sons_etruria_trade_catalogue: {
+    id: 'ia_1924_wedgwood_sons_etruria_trade_catalogue',
+    label:
+      'Internet Archive — Josiah Wedgwood and Sons Limited (1924): trade catalogue issued from Etruria, Stoke-on-Trent',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive frick-31072003726165 (1924)',
+    url: 'https://archive.org/details/frick-31072003726165',
+  },
 } as const satisfies Record<string, SourceRecord>;

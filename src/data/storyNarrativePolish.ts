@@ -5040,6 +5040,106 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows how the 1930s brick semis and front gardens still anchor Abbey Hulton nearly a century later.',
     },
   ],
+  'corridor-colour-glaze-chemical-works': [
+    {
+      file: 'pasttrack_harrison_sons_mill_lichfield_street_38601.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A May 1963 photograph of Harrison & Sons’ potters’ mill on Lichfield Street in Hanley.',
+      whyItMatters:
+        'Shows the grinding mills that prepared flint, stone, and colour bases for Phoenix Chemical Works.',
+    },
+    {
+      file: 'pasttrack_1963_goodwins_potters_millers_on_the_caldon_can_32698.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An August 1963 Bert Bentley view of Goodwin’s Potters Millers beside the Caldon Canal.',
+      whyItMatters:
+        'Illustrates the canal-side milling yards that supplied raw glaze materials to Potteries colour firms.',
+    },
+    {
+      file: 'bfa_epw038485.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A 1932 aerial photograph of Wengers Ltd.’s ceramic colour and chemical works at Etruria.',
+      whyItMatters:
+        'Captures the full scale of Wengers’ Etruria compound with its rail sidings and processing sheds.',
+    },
+    {
+      file: 'pasttrack_1963_etruria_vale_mills_on_the_caldon_canal_sto_35845.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A September 1963 Bert Bentley view of Etruria Vale Mills along the Caldon Canal.',
+      whyItMatters:
+        'Documents the tightly packed Etruria Vale milling and chemical corridor linking Etruria to Hanley.',
+    },
+    {
+      file: 'bfa_eaw021617.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1949 post-war aerial view of Wengers Ltd. ceramic colour and chemical works at Etruria.',
+      whyItMatters:
+        'Preserves the post-war works layout shortly before the 1958 clean-air order and 1964 winding-up.',
+    },
+    {
+      file: 'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A June 2012 towpath view beside the Caldon Canal near Lichfield Street in Hanley.',
+      whyItMatters:
+        'Shows how the modern canal corridor looks today where Harrison’s Phoenix Chemical Works and potters’ flint mills once stood.',
+    },
+  ],
+  'etruria-hall-wedgwood-and-1930-pageant': [
+    {
+      file: 'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1913 historical map by Josiah C. Wedgwood showing Etruria, Hanley, and the Six Towns.',
+      whyItMatters:
+        'Places Wedgwood’s Etruria works in the wider North Staffordshire canal and pottery corridor.',
+    },
+    {
+      file: 'pasttrack_1964_etruria_station_stoke_on_trent_35909.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A March 1964 Bert Bentley photograph of Etruria railway station in Stoke-on-Trent.',
+      whyItMatters:
+        'Shows the busy railway junction that linked Etruria’s works and village directly to the main line.',
+    },
+    {
+      file: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22181.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A May 1930 photograph of costumed performers during the Stoke-on-Trent Historical Pageant.',
+      whyItMatters:
+        'Captures the civic spectacle mounted to celebrate the two hundredth anniversary of Josiah Wedgwood’s birth.',
+    },
+    {
+      file: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22184.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A May 1930 archival scene from the Wedgwood Bicentenary Historical Pageant arena.',
+      whyItMatters:
+        'Shows the grand open-air staging and crowds that turned Etruria’s heritage into a city-wide celebration.',
+    },
+    {
+      file: 'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1970–1972 view of the Caldon Canal basin and locks at Etruria before reclamation.',
+      whyItMatters:
+        'Shows the industrial waterway just as Etruria Hall gained listed status ahead of the 1986 Garden Festival.',
+    },
+    {
+      file: 'commons_2004_canal_footbridge_in_etruria_geograph_315835.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An August 2004 view of the cast-iron footbridge spanning the restored canal junction at Etruria.',
+      whyItMatters:
+        'Shows the reclaimed post-1986 waterway landscape below Josiah Wedgwood’s listed Etruria Hall ridge.',
+    },
+  ],
 };
 
 /**
