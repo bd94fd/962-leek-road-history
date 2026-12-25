@@ -700,6 +700,69 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Traces the greened cutting just north of Bucknall where mineral trains ran until the 1980s.',
     },
+    {
+      file: 'pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Wall Grange Station, near Cheddleton in Milton (1958, Staffordshire Past Track 31645).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1900_wall_grange_station_near_cheddleton_31649.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Wall Grange Station, near Cheddleton in Milton (c. 1900–1905, Staffordshire Past Track 31649).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1910_wall_grange_station_near_cheddleton_49871.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Wall Grange Station, near Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1910–1915, Staffordshire Past Track 49871).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1904_wall_grange_station_near_cheddleton_49950.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Wall Grange Station, near Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1904–1907, Staffordshire Past Track 49950).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1964_bank_haye_brook_valley_stoke_on_trent_33354.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Bank Haye Brook valley, Stoke-on-Trent in Hanley (May 1964, Staffordshire Past Track 33354).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1963_hot_lane_burslem_35361.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hot Lane, Burslem in Burslem (November 1963, Staffordshire Past Track 35361).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1964_longport_station_stoke_on_trent_35604.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Longport Station, Stoke-on-Trent in Burslem (April 1964, Staffordshire Past Track 35604).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
+    {
+      file: 'pasttrack_1964_train_at_wall_grange_near_cheddleton_31644.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Train at Wall Grange, near Cheddleton in Milton (1964, Staffordshire Past Track 31644).',
+      whyItMatters:
+        'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
+    },
   ],
   'turnpike-road-and-buses': [
     {
@@ -909,6 +972,38 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the working character of the Caldon Canal during the mid-twentieth-century transition from commercial freight narrowboats to restoration.',
     },
+    {
+      file: 'pasttrack_1943_black_lion_consall_50205.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Black Lion, Consall in Wall Grange / Cheddleton (Caldon Valley) (1943, Staffordshire Past Track 50205).',
+      whyItMatters:
+        'Captures the waterside inns, locks, and feeder reservoirs that kept commercial and leisure traffic moving along the Caldon Canal valley.',
+    },
+    {
+      file: 'pasttrack_1900_boat_inn_cheddleton_49730.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Boat Inn, Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1900–1917, Staffordshire Past Track 49730).',
+      whyItMatters:
+        'Captures the waterside inns, locks, and feeder reservoirs that kept commercial and leisure traffic moving along the Caldon Canal valley.',
+    },
+    {
+      file: 'pasttrack_1900_boats_and_visitors_rudyard_lake_40277.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Boats and visitors, Rudyard Lake in Rudyard (Caldon Feeder) (c. 1900–1905, Staffordshire Past Track 40277).',
+      whyItMatters:
+        'Captures the waterside inns, locks, and feeder reservoirs that kept commercial and leisure traffic moving along the Caldon Canal valley.',
+    },
+    {
+      file: 'pasttrack_1920_boats_and_visitors_rudyard_lake_47957.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Boats and visitors, Rudyard Lake in Rudyard (Caldon Feeder) (c. 1920–1925, Staffordshire Past Track 47957).',
+      whyItMatters:
+        'Captures the waterside inns, locks, and feeder reservoirs that kept commercial and leisure traffic moving along the Caldon Canal valley.',
+    },
   ],
   'northwood-park-schools-and-loop-line': [
     {
@@ -1091,6 +1186,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the peaceful residential Bucknall hillside where families once crouched in backyard Anderson shelters.',
     },
+    {
+      file: 'pasttrack_1941_bomb_damage_pittshill_stoke_on_trent_21245.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bomb Damage, Pittshill, Stoke-on-Trent in Pittshill (14 March 1941, Staffordshire Past Track 21245).',
+      whyItMatters:
+        'Preserves primary wartime photographic evidence of Luftwaffe bomb damage across Stoke-on-Trent neighbourhoods during the Blitz.',
+    },
+    {
+      file: 'pasttrack_1941_bomb_damage_pitts_hill_stoke_on_trent_7034.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Bomb damage, Pitts Hill, Stoke-on-Trent in Pittshill (1941, Staffordshire Past Track 7034).',
+      whyItMatters:
+        'Preserves primary wartime photographic evidence of Luftwaffe bomb damage across Stoke-on-Trent neighbourhoods during the Blitz.',
+    },
+    {
+      file: 'pasttrack_1941_bomb_damage_pittshill_stoke_on_trent_21242.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Bomb damage, Pittshill, Stoke-on-Trent in Pittshill (14 March 1941, Staffordshire Past Track 21242).',
+      whyItMatters:
+        'Preserves primary wartime photographic evidence of Luftwaffe bomb damage across Stoke-on-Trent neighbourhoods during the Blitz.',
+    },
   ],
   'secret-wwi-gas-depot': [
     {
@@ -1232,6 +1351,38 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 18 May 2017 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'pasttrack_1896_brittains_paper_mills_cheddleton_30456.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        "Brittain's Paper Mills, Cheddleton in Hanley (1896, Staffordshire Past Track 30456).",
+      whyItMatters:
+        'Shows the water-powered flint and paper mills along the Cheddleton and Caldon valley that supplied materials to Potteries workshops.',
+    },
+    {
+      file: 'pasttrack_1905_brittains_paper_mills_cheddleton_30498.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        "Brittain's Paper Mills, Cheddleton in Hanley (c. 1905–1910, Staffordshire Past Track 30498).",
+      whyItMatters:
+        'Shows the water-powered flint and paper mills along the Cheddleton and Caldon valley that supplied materials to Potteries workshops.',
+    },
+    {
+      file: 'pasttrack_1960_cheddleton_flint_mill_13338.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Cheddleton Flint Mill in Wall Grange / Cheddleton (Caldon Valley) (c. 1960–1970, Staffordshire Past Track 13338).',
+      whyItMatters:
+        'Shows the water-powered flint and paper mills along the Cheddleton and Caldon valley that supplied materials to Potteries workshops.',
+    },
+    {
+      file: 'pasttrack_1960_cheddleton_flint_mill_and_silk_mill_13352.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Cheddleton Flint Mill and Silk Mill in Wall Grange / Cheddleton (Caldon Valley) (c. 1960–1970, Staffordshire Past Track 13352).',
+      whyItMatters:
+        'Shows the water-powered flint and paper mills along the Cheddleton and Caldon valley that supplied materials to Potteries workshops.',
+    },
   ],
   'potteries-unrest-1842-and-clean-air': [
     {
@@ -1263,6 +1414,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A c.1900 archival view along the Botteslow and Leek Road corridor between Hanley and Bucknall.',
       whyItMatters:
         'Shows the narrow pre-motorway road alignment before rising lorry traffic made Bucknall’s junctions deadly.',
+    },
+    {
+      file: 'pasttrack_1900_a_bit_thick_for_father_christmas_in_th_10499.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A Bit Thick for Father Christmas In the Potteries. Photographed by William Blake in Longton (c. 1900–1940, Staffordshire Past Track 10499).',
+      whyItMatters:
+        'Illustrates the smoky nineteenth- and early twentieth-century Potteries streets and townships behind the 1842 unrest and later clean-air reforms.',
+    },
+    {
+      file: 'thepotteries_1842_maps_1842_hanley.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        '1842 Map of the Townships of Hanley and Shelton in Hanley (1842, ThePotteries.org).',
+      whyItMatters:
+        'Illustrates the smoky nineteenth- and early twentieth-century Potteries streets and townships behind the 1842 unrest and later clean-air reforms.',
     },
   ],
   'glowing-steel-ivy-house-foundry': [
@@ -1352,6 +1519,77 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Historic archival photograph of pottery works and bottle kilns in Hanley, Stoke-on-Trent (Europeana / International Institute of Social History).',
       whyItMatters:
         'Documents the tightly packed Hanley potbanks that sat just up the hill from Bucknall New Road and employed families across the corridor.',
+    },
+    {
+      file: 'pasttrack_1930_upper_hanley_pottery_15376.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Upper Hanley Pottery in Hanley (c. 1930–1931, Staffordshire Past Track 15376).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'thepotteries_1906_works_hanley_weatherby_kiln.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'J. H. Weatherby & Sons Falcon Pottery Kiln, Old Town Road, Hanley in Hanley (c. 1906–1950, ThePotteries.org).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'thepotteries_1927_heritage_works_weatherby.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'J. H. Weatherby & Sons Falcon Pottery, Old Town Road, Hanley (1927) in Hanley (1927, ThePotteries.org).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1963_blue_john_pottery_hanley_38768.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Blue John Pottery, Hanley in Hanley (October 1963, Staffordshire Past Track 38768).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1963_dudsons_pottery_works_hanover_street_h_38444.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        "Dudson's pottery works, Hanover Street, Hanley in Hanley (October 1963, Staffordshire Past Track 38444).",
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1962_new_hall_pottery_hanley_38501.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'New Hall Pottery, Hanley in Hanley (October 1962, Staffordshire Past Track 38501).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1962_new_hall_pottery_new_hall_street_hanle_32740.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'New Hall Pottery, New Hall Street, Hanley in Hanley (October 1962, Staffordshire Past Track 32740).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1963_ovens_at_new_hall_pottery_hanley_38330.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Ovens at New Hall Pottery, Hanley in Hanley (October 1963, Staffordshire Past Track 38330).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
+    },
+    {
+      file: 'pasttrack_1963_unidentified_bottle_oven_sampson_stree_38721.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Unidentified bottle oven, Sampson Street, Hanley in Hanley (October 1963, Staffordshire Past Track 38721).',
+      whyItMatters:
+        'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
     },
   ],
   'eastwood-emma-bridgewater-pottery': [
@@ -1503,6 +1741,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Highlights the Victorian public park laid out right beside the Caldon Canal between Shelton and Joiners Square.',
     },
+    {
+      file: 'thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        '1952 Map of Joiners Square and Hampton Street, Hanley in Hanley (1952, ThePotteries.org).',
+      whyItMatters:
+        'Maps Joiners Square and Hampton Street in 1952, showing the dense industrial neighbourhood bordering Hanley Park and Leek Road.',
+    },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
     {
@@ -1629,6 +1875,62 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the distinctive private-owner coal wagons that carried North Staffordshire coal from Sneyd Colliery across the local rail network.',
     },
+    {
+      file: 'pasttrack_1905_florence_colliery_longton_11974.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Florence Colliery, Longton in Longton (c. 1905–1920, Staffordshire Past Track 11974).',
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
+    {
+      file: 'pasttrack_1900_florence_colliery_longton_photographed_12016.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Florence Colliery, Longton. Photographed by William Blake in Longton (c. 1900–1940, Staffordshire Past Track 12016).',
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
+    {
+      file: 'pasttrack_1926_miners_home_rudyard_12703.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        "Miner's Home , Rudyard in Rudyard (Caldon Feeder) (1926, Staffordshire Past Track 12703).",
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
+    {
+      file: 'pasttrack_1926_miners_home_rudyard_12701.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Miners' Home , Rudyard in Rudyard (Caldon Feeder) (1926, Staffordshire Past Track 12701).",
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
+    {
+      file: 'thepotteries_1900_photos_set_glebe_col_fenton.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Glebe Colliery, Fenton (Historic Photograph) in Fenton (c. 1900–1950, ThePotteries.org).',
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
+    {
+      file: 'pasttrack_1966_grouting_a_colliery_shaft_stoke_on_tre_49089.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Grouting a colliery shaft, Stoke-on-Trent in Stoke-on-Trent (The Potteries) (c. 1966–1968, Staffordshire Past Track 49089).',
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
+    {
+      file: 'pasttrack_1964_norton_colliery_from_harrison_road_nor_33450.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Norton Colliery from Harrison Road, Norton-in-the-Moors in Norton-in-the-Moors / Bradeley / Ball Green (June 1964, Staffordshire Past Track 33450).',
+      whyItMatters:
+        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
+    },
   ],
   'young-river-trent': [
     {
@@ -1653,6 +1955,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The River Trent leaving Waterside Park beside Bucknall Bridge on Leek Road.',
       whyItMatters: "Shows the modern managed channel monitored by Bucknall's flood-warning gauge.",
     },
+    {
+      file: 'pasttrack_1910_source_of_the_river_trent_biddulph_moo_40170.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Source of the River Trent, Biddulph Moor in Hanley (c. 1910–1911, Staffordshire Past Track 40170).',
+      whyItMatters:
+        'Traces the River Trent back to its spring headwaters on Biddulph Moor before it flows south past Milton and Bucknall.',
+    },
   ],
   'finney-gardens-brass-bands': [
     {
@@ -1669,6 +1979,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'A 1956 public rally on the levelled green playing fields of Bucknall Park.',
       whyItMatters:
         'Shows how the filled-in Victorian hollow became the open community park still enjoyed by Bucknall families today.',
+    },
+    {
+      file: 'pasttrack_1970_royal_doulton_brass_band_trentham_gard_13586.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Royal Doulton Brass Band, Trentham Gardens in Longton (c. 1970–1979, Staffordshire Past Track 13586).',
+      whyItMatters:
+        'Captures the Potteries works brass-band tradition performing in public at Trentham Gardens.',
     },
   ],
   'carmountside-and-bucknall-war-memorials': [
@@ -1723,6 +2041,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Hanley War Memorial photographed in 2026.',
       whyItMatters:
         'Pairs Hanley civic remembrance with the Bucknall and Carmountside war memorials along the corridor.',
+    },
+    {
+      file: 'pasttrack_1915_north_staffordshire_regiment_soldiers_27565.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'North Staffordshire Regiment soldiers, Belgium in Hanley (September 1915, Staffordshire Past Track 27565).',
+      whyItMatters:
+        'Honours the North Staffordshire Regiment soldiers and local families whose First World War service is commemorated across the corridor.',
+    },
+    {
+      file: 'pasttrack_1915_the_dyke_brothers_machine_gun_corps_27614.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Dyke brothers, Machine Gun Corps in Hanley (c. 1915–1916, Staffordshire Past Track 27614).',
+      whyItMatters:
+        'Honours the North Staffordshire Regiment soldiers and local families whose First World War service is commemorated across the corridor.',
+    },
+    {
+      file: 'pasttrack_1914_tom_simpson_of_burslem_27039.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Tom Simpson of Burslem in Hanley (c. 1914–1918, Staffordshire Past Track 27039).',
+      whyItMatters:
+        'Honours the North Staffordshire Regiment soldiers and local families whose First World War service is commemorated across the corridor.',
     },
   ],
   'village-school-and-st-marys': [
@@ -1823,6 +2165,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The Botteslow Arms public house in Botteslow photographed in 2009.',
       whyItMatters:
         'Documents one of the working-class corridor inns that served pottery and canal workers between Hanley and Bucknall.',
+    },
+    {
+      file: 'thepotteries_1900_streets_hanley_huntbach_st_grapes.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The Grapes Public House, Huntbach Street, Hanley in Hanley (c. 1900–1950, ThePotteries.org).',
+      whyItMatters:
+        'Captures a traditional Hanley street-corner public house that served potters, travellers, and neighbours along the corridor.',
     },
   ],
   'bucknall-hospital-and-ash-hall': [
@@ -1928,6 +2278,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Hulton Abbey Stoke-on-Trent (8 March 2008, photographed by Nick Barber).',
       whyItMatters:
         'Adds a verified 8 March 2008 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        '1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton in Abbey Hulton (1940, ThePotteries.org).',
+      whyItMatters:
+        'Maps the surviving Abbey Farm site on Birches Head Road beside the medieval Hulton Abbey precinct.',
     },
   ],
   'bagnall-and-corridor-churches': [
@@ -2362,6 +2720,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows Rudyard Lake, the reservoir that fed the upper Caldon Canal summit and kept water flowing down through Stockton Brook and Milton.',
     },
+    {
+      file: 'pasttrack_1960_bridge_at_hazlehurst_junction_near_end_13502.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bridge at Hazlehurst Junction, near Endon in Wall Grange / Cheddleton (Caldon Valley) (c. 1960–1970, Staffordshire Past Track 13502).',
+      whyItMatters:
+        'Captures the canal bridges and lock-side engineering at Hazlehurst Junction on the upper Caldon Canal.',
+    },
   ],
   '962-leek-road-trent-terrace': [
     {
@@ -2566,6 +2932,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Frames the exact basin where the Caldon Canal branches east off the Trent & Mersey Canal.',
     },
+    {
+      file: 'pasttrack_1964_longport_gas_works_canal_street_stoke_35633.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Longport Gas Works, Canal Street., Stoke-on-Trent in Etruria (April 1964, Staffordshire Past Track 35633).',
+      whyItMatters:
+        'Documents the gasworks, street-lamp maintenance, and railway junctions that powered the Etruria, Shelton, and Hanley corridor.',
+    },
+    {
+      file: 'pasttrack_1964_newcastle_railway_junction_shelton_sto_31979.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Newcastle Railway Junction, Shelton, Stoke-on-Trent in Shelton (8 April 1964, Staffordshire Past Track 31979).',
+      whyItMatters:
+        'Documents the gasworks, street-lamp maintenance, and railway junctions that powered the Etruria, Shelton, and Hanley corridor.',
+    },
+    {
+      file: 'pasttrack_1964_street_gas_light_cleaner_unwin_street_32605.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Street gas light cleaner, Unwin Street, Bradeley, Stoke-on-Trent in Norton-in-the-Moors / Bradeley / Ball Green (1964, Staffordshire Past Track 32605).',
+      whyItMatters:
+        'Documents the gasworks, street-lamp maintenance, and railway junctions that powered the Etruria, Shelton, and Hanley corridor.',
+    },
   ],
 
   'corridor-nonconformist-chapels': [
@@ -2622,6 +3012,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'pasttrack_1900_tabernacle_congregational_church_hanle_12640.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Tabernacle Congregational Church, Hanley in Hanley (c. 1900–1910, Staffordshire Past Track 12640).',
+      whyItMatters:
+        'Captures Hanley’s landmark Nonconformist chapels that shaped Victorian religious, musical, and civic life across the Potteries.',
+    },
+    {
+      file: 'thepotteries_1800s_bethesda_conference_church.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Bethesda Chapel, Hanley (19th-Century Engraving) in Hanley (19th century, ThePotteries.org).',
+      whyItMatters:
+        'Captures Hanley’s landmark Nonconformist chapels that shaped Victorian religious, musical, and civic life across the Potteries.',
+    },
   ],
   'corridor-home-front-civil-defence': [
     {
@@ -2656,6 +3062,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Honours Potteries-born designer Reginald Mitchell and the local wartime pride that linked Stoke-on-Trent to the Battle of Britain.',
     },
+    {
+      file: 'pasttrack_1941_arp_at_the_vicarage_cheddleton_50207.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'ARP at the Vicarage, Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1941–1945, Staffordshire Past Track 50207).',
+      whyItMatters:
+        'Documents local Air Raid Precautions and civil-defence volunteers organising along the Staffordshire Moorlands and Potteries corridor during the Second World War.',
+    },
   ],
   'corridor-post-office-savings-building-societies': [
     {
@@ -2672,6 +3086,37 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Carved Edwardian stonework on Hanley’s Telephone Buildings at Marsh Street and Trinity Street.',
       whyItMatters:
         'Surviving architectural proof of the civic telegraph and telephone exchange debated in Parliament.',
+    },
+    {
+      file: 'pasttrack_1923_post_office_grocers_bake_house_cheddle_49712.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Post Office & Grocers & Bake House, Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1923–1930, Staffordshire Past Track 49712).',
+      whyItMatters:
+        'Shows the post offices and local building societies where Potteries families saved, banked, and sent letters.',
+    },
+    {
+      file: 'thepotteries_1906_postcards_hanley_x_post_office.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Hanley New Post Office, 1906 (Postcard) in Hanley (1906, ThePotteries.org).',
+      whyItMatters:
+        'Shows the post offices and local building societies where Potteries families saved, banked, and sent letters.',
+    },
+    {
+      file: 'pasttrack_1975_hanley_economic_building_society_ironm_50332.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Hanley Economic Building Society, Ironmarket, Newcastle-under-Lyme in Hanley (June 1975, Staffordshire Past Track 50332).',
+      whyItMatters:
+        'Shows the post offices and local building societies where Potteries families saved, banked, and sent letters.',
+    },
+    {
+      file: 'pasttrack_1963_hanley_post_office_tontine_street_hanl_38310.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Hanley Post Office, Tontine Street, Hanley in Hanley (October 1963, Staffordshire Past Track 38310).',
+      whyItMatters:
+        'Shows the post offices and local building societies where Potteries families saved, banked, and sent letters.',
     },
   ],
   'shelton-bar-ironworks-and-corridor-industry': [
@@ -2775,6 +3220,61 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Brings to life the heavy industrial steam locomotives that shunted hot metal and slag around Shelton Bar.',
     },
+    {
+      file: 'thepotteries_1900_shelton_1900map.jpg',
+      paragraphIndex: 0,
+      whatItShows: '1900 Map of Shelton Iron & Steel Works in Shelton (1900, ThePotteries.org).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
+    {
+      file: 'thepotteries_1841_shelton_painting1.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Shelton Iron & Steel Works (1841 Painting) in Shelton (1841, ThePotteries.org).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
+    {
+      file: 'pasttrack_1963_cliff_vale_engineering_works_shelton_n_33115.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Cliff Vale Engineering works, Shelton New Road, Stoke-on-Trent in Shelton (May 1963, Staffordshire Past Track 33115).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
+    {
+      file: 'pasttrack_1964_entrance_to_shelton_steel_iron_works_n_35656.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Entrance to Shelton Steel & Iron Works, Newport Lane, Middleport in Shelton (May 1964, Staffordshire Past Track 35656).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
+    {
+      file: 'pasttrack_1963_mines_steelworks_iron_foundries_etruri_32487.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Mines, steelworks & iron foundries, Etruria, Stoke-on-Trent in Shelton (September 1963, Staffordshire Past Track 32487).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
+    {
+      file: 'thepotteries_1980_shelton_old_pics_demolish_blast.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Shelton Bar Blast Furnace — 1980 Demolition in Shelton (1980, ThePotteries.org).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
+    {
+      file: 'thepotteries_1980_shelton_tapping.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Shelton Bar Blast Furnace — Tapping the Blast Furnace in Shelton (1980, ThePotteries.org).',
+      whyItMatters:
+        'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
+    },
   ],
   'corridor-policing-courts-and-elections': [
     {
@@ -2824,6 +3324,46 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Illustrates the canal freight trade whose thefts and disputes prompted the 1839 Potteries policing Act.',
     },
+    {
+      file: 'pasttrack_1832_elections_document_from_the_enoch_wood_16578.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Elections - Document from the Enoch Wood scrapbook in Hanley (November 1832, Staffordshire Past Track 16578).',
+      whyItMatters:
+        'Shows Hanley’s civic heart—its Town Hall, streets, and election broadsides—where local policing, courts, and parliamentary contests unfolded.',
+    },
+    {
+      file: 'thepotteries_1893_descriptive_account_hanley_11bot.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Hanley Town Hall (1893 Descriptive Account, Lower View) in Hanley (1893, ThePotteries.org).',
+      whyItMatters:
+        'Shows Hanley’s civic heart—its Town Hall, streets, and election broadsides—where local policing, courts, and parliamentary contests unfolded.',
+    },
+    {
+      file: 'thepotteries_1893_descriptive_account_hanley_11top.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Hanley Town Hall (1893 Descriptive Account, Upper View) in Hanley (1893, ThePotteries.org).',
+      whyItMatters:
+        'Shows Hanley’s civic heart—its Town Hall, streets, and election broadsides—where local policing, courts, and parliamentary contests unfolded.',
+    },
+    {
+      file: 'thepotteries_1905_postcards_hanley_town_hall.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Hanley Town Hall (Edwardian Postcard) in Hanley (c. 1905–1915, ThePotteries.org).',
+      whyItMatters:
+        'Shows Hanley’s civic heart—its Town Hall, streets, and election broadsides—where local policing, courts, and parliamentary contests unfolded.',
+    },
+    {
+      file: 'pasttrack_1963_cheapside_from_the_town_hall_hanley_38390.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Cheapside from the Town Hall, Hanley in Hanley (June 1963, Staffordshire Past Track 38390).',
+      whyItMatters:
+        'Shows Hanley’s civic heart—its Town Hall, streets, and election broadsides—where local policing, courts, and parliamentary contests unfolded.',
+    },
   ],
   'corridor-friendly-societies-unions-whitley-council': [
     {
@@ -2849,6 +3389,46 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Miners and supporters marching through Hanley during the 1984 miners’ strike demonstration.',
       whyItMatters:
         'Shows the late twentieth-century continuation of North Staffordshire trade-union solidarity in the same town square where earlier potters and colliers rallied.',
+    },
+    {
+      file: 'pasttrack_1802_earthenware_manufacturers_discuss_the_17147.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Earthenware Manufacturers discuss the claims of the Journeymen Cratemakers (Enoch Wood Scrapbook) in Stoke-on-Trent (The Potteries) (17 September 1802, Staffordshire Past Track 17147).',
+      whyItMatters:
+        'Preserves primary visual records of Potteries trade unions, workers’ societies, and industrial disputes from the 1800s to the 1980s.',
+    },
+    {
+      file: 'pasttrack_1831_libel_handbill_from_the_enoch_wood_scr_16470.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Libel! - Handbill from the Enoch Wood Scrapbook in Hanley (6 June 1831, Staffordshire Past Track 16470).',
+      whyItMatters:
+        'Preserves primary visual records of Potteries trade unions, workers’ societies, and industrial disputes from the 1800s to the 1980s.',
+    },
+    {
+      file: 'pasttrack_1825_rules_and_orders_of_the_potters_union_17058.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        "Rules and Orders of the Potter's Union Society, Swan Inn, Burslem in Burslem (18 April 1825, Staffordshire Past Track 17058).",
+      whyItMatters:
+        'Preserves primary visual records of Potteries trade unions, workers’ societies, and industrial disputes from the 1800s to the 1980s.',
+    },
+    {
+      file: 'pasttrack_1984_arthur_scargill_at_a_miners_strike_dem_4703.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Arthur Scargill at a miner's strike demonstration, Hanley, Stoke-on-Trent 1984 in Hanley (September 1984, Staffordshire Past Track 4703).",
+      whyItMatters:
+        'Preserves primary visual records of Potteries trade unions, workers’ societies, and industrial disputes from the 1800s to the 1980s.',
+    },
+    {
+      file: 'pasttrack_1963_pottery_workers_society_offices_hillcr_38499.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        "Pottery Workers' Society offices, Hillcrest Street, Hanley in Hanley (September 1963, Staffordshire Past Track 38499).",
+      whyItMatters:
+        'Preserves primary visual records of Potteries trade unions, workers’ societies, and industrial disputes from the 1800s to the 1980s.',
     },
   ],
   'bucknall-farms-allotments-charities': [
@@ -2907,6 +3487,52 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The gutted shell of Hanley’s Theatre Royal on Pall Mall after the June 1949 fire.',
       whyItMatters:
         'Demonstrates the major town-centre blazes that tested Stoke-on-Trent’s newly reorganised post-war fire brigade.',
+    },
+    {
+      file: 'pasttrack_1910_burslem_fire_brigade_6570.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Burslem Fire Brigade in Burslem (c. 1910–1920, Staffordshire Past Track 6570).',
+      whyItMatters:
+        'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
+    },
+    {
+      file: 'pasttrack_1945_glebe_colliery_fenton_mines_rescue_tea_17811.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Glebe colliery Fenton, Mines Rescue team in Fenton (c. 1945–1950, Staffordshire Past Track 17811).',
+      whyItMatters:
+        'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
+    },
+    {
+      file: 'pasttrack_1909_longton_fire_brigade_15246.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Longton Fire Brigade in Longton (c. 1909–1910, Staffordshire Past Track 15246).',
+      whyItMatters:
+        'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
+    },
+    {
+      file: 'pasttrack_1900_mines_rescue_team_chatterley_whitfield_7028.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Mines Rescue Team, Chatterley Whitfield, Stoke-on-Trent in Stoke-on-Trent (The Potteries) (c. 1900–1901, Staffordshire Past Track 7028).',
+      whyItMatters:
+        'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
+    },
+    {
+      file: 'pasttrack_1950_stoke_on_trent_fire_brigade_31538.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Stoke-on-Trent Fire Brigade in Longton (c. 1950–1951, Staffordshire Past Track 31538).',
+      whyItMatters:
+        'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
+    },
+    {
+      file: 'pasttrack_1977_fire_station_fenton_6872.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Fire Station, Fenton in Hanley (1977, Staffordshire Past Track 6872).',
+      whyItMatters:
+        'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
     },
   ],
   'corridor-sporting-grounds-and-clubs': [
@@ -3008,6 +3634,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Midlands News television broadcast still (21 April 1964) reporting West Indies cricket legend Garfield Sobers joining Norton Cricket Club in North Staffordshire (MACE Archive).',
       whyItMatters:
         'Highlights the remarkable stature of local North Staffordshire league cricket just north of Bucknall and Abbey Hulton in the 1960s.',
+    },
+    {
+      file: 'pasttrack_1957_england_football_cap_21220.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'England Football Cap in Hanley (8 May 1957, Staffordshire Past Track 21220).',
+      whyItMatters:
+        'Highlights North Staffordshire’s rich sporting heritage and international football honours linked to the Potteries.',
     },
   ],
   'hanley-markets-halls-and-theatres': [
@@ -3131,6 +3764,38 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 1,
       whatItShows: 'The Tontines in Hanley photographed in 2026.',
       whyItMatters: 'Captures the historic civic square at the commercial heart of Hanley.',
+    },
+    {
+      file: 'thepotteries_1905_postcards_hanley_grand_theatre.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Grand Theatre, Trinity Street, Hanley in Hanley (c. 1905–1915, ThePotteries.org).',
+      whyItMatters:
+        'Shows Edwardian Hanley’s bustling Market Square and Grand Theatre at the height of the town’s commercial and entertainment life.',
+    },
+    {
+      file: 'thepotteries_1908_postcards_hanley_market_sq.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Hanley Market Square (Edwardian Postcard, View 1) in Hanley (c. 1908, ThePotteries.org).',
+      whyItMatters:
+        'Shows Edwardian Hanley’s bustling Market Square and Grand Theatre at the height of the town’s commercial and entertainment life.',
+    },
+    {
+      file: 'thepotteries_1908_postcards_hanley_x_market_sq.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Hanley Market Square (Edwardian Postcard, View 2) in Hanley (c. 1908, ThePotteries.org).',
+      whyItMatters:
+        'Shows Edwardian Hanley’s bustling Market Square and Grand Theatre at the height of the town’s commercial and entertainment life.',
+    },
+    {
+      file: 'thepotteries_1908_postcards_hanley_x_upper_mkt_sq.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Upper Market Square, Hanley (Edwardian Postcard) in Hanley (c. 1908, ThePotteries.org).',
+      whyItMatters:
+        'Shows Edwardian Hanley’s bustling Market Square and Grand Theatre at the height of the town’s commercial and entertainment life.',
     },
   ],
   'corridor-secondary-nursery-catholic-schools': [
@@ -3269,6 +3934,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the finished sanitary ware that turned Potteries canal-side works like Twyfords into household names worldwide.',
     },
+    {
+      file: 'thepotteries_1900_photos_set_glost_twyfords.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Twyfords Sanitary Ware Glost Kilns, Cliff Vale in Stoke-on-Trent (The Potteries) (c. 1900–1950, ThePotteries.org).',
+      whyItMatters:
+        'Documents the bottle kilns and glost ovens at Twyfords’ famous Cliff Vale sanitary-ware works.',
+    },
+    {
+      file: 'thepotteries_1900_bottle_kiln_existing_twyfords.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Twyfords Sanitary Ware Bottle Kilns, Cliff Vale in Stoke-on-Trent (The Potteries) (c. 1900–1950, ThePotteries.org).',
+      whyItMatters:
+        'Documents the bottle kilns and glost ovens at Twyfords’ famous Cliff Vale sanitary-ware works.',
+    },
   ],
 
   'corridor-coops-workingmens-clubs-and-retail': [
@@ -3384,6 +4065,54 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Anchors the public Water Board created in 1924 to manage piped water supplies from Wall Grange and Birches Head across the Six Towns.',
     },
+    {
+      file: 'pasttrack_1990_ashton_frost_pumping_engine_mill_meece_17819.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Ashton Frost pumping engine , Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (1990, Staffordshire Past Track 17819).',
+      whyItMatters:
+        'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
+    {
+      file: 'pasttrack_1980_cresswell_pumping_station_draycott_in_23228.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Cresswell Pumping Station, Draycott-in-the-Moors in Mill Meece / Cresswell (Staffs Potteries Waterworks) (1980, Staffordshire Past Track 23228).',
+      whyItMatters:
+        'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
+    {
+      file: 'pasttrack_1966_mill_meece_pumping_session_32229.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Mill Meece Pumping Station (1966 Survey) in Mill Meece / Cresswell (Staffs Potteries Waterworks) (1966, Staffordshire Past Track 32229).',
+      whyItMatters:
+        'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
+    {
+      file: 'pasttrack_1985_mill_meece_pumping_station_48004.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1985–1995, Staffordshire Past Track 48004).',
+      whyItMatters:
+        'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
+    {
+      file: 'pasttrack_1985_steam_engines_mill_meece_pumping_stati_48005.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Steam engines, Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1985–1995, Staffordshire Past Track 48005).',
+      whyItMatters:
+        'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
+    {
+      file: 'pasttrack_1992_weir_pump_mill_meece_pumping_station_17820.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Weir pump, Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1992, Staffordshire Past Track 17820).',
+      whyItMatters:
+        'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
   ],
   'potters-lead-poisoning-and-silicosis': [
     {
@@ -3401,6 +4130,70 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Preserved brick pottery bottle kilns standing in Hanley, photographed in October 2007.',
       whyItMatters:
         'Reminds modern visitors of the Hanley kiln yards where generations of oven men, dippers, and placers fought for safer lead-free and dust-controlled workshops.',
+    },
+    {
+      file: 'pasttrack_1910_dippers_at_work_15202.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Dippers at Work in Stoke-on-Trent (The Potteries) (c. 1910, Staffordshire Past Track 15202).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1920_dipping_ware_15197.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Dipping Ware in Stoke-on-Trent (The Potteries) (1920, Staffordshire Past Track 15197).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1930_dipping_ware_15198.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Dipping Ware in Stoke-on-Trent (The Potteries) (c. 1930–1939, Staffordshire Past Track 15198).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1890_dipping_ware_15199.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Dipping Ware in Stoke-on-Trent (The Potteries) (c. 1890–1899, Staffordshire Past Track 15199).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1950_dipping_ware_in_a_pottery_factory_15196.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Dipping ware in a pottery factory in Stoke-on-Trent (The Potteries) (c. 1950–1959, Staffordshire Past Track 15196).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1920_dipping_15200.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Dipping in Stoke-on-Trent (The Potteries) (1920, Staffordshire Past Track 15200).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1930_dipping_15201.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Dipping in Stoke-on-Trent (The Potteries) (c. 1930–1939, Staffordshire Past Track 15201).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
+    },
+    {
+      file: 'pasttrack_1960_dipping_ware_spode_stoke_on_trent_15195.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Dipping Ware, Spode, Stoke-on-Trent in Stoke-on-Trent (The Potteries) (1960, Staffordshire Past Track 15195).',
+      whyItMatters:
+        'Shows workers inside Potteries dipping houses handling liquid lead glaze—the exact workplace hazard that drove factory health reforms.',
     },
   ],
   'berry-hill-colliery-and-brickworks': [
@@ -3517,6 +4310,68 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'June 2015 photograph looking along Leek Road toward Joiners Square and Hanley.',
       whyItMatters:
         'Shows the modern road corridor where electric tram rails once ran before PMT buses took over in 1928.',
+    },
+    {
+      file: 'pasttrack_1880_horse_drawn_tram_hanley_or_burslem_7078.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Horse Drawn Tram, Hanley or Burslem in Hanley (1880, Staffordshire Past Track 7078).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1867_horse_tram_in_hope_street_hanley_32694.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Horse tram in Hope Street, Hanley in Hanley (c. 1867–1870, Staffordshire Past Track 32694).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1959_pmt_bus_burslem_38419.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'PMT Bus, Burslem in Burslem (1959, Staffordshire Past Track 38419).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1936_potteries_motor_traction_co_ltd_butler_11625.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Potteries Motor Traction Co. Ltd., Butler Street, Stoke-on-Trent in Hanley (10 March 1936, Staffordshire Past Track 11625).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1920_the_strand_longton_6884.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The Strand, Longton in Longton (c. 1920–1921, Staffordshire Past Track 6884).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1963_pmt_garage_in_clough_street_hanley_38445.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'PMT Garage in Clough Street, Hanley in Hanley (September 1963, Staffordshire Past Track 38445).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1964_pmt_depot_scotia_road_burslem_35484.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'PMT depot, Scotia Road, Burslem in Burslem (February 1964, Staffordshire Past Track 35484).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'pasttrack_1963_potteries_motor_traction_company_pmt_d_32692.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Potteries Motor Traction Company (PMT) depot, Clough Street, Hanley in Hanley (September 1963, Staffordshire Past Track 32692).',
+      whyItMatters:
+        'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
     },
   ],
   'corridor-catholic-missions-and-parishes': [

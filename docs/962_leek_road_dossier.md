@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2977 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **816 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3117 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **916 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5556,6 +5556,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Corridor Sewage/Destructor/Baths & Cinemas/Dance Halls Stories (+70 net-new sources; 5,262 total verified sources across `src/data/sources.ts`):** Publishes the final two From-0 Local Stories (`corridor-sewage-destructor-baths` and `corridor-cinemas-dance-halls`) backed by 70 net-new verified primary records, 9 out-of-county homonym exclusions, 5 chronological timeline milestones (197 total), 13 unique cover and inline heritage photographs, and 4 new Whisper-verified British Midlands Chatterbox-Turbo v5 MP3 narrations.
 - **Privacy Isolation, Homonym Guardrails & Map Metadata Cleanup (-1 out-of-county Alrewas homonym; 5,261 total verified sources across `src/data/sources.ts`):** Enforces shared public visibility filtering across story navigation, deep links, modal fallbacks, and audio queues; removes `ST1 6AT` from public `coal-miners-under-bucknall` manifests; removes out-of-county `pasttrack_p6a3_37194` (Bagnall Lock Bridge, Alrewas) with `\bAlrewas\b` and `\bBagnall\s+Lock\b` homonym guards; recategorizes 21 historic maps into `Maps & Aerials`; clears 76 `(0, 0)` Commons placeholders; wires all 18 CRT `D0901` Caldon Canal subsidence plans; and removes 9 out-of-bounds `nls-25inch` story overrides with coverage-safe layer routing.
 - **Batch 3 — Notion Syncs #70–#75 Research & Story Enrichment (+3 net-new verified sources; 5,264 total verified sources across `src/data/sources.ts`):** Ingests the 1901 *Engineering and Mining Journal* Sneyd Colliery electrical plant report (woven into `deep-pit-sneyd-and-mossfield-disasters`), Ainsworth et al. (2018) peer-reviewed geophysical survey of three Abbey Hulton WWII Stanton air-raid shelters beside Hulton Abbey (woven into `corridor-home-front-civil-defence`), VCH Vol. 3 & Vol. 8 Hulton 1086 Domesday, 1856 chancel farmhouse, and 1951 Keele estate farm break-up records (woven into `monks-of-hulton-abbey`), and Thomas Cooper's 1873 autobiography correction for William Parker's burning Hanley house and Burslem discharge / Leicester arrest (`hanley-pottery-bucknall-new-road`); logs two uninspected BGS/MRA Sneyd mine-plan catalogue leads (`21859757`, `21923829`) under strict non-OGL / Section 4.5 no-AI-input quarantine; sharpens nine quarantined secondary leads (including PII-redacted commercial-only 2004 London Gazette `L-57301-21111` address evidence for The Globe Hotel at 224 Bucknall New Road); and regenerates ONLY the 8 Whisper-verified Midlands Chatterbox-Turbo v5 MP3 tracks for the 4 edited stories.
+- **Batch 4A — Staffordshire Past Track & ThePotteries.org Historic Photographs (+131 net-new verified sources; 5,395 total verified sources across `src/data/sources.ts`):** Ingests 140 verified historic photographs, maps, and archival scans (100 Staffordshire Past Track, 40 ThePotteries.org; 108 Story-matched inline plates across 28 Stories + 32 `wider_potteries_unpinned` plates) while skipping 5 items (1 non-Potteries outlier, 1 exact SHA-256 duplicate, and 3 tiny thumbnails <250px).
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -7547,6 +7548,426 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Design drawing for teacups and plates by the Daniel Factory, Stoke on Trent, about 1840-1846. (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O117861)](../public/images/europeana_w3_108_design_drawing_for_teacups_and_plate.jpg)
 *Design drawing for teacups and plates by the Daniel Factory, Stoke on Trent, about 1840-1846. (1840–1846) — Europeana / Victoria and Albert Museum (Europeana 2059516/data_foodanddrink_O117861)*
+
+![A Bit Thick for Father Christmas In the Potteries. Photographed by William Blake (c. 1900–1940, Longton) — Staffordshire Past Track (10499)](../public/images/pasttrack_1900_a_bit_thick_for_father_christmas_in_th_10499.jpg)
+*A Bit Thick for Father Christmas In the Potteries. Photographed by William Blake (c. 1900–1940, Longton) — Staffordshire Past Track (10499)*
+
+![ARP at the Vicarage, Cheddleton (c. 1941–1945, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (50207)](../public/images/pasttrack_1941_arp_at_the_vicarage_cheddleton_50207.jpg)
+*ARP at the Vicarage, Cheddleton (c. 1941–1945, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (50207)*
+
+![Black Lion, Consall (1943, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (50205)](../public/images/pasttrack_1943_black_lion_consall_50205.jpg)
+*Black Lion, Consall (1943, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (50205)*
+
+![Boat Inn, Cheddleton (c. 1900–1917, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49730)](../public/images/pasttrack_1900_boat_inn_cheddleton_49730.jpg)
+*Boat Inn, Cheddleton (c. 1900–1917, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49730)*
+
+![Boats and visitors, Rudyard Lake (c. 1900–1905, Rudyard (Caldon Feeder)) — Staffordshire Past Track (40277)](../public/images/pasttrack_1900_boats_and_visitors_rudyard_lake_40277.jpg)
+*Boats and visitors, Rudyard Lake (c. 1900–1905, Rudyard (Caldon Feeder)) — Staffordshire Past Track (40277)*
+
+![Boats and visitors, Rudyard Lake (c. 1920–1925, Rudyard (Caldon Feeder)) — Staffordshire Past Track (47957)](../public/images/pasttrack_1920_boats_and_visitors_rudyard_lake_47957.jpg)
+*Boats and visitors, Rudyard Lake (c. 1920–1925, Rudyard (Caldon Feeder)) — Staffordshire Past Track (47957)*
+
+![Bomb Damage, Pittshill, Stoke-on-Trent (14 March 1941, Pittshill) — Staffordshire Past Track (21245)](../public/images/pasttrack_1941_bomb_damage_pittshill_stoke_on_trent_21245.jpg)
+*Bomb Damage, Pittshill, Stoke-on-Trent (14 March 1941, Pittshill) — Staffordshire Past Track (21245)*
+
+![Bomb damage, Pitts Hill, Stoke-on-Trent (1941, Pittshill) — Staffordshire Past Track (7034)](../public/images/pasttrack_1941_bomb_damage_pitts_hill_stoke_on_trent_7034.jpg)
+*Bomb damage, Pitts Hill, Stoke-on-Trent (1941, Pittshill) — Staffordshire Past Track (7034)*
+
+![Bomb damage, Pittshill, Stoke-on-Trent (14 March 1941, Pittshill) — Staffordshire Past Track (21242)](../public/images/pasttrack_1941_bomb_damage_pittshill_stoke_on_trent_21242.jpg)
+*Bomb damage, Pittshill, Stoke-on-Trent (14 March 1941, Pittshill) — Staffordshire Past Track (21242)*
+
+![Brittain's Paper Mills, Cheddleton (1896, Hanley) — Staffordshire Past Track (30456)](../public/images/pasttrack_1896_brittains_paper_mills_cheddleton_30456.jpg)
+*Brittain's Paper Mills, Cheddleton (1896, Hanley) — Staffordshire Past Track (30456)*
+
+![Brittain's Paper Mills, Cheddleton (c. 1905–1910, Hanley) — Staffordshire Past Track (30498)](../public/images/pasttrack_1905_brittains_paper_mills_cheddleton_30498.jpg)
+*Brittain's Paper Mills, Cheddleton (c. 1905–1910, Hanley) — Staffordshire Past Track (30498)*
+
+![Burslem Fire Brigade (c. 1910–1920, Burslem) — Staffordshire Past Track (6570)](../public/images/pasttrack_1910_burslem_fire_brigade_6570.jpg)
+*Burslem Fire Brigade (c. 1910–1920, Burslem) — Staffordshire Past Track (6570)*
+
+![Dippers at Work (c. 1910, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15202)](../public/images/pasttrack_1910_dippers_at_work_15202.jpg)
+*Dippers at Work (c. 1910, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15202)*
+
+![Dipping Ware (1920, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15197)](../public/images/pasttrack_1920_dipping_ware_15197.jpg)
+*Dipping Ware (1920, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15197)*
+
+![Dipping Ware (c. 1930–1939, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15198)](../public/images/pasttrack_1930_dipping_ware_15198.jpg)
+*Dipping Ware (c. 1930–1939, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15198)*
+
+![Dipping Ware (c. 1890–1899, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15199)](../public/images/pasttrack_1890_dipping_ware_15199.jpg)
+*Dipping Ware (c. 1890–1899, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15199)*
+
+![Dipping ware in a pottery factory (c. 1950–1959, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15196)](../public/images/pasttrack_1950_dipping_ware_in_a_pottery_factory_15196.jpg)
+*Dipping ware in a pottery factory (c. 1950–1959, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15196)*
+
+![Dipping (1920, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15200)](../public/images/pasttrack_1920_dipping_15200.jpg)
+*Dipping (1920, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15200)*
+
+![Dipping (c. 1930–1939, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15201)](../public/images/pasttrack_1930_dipping_15201.jpg)
+*Dipping (c. 1930–1939, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15201)*
+
+![Earthenware Manufacturers discuss the claims of the Journeymen Cratemakers (Enoch Wood Scrapbook) (17 September 1802, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (17147)](../public/images/pasttrack_1802_earthenware_manufacturers_discuss_the_17147.jpg)
+*Earthenware Manufacturers discuss the claims of the Journeymen Cratemakers (Enoch Wood Scrapbook) (17 September 1802, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (17147)*
+
+![Elections - Document from the Enoch Wood scrapbook (November 1832, Hanley) — Staffordshire Past Track (16578)](../public/images/pasttrack_1832_elections_document_from_the_enoch_wood_16578.jpg)
+*Elections - Document from the Enoch Wood scrapbook (November 1832, Hanley) — Staffordshire Past Track (16578)*
+
+![England Football Cap (8 May 1957, Hanley) — Staffordshire Past Track (21220)](../public/images/pasttrack_1957_england_football_cap_21220.jpg)
+*England Football Cap (8 May 1957, Hanley) — Staffordshire Past Track (21220)*
+
+![Florence Colliery, Longton (c. 1905–1920, Longton) — Staffordshire Past Track (11974)](../public/images/pasttrack_1905_florence_colliery_longton_11974.jpg)
+*Florence Colliery, Longton (c. 1905–1920, Longton) — Staffordshire Past Track (11974)*
+
+![Florence Colliery, Longton. Photographed by William Blake (c. 1900–1940, Longton) — Staffordshire Past Track (12016)](../public/images/pasttrack_1900_florence_colliery_longton_photographed_12016.jpg)
+*Florence Colliery, Longton. Photographed by William Blake (c. 1900–1940, Longton) — Staffordshire Past Track (12016)*
+
+![Glebe colliery Fenton, Mines Rescue team (c. 1945–1950, Fenton) — Staffordshire Past Track (17811)](../public/images/pasttrack_1945_glebe_colliery_fenton_mines_rescue_tea_17811.jpg)
+*Glebe colliery Fenton, Mines Rescue team (c. 1945–1950, Fenton) — Staffordshire Past Track (17811)*
+
+![Horse Drawn Tram, Hanley or Burslem (1880, Hanley) — Staffordshire Past Track (7078)](../public/images/pasttrack_1880_horse_drawn_tram_hanley_or_burslem_7078.jpg)
+*Horse Drawn Tram, Hanley or Burslem (1880, Hanley) — Staffordshire Past Track (7078)*
+
+![Horse tram in Hope Street, Hanley (c. 1867–1870, Hanley) — Staffordshire Past Track (32694)](../public/images/pasttrack_1867_horse_tram_in_hope_street_hanley_32694.jpg)
+*Horse tram in Hope Street, Hanley (c. 1867–1870, Hanley) — Staffordshire Past Track (32694)*
+
+![Libel! - Handbill from the Enoch Wood Scrapbook (6 June 1831, Hanley) — Staffordshire Past Track (16470)](../public/images/pasttrack_1831_libel_handbill_from_the_enoch_wood_scr_16470.jpg)
+*Libel! - Handbill from the Enoch Wood Scrapbook (6 June 1831, Hanley) — Staffordshire Past Track (16470)*
+
+![Longton Fire Brigade (c. 1909–1910, Longton) — Staffordshire Past Track (15246)](../public/images/pasttrack_1909_longton_fire_brigade_15246.jpg)
+*Longton Fire Brigade (c. 1909–1910, Longton) — Staffordshire Past Track (15246)*
+
+![Miner's Home , Rudyard (1926, Rudyard (Caldon Feeder)) — Staffordshire Past Track (12703)](../public/images/pasttrack_1926_miners_home_rudyard_12703.jpg)
+*Miner's Home , Rudyard (1926, Rudyard (Caldon Feeder)) — Staffordshire Past Track (12703)*
+
+![Miners' Home , Rudyard (1926, Rudyard (Caldon Feeder)) — Staffordshire Past Track (12701)](../public/images/pasttrack_1926_miners_home_rudyard_12701.jpg)
+*Miners' Home , Rudyard (1926, Rudyard (Caldon Feeder)) — Staffordshire Past Track (12701)*
+
+![Mines Rescue Team, Chatterley Whitfield, Stoke-on-Trent (c. 1900–1901, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (7028)](../public/images/pasttrack_1900_mines_rescue_team_chatterley_whitfield_7028.jpg)
+*Mines Rescue Team, Chatterley Whitfield, Stoke-on-Trent (c. 1900–1901, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (7028)*
+
+![North Staffordshire Regiment soldiers, Belgium (September 1915, Hanley) — Staffordshire Past Track (27565)](../public/images/pasttrack_1915_north_staffordshire_regiment_soldiers_27565.jpg)
+*North Staffordshire Regiment soldiers, Belgium (September 1915, Hanley) — Staffordshire Past Track (27565)*
+
+![PMT Bus, Burslem (1959, Burslem) — Staffordshire Past Track (38419)](../public/images/pasttrack_1959_pmt_bus_burslem_38419.jpg)
+*PMT Bus, Burslem (1959, Burslem) — Staffordshire Past Track (38419)*
+
+![Post Office & Grocers & Bake House, Cheddleton (c. 1923–1930, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49712)](../public/images/pasttrack_1923_post_office_grocers_bake_house_cheddle_49712.jpg)
+*Post Office & Grocers & Bake House, Cheddleton (c. 1923–1930, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49712)*
+
+![Potteries Motor Traction Co. Ltd., Butler Street, Stoke-on-Trent (10 March 1936, Hanley) — Staffordshire Past Track (11625)](../public/images/pasttrack_1936_potteries_motor_traction_co_ltd_butler_11625.jpg)
+*Potteries Motor Traction Co. Ltd., Butler Street, Stoke-on-Trent (10 March 1936, Hanley) — Staffordshire Past Track (11625)*
+
+![Rules and Orders of the Potter's Union Society, Swan Inn, Burslem (18 April 1825, Burslem) — Staffordshire Past Track (17058)](../public/images/pasttrack_1825_rules_and_orders_of_the_potters_union_17058.jpg)
+*Rules and Orders of the Potter's Union Society, Swan Inn, Burslem (18 April 1825, Burslem) — Staffordshire Past Track (17058)*
+
+![Source of the River Trent, Biddulph Moor (c. 1910–1911, Hanley) — Staffordshire Past Track (40170)](../public/images/pasttrack_1910_source_of_the_river_trent_biddulph_moo_40170.jpg)
+*Source of the River Trent, Biddulph Moor (c. 1910–1911, Hanley) — Staffordshire Past Track (40170)*
+
+![Stoke-on-Trent Fire Brigade (c. 1950–1951, Longton) — Staffordshire Past Track (31538)](../public/images/pasttrack_1950_stoke_on_trent_fire_brigade_31538.jpg)
+*Stoke-on-Trent Fire Brigade (c. 1950–1951, Longton) — Staffordshire Past Track (31538)*
+
+![Tabernacle Congregational Church, Hanley (c. 1900–1910, Hanley) — Staffordshire Past Track (12640)](../public/images/pasttrack_1900_tabernacle_congregational_church_hanle_12640.jpg)
+*Tabernacle Congregational Church, Hanley (c. 1900–1910, Hanley) — Staffordshire Past Track (12640)*
+
+![The Dyke brothers, Machine Gun Corps (c. 1915–1916, Hanley) — Staffordshire Past Track (27614)](../public/images/pasttrack_1915_the_dyke_brothers_machine_gun_corps_27614.jpg)
+*The Dyke brothers, Machine Gun Corps (c. 1915–1916, Hanley) — Staffordshire Past Track (27614)*
+
+![The Strand, Longton (c. 1920–1921, Longton) — Staffordshire Past Track (6884)](../public/images/pasttrack_1920_the_strand_longton_6884.jpg)
+*The Strand, Longton (c. 1920–1921, Longton) — Staffordshire Past Track (6884)*
+
+![Tom Simpson of Burslem (c. 1914–1918, Hanley) — Staffordshire Past Track (27039)](../public/images/pasttrack_1914_tom_simpson_of_burslem_27039.jpg)
+*Tom Simpson of Burslem (c. 1914–1918, Hanley) — Staffordshire Past Track (27039)*
+
+![Upper Hanley Pottery (c. 1930–1931, Hanley) — Staffordshire Past Track (15376)](../public/images/pasttrack_1930_upper_hanley_pottery_15376.jpg)
+*Upper Hanley Pottery (c. 1930–1931, Hanley) — Staffordshire Past Track (15376)*
+
+![Wall Grange Station, near Cheddleton (1958, Milton) — Staffordshire Past Track (31645)](../public/images/pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg)
+*Wall Grange Station, near Cheddleton (1958, Milton) — Staffordshire Past Track (31645)*
+
+![Wall Grange Station, near Cheddleton (c. 1900–1905, Milton) — Staffordshire Past Track (31649)](../public/images/pasttrack_1900_wall_grange_station_near_cheddleton_31649.jpg)
+*Wall Grange Station, near Cheddleton (c. 1900–1905, Milton) — Staffordshire Past Track (31649)*
+
+![Wall Grange Station, near Cheddleton (c. 1910–1915, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49871)](../public/images/pasttrack_1910_wall_grange_station_near_cheddleton_49871.jpg)
+*Wall Grange Station, near Cheddleton (c. 1910–1915, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49871)*
+
+![Wall Grange Station, near Cheddleton (c. 1904–1907, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49950)](../public/images/pasttrack_1904_wall_grange_station_near_cheddleton_49950.jpg)
+*Wall Grange Station, near Cheddleton (c. 1904–1907, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49950)*
+
+![1842 Map of the Townships of Hanley and Shelton (1842, Hanley) — ThePotteries.org](../public/images/thepotteries_1842_maps_1842_hanley.jpg)
+*1842 Map of the Townships of Hanley and Shelton (1842, Hanley) — ThePotteries.org*
+
+![1900 Map of Shelton Iron & Steel Works (1900, Shelton) — ThePotteries.org](../public/images/thepotteries_1900_shelton_1900map.jpg)
+*1900 Map of Shelton Iron & Steel Works (1900, Shelton) — ThePotteries.org*
+
+![1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton (1940, Abbey Hulton) — ThePotteries.org](../public/images/thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg)
+*1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton (1940, Abbey Hulton) — ThePotteries.org*
+
+![1952 Map of Joiners Square and Hampton Street, Hanley (1952, Hanley) — ThePotteries.org](../public/images/thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg)
+*1952 Map of Joiners Square and Hampton Street, Hanley (1952, Hanley) — ThePotteries.org*
+
+![Bethesda Chapel, Hanley (19th-Century Engraving) (19th century, Hanley) — ThePotteries.org](../public/images/thepotteries_1800s_bethesda_conference_church.jpg)
+*Bethesda Chapel, Hanley (19th-Century Engraving) (19th century, Hanley) — ThePotteries.org*
+
+![Glebe Colliery, Fenton (Historic Photograph) (c. 1900–1950, Fenton) — ThePotteries.org](../public/images/thepotteries_1900_photos_set_glebe_col_fenton.jpg)
+*Glebe Colliery, Fenton (Historic Photograph) (c. 1900–1950, Fenton) — ThePotteries.org*
+
+![Grand Theatre, Trinity Street, Hanley (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_grand_theatre.jpg)
+*Grand Theatre, Trinity Street, Hanley (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![Hanley Market Square (Edwardian Postcard, View 1) (c. 1908, Hanley) — ThePotteries.org](../public/images/thepotteries_1908_postcards_hanley_market_sq.jpg)
+*Hanley Market Square (Edwardian Postcard, View 1) (c. 1908, Hanley) — ThePotteries.org*
+
+![Hanley Market Square (Edwardian Postcard, View 2) (c. 1908, Hanley) — ThePotteries.org](../public/images/thepotteries_1908_postcards_hanley_x_market_sq.jpg)
+*Hanley Market Square (Edwardian Postcard, View 2) (c. 1908, Hanley) — ThePotteries.org*
+
+![Upper Market Square, Hanley (Edwardian Postcard) (c. 1908, Hanley) — ThePotteries.org](../public/images/thepotteries_1908_postcards_hanley_x_upper_mkt_sq.jpg)
+*Upper Market Square, Hanley (Edwardian Postcard) (c. 1908, Hanley) — ThePotteries.org*
+
+![Hanley New Post Office, 1906 (Postcard) (1906, Hanley) — ThePotteries.org](../public/images/thepotteries_1906_postcards_hanley_x_post_office.jpg)
+*Hanley New Post Office, 1906 (Postcard) (1906, Hanley) — ThePotteries.org*
+
+![Hanley Town Hall (1893 Descriptive Account, Lower View) (1893, Hanley) — ThePotteries.org](../public/images/thepotteries_1893_descriptive_account_hanley_11bot.jpg)
+*Hanley Town Hall (1893 Descriptive Account, Lower View) (1893, Hanley) — ThePotteries.org*
+
+![Hanley Town Hall (1893 Descriptive Account, Upper View) (1893, Hanley) — ThePotteries.org](../public/images/thepotteries_1893_descriptive_account_hanley_11top.jpg)
+*Hanley Town Hall (1893 Descriptive Account, Upper View) (1893, Hanley) — ThePotteries.org*
+
+![Hanley Town Hall (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_town_hall.jpg)
+*Hanley Town Hall (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![J. H. Weatherby & Sons Falcon Pottery Kiln, Old Town Road, Hanley (c. 1906–1950, Hanley) — ThePotteries.org](../public/images/thepotteries_1906_works_hanley_weatherby_kiln.jpg)
+*J. H. Weatherby & Sons Falcon Pottery Kiln, Old Town Road, Hanley (c. 1906–1950, Hanley) — ThePotteries.org*
+
+![J. H. Weatherby & Sons Falcon Pottery, Old Town Road, Hanley (1927) (1927, Hanley) — ThePotteries.org](../public/images/thepotteries_1927_heritage_works_weatherby.jpg)
+*J. H. Weatherby & Sons Falcon Pottery, Old Town Road, Hanley (1927) (1927, Hanley) — ThePotteries.org*
+
+![Shelton Iron & Steel Works (1841 Painting) (1841, Shelton) — ThePotteries.org](../public/images/thepotteries_1841_shelton_painting1.jpg)
+*Shelton Iron & Steel Works (1841 Painting) (1841, Shelton) — ThePotteries.org*
+
+![The Grapes Public House, Huntbach Street, Hanley (c. 1900–1950, Hanley) — ThePotteries.org](../public/images/thepotteries_1900_streets_hanley_huntbach_st_grapes.jpg)
+*The Grapes Public House, Huntbach Street, Hanley (c. 1900–1950, Hanley) — ThePotteries.org*
+
+![Twyfords Sanitary Ware Glost Kilns, Cliff Vale (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org](../public/images/thepotteries_1900_photos_set_glost_twyfords.jpg)
+*Twyfords Sanitary Ware Glost Kilns, Cliff Vale (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org*
+
+![Twyfords Sanitary Ware Bottle Kilns, Cliff Vale (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org](../public/images/thepotteries_1900_bottle_kiln_existing_twyfords.jpg)
+*Twyfords Sanitary Ware Bottle Kilns, Cliff Vale (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org*
+
+![Arthur Scargill at a miner's strike demonstration, Hanley, Stoke-on-Trent 1984 (September 1984, Hanley) — Staffordshire Past Track (4703)](../public/images/pasttrack_1984_arthur_scargill_at_a_miners_strike_dem_4703.jpg)
+*Arthur Scargill at a miner's strike demonstration, Hanley, Stoke-on-Trent 1984 (September 1984, Hanley) — Staffordshire Past Track (4703)*
+
+![Ashton Frost pumping engine , Mill Meece Pumping Station (1990, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (17819)](../public/images/pasttrack_1990_ashton_frost_pumping_engine_mill_meece_17819.jpg)
+*Ashton Frost pumping engine , Mill Meece Pumping Station (1990, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (17819)*
+
+![Bank Haye Brook valley, Stoke-on-Trent (May 1964, Hanley) — Staffordshire Past Track (33354)](../public/images/pasttrack_1964_bank_haye_brook_valley_stoke_on_trent_33354.jpg)
+*Bank Haye Brook valley, Stoke-on-Trent (May 1964, Hanley) — Staffordshire Past Track (33354)*
+
+![Blue John Pottery, Hanley (October 1963, Hanley) — Staffordshire Past Track (38768)](../public/images/pasttrack_1963_blue_john_pottery_hanley_38768.jpg)
+*Blue John Pottery, Hanley (October 1963, Hanley) — Staffordshire Past Track (38768)*
+
+![Bridge at Hazlehurst Junction, near Endon (c. 1960–1970, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (13502)](../public/images/pasttrack_1960_bridge_at_hazlehurst_junction_near_end_13502.jpg)
+*Bridge at Hazlehurst Junction, near Endon (c. 1960–1970, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (13502)*
+
+![Cheapside from the Town Hall, Hanley (June 1963, Hanley) — Staffordshire Past Track (38390)](../public/images/pasttrack_1963_cheapside_from_the_town_hall_hanley_38390.jpg)
+*Cheapside from the Town Hall, Hanley (June 1963, Hanley) — Staffordshire Past Track (38390)*
+
+![Cheddleton Flint Mill (c. 1960–1970, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (13338)](../public/images/pasttrack_1960_cheddleton_flint_mill_13338.jpg)
+*Cheddleton Flint Mill (c. 1960–1970, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (13338)*
+
+![Cheddleton Flint Mill and Silk Mill (c. 1960–1970, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (13352)](../public/images/pasttrack_1960_cheddleton_flint_mill_and_silk_mill_13352.jpg)
+*Cheddleton Flint Mill and Silk Mill (c. 1960–1970, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (13352)*
+
+![Cliff Vale Engineering works, Shelton New Road, Stoke-on-Trent (May 1963, Shelton) — Staffordshire Past Track (33115)](../public/images/pasttrack_1963_cliff_vale_engineering_works_shelton_n_33115.jpg)
+*Cliff Vale Engineering works, Shelton New Road, Stoke-on-Trent (May 1963, Shelton) — Staffordshire Past Track (33115)*
+
+![Cresswell Pumping Station, Draycott-in-the-Moors (1980, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (23228)](../public/images/pasttrack_1980_cresswell_pumping_station_draycott_in_23228.jpg)
+*Cresswell Pumping Station, Draycott-in-the-Moors (1980, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (23228)*
+
+![Dipping Ware, Spode, Stoke-on-Trent (1960, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15195)](../public/images/pasttrack_1960_dipping_ware_spode_stoke_on_trent_15195.jpg)
+*Dipping Ware, Spode, Stoke-on-Trent (1960, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (15195)*
+
+![Dudson's pottery works, Hanover Street, Hanley (October 1963, Hanley) — Staffordshire Past Track (38444)](../public/images/pasttrack_1963_dudsons_pottery_works_hanover_street_h_38444.jpg)
+*Dudson's pottery works, Hanover Street, Hanley (October 1963, Hanley) — Staffordshire Past Track (38444)*
+
+![Entrance to Shelton Steel & Iron Works, Newport Lane, Middleport (May 1964, Shelton) — Staffordshire Past Track (35656)](../public/images/pasttrack_1964_entrance_to_shelton_steel_iron_works_n_35656.jpg)
+*Entrance to Shelton Steel & Iron Works, Newport Lane, Middleport (May 1964, Shelton) — Staffordshire Past Track (35656)*
+
+![Fire Station, Fenton (1977, Hanley) — Staffordshire Past Track (6872)](../public/images/pasttrack_1977_fire_station_fenton_6872.jpg)
+*Fire Station, Fenton (1977, Hanley) — Staffordshire Past Track (6872)*
+
+![Grouting a colliery shaft, Stoke-on-Trent (c. 1966–1968, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (49089)](../public/images/pasttrack_1966_grouting_a_colliery_shaft_stoke_on_tre_49089.jpg)
+*Grouting a colliery shaft, Stoke-on-Trent (c. 1966–1968, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (49089)*
+
+![Hanley Economic Building Society, Ironmarket, Newcastle-under-Lyme (June 1975, Hanley) — Staffordshire Past Track (50332)](../public/images/pasttrack_1975_hanley_economic_building_society_ironm_50332.jpg)
+*Hanley Economic Building Society, Ironmarket, Newcastle-under-Lyme (June 1975, Hanley) — Staffordshire Past Track (50332)*
+
+![Hanley Post Office, Tontine Street, Hanley (October 1963, Hanley) — Staffordshire Past Track (38310)](../public/images/pasttrack_1963_hanley_post_office_tontine_street_hanl_38310.jpg)
+*Hanley Post Office, Tontine Street, Hanley (October 1963, Hanley) — Staffordshire Past Track (38310)*
+
+![Hot Lane, Burslem (November 1963, Burslem) — Staffordshire Past Track (35361)](../public/images/pasttrack_1963_hot_lane_burslem_35361.jpg)
+*Hot Lane, Burslem (November 1963, Burslem) — Staffordshire Past Track (35361)*
+
+![Longport Gas Works, Canal Street., Stoke-on-Trent (April 1964, Etruria) — Staffordshire Past Track (35633)](../public/images/pasttrack_1964_longport_gas_works_canal_street_stoke_35633.jpg)
+*Longport Gas Works, Canal Street., Stoke-on-Trent (April 1964, Etruria) — Staffordshire Past Track (35633)*
+
+![Longport Station, Stoke-on-Trent (April 1964, Burslem) — Staffordshire Past Track (35604)](../public/images/pasttrack_1964_longport_station_stoke_on_trent_35604.jpg)
+*Longport Station, Stoke-on-Trent (April 1964, Burslem) — Staffordshire Past Track (35604)*
+
+![Mill Meece Pumping Station (1966 Survey) (1966, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (32229)](../public/images/pasttrack_1966_mill_meece_pumping_session_32229.jpg)
+*Mill Meece Pumping Station (1966 Survey) (1966, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (32229)*
+
+![Mill Meece Pumping Station (c. 1985–1995, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (48004)](../public/images/pasttrack_1985_mill_meece_pumping_station_48004.jpg)
+*Mill Meece Pumping Station (c. 1985–1995, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (48004)*
+
+![Mines, steelworks & iron foundries, Etruria, Stoke-on-Trent (September 1963, Shelton) — Staffordshire Past Track (32487)](../public/images/pasttrack_1963_mines_steelworks_iron_foundries_etruri_32487.jpg)
+*Mines, steelworks & iron foundries, Etruria, Stoke-on-Trent (September 1963, Shelton) — Staffordshire Past Track (32487)*
+
+![New Hall Pottery, Hanley (October 1962, Hanley) — Staffordshire Past Track (38501)](../public/images/pasttrack_1962_new_hall_pottery_hanley_38501.jpg)
+*New Hall Pottery, Hanley (October 1962, Hanley) — Staffordshire Past Track (38501)*
+
+![New Hall Pottery, New Hall Street, Hanley (October 1962, Hanley) — Staffordshire Past Track (32740)](../public/images/pasttrack_1962_new_hall_pottery_new_hall_street_hanle_32740.jpg)
+*New Hall Pottery, New Hall Street, Hanley (October 1962, Hanley) — Staffordshire Past Track (32740)*
+
+![Newcastle Railway Junction, Shelton, Stoke-on-Trent (8 April 1964, Shelton) — Staffordshire Past Track (31979)](../public/images/pasttrack_1964_newcastle_railway_junction_shelton_sto_31979.jpg)
+*Newcastle Railway Junction, Shelton, Stoke-on-Trent (8 April 1964, Shelton) — Staffordshire Past Track (31979)*
+
+![Norton Colliery from Harrison Road, Norton-in-the-Moors (June 1964, Norton-in-the-Moors / Bradeley / Ball Green) — Staffordshire Past Track (33450)](../public/images/pasttrack_1964_norton_colliery_from_harrison_road_nor_33450.jpg)
+*Norton Colliery from Harrison Road, Norton-in-the-Moors (June 1964, Norton-in-the-Moors / Bradeley / Ball Green) — Staffordshire Past Track (33450)*
+
+![Ovens at New Hall Pottery, Hanley (October 1963, Hanley) — Staffordshire Past Track (38330)](../public/images/pasttrack_1963_ovens_at_new_hall_pottery_hanley_38330.jpg)
+*Ovens at New Hall Pottery, Hanley (October 1963, Hanley) — Staffordshire Past Track (38330)*
+
+![PMT Garage in Clough Street, Hanley (September 1963, Hanley) — Staffordshire Past Track (38445)](../public/images/pasttrack_1963_pmt_garage_in_clough_street_hanley_38445.jpg)
+*PMT Garage in Clough Street, Hanley (September 1963, Hanley) — Staffordshire Past Track (38445)*
+
+![PMT depot, Scotia Road, Burslem (February 1964, Burslem) — Staffordshire Past Track (35484)](../public/images/pasttrack_1964_pmt_depot_scotia_road_burslem_35484.jpg)
+*PMT depot, Scotia Road, Burslem (February 1964, Burslem) — Staffordshire Past Track (35484)*
+
+![Potteries Motor Traction Company (PMT) depot, Clough Street, Hanley (September 1963, Hanley) — Staffordshire Past Track (32692)](../public/images/pasttrack_1963_potteries_motor_traction_company_pmt_d_32692.jpg)
+*Potteries Motor Traction Company (PMT) depot, Clough Street, Hanley (September 1963, Hanley) — Staffordshire Past Track (32692)*
+
+![Pottery Workers' Society offices, Hillcrest Street, Hanley (September 1963, Hanley) — Staffordshire Past Track (38499)](../public/images/pasttrack_1963_pottery_workers_society_offices_hillcr_38499.jpg)
+*Pottery Workers' Society offices, Hillcrest Street, Hanley (September 1963, Hanley) — Staffordshire Past Track (38499)*
+
+![Royal Doulton Brass Band, Trentham Gardens (c. 1970–1979, Longton) — Staffordshire Past Track (13586)](../public/images/pasttrack_1970_royal_doulton_brass_band_trentham_gard_13586.jpg)
+*Royal Doulton Brass Band, Trentham Gardens (c. 1970–1979, Longton) — Staffordshire Past Track (13586)*
+
+![Steam engines, Mill Meece Pumping Station (c. 1985–1995, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (48005)](../public/images/pasttrack_1985_steam_engines_mill_meece_pumping_stati_48005.jpg)
+*Steam engines, Mill Meece Pumping Station (c. 1985–1995, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (48005)*
+
+![Street gas light cleaner, Unwin Street, Bradeley, Stoke-on-Trent (1964, Norton-in-the-Moors / Bradeley / Ball Green) — Staffordshire Past Track (32605)](../public/images/pasttrack_1964_street_gas_light_cleaner_unwin_street_32605.jpg)
+*Street gas light cleaner, Unwin Street, Bradeley, Stoke-on-Trent (1964, Norton-in-the-Moors / Bradeley / Ball Green) — Staffordshire Past Track (32605)*
+
+![Train at Wall Grange, near Cheddleton (1964, Milton) — Staffordshire Past Track (31644)](../public/images/pasttrack_1964_train_at_wall_grange_near_cheddleton_31644.jpg)
+*Train at Wall Grange, near Cheddleton (1964, Milton) — Staffordshire Past Track (31644)*
+
+![Unidentified bottle oven, Sampson Street, Hanley (October 1963, Hanley) — Staffordshire Past Track (38721)](../public/images/pasttrack_1963_unidentified_bottle_oven_sampson_stree_38721.jpg)
+*Unidentified bottle oven, Sampson Street, Hanley (October 1963, Hanley) — Staffordshire Past Track (38721)*
+
+![Weir pump, Mill Meece Pumping Station (c. 1992, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (17820)](../public/images/pasttrack_1992_weir_pump_mill_meece_pumping_station_17820.jpg)
+*Weir pump, Mill Meece Pumping Station (c. 1992, Mill Meece / Cresswell (Staffs Potteries Waterworks)) — Staffordshire Past Track (17820)*
+
+![Shelton Bar Blast Furnace — 1980 Demolition (1980, Shelton) — ThePotteries.org](../public/images/thepotteries_1980_shelton_old_pics_demolish_blast.jpg)
+*Shelton Bar Blast Furnace — 1980 Demolition (1980, Shelton) — ThePotteries.org*
+
+![Shelton Bar Blast Furnace — Tapping the Blast Furnace (1980, Shelton) — ThePotteries.org](../public/images/thepotteries_1980_shelton_tapping.jpg)
+*Shelton Bar Blast Furnace — Tapping the Blast Furnace (1980, Shelton) — ThePotteries.org*
+
+![Aerial photograph of housing scheme, Trent Vale (1935, Longton) — Staffordshire Past Track (6598)](../public/images/pasttrack_1935_aerial_photograph_of_housing_scheme_tr_6598.jpg)
+*Aerial photograph of housing scheme, Trent Vale (1935, Longton) — Staffordshire Past Track (6598)*
+
+![Albion House, Hanley: steel engraving (vignetted) (1843, Hanley) — Staffordshire Past Track (9523)](../public/images/pasttrack_1843_albion_house_hanley_steel_engraving_vi_9523.jpg)
+*Albion House, Hanley: steel engraving (vignetted) (1843, Hanley) — Staffordshire Past Track (9523)*
+
+![Asylum railway, Cheddleton (1954, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (16080)](../public/images/pasttrack_1954_asylum_railway_cheddleton_16080.jpg)
+*Asylum railway, Cheddleton (1954, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (16080)*
+
+![Book Illustration: "View of The Potteries" (William Blake Collection) (c. 1900–1940, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (10667)](../public/images/pasttrack_1900_book_illustration_entitled_view_of_the_10667.jpg)
+*Book Illustration: "View of The Potteries" (William Blake Collection) (c. 1900–1940, Stoke-on-Trent (The Potteries)) — Staffordshire Past Track (10667)*
+
+![Brittains Paper Mill directors, Trentham Gardens (31 August 1949, Hanley) — Staffordshire Past Track (49580)](../public/images/pasttrack_1949_brittains_paper_mill_directors_trentha_49580.jpg)
+*Brittains Paper Mill directors, Trentham Gardens (31 August 1949, Hanley) — Staffordshire Past Track (49580)*
+
+![Brittains Paper Mill staff outing, Trentham Gardens (31 August 1949, Hanley) — Staffordshire Past Track (49581)](../public/images/pasttrack_1949_brittains_paper_mill_staff_outing_tren_49581.jpg)
+*Brittains Paper Mill staff outing, Trentham Gardens (31 August 1949, Hanley) — Staffordshire Past Track (49581)*
+
+![Cauldon Road, Shelton (1928, Hanley) — Staffordshire Past Track (7041)](../public/images/pasttrack_1928_cauldon_road_shelton_7041.jpg)
+*Cauldon Road, Shelton (1928, Hanley) — Staffordshire Past Track (7041)*
+
+![Flooded fields at Wall Grange, Cheddleton (11 July 1927, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49964)](../public/images/pasttrack_1927_flooded_fields_at_wall_grange_cheddlet_49964.jpg)
+*Flooded fields at Wall Grange, Cheddleton (11 July 1927, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49964)*
+
+![Gibson's Boys, Stoke-on-Trent (1937, Longton) — Staffordshire Past Track (31547)](../public/images/pasttrack_1937_gibsons_boys_stoke_on_trent_31547.jpg)
+*Gibson's Boys, Stoke-on-Trent (1937, Longton) — Staffordshire Past Track (31547)*
+
+![Glebe Street and Station Road, Stoke-on-Trent (c. 1928, Stoke-upon-Trent) — Staffordshire Past Track (6656)](../public/images/pasttrack_1928_glebe_street_and_station_road_stoke_on_6656.jpg)
+*Glebe Street and Station Road, Stoke-on-Trent (c. 1928, Stoke-upon-Trent) — Staffordshire Past Track (6656)*
+
+![Large house at Havelock Place, Snow Hill, Hanley (c. 1908–1910, Hanley) — Staffordshire Past Track (10678)](../public/images/pasttrack_1908_large_house_at_havelock_place_snow_hil_10678.jpg)
+*Large house at Havelock Place, Snow Hill, Hanley (c. 1908–1910, Hanley) — Staffordshire Past Track (10678)*
+
+![Miners' Welfare Home Staff, Rudyard (c. 1925–1935, Rudyard (Caldon Feeder)) — Staffordshire Past Track (26768)](../public/images/pasttrack_1925_miners_welfare_home_staff_rudyard_26768.jpg)
+*Miners' Welfare Home Staff, Rudyard (c. 1925–1935, Rudyard (Caldon Feeder)) — Staffordshire Past Track (26768)*
+
+![St. John's Ambulance Brigade, Brittain's, Cheddleton (1928, Hanley) — Staffordshire Past Track (49491)](../public/images/pasttrack_1928_st_johns_ambulance_brigade_brittains_c_49491.jpg)
+*St. John's Ambulance Brigade, Brittain's, Cheddleton (1928, Hanley) — Staffordshire Past Track (49491)*
+
+![Workers at Wall Grange Brickworks, near Cheddleton (c. 1895–1905, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49951)](../public/images/pasttrack_1895_workers_at_wall_grange_brickworks_near_49951.jpg)
+*Workers at Wall Grange Brickworks, near Cheddleton (c. 1895–1905, Wall Grange / Cheddleton (Caldon Valley)) — Staffordshire Past Track (49951)*
+
+![Aerial View of Spode China Works, Stoke-on-Trent (1927, Stoke-on-Trent (The Potteries)) — ThePotteries.org](../public/images/thepotteries_1927_heritage_works_spode.jpg)
+*Aerial View of Spode China Works, Stoke-on-Trent (1927, Stoke-on-Trent (The Potteries)) — ThePotteries.org*
+
+![Adkins Street, Cobridge, Stoke-on-Trent (1907) (1907, Cobridge) — ThePotteries.org](../public/images/thepotteries_1907_streets_burslem_adkins_street_1907.jpg)
+*Adkins Street, Cobridge, Stoke-on-Trent (1907) (1907, Cobridge) — ThePotteries.org*
+
+![Potteries Bottle Kiln (Historic Photograph 1) (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org](../public/images/thepotteries_1900_photos_set_kiln.jpg)
+*Potteries Bottle Kiln (Historic Photograph 1) (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org*
+
+![Potteries Bottle Kilns (Historic Photograph 2) (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org](../public/images/thepotteries_1900_photos_set_kilns2.jpg)
+*Potteries Bottle Kilns (Historic Photograph 2) (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org*
+
+![Potteries Bottle Kilns (Historic Photograph 3) (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org](../public/images/thepotteries_1900_photos_set_kilns3.jpg)
+*Potteries Bottle Kilns (Historic Photograph 3) (c. 1900–1950, Stoke-on-Trent (The Potteries)) — ThePotteries.org*
+
+![1924 Ordnance Survey Map of Christ Church, Fenton (1924, Fenton) — ThePotteries.org](../public/images/thepotteries_1924_maps_fenton_christchurch_1924.jpg)
+*1924 Ordnance Survey Map of Christ Church, Fenton (1924, Fenton) — ThePotteries.org*
+
+![Collecting Coal Spillings at Longton Wharf (1910, Longton) — ThePotteries.org](../public/images/thepotteries_1910_photos_set_longton_bridgwood.jpg)
+*Collecting Coal Spillings at Longton Wharf (1910, Longton) — ThePotteries.org*
+
+![Hampton Street, Hanley (1907) (1907, Hanley) — ThePotteries.org](../public/images/thepotteries_1907_streets_hanley_hampton_st_1907_hampton.jpg)
+*Hampton Street, Hanley (1907) (1907, Hanley) — ThePotteries.org*
+
+![1952 Map of Hampton Street, Hanley (1952, Hanley) — ThePotteries.org](../public/images/thepotteries_1952_streets_hanley_hampton_st_1952_map.jpg)
+*1952 Map of Hampton Street, Hanley (1952, Hanley) — ThePotteries.org*
+
+![Hampton Street, Hanley (Johnson Collection) (c. 1900–1955, Hanley) — ThePotteries.org](../public/images/thepotteries_1900_photos_johnson_hampton_st1.jpg)
+*Hampton Street, Hanley (Johnson Collection) (c. 1900–1955, Hanley) — ThePotteries.org*
+
+![John Leake Premises, Hampton Street, Hanley (c. 1900–1955, Hanley) — ThePotteries.org](../public/images/thepotteries_1900_streets_hanley_hampton_st_john_leake_hampton.jpg)
+*John Leake Premises, Hampton Street, Hanley (c. 1900–1955, Hanley) — ThePotteries.org*
+
+![Crown Bank, Hanley (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_x_crown_bank.jpg)
+*Crown Bank, Hanley (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![Parliament Row, Hanley (Edwardian Postcard, View 1) (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_parliament_row.jpg)
+*Parliament Row, Hanley (Edwardian Postcard, View 1) (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![Parliament Row, Hanley (Edwardian Postcard, View 2) (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_x_parliament_row.jpg)
+*Parliament Row, Hanley (Edwardian Postcard, View 2) (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![Piccadilly, Hanley (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_x_piccadilly_up.jpg)
+*Piccadilly, Hanley (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![Piccadilly from Fountain Square, Hanley (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org](../public/images/thepotteries_1905_postcards_hanley_piccadilly_fq.jpg)
+*Piccadilly from Fountain Square, Hanley (Edwardian Postcard) (c. 1905–1915, Hanley) — ThePotteries.org*
+
+![1832 Map of Howard Place, Snow Hill, and Shelton (1832, Shelton) — ThePotteries.org](../public/images/thepotteries_1832_location_districts_stoke_road_shelton_1832.jpg)
+*1832 Map of Howard Place, Snow Hill, and Shelton (1832, Shelton) — ThePotteries.org*
+
+![Huntbach Street, Hanley (1907) (1907, Hanley) — ThePotteries.org](../public/images/thepotteries_1907_streets_hanley_huntbach_st_1907_1.jpg)
+*Huntbach Street, Hanley (1907) (1907, Hanley) — ThePotteries.org*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 
