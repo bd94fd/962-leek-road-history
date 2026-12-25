@@ -3871,6 +3871,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   for (const err of validateStoryCoverPhotographicMedium({
     stories: storiesList,
     manifestByFile: manifestByFileForCoverage,
+    landingHeroFile,
   })) {
     addError(err);
   }

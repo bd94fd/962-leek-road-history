@@ -23,7 +23,7 @@ import {
   findComparisonIdsForLandmark,
   getComparisonPairLabel,
 } from '../../data/comparisonPairsIndex';
-import { ENRICHED_LOCAL_STORIES, type EnrichedLocalStory } from '../../data/localStories';
+import { LOCAL_STORY_SUMMARIES, type LocalStorySummary } from '../../data/localStoriesIndex';
 import { GUIDED_TOURS, type MapLandmark } from '../../data/mapData';
 import { MAP_PLATE_ITEMS } from '../../data/mapPlatesIndex';
 import type { GalleryItem } from '../../data/types';
@@ -36,18 +36,23 @@ import {
 } from '../../utils/walkingDistance';
 import { ResponsivePicture } from '../ResponsivePicture';
 
+type MobilePinCardStory = Pick<
+  LocalStorySummary,
+  'id' | 'title' | 'hook' | 'era' | 'landmarkId' | 'adventureId' | 'walk'
+>;
+
 interface MobileMapPinCardProps {
   landmark: MapLandmark;
   walk: WalkingDistanceInfo;
   hasUserLocation: boolean;
   userLocation?: { lat: number; lon: number } | null;
-  story: EnrichedLocalStory | undefined;
-  stories?: readonly EnrichedLocalStory[];
-  activeTrailStories: readonly EnrichedLocalStory[];
+  story: MobilePinCardStory | undefined;
+  stories?: readonly MobilePinCardStory[];
+  activeTrailStories: readonly MobilePinCardStory[];
   galleryItem: GalleryItem | null;
   secondaryGalleryItems?: GalleryItem[];
   onClose: () => void;
-  onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
+  onOpenStory?: (storyId: string, queueStoryIds?: readonly string[]) => void;
   onJumpToCompare?: (pairId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
 }
@@ -178,7 +183,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
     [activeStory, landmark.id]
   );
 
-  const storyQueue = activeTrailStories.length > 0 ? activeTrailStories : ENRICHED_LOCAL_STORIES;
+  const storyQueue = activeTrailStories.length > 0 ? activeTrailStories : LOCAL_STORY_SUMMARIES;
   const storyQueueIds = useMemo(() => storyQueue.map((item) => item.id), [storyQueue]);
 
   const canListen = Boolean(
@@ -201,7 +206,25 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
   const handleListenClick = () => {
     if (!audioActions) return;
     if (activeStory) {
-      audioActions.togglePlayPause(activeStory, storyQueueIds);
+      if (isThisMatched && isThisActive) {
+        audioActions.toggleMiniPlayPause();
+        return;
+      }
+      if ('paragraphs' in activeStory) {
+        audioActions.togglePlayPause(
+          activeStory as import('../../data/localStories').EnrichedLocalStory,
+          storyQueueIds
+        );
+        return;
+      }
+      void import('../../data/localStories').then(({ ENRICHED_LOCAL_STORIES }) => {
+        const fullStory = ENRICHED_LOCAL_STORIES.find((item) => item.id === activeStory.id);
+        if (fullStory) {
+          audioActions.togglePlayPause(fullStory, storyQueueIds);
+        } else {
+          void audioActions.playStoryById(activeStory.id, storyQueueIds);
+        }
+      });
       return;
     }
     if (guidedStopAudio) {
@@ -380,7 +403,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
         {activeStory && onOpenStory ? (
           <button
             type="button"
-            onClick={() => onOpenStory(activeStory, storyQueue)}
+            onClick={() => onOpenStory(activeStory.id, storyQueueIds)}
             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold shadow-card transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />

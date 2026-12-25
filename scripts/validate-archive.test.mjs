@@ -665,4 +665,230 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     );
     expect(matches).toContain(45);
   });
+
+  it('validateStoryCoverPhotographicMedium rejects paintings, maps, posters, and diagrams while allowing photographic print phrases and aerial photos', () => {
+    const manifestByFile = new Map([
+      [
+        'watercolour.jpg',
+        {
+          file: 'watercolour.jpg',
+          caption: '1880s watercolour painting of Bucknall church',
+          alt: 'Watercolour of Bucknall',
+          category: 'Historic Photographs',
+        },
+      ],
+      [
+        'os_map.jpg',
+        {
+          file: 'os_map.jpg',
+          caption: '1890 Ordnance Survey map of Hanley',
+          alt: 'OS map',
+          category: 'Maps & Aerials',
+        },
+      ],
+      [
+        'poster.jpg',
+        {
+          file: 'poster.jpg',
+          caption: '1932 railway poster advertising the Potteries',
+          alt: 'Poster',
+          category: 'Transport',
+        },
+      ],
+      [
+        'diagram.jpg',
+        {
+          file: 'diagram.jpg',
+          caption: '1920 colliery shaft diagram and floor plan',
+          alt: 'Diagram',
+          category: 'Industry',
+        },
+      ],
+      [
+        'gelatin_print.jpg',
+        {
+          file: 'gelatin_print.jpg',
+          caption: '1934 gelatin silver print of Hanley Town Hall',
+          alt: 'Gelatin silver print',
+          category: 'Historic Photographs',
+        },
+      ],
+      [
+        'damaged_print.jpg',
+        {
+          file: 'damaged_print.jpg',
+          caption: '1952 view produced from a damaged print of Leek Road',
+          alt: 'Historic street view',
+          category: 'Historic Photographs',
+        },
+      ],
+      [
+        'film_still.jpg',
+        {
+          file: 'film_still.jpg',
+          caption: '1948 film poster still showing canal boats',
+          alt: 'Film still',
+          category: 'Canals',
+        },
+      ],
+      [
+        'aerial_photo.jpg',
+        {
+          file: 'aerial_photo.jpg',
+          caption: '1927 aerial photograph of Bucknall and the Caldon Canal',
+          alt: '1927 aerial photograph',
+          category: 'Maps & Aerials',
+        },
+      ],
+    ]);
+
+    const errs = validateStoryCoverPhotographicMedium({
+      stories: [
+        { id: 'bad-watercolour', heroImageFile: 'watercolour.jpg' },
+        { id: 'bad-map', heroImageFile: 'os_map.jpg' },
+        { id: 'bad-poster', heroImageFile: 'poster.jpg' },
+        { id: 'bad-diagram', heroImageFile: 'diagram.jpg' },
+        { id: 'ok-gelatin', heroImageFile: 'gelatin_print.jpg' },
+        { id: 'ok-damaged', heroImageFile: 'damaged_print.jpg' },
+        { id: 'ok-film-still', heroImageFile: 'film_still.jpg' },
+        { id: 'ok-aerial', heroImageFile: 'aerial_photo.jpg' },
+      ],
+      manifestByFile,
+    });
+    expect(errs).toHaveLength(4);
+    expect(errs.some((e) => e.includes('bad-watercolour'))).toBe(true);
+    expect(errs.some((e) => e.includes('bad-map'))).toBe(true);
+    expect(errs.some((e) => e.includes('bad-poster'))).toBe(true);
+    expect(errs.some((e) => e.includes('bad-diagram'))).toBe(true);
+  });
+
+  it('validateStoryCoverPhotographicMedium also validates landingHeroFile', () => {
+    const manifestByFile = new Map([
+      [
+        'hero_painting.jpg',
+        {
+          file: 'hero_painting.jpg',
+          caption: '1850 oil painting of the Trent valley',
+          alt: 'Oil painting',
+          category: 'Historic Photographs',
+        },
+      ],
+      [
+        'story_photo.jpg',
+        {
+          file: 'story_photo.jpg',
+          caption: '1961 photograph of Bucknall bridge',
+          alt: '1961 photograph',
+          category: 'Historic Photographs',
+        },
+      ],
+    ]);
+    const errs = validateStoryCoverPhotographicMedium({
+      landingHeroFile: 'hero_painting.jpg',
+      stories: [{ id: 'ok-story', heroImageFile: 'story_photo.jpg' }],
+      manifestByFile,
+    });
+    expect(errs).toHaveLength(1);
+    expect(errs[0]).toContain('landingHeroMedia.json');
+    expect(errs[0]).toContain('hero_painting.jpg');
+  });
+
+  it('validateStoryLandmarkHistoricPhotoPairing rejects modern ranges, modern photos of old subjects, and non-photographic pre-2000 maps/engravings while accepting c.1950s and parenthetical scan years', () => {
+    const manifestByFile = new Map([
+      ['modern_span.jpg', { file: 'modern_span.jpg', date: '1998-2005', caption: 'Modern view' }],
+      [
+        'modern_of_old.jpg',
+        { file: 'modern_of_old.jpg', date: '2024 photo of 1880 bridge', caption: 'Bridge' },
+      ],
+      [
+        'old_map.jpg',
+        { file: 'old_map.jpg', date: '1888', caption: '1888 Ordnance Survey map of Bucknall' },
+      ],
+      [
+        'historic_photo.jpg',
+        {
+          file: 'historic_photo.jpg',
+          date: 'c.1950s (digitised 2022)',
+          caption: '1950s gelatin silver print of Bucknall',
+        },
+      ],
+    ]);
+
+    const errs = validateStoryLandmarkHistoricPhotoPairing({
+      stories: [
+        { id: 'span-story', landmarkId: 'lm-span' },
+        { id: 'modern-old-story', landmarkId: 'lm-modern-old' },
+        { id: 'map-only-story', landmarkId: 'lm-map' },
+        { id: 'valid-story', landmarkId: 'lm-valid' },
+      ],
+      landmarks: [
+        { id: 'lm-span', imageFile: 'modern_span.jpg' },
+        { id: 'lm-modern-old', imageFile: 'modern_of_old.jpg' },
+        { id: 'lm-map', imageFile: 'old_map.jpg' },
+        {
+          id: 'lm-valid',
+          imageFile: 'modern_span.jpg',
+          secondaryImageFiles: ['historic_photo.jpg'],
+        },
+      ],
+      manifestByFile,
+    });
+    expect(errs).toHaveLength(3);
+    expect(errs.some((e) => e.includes('span-story'))).toBe(true);
+    expect(errs.some((e) => e.includes('modern-old-story'))).toBe(true);
+    expect(errs.some((e) => e.includes('map-only-story'))).toBe(true);
+    expect(errs.some((e) => e.includes('valid-story'))).toBe(false);
+  });
+
+  it('validateStoryNarrativePolish rejects boilerplate whyItMatters and cross-story duplicate whyItMatters/whatItShows', () => {
+    const manifestByFile = new Map([
+      ['c1.jpg', { file: 'c1.jpg' }],
+      ['c2.jpg', { file: 'c2.jpg' }],
+      ['i1.jpg', { file: 'i1.jpg' }],
+      ['i2.jpg', { file: 'i2.jpg' }],
+      ['i3.jpg', { file: 'i3.jpg' }],
+    ]);
+    const errs = validateStoryNarrativePolish({
+      stories: [
+        { id: 'story-1', heroImageFile: 'c1.jpg', paragraphs: ['P0', 'P1'] },
+        { id: 'story-2', heroImageFile: 'c2.jpg', paragraphs: ['P0', 'P1'] },
+      ],
+      manifestByFile,
+      comparisonPairIds: new Set(),
+      storyInlinePhotos: {
+        'story-1': [
+          {
+            file: 'i1.jpg',
+            paragraphIndex: 0,
+            whatItShows: 'Shared inline caption.',
+            whyItMatters: 'Shared cross-story reason.',
+          },
+          {
+            file: 'i2.jpg',
+            paragraphIndex: 1,
+            whatItShows: 'Unique caption two.',
+            whyItMatters:
+              'Adds a verified 7 June 2009 visual record directly connected to the story.',
+          },
+        ],
+        'story-2': [
+          {
+            file: 'i3.jpg',
+            paragraphIndex: 0,
+            whatItShows: '  shared  inline caption. ',
+            whyItMatters: '  shared  cross-story reason. ',
+          },
+        ],
+      },
+    });
+    expect(errs.some((e) => e.includes('boilerplate whyItMatters') && e.includes('i2.jpg'))).toBe(
+      true
+    );
+    expect(
+      errs.some((e) => e.includes('duplicate whyItMatters on "i3.jpg"') && e.includes('story-1'))
+    ).toBe(true);
+    expect(
+      errs.some((e) => e.includes('duplicate whatItShows on "i3.jpg"') && e.includes('story-1'))
+    ).toBe(true);
+  });
 });

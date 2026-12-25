@@ -4,7 +4,7 @@ import type {
   AudioTourActionsContextValue,
   AudioTourPlaybackContextValue,
 } from '../../contexts/audioTourTypes';
-import { getStoriesForAdventure } from '../../data/localStories';
+import { getStorySummariesForAdventure } from '../../data/localStoriesIndex';
 import type { MapLandmark } from '../../data/mapData';
 import { useDeviceCompass } from '../../hooks/useDeviceCompass';
 import { wgs84ToOsgb36GridRef } from '../../utils/osgb';
@@ -314,8 +314,10 @@ export function useHistoricMapGps({
           !autoPlayedStopIdsRef.current.has(target.playbackKey)
         ) {
           autoPlayedStopIdsRef.current.add(target.playbackKey);
-          const trailQueue = getStoriesForAdventure(target.story.adventureId).map((s) => s.id);
-          audioTour.playStory(target.story, trailQueue);
+          const trailQueue = getStorySummariesForAdventure(target.story.adventureId).map(
+            (s) => s.id
+          );
+          void audioTour.playStoryById(target.story.id, trailQueue);
           setLiveStatus(
             `Hands-Free Audio started for ${nearestStop.stop.shortTitle} (${nearestStop.walk.meters} m away).`
           );

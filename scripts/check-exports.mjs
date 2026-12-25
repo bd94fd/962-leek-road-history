@@ -103,6 +103,10 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   'src/utils/spatialExport.ts:serializeWalkthroughToGeoJson',
   'src/utils/spatialExport.ts:serializeWalkthroughToGpx',
   'src/utils/spatialExport.ts:serializeWalkthroughToKml',
+  // Retained public lookup helpers covered by existing test suites after migrating HistoricMapTab to localStoriesIndex.ts
+  'src/data/localStories.ts:getStoriesForAdventure',
+  'src/data/localStories.ts:getStoriesForLandmark',
+  'src/data/localStories.ts:getStoryForLandmark',
 ]);
 
 function toPosixRel(absPath) {

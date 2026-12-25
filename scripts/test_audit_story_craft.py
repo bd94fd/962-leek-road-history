@@ -203,6 +203,79 @@ class AuditStoryCraftTests(unittest.TestCase):
             failures,
         )
 
+    def test_evaluate_craft_gates_rejects_boilerplate_why_it_matters_and_duplicate_what_it_shows(
+        self,
+    ) -> None:
+        readability = {
+            "fkGrade": 7.5,
+            "avgSentenceWords": 14.0,
+            "maxSentenceWords": 20,
+        }
+        story = _sample_story(
+            inlinePhotos=[
+                {
+                    "file": "a.jpg",
+                    "paragraphIndex": 0,
+                    "whatItShows": "Caldon Canal towpath in Bucknall.",
+                    "whyItMatters": (
+                        "Adds a verified 7 June 2009 visual record directly connected to the "
+                        "local landmark and history described in this story."
+                    ),
+                },
+                {
+                    "file": "b.jpg",
+                    "paragraphIndex": 1,
+                    "whatItShows": "  caldon  canal towpath in bucknall. ",
+                    "whyItMatters": "Shows the lock brickwork surviving along the eastern reach.",
+                },
+            ]
+        )
+        failures = audit.evaluate_craft_gates(story, readability, [], [])
+        self.assertTrue(
+            any("boilerplate whyItMatters on a.jpg" in f for f in failures),
+            failures,
+        )
+        self.assertTrue(
+            any("duplicate whatItShows on b.jpg" in f for f in failures),
+            failures,
+        )
+
+    def test_cross_story_inline_cue_duplicates_detected(self) -> None:
+        s1 = _sample_story(
+            id="story-one",
+            inlinePhotos=[
+                {
+                    "file": "a.jpg",
+                    "paragraphIndex": 0,
+                    "whatItShows": "Shared caption across two stories.",
+                    "whyItMatters": "Shared significance across two stories.",
+                }
+            ],
+        )
+        s2 = _sample_story(
+            id="story-two",
+            inlinePhotos=[
+                {
+                    "file": "b.jpg",
+                    "paragraphIndex": 0,
+                    "whatItShows": "  shared   caption across two stories. ",
+                    "whyItMatters": "  shared   significance across two stories. ",
+                }
+            ],
+        )
+        dup_map = audit.find_cross_story_inline_cue_duplicates([s1, s2])
+        self.assertNotIn("story-one", dup_map)
+        self.assertIn("story-two", dup_map)
+        failures = dup_map["story-two"]
+        self.assertTrue(
+            any("cross-story duplicate whatItShows on b.jpg" in f and "story-one" in f for f in failures),
+            failures,
+        )
+        self.assertTrue(
+            any("cross-story duplicate whyItMatters on b.jpg" in f and "story-one" in f for f in failures),
+            failures,
+        )
+
     def test_check_audio_alignment_enforces_reverse_recall_and_phantom_years(self) -> None:
         story = _sample_story(
             id="alignment-demo",

@@ -814,7 +814,7 @@ describe('vite.config.ts filtered public copy', () => {
       path.join(assetsDir, 'leakedSources-444.js'),
       'export const s="Charges 1607 4040 0001 / 1514 1196 0001 / SF419010";'
     );
-    // HistoricMapTab with landmarkIndex- exclusion passing, plus oversized payload exceeding 545 KiB gzipped
+    // HistoricMapTab with landmarkIndex- exclusion passing, plus oversized payload exceeding 450 KiB gzipped
     fs.writeFileSync(
       path.join(assetsDir, 'HistoricMapTab-abc123.js'),
       'import{x}from"./landmarkIndex-555.js";import{y}from"./hugeMap-666.js";console.log(x,y);'
@@ -823,8 +823,8 @@ describe('vite.config.ts filtered public copy', () => {
       path.join(assetsDir, 'landmarkIndex-555.js'),
       'export const x="property_940_leek_road_floorplan.jpg";'
     );
-    // Incompressible pseudo-random payload > 545 KiB gzipped
-    const bigBuf = Buffer.alloc(700 * 1024);
+    // Incompressible pseudo-random payload > 450 KiB gzipped
+    const bigBuf = Buffer.alloc(600 * 1024);
     let seed = 123456789;
     for (let i = 0; i < bigBuf.length; i += 1) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -853,7 +853,7 @@ describe('vite.config.ts filtered public copy', () => {
     ).toBe(true);
     expect(
       result.errors.some(
-        (e) => e.includes('HistoricMapTab') && e.includes('exceeds the 545 KiB budget')
+        (e) => e.includes('HistoricMapTab') && e.includes('exceeds the 450 KiB budget')
       )
     ).toBe(true);
     // landmarkIndex- is excluded from secondary-only landmark plates check
@@ -993,5 +993,65 @@ describe('vite.config.ts filtered public copy', () => {
         result.errors.some((e) => e.includes('Public isolation guard (dist/index.html)'))
       ).toBe(true);
     }
+  });
+
+  it('flags HistoricMapTab static imports of localStories- and storyNarrativePolish- chunks', () => {
+    const { distDir, assetsDir, variantsPath } = createFixtureDist();
+    fs.writeFileSync(
+      path.join(assetsDir, 'HistoricMapTab-abc123.js'),
+      'import{a}from"./localStories-111.js";import{b}from"./storyNarrativePolish-222.js";console.log(a,b);'
+    );
+    fs.writeFileSync(path.join(assetsDir, 'localStories-111.js'), 'export const a=1;');
+    fs.writeFileSync(path.join(assetsDir, 'storyNarrativePolish-222.js'), 'export const b=2;');
+
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requireStaticChunkGuards: false,
+    });
+
+    expect(
+      result.errors.some((e) => e.includes('HistoricMapTab') && e.includes('localStories-111.js'))
+    ).toBe(true);
+    expect(
+      result.errors.some(
+        (e) => e.includes('HistoricMapTab') && e.includes('storyNarrativePolish-222.js')
+      )
+    ).toBe(true);
+  });
+
+  it('emits non-fatal warnings under 10% headroom and reports Cloudflare Pages runway and directory/chunk breakdowns', () => {
+    const { distDir, assetsDir, variantsPath } = createFixtureDist();
+    fs.writeFileSync(
+      path.join(assetsDir, 'HistoricMapTab-abc123.js'),
+      'export const mapReady = true;'
+    );
+
+    const baseline = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requireStaticChunkGuards: false,
+    });
+    expect(baseline.errors).toEqual([]);
+    expect(baseline.warnings).toEqual([]);
+    expect(baseline.cloudflarePagesRemainingFiles).toBe(20_000 - baseline.totalDistFiles);
+    expect(baseline.topDistDirectories.length).toBeGreaterThan(0);
+    expect(baseline.closureBudgets.some((c) => c.label === 'HistoricMapTab')).toBe(true);
+
+    const tightFilesBudget = baseline.totalDistFiles;
+    const tightJsBudget = Math.floor(baseline.initialJsGzipBytes / 0.95);
+    const warned = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requireStaticChunkGuards: false,
+      maxDistFileCount: tightFilesBudget,
+      maxInitialJsGzipBytes: tightJsBudget,
+    });
+    expect(warned.errors).toEqual([]);
+    expect(warned.warnings.some((w) => w.includes('Low dist/ file count headroom'))).toBe(true);
+    expect(warned.warnings.some((w) => w.includes('Low initial JS gzip headroom'))).toBe(true);
   });
 });

@@ -14,13 +14,13 @@ import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
+import type { EnrichedLocalStory } from '../data/localStories';
 import {
-  ENRICHED_LOCAL_STORIES,
-  type EnrichedLocalStory,
-  getAdventureById,
-  getStoriesForAdventure,
+  getAdventureSummaryById,
+  getStorySummariesForAdventure,
+  getStorySummaryById,
   type WalkingAdventureId,
-} from '../data/localStories';
+} from '../data/localStoriesIndex';
 import {
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
@@ -36,7 +36,7 @@ import {
 } from '../data/mapData';
 import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE } from '../data/mapPlatesIndex';
 import type { CanonicalWmsId, HistoricOverlayId } from '../data/mapRegistry';
-import { getStoryMapSpotlightContext } from '../data/storyNarrativePolish';
+import { getStoryMapSpotlightContext } from '../data/storyMapSpotlightContext';
 import type { GalleryItem } from '../data/types';
 import type { WalkthroughId } from '../data/walkthroughsIndex';
 import { useActionMenu } from '../hooks/useActionMenu';
@@ -304,7 +304,7 @@ function HistoricMapTab({
   const [trailStopIndex, setTrailStopIndex] = useState<number>(() => {
     const initialTrail = activeTrailId ?? initialMapParams?.trail ?? null;
     if (!initialTrail) return 0;
-    const stops = getStoriesForAdventure(initialTrail);
+    const stops = getStorySummariesForAdventure(initialTrail);
     if (focusedStoryId) {
       const storyIdx = stops.findIndex((s) => s.id === focusedStoryId);
       if (storyIdx >= 0) return storyIdx;
@@ -342,7 +342,7 @@ function HistoricMapTab({
     if (initialTourLandmark?.id) return initialTourLandmark.id;
     const initialTrail = activeTrailId ?? initialMapParams?.trail ?? null;
     if (initialTrail) {
-      const stops = getStoriesForAdventure(initialTrail);
+      const stops = getStorySummariesForAdventure(initialTrail);
       if (focusedStoryId) {
         const matched = stops.find((s) => s.id === focusedStoryId);
         if (matched) return matched.landmarkId;
@@ -919,7 +919,7 @@ function HistoricMapTab({
       if (options?.trailStopIndex !== undefined) {
         setTrailStopIndex(options.trailStopIndex);
       } else if (selectedTrailId) {
-        const stops = getStoriesForAdventure(selectedTrailId);
+        const stops = getStorySummariesForAdventure(selectedTrailId);
         setTrailStopIndex((prev) => {
           if (prev >= 0 && prev < stops.length && stops[prev].landmarkId === landmark.id) {
             return prev;
@@ -1186,7 +1186,7 @@ function HistoricMapTab({
       setSelectedTrailId(activeTrailId);
       setTourActive(false);
       setRailMode('landmark');
-      const stops = getStoriesForAdventure(activeTrailId);
+      const stops = getStorySummariesForAdventure(activeTrailId);
       if (stops.length > 0) {
         if (focusedStoryId) {
           const storyIdx = stops.findIndex((s) => s.id === focusedStoryId);
@@ -1239,8 +1239,8 @@ function HistoricMapTab({
       if (trailId) {
         setTourActive(false);
         setRailMode('landmark');
-        const adventure = getAdventureById(trailId);
-        const stops = getStoriesForAdventure(trailId);
+        const adventure = getAdventureSummaryById(trailId);
+        const stops = getStorySummariesForAdventure(trailId);
         const existingIdx = stops.findIndex((s) => s.landmarkId === selectedIdRef.current);
         if (stops.length > 0 && existingIdx === -1) {
           setTrailStopIndex(0);
@@ -1411,8 +1411,11 @@ function HistoricMapTab({
 
   const activeStorySpotlight = useMemo<StoryMapSpotlightBannerData | null>(() => {
     if (!focusedStoryId || !spotlightKey || dismissedSpotlightKey === spotlightKey) return null;
-    const matchedStory = ENRICHED_LOCAL_STORIES.find((s) => s.id === focusedStoryId);
+    const matchedStory = getStorySummaryById(focusedStoryId);
     if (!matchedStory) return null;
+    const matchedLandmark = LANDMARK_BY_ID.get(matchedStory.landmarkId);
+    if (!matchedLandmark) return null;
+    const storyWithLandmark = { ...matchedStory, landmark: matchedLandmark };
     const fallbackOverlayMeta = HISTORIC_OVERLAYS.find((o) => o.id === historicLayerId);
     const activeLayer =
       historicLayerId !== 'osm' && historicLayerId !== 'esri-aerial'
@@ -1421,18 +1424,36 @@ function HistoricMapTab({
     const layer =
       activeLayer ??
       selectHistoricLayerForStory({
-        ...matchedStory,
-        lat: matchedStory.landmark?.lat,
-        lon: matchedStory.landmark?.lon,
+        ...storyWithLandmark,
+        lat: matchedLandmark.lat,
+        lon: matchedLandmark.lon,
       });
-    const context = getStoryMapSpotlightContext(matchedStory, layer);
+    const context = getStoryMapSpotlightContext(storyWithLandmark, layer);
     return {
-      story: matchedStory,
+      story: storyWithLandmark,
       yearLabel: layer.yearLabel,
       eraWhy: context.eraWhy,
       whereToLook: context.whereToLook,
     };
   }, [focusedStoryId, spotlightKey, dismissedSpotlightKey, historicLayerId]);
+
+  const handleOpenStoryById = useCallback(
+    (storyId: string, queueStoryIds?: readonly string[]) => {
+      if (!onOpenStory) return;
+      void import('../data/localStories').then(({ ENRICHED_LOCAL_STORIES }) => {
+        const target = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
+        if (!target) return;
+        const queue =
+          queueStoryIds && queueStoryIds.length > 0
+            ? queueStoryIds
+                .map((id) => ENRICHED_LOCAL_STORIES.find((s) => s.id === id))
+                .filter((s): s is EnrichedLocalStory => Boolean(s))
+            : [];
+        onOpenStory(target, queue.length > 0 ? queue : ENRICHED_LOCAL_STORIES);
+      });
+    },
+    [onOpenStory]
+  );
 
   const offlineBoundsNotice = useMemo(() => {
     if (tileMode !== 'local' && isOnline) return null;
@@ -1624,9 +1645,12 @@ function HistoricMapTab({
 
   const handlePreviousTrailStop = useCallback(() => {
     if (filters.prevTrailStop && filters.activeTrailStopIndex > 0) {
-      handleSelectLandmark(filters.prevTrailStop.landmark, {
-        trailStopIndex: filters.activeTrailStopIndex - 1,
-      });
+      const prevLm = LANDMARK_BY_ID.get(filters.prevTrailStop.landmarkId);
+      if (prevLm) {
+        handleSelectLandmark(prevLm, {
+          trailStopIndex: filters.activeTrailStopIndex - 1,
+        });
+      }
     }
   }, [filters.prevTrailStop, filters.activeTrailStopIndex, handleSelectLandmark]);
   const handleAdvanceTrailStop = useCallback(() => {
@@ -1635,9 +1659,12 @@ function HistoricMapTab({
       filters.activeTrailStopIndex >= 0 &&
       filters.activeTrailStopIndex + 1 < filters.activeTrailStories.length
     ) {
-      handleSelectLandmark(filters.nextTrailStop.landmark, {
-        trailStopIndex: filters.activeTrailStopIndex + 1,
-      });
+      const nextLm = LANDMARK_BY_ID.get(filters.nextTrailStop.landmarkId);
+      if (nextLm) {
+        handleSelectLandmark(nextLm, {
+          trailStopIndex: filters.activeTrailStopIndex + 1,
+        });
+      }
     }
   }, [
     filters.nextTrailStop,
@@ -1905,18 +1932,7 @@ function HistoricMapTab({
                 }
               >
                 <LookAroundYouPanel
-                  onOpenStory={(storyId, storyIds) => {
-                    if (!onOpenStory) return;
-                    void import('../data/localStories').then(({ ENRICHED_LOCAL_STORIES }) => {
-                      const target = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
-                      const queue = storyIds
-                        .map((id) => ENRICHED_LOCAL_STORIES.find((s) => s.id === id))
-                        .filter((s): s is EnrichedLocalStory => Boolean(s));
-                      if (target) {
-                        onOpenStory(target, queue.length > 0 ? queue : ENRICHED_LOCAL_STORIES);
-                      }
-                    });
-                  }}
+                  onOpenStory={handleOpenStoryById}
                   onShowOnMap={(landmarkId) => {
                     const lm = LANDMARK_BY_ID.get(landmarkId);
                     if (lm) {
@@ -2006,7 +2022,8 @@ function HistoricMapTab({
               } satisfies NextArrivalStopInfo;
             }
             const nextStory = filters.activeTrailStories[currentIdx + 1];
-            const nextLm = nextStory.landmark;
+            const nextLm = LANDMARK_BY_ID.get(nextStory.landmarkId);
+            if (!nextLm) return null;
             const bearingDeg = computeBearingDegrees(
               origin.lat,
               origin.lon,
@@ -2045,8 +2062,10 @@ function HistoricMapTab({
                 : filters.activeTrailStories.findIndex((s) => s.landmarkId === arrival.stop.id);
             if (currentIdx >= 0 && currentIdx + 1 < filters.activeTrailStories.length) {
               const nextIdx = currentIdx + 1;
-              const nextLm = filters.activeTrailStories[nextIdx].landmark;
-              handleSelectLandmark(nextLm, { scrollAndFocus: false, trailStopIndex: nextIdx });
+              const nextLm = LANDMARK_BY_ID.get(filters.activeTrailStories[nextIdx].landmarkId);
+              if (nextLm) {
+                handleSelectLandmark(nextLm, { scrollAndFocus: false, trailStopIndex: nextIdx });
+              }
               gps.dismissArrivalBanner(arrival.stop.id);
             }
           }
@@ -2146,7 +2165,7 @@ function HistoricMapTab({
             toggleSpotted={toggleSpotted}
             userLocation={gps.userLocation}
             onSelectImage={onSelectImage}
-            onOpenStory={onOpenStory}
+            onOpenStory={onOpenStory ? handleOpenStoryById : undefined}
             onPrintTrail={onPrintTrail}
             isPreparingPrint={isPreparingPrint}
             focusedItemId={focusedItemId}
@@ -2205,7 +2224,7 @@ function HistoricMapTab({
           galleryItem={filters.selectedGalleryItem}
           secondaryGalleryItems={filters.secondaryGalleryItems}
           onClose={handleCloseMobilePinCard}
-          onOpenStory={onOpenStory}
+          onOpenStory={onOpenStory ? handleOpenStoryById : undefined}
           onJumpToCompare={onJumpToCompare}
           onSelectImage={onSelectImage}
         />

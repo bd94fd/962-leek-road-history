@@ -45,6 +45,13 @@ const LOSSLESS_DOCUMENTS = new Set([
 ]);
 
 export const THUMB_WIDTHS = [480, 800, 1200, 1600];
+export const WIDER_POTTERIES_UNPINNED_THUMB_WIDTHS = [480, 800];
+
+export function getThumbWidthsForEntry(entry) {
+  return entry?.linkageScope === 'wider_potteries_unpinned'
+    ? WIDER_POTTERIES_UNPINNED_THUMB_WIDTHS
+    : THUMB_WIDTHS;
+}
 export const MAX_PHOTO_FULL_LONG_EDGE = 2400;
 export const MAX_MAP_FULL_LONG_EDGE = 2800;
 export const THUMB_QUALITY = 78;
@@ -441,7 +448,7 @@ function buildEncodingConfig(profile, options = {}) {
     webpEffort: WEBP_EFFORT,
     avifQuality: AVIF_QUALITY,
     avifEffort: AVIF_EFFORT,
-    thumbWidths: THUMB_WIDTHS,
+    thumbWidths: options.thumbWidths ?? THUMB_WIDTHS,
     maxFullLongEdge: options.maxFullLongEdge ?? null,
     autoTrimDarkMatte: profile === 'photo' && !options.disableAutoTrim,
     ...(options.explicitCrop ? { explicitCrop: options.explicitCrop } : {}),
@@ -591,6 +598,7 @@ export async function optimizeImages(options = {}) {
         ? entry.focalPosition.trim()
         : undefined;
     const disableAutoTrim = Boolean(entry.disableAutoTrim);
+    const entryThumbWidths = getThumbWidthsForEntry(entry);
     const maxFullLongEdge = isLossless
       ? null
       : entry.category === 'Maps & Aerials'
@@ -617,6 +625,7 @@ export async function optimizeImages(options = {}) {
         disableAutoTrim,
         explicitCrop: fastExplicitCrop,
         maxFullLongEdge,
+        thumbWidths: entryThumbWidths,
       });
       const reused = await tryReuseCachedEntry(
         cachedEntry,
@@ -661,6 +670,7 @@ export async function optimizeImages(options = {}) {
       disableAutoTrim,
       explicitCrop,
       maxFullLongEdge,
+      thumbWidths: entryThumbWidths,
     });
 
     if (!force) {
@@ -760,7 +770,7 @@ export async function optimizeImages(options = {}) {
           })
       : Promise.resolve(null);
 
-    const thumbWidthsForImage = THUMB_WIDTHS.filter((targetWidth) => cappedWidth > targetWidth);
+    const thumbWidthsForImage = entryThumbWidths.filter((targetWidth) => cappedWidth > targetWidth);
     const thumbWebpTasks = thumbWidthsForImage.map((targetWidth) =>
       basePipeline
         .clone()

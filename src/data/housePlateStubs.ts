@@ -89,12 +89,10 @@ const TERRACE_PLATE_STUBS_BY_FILE: Record<string, HousePlateStub> = {
       full: '/images/optimized/osm_corridor_overview.full.2e5ddf2e.webp',
       w480: '/images/optimized/osm_corridor_overview.480w.4a7be81b.webp',
       w800: '/images/optimized/osm_corridor_overview.800w.f4a1f41a.webp',
-      w1200: '/images/optimized/osm_corridor_overview.1200w.a6da3dcf.webp',
       avif: {
         full: '/images/optimized/osm_corridor_overview.full.3ed60455.avif',
         w480: '/images/optimized/osm_corridor_overview.480w.fb8a095d.avif',
         w800: '/images/optimized/osm_corridor_overview.800w.8f50c82c.avif',
-        w1200: '/images/optimized/osm_corridor_overview.1200w.30ae3b6d.avif',
       },
     },
   },

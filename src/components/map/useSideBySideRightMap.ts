@@ -2,12 +2,12 @@ import L from 'leaflet';
 import { type RefObject, useEffect, useRef } from 'react';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
 import {
-  type EnrichedLocalStory,
-  getAdventureById,
-  getStoriesForAdventure,
+  getAdventureSummaryById,
+  getStorySummariesForAdventure,
+  type LocalStorySummary,
   type WalkingAdventure,
   type WalkingAdventureId,
-} from '../../data/localStories';
+} from '../../data/localStoriesIndex';
 import {
   type BgsBoreholeRecord,
   CORRIDOR_CENTER,
@@ -104,7 +104,7 @@ interface UseSideBySideRightMapOptions {
   onSelectTourStop?: (stopIndex: number) => void;
   selectedTrailId: WalkingAdventureId | null;
   activeAdventure?: WalkingAdventure;
-  trailStoryByLandmarkId?: ReadonlyMap<string, { story: EnrichedLocalStory; stopNumber: number }>;
+  trailStoryByLandmarkId?: ReadonlyMap<string, { story: LocalStorySummary; stopNumber: number }>;
   spottedIds?: ReadonlySet<string>;
   userLocation?: { lat: number; lon: number; accuracy?: number; heading?: number | null } | null;
   isOnline: boolean;
@@ -569,7 +569,7 @@ export function useSideBySideRightMap({
     };
 
     const trailAccentColor = selectedTrailId
-      ? (activeAdventure?.accentColor ?? getAdventureById(selectedTrailId)?.accentColor)
+      ? (activeAdventure?.accentColor ?? getAdventureSummaryById(selectedTrailId)?.accentColor)
       : undefined;
     const tourStopsByLandmarkId = new Map<string, number[]>();
     if (tourActive) {
@@ -1157,9 +1157,9 @@ export function useSideBySideRightMap({
         if (lm) activeRoutePoints.push([lm.lat, lm.lon]);
       }
     } else if (selectedTrailId) {
-      const adv = activeAdventure ?? getAdventureById(selectedTrailId);
+      const adv = activeAdventure ?? getAdventureSummaryById(selectedTrailId);
       if (adv) routeColor = adv.accentColor;
-      for (const story of getStoriesForAdventure(selectedTrailId)) {
+      for (const story of getStorySummariesForAdventure(selectedTrailId)) {
         const lm = LANDMARK_BY_ID.get(story.landmarkId);
         if (lm) activeRoutePoints.push([lm.lat, lm.lon]);
       }
