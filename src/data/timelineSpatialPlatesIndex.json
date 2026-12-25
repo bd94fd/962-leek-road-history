@@ -8434,6 +8434,30 @@
     }
   },
   {
+    "file": "pasttrack_1935_aerial_photograph_of_housing_scheme_tr_6598.jpg",
+    "caption": "Aerial photograph of housing scheme, Trent Vale (1935, Longton) — Staffordshire Past Track (6598)",
+    "alt": "Historic map or aerial view (1935) from Staffordshire Past Track (6598) depicting Aerial photograph of housing scheme, Trent Vale in Longton, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 6598 ((5/6598))",
+    "sourceId": "pasttrack_b4a_6598",
+    "date": "1935",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6598",
+    "v": {
+      "480": "d4af7e84",
+      "w": 500,
+      "h": 373,
+      "p": "p",
+      "f": "f200833a",
+      "a": {
+        "480": "c1aadbd7",
+        "f": "1981c2fa"
+      }
+    }
+  },
+  {
     "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
     "caption": "23 August 1942 WWII bomb crater behind Heath House Lane, Bucknall (Past Track 21244)",
     "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
@@ -9248,6 +9272,202 @@
         "480": "100ba314",
         "800": "3f27e51a",
         "f": "6d99bbb6"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1832_location_districts_stoke_road_shelton_1832.jpg",
+    "caption": "1832 Map of Howard Place, Snow Hill, and Shelton (1832, Shelton) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1832) from ThePotteries.org depicting 1832 Map of Howard Place, Snow Hill, and Shelton in Shelton, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org location/districts/stoke_road/shelton_1832.jpg",
+    "sourceId": "thepotteries_b4a_144_location_districts_stoke_road_sh",
+    "date": "1832",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/location/districts/howard_place.htm",
+    "v": {
+      "w": 457,
+      "h": 649,
+      "p": "p",
+      "f": "c45b3f21",
+      "a": {
+        "f": "7b2a8fe7"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1842_maps_1842_hanley.jpg",
+    "caption": "1842 Map of the Townships of Hanley and Shelton (1842, Hanley) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1842) from ThePotteries.org depicting 1842 Map of the Townships of Hanley and Shelton in Hanley, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org maps/1842_hanley.jpg",
+    "sourceId": "thepotteries_b4a_49_maps_1842_hanley",
+    "date": "1842",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/location/hanley/hanley.html",
+    "v": {
+      "480": "3641b0c2",
+      "w": 702,
+      "h": 648,
+      "p": "p",
+      "f": "24f34af4",
+      "a": {
+        "480": "dbc40092",
+        "f": "bf9b1829"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1900_shelton_1900map.jpg",
+    "caption": "1900 Map of Shelton Iron & Steel Works (1900, Shelton) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1900) from ThePotteries.org depicting 1900 Map of Shelton Iron & Steel Works in Shelton, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org shelton/1900map.jpg",
+    "sourceId": "thepotteries_b4a_50_shelton_1900map",
+    "date": "1900",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/shelton/1900map.htm",
+    "v": {
+      "480": "73dc01ed",
+      "w": 512,
+      "h": 372,
+      "p": "p",
+      "f": "1203785e",
+      "a": {
+        "480": "e2d5c200",
+        "f": "51d958e4"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1924_maps_fenton_christchurch_1924.jpg",
+    "caption": "1924 Ordnance Survey Map of Christ Church, Fenton (1924, Fenton) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1924) from ThePotteries.org depicting 1924 Ordnance Survey Map of Christ Church, Fenton in Fenton, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org maps/fenton/christchurch__1924.jpg",
+    "sourceId": "thepotteries_b4a_131_maps_fenton_christchurch_1924",
+    "date": "1924",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/church/fenton/christchurch.htm",
+    "v": {
+      "480": "2891645b",
+      "800": "72cd1c46",
+      "w": 852,
+      "h": 1177,
+      "p": "p",
+      "f": "4c30eb16",
+      "a": {
+        "480": "55121908",
+        "800": "626e946a",
+        "f": "5e8ccd52"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1927_heritage_works_spode.jpg",
+    "caption": "Aerial View of Spode China Works, Stoke-on-Trent (1927, Stoke-on-Trent (The Potteries)) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1927) from ThePotteries.org depicting Aerial View of Spode China Works, Stoke-on-Trent in Stoke-on-Trent (The Potteries), Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org heritage/works/spode.jpg",
+    "sourceId": "thepotteries_b4a_65_heritage_works_weatherby",
+    "date": "1927",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/heritage/the_works.htm",
+    "v": {
+      "480": "62fb2ce2",
+      "w": 506,
+      "h": 353,
+      "p": "p",
+      "f": "62a3f1a2",
+      "a": {
+        "480": "f0b20db7",
+        "f": "8b3919f0"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg",
+    "caption": "1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton (1940, Abbey Hulton) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1940) from ThePotteries.org depicting 1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton in Abbey Hulton, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org listed/Abbey_Hulton/map_1940_Farm_Abbey.jpg",
+    "sourceId": "thepotteries_b4a_51_listed_abbey_hulton_map_1940_far",
+    "date": "1940",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/listed/1a.html",
+    "v": {
+      "480": "96d25639",
+      "800": "64073cfc",
+      "w": 1002,
+      "h": 746,
+      "p": "p",
+      "f": "15655157",
+      "a": {
+        "480": "58b8fac8",
+        "800": "a06d0826",
+        "f": "10d47725"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg",
+    "caption": "1952 Map of Joiners Square and Hampton Street, Hanley (1952, Hanley) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1952) from ThePotteries.org depicting 1952 Map of Joiners Square and Hampton Street, Hanley in Hanley, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org streets/hanley/hampton_st/1952_map_joiner_sq.jpg",
+    "sourceId": "thepotteries_b4a_52_streets_hanley_hampton_st_1952_m",
+    "date": "1952",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/streets/hanley/hampton_street.htm",
+    "v": {
+      "480": "ac9f11db",
+      "800": "a3b9953a",
+      "w": 1002,
+      "h": 1213,
+      "p": "p",
+      "f": "257fb0c7",
+      "a": {
+        "480": "eed6a8c0",
+        "800": "185170d0",
+        "f": "dfdbc385"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_1952_streets_hanley_hampton_st_1952_map.jpg",
+    "caption": "1952 Map of Hampton Street, Hanley (1952, Hanley) — ThePotteries.org",
+    "alt": "Historic map or aerial view (1952) from ThePotteries.org depicting 1952 Map of Hampton Street, Hanley in Hanley, Stoke-on-Trent.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org streets/hanley/hampton_st/1952_map.jpg",
+    "sourceId": "thepotteries_b4a_52_streets_hanley_hampton_st_1952_m",
+    "date": "1952",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/streets/hanley/hampton_street.htm",
+    "v": {
+      "480": "c70cb7ae",
+      "w": 775,
+      "h": 472,
+      "p": "p",
+      "f": "f349de46",
+      "a": {
+        "480": "126fb461",
+        "f": "4527c27d"
       }
     }
   },

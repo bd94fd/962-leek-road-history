@@ -215,7 +215,7 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
   {
     chunkPrefix: 'HistoricMapTab-',
     label: 'HistoricMapTab',
-    maxGzipBytes: 525 * 1024,
+    maxGzipBytes: 545 * 1024,
     forbiddenMarkers: [
       {
         name: 'sources',

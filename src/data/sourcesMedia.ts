@@ -18767,4 +18767,1183 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Europeana 2059516/data_foodanddrink_O117861',
     url: 'https://www.europeana.eu/item/2059516/data_foodanddrink_O117861',
   },
+  pasttrack_b4a_10499: {
+    id: 'pasttrack_b4a_10499',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 10499 ((40/10499))): A Bit Thick for Father Christmas In the Potteries. Photographed by William Blake (c. 1900–1940)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 10499 ((40/10499))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10499',
+  },
+  pasttrack_b4a_50207: {
+    id: 'pasttrack_b4a_50207',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 50207 (P2023.014.0444 (37/50207))): ARP at the Vicarage, Cheddleton (c. 1941–1945)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 50207 (P2023.014.0444 (37/50207))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=50207',
+  },
+  pasttrack_b4a_50205: {
+    id: 'pasttrack_b4a_50205',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 50205 (P2023.014.0441 (37/50205))): Black Lion, Consall (1943)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 50205 (P2023.014.0441 (37/50205))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=50205',
+  },
+  pasttrack_b4a_49730: {
+    id: 'pasttrack_b4a_49730',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49730 (P2023.014.0153 (37/49730))): Boat Inn, Cheddleton (c. 1900–1917)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49730 (P2023.014.0153 (37/49730))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49730',
+  },
+  pasttrack_b4a_40277: {
+    id: 'pasttrack_b4a_40277',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 40277 (p.2019.21.0104 (37/40277))): Boats and visitors, Rudyard Lake (c. 1900–1905)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 40277 (p.2019.21.0104 (37/40277))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=40277',
+  },
+  pasttrack_b4a_47957: {
+    id: 'pasttrack_b4a_47957',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 47957 (Roy Lewis-678 (240/47957))): Boats and visitors, Rudyard Lake (c. 1920–1925)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 47957 (Roy Lewis-678 (240/47957))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=47957',
+  },
+  pasttrack_b4a_21245: {
+    id: 'pasttrack_b4a_21245',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 21245 ((149/21245))): Bomb Damage, Pittshill, Stoke-on-Trent (14 March 1941)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21245 ((149/21245))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21245',
+  },
+  pasttrack_b4a_7034: {
+    id: 'pasttrack_b4a_7034',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 7034 ((5/7034))): Bomb damage, Pitts Hill, Stoke-on-Trent (1941)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7034 ((5/7034))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7034',
+  },
+  pasttrack_b4a_21242: {
+    id: 'pasttrack_b4a_21242',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 21242 ((149/21242))): Bomb damage, Pittshill, Stoke-on-Trent (14 March 1941)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21242 ((149/21242))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21242',
+  },
+  pasttrack_b4a_30456: {
+    id: 'pasttrack_b4a_30456',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 30456 (P2016.003.0093 (37/30456))): Brittain's Paper Mills, Cheddleton (1896)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 30456 (P2016.003.0093 (37/30456))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=30456',
+  },
+  pasttrack_b4a_30498: {
+    id: 'pasttrack_b4a_30498',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 30498 (P2016.003.0135 (37/30498))): Brittain's Paper Mills, Cheddleton (c. 1905–1910)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 30498 (P2016.003.0135 (37/30498))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=30498',
+  },
+  pasttrack_b4a_6570: {
+    id: 'pasttrack_b4a_6570',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 6570 ((5/6570))): Burslem Fire Brigade (c. 1910–1920)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6570 ((5/6570))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6570',
+  },
+  pasttrack_b4a_15202: {
+    id: 'pasttrack_b4a_15202',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15202 ((88/15202))): Dippers at Work (c. 1910)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15202 ((88/15202))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15202',
+  },
+  pasttrack_b4a_15197: {
+    id: 'pasttrack_b4a_15197',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15197 ((88/15197))): Dipping Ware (1920)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15197 ((88/15197))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15197',
+  },
+  pasttrack_b4a_15198: {
+    id: 'pasttrack_b4a_15198',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15198 ((88/15198))): Dipping Ware (c. 1930–1939)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15198 ((88/15198))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15198',
+  },
+  pasttrack_b4a_15199: {
+    id: 'pasttrack_b4a_15199',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15199 ((88/15199))): Dipping Ware (c. 1890–1899)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15199 ((88/15199))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15199',
+  },
+  pasttrack_b4a_15196: {
+    id: 'pasttrack_b4a_15196',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15196 ((88/15196))): Dipping ware in a pottery factory (c. 1950–1959)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15196 ((88/15196))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15196',
+  },
+  pasttrack_b4a_15200: {
+    id: 'pasttrack_b4a_15200',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15200 ((88/15200))): Dipping (1920)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15200 ((88/15200))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15200',
+  },
+  pasttrack_b4a_15201: {
+    id: 'pasttrack_b4a_15201',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15201 ((88/15201))): Dipping (c. 1930–1939)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15201 ((88/15201))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15201',
+  },
+  pasttrack_b4a_17147: {
+    id: 'pasttrack_b4a_17147',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 17147 ((140/17147))): Earthenware Manufacturers discuss the claims of the Journeymen Cratemakers (Enoch Wood Scrapbook) (17 September 1802)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17147 ((140/17147))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17147',
+  },
+  pasttrack_b4a_16578: {
+    id: 'pasttrack_b4a_16578',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 16578 ((123/16578))): Elections - Document from the Enoch Wood scrapbook (November 1832)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16578 ((123/16578))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16578',
+  },
+  pasttrack_b4a_21220: {
+    id: 'pasttrack_b4a_21220',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 21220 ((165/21220))): England Football Cap (8 May 1957)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21220 ((165/21220))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21220',
+  },
+  pasttrack_b4a_11974: {
+    id: 'pasttrack_b4a_11974',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 11974 ((40/11974))): Florence Colliery, Longton (c. 1905–1920)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 11974 ((40/11974))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=11974',
+  },
+  pasttrack_b4a_12016: {
+    id: 'pasttrack_b4a_12016',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 12016 ((40/12016))): Florence Colliery, Longton. Photographed by William Blake (c. 1900–1940)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 12016 ((40/12016))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12016',
+  },
+  pasttrack_b4a_17811: {
+    id: 'pasttrack_b4a_17811',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 17811 (mines-rescue3.tif (55/17811))): Glebe colliery Fenton, Mines Rescue team (c. 1945–1950)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17811 (mines-rescue3.tif (55/17811))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17811',
+  },
+  pasttrack_b4a_7078: {
+    id: 'pasttrack_b4a_7078',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 7078 ((5/7078))): Horse Drawn Tram, Hanley or Burslem (1880)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7078 ((5/7078))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7078',
+  },
+  pasttrack_b4a_32694: {
+    id: 'pasttrack_b4a_32694',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 32694 (SD1480/174-10 (204/32694))): Horse tram in Hope Street, Hanley (c. 1867–1870)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32694 (SD1480/174-10 (204/32694))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32694',
+  },
+  pasttrack_b4a_16470: {
+    id: 'pasttrack_b4a_16470',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 16470 ((121/16470))): Libel! - Handbill from the Enoch Wood Scrapbook (6 June 1831)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16470 ((121/16470))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16470',
+  },
+  pasttrack_b4a_15246: {
+    id: 'pasttrack_b4a_15246',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15246 ((88/15246))): Longton Fire Brigade (c. 1909–1910)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15246 ((88/15246))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15246',
+  },
+  pasttrack_b4a_12703: {
+    id: 'pasttrack_b4a_12703',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 12703 (P2003.1.23 (37/12703))): Miner's Home , Rudyard (1926)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 12703 (P2003.1.23 (37/12703))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12703',
+  },
+  pasttrack_b4a_12701: {
+    id: 'pasttrack_b4a_12701',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 12701 (P2003.1.22 (37/12701))): Miners' Home , Rudyard (1926)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 12701 (P2003.1.22 (37/12701))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12701',
+  },
+  pasttrack_b4a_7028: {
+    id: 'pasttrack_b4a_7028',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 7028 ((5/7028))): Mines Rescue Team, Chatterley Whitfield, Stoke-on-Trent (c. 1900–1901)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7028 ((5/7028))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7028',
+  },
+  pasttrack_b4a_27565: {
+    id: 'pasttrack_b4a_27565',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 27565 ((197/27565))): North Staffordshire Regiment soldiers, Belgium (September 1915)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 27565 ((197/27565))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=27565',
+  },
+  pasttrack_b4a_38419: {
+    id: 'pasttrack_b4a_38419',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38419 (PMT H211 (55/38419))): PMT Bus, Burslem (1959)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38419 (PMT H211 (55/38419))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38419',
+  },
+  pasttrack_b4a_49712: {
+    id: 'pasttrack_b4a_49712',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49712 (P2023.014.0142 (37/49712))): Post Office & Grocers & Bake House, Cheddleton (c. 1923–1930)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49712 (P2023.014.0142 (37/49712))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49712',
+  },
+  pasttrack_b4a_11625: {
+    id: 'pasttrack_b4a_11625',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 11625 ((5/11625))): Potteries Motor Traction Co. Ltd., Butler Street, Stoke-on-Trent (10 March 1936)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 11625 ((5/11625))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=11625',
+  },
+  pasttrack_b4a_17058: {
+    id: 'pasttrack_b4a_17058',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 17058 ((136/17058))): Rules and Orders of the Potter's Union Society, Swan Inn, Burslem (18 April 1825)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17058 ((136/17058))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17058',
+  },
+  pasttrack_b4a_40170: {
+    id: 'pasttrack_b4a_40170',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 40170 (p.2019.21.0030 (37/40170))): Source of the River Trent, Biddulph Moor (c. 1910–1911)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 40170 (p.2019.21.0030 (37/40170))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=40170',
+  },
+  pasttrack_b4a_31538: {
+    id: 'pasttrack_b4a_31538',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 31538 ((55/31538))): Stoke-on-Trent Fire Brigade (c. 1950–1951)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31538 ((55/31538))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31538',
+  },
+  pasttrack_b4a_12640: {
+    id: 'pasttrack_b4a_12640',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 12640 (Tabernacle pc.png (55/12640))): Tabernacle Congregational Church, Hanley (c. 1900–1910)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 12640 (Tabernacle pc.png (55/12640))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12640',
+  },
+  pasttrack_b4a_27614: {
+    id: 'pasttrack_b4a_27614',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 27614 (B&D-010 (197/27614))): The Dyke brothers, Machine Gun Corps (c. 1915–1916)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 27614 (B&D-010 (197/27614))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=27614',
+  },
+  pasttrack_b4a_6884: {
+    id: 'pasttrack_b4a_6884',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 6884 ((5/6884))): The Strand, Longton (c. 1920–1921)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6884 ((5/6884))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6884',
+  },
+  pasttrack_b4a_27039: {
+    id: 'pasttrack_b4a_27039',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 27039 (TOM SIMPSON-adj.jpg (55/27039))): Tom Simpson of Burslem (c. 1914–1918)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 27039 (TOM SIMPSON-adj.jpg (55/27039))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=27039',
+  },
+  pasttrack_b4a_15376: {
+    id: 'pasttrack_b4a_15376',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15376 ((88/15376))): Upper Hanley Pottery (c. 1930–1931)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15376 ((88/15376))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15376',
+  },
+  pasttrack_b4a_31645: {
+    id: 'pasttrack_b4a_31645',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 31645 (P2016.003.0174 (37/31645))): Wall Grange Station, near Cheddleton (1958)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31645 (P2016.003.0174 (37/31645))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31645',
+  },
+  pasttrack_b4a_31649: {
+    id: 'pasttrack_b4a_31649',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 31649 (P2016.003.0170 (37/31649))): Wall Grange Station, near Cheddleton (c. 1900–1905)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31649 (P2016.003.0170 (37/31649))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31649',
+  },
+  pasttrack_b4a_49871: {
+    id: 'pasttrack_b4a_49871',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49871 (P2023.014.0169 (37/49871))): Wall Grange Station, near Cheddleton (c. 1910–1915)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49871 (P2023.014.0169 (37/49871))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49871',
+  },
+  pasttrack_b4a_49950: {
+    id: 'pasttrack_b4a_49950',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49950 (P2023.014.0210 (37/49950))): Wall Grange Station, near Cheddleton (c. 1904–1907)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49950 (P2023.014.0210 (37/49950))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49950',
+  },
+  thepotteries_b4a_49_maps_1842_hanley: {
+    id: 'thepotteries_b4a_49_maps_1842_hanley',
+    label:
+      'ThePotteries.org (ThePotteries.org maps/1842_hanley.jpg): 1842 Map of the Townships of Hanley and Shelton (1842)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org maps/1842_hanley.jpg',
+    url: 'https://www.thepotteries.org/location/hanley/hanley.html',
+  },
+  thepotteries_b4a_50_shelton_1900map: {
+    id: 'thepotteries_b4a_50_shelton_1900map',
+    label:
+      'ThePotteries.org (ThePotteries.org shelton/1900map.jpg): 1900 Map of Shelton Iron & Steel Works (1900)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org shelton/1900map.jpg',
+    url: 'https://www.thepotteries.org/shelton/1900map.htm',
+  },
+  thepotteries_b4a_51_listed_abbey_hulton_map_1940_far: {
+    id: 'thepotteries_b4a_51_listed_abbey_hulton_map_1940_far',
+    label:
+      'ThePotteries.org (ThePotteries.org listed/Abbey_Hulton/map_1940_Farm_Abbey.jpg): 1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton (1940)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org listed/Abbey_Hulton/map_1940_Farm_Abbey.jpg',
+    url: 'https://www.thepotteries.org/listed/1a.html',
+  },
+  thepotteries_b4a_52_streets_hanley_hampton_st_1952_m: {
+    id: 'thepotteries_b4a_52_streets_hanley_hampton_st_1952_m',
+    label:
+      'ThePotteries.org (ThePotteries.org streets/hanley/hampton_st/1952_map_joiner_sq.jpg): 1952 Map of Joiners Square and Hampton Street, Hanley (1952)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org streets/hanley/hampton_st/1952_map_joiner_sq.jpg',
+    url: 'https://www.thepotteries.org/streets/hanley/hampton_street.htm',
+  },
+  thepotteries_b4a_53_bethesda_conference_church: {
+    id: 'thepotteries_b4a_53_bethesda_conference_church',
+    label:
+      'ThePotteries.org (ThePotteries.org bethesda/conference_church.jpg): Bethesda Chapel, Hanley (19th-Century Engraving) (19th century)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org bethesda/conference_church.jpg',
+    url: 'https://www.thepotteries.org/Pevsner/hanley_inner.htm',
+  },
+  thepotteries_b4a_54_photos_set_glebe_col_fenton: {
+    id: 'thepotteries_b4a_54_photos_set_glebe_col_fenton',
+    label:
+      'ThePotteries.org (ThePotteries.org photos_set/glebe_col_fenton.jpg): Glebe Colliery, Fenton (Historic Photograph) (c. 1900–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photos_set/glebe_col_fenton.jpg',
+    url: 'https://www.thepotteries.org/photos_set/10.htm',
+  },
+  thepotteries_b4a_55_postcards_hanley_grand_theatre: {
+    id: 'thepotteries_b4a_55_postcards_hanley_grand_theatre',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/grand_theatre.jpg): Grand Theatre, Trinity Street, Hanley (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/grand_theatre.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/5.htm',
+  },
+  thepotteries_b4a_57_postcards_hanley_market_sq: {
+    id: 'thepotteries_b4a_57_postcards_hanley_market_sq',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/market_sq.jpg): Hanley Market Square (Edwardian Postcard, View 1) (c. 1908)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/market_sq.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/6.htm',
+  },
+  thepotteries_b4a_58_postcards_hanley_x_market_sq: {
+    id: 'thepotteries_b4a_58_postcards_hanley_x_market_sq',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/x_market_sq.jpg): Hanley Market Square (Edwardian Postcard, View 2) (c. 1908)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/x_market_sq.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/7.htm',
+  },
+  thepotteries_b4a_59_postcards_hanley_x_upper_mkt_sq: {
+    id: 'thepotteries_b4a_59_postcards_hanley_x_upper_mkt_sq',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/x_upper_mkt_sq.jpg): Upper Market Square, Hanley (Edwardian Postcard) (c. 1908)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/x_upper_mkt_sq.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/1b.htm',
+  },
+  thepotteries_b4a_60_postcards_hanley_x_post_office: {
+    id: 'thepotteries_b4a_60_postcards_hanley_x_post_office',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/x_post_office.jpg): Hanley New Post Office, 1906 (Postcard) (1906)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/x_post_office.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/4.htm',
+  },
+  thepotteries_b4a_61_descriptive_account_hanley_11bot: {
+    id: 'thepotteries_b4a_61_descriptive_account_hanley_11bot',
+    label:
+      'ThePotteries.org (ThePotteries.org descriptive_account/hanley/11bot.jpg): Hanley Town Hall (1893 Descriptive Account, Lower View) (1893)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org descriptive_account/hanley/11bot.jpg',
+    url: 'https://www.thepotteries.org/descriptive_account/hanley/11.htm',
+  },
+  thepotteries_b4a_63_postcards_hanley_town_hall: {
+    id: 'thepotteries_b4a_63_postcards_hanley_town_hall',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/town_hall.jpg): Hanley Town Hall (Edwardian Postcard) (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/town_hall.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/13.htm',
+  },
+  thepotteries_b4a_64_works_hanley_weatherby_kiln: {
+    id: 'thepotteries_b4a_64_works_hanley_weatherby_kiln',
+    label:
+      'ThePotteries.org (ThePotteries.org works/hanley/weatherby/kiln.jpg): J. H. Weatherby & Sons Falcon Pottery Kiln, Old Town Road, Hanley (c. 1906–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org works/hanley/weatherby/kiln.jpg',
+    url: 'https://www.thepotteries.org/did_you/003.htm',
+  },
+  thepotteries_b4a_65_heritage_works_weatherby: {
+    id: 'thepotteries_b4a_65_heritage_works_weatherby',
+    label:
+      'ThePotteries.org (ThePotteries.org heritage/works/weatherby.jpg): J. H. Weatherby & Sons Falcon Pottery, Old Town Road, Hanley (1927) (1927)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org heritage/works/weatherby.jpg',
+    url: 'https://www.thepotteries.org/heritage/the_works.htm',
+  },
+  thepotteries_b4a_66_shelton_painting1: {
+    id: 'thepotteries_b4a_66_shelton_painting1',
+    label:
+      'ThePotteries.org (ThePotteries.org shelton/painting1.jpg): Shelton Iron & Steel Works (1841 Painting) (1841)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org shelton/painting1.jpg',
+    url: 'https://www.thepotteries.org/shelton/index.htm',
+  },
+  thepotteries_b4a_68_streets_hanley_huntbach_st_grape: {
+    id: 'thepotteries_b4a_68_streets_hanley_huntbach_st_grape',
+    label:
+      'ThePotteries.org (ThePotteries.org streets/hanley/huntbach_st/grapes.jpg): The Grapes Public House, Huntbach Street, Hanley (c. 1900–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org streets/hanley/huntbach_st/grapes.jpg',
+    url: 'https://www.thepotteries.org/streets/hanley/huntbatch_street.htm',
+  },
+  thepotteries_b4a_69_photos_set_glost_twyfords: {
+    id: 'thepotteries_b4a_69_photos_set_glost_twyfords',
+    label:
+      'ThePotteries.org (ThePotteries.org photos_set/glost_twyfords.jpg): Twyfords Sanitary Ware Glost Kilns, Cliff Vale (c. 1900–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photos_set/glost_twyfords.jpg',
+    url: 'https://www.thepotteries.org/photos_set/11.htm',
+  },
+  pasttrack_b4a_4703: {
+    id: 'pasttrack_b4a_4703',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 4703 ((5/4703))): Arthur Scargill at a miner's strike demonstration, Hanley, Stoke-on-Trent 1984 (September 1984)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 4703 ((5/4703))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=4703',
+  },
+  pasttrack_b4a_17819: {
+    id: 'pasttrack_b4a_17819',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 17819 (DB02 (151/17819))): Ashton Frost pumping engine , Mill Meece Pumping Station (1990)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17819 (DB02 (151/17819))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17819',
+  },
+  pasttrack_b4a_33354: {
+    id: 'pasttrack_b4a_33354',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 33354 (SD1480/047-20 (204/33354))): Bank Haye Brook valley, Stoke-on-Trent (May 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33354 (SD1480/047-20 (204/33354))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33354',
+  },
+  pasttrack_b4a_38768: {
+    id: 'pasttrack_b4a_38768',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38768 (SD1480/185-08 (204/38768))): Blue John Pottery, Hanley (October 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38768 (SD1480/185-08 (204/38768))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38768',
+  },
+  pasttrack_b4a_13502: {
+    id: 'pasttrack_b4a_13502',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 13502 (C/P/65/7/1/14/5/1 (43/13502))): Bridge at Hazlehurst Junction, near Endon (c. 1960–1970)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13502 (C/P/65/7/1/14/5/1 (43/13502))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=13502',
+  },
+  pasttrack_b4a_38390: {
+    id: 'pasttrack_b4a_38390',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38390 (SD1480/170-04 (204/38390))): Cheapside from the Town Hall, Hanley (June 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38390 (SD1480/170-04 (204/38390))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38390',
+  },
+  pasttrack_b4a_13338: {
+    id: 'pasttrack_b4a_13338',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 13338 (C/P/65/7/1/9/9/2 (43/13338))): Cheddleton Flint Mill (c. 1960–1970)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13338 (C/P/65/7/1/9/9/2 (43/13338))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=13338',
+  },
+  pasttrack_b4a_13352: {
+    id: 'pasttrack_b4a_13352',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 13352 (C/P/65/7/1/9/36/2 (43/13352))): Cheddleton Flint Mill and Silk Mill (c. 1960–1970)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13352 (C/P/65/7/1/9/36/2 (43/13352))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=13352',
+  },
+  pasttrack_b4a_33115: {
+    id: 'pasttrack_b4a_33115',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 33115 (SD1480/015-12 (204/33115))): Cliff Vale Engineering works, Shelton New Road, Stoke-on-Trent (May 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33115 (SD1480/015-12 (204/33115))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33115',
+  },
+  pasttrack_b4a_23228: {
+    id: 'pasttrack_b4a_23228',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 23228 (Cresswell Pump House c1980.JPG (183/23228))): Cresswell Pumping Station, Draycott-in-the-Moors (1980)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 23228 (Cresswell Pump House c1980.JPG (183/23228))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=23228',
+  },
+  pasttrack_b4a_15195: {
+    id: 'pasttrack_b4a_15195',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 15195 ((88/15195))): Dipping Ware, Spode, Stoke-on-Trent (1960)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15195 ((88/15195))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15195',
+  },
+  pasttrack_b4a_38444: {
+    id: 'pasttrack_b4a_38444',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38444 (SD1480/173-22 (204/38444))): Dudson's pottery works, Hanover Street, Hanley (October 1963)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38444 (SD1480/173-22 (204/38444))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38444',
+  },
+  pasttrack_b4a_35656: {
+    id: 'pasttrack_b4a_35656',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 35656 (SD1480/120-19 (204/35656))): Entrance to Shelton Steel & Iron Works, Newport Lane, Middleport (May 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35656 (SD1480/120-19 (204/35656))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35656',
+  },
+  pasttrack_b4a_6872: {
+    id: 'pasttrack_b4a_6872',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 6872 ((5/6872))): Fire Station, Fenton (1977)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6872 ((5/6872))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6872',
+  },
+  pasttrack_b4a_49089: {
+    id: 'pasttrack_b4a_49089',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49089 (SRushton16 (55/49089))): Grouting a colliery shaft, Stoke-on-Trent (c. 1966–1968)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49089 (SRushton16 (55/49089))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49089',
+  },
+  pasttrack_b4a_50332: {
+    id: 'pasttrack_b4a_50332',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 50332 (Nm.2024.136.19 (22/50332))): Hanley Economic Building Society, Ironmarket, Newcastle-under-Lyme (June 1975)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 50332 (Nm.2024.136.19 (22/50332))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=50332',
+  },
+  pasttrack_b4a_38310: {
+    id: 'pasttrack_b4a_38310',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38310 (SD1480/183-14 (204/38310))): Hanley Post Office, Tontine Street, Hanley (October 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38310 (SD1480/183-14 (204/38310))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38310',
+  },
+  pasttrack_b4a_35361: {
+    id: 'pasttrack_b4a_35361',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 35361 (SD1480/101-23 (204/35361))): Hot Lane, Burslem (November 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35361 (SD1480/101-23 (204/35361))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35361',
+  },
+  pasttrack_b4a_35633: {
+    id: 'pasttrack_b4a_35633',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 35633 (SD1480/118-14 (204/35633))): Longport Gas Works, Canal Street., Stoke-on-Trent (April 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35633 (SD1480/118-14 (204/35633))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35633',
+  },
+  pasttrack_b4a_35604: {
+    id: 'pasttrack_b4a_35604',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 35604 (SD1480/119-17 (204/35604))): Longport Station, Stoke-on-Trent (April 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35604 (SD1480/119-17 (204/35604))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35604',
+  },
+  pasttrack_b4a_32229: {
+    id: 'pasttrack_b4a_32229',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 32229 (C/P/65/6/1/18/153 (201/32229))): Mill Meece Pumping Station (1966 Survey) (1966)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32229 (C/P/65/6/1/18/153 (201/32229))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32229',
+  },
+  pasttrack_b4a_48004: {
+    id: 'pasttrack_b4a_48004',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 48004 (Roy Lewis-575 (240/48004))): Mill Meece Pumping Station (c. 1985–1995)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 48004 (Roy Lewis-575 (240/48004))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=48004',
+  },
+  pasttrack_b4a_32487: {
+    id: 'pasttrack_b4a_32487',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 32487 (SD1480/006-23 (204/32487))): Mines, steelworks & iron foundries, Etruria, Stoke-on-Trent (September 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32487 (SD1480/006-23 (204/32487))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32487',
+  },
+  pasttrack_b4a_38501: {
+    id: 'pasttrack_b4a_38501',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38501 (SD1480/179-02 (204/38501))): New Hall Pottery, Hanley (October 1962)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38501 (SD1480/179-02 (204/38501))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38501',
+  },
+  pasttrack_b4a_32740: {
+    id: 'pasttrack_b4a_32740',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 32740 (SD1480/179-01 (204/32740))): New Hall Pottery, New Hall Street, Hanley (October 1962)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32740 (SD1480/179-01 (204/32740))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32740',
+  },
+  pasttrack_b4a_31979: {
+    id: 'pasttrack_b4a_31979',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 31979 (P2016.003.0155 (37/31979))): Newcastle Railway Junction, Shelton, Stoke-on-Trent (8 April 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31979 (P2016.003.0155 (37/31979))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31979',
+  },
+  pasttrack_b4a_33450: {
+    id: 'pasttrack_b4a_33450',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 33450 (SD1480/051-13 (204/33450))): Norton Colliery from Harrison Road, Norton-in-the-Moors (June 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33450 (SD1480/051-13 (204/33450))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33450',
+  },
+  pasttrack_b4a_38330: {
+    id: 'pasttrack_b4a_38330',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38330 (SD1480/174-13 (204/38330))): Ovens at New Hall Pottery, Hanley (October 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38330 (SD1480/174-13 (204/38330))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38330',
+  },
+  pasttrack_b4a_38445: {
+    id: 'pasttrack_b4a_38445',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38445 (SD1480/171-10 (204/38445))): PMT Garage in Clough Street, Hanley (September 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38445 (SD1480/171-10 (204/38445))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38445',
+  },
+  pasttrack_b4a_35484: {
+    id: 'pasttrack_b4a_35484',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 35484 (SD1480/110-16 (204/35484))): PMT depot, Scotia Road, Burslem (February 1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35484 (SD1480/110-16 (204/35484))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35484',
+  },
+  pasttrack_b4a_32692: {
+    id: 'pasttrack_b4a_32692',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 32692 (SD1480/171-08 (204/32692))): Potteries Motor Traction Company (PMT) depot, Clough Street, Hanley (September 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32692 (SD1480/171-08 (204/32692))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32692',
+  },
+  pasttrack_b4a_38499: {
+    id: 'pasttrack_b4a_38499',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38499 (SD1480/174-08 (204/38499))): Pottery Workers' Society offices, Hillcrest Street, Hanley (September 1963)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38499 (SD1480/174-08 (204/38499))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38499',
+  },
+  pasttrack_b4a_13586: {
+    id: 'pasttrack_b4a_13586',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 13586 (JS10 (67/13586))): Royal Doulton Brass Band, Trentham Gardens (c. 1970–1979)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13586 (JS10 (67/13586))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=13586',
+  },
+  pasttrack_b4a_48005: {
+    id: 'pasttrack_b4a_48005',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 48005 (Roy Lewis-576 (240/48005))): Steam engines, Mill Meece Pumping Station (c. 1985–1995)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 48005 (Roy Lewis-576 (240/48005))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=48005',
+  },
+  pasttrack_b4a_32605: {
+    id: 'pasttrack_b4a_32605',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 32605 (SD1480/057-15 (204/32605))): Street gas light cleaner, Unwin Street, Bradeley, Stoke-on-Trent (1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32605 (SD1480/057-15 (204/32605))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32605',
+  },
+  pasttrack_b4a_31644: {
+    id: 'pasttrack_b4a_31644',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 31644 (P2016.003.0175 (37/31644))): Train at Wall Grange, near Cheddleton (1964)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31644 (P2016.003.0175 (37/31644))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31644',
+  },
+  pasttrack_b4a_38721: {
+    id: 'pasttrack_b4a_38721',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 38721 (SD1480/182-01 (204/38721))): Unidentified bottle oven, Sampson Street, Hanley (October 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38721 (SD1480/182-01 (204/38721))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38721',
+  },
+  pasttrack_b4a_17820: {
+    id: 'pasttrack_b4a_17820',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 17820 (DB05 (151/17820))): Weir pump, Mill Meece Pumping Station (c. 1992)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17820 (DB05 (151/17820))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17820',
+  },
+  thepotteries_b4a_109_shelton_old_pics_demolish_blast: {
+    id: 'thepotteries_b4a_109_shelton_old_pics_demolish_blast',
+    label:
+      'ThePotteries.org (ThePotteries.org shelton/old_pics/demolish_blast.jpg): Shelton Bar Blast Furnace — 1980 Demolition (1980)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org shelton/old_pics/demolish_blast.jpg',
+    url: 'https://www.thepotteries.org/shelton/old_photos.htm',
+  },
+  pasttrack_b4a_6598: {
+    id: 'pasttrack_b4a_6598',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 6598 ((5/6598))): Aerial photograph of housing scheme, Trent Vale (1935)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6598 ((5/6598))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6598',
+  },
+  pasttrack_b4a_9523: {
+    id: 'pasttrack_b4a_9523',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 9523 (SV-VIII.169a (45/9523))): Albion House, Hanley: steel engraving (vignetted) (1843)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 9523 (SV-VIII.169a (45/9523))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=9523',
+  },
+  pasttrack_b4a_16080: {
+    id: 'pasttrack_b4a_16080',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 16080 (unknown (109/16080))): Asylum railway, Cheddleton (1954)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16080 (unknown (109/16080))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16080',
+  },
+  pasttrack_b4a_10667: {
+    id: 'pasttrack_b4a_10667',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 10667 ((40/10667))): Book Illustration: "View of The Potteries" (William Blake Collection) (c. 1900–1940)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 10667 ((40/10667))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10667',
+  },
+  pasttrack_b4a_49580: {
+    id: 'pasttrack_b4a_49580',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49580 (P2023.014.0075 (37/49580))): Brittains Paper Mill directors, Trentham Gardens (31 August 1949)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49580 (P2023.014.0075 (37/49580))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49580',
+  },
+  pasttrack_b4a_49581: {
+    id: 'pasttrack_b4a_49581',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49581 (P2023.014.0076 (37/49581))): Brittains Paper Mill staff outing, Trentham Gardens (31 August 1949)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49581 (P2023.014.0076 (37/49581))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49581',
+  },
+  pasttrack_b4a_7041: {
+    id: 'pasttrack_b4a_7041',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 7041 ((5/7041))): Cauldon Road, Shelton (1928)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7041 ((5/7041))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7041',
+  },
+  pasttrack_b4a_49964: {
+    id: 'pasttrack_b4a_49964',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49964 (P2023.014.0224 (37/49964))): Flooded fields at Wall Grange, Cheddleton (11 July 1927)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49964 (P2023.014.0224 (37/49964))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49964',
+  },
+  pasttrack_b4a_31547: {
+    id: 'pasttrack_b4a_31547',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 31547 ((55/31547))): Gibson's Boys, Stoke-on-Trent (1937)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31547 ((55/31547))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31547',
+  },
+  pasttrack_b4a_6656: {
+    id: 'pasttrack_b4a_6656',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 6656 ((5/6656))): Glebe Street and Station Road, Stoke-on-Trent (c. 1928)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6656 ((5/6656))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6656',
+  },
+  pasttrack_b4a_10678: {
+    id: 'pasttrack_b4a_10678',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 10678 ((5/10678))): Large house at Havelock Place, Snow Hill, Hanley (c. 1908–1910)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 10678 ((5/10678))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10678',
+  },
+  pasttrack_b4a_26768: {
+    id: 'pasttrack_b4a_26768',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 26768 (Miners' Welfare Home Staff.jpg (55/26768))): Miners' Welfare Home Staff, Rudyard (c. 1925–1935)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: "Past Track 26768 (Miners' Welfare Home Staff.jpg (55/26768))",
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=26768',
+  },
+  pasttrack_b4a_49491: {
+    id: 'pasttrack_b4a_49491',
+    label:
+      "Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49491 (P2023.014.0050 (37/49491))): St. John's Ambulance Brigade, Brittain's, Cheddleton (1928)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49491 (P2023.014.0050 (37/49491))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49491',
+  },
+  pasttrack_b4a_49951: {
+    id: 'pasttrack_b4a_49951',
+    label:
+      'Stoke-on-Trent City Archives / Staffordshire Past Track (Past Track 49951 (P2023.014.0211 (37/49951))): Workers at Wall Grange Brickworks, near Cheddleton (c. 1895–1905)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49951 (P2023.014.0211 (37/49951))',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49951',
+  },
+  thepotteries_b4a_127_streets_burslem_adkins_street_19: {
+    id: 'thepotteries_b4a_127_streets_burslem_adkins_street_19',
+    label:
+      'ThePotteries.org (ThePotteries.org streets/burslem/adkins_street_1907.jpg): Adkins Street, Cobridge, Stoke-on-Trent (1907) (1907)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org streets/burslem/adkins_street_1907.jpg',
+    url: 'https://www.thepotteries.org/streets/cobridge/Adkins_Street.htm',
+  },
+  thepotteries_b4a_128_photos_set_kiln: {
+    id: 'thepotteries_b4a_128_photos_set_kiln',
+    label:
+      'ThePotteries.org (ThePotteries.org photos_set/kiln.jpg): Potteries Bottle Kiln (Historic Photograph 1) (c. 1900–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photos_set/kiln.jpg',
+    url: 'https://www.thepotteries.org/photos_set/15.htm',
+  },
+  thepotteries_b4a_129_photos_set_kilns2: {
+    id: 'thepotteries_b4a_129_photos_set_kilns2',
+    label:
+      'ThePotteries.org (ThePotteries.org photos_set/kilns2.jpg): Potteries Bottle Kilns (Historic Photograph 2) (c. 1900–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photos_set/kilns2.jpg',
+    url: 'https://www.thepotteries.org/photos_set/16.htm',
+  },
+  thepotteries_b4a_130_photos_set_kilns3: {
+    id: 'thepotteries_b4a_130_photos_set_kilns3',
+    label:
+      'ThePotteries.org (ThePotteries.org photos_set/kilns3.jpg): Potteries Bottle Kilns (Historic Photograph 3) (c. 1900–1950)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photos_set/kilns3.jpg',
+    url: 'https://www.thepotteries.org/photos_set/17.htm',
+  },
+  thepotteries_b4a_131_maps_fenton_christchurch_1924: {
+    id: 'thepotteries_b4a_131_maps_fenton_christchurch_1924',
+    label:
+      'ThePotteries.org (ThePotteries.org maps/fenton/christchurch__1924.jpg): 1924 Ordnance Survey Map of Christ Church, Fenton (1924)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org maps/fenton/christchurch__1924.jpg',
+    url: 'https://www.thepotteries.org/church/fenton/christchurch.htm',
+  },
+  thepotteries_b4a_132_photos_set_longton_bridgwood: {
+    id: 'thepotteries_b4a_132_photos_set_longton_bridgwood',
+    label:
+      'ThePotteries.org (ThePotteries.org photos_set/longton_bridgwood.jpg): Collecting Coal Spillings at Longton Wharf (1910)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org photos_set/longton_bridgwood.jpg',
+    url: 'https://www.thepotteries.org/photos_set/18.htm',
+  },
+  thepotteries_b4a_138_postcards_hanley_x_crown_bank: {
+    id: 'thepotteries_b4a_138_postcards_hanley_x_crown_bank',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/x_crown_bank.jpg): Crown Bank, Hanley (Edwardian Postcard) (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/x_crown_bank.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/8.htm',
+  },
+  thepotteries_b4a_139_postcards_hanley_parliament_row: {
+    id: 'thepotteries_b4a_139_postcards_hanley_parliament_row',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/parliament_row.jpg): Parliament Row, Hanley (Edwardian Postcard, View 1) (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/parliament_row.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/1.htm',
+  },
+  thepotteries_b4a_140_postcards_hanley_x_parliament_ro: {
+    id: 'thepotteries_b4a_140_postcards_hanley_x_parliament_ro',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/x_parliament_row.jpg): Parliament Row, Hanley (Edwardian Postcard, View 2) (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/x_parliament_row.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/1c.htm',
+  },
+  thepotteries_b4a_141_postcards_hanley_x_piccadilly_up: {
+    id: 'thepotteries_b4a_141_postcards_hanley_x_piccadilly_up',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/x_piccadilly_up.jpg): Piccadilly, Hanley (Edwardian Postcard) (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/x_piccadilly_up.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/3.htm',
+  },
+  thepotteries_b4a_142_postcards_hanley_piccadilly_fq: {
+    id: 'thepotteries_b4a_142_postcards_hanley_piccadilly_fq',
+    label:
+      'ThePotteries.org (ThePotteries.org postcards/hanley/piccadilly_fq.jpg): Piccadilly from Fountain Square, Hanley (Edwardian Postcard) (c. 1905–1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org postcards/hanley/piccadilly_fq.jpg',
+    url: 'https://www.thepotteries.org/postcards/hanley/2.htm',
+  },
+  thepotteries_b4a_144_location_districts_stoke_road_sh: {
+    id: 'thepotteries_b4a_144_location_districts_stoke_road_sh',
+    label:
+      'ThePotteries.org (ThePotteries.org location/districts/stoke_road/shelton_1832.jpg): 1832 Map of Howard Place, Snow Hill, and Shelton (1832)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org location/districts/stoke_road/shelton_1832.jpg',
+    url: 'https://www.thepotteries.org/location/districts/howard_place.htm',
+  },
 } as const satisfies Record<string, SourceRecord>;

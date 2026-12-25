@@ -698,6 +698,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1836_osd_346_stoke.jpg',
       'commons_1837_osd_347_cheadle.jpg',
       'commons_1837_osd_351_macclesfield.jpg',
+      'thepotteries_1832_location_districts_stoke_road_shelton_1832.jpg',
     ],
     summary:
       'During the Georgian period, William Shallcross endowed Bucknall School (1719), the Caldon Canal corridor opened parallel to the Hanley–Bucknall road (1779), and the 1798 Land Tax mapped parish freeholds ahead of the 1840 turnpike.',
@@ -1005,6 +1006,12 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         notice:
           'Adjacent 1837 regional OS Drawing sheet (Macclesfield, north of the Biddulph Valley) — outside the immediate Bucknall & Leek Road corridor, so corridor pins are omitted.',
       },
+      'thepotteries_1832_location_districts_stoke_road_shelton_1832.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1832 Map — Howard Place, Snow Hill & Shelton',
+        notice:
+          '1832 district map extract showing Howard Place, Snow Hill, and Shelton along the Stoke Road corridor west of Hanley (unpinned archive sheet).',
+      },
     },
     mapHandoff: {
       base: 'osm',
@@ -1067,6 +1074,10 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         historic: 'bl-osd-346-stoke-1836',
         opacity: 80,
       },
+      'thepotteries_1832_location_districts_stoke_road_shelton_1832.jpg': {
+        historic: 'bl-osd-346-stoke-1836',
+        opacity: 80,
+      },
     },
   },
   Victorian: {
@@ -1108,6 +1119,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'potteries_1878_1878_ordnance_survey_map_of_etruria_vill_image.jpg',
       'potteries_1899_1899_ordnance_survey_map_of_the_steel_wo_image.jpg',
       'europeana_1895_bl_staffordshire_knots_map_plate.jpg',
+      'thepotteries_1842_maps_1842_hanley.jpg',
+      'thepotteries_1900_shelton_1900map.jpg',
     ],
     summary:
       'The 1840 Leek Road Turnpike, 1859–64 Biddulph Valley Railway, Hanley & Bucknall Colliery, Goodwin’s Foundry, and Finney Gardens transformed open tithe meadows into an industrial corridor.',
@@ -1729,6 +1742,18 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         notice:
           '1895 regional map plate illustrating Staffordshire and the Potteries railway network.',
       },
+      'thepotteries_1842_maps_1842_hanley.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1842 Map — Townships of Hanley & Shelton',
+        notice:
+          '1842 township map of Hanley and Shelton at the time of the Pottery Riots (unpinned archive sheet).',
+      },
+      'thepotteries_1900_shelton_1900map.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1900 Map — Shelton Iron & Steel Works',
+        notice:
+          '1900 industrial site map of the Shelton Iron & Steel Works west of Hanley (unpinned archive sheet).',
+      },
     },
     mapHandoff: {
       base: 'osm',
@@ -1870,6 +1895,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         historic: 'nls-6inch',
         opacity: 80,
       },
+      'thepotteries_1842_maps_1842_hanley.jpg': { historic: 'nls-6inch-1st', opacity: 80 },
+      'thepotteries_1900_shelton_1900map.jpg': { historic: 'nls-6inch', opacity: 80 },
     },
   },
   'Edwardian & WWI': {
@@ -2099,6 +2126,10 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1937_epw053357_bucknall_new_road.jpg',
       'bfa_1937_epw053358_trent_sanitary_works.jpg',
       'potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg',
+      'thepotteries_1924_maps_fenton_christchurch_1924.jpg',
+      'thepotteries_1927_heritage_works_spode.jpg',
+      'pasttrack_1935_aerial_photograph_of_housing_scheme_tr_6598.jpg',
+      'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg',
     ],
     summary:
       'Council housing expanded across Abbey Hulton and Bucknall, resident G. J. Timmis served as Lord Mayor (1937–38), and a German bomb fell behind Heath House Lane on 23 August 1942.',
@@ -2598,6 +2629,30 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         notice:
           '1924 Ordnance Survey extract covering Etruria village, canal junction, and steelworks immediately west of Hanley.',
       },
+      'thepotteries_1924_maps_fenton_christchurch_1924.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1924 OS Map — Christ Church, Fenton',
+        notice:
+          '1924 Ordnance Survey extract around Christ Church in Fenton south of the Bucknall–Hanley corridor (unpinned archive sheet).',
+      },
+      'thepotteries_1927_heritage_works_spode.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1927 Aerial View — Spode China Works, Stoke',
+        notice:
+          '1927 oblique aerial view of the Spode China Works in Stoke-upon-Trent (unpinned archive plate).',
+      },
+      'pasttrack_1935_aerial_photograph_of_housing_scheme_tr_6598.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1935 Aerial View — Housing Scheme, Trent Vale',
+        notice:
+          '1935 aerial photograph of interwar housing development at Trent Vale in the wider Potteries (unpinned archive plate).',
+      },
+      'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1940 Map — Abbey Farm House, Abbey Hulton',
+        notice:
+          '1940 map extract showing Abbey Farm House on Birches Head Road beside the Hulton Abbey site (unpinned archive sheet).',
+      },
     },
     mapHandoff: {
       base: 'osm',
@@ -2632,6 +2687,24 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         historic: 'nls-popular-1919',
         opacity: 75,
       },
+      'thepotteries_1924_maps_fenton_christchurch_1924.jpg': {
+        historic: 'nls-popular-1919',
+        opacity: 75,
+      },
+      'thepotteries_1927_heritage_works_spode.jpg': {
+        historic: 'nls-popular-1919',
+        showAerialViews: true,
+        opacity: 75,
+      },
+      'pasttrack_1935_aerial_photograph_of_housing_scheme_tr_6598.jpg': {
+        historic: 'nls-land-use-1930s',
+        showAerialViews: true,
+        opacity: 75,
+      },
+      'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg': {
+        historic: 'nls-newpopular-1945',
+        opacity: 75,
+      },
     },
   },
   'Post-War': {
@@ -2647,6 +2720,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1962_os_one_inch_sheet_110.jpg',
       'potteries_1950s_aerial_goodwin.png',
       'crt_w3_033_d1322_between_hardings_wood_harecastle.jpg',
+      'thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg',
+      'thepotteries_1952_streets_hanley_hampton_st_1952_map.jpg',
     ],
     summary:
       'Trent Terrace became 938–1018 Leek Road by Nov 1953, Bucknall Park opened in 1956, Bucknall & Northwood Station closed in 1962, and Bert Bentley photographed the terrace in October 1964.',
@@ -2988,6 +3063,18 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         notice:
           'Canal & River Trust engineering plan covering the Trent & Mersey Canal reach north of the Potteries corridor between Hardings Wood and Harecastle.',
       },
+      'thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1952 Map — Joiners Square & Hampton Street, Hanley',
+        notice:
+          '1952 street map of Joiners Square and Hampton Street bordering Hanley Park and Leek Road (unpinned archive sheet).',
+      },
+      'thepotteries_1952_streets_hanley_hampton_st_1952_map.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1952 Map — Hampton Street, Hanley',
+        notice:
+          '1952 local street plan of Hampton Street in Hanley near Joiners Square (unpinned archive sheet).',
+      },
     },
     mapHandoff: {
       base: 'osm',
@@ -3025,6 +3112,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'crt_w3_033_d1322_between_hardings_wood_harecastle.jpg': {
         historic: 'nls-natgrid-10k',
         opacity: 80,
+      },
+      'thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg': {
+        historic: 'nls-natgrid-10k',
+        opacity: 75,
+      },
+      'thepotteries_1952_streets_hanley_hampton_st_1952_map.jpg': {
+        historic: 'nls-natgrid-10k',
+        opacity: 75,
       },
     },
   },
