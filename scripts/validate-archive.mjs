@@ -2367,11 +2367,12 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts'),
     ]);
 
-    const [lsiMod, lsMod, lmiMod, snpMod] = await Promise.all([
+    const [lsiMod, lsMod, lmiMod, snpMod, smlMod] = await Promise.all([
       loadTsModule(localStoriesIndexFile),
       loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
       loadTsModule(path.join(ROOT, 'src', 'data', 'landmarkIndex.ts')),
       loadTsModule(path.join(ROOT, 'src', 'data', 'storyNarrativePolish.ts')),
+      loadTsModule(path.join(ROOT, 'src', 'utils', 'storyMapLayer.ts')),
     ]);
     const fullStoriesById = new Map(lsMod.LOCAL_STORIES.map((story) => [story.id, story]));
     const landmarksByIdForStories = new Map(lmiMod.LANDMARK_INDEX.map((lm) => [lm.id, lm]));
@@ -2408,6 +2409,20 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         addError(
           `src/data/localStoriesIndex.ts: story "${summary.id}" coords (${summary.lat}, ${summary.lon}) !== landmark "${summary.landmarkId}" (${landmark.lat}, ${landmark.lon}) — run "npm run sync:storytelling-indexes"`
         );
+      }
+      if (summary.preferredHistoricLayerId) {
+        const resolvedLayer = smlMod.selectHistoricLayerForStory({
+          era: summary.era,
+          lat: summary.lat,
+          lon: summary.lon,
+          preferredHistoricLayerId: summary.preferredHistoricLayerId,
+          focalMapYear: summary.focalMapYear,
+        });
+        if (resolvedLayer.layerId !== summary.preferredHistoricLayerId) {
+          addError(
+            `src/data/localStoriesIndex.ts: story "${summary.id}" overrides preferredHistoricLayerId "${summary.preferredHistoricLayerId}" outside its covered plateBounds at (${summary.lat}, ${summary.lon}); remove the override or use "${resolvedLayer.layerId}"`
+          );
+        }
       }
     }
 

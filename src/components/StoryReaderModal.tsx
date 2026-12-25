@@ -60,6 +60,11 @@ import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS, DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
+import {
+  filterPublicStories,
+  filterPublicStoryIds,
+  isPrivateStoryId,
+} from '../utils/publicVisibility';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import { shareStoryLink } from '../utils/shareStory';
 import {
@@ -147,6 +152,7 @@ interface StoryReaderModalProps {
   onJumpToTimelineEra?: (era: TimelineEvent['era']) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
+  includePrivate962?: boolean;
 }
 
 const WAVEFORM_BAR_COUNT = 36;
@@ -302,24 +308,35 @@ function StoryReaderModalInner({
   onJumpToTimelineEra,
   onSelectImage,
   isLightboxOpen = false,
+  includePrivate962 = false,
   hasExternalAudioProvider,
 }: StoryReaderModalProps & { hasExternalAudioProvider: boolean }) {
   const stories = useMemo<readonly StoryNavEntry[]>(() => {
     if (storiesProp && storiesProp.length > 0) return storiesProp;
     if (storyIds && storyIds.length > 0) {
-      const resolved = storyIds
+      const resolved = filterPublicStoryIds(storyIds, includePrivate962)
         .map((id) => getStorySummaryById(id))
         .filter((entry): entry is LocalStorySummary => Boolean(entry));
       if (resolved.length > 0) return resolved;
     }
-    return LOCAL_STORY_SUMMARIES;
-  }, [storiesProp, storyIds]);
+    return filterPublicStories(LOCAL_STORY_SUMMARIES, includePrivate962);
+  }, [storiesProp, storyIds, includePrivate962]);
 
   const activeStoryId = useMemo(() => {
     if (storyProp) return storyProp.id;
-    if (storyId && getStorySummaryById(storyId)) return storyId;
-    return stories[0]?.id ?? LOCAL_STORY_SUMMARIES[0].id;
-  }, [storyProp, storyId, stories]);
+    if (
+      storyId &&
+      (includePrivate962 || !isPrivateStoryId(storyId)) &&
+      getStorySummaryById(storyId)
+    ) {
+      return storyId;
+    }
+    return (
+      stories[0]?.id ??
+      filterPublicStories(LOCAL_STORY_SUMMARIES, includePrivate962)[0]?.id ??
+      LOCAL_STORY_SUMMARIES[0].id
+    );
+  }, [storyProp, storyId, stories, includePrivate962]);
 
   const hasInlineFullStory = useMemo(() => {
     if (storyProp) return true;

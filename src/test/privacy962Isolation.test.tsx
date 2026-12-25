@@ -59,7 +59,8 @@ import App from '../App';
 import ExploreBelowFold from '../components/ExploreBelowFold';
 import HistoricMapTab from '../components/HistoricMapTab';
 import LookAroundYouPanel from '../components/LookAroundYouPanel';
-import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
+import StoryReaderModal from '../components/StoryReaderModal';
+import { getStorySummariesForAdventure, LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import {
   buildHashState,
   type HouseSubTabId,
@@ -333,5 +334,61 @@ describe('962 Leek Road public privacy isolation & #private/962 access', () => {
       expect(legacyParsed.state.item).toBe('test-item-1');
       expect(legacyParsed.diagnostics).toEqual([]);
     }
+  });
+
+  it('blocks public #story=962-leek-road-trent-terrace deep links, clears story from hash, and shows neutral not-found notice without leaking #private/962', async () => {
+    window.history.replaceState(null, '', '/#story=962-leek-road-trent-terrace');
+    render(<App />);
+
+    const notice = await screen.findByText(
+      /That story could not be found in the archive/i,
+      {},
+      { timeout: 10000 }
+    );
+    expect(notice.textContent).not.toMatch(/#private\/962|Trent Terrace|962 Leek Road/i);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(window.location.hash).not.toContain('962-leek-road-trent-terrace');
+  });
+
+  it('excludes 962-leek-road-trent-terrace from public #story=steam-trains-down-the-road trains-canal trail count', async () => {
+    const publicTrainsCount = getStorySummariesForAdventure('trains-canal').filter(
+      (s) => s.id !== '962-leek-road-trent-terrace'
+    ).length;
+
+    window.history.replaceState(null, '', '/#story=steam-trains-down-the-road');
+    render(<App />);
+
+    const dialog = await screen.findByRole('dialog', {}, { timeout: 10000 });
+    await waitFor(() => {
+      expect(dialog.textContent).toMatch(new RegExp(`1\\s*(?:of|/)\\s*${publicTrainsCount}`));
+    });
+    expect(dialog.textContent).not.toMatch(/962 Leek Road|Trent Terrace/i);
+  });
+
+  it('opens #private/962?story=962-leek-road-trent-terrace cleanly for the owner', async () => {
+    window.history.replaceState(null, '', '/#private/962?story=962-leek-road-trent-terrace');
+    render(<App />);
+
+    const dialog = await screen.findByRole('dialog', {}, { timeout: 10000 });
+    expect(dialog.textContent).toMatch(/962 Leek Road|Trent Terrace/i);
+    expect(await screen.findByTestId('private-archive-banner')).toBeTruthy();
+  });
+
+  it('excludes 962-leek-road-trent-terrace from StoryReaderModal fallback list when includePrivate962 is omitted', async () => {
+    render(
+      <StoryReaderModal
+        storyId="steam-trains-down-the-road"
+        onNavigateId={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+
+    const dialog = await screen.findByRole('dialog', {}, { timeout: 10000 });
+    const expectedPublicCount = LOCAL_STORY_SUMMARIES.length - 1;
+    await waitFor(() => {
+      expect(dialog.textContent).toMatch(new RegExp(`of\\s*${expectedPublicCount}`));
+    });
   });
 });

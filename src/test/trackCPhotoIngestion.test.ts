@@ -10,9 +10,9 @@ import { STORY_INLINE_PHOTOS } from '../data/storyNarrativePolish';
 
 describe('Track C Wave ingestion (39 net-new CRT, Europeana, SMG/NRM & MACE visuals)', () => {
   it('maintains exact count parity across manifest, CRT catalog, sources, and constants', () => {
-    expect(imageManifest.length).toBe(2978);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(2978);
-    expect(LANDING_GALLERY_COUNT).toBe(2978);
+    expect(imageManifest.length).toBe(2977);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(2977);
+    expect(LANDING_GALLERY_COUNT).toBe(2977);
     expect(canalRiverTrustSources.length).toBe(328);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
   });

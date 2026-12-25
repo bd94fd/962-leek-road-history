@@ -6897,6 +6897,56 @@
     }
   },
   {
+    "file": "crt_1905_d4099_2_cauldon_bridge_raising_section.png",
+    "caption": "County Borough of Hanley section drawing of Cauldon Bridge Raising dated 29 September 1905, showing road levels before and after raising and tram rails from Chatham Street to Cemetery Road (D4099.2)",
+    "alt": "29 September 1905 County Borough of Hanley engineering section drawing illustrating road gradient profiles before and after raising Cauldon Bridge with tramway rails from Chatham Street to Cemetery Road",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D4099.2",
+    "sourceId": "crt_d4099_2",
+    "date": "29 September 1905",
+    "creator": "County Borough of Hanley / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/d4099.2",
+    "v": {
+      "480": "53e52320",
+      "w": 600,
+      "h": 515,
+      "p": "d",
+      "f": "9b062640",
+      "t": "17bf0886",
+      "a": {
+        "480": "7972a6cc",
+        "t": "efcda83e"
+      }
+    }
+  },
+  {
+    "file": "crt_1905_d4099_3_caldon_place_bridge_girder_plan.png",
+    "caption": "North Staffordshire Railway engineering cross-section drawing for the reconstruction of Caldon Place Canal Bridge, September 1905, detailing wrought-iron girders at 1 inch to 1 foot (D4099.3)",
+    "alt": "September 1905 North Staffordshire Railway engineering cross-section drawing on linen showing dimensioned wrought-iron girder details for reconstructing Caldon Place Canal Bridge over the Caldon Canal",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D4099.3",
+    "sourceId": "crt_d4099_3",
+    "date": "September 1905",
+    "creator": "North Staffordshire Railway / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE1414",
+    "v": {
+      "480": "0c5d89f5",
+      "w": 600,
+      "h": 308,
+      "p": "d",
+      "f": "db89abae",
+      "t": "f01e67bd",
+      "a": {
+        "480": "6bad9f12",
+        "t": "4aed0a88"
+      }
+    }
+  },
+  {
     "file": "crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg",
     "caption": "Henry Fowler survey of the Caldon Branch of the Trent and Mersey Canal (19th century to 1932, sheet 1; CRT BW109/1/2/5)",
     "alt": "Archival canal survey sheet from the Henry Fowler engineering volume mapping the Caldon Branch alignment, locks and adjoining works in Stoke-on-Trent",
@@ -7401,6 +7451,30 @@
     }
   },
   {
+    "file": "crt_w3_033_d1322_between_hardings_wood_harecastle.jpg",
+    "caption": "Between Hardings Wood & Harecastle Tunnel., 1954 — Canal & River Trust Collections (D1322)",
+    "alt": "Canal & River Trust archival document or illustration (1954, ref D1322): Between Hardings Wood & Harecastle Tunnel. in Staffordshire",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D1322",
+    "sourceId": "crt_wave3_mapsplanstwo170",
+    "date": "1954",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSTWO170",
+    "v": {
+      "480": "4edab8fc",
+      "w": 595,
+      "h": 600,
+      "p": "p",
+      "f": "a7f89f53",
+      "a": {
+        "480": "a2ff6d94",
+        "f": "86c9fd29"
+      }
+    }
+  },
+  {
     "file": "epc_962_leek_road.png",
     "caption": "Official GOV.UK EPC Certificate for 962 Leek Road, ST1 6AT (Band D 64, 76 m²)",
     "alt": "Document capture of the GOV.UK Energy Performance Certificate for 962 Leek Road showing energy rating Band D (64), total floor area of 76 square metres and certificate reference 0857-2826-7964-9103-2761",
@@ -7453,6 +7527,28 @@
         "800": "af5cb995",
         "1200": "f7d7ef6c",
         "f": "c119ff66"
+      }
+    }
+  },
+  {
+    "file": "europeana_1895_bl_staffordshire_knots_map_plate.jpg",
+    "caption": "Map plate from 'Staffordshire Knots: The Book of the Bazaar' (6 November 1895) — British Library via Europeana",
+    "alt": "1895 printed map plate from Staffordshire Knots The Book of the Bazaar published 6 November 1895 and digitised by the British Library via Europeana",
+    "category": "Maps & Aerials",
+    "source": "Europeana / The British Library",
+    "archiveRef": "Europeana 2059209/7381_11232240644_7828fcb916_o_jpg",
+    "sourceId": "europeana_trackc_2059209_7381_staffs_knots_map_1895",
+    "date": "6 November 1895",
+    "creator": "The British Library (via Europeana)",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.europeana.eu/item/2059209/7381_11232240644_7828fcb916_o_jpg",
+    "v": {
+      "w": 400,
+      "h": 592,
+      "p": "p",
+      "f": "5d727248",
+      "a": {
+        "f": "3eea9963"
       }
     }
   },
@@ -8076,6 +8172,268 @@
     }
   },
   {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Bleak Hill (1851) — Staffordshire Past Track (17371)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17371 showing Burslem area Ordnance Survey Maps - Bleak Hill, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17371 ((144/17371))",
+    "sourceId": "pasttrack_p6a3_17371",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17371",
+    "v": {
+      "480": "20f21369",
+      "w": 720,
+      "h": 389,
+      "p": "p",
+      "f": "4eb1c86d",
+      "a": {
+        "480": "fb5201c5",
+        "f": "1533bba5"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_br_17382.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17382)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17382 showing Burslem area Ordnance Survey Maps - Brownhills, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17382 ((144/17382))",
+    "sourceId": "pasttrack_p6a3_17382",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17382",
+    "v": {
+      "480": "c20824e0",
+      "w": 510,
+      "h": 720,
+      "p": "p",
+      "f": "45a0c8ec",
+      "a": {
+        "480": "d77e6313",
+        "f": "4dcd1711"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Brownhills (1851) — Staffordshire Past Track (17385)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17385 showing Burslem area Ordnance Survey Maps - Brownhills, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17385 ((144/17385))",
+    "sourceId": "pasttrack_p6a3_17385",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17385",
+    "v": {
+      "w": 286,
+      "h": 720,
+      "p": "p",
+      "f": "5fec2fdd",
+      "a": {
+        "f": "d6284a20"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17366.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Burslem and Kilncroft (1851) — Staffordshire Past Track (17366)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17366 showing Burslem area Ordnance Survey Maps - Burslem and Kilncroft, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17366 ((144/17366))",
+    "sourceId": "pasttrack_p6a3_17366",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17366",
+    "v": {
+      "480": "fdd4dd7a",
+      "w": 720,
+      "h": 508,
+      "p": "p",
+      "f": "d55a1f31",
+      "a": {
+        "480": "0c3cbb57",
+        "f": "be2abd39"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17370.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17370)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17370 showing Burslem area Ordnance Survey Maps - Burslem, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17370 ((144/17370))",
+    "sourceId": "pasttrack_p6a3_17370",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17370",
+    "v": {
+      "480": "a3c797fd",
+      "w": 720,
+      "h": 494,
+      "p": "p",
+      "f": "97829281",
+      "a": {
+        "480": "6429c667",
+        "f": "bd020638"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Burslem (1851) — Staffordshire Past Track (17387)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17387 showing Burslem area Ordnance Survey Maps - Burslem, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17387 ((144/17387))",
+    "sourceId": "pasttrack_p6a3_17387",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17387",
+    "v": {
+      "480": "77f61db9",
+      "w": 663,
+      "h": 720,
+      "p": "p",
+      "f": "eac62068",
+      "a": {
+        "480": "e9e971c7",
+        "f": "c446e16f"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_co_17372.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17372)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17372 showing Burslem area Ordnance Survey Maps - Cobridge, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17372 ((144/17372))",
+    "sourceId": "pasttrack_p6a3_17372",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17372",
+    "v": {
+      "480": "ad1c14bd",
+      "w": 720,
+      "h": 489,
+      "p": "p",
+      "f": "722954e4",
+      "a": {
+        "480": "a226df29",
+        "f": "3cfc0755"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_co_17373.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17373)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17373 showing Burslem area Ordnance Survey Maps - Cobridge, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17373 ((144/17373))",
+    "sourceId": "pasttrack_p6a3_17373",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17373",
+    "v": {
+      "480": "5ec38cd4",
+      "w": 720,
+      "h": 278,
+      "p": "p",
+      "f": "1750c195",
+      "a": {
+        "480": "497b04f7",
+        "f": "18ef6abc"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_co_17377.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17377)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17377 showing Burslem area Ordnance Survey Maps - Cobridge, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17377 ((144/17377))",
+    "sourceId": "pasttrack_p6a3_17377",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17377",
+    "v": {
+      "480": "3efc25be",
+      "w": 720,
+      "h": 512,
+      "p": "p",
+      "f": "fffcadd8",
+      "a": {
+        "480": "b14923e8",
+        "f": "87776915"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_co_17378.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Cobridge (1851) — Staffordshire Past Track (17378)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17378 showing Burslem area Ordnance Survey Maps - Cobridge, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17378 ((144/17378))",
+    "sourceId": "pasttrack_p6a3_17378",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17378",
+    "v": {
+      "480": "9e6d6db4",
+      "w": 720,
+      "h": 539,
+      "p": "p",
+      "f": "f66bde69",
+      "a": {
+        "480": "fa66a193",
+        "f": "6eb0a16a"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg",
+    "caption": "Burslem area Ordnance Survey Maps - Cobridge and Hot Lane (1851) — Staffordshire Past Track (17379)",
+    "alt": "Archival photograph (1851) from Staffordshire Past Track record 17379 showing Burslem area Ordnance Survey Maps - Cobridge and Hot Lane, Stoke-on-Trent corridor.",
+    "category": "Maps & Aerials",
+    "source": "Potteries Museum & Art Gallery / Staffordshire Past Track",
+    "archiveRef": "Past Track 17379 ((144/17379))",
+    "sourceId": "pasttrack_p6a3_17379",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "date": "1851",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17379",
+    "v": {
+      "480": "6589f3bd",
+      "w": 720,
+      "h": 537,
+      "p": "p",
+      "f": "644e623f",
+      "a": {
+        "480": "bb41097e",
+        "f": "9429307e"
+      }
+    }
+  },
+  {
     "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
     "caption": "23 August 1942 WWII bomb crater behind Heath House Lane, Bucknall (Past Track 21244)",
     "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
@@ -8224,6 +8582,104 @@
     }
   },
   {
+    "file": "potteries_1877_1877_ordnance_survey_map_of_etruria_hall_image.jpg",
+    "caption": "1877 Ordnance Survey Map of Etruria Hall (1877) — ThePotteries.org",
+    "alt": "Archival map (1877) from ThePotteries.org showing 1877 Ordnance Survey Map of Etruria Hall.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org walks/etruria/c",
+    "sourceId": "thepotteries_tracka_walks_etruria_c",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1877",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/walks/etruria/c.htm",
+    "v": {
+      "480": "fb2ff36e",
+      "w": 572,
+      "h": 827,
+      "p": "p",
+      "f": "044f4590",
+      "a": {
+        "480": "4f690218",
+        "f": "e9a76564"
+      }
+    }
+  },
+  {
+    "file": "potteries_1877_the_etruria_works_on_the_1877_ordnance_s_image.jpg",
+    "caption": "The Etruria Works on the 1877 Ordnance Survey Map (1877) — ThePotteries.org",
+    "alt": "Archival map (1877) from ThePotteries.org showing The Etruria Works on the 1877 Ordnance Survey Map.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org walks/etruria/b",
+    "sourceId": "thepotteries_tracka_walks_etruria_b",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1877",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/walks/etruria/b.htm",
+    "v": {
+      "480": "0b3429f6",
+      "w": 602,
+      "h": 866,
+      "p": "p",
+      "f": "a5e8df0d",
+      "a": {
+        "480": "24461e80",
+        "f": "2a80b837"
+      }
+    }
+  },
+  {
+    "file": "potteries_1878_1878_ordnance_survey_map_of_etruria_vill_image.jpg",
+    "caption": "1878 Ordnance Survey map of Etruria Village & Wedgwood Works (1878) — ThePotteries.org",
+    "alt": "Archival map (1878) from ThePotteries.org showing 1878 Ordnance Survey map of Etruria Village & Wedgwood Works.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org walks/etruria/i",
+    "sourceId": "thepotteries_tracka_walks_etruria_i",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1878",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/walks/etruria/i.htm",
+    "v": {
+      "480": "22b5e56f",
+      "800": "9bc1f472",
+      "w": 1036,
+      "h": 734,
+      "p": "p",
+      "f": "d3b90c77",
+      "a": {
+        "480": "670862fc",
+        "800": "7f007d3b",
+        "f": "e0d68e62"
+      }
+    }
+  },
+  {
+    "file": "potteries_1878_1878_ordnance_survey_map_of_lord_street_image.jpg",
+    "caption": "1878 Ordnance Survey map of Lord Street, Etruria Village (1878) — ThePotteries.org",
+    "alt": "Archival map (1878) from ThePotteries.org showing 1878 Ordnance Survey map of Lord Street, Etruria Village.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org walks/etruria/f",
+    "sourceId": "thepotteries_tracka_walks_etruria_f",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1878",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/walks/etruria/f.htm",
+    "v": {
+      "480": "d953786d",
+      "w": 598,
+      "h": 860,
+      "p": "p",
+      "f": "9e439b35",
+      "a": {
+        "480": "0528cfd6",
+        "f": "541490b9"
+      }
+    }
+  },
+  {
     "file": "potteries_1880_os_hanley_bucknall_colliery.png",
     "caption": "1880 OS XII.14 extract: Hanley & Bucknall Colliery and Fellbrook",
     "alt": "Monochrome 1880 Ordnance Survey 25-inch map extract showing Hanley and Bucknall Colliery shafts, mineral sidings and Fellbrook before Trent Terrace was constructed",
@@ -8326,6 +8782,32 @@
     }
   },
   {
+    "file": "potteries_1899_1899_ordnance_survey_map_of_the_steel_wo_image.jpg",
+    "caption": "1899 Ordnance Survey map of the Steel works (1899) — ThePotteries.org",
+    "alt": "Archival map (1899) from ThePotteries.org showing 1899 Ordnance Survey map of the Steel works.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org walks/etruria/o",
+    "sourceId": "thepotteries_tracka_walks_etruria_o",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1899",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/walks/etruria/o.htm",
+    "v": {
+      "480": "79f81a12",
+      "800": "bb4ed7d3",
+      "w": 858,
+      "h": 610,
+      "p": "p",
+      "f": "21e7b305",
+      "a": {
+        "480": "abec7404",
+        "800": "7a5744f5",
+        "f": "0cf25025"
+      }
+    }
+  },
+  {
     "file": "potteries_1900_os_abbey_hulton.jpg",
     "caption": "1900 OS 25-inch extract (ThePotteries.org): Leek Road, Biddulph Valley Branch, Abbey Terrace, Abbey Villas & Abbey Works",
     "alt": "Monochrome 1900 Ordnance Survey 25-inch map extract depicting Leek Road, the Biddulph Valley railway branch, Abbey Terrace, Abbey Villas and Abbey Works",
@@ -8348,6 +8830,32 @@
         "480": "e40a58fe",
         "800": "8ca8ecf2",
         "f": "9b4a4ba4"
+      }
+    }
+  },
+  {
+    "file": "potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg",
+    "caption": "1924 Ordnance Survey map of Etruria Village & Wedgwood Works (1924) — ThePotteries.org",
+    "alt": "Archival map (1924) from ThePotteries.org showing 1924 Ordnance Survey map of Etruria Village & Wedgwood Works.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org walks/etruria/j",
+    "sourceId": "thepotteries_tracka_walks_etruria_j",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1924",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/walks/etruria/j.htm",
+    "v": {
+      "480": "4dbe8af7",
+      "800": "9f7342fb",
+      "w": 962,
+      "h": 678,
+      "p": "p",
+      "f": "3a8a98c7",
+      "a": {
+        "480": "938b0932",
+        "800": "0732d8bb",
+        "f": "1fcb9f98"
       }
     }
   },
