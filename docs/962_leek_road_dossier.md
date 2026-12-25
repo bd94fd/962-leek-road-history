@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3117 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **916 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3234 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **564 entries** in `src/data/commonsSources.json`, **916 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5557,6 +5557,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Privacy Isolation, Homonym Guardrails & Map Metadata Cleanup (-1 out-of-county Alrewas homonym; 5,261 total verified sources across `src/data/sources.ts`):** Enforces shared public visibility filtering across story navigation, deep links, modal fallbacks, and audio queues; removes `ST1 6AT` from public `coal-miners-under-bucknall` manifests; removes out-of-county `pasttrack_p6a3_37194` (Bagnall Lock Bridge, Alrewas) with `\bAlrewas\b` and `\bBagnall\s+Lock\b` homonym guards; recategorizes 21 historic maps into `Maps & Aerials`; clears 76 `(0, 0)` Commons placeholders; wires all 18 CRT `D0901` Caldon Canal subsidence plans; and removes 9 out-of-bounds `nls-25inch` story overrides with coverage-safe layer routing.
 - **Batch 3 — Notion Syncs #70–#75 Research & Story Enrichment (+3 net-new verified sources; 5,264 total verified sources across `src/data/sources.ts`):** Ingests the 1901 *Engineering and Mining Journal* Sneyd Colliery electrical plant report (woven into `deep-pit-sneyd-and-mossfield-disasters`), Ainsworth et al. (2018) peer-reviewed geophysical survey of three Abbey Hulton WWII Stanton air-raid shelters beside Hulton Abbey (woven into `corridor-home-front-civil-defence`), VCH Vol. 3 & Vol. 8 Hulton 1086 Domesday, 1856 chancel farmhouse, and 1951 Keele estate farm break-up records (woven into `monks-of-hulton-abbey`), and Thomas Cooper's 1873 autobiography correction for William Parker's burning Hanley house and Burslem discharge / Leicester arrest (`hanley-pottery-bucknall-new-road`); logs two uninspected BGS/MRA Sneyd mine-plan catalogue leads (`21859757`, `21923829`) under strict non-OGL / Section 4.5 no-AI-input quarantine; sharpens nine quarantined secondary leads (including PII-redacted commercial-only 2004 London Gazette `L-57301-21111` address evidence for The Globe Hotel at 224 Bucknall New Road); and regenerates ONLY the 8 Whisper-verified Midlands Chatterbox-Turbo v5 MP3 tracks for the 4 edited stories.
 - **Batch 4A — Staffordshire Past Track & ThePotteries.org Historic Photographs (+131 net-new verified sources; 5,395 total verified sources across `src/data/sources.ts`):** Ingests 140 verified historic photographs, maps, and archival scans (100 Staffordshire Past Track, 40 ThePotteries.org; 108 Story-matched inline plates across 28 Stories + 32 `wider_potteries_unpinned` plates) while skipping 5 items (1 non-Potteries outlier, 1 exact SHA-256 duplicate, and 3 tiny thumbnails <250px).
+- **Batch 4B — Flickr, Geograph Britain and Ireland & Wikimedia Commons Historic Photographs (+117 net-new verified sources; 5,512 total verified sources across `src/data/sources.ts`):** Ingests 117 verified heritage photographs (50 Flickr, 36 Geograph Britain and Ireland, 31 Wikimedia Commons; 106 Story-matched inline plates across 25 Stories + 11 `wider_potteries_unpinned` plates, including 18 pre-1990 vintage captures with preserved capture dates) while skipping 3 off-topic/non-Potteries Wikimedia Commons outliers (`#113` geese footprints, `#115` 2015 Tour of Britain promotional coach, `#116` Heswall bus station) and re-scoping 2 items (`#18` Walsall PMT bus, `#82` Stockton Brook golf course) to `wider_potteries_unpinned`.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -7968,6 +7969,358 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Huntbach Street, Hanley (1907) (1907, Hanley) — ThePotteries.org](../public/images/thepotteries_1907_streets_hanley_huntbach_st_1907_1.jpg)
 *Huntbach Street, Hanley (1907) (1907, Hanley) — ThePotteries.org*
+
+
+![Old Train Line Pathway, Site of the former Adderley Green Colliery (January 2020, Brian Deegan, Geograph 6371088 (SJ9244)) — Geograph Britain and Ireland](../public/images/geograph_2020_old_train_line_pathway_site_of_the_6371088.jpg)
+*Old Train Line Pathway, Site of the former Adderley Green Colliery (January 2020, Brian Deegan, Geograph 6371088 (SJ9244)) — Geograph Britain and Ireland*
+
+![775. 775 EVT: Potteries (1959, chucklebuster) — Flickr archival photograph (Flickr 50771528192)](../public/images/flickr_1959_50771528192_775_775_evt_potteries.jpg)
+*775. 775 EVT: Potteries (1959, chucklebuster) — Flickr archival photograph (Flickr 50771528192)*
+
+![Potteries Motor Traction . S5626 WJO744 . Hanley Bus Station , Staffordshire (August 1969, AndrewHAs) — Flickr archival photograph (Flickr 49120998671)](../public/images/flickr_1969_49120998671_potteries_motor_traction_s5626_wjo.jpg)
+*Potteries Motor Traction . S5626 WJO744 . Hanley Bus Station , Staffordshire (August 1969, AndrewHAs) — Flickr archival photograph (Flickr 49120998671)*
+
+![Potteries Electric Traction (1928, Deltabus) — Flickr archival photograph (Flickr 4603814891)](../public/images/flickr_1928_4603814891_potteries_electric_traction.jpg)
+*Potteries Electric Traction (1928, Deltabus) — Flickr archival photograph (Flickr 4603814891)*
+
+![Red Lion (April 2024, tarboat) — Flickr archival photograph (Flickr 53716175900)](../public/images/flickr_2024_53716175900_red_lion.jpg)
+*Red Lion (April 2024, tarboat) — Flickr archival photograph (Flickr 53716175900)*
+
+![Potteries Motor Traction, Stoke on Trent, Staffordshire : advert issued c1960 (c. 1960, mikeyashworth) — Flickr archival photograph (Flickr 51370266533)](../public/images/flickr_1960_51370266533_potteries_motor_traction_stoke_on.jpg)
+*Potteries Motor Traction, Stoke on Trent, Staffordshire : advert issued c1960 (c. 1960, mikeyashworth) — Flickr archival photograph (Flickr 51370266533)*
+
+![Henry Warrington, Stoke On Trent (September 2011, tarboat) — Flickr archival photograph (Flickr 6185025567)](../public/images/flickr_2011_6185025567_henry_warrington_stoke_on_trent.jpg)
+*Henry Warrington, Stoke On Trent (September 2011, tarboat) — Flickr archival photograph (Flickr 6185025567)*
+
+![Henry Warrington & Son (September 2009, tarboat) — Flickr archival photograph (Flickr 6812749591)](../public/images/flickr_2009_6812749591_henry_warrington_and_son.jpg)
+*Henry Warrington & Son (September 2009, tarboat) — Flickr archival photograph (Flickr 6812749591)*
+
+![The Sneyd Collieries Monument (December 2025, Reading Tom) — Flickr archival photograph (Flickr 55205575921)](../public/images/flickr_2025_55205575921_the_sneyd_collieries_monument.jpg)
+*The Sneyd Collieries Monument (December 2025, Reading Tom) — Flickr archival photograph (Flickr 55205575921)*
+
+![Potter Edward Potter - STOKE-ON-TRENT (HANLEY) CEMETERY (February 2016, BJohncock) — Flickr archival photograph (Flickr 25878063736)](../public/images/flickr_2016_25878063736_potter_edward_potter_stoke_on_tren.jpg)
+*Potter Edward Potter - STOKE-ON-TRENT (HANLEY) CEMETERY (February 2016, BJohncock) — Flickr archival photograph (Flickr 25878063736)*
+
+![Stockton Brook (September 2007, tarboat) — Flickr archival photograph (Flickr 2422519161)](../public/images/flickr_2007_2422519161_stockton_brook.jpg)
+*Stockton Brook (September 2007, tarboat) — Flickr archival photograph (Flickr 2422519161)*
+
+![Pumping station (August 2008, tarboat) — Flickr archival photograph (Flickr 51117629630)](../public/images/flickr_2008_51117629630_pumping_station.jpg)
+*Pumping station (August 2008, tarboat) — Flickr archival photograph (Flickr 51117629630)*
+
+![Mill Meece pumping station (March 2017, bishib70) — Flickr archival photograph (Flickr 49522696952)](../public/images/flickr_2017_49522696952_mill_meece_pumping_station.jpg)
+*Mill Meece pumping station (March 2017, bishib70) — Flickr archival photograph (Flickr 49522696952)*
+
+![Bucknall Hospital, Stoke on Trent, Staffordshire (September 2016, Raven Photography by Jenna Goodwin) — Flickr archival photograph (Flickr 29857448721)](../public/images/flickr_2016_29857448721_bucknall_hospital_stoke_on_trent_s.jpg)
+*Bucknall Hospital, Stoke on Trent, Staffordshire (September 2016, Raven Photography by Jenna Goodwin) — Flickr archival photograph (Flickr 29857448721)*
+
+![242A19 (1970s, alansnatt) — Flickr archival photograph (Flickr 34276358083)](../public/images/flickr_1970_34276358083_242a19.jpg)
+*242A19 (1970s, alansnatt) — Flickr archival photograph (Flickr 34276358083)*
+
+![Princess Margaret arrives at concert (1958, romanbenedikhanson) — Flickr archival photograph (Flickr 9636989553)](../public/images/flickr_1958_9636989553_princess_margaret_arrives_at_conce.jpg)
+*Princess Margaret arrives at concert (1958, romanbenedikhanson) — Flickr archival photograph (Flickr 9636989553)*
+
+![Hanley War Memorial and Town Hall (December 2019, Brian Deegan, Geograph 6342561 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2019_hanley_war_memorial_and_town_hall_6342561.jpg)
+*Hanley War Memorial and Town Hall (December 2019, Brian Deegan, Geograph 6342561 (SJ8847)) — Geograph Britain and Ireland*
+
+![Potteries Motor Traction ( PMT ) . L1032 AEH132C . ( near ) Walsall Bus Station (June 1970, AndrewHAs) — Flickr archival photograph (Flickr 49958628388)](../public/images/flickr_1970_49958628388_potteries_motor_traction_pmt_l1032.jpg)
+*Potteries Motor Traction ( PMT ) . L1032 AEH132C . ( near ) Walsall Bus Station (June 1970, AndrewHAs) — Flickr archival photograph (Flickr 49958628388)*
+
+![455. D455 ERE: PMT (1987, chucklebuster) — Flickr archival photograph (Flickr 55622366807)](../public/images/flickr_1987_55622366807_455_d455_ere_pmt.jpg)
+*455. D455 ERE: PMT (1987, chucklebuster) — Flickr archival photograph (Flickr 55622366807)*
+
+![Stoke - Glebe Street 1968 (1968, Ken_Davis_Archive) — Flickr archival photograph (Flickr 5354235040)](../public/images/flickr_1968_5354235040_stoke_glebe_street_1968.jpg)
+*Stoke - Glebe Street 1968 (1968, Ken_Davis_Archive) — Flickr archival photograph (Flickr 5354235040)*
+
+![Last man out. (1961, Renown) — Flickr archival photograph (Flickr 52178042275)](../public/images/flickr_1961_52178042275_last_man_out.jpg)
+*Last man out. (1961, Renown) — Flickr archival photograph (Flickr 52178042275)*
+
+![Patera Building 1982 Prototype 01 (1982, smallritual) — Flickr archival photograph (Flickr 4680453584)](../public/images/flickr_1982_4680453584_patera_building_1982_prototype_01.jpg)
+*Patera Building 1982 Prototype 01 (1982, smallritual) — Flickr archival photograph (Flickr 4680453584)*
+
+![Shelton Bar Steelworks (1978, nicksarebi) — Flickr archival photograph (Flickr 2663799781)](../public/images/flickr_1978_2663799781_shelton_bar_steelworks.jpg)
+*Shelton Bar Steelworks (1978, nicksarebi) — Flickr archival photograph (Flickr 2663799781)*
+
+![The Steel Man (1970, Granpic) — Flickr archival photograph (Flickr 30920153717)](../public/images/flickr_1970_30920153717_the_steel_man.jpg)
+*The Steel Man (1970, Granpic) — Flickr archival photograph (Flickr 30920153717)*
+
+![Hanley Deep Pit, North Staffordshire (1930s, Daveylamp) — Flickr archival photograph (Flickr 5642930057)](../public/images/flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg)
+*Hanley Deep Pit, North Staffordshire (1930s, Daveylamp) — Flickr archival photograph (Flickr 5642930057)*
+
+![H Warrington & Son Stoke on Trent - Found Blackburn, Lancs. 2018 (August 2018, old frechevillian's brick collection) — Flickr archival photograph (Flickr 44279319512)](../public/images/flickr_2018_44279319512_h_warrington_and_son_stoke_on_tren.jpg)
+*H Warrington & Son Stoke on Trent - Found Blackburn, Lancs. 2018 (August 2018, old frechevillian's brick collection) — Flickr archival photograph (Flickr 44279319512)*
+
+![H Warrington Stoke on Trent - Found Southwick, Northants. 2017 (November 2017, old frechevillian's brick collection) — Flickr archival photograph (Flickr 39213707334)](../public/images/flickr_2017_39213707334_h_warrington_stoke_on_trent_found.jpg)
+*H Warrington Stoke on Trent - Found Southwick, Northants. 2017 (November 2017, old frechevillian's brick collection) — Flickr archival photograph (Flickr 39213707334)*
+
+![A mixture of styles in brickwork. (September 2014, stokeyouth1) — Flickr archival photograph (Flickr 15532021041)](../public/images/flickr_2014_15532021041_a_mixture_of_styles_in_brickwork.jpg)
+*A mixture of styles in brickwork. (September 2014, stokeyouth1) — Flickr archival photograph (Flickr 15532021041)*
+
+![An old potbank in good hands. (February 2014, stokeyouth1) — Flickr archival photograph (Flickr 12779059404)](../public/images/flickr_2014_12779059404_an_old_potbank_in_good_hands.jpg)
+*An old potbank in good hands. (February 2014, stokeyouth1) — Flickr archival photograph (Flickr 12779059404)*
+
+![Johnson - Stanley Joseph Johnson - BUCKNALL (ST. MARY) CHURCHYARD (April 2016, BJohncock) — Flickr archival photograph (Flickr 26585032432)](../public/images/flickr_2016_26585032432_johnson_stanley_joseph_johnson_buc.jpg)
+*Johnson - Stanley Joseph Johnson - BUCKNALL (ST. MARY) CHURCHYARD (April 2016, BJohncock) — Flickr archival photograph (Flickr 26585032432)*
+
+![kelsall - Ernest Kelsall - BUCKNALL (ST. MARY) CHURCHYARD (April 2016, BJohncock) — Flickr archival photograph (Flickr 26612284901)](../public/images/flickr_2016_26612284901_kelsall_ernest_kelsall_bucknall_st.jpg)
+*kelsall - Ernest Kelsall - BUCKNALL (ST. MARY) CHURCHYARD (April 2016, BJohncock) — Flickr archival photograph (Flickr 26612284901)*
+
+![The Albion Hotel, Hanley (March 2024, Jonathan Hutchins, Geograph 7737599 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_the_albion_hotel_hanley_7737599.jpg)
+*The Albion Hotel, Hanley (March 2024, Jonathan Hutchins, Geograph 7737599 (SJ8847)) — Geograph Britain and Ireland*
+
+![Leek Brook Junction (1981, Tilt Cab Man) — Flickr archival photograph (Flickr 44119249704)](../public/images/flickr_1981_44119249704_leek_brook_junction.jpg)
+*Leek Brook Junction (1981, Tilt Cab Man) — Flickr archival photograph (Flickr 44119249704)*
+
+![Steel man (1976, oildrum1) — Flickr archival photograph (Flickr 52837176721)](../public/images/flickr_1976_52837176721_steel_man.jpg)
+*Steel man (1976, oildrum1) — Flickr archival photograph (Flickr 52837176721)*
+
+![Hanley Deep Pit (1960, The Crewe Chronicler) — Flickr archival photograph (Flickr 51176163337)](../public/images/flickr_1960_51176163337_hanley_deep_pit.jpg)
+*Hanley Deep Pit (1960, The Crewe Chronicler) — Flickr archival photograph (Flickr 51176163337)*
+
+![Bentilee 1968 (1968, Ken_Davis_Archive) — Flickr archival photograph (Flickr 8671497023)](../public/images/flickr_1968_8671497023_bentilee_1968.jpg)
+*Bentilee 1968 (1968, Ken_Davis_Archive) — Flickr archival photograph (Flickr 8671497023)*
+
+![A third incarnation? (April 2019, stokeyouth1) — Flickr archival photograph (Flickr 40558127453)](../public/images/flickr_2019_40558127453_a_third_incarnation.jpg)
+*A third incarnation? (April 2019, stokeyouth1) — Flickr archival photograph (Flickr 40558127453)*
+
+![Narrowboat at Kidd's Bridge near Endon, Staffordshire (October 1985, Steve Larkins, Geograph 8440249 (SJ9353)) — Geograph Britain and Ireland](../public/images/geograph_1985_narrowboat_at_kidd_s_bridge_near_e_8440249.jpg)
+*Narrowboat at Kidd's Bridge near Endon, Staffordshire (October 1985, Steve Larkins, Geograph 8440249 (SJ9353)) — Geograph Britain and Ireland*
+
+![A beautifully lit wasteland. (January 2012, stokeyouth1) — Flickr archival photograph (Flickr 6710735529)](../public/images/flickr_2012_6710735529_a_beautifully_lit_wasteland.jpg)
+*A beautifully lit wasteland. (January 2012, stokeyouth1) — Flickr archival photograph (Flickr 6710735529)*
+
+![Shelton Bar Worker (July 2023, oildrum1) — Flickr archival photograph (Flickr 53102171303)](../public/images/flickr_2023_53102171303_shelton_bar_worker.jpg)
+*Shelton Bar Worker (July 2023, oildrum1) — Flickr archival photograph (Flickr 53102171303)*
+
+![Burslem Sneyd Colliery (September 2008, Pitheadgear) — Flickr archival photograph (Flickr 2839572884)](../public/images/flickr_2008_2839572884_burslem_sneyd_colliery.jpg)
+*Burslem Sneyd Colliery (September 2008, Pitheadgear) — Flickr archival photograph (Flickr 2839572884)*
+
+![Sneyd Colliery Burslem (June 2011, tarboat) — Flickr archival photograph (Flickr 5873062223)](../public/images/flickr_2011_5873062223_sneyd_colliery_burslem.jpg)
+*Sneyd Colliery Burslem (June 2011, tarboat) — Flickr archival photograph (Flickr 5873062223)*
+
+![Sneyd Colliery Burslem obverse (June 2011, tarboat) — Flickr archival photograph (Flickr 5873062217)](../public/images/flickr_2011_5873062217_sneyd_colliery_burslem_obverse.jpg)
+*Sneyd Colliery Burslem obverse (June 2011, tarboat) — Flickr archival photograph (Flickr 5873062217)*
+
+![Not sure whether I'm a fan of this pipe! (October 2011, stokeyouth1) — Flickr archival photograph (Flickr 6407418663)](../public/images/flickr_2011_6407418663_not_sure_whether_i_m_a_fan_of_this.jpg)
+*Not sure whether I'm a fan of this pipe! (October 2011, stokeyouth1) — Flickr archival photograph (Flickr 6407418663)*
+
+![Stockton Brook Pumping Station, Caldon Canal (November 2016, Jason_Hood) — Flickr archival photograph (Flickr 30594744584)](../public/images/flickr_2016_30594744584_stockton_brook_pumping_station_cal.jpg)
+*Stockton Brook Pumping Station, Caldon Canal (November 2016, Jason_Hood) — Flickr archival photograph (Flickr 30594744584)*
+
+![Victorian Stockton Brook Pumping Station (August 2018, Kev Gregory (General)) — Flickr archival photograph (Flickr 44211000571)](../public/images/flickr_2018_44211000571_victorian_stockton_brook_pumping_s.jpg)
+*Victorian Stockton Brook Pumping Station (August 2018, Kev Gregory (General)) — Flickr archival photograph (Flickr 44211000571)*
+
+![Stockton Brook pumping station (April 2013, Mick Erwin) — Flickr archival photograph (Flickr 8609335505)](../public/images/flickr_2013_8609335505_stockton_brook_pumping_station.jpg)
+*Stockton Brook pumping station (April 2013, Mick Erwin) — Flickr archival photograph (Flickr 8609335505)*
+
+![Stockton Brook Waterworks and Pumping Station (March 2026, J.G_photos) — Flickr archival photograph (Flickr 55166798797)](../public/images/flickr_2026_55166798797_stockton_brook_waterworks_and_pump.jpg)
+*Stockton Brook Waterworks and Pumping Station (March 2026, J.G_photos) — Flickr archival photograph (Flickr 55166798797)*
+
+![Hanley Fire station (July 2005, sportpix99) — Flickr archival photograph (Flickr 5934164263)](../public/images/flickr_2005_5934164263_hanley_fire_station.jpg)
+*Hanley Fire station (July 2005, sportpix99) — Flickr archival photograph (Flickr 5934164263)*
+
+![Hanley Fire Station, Staffordshire (January 2009, Triple9photography) — Flickr archival photograph (Flickr 3196470725)](../public/images/flickr_2009_3196470725_hanley_fire_station_staffordshire.jpg)
+*Hanley Fire Station, Staffordshire (January 2009, Triple9photography) — Flickr archival photograph (Flickr 3196470725)*
+
+![Staffordshire Fire & Rescue Service (Hanley) (April 2017, ferryjammy) — Flickr archival photograph (Flickr 33682599093)](../public/images/flickr_2017_33682599093_staffordshire_fire_and_rescue_serv.jpg)
+*Staffordshire Fire & Rescue Service (Hanley) (April 2017, ferryjammy) — Flickr archival photograph (Flickr 33682599093)*
+
+![Staffordshire Fire And Rescue Service Hanley Fire Station (June 2026, MattyB97) — Flickr archival photograph (Flickr 55334457414)](../public/images/flickr_2026_55334457414_staffordshire_fire_and_rescue_serv.jpg)
+*Staffordshire Fire And Rescue Service Hanley Fire Station (June 2026, MattyB97) — Flickr archival photograph (Flickr 55334457414)*
+
+![hanley cemetery 033 (May 2012, cheryl jones was mackay) — Flickr archival photograph (Flickr 7676451334)](../public/images/flickr_2012_7676451334_hanley_cemetery_033.jpg)
+*hanley cemetery 033 (May 2012, cheryl jones was mackay) — Flickr archival photograph (Flickr 7676451334)*
+
+![hanley cemetery 109 (May 2012, cheryl jones was mackay) — Flickr archival photograph (Flickr 7676672388)](../public/images/flickr_2012_7676672388_hanley_cemetery_109.jpg)
+*hanley cemetery 109 (May 2012, cheryl jones was mackay) — Flickr archival photograph (Flickr 7676672388)*
+
+![War memorial, Hanley (March 2024, Jonathan Hutchins, Geograph 7739134 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_war_memorial_hanley_7739134.jpg)
+*War memorial, Hanley (March 2024, Jonathan Hutchins, Geograph 7739134 (SJ8847)) — Geograph Britain and Ireland*
+
+![Canal in Stoke-on-Trent (September 2011, Roger D Kidd, Geograph 7149773 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2011_canal_in_stoke_on_trent_7149773.jpg)
+*Canal in Stoke-on-Trent (September 2011, Roger D Kidd, Geograph 7149773 (SJ8746)) — Geograph Britain and Ireland*
+
+![Former town hall, Hanley (March 2024, Jonathan Hutchins, Geograph 7739150 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_former_town_hall_hanley_7739150.jpg)
+*Former town hall, Hanley (March 2024, Jonathan Hutchins, Geograph 7739150 (SJ8847)) — Geograph Britain and Ireland*
+
+![Pot dogs at Hanley municipal offices (September 2026, Alan Murray-Rust, Geograph 8455790 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2026_pot_dogs_at_hanley_municipal_offic_8455790.jpg)
+*Pot dogs at Hanley municipal offices (September 2026, Alan Murray-Rust, Geograph 8455790 (SJ8847)) — Geograph Britain and Ireland*
+
+![Cruising on The Caldon Canal near Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6372099 (SJ9048)) — Geograph Britain and Ireland](../public/images/geograph_2019_cruising_on_the_caldon_canal_near_6372099.jpg)
+*Cruising on The Caldon Canal near Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6372099 (SJ9048)) — Geograph Britain and Ireland*
+
+![Canal maintenance north-east of Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6372172 (SJ9048)) — Geograph Britain and Ireland](../public/images/geograph_2019_canal_maintenance_north_east_of_st_6372172.jpg)
+*Canal maintenance north-east of Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6372172 (SJ9048)) — Geograph Britain and Ireland*
+
+![Etruria Industrial Museum - beam engine (November 2009, Chris Allen, Geograph 6906457 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2009_etruria_industrial_museum_beam_eng_6906457.jpg)
+*Etruria Industrial Museum - beam engine (November 2009, Chris Allen, Geograph 6906457 (SJ8746)) — Geograph Britain and Ireland*
+
+![Ivy House Lift Bridge near Hanley, Stoke-on-Trent (July 2015) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2015_ivy_house_lift_bridge_near_hanley_5578802.jpg)
+*Ivy House Lift Bridge near Hanley, Stoke-on-Trent (July 2015) — Roger Kidd (Wikimedia Commons)*
+
+![The Old Registry, Hanley Cemetery (March 2014) — Rept0n1x (Wikimedia Commons)](../public/images/commons_2014_the_old_registry_hanley_cemetery_b4b63.jpg)
+*The Old Registry, Hanley Cemetery (March 2014) — Rept0n1x (Wikimedia Commons)*
+
+![Disused railway near Milton, Stoke-on-Trent (May 2011) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2011_disused_railway_near_milton_stoke_2488107.jpg)
+*Disused railway near Milton, Stoke-on-Trent (May 2011) — Roger Kidd (Wikimedia Commons)*
+
+![Disused railway track bed near Milton, Stoke-on-Trent (May 2011) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2011_disused_railway_track_bed_near_mil_2488503.jpg)
+*Disused railway track bed near Milton, Stoke-on-Trent (May 2011) — Roger Kidd (Wikimedia Commons)*
+
+![Leekbrook - Geograph-6345849-by-Brian-Deegan (December 2019) — Brian Deegan (Wikimedia Commons)](../public/images/commons_2019_leekbrook_geograph_6345849_by_bria_6345849.jpg)
+*Leekbrook - Geograph-6345849-by-Brian-Deegan (December 2019) — Brian Deegan (Wikimedia Commons)*
+
+![View of St Luke's Church, Endon from the south-west (March 2025, Rod Grealish, Geograph 8007773 (SJ9253)) — Geograph Britain and Ireland](../public/images/geograph_2025_view_of_st_luke_s_church_endon_fro_8007773.jpg)
+*View of St Luke's Church, Endon from the south-west (March 2025, Rod Grealish, Geograph 8007773 (SJ9253)) — Geograph Britain and Ireland*
+
+![The Man of Fire (March 2024, Jonathan Hutchins, Geograph 7744750 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_the_man_of_fire_7744750.jpg)
+*The Man of Fire (March 2024, Jonathan Hutchins, Geograph 7744750 (SJ8847)) — Geograph Britain and Ireland*
+
+![Demolition in Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 4168534 (SJ8647)) — Geograph Britain and Ireland](../public/images/geograph_2014_demolition_in_etruria_stoke_on_tre_4168534.jpg)
+*Demolition in Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 4168534 (SJ8647)) — Geograph Britain and Ireland*
+
+![Berry Hill Fields (November 2016, Jonathan Hutchins, Geograph 5190902 (SJ8945)) — Geograph Britain and Ireland](../public/images/geograph_2016_berry_hill_fields_5190902.jpg)
+*Berry Hill Fields (November 2016, Jonathan Hutchins, Geograph 5190902 (SJ8945)) — Geograph Britain and Ireland*
+
+![Caldon Canal south-east of Hanley, Stoke-on-Trent (July 2015, Roger D Kidd, Geograph 5578065 (SJ8947)) — Geograph Britain and Ireland](../public/images/geograph_2015_caldon_canal_south_east_of_hanley_5578065.jpg)
+*Caldon Canal south-east of Hanley, Stoke-on-Trent (July 2015, Roger D Kidd, Geograph 5578065 (SJ8947)) — Geograph Britain and Ireland*
+
+![Derelict canalside factory near Hanley, Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6369622 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2019_derelict_canalside_factory_near_ha_6369622.jpg)
+*Derelict canalside factory near Hanley, Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6369622 (SJ8847)) — Geograph Britain and Ireland*
+
+![Derelict factory by the Caldon Canal near Hanley, Stoke-on-Trent (September 2009, Roger D Kidd, Geograph 6108723 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2009_derelict_factory_by_the_caldon_can_6108723.jpg)
+*Derelict factory by the Caldon Canal near Hanley, Stoke-on-Trent (September 2009, Roger D Kidd, Geograph 6108723 (SJ8847)) — Geograph Britain and Ireland*
+
+![Caldon Canal south-east of Hanley in Stoke-on-Trent (September 2009, Roger D Kidd, Geograph 6108721 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2009_caldon_canal_south_east_of_hanley_6108721.jpg)
+*Caldon Canal south-east of Hanley in Stoke-on-Trent (September 2009, Roger D Kidd, Geograph 6108721 (SJ8847)) — Geograph Britain and Ireland*
+
+![River Trent - Downstream of the A50 (September 2009, John M, Geograph 1501783 (SJ8846)) — Geograph Britain and Ireland](../public/images/geograph_2009_river_trent_downstream_of_the_a50_1501783.jpg)
+*River Trent - Downstream of the A50 (September 2009, John M, Geograph 1501783 (SJ8846)) — Geograph Britain and Ireland*
+
+![Hanley Flats, Stoke-on-Trent (August 2015, Stu JP, Geograph 4615545 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2015_hanley_flats_stoke_on_trent_4615545.jpg)
+*Hanley Flats, Stoke-on-Trent (August 2015, Stu JP, Geograph 4615545 (SJ8847)) — Geograph Britain and Ireland*
+
+![Caldon Canal near Northwood in Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6341742 (SJ8948)) — Geograph Britain and Ireland](../public/images/geograph_2019_caldon_canal_near_northwood_in_sto_6341742.jpg)
+*Caldon Canal near Northwood in Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6341742 (SJ8948)) — Geograph Britain and Ireland*
+
+![Canalside housing near Northwood, Stoke-on-Trent (July 2015, Roger D Kidd, Geograph 5579814 (SJ8948)) — Geograph Britain and Ireland](../public/images/geograph_2015_canalside_housing_near_northwood_s_5579814.jpg)
+*Canalside housing near Northwood, Stoke-on-Trent (July 2015, Roger D Kidd, Geograph 5579814 (SJ8948)) — Geograph Britain and Ireland*
+
+![Canal and housing near Northwood, Stoke-on-Trent (May 2011, Roger D Kidd, Geograph 2483457 (SJ8948)) — Geograph Britain and Ireland](../public/images/geograph_2011_canal_and_housing_near_northwood_s_2483457.jpg)
+*Canal and housing near Northwood, Stoke-on-Trent (May 2011, Roger D Kidd, Geograph 2483457 (SJ8948)) — Geograph Britain and Ireland*
+
+![Caldon canal near Northwood, Stoke-on-Trent (July 2015, Roger D Kidd, Geograph 5579824 (SJ8948)) — Geograph Britain and Ireland](../public/images/geograph_2015_caldon_canal_near_northwood_stoke_5579824.jpg)
+*Caldon canal near Northwood, Stoke-on-Trent (July 2015, Roger D Kidd, Geograph 5579824 (SJ8948)) — Geograph Britain and Ireland*
+
+![Botany Bay Bridge north-east of Hanley, Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6341170 (SJ8948)) — Geograph Britain and Ireland](../public/images/geograph_2019_botany_bay_bridge_north_east_of_ha_6341170.jpg)
+*Botany Bay Bridge north-east of Hanley, Stoke-on-Trent (September 2019, Roger D Kidd, Geograph 6341170 (SJ8948)) — Geograph Britain and Ireland*
+
+![Golf course south of Stockton Brook in Staffordshire (September 2009, Roger D Kidd, Geograph 6088781 (SJ9151)) — Geograph Britain and Ireland](../public/images/geograph_2009_golf_course_south_of_stockton_broo_6088781.jpg)
+*Golf course south of Stockton Brook in Staffordshire (September 2009, Roger D Kidd, Geograph 6088781 (SJ9151)) — Geograph Britain and Ireland*
+
+![Narrowboat near Abbey Hulton, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_narrowboat_near_abbey_hulton_stoke_6372117.jpg)
+*Narrowboat near Abbey Hulton, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Disused social club, Bentilee (July 2013) — David Weston (Wikimedia Commons)](../public/images/commons_2013_disused_social_club_bentilee_3562806.jpg)
+*Disused social club, Bentilee (July 2013) — David Weston (Wikimedia Commons)*
+
+![Berryhill Working Men's Club, Bentilee (July 2019) — David Weston (Wikimedia Commons)](../public/images/commons_2019_berryhill_working_men_s_club_benti_6212387.jpg)
+*Berryhill Working Men's Club, Bentilee (July 2019) — David Weston (Wikimedia Commons)*
+
+![Chelmsford Drive, Bentilee (July 2013) — David Weston (Wikimedia Commons)](../public/images/commons_2013_chelmsford_drive_bentilee_3561683.jpg)
+*Chelmsford Drive, Bentilee (July 2013) — David Weston (Wikimedia Commons)*
+
+![All Saints Church, Joiners Square (January 2002) — Steven Birks (Wikimedia Commons)](../public/images/commons_2002_all_saints_church_joiners_square_344847.jpg)
+*All Saints Church, Joiners Square (January 2002) — Steven Birks (Wikimedia Commons)*
+
+![Railway and pipe bridge at Stockton Brook, Stoke-on-Trent (August 2015, Roger D Kidd, Geograph 6867636 (SJ9152)) — Geograph Britain and Ireland](../public/images/geograph_2015_railway_and_pipe_bridge_at_stockto_6867636.jpg)
+*Railway and pipe bridge at Stockton Brook, Stoke-on-Trent (August 2015, Roger D Kidd, Geograph 6867636 (SJ9152)) — Geograph Britain and Ireland*
+
+![Canal approaching Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 6931846 (SJ8647)) — Geograph Britain and Ireland](../public/images/geograph_2014_canal_approaching_etruria_stoke_on_6931846.jpg)
+*Canal approaching Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 6931846 (SJ8647)) — Geograph Britain and Ireland*
+
+![Disused canalside land north of Etruria, Stoke-on-Trent (September 2011, Roger D Kidd, Geograph 7143689 (SJ8648)) — Geograph Britain and Ireland](../public/images/geograph_2011_disused_canalside_land_north_of_et_7143689.jpg)
+*Disused canalside land north of Etruria, Stoke-on-Trent (September 2011, Roger D Kidd, Geograph 7143689 (SJ8648)) — Geograph Britain and Ireland*
+
+![Forge Lane in Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 6936166 (SJ8647)) — Geograph Britain and Ireland](../public/images/geograph_2014_forge_lane_in_etruria_stoke_on_tre_6936166.jpg)
+*Forge Lane in Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 6936166 (SJ8647)) — Geograph Britain and Ireland*
+
+![Media Way in Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 6936114 (SJ8647)) — Geograph Britain and Ireland](../public/images/geograph_2014_media_way_in_etruria_stoke_on_tren_6936114.jpg)
+*Media Way in Etruria, Stoke-on-Trent (September 2014, Roger D Kidd, Geograph 6936114 (SJ8647)) — Geograph Britain and Ireland*
+
+![The Tontine Shops, Hanley (March 2024, Jonathan Hutchins, Geograph 7744712 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_the_tontine_shops_hanley_7744712.jpg)
+*The Tontine Shops, Hanley (March 2024, Jonathan Hutchins, Geograph 7744712 (SJ8847)) — Geograph Britain and Ireland*
+
+![VictoriaHall.Hanley (2008) — Aatho09 at English Wikipedia (Wikimedia Commons)](../public/images/commons_2008_victoriahall_hanley_b4b94.jpg)
+*VictoriaHall.Hanley (2008) — Aatho09 at English Wikipedia (Wikimedia Commons)*
+
+![Victoria Hall, Hanley (October 2012) — Peter Barr (Wikimedia Commons)](../public/images/commons_2012_victoria_hall_hanley_3179390.jpg)
+*Victoria Hall, Hanley (October 2012) — Peter Barr (Wikimedia Commons)*
+
+![Victoria Hall, Hanley (June 2013) — Richard Vince (Wikimedia Commons)](../public/images/commons_2013_victoria_hall_hanley_3670634.jpg)
+*Victoria Hall, Hanley (June 2013) — Richard Vince (Wikimedia Commons)*
+
+![Hanley - Victoria Hall (June 2012) — Dave Bevis (Wikimedia Commons)](../public/images/commons_2012_hanley_victoria_hall_3000986.jpg)
+*Hanley - Victoria Hall (June 2012) — Dave Bevis (Wikimedia Commons)*
+
+![Victoria Hall, Hanley (March 2024) — Jonathan Hutchins (Wikimedia Commons)](../public/images/commons_2024_victoria_hall_hanley_7737610.jpg)
+*Victoria Hall, Hanley (March 2024) — Jonathan Hutchins (Wikimedia Commons)*
+
+![Bottle kiln and housing south-east of Hanley, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_bottle_kiln_and_housing_south_east_6368835.jpg)
+*Bottle kiln and housing south-east of Hanley, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Former Smithfield Pottery And Bottle Oven (November 2017) — Raintheone (Wikimedia Commons)](../public/images/commons_2017_former_smithfield_pottery_and_bott_b4b100.jpg)
+*Former Smithfield Pottery And Bottle Oven (November 2017) — Raintheone (Wikimedia Commons)*
+
+![Collapsed Bottle Kiln, Falcon Works, Hanley (June 2020) — Brian Deegan (Wikimedia Commons)](../public/images/commons_2020_collapsed_bottle_kiln_falcon_works_6526272.jpg)
+*Collapsed Bottle Kiln, Falcon Works, Hanley (June 2020) — Brian Deegan (Wikimedia Commons)*
+
+![Dudson Bottle Kiln, Hanley (July 2020) — Brian Deegan (Wikimedia Commons)](../public/images/commons_2020_dudson_bottle_kiln_hanley_6568889.jpg)
+*Dudson Bottle Kiln, Hanley (July 2020) — Brian Deegan (Wikimedia Commons)*
+
+![Man of Fire, Stafford Street, Hanley (June 2004, Steven Birks, Geograph 342265 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2004_man_of_fire_stafford_street_hanley_342265.jpg)
+*Man of Fire, Stafford Street, Hanley (June 2004, Steven Birks, Geograph 342265 (SJ8847)) — Geograph Britain and Ireland*
+
+![Man of fire, Hanley (December 2019, Brian Deegan, Geograph 6342559 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2019_man_of_fire_hanley_6342559.jpg)
+*Man of fire, Hanley (December 2019, Brian Deegan, Geograph 6342559 (SJ8847)) — Geograph Britain and Ireland*
+
+![The Foyer nightclub, Hanley (May 2004, Steven Birks, Geograph 344965 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2004_the_foyer_nightclub_hanley_344965.jpg)
+*The Foyer nightclub, Hanley (May 2004, Steven Birks, Geograph 344965 (SJ8847)) — Geograph Britain and Ireland*
+
+![Caldon Canal near Joiner's Square, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_caldon_canal_near_joiner_s_square_6368024.jpg)
+*Caldon Canal near Joiner's Square, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Caldon Canal near Joiner's Square in Stoke-on-Trent (September 2009) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2009_caldon_canal_near_joiner_s_square_6110367.jpg)
+*Caldon Canal near Joiner's Square in Stoke-on-Trent (September 2009) — Roger Kidd (Wikimedia Commons)*
+
+![Caldon Canal near Joiners Square, Stoke-on-Trent (July 2015) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2015_caldon_canal_near_joiners_square_s_5576725.jpg)
+*Caldon Canal near Joiners Square, Stoke-on-Trent (July 2015) — Roger Kidd (Wikimedia Commons)*
+
+![Caldon Canal north of Joiners Square, Stoke-on-Trent (July 2015) — Roger Kidd (Wikimedia Commons)](../public/images/commons_2015_caldon_canal_north_of_joiners_squa_5577848.jpg)
+*Caldon Canal north of Joiners Square, Stoke-on-Trent (July 2015) — Roger Kidd (Wikimedia Commons)*
+
+![Former Smithfield pottery, Hanley (August 2010) — Chris Allen (Wikimedia Commons)](../public/images/commons_2010_former_smithfield_pottery_hanley_1992617.jpg)
+*Former Smithfield pottery, Hanley (August 2010) — Chris Allen (Wikimedia Commons)*
+
+![Looking towards Joiners square (November 2012) — Moston-Harratt (Wikimedia Commons)](../public/images/commons_2012_looking_towards_joiners_square_3236146.jpg)
+*Looking towards Joiners square (November 2012) — Moston-Harratt (Wikimedia Commons)*
+
+![Cruising through Hanley Park in Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_cruising_through_hanley_park_in_st_6367458.jpg)
+*Cruising through Hanley Park in Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Hanley Park (July 2013) — Glyn Baker (Wikimedia Commons)](../public/images/commons_2013_hanley_park_3570291.jpg)
+*Hanley Park (July 2013) — Glyn Baker (Wikimedia Commons)*
+
+![Canalside housing and bottle kilns, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)](../public/images/commons_2019_canalside_housing_and_bottle_kilns_6368800.jpg)
+*Canalside housing and bottle kilns, Stoke-on-Trent (September 2019) — Roger D Kidd (Wikimedia Commons)*
+
+![Potteries 65032 (January 2020) — Chrismalkinuk (Wikimedia Commons)](../public/images/commons_2020_potteries_65032_b4b118.jpg)
+*Potteries 65032 (January 2020) — Chrismalkinuk (Wikimedia Commons)*
+
+![Potteries Bus (16999349891) (March 2015) — grassrootsgroundswell (Wikimedia Commons)](../public/images/commons_2015_potteries_bus_16999349891_b4b119.jpg)
+*Potteries Bus (16999349891) (March 2015) — grassrootsgroundswell (Wikimedia Commons)*
+
+![Paintings in The Potteries Museum & Art Gallery (March 2023) — Oscar Taylor (Wikimedia Commons)](../public/images/commons_2023_paintings_in_the_potteries_museum_7429968.jpg)
+*Paintings in The Potteries Museum & Art Gallery (March 2023) — Oscar Taylor (Wikimedia Commons)*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 

@@ -10,9 +10,9 @@ import { STORY_INLINE_PHOTOS } from '../data/storyNarrativePolish';
 
 describe('Track A Wave ingestion (174 verified Past Track & ThePotteries.org photos)', () => {
   it('maintains exact count parity across manifest, Past Track catalog, sources, and constants', () => {
-    expect(imageManifest.length).toBe(3117);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(3117);
-    expect(LANDING_GALLERY_COUNT).toBe(3117);
+    expect(imageManifest.length).toBe(3234);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(3234);
+    expect(LANDING_GALLERY_COUNT).toBe(3234);
     expect(pastTrackSources.length).toBe(916);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
   });

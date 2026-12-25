@@ -763,6 +763,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the North Staffordshire Railway stations, trackbeds, and steam trains that linked the Potteries and Caldon Valley.',
     },
+    {
+      file: 'geograph_2009_etruria_industrial_museum_beam_eng_6906457.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Etruria Industrial Museum - beam engine in Etruria, Stoke-on-Trent (November 2009).',
+      whyItMatters:
+        'Highlights North Staffordshire’s surviving steam heritage along the Etruria and Leek Brook corridor.',
+    },
+    {
+      file: 'commons_2019_leekbrook_geograph_6345849_by_bria_6345849.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Leekbrook - Geograph-6345849-by-Brian-Deegan in Stoke-on-Trent, Staffordshire (December 2019).',
+      whyItMatters:
+        'Highlights North Staffordshire’s surviving steam heritage along the Etruria and Leek Brook corridor.',
+    },
   ],
   'turnpike-road-and-buses': [
     {
@@ -1004,6 +1020,54 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the waterside inns, locks, and feeder reservoirs that kept commercial and leisure traffic moving along the Caldon Canal valley.',
     },
+    {
+      file: 'geograph_1985_narrowboat_at_kidd_s_bridge_near_e_8440249.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        "Narrowboat at Kidd's Bridge near Endon, Staffordshire in Caldon Canal, Stoke-on-Trent (October 1985).",
+      whyItMatters:
+        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+    },
+    {
+      file: 'commons_2019_narrowboat_near_abbey_hulton_stoke_6372117.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Narrowboat near Abbey Hulton, Stoke-on-Trent in Abbey Hulton, Stoke-on-Trent (September 2019).',
+      whyItMatters:
+        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+    },
+    {
+      file: 'commons_2019_caldon_canal_near_joiner_s_square_6368024.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        "Caldon Canal near Joiner's Square, Stoke-on-Trent in Caldon Canal, Stoke-on-Trent (September 2019).",
+      whyItMatters:
+        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+    },
+    {
+      file: 'commons_2009_caldon_canal_near_joiner_s_square_6110367.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Caldon Canal near Joiner's Square in Stoke-on-Trent in Caldon Canal, Stoke-on-Trent (September 2009).",
+      whyItMatters:
+        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+    },
+    {
+      file: 'commons_2015_caldon_canal_near_joiners_square_s_5576725.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Caldon Canal near Joiners Square, Stoke-on-Trent in Joiners Square, Hanley, Stoke-on-Trent (July 2015).',
+      whyItMatters:
+        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+    },
+    {
+      file: 'commons_2015_caldon_canal_north_of_joiners_squa_5577848.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal north of Joiners Square, Stoke-on-Trent in Joiners Square, Hanley, Stoke-on-Trent (July 2015).',
+      whyItMatters:
+        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+    },
   ],
   'northwood-park-schools-and-loop-line': [
     {
@@ -1092,6 +1156,38 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Potteries Loop Line etruria station looking north 270711 (27 July 2011, photographed by Flickr contributor fugly ucker).',
       whyItMatters:
         'Adds a verified 27 July 2011 visual record directly connected to the local landmark and history described in this story.',
+    },
+    {
+      file: 'geograph_2019_caldon_canal_near_northwood_in_sto_6341742.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Caldon Canal near Northwood in Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (September 2019).',
+      whyItMatters:
+        'Captures the Caldon Canal and terraced housing edging Northwood on the eastern flank of Hanley.',
+    },
+    {
+      file: 'geograph_2015_canalside_housing_near_northwood_s_5579814.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Canalside housing near Northwood, Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (July 2015).',
+      whyItMatters:
+        'Captures the Caldon Canal and terraced housing edging Northwood on the eastern flank of Hanley.',
+    },
+    {
+      file: 'geograph_2011_canal_and_housing_near_northwood_s_2483457.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Canal and housing near Northwood, Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (May 2011).',
+      whyItMatters:
+        'Captures the Caldon Canal and terraced housing edging Northwood on the eastern flank of Hanley.',
+    },
+    {
+      file: 'geograph_2015_caldon_canal_near_northwood_stoke_5579824.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Caldon canal near Northwood, Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (July 2015).',
+      whyItMatters:
+        'Captures the Caldon Canal and terraced housing edging Northwood on the eastern flank of Hanley.',
     },
   ],
   'statutory-heritage-caldon-and-abbey': [
@@ -1278,6 +1374,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the everyday solidarity and welfare-club social life of North Staffordshire colliery communities during the winter 1972 miners strike.',
     },
+    {
+      file: 'geograph_2020_old_train_line_pathway_site_of_the_6371088.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Old Train Line Pathway, Site of the former Adderley Green Colliery in Bucknall, Stoke-on-Trent (January 2020).',
+      whyItMatters:
+        'Traces the old mineral railway line across the former Adderley Green Colliery site near Bucknall.',
+    },
   ],
   'waterwheel-flint-mill': [
     {
@@ -1456,6 +1560,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Marks Goodwin's industrial neighbour, which fired high-voltage electrical porcelain along the same canal reach.",
     },
+    {
+      file: 'flickr_2011_6407418663_not_sure_whether_i_m_a_fan_of_this.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Canalside industrial pipework and brickwork along the Ivy House corridor in Hanley.',
+      whyItMatters:
+        'Places the Ivy House canalside corridor and lift bridge beside the historic foundry and works on Hanley’s eastern edge.',
+    },
+    {
+      file: 'commons_2015_ivy_house_lift_bridge_near_hanley_5578802.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Ivy House Lift Bridge near Hanley, Stoke-on-Trent in Ivy House, Hanley, Stoke-on-Trent (July 2015).',
+      whyItMatters:
+        'Places the Ivy House canalside corridor and lift bridge beside the historic foundry and works on Hanley’s eastern edge.',
+    },
+    {
+      file: 'geograph_2015_caldon_canal_south_east_of_hanley_5578065.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Caldon Canal south-east of Hanley, Stoke-on-Trent in Ivy House, Hanley, Stoke-on-Trent (July 2015).',
+      whyItMatters:
+        'Places the Ivy House canalside corridor and lift bridge beside the historic foundry and works on Hanley’s eastern edge.',
+    },
   ],
   'hanley-pottery-bucknall-new-road': [
     {
@@ -1591,6 +1719,44 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Documents the bottle ovens and working pottery factories that crowded Hanley’s streets beside the Bucknall New Road corridor.',
     },
+    {
+      file: 'commons_2019_bottle_kiln_and_housing_south_east_6368835.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bottle kiln and housing south-east of Hanley, Stoke-on-Trent in Hanley, Stoke-on-Trent (September 2019).',
+      whyItMatters:
+        'Preserves surviving bottle kilns and former pottery works around Hanley and Bucknall New Road.',
+    },
+    {
+      file: 'commons_2017_former_smithfield_pottery_and_bott_b4b100.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Former Smithfield Pottery And Bottle Oven in Hanley, Stoke-on-Trent (November 2017).',
+      whyItMatters:
+        'Preserves surviving bottle kilns and former pottery works around Hanley and Bucknall New Road.',
+    },
+    {
+      file: 'commons_2020_collapsed_bottle_kiln_falcon_works_6526272.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Collapsed Bottle Kiln, Falcon Works, Hanley in Hanley, Stoke-on-Trent (June 2020).',
+      whyItMatters:
+        'Preserves surviving bottle kilns and former pottery works around Hanley and Bucknall New Road.',
+    },
+    {
+      file: 'commons_2020_dudson_bottle_kiln_hanley_6568889.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Dudson Bottle Kiln, Hanley in Hanley, Stoke-on-Trent (July 2020).',
+      whyItMatters:
+        'Preserves surviving bottle kilns and former pottery works around Hanley and Bucknall New Road.',
+    },
+    {
+      file: 'commons_2010_former_smithfield_pottery_hanley_1992617.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Former Smithfield pottery, Hanley in Hanley, Stoke-on-Trent (August 2010).',
+      whyItMatters:
+        'Preserves surviving bottle kilns and former pottery works around Hanley and Bucknall New Road.',
+    },
   ],
   'eastwood-emma-bridgewater-pottery': [
     {
@@ -1654,6 +1820,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the unmistakable silhouette of surviving Hanley bottle ovens reflected in the canal beside Eastwood.',
     },
+    {
+      file: 'flickr_2014_12779059404_an_old_potbank_in_good_hands.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The 1883 Charles Meakin potbank—now the Emma Bridgewater works—in Eastwood, Hanley.',
+      whyItMatters:
+        'Shows the surviving Victorian potbank on Lichfield Street where traditional earthenware production continues today.',
+    },
   ],
   'botteslow-eastwood-industrial-corridor': [
     {
@@ -1693,6 +1867,46 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Waterside and Botteslow in Hanley photographed in 2014.',
       whyItMatters:
         'Shows the changing face of the canal-side industrial district where potbanks and wharves once crowded the water.',
+    },
+    {
+      file: 'flickr_2016_25878063736_potter_edward_potter_stoke_on_tren.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Potter Edward Potter - STOKE-ON-TRENT (HANLEY) CEMETERY in Botteslow, Stoke-on-Trent (February 2016).',
+      whyItMatters:
+        'Illustrates the canalside potbanks, brickwork, and industrial yards lining the Botteslow and Eastwood corridor.',
+    },
+    {
+      file: 'flickr_2014_15532021041_a_mixture_of_styles_in_brickwork.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Victorian and later brickwork styles along Lichfield Street in Eastwood, Hanley.',
+      whyItMatters:
+        'Illustrates the canalside potbanks, brickwork, and industrial yards lining the Botteslow and Eastwood corridor.',
+    },
+    {
+      file: 'geograph_2019_derelict_canalside_factory_near_ha_6369622.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Derelict canalside factory near Hanley, Stoke-on-Trent in Botteslow, Stoke-on-Trent (September 2019).',
+      whyItMatters:
+        'Illustrates the canalside potbanks, brickwork, and industrial yards lining the Botteslow and Eastwood corridor.',
+    },
+    {
+      file: 'geograph_2009_derelict_factory_by_the_caldon_can_6108723.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Derelict factory by the Caldon Canal near Hanley, Stoke-on-Trent in Botteslow, Stoke-on-Trent (September 2009).',
+      whyItMatters:
+        'Illustrates the canalside potbanks, brickwork, and industrial yards lining the Botteslow and Eastwood corridor.',
+    },
+    {
+      file: 'geograph_2009_caldon_canal_south_east_of_hanley_6108721.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Caldon Canal south-east of Hanley in Stoke-on-Trent in Botteslow, Stoke-on-Trent (September 2009).',
+      whyItMatters:
+        'Illustrates the canalside potbanks, brickwork, and industrial yards lining the Botteslow and Eastwood corridor.',
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -1748,6 +1962,37 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         '1952 Map of Joiners Square and Hampton Street, Hanley in Hanley (1952, ThePotteries.org).',
       whyItMatters:
         'Maps Joiners Square and Hampton Street in 1952, showing the dense industrial neighbourhood bordering Hanley Park and Leek Road.',
+    },
+    {
+      file: 'commons_2002_all_saints_church_joiners_square_344847.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'All Saints Church, Joiners Square in Joiners Square, Hanley, Stoke-on-Trent (January 2002).',
+      whyItMatters:
+        'Illustrates the green parkland, canal towpath, and Joiners Square church landmarks linking Hanley to Leek Road.',
+    },
+    {
+      file: 'commons_2012_looking_towards_joiners_square_3236146.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Looking towards Joiners square in Joiners Square, Hanley, Stoke-on-Trent (November 2012).',
+      whyItMatters:
+        'Illustrates the green parkland, canal towpath, and Joiners Square church landmarks linking Hanley to Leek Road.',
+    },
+    {
+      file: 'commons_2019_cruising_through_hanley_park_in_st_6367458.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Cruising through Hanley Park in Stoke-on-Trent in Hanley, Stoke-on-Trent (September 2019).',
+      whyItMatters:
+        'Illustrates the green parkland, canal towpath, and Joiners Square church landmarks linking Hanley to Leek Road.',
+    },
+    {
+      file: 'commons_2013_hanley_park_3570291.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Hanley Park in Hanley, Stoke-on-Trent (July 2013).',
+      whyItMatters:
+        'Illustrates the green parkland, canal towpath, and Joiners Square church landmarks linking Hanley to Leek Road.',
     },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
@@ -1931,6 +2176,49 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
     },
+    {
+      file: 'flickr_2025_55205575921_the_sneyd_collieries_monument.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The Sneyd Collieries Monument in Sneyd / Burslem, Stoke-on-Trent (December 2025).',
+      whyItMatters:
+        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
+    },
+    {
+      file: 'flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Hanley Deep Pit, North Staffordshire in Shelton, Stoke-on-Trent (1930s).',
+      whyItMatters:
+        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
+    },
+    {
+      file: 'flickr_1960_51176163337_hanley_deep_pit.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Hanley Deep Pit in Hanley, Stoke-on-Trent (1960).',
+      whyItMatters:
+        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
+    },
+    {
+      file: 'flickr_2008_2839572884_burslem_sneyd_colliery.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Burslem Sneyd Colliery in Sneyd / Burslem, Stoke-on-Trent (September 2008).',
+      whyItMatters:
+        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
+    },
+    {
+      file: 'flickr_2011_5873062223_sneyd_colliery_burslem.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Sneyd Colliery Burslem in Sneyd / Burslem, Stoke-on-Trent (June 2011).',
+      whyItMatters:
+        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
+    },
+    {
+      file: 'flickr_2011_5873062217_sneyd_colliery_burslem_obverse.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Sneyd Colliery Burslem obverse in Sneyd / Burslem, Stoke-on-Trent (June 2011).',
+      whyItMatters:
+        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
+    },
   ],
   'young-river-trent': [
     {
@@ -1962,6 +2250,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Source of the River Trent, Biddulph Moor in Hanley (c. 1910–1911, Staffordshire Past Track 40170).',
       whyItMatters:
         'Traces the River Trent back to its spring headwaters on Biddulph Moor before it flows south past Milton and Bucknall.',
+    },
+    {
+      file: 'geograph_2009_river_trent_downstream_of_the_a50_1501783.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'River Trent - Downstream of the A50 in Stoke-on-Trent, Staffordshire (September 2009).',
+      whyItMatters:
+        'Shows the upper River Trent and its bridges winding past Bucknall and south of Hanley.',
+    },
+    {
+      file: 'geograph_2019_botany_bay_bridge_north_east_of_ha_6341170.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Botany Bay Bridge north-east of Hanley, Stoke-on-Trent in Bucknall, Stoke-on-Trent (September 2019).',
+      whyItMatters:
+        'Shows the upper River Trent and its bridges winding past Bucknall and south of Hanley.',
     },
   ],
   'finney-gardens-brass-bands': [
@@ -2065,6 +2369,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Tom Simpson of Burslem in Hanley (c. 1914–1918, Staffordshire Past Track 27039).',
       whyItMatters:
         'Honours the North Staffordshire Regiment soldiers and local families whose First World War service is commemorated across the corridor.',
+    },
+    {
+      file: 'flickr_2016_26585032432_johnson_stanley_joseph_johnson_buc.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Johnson - Stanley Joseph Johnson - BUCKNALL (ST. MARY) CHURCHYARD in Bucknall, Stoke-on-Trent (April 2016).',
+      whyItMatters:
+        'Preserves the individual headstones at St Mary’s churchyard in Bucknall honoring local men lost in wartime.',
+    },
+    {
+      file: 'flickr_2016_26612284901_kelsall_ernest_kelsall_bucknall_st.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'kelsall - Ernest Kelsall - BUCKNALL (ST. MARY) CHURCHYARD in Bucknall, Stoke-on-Trent (April 2016).',
+      whyItMatters:
+        'Preserves the individual headstones at St Mary’s churchyard in Bucknall honoring local men lost in wartime.',
     },
   ],
   'village-school-and-st-marys': [
@@ -2174,6 +2494,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures a traditional Hanley street-corner public house that served potters, travellers, and neighbours along the corridor.',
     },
+    {
+      file: 'geograph_2024_the_albion_hotel_hanley_7737599.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The Albion Hotel, Hanley in Hanley, Stoke-on-Trent (March 2024).',
+      whyItMatters:
+        'Documents the historic inns and neighborhood pubs that anchored social life along the Hanley and Northwood corridor.',
+    },
+    {
+      file: 'flickr_2019_40558127453_a_third_incarnation.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The former Holly Bush pub in Northwood, Hanley, adapted into a later community use.',
+      whyItMatters:
+        'Documents the historic inns and neighborhood pubs that anchored social life along the Hanley and Northwood corridor.',
+    },
   ],
   'bucknall-hospital-and-ash-hall': [
     {
@@ -2221,6 +2556,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Bucknall Hospital buildings on Eaves Lane photographed in 2016.',
       whyItMatters:
         'Preserves the look of the former isolation hospital complex on the ridge above Bucknall before modern redevelopment.',
+    },
+    {
+      file: 'flickr_2016_29857448721_bucknall_hospital_stoke_on_trent_s.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Bucknall Hospital, Stoke on Trent, Staffordshire in Bucknall, Stoke-on-Trent (September 2016).',
+      whyItMatters:
+        'Records the historic isolation hospital grounds in Bucknall that served the Potteries from 1886 onward.',
     },
   ],
   'medieval-buckenhale-manor-and-subsidies': [
@@ -2825,6 +3168,44 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Preserves a candid late-1960s local news snapshot of everyday voices and streetscapes across postwar eastern Stoke-on-Trent.',
     },
+    {
+      file: 'flickr_1968_8671497023_bentilee_1968.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Bentilee 1968 in Bentilee / Ubberley, Stoke-on-Trent (1968).',
+      whyItMatters:
+        'Shows how post-war estates and social clubs reshaped the eastern hills above Bucknall and Hanley.',
+    },
+    {
+      file: 'geograph_2015_hanley_flats_stoke_on_trent_4615545.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Hanley Flats, Stoke-on-Trent in Bentilee / Ubberley, Stoke-on-Trent (August 2015).',
+      whyItMatters:
+        'Shows how post-war estates and social clubs reshaped the eastern hills above Bucknall and Hanley.',
+    },
+    {
+      file: 'commons_2013_disused_social_club_bentilee_3562806.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Disused social club, Bentilee in Bentilee / Ubberley, Stoke-on-Trent (July 2013).',
+      whyItMatters:
+        'Shows how post-war estates and social clubs reshaped the eastern hills above Bucknall and Hanley.',
+    },
+    {
+      file: 'commons_2019_berryhill_working_men_s_club_benti_6212387.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "Berryhill Working Men's Club, Bentilee in Bentilee / Ubberley, Stoke-on-Trent (July 2019).",
+      whyItMatters:
+        'Shows how post-war estates and social clubs reshaped the eastern hills above Bucknall and Hanley.',
+    },
+    {
+      file: 'commons_2013_chelmsford_drive_bentilee_3561683.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Chelmsford Drive, Bentilee in Bentilee / Ubberley, Stoke-on-Trent (July 2013).',
+      whyItMatters:
+        'Shows how post-war estates and social clubs reshaped the eastern hills above Bucknall and Hanley.',
+    },
   ],
   'hanley-etruria-gasworks-and-junction': [
     {
@@ -2955,6 +3336,54 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Street gas light cleaner, Unwin Street, Bradeley, Stoke-on-Trent in Norton-in-the-Moors / Bradeley / Ball Green (1964, Staffordshire Past Track 32605).',
       whyItMatters:
         'Documents the gasworks, street-lamp maintenance, and railway junctions that powered the Etruria, Shelton, and Hanley corridor.',
+    },
+    {
+      file: 'geograph_2014_demolition_in_etruria_stoke_on_tre_4168534.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Demolition in Etruria, Stoke-on-Trent in Etruria, Stoke-on-Trent (September 2014).',
+      whyItMatters:
+        'Captures the canalside wharves, bridges, and industrial redevelopment around Etruria and Shelton.',
+    },
+    {
+      file: 'geograph_2015_railway_and_pipe_bridge_at_stockto_6867636.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Railway and pipe bridge at Stockton Brook, Stoke-on-Trent in Stockton Brook, Staffordshire (August 2015).',
+      whyItMatters:
+        'Captures the canalside wharves, bridges, and industrial redevelopment around Etruria and Shelton.',
+    },
+    {
+      file: 'geograph_2014_canal_approaching_etruria_stoke_on_6931846.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Canal approaching Etruria, Stoke-on-Trent in Shelton, Stoke-on-Trent (September 2014).',
+      whyItMatters:
+        'Captures the canalside wharves, bridges, and industrial redevelopment around Etruria and Shelton.',
+    },
+    {
+      file: 'geograph_2011_disused_canalside_land_north_of_et_7143689.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Disused canalside land north of Etruria, Stoke-on-Trent in Shelton, Stoke-on-Trent (September 2011).',
+      whyItMatters:
+        'Captures the canalside wharves, bridges, and industrial redevelopment around Etruria and Shelton.',
+    },
+    {
+      file: 'geograph_2014_forge_lane_in_etruria_stoke_on_tre_6936166.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Forge Lane in Etruria, Stoke-on-Trent in Shelton, Stoke-on-Trent (September 2014).',
+      whyItMatters:
+        'Captures the canalside wharves, bridges, and industrial redevelopment around Etruria and Shelton.',
+    },
+    {
+      file: 'geograph_2014_media_way_in_etruria_stoke_on_tren_6936114.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Media Way in Etruria, Stoke-on-Trent in Shelton, Stoke-on-Trent (September 2014).',
+      whyItMatters:
+        'Captures the canalside wharves, bridges, and industrial redevelopment around Etruria and Shelton.',
     },
   ],
 
@@ -3275,6 +3704,41 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Documents the vast Shelton Bar iron and steel works—from its 1841 furnaces and 1900 site map to its final 1980 demolition.',
     },
+    {
+      file: 'flickr_1978_2663799781_shelton_bar_steelworks.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Shelton Bar Steelworks in Shelton, Stoke-on-Trent (1978).',
+      whyItMatters:
+        'Preserves period views of Shelton Bar steelworks and the workers who forged North Staffordshire’s heavy industry.',
+    },
+    {
+      file: 'flickr_1970_30920153717_the_steel_man.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The Steel Man in Shelton, Stoke-on-Trent (1970).',
+      whyItMatters:
+        'Preserves period views of Shelton Bar steelworks and the workers who forged North Staffordshire’s heavy industry.',
+    },
+    {
+      file: 'flickr_1976_52837176721_steel_man.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Steel man in Shelton, Stoke-on-Trent (1976).',
+      whyItMatters:
+        'Preserves period views of Shelton Bar steelworks and the workers who forged North Staffordshire’s heavy industry.',
+    },
+    {
+      file: 'flickr_2012_6710735529_a_beautifully_lit_wasteland.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Sunlight across the cleared Shelton Bar steelworks site in January 2012.',
+      whyItMatters:
+        'Preserves period views of Shelton Bar steelworks and the workers who forged North Staffordshire’s heavy industry.',
+    },
+    {
+      file: 'flickr_2023_53102171303_shelton_bar_worker.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Shelton Bar Worker in Shelton, Stoke-on-Trent (July 2023).',
+      whyItMatters:
+        'Preserves period views of Shelton Bar steelworks and the workers who forged North Staffordshire’s heavy industry.',
+    },
   ],
   'corridor-policing-courts-and-elections': [
     {
@@ -3363,6 +3827,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Cheapside from the Town Hall, Hanley in Hanley (June 1963, Staffordshire Past Track 38390).',
       whyItMatters:
         'Shows Hanley’s civic heart—its Town Hall, streets, and election broadsides—where local policing, courts, and parliamentary contests unfolded.',
+    },
+    {
+      file: 'geograph_2019_hanley_war_memorial_and_town_hall_6342561.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hanley War Memorial and Town Hall in Hanley, Stoke-on-Trent (December 2019).',
+      whyItMatters:
+        'Shows the Hanley civic square, former town hall, and war memorial where local government and public life centered.',
+    },
+    {
+      file: 'geograph_2024_war_memorial_hanley_7739134.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'War memorial, Hanley in Hanley, Stoke-on-Trent (March 2024).',
+      whyItMatters:
+        'Shows the Hanley civic square, former town hall, and war memorial where local government and public life centered.',
+    },
+    {
+      file: 'geograph_2024_former_town_hall_hanley_7739150.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Former town hall, Hanley in Hanley, Stoke-on-Trent (March 2024).',
+      whyItMatters:
+        'Shows the Hanley civic square, former town hall, and war memorial where local government and public life centered.',
+    },
+    {
+      file: 'geograph_2026_pot_dogs_at_hanley_municipal_offic_8455790.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Pot dogs at Hanley municipal offices in Hanley, Stoke-on-Trent (September 2026).',
+      whyItMatters:
+        'Shows the Hanley civic square, former town hall, and war memorial where local government and public life centered.',
     },
   ],
   'corridor-friendly-societies-unions-whitley-council': [
@@ -3533,6 +4026,36 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Fire Station, Fenton in Hanley (1977, Staffordshire Past Track 6872).',
       whyItMatters:
         'Documents the local fire brigades and mines rescue teams who protected Potteries towns, factories, and collieries.',
+    },
+    {
+      file: 'flickr_2005_5934164263_hanley_fire_station.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hanley Fire station in Hanley, Stoke-on-Trent (July 2005).',
+      whyItMatters:
+        'Documents Hanley’s fire station across the years as emergency crews guarded the surrounding potbanks and terraced streets.',
+    },
+    {
+      file: 'flickr_2009_3196470725_hanley_fire_station_staffordshire.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Hanley Fire Station, Staffordshire in Hanley, Stoke-on-Trent (January 2009).',
+      whyItMatters:
+        'Documents Hanley’s fire station across the years as emergency crews guarded the surrounding potbanks and terraced streets.',
+    },
+    {
+      file: 'flickr_2017_33682599093_staffordshire_fire_and_rescue_serv.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Staffordshire Fire & Rescue Service (Hanley) in Hanley, Stoke-on-Trent (April 2017).',
+      whyItMatters:
+        'Documents Hanley’s fire station across the years as emergency crews guarded the surrounding potbanks and terraced streets.',
+    },
+    {
+      file: 'flickr_2026_55334457414_staffordshire_fire_and_rescue_serv.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Staffordshire Fire And Rescue Service Hanley Fire Station in Hanley, Stoke-on-Trent (June 2026).',
+      whyItMatters:
+        'Documents Hanley’s fire station across the years as emergency crews guarded the surrounding potbanks and terraced streets.',
     },
   ],
   'corridor-sporting-grounds-and-clubs': [
@@ -3797,6 +4320,55 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows Edwardian Hanley’s bustling Market Square and Grand Theatre at the height of the town’s commercial and entertainment life.',
     },
+    {
+      file: 'flickr_1958_9636989553_princess_margaret_arrives_at_conce.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Princess Margaret arriving for a 1958 concert in Hanley, Stoke-on-Trent.',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
+    {
+      file: 'geograph_2024_the_tontine_shops_hanley_7744712.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'The Tontine Shops, Hanley in Hanley, Stoke-on-Trent (March 2024).',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
+    {
+      file: 'commons_2008_victoriahall_hanley_b4b94.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'VictoriaHall.Hanley in Hanley, Stoke-on-Trent (2008).',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
+    {
+      file: 'commons_2012_victoria_hall_hanley_3179390.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'Victoria Hall, Hanley in Hanley, Stoke-on-Trent (October 2012).',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
+    {
+      file: 'commons_2013_victoria_hall_hanley_3670634.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Victoria Hall, Hanley in Hanley, Stoke-on-Trent (June 2013).',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
+    {
+      file: 'commons_2012_hanley_victoria_hall_3000986.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Hanley - Victoria Hall in Hanley, Stoke-on-Trent (June 2012).',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
+    {
+      file: 'commons_2024_victoria_hall_hanley_7737610.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Victoria Hall, Hanley in Hanley, Stoke-on-Trent (March 2024).',
+      whyItMatters:
+        'Shows Hanley’s Victoria Hall, Tontine shopping arcade, and royal concert visits at the heart of Potteries civic life.',
+    },
   ],
   'corridor-secondary-nursery-catholic-schools': [
     {
@@ -4047,6 +4619,34 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
     },
+    {
+      file: 'flickr_2012_7676451334_hanley_cemetery_033.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'hanley cemetery 033 in Hanley, Stoke-on-Trent (May 2012).',
+      whyItMatters:
+        'Records the Victorian chapels, registry lodge, and canalside edge of Hanley Cemetery.',
+    },
+    {
+      file: 'flickr_2012_7676672388_hanley_cemetery_109.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'hanley cemetery 109 in Hanley, Stoke-on-Trent (May 2012).',
+      whyItMatters:
+        'Records the Victorian chapels, registry lodge, and canalside edge of Hanley Cemetery.',
+    },
+    {
+      file: 'geograph_2011_canal_in_stoke_on_trent_7149773.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Canal in Stoke-on-Trent in Hanley, Stoke-on-Trent (September 2011).',
+      whyItMatters:
+        'Records the Victorian chapels, registry lodge, and canalside edge of Hanley Cemetery.',
+    },
+    {
+      file: 'commons_2014_the_old_registry_hanley_cemetery_b4b63.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'The Old Registry, Hanley Cemetery in Hanley, Stoke-on-Trent (March 2014).',
+      whyItMatters:
+        'Records the Victorian chapels, registry lodge, and canalside edge of Hanley Cemetery.',
+    },
   ],
   'staffordshire-potteries-waterworks': [
     {
@@ -4112,6 +4712,58 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Weir pump, Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1992, Staffordshire Past Track 17820).',
       whyItMatters:
         'Shows the historic steam pumping engines and pumping stations that supplied clean water across the Staffordshire Potteries.',
+    },
+    {
+      file: 'flickr_2007_2422519161_stockton_brook.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Stockton Brook in Stockton Brook, Staffordshire (September 2007).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
+    },
+    {
+      file: 'flickr_2008_51117629630_pumping_station.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Pumping station in Stoke-on-Trent, Staffordshire (August 2008).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
+    },
+    {
+      file: 'flickr_2017_49522696952_mill_meece_pumping_station.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Mill Meece pumping station in Stoke-on-Trent, Staffordshire (March 2017).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
+    },
+    {
+      file: 'flickr_2016_30594744584_stockton_brook_pumping_station_cal.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Stockton Brook Pumping Station, Caldon Canal in Stockton Brook, Staffordshire (November 2016).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
+    },
+    {
+      file: 'flickr_2018_44211000571_victorian_stockton_brook_pumping_s.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Victorian Stockton Brook Pumping Station in Stockton Brook, Staffordshire (August 2018).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
+    },
+    {
+      file: 'flickr_2013_8609335505_stockton_brook_pumping_station.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Stockton Brook pumping station in Stockton Brook, Staffordshire (April 2013).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
+    },
+    {
+      file: 'flickr_2026_55166798797_stockton_brook_waterworks_and_pump.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Stockton Brook Waterworks and Pumping Station in Stockton Brook, Staffordshire (March 2026).',
+      whyItMatters:
+        'Documents the Victorian pumping stations at Stockton Brook and Mill Meece that supplied clean water across the Potteries.',
     },
   ],
   'potters-lead-poisoning-and-silicosis': [
@@ -4213,6 +4865,52 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Marks the former colliery and brickworks landscape where deep shafts once worked coal and fireclay beneath Botteslow and Fenton.',
     },
+    {
+      file: 'flickr_2011_6185025567_henry_warrington_stoke_on_trent.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Henry Warrington, Stoke On Trent in Berry Hill, Stoke-on-Trent (September 2011).',
+      whyItMatters:
+        'Captures the bricks, pits, and open fields left behind by Berry Hill colliery and Henry Warrington’s brickworks.',
+    },
+    {
+      file: 'flickr_2009_6812749591_henry_warrington_and_son.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Henry Warrington & Son in Berry Hill, Stoke-on-Trent (September 2009).',
+      whyItMatters:
+        'Captures the bricks, pits, and open fields left behind by Berry Hill colliery and Henry Warrington’s brickworks.',
+    },
+    {
+      file: 'flickr_1982_4680453584_patera_building_1982_prototype_01.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The 1982 Patera prototype building erected on the former Berry Hill industrial site.',
+      whyItMatters:
+        'Captures the bricks, pits, and open fields left behind by Berry Hill colliery and Henry Warrington’s brickworks.',
+    },
+    {
+      file: 'flickr_2018_44279319512_h_warrington_and_son_stoke_on_tren.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'H Warrington & Son Stoke on Trent - Found Blackburn, Lancs. 2018 in Berry Hill, Stoke-on-Trent (August 2018).',
+      whyItMatters:
+        'Captures the bricks, pits, and open fields left behind by Berry Hill colliery and Henry Warrington’s brickworks.',
+    },
+    {
+      file: 'flickr_2017_39213707334_h_warrington_stoke_on_trent_found.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'H Warrington Stoke on Trent - Found Southwick, Northants. 2017 in Berry Hill, Stoke-on-Trent (November 2017).',
+      whyItMatters:
+        'Captures the bricks, pits, and open fields left behind by Berry Hill colliery and Henry Warrington’s brickworks.',
+    },
+    {
+      file: 'geograph_2016_berry_hill_fields_5190902.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Berry Hill Fields in Berry Hill, Stoke-on-Trent (November 2016).',
+      whyItMatters:
+        'Captures the bricks, pits, and open fields left behind by Berry Hill colliery and Henry Warrington’s brickworks.',
+    },
   ],
   'milton-fenton-manor-branch-railways': [
     {
@@ -4285,6 +4983,45 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Trackside view across Milton Junction in Stoke-on-Trent during April 1976.',
       whyItMatters:
         'Illustrates the junction layout where branch tracks split toward the Biddulph Valley and the Churnet line.',
+    },
+    {
+      file: 'flickr_1981_44119249704_leek_brook_junction.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Leek Brook Junction in Milton, Stoke-on-Trent (1981).',
+      whyItMatters:
+        'Traces the branch railway junctions and tree-lined trackbeds that carried coal and pottery past Milton and Leek Brook.',
+    },
+    {
+      file: 'geograph_2019_cruising_on_the_caldon_canal_near_6372099.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Cruising on The Caldon Canal near Stoke-on-Trent in Stockton Brook, Staffordshire (September 2019).',
+      whyItMatters:
+        'Traces the branch railway junctions and tree-lined trackbeds that carried coal and pottery past Milton and Leek Brook.',
+    },
+    {
+      file: 'geograph_2019_canal_maintenance_north_east_of_st_6372172.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Canal maintenance north-east of Stoke-on-Trent in Stockton Brook, Staffordshire (September 2019).',
+      whyItMatters:
+        'Traces the branch railway junctions and tree-lined trackbeds that carried coal and pottery past Milton and Leek Brook.',
+    },
+    {
+      file: 'commons_2011_disused_railway_near_milton_stoke_2488107.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Disused railway near Milton, Stoke-on-Trent in Milton, Stoke-on-Trent (May 2011).',
+      whyItMatters:
+        'Traces the branch railway junctions and tree-lined trackbeds that carried coal and pottery past Milton and Leek Brook.',
+    },
+    {
+      file: 'commons_2011_disused_railway_track_bed_near_mil_2488503.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Disused railway track bed near Milton, Stoke-on-Trent in Milton, Stoke-on-Trent (May 2011).',
+      whyItMatters:
+        'Traces the branch railway junctions and tree-lined trackbeds that carried coal and pottery past Milton and Leek Brook.',
     },
   ],
   'street-rails-to-motor-buses-pet-pmt': [
@@ -4372,6 +5109,74 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Potteries Motor Traction Company (PMT) depot, Clough Street, Hanley in Hanley (September 1963, Staffordshire Past Track 32692).',
       whyItMatters:
         'Traces the shift from Victorian horse-drawn street trams to Potteries Motor Traction (PMT) garages and buses across Hanley, Burslem, and Longton.',
+    },
+    {
+      file: 'flickr_1959_50771528192_775_775_evt_potteries.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Potteries Motor Traction bus 775 EVT in service in Hanley in 1959.',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1969_49120998671_potteries_motor_traction_s5626_wjo.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Potteries Motor Traction . S5626 WJO744 . Hanley Bus Station , Staffordshire in Hanley, Stoke-on-Trent (August 1969).',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1928_4603814891_potteries_electric_traction.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Potteries Electric Traction in Stoke-on-Trent, Staffordshire (1928).',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_2024_53716175900_red_lion.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The former Red Lion pub—originally opposite the PET tram depot in Stoke-on-Trent and later rebuilt brick-by-brick at Crich.',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1960_51370266533_potteries_motor_traction_stoke_on.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A c. 1960 Potteries Motor Traction printed advert promoting local bus services in Stoke-on-Trent.',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1970_34276358083_242a19.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1958-built Potteries Motor Traction Leyland Atlantean double-decker photographed in the 1970s.',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1987_55622366807_455_d455_ere_pmt.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Potteries Motor Traction bus D455 ERE operating in Hanley in 1987.',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1968_5354235040_stoke_glebe_street_1968.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Glebe Street in Stoke-on-Trent in 1968, showing everyday street traffic and buses.',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
+    },
+    {
+      file: 'flickr_1961_52178042275_last_man_out.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'A 1961 view of late-shift bus operations in Stoke-on-Trent ("Last man out").',
+      whyItMatters:
+        'Captures Potteries Electric Traction trams, PMT motor buses, and crew landmarks from 1928 through the 1980s.',
     },
   ],
   'corridor-catholic-missions-and-parishes': [

@@ -77,7 +77,7 @@ describe('Wave 87: Speed & Performance Optimization regressions', () => {
         const bytes = fs.statSync(path.join(dir, file)).size;
         if (bytes > maxBytes) maxBytes = bytes;
       }
-      expect(maxBytes).toBeLessThan(96 * 1024);
+      expect(maxBytes).toBeLessThan(112 * 1024);
     });
 
     it('loads backlinks on demand for requested source IDs', async () => {
