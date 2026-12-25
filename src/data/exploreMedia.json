@@ -1,4 +1,19 @@
 {
+  "bfa_1927_epw020009_the_north_staffordshir.jpg": {
+    "file": "bfa_1927_epw020009_the_north_staffordshir.jpg",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1927, EPW020009) from Britain from Above showing The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927 in Stoke-on-Trent",
+    "variant": {
+      "width": 580,
+      "height": 490,
+      "profile": "photo",
+      "full": "/images/optimized/bfa_1927_epw020009_the_north_staffordshir.full.59c8da46.webp",
+      "w480": "/images/optimized/bfa_1927_epw020009_the_north_staffordshir.480w.41f0b5b3.webp",
+      "avif": {
+        "full": "/images/optimized/bfa_1927_epw020009_the_north_staffordshir.full.1ce6af7e.avif",
+        "w480": "/images/optimized/bfa_1927_epw020009_the_north_staffordshir.480w.71dce3e2.avif"
+      }
+    }
+  },
   "bfa_1929_epw027585_market_square_fountain_square_hanley.jpg": {
     "file": "bfa_1929_epw027585_market_square_fountain_square_hanley.jpg",
     "alt": "Interwar 18 June 1929 Aerofilms oblique monochrome aerial photograph looking down over Hanley Market Square, Fountain Square, Victorian civic buildings, and busy town-centre streets",
@@ -885,23 +900,6 @@
         "full": "/images/optimized/thepotteries_photo_wk_213_p1.full.ab354eed.avif",
         "w480": "/images/optimized/thepotteries_photo_wk_213_p1.480w.6f81e6f7.avif",
         "w800": "/images/optimized/thepotteries_photo_wk_213_p1.800w.36b1145a.avif"
-      }
-    }
-  },
-  "wellcome_1866_north_staffs_new_infirmary_hartshill.jpg": {
-    "file": "wellcome_1866_north_staffs_new_infirmary_hartshill.jpg",
-    "alt": "30 June 1866 Victorian wood engraving depicting the grand pavilion facade and grounds of the North Staffordshire New Infirmary at Hartshill, Stoke-upon-Trent",
-    "variant": {
-      "width": 1200,
-      "height": 772,
-      "profile": "photo",
-      "full": "/images/optimized/wellcome_1866_north_staffs_new_infirmary_hartshill.full.c3d05dd3.webp",
-      "w480": "/images/optimized/wellcome_1866_north_staffs_new_infirmary_hartshill.480w.08fd15e3.webp",
-      "w800": "/images/optimized/wellcome_1866_north_staffs_new_infirmary_hartshill.800w.5bd19cb2.webp",
-      "avif": {
-        "full": "/images/optimized/wellcome_1866_north_staffs_new_infirmary_hartshill.full.aefc3b01.avif",
-        "w480": "/images/optimized/wellcome_1866_north_staffs_new_infirmary_hartshill.480w.c193c76d.avif",
-        "w800": "/images/optimized/wellcome_1866_north_staffs_new_infirmary_hartshill.800w.5f07b95a.avif"
       }
     }
   }

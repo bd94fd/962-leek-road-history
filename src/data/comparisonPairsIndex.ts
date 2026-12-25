@@ -442,7 +442,6 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'st-benedict-church-abbey-hulton',
     'sacred-heart-church-jasper-street-hanley',
   ],
-  'corridor-hartshill-infirmary-and-workhouse': ['planet-lock-shelton-caldon-canal'],
   'corridor-brickworks-and-marl-holes': ['fenton-manor-station-victoria-road'],
   'corridor-cinemas-dance-halls': [
     'bethesda-methodist-chapel-hanley',

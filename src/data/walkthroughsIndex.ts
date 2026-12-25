@@ -32,11 +32,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02344,
     lon: -2.1087,
   },
-  'bedford-street-locks-caldon-canal': {
-    shortTitle: 'Bedford Street & Planet Locks',
-    lat: 53.0153,
-    lon: -2.1833,
-  },
   'bentilee-ubberley-postwar-estate': {
     shortTitle: 'Bentilee, Ubberley & Bucknall New Rd Renewal',
     lat: 53.0145,
@@ -181,6 +176,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hardman’s & Milton Works',
     lat: 53.0418,
     lon: -2.14906,
+  },
+  'hartshill-royal-infirmary-and-workhouse': {
+    shortTitle: 'Hartshill Royal Infirmary & Workhouse',
+    lat: 53.0056,
+    lon: -2.2096,
   },
   'hazelhurst-aqueduct-and-locks': {
     shortTitle: 'Hazelhurst Aqueduct & Locks',

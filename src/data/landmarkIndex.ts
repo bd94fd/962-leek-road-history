@@ -920,6 +920,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.023547,
     lon: -2.149402,
     imageFile: 'commons_2015_bucknall_china_works_4535434.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg',
+      'pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.jpg',
+    ],
   },
   {
     id: 'railway-bridge-north-bucknall',
@@ -2609,6 +2613,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0369,
     lon: -2.1592,
     imageFile: 'commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1963_staffordshire_water_board_offices_al_38272.jpg',
+      'pasttrack_1950_caldon_canal_at_wall_grange_30528.jpg',
+    ],
   },
   {
     id: 'berry-hill-brickworks',
@@ -2617,6 +2625,17 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1518,
     imageFile: 'pasttrack_berry_hill_colliery_fenton_7089.jpg',
     secondaryImageFiles: ['flickr_2008_2688382747_berry_hill_brickworks_stoke_on_trent.jpg'],
+  },
+  {
+    id: 'hartshill-royal-infirmary-and-workhouse',
+    shortTitle: 'Hartshill Royal Infirmary & Workhouse',
+    lat: 53.0056,
+    lon: -2.2096,
+    imageFile: 'bfa_1927_epw020009_the_north_staffordshir.jpg',
+    secondaryImageFiles: [
+      'bfa_1927_epw020067_public_assistance_inst.jpg',
+      'commons_2025_aerial_view_of_royal_stoke_univers.jpg',
+    ],
   },
 ];
 

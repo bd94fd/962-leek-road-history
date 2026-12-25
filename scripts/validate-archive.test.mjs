@@ -10,6 +10,8 @@ import {
   validatePr176StoriesUiRegressions,
   validatePublicIsolationAndWalkCopy,
   validateStatutoryHeritageStoryParity,
+  validateStoryCoverPhotographicMedium,
+  validateStoryLandmarkHistoricPhotoPairing,
   validateStoryNarrativePolish,
   validateTwoTabDocsParity,
   validateWiderPotteriesIsolation,
@@ -468,5 +470,103 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     expect(errs.some((e) => e.includes('cover_a.jpg') && e.includes('reused across stories'))).toBe(
       true
     );
+  });
+
+  it('rejects non-photographic Story covers in validateStoryCoverPhotographicMedium', () => {
+    const manifestByFile = new Map([
+      [
+        'engraving.jpg',
+        {
+          file: 'engraving.jpg',
+          caption: '1866 wood engraving of the infirmary',
+          alt: '1866 engraving',
+          category: 'Historic Photographs',
+          source: 'Wellcome Collection',
+        },
+      ],
+      [
+        'aerial_1927.jpg',
+        {
+          file: 'aerial_1927.jpg',
+          caption: '1927 aerial photograph of Hartshill Royal Infirmary',
+          alt: '1927 aerial photo',
+          category: 'Maps & Aerials',
+          source: 'Britain from Above',
+        },
+      ],
+    ]);
+    const errs = validateStoryCoverPhotographicMedium({
+      stories: [
+        { id: 'bad-cover', heroImageFile: 'engraving.jpg' },
+        { id: 'good-cover', heroImageFile: 'aerial_1927.jpg' },
+      ],
+      manifestByFile,
+    });
+    expect(errs.length).toBe(1);
+    expect(errs[0]).toContain('bad-cover');
+    expect(errs[0]).toContain('engraving');
+  });
+
+  it('rejects modern-only Story-linked pins and accepts pre-2000 including decade dates in validateStoryLandmarkHistoricPhotoPairing', () => {
+    const manifestByFile = new Map([
+      ['modern_2015.jpg', { file: 'modern_2015.jpg', date: '20 June 2015' }],
+      ['historic_1964.jpg', { file: 'historic_1964.jpg', date: 'October 1964' }],
+      ['decade_1950s.png', { file: 'decade_1950s.png', date: 'c.1950s' }],
+    ]);
+    const errs = validateStoryLandmarkHistoricPhotoPairing({
+      stories: [
+        { id: 'modern-only-story', landmarkId: 'lm-modern' },
+        { id: 'paired-story', landmarkId: 'lm-paired' },
+        { id: 'decade-story', landmarkId: 'lm-decade' },
+      ],
+      landmarks: [
+        { id: 'lm-modern', imageFile: 'modern_2015.jpg' },
+        {
+          id: 'lm-paired',
+          imageFile: 'modern_2015.jpg',
+          secondaryImageFiles: ['historic_1964.jpg'],
+        },
+        {
+          id: 'lm-decade',
+          imageFile: 'modern_2015.jpg',
+          secondaryImageFiles: ['decade_1950s.png'],
+        },
+      ],
+      manifestByFile,
+    });
+    expect(errs.length).toBe(1);
+    expect(errs[0]).toContain('modern-only-story');
+    expect(errs[0]).toContain('lm-modern');
+  });
+
+  it('rejects >3 inline cues per paragraph and duplicate normalized whyItMatters in validateStoryNarrativePolish', () => {
+    const manifest = [
+      { file: 'cover.jpg' },
+      { file: 'p1.jpg' },
+      { file: 'p2.jpg' },
+      { file: 'p3.jpg' },
+      { file: 'p4.jpg' },
+    ];
+    const manifestByFile = new Map(manifest.map((entry) => [entry.file, entry]));
+    const errs = validateStoryNarrativePolish({
+      stories: [{ id: 'dense-story', heroImageFile: 'cover.jpg', paragraphs: ['P0', 'P1'] }],
+      manifestByFile,
+      comparisonPairIds: new Set(),
+      storyInlinePhotos: {
+        'dense-story': [
+          { file: 'p1.jpg', paragraphIndex: 0, whatItShows: 'A', whyItMatters: 'Same reason.' },
+          {
+            file: 'p2.jpg',
+            paragraphIndex: 0,
+            whatItShows: 'B',
+            whyItMatters: '  same   reason. ',
+          },
+          { file: 'p3.jpg', paragraphIndex: 0, whatItShows: 'C', whyItMatters: 'Unique three.' },
+          { file: 'p4.jpg', paragraphIndex: 0, whatItShows: 'D', whyItMatters: 'Unique four.' },
+        ],
+      },
+    });
+    expect(errs.some((e) => e.includes('paragraphIndex 0 has 4 inline photo cues'))).toBe(true);
+    expect(errs.some((e) => e.includes('duplicate whyItMatters on "p2.jpg"'))).toBe(true);
   });
 });

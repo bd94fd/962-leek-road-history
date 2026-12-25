@@ -287,6 +287,62 @@ export function validateTwoTabDocsParity({ designContent, readmeContent, agentsC
   return errors;
 }
 
+const NON_PHOTOGRAPHIC_COVER_RE =
+  /\b(engraving|woodcut|wood engraving|lithograph|etching|etchings|aquatint|mezzotint|print|illustration|drawing|sketch|caricature|cartoon)\b/i;
+
+function extractEarliestYearFromDate(dateValue) {
+  const text = String(dateValue ?? '');
+  const matches = [...text.matchAll(/(?<!\d)(1[789]\d{2}|20\d{2})/g)].map((m) => Number(m[1]));
+  return matches.length > 0 ? Math.min(...matches) : null;
+}
+
+/**
+ * Enforce that every Story heroImageFile is a photographic plate (not an engraving, woodcut, or print).
+ */
+export function validateStoryCoverPhotographicMedium({ stories, manifestByFile }) {
+  const errors = [];
+  for (const story of stories || []) {
+    const file = story?.heroImageFile;
+    if (!file) continue;
+    const entry = manifestByFile?.get(file);
+    if (!entry) continue;
+    const combined = `${entry.caption ?? ''} ${entry.alt ?? ''} ${entry.category ?? ''} ${entry.source ?? ''}`;
+    const match = combined.match(NON_PHOTOGRAPHIC_COVER_RE);
+    if (match) {
+      errors.push(
+        `Story cover medium guardrail (${story.id}): heroImageFile "${file}" appears to be a non-photographic "${match[0]}" in imageManifest.json — use a verified photograph as Story cover`
+      );
+    }
+  }
+  return errors;
+}
+
+/**
+ * Enforce that every Story-linked map landmark pairs at least one pre-2000 historic photograph
+ * in imageFile or secondaryImageFiles.
+ */
+export function validateStoryLandmarkHistoricPhotoPairing({ stories, landmarks, manifestByFile }) {
+  const errors = [];
+  const landmarkById = new Map((landmarks || []).map((lm) => [lm.id, lm]));
+  for (const story of stories || []) {
+    const lm = landmarkById.get(story?.landmarkId);
+    if (!lm) continue;
+    const files = [lm.imageFile, ...(lm.secondaryImageFiles ?? [])].filter(Boolean);
+    const hasPre2000Photo = files.some((file) => {
+      const entry = manifestByFile?.get(file);
+      if (!entry) return false;
+      const year = extractEarliestYearFromDate(entry.date);
+      return year !== null && year < 2000;
+    });
+    if (!hasPre2000Photo) {
+      errors.push(
+        `Story pin era guardrail (${story.id}): linked landmark "${lm.id}" has no pre-2000 historic photograph in imageFile or secondaryImageFiles`
+      );
+    }
+  }
+  return errors;
+}
+
 /**
  * Enforce global uniqueness of heroImageFile covers across all stories and landingHeroMedia.json.
  */
@@ -502,6 +558,8 @@ export function validateStoryNarrativePolish({
       [];
     const seenInlineFiles = new Set();
     const paragraphCount = Array.isArray(story.paragraphs) ? story.paragraphs.length : 0;
+    const cueCountByParagraph = new Map();
+    const seenWhyItMatters = new Map();
 
     for (const cue of inlinePhotos) {
       const entry = manifestByFile.get(cue.file);
@@ -536,10 +594,35 @@ export function validateStoryNarrativePolish({
         errors.push(
           `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" has out-of-range paragraphIndex ${cue.paragraphIndex}`
         );
+      } else {
+        cueCountByParagraph.set(
+          cue.paragraphIndex,
+          (cueCountByParagraph.get(cue.paragraphIndex) ?? 0) + 1
+        );
       }
-      if (!String(cue.whatItShows ?? '').trim() || !String(cue.whyItMatters ?? '').trim()) {
+      const trimmedWhat = String(cue.whatItShows ?? '').trim();
+      const trimmedWhy = String(cue.whyItMatters ?? '').trim();
+      if (!trimmedWhat || !trimmedWhy) {
         errors.push(
           `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" must have non-empty whatItShows and whyItMatters`
+        );
+      } else {
+        const normalizedWhy = trimmedWhy.toLowerCase().replace(/\s+/g, ' ');
+        const priorWhyFile = seenWhyItMatters.get(normalizedWhy);
+        if (priorWhyFile) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${story.id}): duplicate whyItMatters on "${cue.file}" (matches "${priorWhyFile}")`
+          );
+        } else {
+          seenWhyItMatters.set(normalizedWhy, cue.file);
+        }
+      }
+    }
+
+    for (const [paragraphIndex, count] of cueCountByParagraph.entries()) {
+      if (count > 3) {
+        errors.push(
+          `src/data/storyNarrativePolish.ts (${story.id}): paragraphIndex ${paragraphIndex} has ${count} inline photo cues (maximum 3)`
         );
       }
     }

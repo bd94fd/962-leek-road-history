@@ -179,6 +179,30 @@ class AuditStoryCraftTests(unittest.TestCase):
         self.assertIn("__nonexistent_test_cover_1.jpg", dedup["sharedAcrossStories"])
         self.assertIn("__nonexistent_test_cover_1.jpg", dedup["missingFiles"])
 
+    def test_evaluate_craft_gates_rejects_dense_inline_stack_and_duplicate_why_it_matters(self) -> None:
+        readability = {
+            "fkGrade": 7.5,
+            "avgSentenceWords": 14.0,
+            "maxSentenceWords": 20,
+        }
+        dense_story = _sample_story(
+            inlinePhotos=[
+                {"file": "a.jpg", "paragraphIndex": 0, "whatItShows": "A", "whyItMatters": "Same text."},
+                {"file": "b.jpg", "paragraphIndex": 0, "whatItShows": "B", "whyItMatters": "  same   text. "},
+                {"file": "c.jpg", "paragraphIndex": 0, "whatItShows": "C", "whyItMatters": "Third note."},
+                {"file": "d.jpg", "paragraphIndex": 0, "whatItShows": "D", "whyItMatters": "Fourth note."},
+            ]
+        )
+        failures = audit.evaluate_craft_gates(dense_story, readability, [], [])
+        self.assertTrue(
+            any("paragraphIndex 0 has 4 inline photo cues (> 3)" in f for f in failures),
+            failures,
+        )
+        self.assertTrue(
+            any("duplicate whyItMatters on b.jpg" in f for f in failures),
+            failures,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
