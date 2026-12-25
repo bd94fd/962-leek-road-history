@@ -52,6 +52,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0198,
     lon: -2.1558,
   },
+  'bethesda-methodist-chapel-hanley': {
+    shortTitle: 'Bethesda Methodist Chapel, Hanley',
+    lat: 53.0236,
+    lon: -2.1772,
+  },
   'birches-head-st-matthew-corridor': {
     shortTitle: 'Birches Head & St Matthew’s Parish Corridor',
     lat: 53.0328,
@@ -111,6 +116,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Cauldon Canal',
     lat: 53.0235,
     lon: -2.1598,
+  },
+  'cromer-road-destructor': {
+    shortTitle: 'Cromer Road Destructor',
+    lat: 53.0273,
+    lon: -2.1566,
   },
   'eastwood-emma-bridgewater-pottery': {
     shortTitle: 'Eastwood & Emma Bridgewater Pottery',

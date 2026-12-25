@@ -556,6 +556,21 @@
       }
     }
   },
+  "pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.jpg": {
+    "file": "pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.jpg",
+    "alt": "Archival photograph (October 1963) from Staffordshire Past Track record 38471 showing Capitol Cinema, Goodson Street, Hanley., Stoke-on-Trent corridor.",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.full.41bc164f.webp",
+      "w480": "/images/optimized/pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.480w.973458e3.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.full.75575eca.avif",
+        "w480": "/images/optimized/pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.480w.2803ece6.avif"
+      }
+    }
+  },
   "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg": {
     "file": "pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg",
     "alt": "August 1963 archival monochrome Bert Bentley photograph depicting Eastwood Pottery, Lichfield Street, Hanley in the Caldon Canal area along the Leek Road corridor, Stoke-on-Trent",
@@ -643,6 +658,21 @@
       "avif": {
         "full": "/images/optimized/pasttrack_1964_bucknall_workingmens_club_38929.full.58c3263b.avif",
         "w480": "/images/optimized/pasttrack_1964_bucknall_workingmens_club_38929.480w.2a7cbb69.avif"
+      }
+    }
+  },
+  "pasttrack_1964_cromer_road_destructor_38983.jpg": {
+    "file": "pasttrack_1964_cromer_road_destructor_38983.jpg",
+    "alt": "Monochrome October 1964 Bert Bentley photograph of the Stoke-on-Trent City refuse destructor works, brick chimney and industrial yard on Cromer Road, Hanley",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.c3282759.webp",
+      "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.e2357c87.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.full.7b016a53.avif",
+        "w480": "/images/optimized/pasttrack_1964_cromer_road_destructor_38983.480w.d7f34009.avif"
       }
     }
   },

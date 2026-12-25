@@ -8,11 +8,11 @@ import type { VideoLink } from './types';
  */
 export const GALLERY_COUNT = 2978;
 
-export const SOURCES_COUNT = 5192;
+export const SOURCES_COUNT = 5262;
 
 export const VIDEOS_COUNT = 20;
 
-export const STORIES_COUNT = 54;
+export const STORIES_COUNT = 56;
 
 export const FEATURED_STORY = {
   id: 'monks-of-hulton-abbey',
