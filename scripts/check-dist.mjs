@@ -30,6 +30,9 @@ export const MAX_INSTALL_PRECACHE_GZIP_BYTES = 160 * 1024;
 export const MAX_PRERENDER_HTML_RAW_BYTES = 35_000;
 export const MAX_PRERENDER_HTML_GZIP_BYTES = 7_000;
 export const MAX_DIST_FILE_COUNT = 16_000;
+export const CLOUDFLARE_PAGES_MAX_FILE_COUNT = 20_000;
+export const HISTORIC_MAP_TAB_MAX_GZIP_BYTES = 450 * 1024;
+export const BUDGET_WARNING_HEADROOM_RATIO = 0.1;
 export const MAX_SUB_1KB_JS_CHUNKS = 15;
 const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
   'Filter stories by distance',
@@ -215,8 +218,18 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
   {
     chunkPrefix: 'HistoricMapTab-',
     label: 'HistoricMapTab',
-    maxGzipBytes: 545 * 1024,
+    maxGzipBytes: HISTORIC_MAP_TAB_MAX_GZIP_BYTES,
     forbiddenMarkers: [
+      {
+        name: 'localStories',
+        chunkPrefix: 'localStories-',
+        hint: 'use lightweight localStoriesIndex helpers in map modules and lazy-load localStories only when opening a story',
+      },
+      {
+        name: 'storyNarrativePolish',
+        chunkPrefix: 'storyNarrativePolish-',
+        hint: 'import getStoryMapSpotlightContext from src/data/storyMapSpotlightContext.ts instead of storyNarrativePolish.ts',
+      },
       {
         name: 'sources',
         marker: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
@@ -518,6 +531,40 @@ function extractIndexStylesheetAssets(indexHtml) {
   return [...new Set(cssUrls)];
 }
 
+function computeHeadroomPct(used, limit) {
+  if (typeof limit !== 'number' || limit <= 0) return null;
+  return Number((((limit - used) / limit) * 100).toFixed(2));
+}
+
+function isLowHeadroom(used, limit, warningRatio = BUDGET_WARNING_HEADROOM_RATIO) {
+  if (typeof limit !== 'number' || limit <= 0) return false;
+  if (used > limit) return false;
+  return (limit - used) / limit < warningRatio;
+}
+
+function collectTopDistDirectories(distDir, limit = 8) {
+  const counts = new Map();
+  const stack = [{ dir: distDir, rel: '' }];
+  while (stack.length > 0) {
+    const current = stack.pop();
+    if (!current) continue;
+    for (const entry of fs.readdirSync(current.dir, { withFileTypes: true })) {
+      const fullPath = path.join(current.dir, entry.name);
+      if (entry.isDirectory()) {
+        const nextRel = current.rel ? `${current.rel}/${entry.name}` : entry.name;
+        stack.push({ dir: fullPath, rel: nextRel });
+      } else if (entry.isFile()) {
+        const key = current.rel || '.';
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+    }
+  }
+  return [...counts.entries()]
+    .map(([directory, fileCount]) => ({ directory, fileCount }))
+    .sort((a, b) => b.fileCount - a.fileCount || a.directory.localeCompare(b.directory))
+    .slice(0, limit);
+}
+
 export function verifyDistDirectory({
   distDir = DEFAULT_DIST_DIR,
   publicHeadersPath = DEFAULT_PUBLIC_HEADERS_PATH,
@@ -540,8 +587,11 @@ export function verifyDistDirectory({
   maxInitialJsGzipBytes = MAX_INITIAL_JS_GZIP_BYTES,
   maxInstallPrecacheGzipBytes = MAX_INSTALL_PRECACHE_GZIP_BYTES,
   maxDistFileCount = MAX_DIST_FILE_COUNT,
+  budgetWarningHeadroomRatio = BUDGET_WARNING_HEADROOM_RATIO,
 } = {}) {
   const errors = [];
+  const warnings = [];
+  const closureBudgets = [];
   let optimizedCount = 0;
   let totalDistFiles = 0;
   let initialJsGzipBytes = 0;
@@ -551,10 +601,22 @@ export function verifyDistDirectory({
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     errors.push(`Missing production dist directory: ${distDir} (run "npm run build:bundle")`);
-    return { errors, optimizedCount, totalDistFiles };
+    return {
+      errors,
+      warnings,
+      optimizedCount,
+      totalDistFiles,
+      cloudflarePagesRemainingFiles: CLOUDFLARE_PAGES_MAX_FILE_COUNT,
+      topDistDirectories: [],
+      initialJsGzipBytes,
+      installPrecacheGzipBytes,
+      closureBudgets,
+    };
   }
 
   totalDistFiles = countFilesRecursively(distDir);
+  const cloudflarePagesRemainingFiles = CLOUDFLARE_PAGES_MAX_FILE_COUNT - totalDistFiles;
+  const topDistDirectories = collectTopDistDirectories(distDir);
   if (
     typeof maxDistFileCount === 'number' &&
     maxDistFileCount > 0 &&
@@ -562,6 +624,11 @@ export function verifyDistDirectory({
   ) {
     errors.push(
       `Total dist/ file count (${totalDistFiles}) exceeds the ${maxDistFileCount} file budget (Cloudflare Pages 20,000-file deployment guardrail).`
+    );
+  } else if (isLowHeadroom(totalDistFiles, maxDistFileCount, budgetWarningHeadroomRatio)) {
+    const headroomPct = computeHeadroomPct(totalDistFiles, maxDistFileCount);
+    warnings.push(
+      `Low dist/ file count headroom: ${totalDistFiles} / ${maxDistFileCount} (${maxDistFileCount - totalDistFiles} files remaining, ${headroomPct}% headroom; ${cloudflarePagesRemainingFiles} files under Cloudflare Pages' ${CLOUDFLARE_PAGES_MAX_FILE_COUNT}-file cap).`
     );
   }
 
@@ -697,6 +764,13 @@ export function verifyDistDirectory({
       errors.push(
         `Initial JS gzipped size (${(initialJsGzipBytes / 1000).toFixed(2)} kB across ${initialJsAssets.length} chunk(s)) exceeds the ${(maxInitialJsGzipBytes / 1000).toFixed(0)} kB budget.`
       );
+    } else if (
+      isLowHeadroom(initialJsGzipBytes, maxInitialJsGzipBytes, budgetWarningHeadroomRatio)
+    ) {
+      const headroomPct = computeHeadroomPct(initialJsGzipBytes, maxInitialJsGzipBytes);
+      warnings.push(
+        `Low initial JS gzip headroom: ${(initialJsGzipBytes / 1000).toFixed(2)} / ${(maxInitialJsGzipBytes / 1000).toFixed(0)} kB (${((maxInitialJsGzipBytes - initialJsGzipBytes) / 1000).toFixed(2)} kB remaining, ${headroomPct}% headroom across ${initialJsAssets.length} chunk(s)).`
+      );
     }
 
     const assetsDir = path.join(distDir, 'assets');
@@ -767,14 +841,33 @@ export function verifyDistDirectory({
         const closureFiles = collectStaticChunkClosure(assetsDir, entryChunk);
         if (typeof guard.maxGzipBytes === 'number' && guard.maxGzipBytes > 0) {
           let closureGzipBytes = 0;
+          const chunkSizes = [];
           for (const chunkFile of closureFiles) {
-            closureGzipBytes += zlib.gzipSync(
+            const gzipBytes = zlib.gzipSync(
               fs.readFileSync(path.join(assetsDir, chunkFile))
             ).byteLength;
+            closureGzipBytes += gzipBytes;
+            chunkSizes.push({ file: chunkFile, gzipBytes });
           }
+          chunkSizes.sort((a, b) => b.gzipBytes - a.gzipBytes || a.file.localeCompare(b.file));
+          const headroomPct = computeHeadroomPct(closureGzipBytes, guard.maxGzipBytes);
+          closureBudgets.push({
+            label: guard.label,
+            chunkCount: closureFiles.length,
+            gzipBytes: closureGzipBytes,
+            maxGzipBytes: guard.maxGzipBytes,
+            headroomPct,
+            topChunks: chunkSizes.slice(0, 8),
+          });
           if (closureGzipBytes > guard.maxGzipBytes) {
             errors.push(
               `${guard.label} static chunk closure (${closureFiles.length} chunk(s), ${(closureGzipBytes / 1024).toFixed(2)} KiB gzipped) exceeds the ${(guard.maxGzipBytes / 1024).toFixed(0)} KiB budget.`
+            );
+          } else if (
+            isLowHeadroom(closureGzipBytes, guard.maxGzipBytes, budgetWarningHeadroomRatio)
+          ) {
+            warnings.push(
+              `Low ${guard.label} static closure headroom: ${(closureGzipBytes / 1024).toFixed(2)} / ${(guard.maxGzipBytes / 1024).toFixed(0)} KiB (${((guard.maxGzipBytes - closureGzipBytes) / 1024).toFixed(2)} KiB remaining, ${headroomPct}% headroom across ${closureFiles.length} chunk(s)).`
             );
           }
         }
@@ -1150,6 +1243,20 @@ export function verifyDistDirectory({
           errors.push(
             `dist/sw.js install precache gzipped size (${(installPrecacheGzipBytes / 1024).toFixed(2)} KiB across ${installPrecacheSet.size} asset(s)) exceeds the ${(maxInstallPrecacheGzipBytes / 1024).toFixed(0)} KiB budget.`
           );
+        } else if (
+          isLowHeadroom(
+            installPrecacheGzipBytes,
+            maxInstallPrecacheGzipBytes,
+            budgetWarningHeadroomRatio
+          )
+        ) {
+          const headroomPct = computeHeadroomPct(
+            installPrecacheGzipBytes,
+            maxInstallPrecacheGzipBytes
+          );
+          warnings.push(
+            `Low dist/sw.js install precache headroom: ${(installPrecacheGzipBytes / 1024).toFixed(2)} / ${(maxInstallPrecacheGzipBytes / 1024).toFixed(0)} KiB (${((maxInstallPrecacheGzipBytes - installPrecacheGzipBytes) / 1024).toFixed(2)} KiB remaining, ${headroomPct}% headroom across ${installPrecacheSet.size} asset(s)).`
+          );
         }
       }
     }
@@ -1251,18 +1358,50 @@ export function verifyDistDirectory({
 
   return {
     errors,
+    warnings,
     optimizedCount,
     totalDistFiles,
+    cloudflarePagesRemainingFiles,
+    topDistDirectories,
     initialJsGzipBytes,
     installPrecacheGzipBytes,
+    closureBudgets,
   };
+}
+
+function logBudgetBreakdowns({ topDistDirectories, closureBudgets }, writer = console.warn) {
+  if (topDistDirectories.length > 0) {
+    writer('Top dist/ directories by file count:');
+    for (const { directory, fileCount } of topDistDirectories) {
+      writer(`  - dist/${directory === '.' ? '' : `${directory}/`}: ${fileCount} file(s)`);
+    }
+  }
+  for (const closure of closureBudgets) {
+    if (closure.topChunks.length === 0) continue;
+    writer(
+      `Largest chunks in ${closure.label} static closure (${(closure.gzipBytes / 1024).toFixed(2)} / ${(closure.maxGzipBytes / 1024).toFixed(0)} KiB gzipped):`
+    );
+    for (const chunk of closure.topChunks) {
+      writer(`  - ${chunk.file}: ${(chunk.gzipBytes / 1024).toFixed(2)} KiB gz`);
+    }
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const targetDir = process.argv[2]
     ? path.resolve(process.cwd(), process.argv[2])
     : DEFAULT_DIST_DIR;
-  const { errors, optimizedCount, totalDistFiles, initialJsGzipBytes } = verifyDistDirectory({
+  const {
+    errors,
+    warnings,
+    optimizedCount,
+    totalDistFiles,
+    cloudflarePagesRemainingFiles,
+    topDistDirectories,
+    initialJsGzipBytes,
+    installPrecacheGzipBytes,
+    closureBudgets,
+  } = verifyDistDirectory({
     distDir: targetDir,
     publicHeadersPath:
       path.resolve(targetDir) === path.resolve(DEFAULT_DIST_DIR)
@@ -1275,10 +1414,38 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     for (const err of errors) {
       console.error(`  - ${err}`);
     }
+    if (warnings.length > 0) {
+      console.warn(`Dist budget warnings (${warnings.length}):`);
+      for (const warning of warnings) {
+        console.warn(`  - ${warning}`);
+      }
+    }
+    logBudgetBreakdowns({ topDistDirectories, closureBudgets }, console.error);
     process.exit(1);
   }
 
+  if (warnings.length > 0) {
+    console.warn(`Dist budget warning(s) (${warnings.length}):`);
+    for (const warning of warnings) {
+      console.warn(`  - ${warning}`);
+    }
+    logBudgetBreakdowns({ topDistDirectories, closureBudgets }, console.warn);
+  }
+
+  const distFilesHeadroom = computeHeadroomPct(totalDistFiles, MAX_DIST_FILE_COUNT);
+  const initialJsHeadroom = computeHeadroomPct(initialJsGzipBytes, MAX_INITIAL_JS_GZIP_BYTES);
+  const precacheHeadroom = computeHeadroomPct(
+    installPrecacheGzipBytes,
+    MAX_INSTALL_PRECACHE_GZIP_BYTES
+  );
+  const closureSummary = closureBudgets
+    .map(
+      (c) =>
+        `${c.label} ${(c.gzipBytes / 1024).toFixed(2)}/${(c.maxGzipBytes / 1024).toFixed(0)} KiB gz (${c.headroomPct}% headroom)`
+    )
+    .join(', ');
+
   console.log(
-    `Dist check passed: dist/index.html, dist/_headers, ${optimizedCount} optimized WebP/AVIF derivatives, ${totalDistFiles} total dist/ files (<= ${MAX_DIST_FILE_COUNT}), ${(initialJsGzipBytes / 1000).toFixed(2)} kB initial JS gzipped (<= ${(MAX_INITIAL_JS_GZIP_BYTES / 1000).toFixed(0)} kB), and 0 leaked raw images.`
+    `Dist check passed: dist/index.html, dist/_headers, ${optimizedCount} optimized WebP/AVIF derivatives, ${totalDistFiles}/${MAX_DIST_FILE_COUNT} dist/ files (${distFilesHeadroom}% headroom; ${cloudflarePagesRemainingFiles} under Cloudflare Pages' ${CLOUDFLARE_PAGES_MAX_FILE_COUNT}-file cap), ${(initialJsGzipBytes / 1000).toFixed(2)}/${(MAX_INITIAL_JS_GZIP_BYTES / 1000).toFixed(0)} kB initial JS gz (${initialJsHeadroom}% headroom), ${(installPrecacheGzipBytes / 1024).toFixed(2)}/${(MAX_INSTALL_PRECACHE_GZIP_BYTES / 1024).toFixed(0)} KiB precache gz (${precacheHeadroom}% headroom)${closureSummary ? `, ${closureSummary}` : ''}, and 0 leaked raw images.`
   );
 }

@@ -26,11 +26,7 @@ import {
   getComparisonPairLabel,
 } from '../../data/comparisonPairsIndex';
 import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../../data/landmarkTimelineIndex';
-import {
-  ENRICHED_LOCAL_STORIES,
-  type EnrichedLocalStory,
-  type WalkingAdventure,
-} from '../../data/localStories';
+import type { LocalStorySummary, WalkingAdventure } from '../../data/localStoriesIndex';
 import {
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
@@ -83,7 +79,7 @@ interface HistoricMapRightRailProps {
   tourStepIndex: number;
   applyTourStop: (index: number, tourOverrideId?: string) => void;
   activeTourLandmarkWalk: WalkingDistanceInfo;
-  activeTourStopStory: EnrichedLocalStory | undefined;
+  activeTourStopStory: LocalStorySummary | undefined;
   activeTourGalleryItems: GalleryItem[];
   isOnline: boolean;
   savingTrailId: OfflineWalkthroughId | null;
@@ -94,7 +90,7 @@ interface HistoricMapRightRailProps {
   toggleSpotted: (id: string) => void;
   userLocation: GeoPoint | null;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
-  onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
+  onOpenStory?: (storyId: string, queueStoryIds?: readonly string[]) => void;
   onPrintTrail?: (trailId: WalkthroughId) => void;
   isPreparingPrint?: boolean;
   focusedItemId?: string | null;
@@ -103,14 +99,14 @@ interface HistoricMapRightRailProps {
   onClearFocus?: () => void;
   selectedLandmark: MapLandmark;
   selectedLandmarkWalk: WalkingDistanceInfo;
-  selectedLandmarkStory: EnrichedLocalStory | undefined;
-  selectedLandmarkStories?: readonly EnrichedLocalStory[];
+  selectedLandmarkStory: LocalStorySummary | undefined;
+  selectedLandmarkStories?: readonly LocalStorySummary[];
   selectedGalleryItem: GalleryItem | null;
   activeAdventure: WalkingAdventure | undefined;
-  activeTrailStories: readonly EnrichedLocalStory[];
+  activeTrailStories: readonly LocalStorySummary[];
   activeTrailStopIndex: number;
-  prevTrailStop: EnrichedLocalStory | null;
-  nextTrailStop: EnrichedLocalStory | null;
+  prevTrailStop: LocalStorySummary | null;
+  nextTrailStop: LocalStorySummary | null;
   handlePreviousTrailStop: () => void;
   handleAdvanceTrailStop: () => void;
   copiedInspectorLink: boolean;
@@ -422,7 +418,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                 {activeTourStopStory && onOpenStory && (
                   <button
                     type="button"
-                    onClick={() => onOpenStory(activeTourStopStory, ENRICHED_LOCAL_STORIES)}
+                    onClick={() => onOpenStory(activeTourStopStory.id)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-potteries-brick border border-potteries-brick/45 hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -779,10 +775,10 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         type="button"
                         onClick={() =>
                           onOpenStory(
-                            activeLandmarkStory,
+                            activeLandmarkStory.id,
                             activeTrailStories.length > 0
-                              ? activeTrailStories
-                              : ENRICHED_LOCAL_STORIES
+                              ? activeTrailStories.map((s) => s.id)
+                              : undefined
                           )
                         }
                         className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer shadow-card"

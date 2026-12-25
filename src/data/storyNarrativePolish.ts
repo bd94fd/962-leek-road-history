@@ -1,4 +1,7 @@
-import type { StoryMapLayerSelection } from '../utils/storyMapLayer';
+export {
+  getStoryMapSpotlightContext,
+  type StoryMapSpotlightContext,
+} from './storyMapSpotlightContext';
 
 export interface StorySamePlaceComparison {
   readonly pairId: string;
@@ -11,11 +14,6 @@ export interface StoryInlinePhotoCue {
   readonly paragraphIndex: 0 | 1 | 2 | 3 | 4 | 5;
   readonly whatItShows: string;
   readonly whyItMatters: string;
-}
-
-export interface StoryMapSpotlightContext {
-  readonly eraWhy: string;
-  readonly whereToLook: string;
 }
 
 /**
@@ -620,7 +618,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'Biddulph Valley Way (7 June 2009, photographed by Jonathan Kington).',
       whyItMatters:
-        'Adds a verified 7 June 2009 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the former Biddulph Valley mineral railway trackbed repurposed as a greenway, tracing the freight alignment that once carried coal and ironstone north from the Trent valley.',
     },
     {
       file: 'pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg',
@@ -801,7 +799,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Preserved 1959 PMT Leyland Atlantean 766 EVT at Hanley Bus Station (17 February 2013, photographed by Flickr contributor tarboat).',
       whyItMatters:
-        'Adds a verified 17 February 2013 visual record directly connected to the local landmark and history described in this story.',
+        'Preserves the red-and-cream Potteries Motor Traction double-decker livery and Hanley terminus that carried commuters along Leek Road after tramways gave way to motor buses.',
     },
     {
       file: 'flickr_2022_52018245804_last_week_of_first_potteries_at_abbey_hu.jpg',
@@ -870,7 +868,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 2,
       whatItShows: 'Canal junction at Etruria (14 November 2009, photographed by Chris Allen).',
       whyItMatters:
-        'Adds a verified 14 November 2009 visual record directly connected to the local landmark and history described in this story.',
+        'Marks the historic junction where the Caldon branch leaves the Trent and Mersey Canal at Etruria, funneling limestone and flint traffic eastward through Hanley and Bucknall.',
     },
     {
       file: 'geograph_2015_ivy_house_lift_bridge_near_hanley_stoke_5579115.jpg',
@@ -885,7 +883,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Botteslow Street Bridge over the Caldon Canal, Hanley (18 December 2011, photographed by Gary Sheldon).',
       whyItMatters:
-        'Adds a verified 18 December 2011 visual record directly connected to the local landmark and history described in this story.',
+        'Captures the low-clearance road bridge and narrow cut where working boats passed between Hanley wharves and the eastern valley corridor toward Bucknall.',
     },
     {
       file: 'geograph_2019_planet_lock_north_of_shelton_in_stoke_on_6386500.jpg',
@@ -916,7 +914,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023, photographed by Nigel S).',
       whyItMatters:
-        'Adds a verified 20 January 2023 visual record directly connected to the local landmark and history described in this story.',
+        'Illustrates the surviving Eastwood reach of the Caldon Canal near Albion Bridge, where pottery works once unloaded coal and raw clay directly from the water.',
     },
     {
       file: 'geograph_2019_caldon_canal_south_east_of_hanley_in_sto_6370225.jpg',
@@ -1012,7 +1010,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Potteries Loop Line etruria station looking north 270711 (27 July 2011, photographed by Flickr contributor fugly ucker).',
       whyItMatters:
-        'Adds a verified 27 July 2011 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the northern departure of the Potteries Loop Line from Etruria, the suburban railway arc that linked Northwood, Hanley, and the northern pottery towns.',
     },
     {
       file: 'geograph_2015_caldon_canal_near_northwood_stoke_5579824.jpg',
@@ -1341,7 +1339,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 4,
       whatItShows: 'Cheddleton Flint Mills (18 May 2017, photographed by Blue-Pelican).',
       whyItMatters:
-        'Adds a verified 18 May 2017 visual record directly connected to the local landmark and history described in this story.',
+        'Preserves the working water-powered flint grinding complex along the Churnet and Caldon corridor, showing the exact pan-milling machinery that supplied white body material to local potbanks.',
     },
     {
       file: 'pasttrack_1960_cheddleton_flint_mill_and_silk_mill_13352.jpg',
@@ -1621,7 +1619,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Remains of Bottle Kiln, Hanley (13 November 1999, photographed by Steven Birks).',
       whyItMatters:
-        'Adds a verified 13 November 1999 visual record directly connected to the local landmark and history described in this story.',
+        'Documents a surviving brick bottle-oven shell in Hanley at the close of the twentieth century, anchoring the coal-fired firing architecture that once dominated the Eastwood skyline.',
     },
     {
       file: 'commons_2005_bottle_kilns_next_to_cauldon_canal_in_ha_73625.jpg',
@@ -1733,7 +1731,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'Hanley Park Lake (27 February 2006, photographed by Phil Eptlett).',
       whyItMatters:
-        'Adds a verified 27 February 2006 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the broad ornamental boating lake laid out by Thomas Mawson in the 1890s to give industrial Hanley and Joiners Square open water and public parkland.',
     },
     {
       file: 'thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg',
@@ -1819,7 +1817,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'Central Forest Park, Hanley (24 November 2005, photographed by Phil Eptlett).',
       whyItMatters:
-        'Adds a verified 24 November 2005 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the landscaped spoil heaps of the former Hanley Deep Pit reclaimed into Central Forest Park, marking where deep-seam coal mining shaped the valley floor.',
     },
     {
       file: 'smg_1975_co439457_sneyd_colliery_coal_wagon_model.jpg',
@@ -1913,7 +1911,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Memorial to the 57 men killed in the 1942 Sneyd Colliery explosion, Burslem (15 October 2020, photographed by Flickr contributor tarboat).',
       whyItMatters:
-        'Adds a verified 15 October 2020 visual record directly connected to the local landmark and history described in this story.',
+        "Commemorates the 57 miners lost in the New Year's Day 1942 Sneyd Colliery explosion, keeping the human cost of North Staffordshire deep mining visible in the landscape.",
     },
     {
       file: 'flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg',
@@ -1935,7 +1933,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, photographed by Flickr contributor tarboat).',
       whyItMatters:
-        'Adds a verified 9 February 2009 visual record directly connected to the local landmark and history described in this story.',
+        'Shows how Sneyd Colliery fired its own marl into stamped building bricks alongside coal extraction, embedding the colliery name into surrounding terraced streets.',
     },
     {
       file: 'smg_1931_co8594498_beyer_garratt_sneyd_colliery.jpg',
@@ -2156,7 +2154,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         "St Chad's Church, Bagnall exterior (16 May 2009, photographed by jmc4 (Church Explorer)).",
       whyItMatters:
-        'Adds a verified 16 May 2009 visual record directly connected to the local landmark and history described in this story.',
+        "Shows the upland stone parish church at Bagnall that long shared ecclesiastical ties with St Mary's in Bucknall across the rural eastern ridge.",
     },
     {
       file: 'flickr_2015_22822366463_mary_church_bucknall.jpg',
@@ -2187,7 +2185,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Sign at Stafford Arms pub, Bagnall (15 February 2007, photographed by Steven Birks).',
       whyItMatters:
-        'Adds a verified 15 February 2007 visual record directly connected to the local landmark and history described in this story.',
+        'Highlights the village inn sign at the Stafford Arms in Bagnall, anchoring the historic rural pub network on the moorland edge east of Bucknall.',
     },
     {
       file: 'commons_2017_red_lion_bucknall_5441392.jpg',
@@ -2209,7 +2207,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'The Masons Arms public house, Dilke Street, Northwood (2 April 2019, photographed by Gary Sheldon).',
       whyItMatters:
-        'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
+        'Captures the corner-plot architecture of a surviving Victorian back-street local in Northwood, typical of the neighbourhood pubs that served pottery and colliery shifts.',
     },
     {
       file: 'commons_2014_trent_tavern_bucknall_4068633.jpg',
@@ -2367,7 +2365,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'Hulton Abbey Stoke-on-Trent (8 March 2008, photographed by Nick Barber).',
       whyItMatters:
-        'Adds a verified 8 March 2008 visual record directly connected to the local landmark and history described in this story.',
+        'Reveals the excavated medieval sandstone foundations of the 1223 Cistercian abbey on the Abbey Hulton valley floor, where monastic estates once governed the surrounding pastures.',
     },
     {
       file: 'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg',
@@ -2422,14 +2420,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'St Matthew Birches Head (25 May 2017, photographed by AtticTapestry).',
       whyItMatters:
-        'Adds a verified 25 May 2017 visual record directly connected to the local landmark and history described in this story.',
+        'Documents the brick parish church built to serve the rapidly expanding terraced suburb of Birches Head between Northwood and the Caldon Canal.',
     },
     {
       file: 'commons_2019_st_stephens_bentilee_013.jpg',
       paragraphIndex: 1,
       whatItShows: 'St Stephens Bentilee (4 July 2019, photographed by AtticTapestry).',
       whyItMatters:
-        'Adds a verified 4 July 2019 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the post-war modernist parish church erected for the new Bentilee estate, contrasting mid-twentieth-century civic worship architecture with Victorian stone churches nearby.',
     },
   ],
   'hazelhurst-aqueduct-and-upper-caldon': [
@@ -2619,7 +2617,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'Bentilee shopping centre (4 July 2019, photographed by AtticTapestry).',
       whyItMatters:
-        'Adds a verified 4 July 2019 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the planned neighbourhood shopping precinct at the heart of Bentilee, designed to serve thousands of families rehoused from inner-city Potteries terraces.',
     },
     {
       file: 'commons_2019_bentilee_community_centre_6212250.jpg',
@@ -2633,7 +2631,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 1,
       whatItShows: 'Bentilee (21 January 2006, photographed by Steven Birks).',
       whyItMatters:
-        'Adds a verified 21 January 2006 visual record directly connected to the local landmark and history described in this story.',
+        "Captures the sweeping hillside layout of post-war municipal housing across Bentilee, illustrating how open farmland east of Bucknall became one of Britain's largest council estates.",
     },
     {
       file: 'geograph_2015_hanley_flats_stoke_on_trent_4615545.jpg',
@@ -2819,7 +2817,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Bethesda Methodist Chapel, Albion Street, Hanley — Nuttall Window (built 1819, remodelled 1859) (8 November 2008, photographed by Budby).',
       whyItMatters:
-        'Adds a verified 8 November 2008 visual record directly connected to the local landmark and history described in this story.',
+        'Highlights the monumental classical frontage and Nuttall Window of Bethesda Chapel, the Cathedral of the Potteries that anchored Methodist Nonconformity across Hanley and surrounding villages.',
     },
     {
       file: 'pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg',
@@ -2835,7 +2833,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Trinity Wesleyan Methodist Chapel, Keelings Road, Northwood (2 April 2019, photographed by Gary Sheldon).',
       whyItMatters:
-        'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
+        'Documents a neighbourhood Wesleyan chapel and Sunday-school hall in Northwood that anchored youth groups, choirs, and community life along Keelings Road.',
     },
     {
       file: 'thepotteries_1800s_bethesda_conference_church.jpg',
@@ -2981,7 +2979,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Yorkshire Engine Janus 2787 at Shelton (29 October 2005, photographed by AHEMSLTD (Wikimedia Commons)).',
       whyItMatters:
-        'Adds a verified 29 October 2005 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the preserved Yorkshire Engine Janus diesel-electric shunter returning to Shelton, recalling the heavy internal railway fleet that moved molten iron and steel billets across the works.',
     },
     {
       file: 'thepotteries_1900_shelton_1900map.jpg',
@@ -3020,7 +3018,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         "0-6-0DE 'Atlas' (YE 2787/1961) at Shelton Bar Steelworks (7 March 1994, photographed by Adrian Nicholls).",
       whyItMatters:
-        'Adds a verified 7 March 1994 visual record directly connected to the local landmark and history described in this story.',
+        "Captures locomotive Atlas actively working the Shelton Bar steelworks sidings in 1994 during the rolling mill's final decade of operations.",
     },
     {
       file: 'flickr_2008_2688382747_berry_hill_brickworks_stoke_on_trent.jpg',
@@ -3073,7 +3071,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 4,
       whatItShows: 'Shelton Steelworks (7 April 2000, photographed by Michael Atkinson).',
       whyItMatters:
-        'Adds a verified 7 April 2000 visual record directly connected to the local landmark and history described in this story.',
+        'Documents the rolling mill sheds at Shelton in April 2000 on the very eve of closure, marking the end of more than 160 years of iron and steelmaking in the valley.',
     },
     {
       file: 'commons_1999_the_steel_man_hanley_272800.jpg',
@@ -3655,7 +3653,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 0,
       whatItShows: 'Berry Hill High School (21 January 2006, photographed by Steven Birks).',
       whyItMatters:
-        'Adds a verified 21 January 2006 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the hillside campus of Berry Hill High School overlooking the Trent valley, which educated generations of secondary pupils from Bucknall, Bentilee, and surrounding estates.',
     },
   ],
   'corridor-sanitary-ware-and-china-works': [
@@ -3768,7 +3766,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022, photographed by Nigel S).',
       whyItMatters:
-        'Adds a verified 20 November 2022 visual record directly connected to the local landmark and history described in this story.',
+        'Records the brick industrial frontage of Johnson Brothers Trent Sanitary Works beside the canal, where sanitaryware firing anchored corridor pottery employment well into the twentieth century.',
     },
     {
       file: 'smg_1900_co8406758_twyfords_sanitary_ware_toilet_bowl.jpg',
@@ -3831,7 +3829,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Brassington Brothers historic shoe shop, Northwood and Hanley (24 March 2019, photographed by Gary Sheldon).',
       whyItMatters:
-        'Adds a verified 24 March 2019 visual record directly connected to the local landmark and history described in this story.',
+        'Preserves the long-standing independent shopfront of Brassington Brothers, illustrating the local footwear and high-street trades that stood alongside Co-op branches in Northwood and Hanley.',
     },
   ],
   'hanley-cemetery-and-victorian-parishes': [
@@ -3872,7 +3870,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Holy Trinity Parish Church, Lower Mayer Street, Northwood (2 April 2019, photographed by Gary Sheldon).',
       whyItMatters:
-        'Adds a verified 2 April 2019 visual record directly connected to the local landmark and history described in this story.',
+        'Shows the Early English Gothic parish church carved out for Victorian Northwood as industrial streets spread eastward toward Hanley Cemetery and the Trent valley.',
     },
     {
       file: 'flickr_2012_7676451334_hanley_cemetery_033.jpg',
@@ -4756,84 +4754,4 @@ export function getSamePlaceComparisonExplanation(
  */
 export function getInlinePhotosForStory(storyId: string): readonly StoryInlinePhotoCue[] {
   return STORY_INLINE_PHOTOS[storyId] ?? [];
-}
-
-/**
- * Builds a concise, story-specific explanation of why a historic map era
- * and the spotlighted pin matter when jumping from a Story to the Map.
- */
-export function getStoryMapSpotlightContext(
-  story: {
-    id: string;
-    title: string;
-    era: string;
-    spotToday: string;
-    landmark: { title: string; shortTitle: string };
-  },
-  storyMapLayer: StoryMapLayerSelection
-): StoryMapSpotlightContext {
-  const eraDescriptionsByLayerId: Record<string, string> = {
-    'bl-osd-346-stoke-1836': `The ${storyMapLayer.eraTitle} preserves the early-nineteenth-century turnpike road, Caldon Canal, and pre-railway fields around ${story.landmark.shortTitle}.`,
-    'bl-osd-347-cheadle-1837': `The ${storyMapLayer.eraTitle} captures eastern Bucknall, Abbey Hulton, and the rural moorland fringe in 1837 before colliery railways crossed the valley.`,
-    'tithe-bucknall-bagnall-1845': `The ${storyMapLayer.eraTitle} records mid-nineteenth-century Bucknall and Bagnall field enclosures, farmsteads, and lanes around ${story.landmark.shortTitle}.`,
-    'ivy-house-bucknall-1848': `The ${storyMapLayer.eraTitle} maps the 1848 Ivy House, Bucknall, and Caldon Canal corridor just before Victorian railway and housing expansion.`,
-    'tithe-botteslow-1849': `The ${storyMapLayer.eraTitle} traces Botteslow’s river meadows, canal wharves, and lower Leek Road plots in 1849.`,
-    'nls-6inch-1st': `The ${storyMapLayer.eraTitle} captures the Leek Road corridor during the high Victorian boom, while railways, collieries, potbanks, and canals were at full strength.`,
-    'os-milton-caldon-1890': `The ${storyMapLayer.eraTitle} details Milton’s Caldon Canal wharf, Biddulph Valley railway junction, and surrounding village lanes in 1890.`,
-    'crt-caldon-strip-1890': `The ${storyMapLayer.eraTitle} traces the Caldon Canal locks, wharves, bridges, and adjoining pottery works from Shelton through Bucknall to Milton.`,
-    'hanley-park-plans-1897': `The ${storyMapLayer.eraTitle} shows Thomas Mawson’s late-Victorian landscape design for Hanley Park, its lake, pavilion, and Caldon Canal frontage.`,
-    'ash-hall-os-1899': `The ${storyMapLayer.eraTitle} maps Ash Hall, its wooded parkland, and Werrington Road in 1899 before suburban housing reached Ash Bank.`,
-    'nls-6inch': `The ${storyMapLayer.eraTitle} shows the corridor around ${story.landmark.shortTitle} as turn-of-the-century brick streets, collieries, and civic landmarks took shape.`,
-    'nls-25inch': `The ${storyMapLayer.eraTitle} zooms in to individual terraces, potbank kilns, sidings, and canal bridges around ${story.landmark.shortTitle} at the turn of the century.`,
-    'nls-1inch': `The ${storyMapLayer.eraTitle} frames ${story.landmark.shortTitle} within the wider Potteries coalfield, railways, and turnpike network around 1900.`,
-    'nls-1inch-revised-colour': `The ${storyMapLayer.eraTitle} highlights the hills, valleys, railways, and roads linking ${story.landmark.shortTitle} to Hanley and the Staffordshire Moorlands.`,
-    'nls-bartholomew-halfinch': `The ${storyMapLayer.eraTitle} sets ${story.landmark.shortTitle} against Edwardian contours, main roads, and rail corridors across North Staffordshire.`,
-    'crt-cauldon-bridge-1900': `The ${storyMapLayer.eraTitle} preserves the canal engineer’s cross-section of Cauldon Bridge where Leek Road crossed the Caldon Canal.`,
-    'bucknall-hospital-1902': `The ${storyMapLayer.eraTitle} lays out the detached brick pavilion wards and hillside grounds of Bucknall Infectious Diseases Hospital off Eaves Lane in 1902.`,
-    'bgs-1906-sheet123-solid': `The ${storyMapLayer.eraTitle} maps the deep Coal Measures, sandstone ridges, and geological faults underlying ${story.landmark.shortTitle}.`,
-    'nls-bgs-sheet123': `The ${storyMapLayer.eraTitle} reveals the coal seams, marl beds, and fault lines that drove mining and brickmaking around ${story.landmark.shortTitle}.`,
-    'nls-popular-1919': `The ${storyMapLayer.eraTitle} records the interwar road, rail, and canal network around ${story.landmark.shortTitle}.`,
-    'bgs-1924-sheet123-drift': `The ${storyMapLayer.eraTitle} charts the glacial clay, valley alluvium, and superficial deposits blanketing the bedrock around ${story.landmark.shortTitle}.`,
-    'crt-fowler-caldon-1932': `The ${storyMapLayer.eraTitle} records the 1932 canal survey of bridges, towpaths, and waterside works along the Caldon Canal.`,
-    'nls-land-use-1930s': `The ${storyMapLayer.eraTitle} maps working land use, factories, and open fields across the valley during the 1930s.`,
-    'ash-hall-os-1937': `The ${storyMapLayer.eraTitle} captures Ash Hall and Werrington Road in 1937 shortly before the estate became a wartime psychiatric hospital.`,
-    'nls-newpopular-1945': `The ${storyMapLayer.eraTitle} freezes the wartime and immediate post-war landscape around ${story.landmark.shortTitle}.`,
-    'nls-25k': `The ${storyMapLayer.eraTitle} traces footpaths, railway branches, estates, and industrial plots around ${story.landmark.shortTitle} at mid-century.`,
-    'nls-natgrid-1250': `The ${storyMapLayer.eraTitle} shows post-war house plots, yards, and street frontages along the corridor around ${story.landmark.shortTitle} in fine detail.`,
-    'nls-natgrid-10k': `The ${storyMapLayer.eraTitle} shows the corridor just before 1960s railway closures, slum clearances, and post-war redevelopment reshaped it.`,
-    'bgs-1961-sj84ne': `The ${storyMapLayer.eraTitle} pairs detailed 1961 solid and drift geology sheets across Hanley, Bucknall, and Abbey Hulton.`,
-    'os-natgrid-abbey-hulton-1967': `The ${storyMapLayer.eraTitle} records post-war Abbey Hulton, Leek Road, and the Hulton Abbey estate layout in 1967.`,
-    'bgs-1975-sj84ne': `The ${storyMapLayer.eraTitle} documents the 1975 geological survey of bedrock, coal outcrops, and drift cover across Hanley and Bucknall.`,
-    'bgs-1979-sj94nw': `The ${storyMapLayer.eraTitle} maps the eastern Bucknall, Werrington, and Ash Bank geology in 1979.`,
-    'bgs-1991-sj84ne': `The ${storyMapLayer.eraTitle} updates the geological record of worked coal seams, made ground, and bedrock across Hanley and Bucknall in 1991.`,
-  };
-
-  const eraDescriptions: Record<string, string> = {
-    '1836': eraDescriptionsByLayerId['bl-osd-346-stoke-1836'],
-    '1837': eraDescriptionsByLayerId['bl-osd-347-cheadle-1837'],
-    '1845': eraDescriptionsByLayerId['tithe-bucknall-bagnall-1845'],
-    '1848': eraDescriptionsByLayerId['ivy-house-bucknall-1848'],
-    '1849': eraDescriptionsByLayerId['tithe-botteslow-1849'],
-    '1880s': eraDescriptionsByLayerId['nls-6inch-1st'],
-    '1890': eraDescriptionsByLayerId['os-milton-caldon-1890'],
-    '1897': eraDescriptionsByLayerId['hanley-park-plans-1897'],
-    '1900': eraDescriptionsByLayerId['nls-6inch'],
-    '1902': eraDescriptionsByLayerId['bucknall-hospital-1902'],
-    '1920s': eraDescriptionsByLayerId['nls-popular-1919'],
-    '1930s': eraDescriptionsByLayerId['nls-land-use-1930s'],
-    '1945': eraDescriptionsByLayerId['nls-newpopular-1945'],
-    '1950s': eraDescriptionsByLayerId['nls-natgrid-10k'],
-    '1967': eraDescriptionsByLayerId['os-natgrid-abbey-hulton-1967'],
-  };
-
-  const eraWhy =
-    eraDescriptionsByLayerId[storyMapLayer.layerId] ??
-    eraDescriptions[storyMapLayer.yearLabel] ??
-    `The ${storyMapLayer.eraTitle} matches this story’s era (${story.era}) around ${story.landmark.shortTitle}.`;
-
-  const whereToLook = story.spotToday.trim()
-    ? story.spotToday.trim()
-    : `Look inside the glowing amber ring at ${story.landmark.title} and fade between the ${storyMapLayer.yearLabel} map and Today to see what changed.`;
-
-  return { eraWhy, whereToLook };
 }

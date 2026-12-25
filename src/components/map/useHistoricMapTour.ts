@@ -4,7 +4,7 @@ import type {
   AudioTourActionsContextValue,
   AudioTourPlaybackContextValue,
 } from '../../contexts/audioTourTypes';
-import { getStoryForLandmark, type WalkingAdventureId } from '../../data/localStories';
+import { getStorySummaryForLandmark, type WalkingAdventureId } from '../../data/localStoriesIndex';
 import {
   GUIDED_TOURS,
   type GuidedTour,
@@ -86,7 +86,7 @@ export function useHistoricMapTour({
     [activeTourStop]
   );
   const activeTourStopStory = useMemo(
-    () => getStoryForLandmark(activeTourStop.landmarkId),
+    () => getStorySummaryForLandmark(activeTourStop.landmarkId),
     [activeTourStop.landmarkId]
   );
 

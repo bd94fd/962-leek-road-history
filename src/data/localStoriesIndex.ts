@@ -1058,3 +1058,17 @@ export function getStorySummariesForAdventure(
 ): LocalStorySummary[] {
   return LOCAL_STORY_SUMMARIES.filter((story) => story.adventureId === adventureId);
 }
+
+export function getAdventureSummaryById(
+  adventureId: WalkingAdventureId
+): WalkingAdventure | undefined {
+  return WALKING_ADVENTURES_INDEX.find((adventure) => adventure.id === adventureId);
+}
+
+export function getStorySummariesForLandmark(landmarkId: string): LocalStorySummary[] {
+  return LOCAL_STORY_SUMMARIES.filter((story) => story.landmarkId === landmarkId);
+}
+
+export function getStorySummaryForLandmark(landmarkId: string): LocalStorySummary | undefined {
+  return LOCAL_STORY_SUMMARIES.find((story) => story.landmarkId === landmarkId);
+}

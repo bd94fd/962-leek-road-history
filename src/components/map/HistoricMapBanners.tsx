@@ -21,7 +21,10 @@ import {
 } from 'lucide-react';
 import { memo, type RefObject, useState } from 'react';
 import type { AudioTourActionsContextValue } from '../../contexts/audioTourTypes';
-import { type EnrichedLocalStory, getStoriesForAdventure } from '../../data/localStories';
+import {
+  getStorySummariesForAdventure,
+  type LocalStorySummary,
+} from '../../data/localStoriesIndex';
 import {
   BGS_BOREHOLES,
   HISTORIC_AERIAL_VIEWS,
@@ -84,7 +87,7 @@ export type NextArrivalStopInfo =
     };
 
 export interface StoryMapSpotlightBannerData {
-  story: EnrichedLocalStory;
+  story: LocalStorySummary & { landmark: MapLandmark };
   yearLabel: string;
   eraWhy: string;
   whereToLook: string;
@@ -893,10 +896,10 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       if (arrivalTarget.kind === 'guided') {
                         void audioTour.playGuidedStop(arrivalTarget.tourId, arrivalTarget.stopId);
                       } else if (arrivalTarget.kind === 'story') {
-                        const trailQueue = getStoriesForAdventure(
+                        const trailQueue = getStorySummariesForAdventure(
                           arrivalTarget.story.adventureId
                         ).map((s) => s.id);
-                        audioTour.playStory(arrivalTarget.story, trailQueue);
+                        void audioTour.playStoryById(arrivalTarget.story.id, trailQueue);
                       }
                     }}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover font-semibold cursor-pointer"

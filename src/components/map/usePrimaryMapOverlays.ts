@@ -2,10 +2,10 @@ import L from 'leaflet';
 import { type RefObject, useEffect, useRef } from 'react';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
 import type {
-  EnrichedLocalStory,
+  LocalStorySummary,
   WalkingAdventure,
   WalkingAdventureId,
-} from '../../data/localStories';
+} from '../../data/localStoriesIndex';
 import {
   type BgsBoreholeRecord,
   CORRIDOR_HIGHLIGHTS,
@@ -120,12 +120,12 @@ interface UsePrimaryMapOverlaysOptions {
   measureModeRef: RefObject<MeasureMode>;
   mapZoomRef: RefObject<number>;
   activeAdventure: WalkingAdventure | undefined;
-  activeTrailStories: readonly EnrichedLocalStory[];
+  activeTrailStories: readonly LocalStorySummary[];
   trailStopsByLandmarkId?: ReadonlyMap<
     string,
-    ReadonlyArray<{ story: EnrichedLocalStory; stopNumber: number; stopIndex: number }>
+    ReadonlyArray<{ story: LocalStorySummary; stopNumber: number; stopIndex: number }>
   >;
-  trailStoryByLandmarkId: ReadonlyMap<string, { story: EnrichedLocalStory; stopNumber: number }>;
+  trailStoryByLandmarkId: ReadonlyMap<string, { story: LocalStorySummary; stopNumber: number }>;
   tourActive: boolean;
   activeTour: GuidedTour;
   activeTourStops: readonly GuidedTourStop[];
@@ -252,10 +252,7 @@ export function usePrimaryMapOverlays({
     group.clearLayers();
 
     if (activeAdventure && activeTrailStories.length > 0) {
-      const coords: [number, number][] = activeTrailStories.map((story) => [
-        story.landmark.lat,
-        story.landmark.lon,
-      ]);
+      const coords: [number, number][] = activeTrailStories.map((story) => [story.lat, story.lon]);
 
       if (coords.length >= 2) {
         L.polyline(coords, {

@@ -7,12 +7,12 @@ import {
   useState,
 } from 'react';
 import {
-  type EnrichedLocalStory,
-  getAdventureById,
-  getStoriesForAdventure,
-  getStoriesForLandmark,
+  getAdventureSummaryById,
+  getStorySummariesForAdventure,
+  getStorySummariesForLandmark,
+  type LocalStorySummary,
   type WalkingAdventureId,
-} from '../../data/localStories';
+} from '../../data/localStoriesIndex';
 import {
   ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
@@ -118,17 +118,17 @@ export function useHistoricMapFilters({
     [includePrivate962, visibleMapLandmarks]
   );
   const activeAdventure = useMemo(
-    () => (selectedTrailId ? getAdventureById(selectedTrailId) : undefined),
+    () => (selectedTrailId ? getAdventureSummaryById(selectedTrailId) : undefined),
     [selectedTrailId]
   );
   const activeTrailStories = useMemo(
-    () => (selectedTrailId ? getStoriesForAdventure(selectedTrailId) : []),
+    () => (selectedTrailId ? getStorySummariesForAdventure(selectedTrailId) : []),
     [selectedTrailId]
   );
   const trailStopsByLandmarkId = useMemo(() => {
     const map = new Map<
       string,
-      Array<{ story: EnrichedLocalStory; stopNumber: number; stopIndex: number }>
+      Array<{ story: LocalStorySummary; stopNumber: number; stopIndex: number }>
     >();
     activeTrailStories.forEach((story, idx) => {
       const list = map.get(story.landmarkId) ?? [];
@@ -139,7 +139,7 @@ export function useHistoricMapFilters({
   }, [activeTrailStories]);
 
   const trailStoryByLandmarkId = useMemo(() => {
-    const map = new Map<string, { story: EnrichedLocalStory; stopNumber: number }>();
+    const map = new Map<string, { story: LocalStorySummary; stopNumber: number }>();
     for (const [landmarkId, stops] of trailStopsByLandmarkId.entries()) {
       const activeEntry = stops.find((entry) => entry.stopIndex === trailStopIndex) ?? stops[0];
       map.set(landmarkId, { story: activeEntry.story, stopNumber: activeEntry.stopNumber });
@@ -178,8 +178,10 @@ export function useHistoricMapFilters({
     const result: MapLandmark[] = [];
     for (const story of activeTrailStories) {
       if (seen.has(story.landmarkId)) continue;
+      const lm = LANDMARK_BY_ID.get(story.landmarkId);
+      if (!lm) continue;
       seen.add(story.landmarkId);
-      result.push(story.landmark);
+      result.push(lm);
     }
     return result;
   }, [selectedTrailId, activeTrailStories]);
@@ -347,7 +349,7 @@ export function useHistoricMapFilters({
   }, [selectedTrailId, activeTrailStories, trailStopIndex, selectedLandmark.id]);
 
   const selectedLandmarkStories = useMemo(() => {
-    const linked = getStoriesForLandmark(selectedLandmark.id);
+    const linked = getStorySummariesForLandmark(selectedLandmark.id);
     if (!focusedStoryId || linked.length <= 1) return linked;
     const focused = linked.find((story) => story.id === focusedStoryId);
     if (!focused) return linked;

@@ -287,30 +287,81 @@ export function validateTwoTabDocsParity({ designContent, readmeContent, agentsC
   return errors;
 }
 
-const NON_PHOTOGRAPHIC_COVER_RE =
-  /\b(engraving|woodcut|wood engraving|lithograph|etching|etchings|aquatint|mezzotint|print|illustration|drawing|sketch|caricature|cartoon)\b/i;
+const LEGITIMATE_PHOTO_PRINT_PHRASES_RE =
+  /\b(?:gelatin\s+silver\s+print|albumen\s+print|bromide\s+print|press\s+print|produced\s+from\s+a\s+(?:\w+\s+)?print|prints\s*&\s*photographs\s+division|photograph\s+or\s+print|film\s+poster\s+still)\b/gi;
 
-function extractEarliestYearFromDate(dateValue) {
-  const text = String(dateValue ?? '');
-  const matches = [...text.matchAll(/(?<!\d)(1[789]\d{2}|20\d{2})/g)].map((m) => Number(m[1]));
-  return matches.length > 0 ? Math.min(...matches) : null;
+const NON_PHOTOGRAPHIC_MEDIUM_RE =
+  /\b(engraving|woodcut|wood engraving|lithograph|etching|etchings|aquatint|mezzotint|print|illustration|drawing|sketch|caricature|cartoon|oil painting|painting|watercolour|watercolor|water colour|poster|playbill|diagram|floorplan|floor plan)\b/i;
+
+const NON_PHOTOGRAPHIC_MAP_PLAN_RE = /\b(map|plan)\b/i;
+
+const BOILERPLATE_WHY_IT_MATTERS_RE = /^Adds a verified\b/i;
+
+/**
+ * Detect whether an imageManifest entry describes a non-photographic medium
+ * (engraving, woodcut, painting, watercolour, poster, playbill, diagram, map, or plan)
+ * while allowing legitimate photographic print terms.
+ */
+function detectNonPhotographicMedium(entry) {
+  if (!entry || typeof entry !== 'object') return null;
+  const captionAlt = `${entry.caption ?? ''} ${entry.alt ?? ''}`.replace(
+    LEGITIMATE_PHOTO_PRINT_PHRASES_RE,
+    ' '
+  );
+  const combined = `${captionAlt} ${entry.category ?? ''} ${entry.source ?? ''}`.replace(
+    LEGITIMATE_PHOTO_PRINT_PHRASES_RE,
+    ' '
+  );
+  const mediumMatch = combined.match(NON_PHOTOGRAPHIC_MEDIUM_RE);
+  if (mediumMatch) return mediumMatch[0];
+  // Check bounded map/plan terms against caption and alt (excluding the "Maps & Aerials" category used by aerial photographs)
+  const mapPlanMatch = captionAlt.match(NON_PHOTOGRAPHIC_MAP_PLAN_RE);
+  if (mapPlanMatch) return mapPlanMatch[0];
+  return null;
 }
 
 /**
- * Enforce that every Story heroImageFile is a photographic plate (not an engraving, woodcut, or print).
+ * Parse a strict pre-2000 capture year from an imageManifest entry date.
+ * Strips parenthetical notes and rejects any date containing a year >= 2000
+ * (e.g. "1998-2005" or "2024 photo of 1880 bridge") while allowing pre-2000 decades like "c.1950s".
  */
-export function validateStoryCoverPhotographicMedium({ stories, manifestByFile }) {
+function extractPre2000CaptureYear(dateValue) {
+  const cleaned = String(dateValue ?? '').replace(/\([^)]*\)/g, ' ');
+  const matches = [...cleaned.matchAll(/(?<!\d)(1[789]\d{2}|20\d{2})(?!\d)/g)].map((m) =>
+    Number(m[1])
+  );
+  if (matches.length === 0) return null;
+  if (matches.some((year) => year >= 2000)) return null;
+  return Math.min(...matches);
+}
+
+/**
+ * Enforce that every Story heroImageFile (and optional landingHeroFile) is a photographic plate.
+ */
+export function validateStoryCoverPhotographicMedium({
+  stories,
+  manifestByFile,
+  landingHeroFile = null,
+}) {
   const errors = [];
+  if (landingHeroFile) {
+    const heroEntry = manifestByFile?.get(landingHeroFile);
+    const heroMatch = detectNonPhotographicMedium(heroEntry);
+    if (heroMatch) {
+      errors.push(
+        `Story cover medium guardrail (landingHeroMedia.json): heroImageFile "${landingHeroFile}" appears to be a non-photographic "${heroMatch}" in imageManifest.json — use a verified photograph as landing hero`
+      );
+    }
+  }
   for (const story of stories || []) {
     const file = story?.heroImageFile;
     if (!file) continue;
     const entry = manifestByFile?.get(file);
     if (!entry) continue;
-    const combined = `${entry.caption ?? ''} ${entry.alt ?? ''} ${entry.category ?? ''} ${entry.source ?? ''}`;
-    const match = combined.match(NON_PHOTOGRAPHIC_COVER_RE);
+    const match = detectNonPhotographicMedium(entry);
     if (match) {
       errors.push(
-        `Story cover medium guardrail (${story.id}): heroImageFile "${file}" appears to be a non-photographic "${match[0]}" in imageManifest.json — use a verified photograph as Story cover`
+        `Story cover medium guardrail (${story.id}): heroImageFile "${file}" appears to be a non-photographic "${match}" in imageManifest.json — use a verified photograph as Story cover`
       );
     }
   }
@@ -331,7 +382,8 @@ export function validateStoryLandmarkHistoricPhotoPairing({ stories, landmarks, 
     const hasPre2000Photo = files.some((file) => {
       const entry = manifestByFile?.get(file);
       if (!entry) return false;
-      const year = extractEarliestYearFromDate(entry.date);
+      if (detectNonPhotographicMedium(entry) !== null) return false;
+      const year = extractPre2000CaptureYear(entry.date);
       return year !== null && year < 2000;
     });
     if (!hasPre2000Photo) {
@@ -539,6 +591,8 @@ export function validateStoryNarrativePolish({
 
   const allPairIds = [...comparisonPairIds];
   const globalStoryPhotoOwners = new Map();
+  const seenWhyItMatters = new Map();
+  const seenWhatItShows = new Map();
 
   for (const story of stories || []) {
     if (story.heroImageFile) {
@@ -559,7 +613,6 @@ export function validateStoryNarrativePolish({
     const seenInlineFiles = new Set();
     const paragraphCount = Array.isArray(story.paragraphs) ? story.paragraphs.length : 0;
     const cueCountByParagraph = new Map();
-    const seenWhyItMatters = new Map();
 
     for (const cue of inlinePhotos) {
       const entry = manifestByFile.get(cue.file);
@@ -607,14 +660,37 @@ export function validateStoryNarrativePolish({
           `src/data/storyNarrativePolish.ts (${story.id}): inline photo "${cue.file}" must have non-empty whatItShows and whyItMatters`
         );
       } else {
-        const normalizedWhy = trimmedWhy.toLowerCase().replace(/\s+/g, ' ');
-        const priorWhyFile = seenWhyItMatters.get(normalizedWhy);
-        if (priorWhyFile) {
+        if (BOILERPLATE_WHY_IT_MATTERS_RE.test(trimmedWhy)) {
           errors.push(
-            `src/data/storyNarrativePolish.ts (${story.id}): duplicate whyItMatters on "${cue.file}" (matches "${priorWhyFile}")`
+            `src/data/storyNarrativePolish.ts (${story.id}): boilerplate whyItMatters on "${cue.file}" — write a specific historical explanation`
+          );
+        }
+        const normalizedWhat = trimmedWhat.toLowerCase().replace(/\s+/g, ' ');
+        const priorWhat = seenWhatItShows.get(normalizedWhat);
+        if (priorWhat) {
+          const priorRef =
+            priorWhat.storyId === story.id
+              ? `"${priorWhat.file}"`
+              : `"${priorWhat.file}" in "${priorWhat.storyId}"`;
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${story.id}): duplicate whatItShows on "${cue.file}" (matches ${priorRef})`
           );
         } else {
-          seenWhyItMatters.set(normalizedWhy, cue.file);
+          seenWhatItShows.set(normalizedWhat, { storyId: story.id, file: cue.file });
+        }
+
+        const normalizedWhy = trimmedWhy.toLowerCase().replace(/\s+/g, ' ');
+        const priorWhy = seenWhyItMatters.get(normalizedWhy);
+        if (priorWhy) {
+          const priorRef =
+            priorWhy.storyId === story.id
+              ? `"${priorWhy.file}"`
+              : `"${priorWhy.file}" in "${priorWhy.storyId}"`;
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${story.id}): duplicate whyItMatters on "${cue.file}" (matches ${priorRef})`
+          );
+        } else {
+          seenWhyItMatters.set(normalizedWhy, { storyId: story.id, file: cue.file });
         }
       }
     }

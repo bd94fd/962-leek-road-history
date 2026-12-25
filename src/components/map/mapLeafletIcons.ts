@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
-import { type EnrichedLocalStory, getStoriesForLandmark } from '../../data/localStories';
+import { getStorySummariesForLandmark, type LocalStorySummary } from '../../data/localStoriesIndex';
 import {
   BGS_BOREHOLES,
   type BgsBoreholeRecord,
@@ -437,7 +437,7 @@ type GpsArrivalTarget =
     }
   | {
       kind: 'story';
-      story: EnrichedLocalStory;
+      story: LocalStorySummary;
       stampId: string | null;
       playbackKey: string;
     }
@@ -496,7 +496,7 @@ export function resolveGpsArrivalTarget(
     }
   }
 
-  const arrivalStories = getStoriesForLandmark(landmarkId);
+  const arrivalStories = getStorySummariesForLandmark(landmarkId);
   const arrivalStory = arrivalStories[0];
   if (arrivalStory) {
     return {

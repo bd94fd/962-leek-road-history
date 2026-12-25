@@ -455,12 +455,26 @@ def evaluate_craft_gates(
 
     cues_by_para: dict[int, int] = collections.Counter()
     seen_why: dict[str, str] = {}
+    seen_what: dict[str, str] = {}
     for cue in story["inlinePhotos"]:
         p_idx = cue.get("paragraphIndex")
         if isinstance(p_idx, int):
             cues_by_para[p_idx] += 1
+        raw_what = str(cue.get("whatItShows") or "").strip()
+        if raw_what:
+            norm_what = re.sub(r"\s+", " ", raw_what.lower())
+            if norm_what in seen_what:
+                failures.append(
+                    f"duplicate whatItShows on {cue['file']} (matches {seen_what[norm_what]})"
+                )
+            else:
+                seen_what[norm_what] = cue["file"]
         raw_why = str(cue.get("whyItMatters") or "").strip()
         if raw_why:
+            if re.match(r"^Adds a verified\b", raw_why, re.IGNORECASE):
+                failures.append(
+                    f"boilerplate whyItMatters on {cue['file']} (starts with 'Adds a verified')"
+                )
             norm_why = re.sub(r"\s+", " ", raw_why.lower())
             if norm_why in seen_why:
                 failures.append(
@@ -477,6 +491,39 @@ def evaluate_craft_gates(
         failures.append(f"wider_potteries_unpinned leak(s): {', '.join(wider_leaks)}")
 
     return failures
+
+
+def find_cross_story_inline_cue_duplicates(stories: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """Detect duplicate normalized whatItShows or whyItMatters text across distinct stories."""
+    cross_story_what: dict[str, tuple[str, str]] = {}
+    cross_story_why: dict[str, tuple[str, str]] = {}
+    failures_by_story: dict[str, list[str]] = {}
+    for st in stories:
+        story_id = str(st["id"])
+        for cue in st.get("inlinePhotos", []):
+            raw_what = str(cue.get("whatItShows") or "").strip()
+            if raw_what:
+                norm_what = re.sub(r"\s+", " ", raw_what.lower())
+                prior_what = cross_story_what.get(norm_what)
+                if prior_what and prior_what[0] != story_id:
+                    failures_by_story.setdefault(story_id, []).append(
+                        f"cross-story duplicate whatItShows on {cue['file']} "
+                        f"(matches {prior_what[1]} in {prior_what[0]})"
+                    )
+                elif norm_what not in cross_story_what:
+                    cross_story_what[norm_what] = (story_id, cue["file"])
+            raw_why = str(cue.get("whyItMatters") or "").strip()
+            if raw_why:
+                norm_why = re.sub(r"\s+", " ", raw_why.lower())
+                prior_why = cross_story_why.get(norm_why)
+                if prior_why and prior_why[0] != story_id:
+                    failures_by_story.setdefault(story_id, []).append(
+                        f"cross-story duplicate whyItMatters on {cue['file']} "
+                        f"(matches {prior_why[1]} in {prior_why[0]})"
+                    )
+                elif norm_why not in cross_story_why:
+                    cross_story_why[norm_why] = (story_id, cue["file"])
+    return failures_by_story
 
 
 def compute_dhash_pil(img_path: Path) -> int | None:
@@ -839,6 +886,7 @@ def main() -> int:
     clutter_total = 0
     audio_failures = 0
     craft_gate_failures_total = 0
+    cross_story_cue_failures = find_cross_story_inline_cue_duplicates(stories)
 
     for st in stories:
         body_text = " ".join([st["hook"], *st["paragraphs"], st["spotToday"], st["didYouKnow"]])
@@ -858,6 +906,7 @@ def main() -> int:
                 wider_leaks.append(f"inline:{cue['file']}")
 
         craft_failures = evaluate_craft_gates(st, readability, clutter, wider_leaks)
+        craft_failures.extend(cross_story_cue_failures.get(st["id"], []))
         craft_gate_failures_total += len(craft_failures)
 
         per_story.append(

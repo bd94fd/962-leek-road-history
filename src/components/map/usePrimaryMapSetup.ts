@@ -1,7 +1,10 @@
 import L from 'leaflet';
 import { type RefObject, useEffect, useRef } from 'react';
 import { ARCHIVAL_PALETTE } from '../../constants/archivalPalette';
-import { getStoriesForAdventure, type WalkingAdventureId } from '../../data/localStories';
+import {
+  getStorySummariesForAdventure,
+  type WalkingAdventureId,
+} from '../../data/localStoriesIndex';
 import {
   ARCGIS_GEOJSON_OVERLAYS,
   BGS_BOREHOLES,
@@ -397,7 +400,8 @@ export function usePrimaryMapSetup({
     }
     setTourActive(false);
     setSelectedTrailId((prevTrail) =>
-      prevTrail && getStoriesForAdventure(prevTrail).some((s) => s.landmarkId === landmark.id)
+      prevTrail &&
+      getStorySummariesForAdventure(prevTrail).some((s) => s.landmarkId === landmark.id)
         ? prevTrail
         : null
     );

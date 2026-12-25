@@ -1,9 +1,9 @@
 import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
 import {
-  getAdventureById,
-  getStoriesForAdventure,
+  getAdventureSummaryById,
+  getStorySummariesForAdventure,
   type WalkingAdventureId,
-} from '../data/localStories';
+} from '../data/localStoriesIndex';
 import {
   ALL_MAP_LAYERS,
   ARCGIS_GEOJSON_OVERLAYS,
@@ -195,7 +195,8 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
   const landmarkById = new Map(MAP_LANDMARKS.map((lm) => [lm.id, lm]));
   const activeTour =
     tourActive && activeTourId ? (GUIDED_TOURS.find((t) => t.id === activeTourId) ?? null) : null;
-  const activeAdventure = !activeTour && selectedTrailId ? getAdventureById(selectedTrailId) : null;
+  const activeAdventure =
+    !activeTour && selectedTrailId ? getAdventureSummaryById(selectedTrailId) : null;
 
   // Build pins & route configuration
   let plottedPins: PrintableMapPin[];
@@ -225,7 +226,7 @@ export default function HistoricMapPrintSummary(props: HistoricMapPrintSummaryPr
     showRoute = true;
     routeColor = activeAdventure.accentColor;
     routeDashed = true;
-    const trailStories = getStoriesForAdventure(selectedTrailId);
+    const trailStories = getStorySummariesForAdventure(selectedTrailId);
     plottedPins = trailStories
       .map((story, idx): PrintableMapPin | null => {
         const lm = landmarkById.get(story.landmarkId);
