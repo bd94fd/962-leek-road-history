@@ -208,8 +208,15 @@ export function extractStoryFocalYear(era: string): number {
   if (first > 1850) {
     return Math.round((first + last) / 2);
   }
-  // For multi-century spans (e.g. 1219–2022 or 1771–1979), anchor to the origin era
-  // so visitors see the earliest reliable historic survey map.
+  // Multi-century spans that begin in the early-modern or pre-1850 industrial era
+  // and run deep into the 20th century (e.g. 1771–1979, 1813–1996, 1841–1992)
+  // resolve to a representative late-Victorian/20th-century midpoint rather than
+  // snapping to the earliest incidental 1836 survey.
+  if (first >= 1750 && last >= 1900 && span > 80) {
+    return Math.max(1882, Math.min(1955, Math.round((first + last) / 2)));
+  }
+  // For genuinely medieval or pre-1750 spans (e.g. 1219–1538, 1086–Today),
+  // anchor to the origin era so visitors see the earliest reliable historic survey map.
   return first;
 }
 

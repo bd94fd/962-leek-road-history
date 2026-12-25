@@ -102,6 +102,58 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
       lon: -2.15276,
     });
     expect(hospitalPlate?.imageFile).toContain('commons_1902_bucknall_hospital_plan');
+
+    // Sheet-aware offline plate coverage across ALL 56 Stories, including Hazelhurst Aqueduct
+    for (const story of LOCAL_STORY_SUMMARIES) {
+      const sel = selectHistoricLayerForStory(story);
+      const plate = resolveLocalPlateForPoint(sel.layerId, { lat: story.lat, lon: story.lon });
+      expect(plate, `Story "${story.id}" should resolve to a local offline plate`).toBeTruthy();
+      if (plate) {
+        const boxes =
+          plate.sheets && plate.sheets.length > 0
+            ? plate.sheets.map((sheet) => sheet.bounds)
+            : [plate.bounds];
+        const covered = boxes.some(
+          ([[south, west], [north, east]]) =>
+            story.lat >= south && story.lat <= north && story.lon >= west && story.lon <= east
+        );
+        expect(
+          covered,
+          `Story "${story.id}" (${story.lat}, ${story.lon}) not covered by any sheet of ${plate.layerId}`
+        ).toBe(true);
+      }
+    }
+  });
+
+  it('provides tailored non-generic eraDescriptions for all 33 HISTORIC_OVERLAYS', async () => {
+    const { HISTORIC_OVERLAYS } = await import('../data/mapData');
+    const { getStoryMapSpotlightContext } = await import('../data/storyNarrativePolish');
+    const { getStoryMapLayerById } = await import('../utils/storyMapLayer');
+
+    expect(HISTORIC_OVERLAYS.length).toBe(33);
+    const sampleStory = {
+      id: 'sample-story',
+      title: 'Sample Story',
+      era: '1880–1960',
+      spotToday: 'Look inside the amber ring.',
+      landmark: { title: 'Bucknall Village', shortTitle: 'Bucknall Village' },
+    };
+
+    for (const overlay of HISTORIC_OVERLAYS) {
+      const layer = getStoryMapLayerById(overlay.id, {
+        era: overlay.era,
+        shortLabel: overlay.shortLabel,
+        label: overlay.label,
+      });
+      expect(layer, `Overlay "${overlay.id}" should resolve via getStoryMapLayerById`).toBeTruthy();
+      if (layer) {
+        const ctx = getStoryMapSpotlightContext(sampleStory, layer);
+        expect(
+          ctx.eraWhy,
+          `Overlay "${overlay.id}" fell back to generic eraDescription`
+        ).not.toContain('matches this story’s era');
+      }
+    }
   });
 
   it('uses verified photographic covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 4–6 paragraphs', () => {

@@ -314,11 +314,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     shortLabel: 'Trent Valley Overlook',
     location: 'River Trent Valley & Abbey Hulton Ridge',
     beforeFile: 'pasttrack_1964_trent_valley_33008.jpg',
-    afterFile: 'commons_2011_caldon_canal_south_milton_2485638.jpg',
+    afterFile: 'commons_2019_canal_near_abbey_hulton_6371204.jpg',
     beforeLabel: '1964 (Bert Bentley 33008)',
-    afterLabel: '27 May 2011 (Caldon Canal Valley Overlook)',
+    afterLabel: '12 Sep 2019 (Caldon Canal & Abbey Hulton Valley)',
     notes:
-      'Nearly fifty years apart across the same Trent Valley floor between the Caldon Canal embankment, the dismantled railway line, and the rising Bucknall–Abbey Hulton ridge.',
+      'Fifty-five years apart across the same Trent Valley corridor between the Caldon Canal towpath and the rising Bucknall–Abbey Hulton ridge.',
     landmarkId: 'trent-valley-abbey-hulton-1964',
     storyId: 'young-river-trent',
     timelineEventId: '1956-bucknall-park-bentley-survey',
@@ -330,8 +330,9 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
         'bfa_1937_epw053358_trent_sanitary_works.jpg',
       ],
       after: [
-        'commons_2011_caldon_canal_south_milton_2485638.jpg',
+        'commons_2019_canal_near_abbey_hulton_6371204.jpg',
         'commons_2015_trent_valley_caldon_canal_6868760.jpg',
+        'commons_2011_caldon_canal_south_milton_2485638.jpg',
         'commons_2015_across_trent_valley_5579837.jpg',
       ],
     },
@@ -378,6 +379,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Bert Bentley’s June 1964 photograph of the North Staffordshire Railway entrance at Milton Station compared against the surviving station building on Maunders Road over five decades later.',
     landmarkId: 'milton-railway-station',
     storyId: 'hardmans-tar-works-milton-works',
+    storyIds: ['hardmans-tar-works-milton-works', 'milton-fenton-manor-branch-railways'],
     timelineEventId: '1859-biddulph-valley-railway',
     sourceIds: ['pasttrack_33178', 'pasttrack_33141', 'commons_milton_station_2018'],
     alternates: {
@@ -460,6 +462,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Bert Bentley’s October 1964 views along Ruxley Road and George Edwards’ Flint Mill compared with the modern residential slope looking down toward the Trent valley.',
     landmarkId: 'ruxley-road-bucknall-village',
     storyId: 'waterwheel-flint-mill',
+    storyIds: ['waterwheel-flint-mill', 'corridor-coops-workingmens-clubs-and-retail'],
     timelineEventId: '1556-bucknall-water-mills',
     sourceIds: ['sca_sd1395_edwards', 'pasttrack_38889_38886'],
     alternates: {
@@ -564,6 +567,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'The active 1964 Adderley Green mineral branch and Fenton Road colliery trackway contrasted with the surviving disused railway bridge at Eaton Park and reclaimed Berry Hill fields.',
     landmarkId: 'eaton-park-mineral-railway-bridge',
     storyId: 'coal-miners-under-bucknall',
+    storyIds: [
+      'coal-miners-under-bucknall',
+      'hanley-fire-brigade-and-berry-hill-rescue',
+      'berry-hill-colliery-and-brickworks',
+    ],
     timelineEventId: '1949-colliery-liquidations-railway-closures',
     sourceIds: ['pasttrack_38857', 'coal_authority_2026'],
     alternates: {
@@ -796,25 +804,25 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     title: 'Hanley Park & Caldon Canal Corridor',
     shortLabel: 'Hanley Park & Canal',
     location: 'Hanley Park / Caldon Canal, Stoke-on-Trent',
-    beforeFile: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
-    afterFile: 'commons_2024_aerial_hanley_park.jpg',
-    beforeLabel: '1931 (Britain from Above EPW036108)',
-    afterLabel: '3 Sep 2024 (Hanley Park Aerial)',
+    beforeFile: 'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
+    afterFile: 'commons_2023_hanley_park_caldon_canal_7487625.jpg',
+    beforeLabel: 'Sep 1963 (Caldon Canal, Hanley Park, Bert Bentley 35801)',
+    afterLabel: '14 May 2023 (Hanley Park Canal Towpath)',
     notes:
-      'Compare the 1931 Aerofilms oblique aerial of Hanley Park and the Caldon Canal amidst surrounding pottery works against the 2024 drone aerial and towpath views of the restored Victorian park.',
+      'Compare Bert Bentley’s September 1963 towpath view of the Caldon Canal running through Hanley Park against the restored green parkside reach sixty years later, with 1931 and 2024 aerial views preserved as alternates.',
     landmarkId: 'hanley-park-caldon-canal',
     storyId: 'hanley-park-and-joiners-square',
     timelineEventId: '1897-hanley-park-opening',
     sourceIds: ['bfa_epw036108', 'commons_2024_aerial_hanley_park', 'commons_geograph_7487625'],
     alternates: {
       before: [
-        'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
         'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
         'pasttrack_1963_caldon_canal_hanley_park_38353.jpg',
+        'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
       ],
       after: [
-        'commons_2024_aerial_hanley_park.jpg',
         'commons_2023_hanley_park_caldon_canal_7487625.jpg',
+        'commons_2024_aerial_hanley_park.jpg',
       ],
     },
   },
@@ -925,17 +933,18 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'trent-sanitary-works-1931-1951-aerials',
-    title: 'Trent Sanitary Works & Caldon Canal — Historic Aerials (1937 vs 1951)',
-    shortLabel: 'Trent Sanitary Works Historic Aerials (1937 vs 1951)',
-    location: 'Joiners Square / Caldon Canal / Bucknall New Road, Hanley (SJ889470)',
-    beforeFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
-    afterFile: 'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
-    beforeLabel: '1937 Interwar Aerial (Britain from Above EPW053358)',
-    afterLabel: '18 May 1951 Post-War Aerial (Britain from Above EAW036100)',
+    title: 'Johnson Brothers Trent Sanitary Works (1963 vs 2005)',
+    shortLabel: 'Trent Sanitary Works (1963 vs 2005)',
+    location: 'Joiners Square / Caldon Canal / Eastwood Works, Hanley (SJ889470)',
+    beforeFile: 'pasttrack_johnson_brothers_trent_sanitary_ware_38439.jpg',
+    afterFile: 'commons_2005_johnson_brothers_bottle_kilns_geograph_343832.jpg',
+    beforeLabel: 'Aug 1963 (Johnson Brothers Trent Sanitary Works, Past Track)',
+    afterLabel: 'Jul 2005 (Surviving Johnson Brothers Bottle Kilns, Geograph)',
     notes:
-      'Historic-to-historic aerial comparison (not a modern view): compare interwar 1931 and 1937 Aerofilms obliques of Trent Sanitary Works and the Caldon Canal corridor against the post-war 18 May 1951 Aerofilms sortie at the eastern edge of coverage (no Aerofilms coverage exists east of Easting 389000).',
+      'Compare Bert Bentley’s August 1963 photograph of Johnson Brothers’ Trent Sanitary Ware Works beside the Caldon Canal against the surviving bottle kilns at the former Johnson Brothers Hanley works in July 2005, with the 1931–1951 Britain from Above aerials and 2022 site plate retained as alternates.',
     landmarkId: 'trent-sanitary-works-caldon-canal',
     storyId: 'botteslow-eastwood-industrial-corridor',
+    storyIds: ['botteslow-eastwood-industrial-corridor', 'corridor-sanitary-ware-and-china-works'],
     timelineEventId: '1931-aerofilms-aerial-survey',
     sourceIds: [
       'bfa_epw036110',
@@ -946,10 +955,12 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     ],
     alternates: {
       before: [
+        'bfa_1951_eaw036095_trent_sanitary_works_joiners_square.jpg',
         'bfa_1937_epw053358_trent_sanitary_works.jpg',
         'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
       ],
       after: [
+        'flickr_2022_52511448841_trent_sanitary_works.jpg',
         'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
         'bfa_1951_eaw036099_trent_sanitary_works_environs.jpg',
         'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
@@ -1216,6 +1227,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the 19 September 1954 British Waterways inspection photograph of a Caldon Canal cast-iron milestone against a surviving historic cast-iron milemarker along the towpath.',
     landmarkId: 'trent-valley-caldon-canal-panorama',
     storyId: 'statutory-heritage-caldon-and-abbey',
+    storyIds: ['statutory-heritage-caldon-and-abbey', 'canal-milemarker-winding-hole'],
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: ['crt_bw192_3_2_1_5_20', 'commons_caldon_milemarker_2003'],
   },
@@ -1232,6 +1244,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the 1963–1964 Abbey Lane streetscape showing St Benedict RC Church in Abbey Hulton against the modern church elevation forty years later.',
     landmarkId: 'st-benedict-rc-church-abbey-hulton',
     storyId: 'bagnall-and-corridor-churches',
+    storyIds: ['bagnall-and-corridor-churches', 'corridor-catholic-missions-and-parishes'],
     timelineEventId: '1980-pastoral-measure-and-chapels',
     sourceIds: [
       'os_25inch_staffs_xii_14_1937',
@@ -1257,15 +1270,15 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'ash-hall-bucknall-cassel-hospital',
-    title: 'Ash Hall, Werrington (overlooking Bucknall; 1941 Cassel Hospital vs 2007)',
-    shortLabel: 'Ash Hall, Werrington (1941 vs 2007)',
+    title: 'Ash Hall, Werrington (overlooking Bucknall; c.1900 vs 2007)',
+    shortLabel: 'Ash Hall, Werrington (c.1900 vs 2007)',
     location: 'Ash Bank Road, Werrington (overlooking Bucknall)',
-    beforeFile: 'wellcome_1941_cassel_hospital_ash_hall.jpg',
+    beforeFile: 'thepotteries_photo_wk_195_p1.jpg',
     afterFile: 'commons_2007_ash_hall_bucknall_335671.jpg',
-    beforeLabel: '1941 (Cassel Hospital Report, Wellcome)',
+    beforeLabel: 'c.1900 (Ash Hall, Bucknall / Werrington)',
     afterLabel: '11 Feb 2007 (Ash Hall, Werrington)',
     notes:
-      'Compare the 1941 wartime photograph of Ash Hall serving as the evacuated Cassel Hospital (wartime postal address: "Ash Hall, Bucknall, Stoke-on-Trent") against the surviving Grade II listed country house in Werrington parish overlooking Bucknall in 2007 (NHLE 1204508, circa 1841; Staffordshire Past Track 13137 gives 1837).',
+      'Compare the c.1900 heritage photograph of Ash Hall—wartime home of the evacuated Cassel Hospital (wartime postal address: "Ash Hall, Bucknall, Stoke-on-Trent")—against the surviving Grade II listed country house in Werrington parish overlooking Bucknall in 2007 (NHLE 1204508, circa 1841), with the 1941–1945 Wellcome annual report covers preserved as alternates.',
     landmarkId: 'ash-hall-bucknall',
     storyId: 'bucknall-hospital-and-ash-hall',
     timelineEventId: '1941-cassel-hospital-ash-hall',
@@ -1277,6 +1290,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     ],
     alternates: {
       before: [
+        'thepotteries_photo_wk_195_p1.jpg',
         'wellcome_1941_cassel_hospital_ash_hall.jpg',
         'wellcome_1942_cassel_hospital_ash_hall.jpg',
         'wellcome_1943_cassel_hospital_ash_hall.jpg',
@@ -1315,6 +1329,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the April 1978 view of Etruria Bottom Lock on the Caldon Canal against the landscaped Etruria Staircase Lock and canal junction twenty-six years later.',
     landmarkId: 'etruria-staircase-lock-caldon-junction',
     storyId: 'narrowboats-caldon-canal',
+    storyIds: ['narrowboats-caldon-canal', 'hanley-etruria-gasworks-and-junction'],
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: [
       'commons_1978_etruria_bottom_lock_4464810',
@@ -1540,19 +1555,26 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'bethesda-methodist-chapel-hanley',
-    title: 'Bethesda Methodist Chapel, Hanley (1943 vs 2012)',
-    shortLabel: 'Bethesda Chapel (1943 vs 2012)',
+    title: 'Bethesda Methodist Chapel, Hanley (1943 vs c.2000s)',
+    shortLabel: 'Bethesda Chapel (1943 vs 2000s)',
     location: 'Albion Street, Hanley (Grade II* Listed)',
     beforeFile: 'va_o17245_bethesda_methodist_chapel.jpg',
-    afterFile: 'commons_2012_bethesda_methodist_church_hanley.jpg',
+    afterFile: 'potteries_2000_church_hanley_bethesda_bethesda_front.jpg',
     beforeLabel: '1943 (Bethesda Chapel, V&A O.17245)',
-    afterLabel: '18 Jun 2012 (Bethesda Methodist Chapel)',
+    afterLabel: 'c.2000s (Bethesda Methodist Chapel Frontage)',
     notes:
-      'Compare the 1943 Victoria & Albert Museum wartime architectural study of the "Cathedral of the Potteries" against the Grade II* listed classical frontage on Albion Street in 2012.',
+      'Compare the 1943 Victoria & Albert Museum wartime architectural study of the "Cathedral of the Potteries" against the Grade II* listed classical frontage on Albion Street in the 2000s.',
     landmarkId: 'bethesda-methodist-chapel-hanley',
     storyId: 'bagnall-and-corridor-churches',
     timelineEventId: '1813-corridor-nonconformist-chapels',
     sourceIds: ['va_o17245', 'commons_w81_commons_2012_bethesda_methodist_church_hanle'],
+    alternates: {
+      before: ['va_o17245_bethesda_methodist_chapel.jpg'],
+      after: [
+        'potteries_2000_church_hanley_bethesda_bethesda_front.jpg',
+        'commons_2012_bethesda_methodist_church_hanley.jpg',
+      ],
+    },
   },
   {
     id: 'milton-crossroads-leek-road',
@@ -1906,6 +1928,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Bert Bentley’s April 1963 photograph of Fenton Manor Station on the Biddulph Valley line against Victoria Road in Fenton Low fifty-four years later.',
     landmarkId: 'fenton-manor-station',
     storyId: 'steam-trains-down-the-road',
+    storyIds: [
+      'steam-trains-down-the-road',
+      'milton-fenton-manor-branch-railways',
+      'corridor-brickworks-and-marl-holes',
+    ],
     timelineEventId: '1859-biddulph-valley-railway',
     sourceIds: ['pasttrack_38752', 'commons_2017_victoria_road_fenton_low_5546606'],
   },
@@ -1922,6 +1949,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the 1928 Aerofilms oblique aerial of Hanley Municipal Cemetery and surrounding potteries against the surviving Gothic cemetery chapels ninety-two years later.',
     landmarkId: 'hanley-municipal-cemetery',
     storyId: 'hanley-park-and-joiners-square',
+    storyIds: ['hanley-park-and-joiners-square', 'hanley-cemetery-and-victorian-parishes'],
     sourceIds: ['bfa_epw023582', 'commons_2020_hanley_cemetery_chapels_6371060'],
   },
   {
@@ -2099,18 +2127,25 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'former-wedgwood-bullers-works-hanley',
-    title: 'Eastwood & Former Wedgwood Bullers Works, Hanley (c.1940 vs 2017)',
-    shortLabel: 'Wedgwood Bullers Works (c.1940 vs 2017)',
+    title: 'Eastwood & Former Wedgwood Bullers Works, Hanley (1963 vs 2017)',
+    shortLabel: 'Wedgwood Bullers Works (1963 vs 2017)',
     location: 'Lichfield Street / Eastwood, Hanley',
-    beforeFile: 'pasttrack_eastwood_works_hanley_stoke_on_trent_555.jpg',
+    beforeFile: 'pasttrack_howson_s_bottle_ovens_eastwood_works_32770.jpg',
     afterFile: 'commons_2017_former_wedgwood_bullers_works_hanley_5564155.jpg',
-    beforeLabel: '1930–1950 (Eastwood Works, Hanley, Past Track 555)',
+    beforeLabel: 'Oct 1963 (Eastwood Works Bottle Ovens, Past Track 32770)',
     afterLabel: '3 Oct 2017 (Former Wedgwood Bullers Works, Geograph 5564155)',
     notes:
-      'Compare the mid-twentieth-century pottery frontage along the Eastwood and Lichfield Street canal reach against the surviving brick facade of the former Wedgwood Bullers Works in 2017.',
+      'Compare the October 1963 pottery frontage along the Eastwood and Lichfield Street canal reach against the surviving brick facade of the former Wedgwood Bullers Works in 2017.',
     landmarkId: 'lichfield-street-bridge-caldon-canal',
     storyId: 'botteslow-eastwood-industrial-corridor',
     sourceIds: ['pasttrack_555', 'commons_geograph_5564155'],
+    alternates: {
+      before: [
+        'pasttrack_howson_s_bottle_ovens_eastwood_works_32770.jpg',
+        'pasttrack_eastwood_works_hanley_stoke_on_trent_555.jpg',
+      ],
+      after: ['commons_2017_former_wedgwood_bullers_works_hanley_5564155.jpg'],
+    },
   },
   {
     id: 'leek-road-joiners-square-corridor',
@@ -2125,6 +2160,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Bert Bentley’s May 1963 photograph along Leek Road near Joiners Square against the widened twenty-first-century Leek Road carriageway fifty-two years later.',
     landmarkId: 'village-tavern-joiners-square',
     storyId: 'hanley-park-and-joiners-square',
+    storyIds: ['hanley-park-and-joiners-square', 'street-rails-to-motor-buses-pet-pmt'],
     sourceIds: ['pasttrack_33082', 'commons_geograph_4520527'],
   },
   {
@@ -2147,7 +2183,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     title: 'Caldon Canal near Abbey Hulton & Milton Reach (1962 vs 2019)',
     shortLabel: 'Canal near Abbey Hulton (1962 vs 2019)',
     location: 'Caldon Canal, Abbey Hulton Reach',
-    beforeFile: 'crt_1962_bw200_1_18_10_foxley_milton_1.jpg',
+    beforeFile: 'crt_1962_bw200_1_18_10_foxley_milton_3.jpg',
     afterFile: 'commons_2019_canal_near_abbey_hulton_6371204.jpg',
     beforeLabel: 'Jun 1962 (Caldon Canal Foxley–Milton Reach, CRT BW200)',
     afterLabel: '12 Sep 2019 (Canal near Abbey Hulton, Geograph 6371204)',
@@ -2157,6 +2193,13 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     storyId: 'narrowboats-caldon-canal',
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: ['crt_bw200_1_18_10', 'commons_geograph_6371204'],
+    alternates: {
+      before: [
+        'crt_1962_bw200_1_18_10_foxley_milton_3.jpg',
+        'crt_1962_bw200_1_18_10_foxley_milton_1.jpg',
+      ],
+      after: ['commons_2019_canal_near_abbey_hulton_6371204.jpg'],
+    },
   },
   {
     id: 'hazelhurst-aqueduct-1962-2020',
@@ -2236,7 +2279,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: 'Jan 2024 (Former Stadium Entrance, Past Track 50024)',
     notes:
       'Compare Bert Bentley’s September 1963 photograph of the Hanley Greyhound Stadium entrance against the same street approach in January 2024.',
-    landmarkId: 'hanley-park-caldon-canal',
+    landmarkId: 'hanley-pottery-bucknall-new-road',
     storyId: 'corridor-sporting-grounds-and-clubs',
     sourceIds: ['pasttrack_38725', 'pasttrack_50024'],
   },
@@ -2298,6 +2341,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Bert Bentley’s September 1964 photograph of Lawn Farm at Berry Hill against the reclaimed Berryhill Fields moated site fifty-four years later.',
     landmarkId: 'adderley-green-bucknall-mineral-railway',
     storyId: 'bucknall-farms-allotments-charities',
+    storyIds: ['bucknall-farms-allotments-charities', 'berry-hill-colliery-and-brickworks'],
     sourceIds: ['pasttrack_39175', 'commons_2018_lawn_farm_moated_site'],
   },
   {
@@ -2313,6 +2357,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Bert Bentley’s October 1963 photograph of Sacred Heart Catholic Church on Jasper Street against the listed church exterior nearly sixty years later.',
     landmarkId: 'bethesda-methodist-chapel-hanley',
     storyId: 'bagnall-and-corridor-churches',
+    storyIds: ['bagnall-and-corridor-churches', 'corridor-catholic-missions-and-parishes'],
     sourceIds: ['pasttrack_p6a3_38331', 'commons_geograph_7515043'],
   },
   {
@@ -2404,6 +2449,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Bert Bentley’s October 1963 photograph of Hanley Town Hall at the head of Albion Street against the conserved Victorian civic frontage around 2000.',
     landmarkId: 'bethesda-methodist-chapel-hanley',
     storyId: 'corridor-policing-courts-and-elections',
+    storyIds: [
+      'corridor-policing-courts-and-elections',
+      'hanley-markets-halls-and-theatres',
+      'corridor-cinemas-dance-halls',
+    ],
     sourceIds: [
       'pasttrack_sync57_38270',
       'thepotteries_p6a3_streets_hanley_albion_st_index_hanley_th',

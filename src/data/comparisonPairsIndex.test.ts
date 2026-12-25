@@ -103,6 +103,48 @@ describe('comparisonPairsIndex', () => {
     expect(cartoPair?.timelineEventId).toBe('1883-os-six-inch-staffordshire-survey');
   });
 
+  it('guarantees every Story in STORY_SAME_PLACE_COMPARISONS resolves at least one pair with zero silent drops and <1.35x aspect ratio', async () => {
+    const { findComparisonIdsForStory } = await import('./comparisonPairsIndex');
+    const { LOCAL_STORY_SUMMARIES } = await import('./localStoriesIndex');
+    const { STORY_SAME_PLACE_COMPARISONS, filterSamePlaceComparisonIdsForStory } = await import(
+      './storyNarrativePolish'
+    );
+    const imageVariants = JSON.parse(
+      fs.readFileSync(path.resolve(import.meta.dirname, 'imageVariants.json'), 'utf8')
+    ) as Record<string, { w: number; h: number }>;
+
+    const storyById = new Map(LOCAL_STORY_SUMMARIES.map((s) => [s.id, s]));
+    const allowlistedStoryIds = Object.keys(STORY_SAME_PLACE_COMPARISONS);
+    expect(allowlistedStoryIds.length).toBeGreaterThanOrEqual(40);
+
+    for (const storyId of allowlistedStoryIds) {
+      const story = storyById.get(storyId);
+      expect(story, `Story "${storyId}" in STORY_SAME_PLACE_COMPARISONS must exist`).toBeDefined();
+      const candidates = findComparisonIdsForStory(storyId, story?.landmarkId);
+      const resolved = filterSamePlaceComparisonIdsForStory(storyId, candidates);
+      expect(
+        resolved.length,
+        `Story "${storyId}" in STORY_SAME_PLACE_COMPARISONS silently dropped to 0 inline pairs`
+      ).toBeGreaterThanOrEqual(1);
+    }
+
+    for (const pair of COMPARISON_PAIRS) {
+      const bv = imageVariants[pair.beforeFile];
+      const av = imageVariants[pair.afterFile];
+      expect(bv, `Missing imageVariants entry for ${pair.beforeFile}`).toBeDefined();
+      expect(av, `Missing imageVariants entry for ${pair.afterFile}`).toBeDefined();
+      if (bv && av) {
+        const bar = bv.w / bv.h;
+        const aar = av.w / av.h;
+        const ratio = Math.max(bar / aar, aar / bar);
+        expect(
+          ratio,
+          `Comparison pair "${pair.id}" has aspect ratio mismatch ${ratio.toFixed(3)}x (>= 1.35x)`
+        ).toBeLessThan(1.35);
+      }
+    }
+  });
+
   it('has zero runtime imports from comparisonPairs.ts and ExploreTab uses comparisonPairsIndex', () => {
     const indexSrc = fs.readFileSync(
       path.resolve(import.meta.dirname, 'comparisonPairsIndex.ts'),

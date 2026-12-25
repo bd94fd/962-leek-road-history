@@ -215,11 +215,54 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-6inch-1st': {
     layerId: 'nls-6inch-1st',
-    label: 'Local 1874–1890 OS Six-Inch 1st Ed. Stitched Corridor Plate (Staffs XII.SW)',
+    label: 'Local 1874–1894 OS Six-Inch 1st Ed. Regional Mosaic & Corridor Plate',
     imageFile: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
     bounds: [
-      [53.021392, -2.164307],
-      [53.034607, -2.136841],
+      [52.992, -2.2],
+      [53.05, -2.056],
+    ],
+    sheetMode: 'mosaic',
+    sheets: [
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+        label: '1883–1894 OS Six-Inch Staffs XII.SW — Hanley, Bucknall & Milton',
+        bounds: [
+          [53.021, -2.2],
+          [53.05, -2.128],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+        label: '1883–1894 OS Six-Inch Staffs XII.SE — Werrington, Ash Hall & Cellarhead',
+        bounds: [
+          [53.021, -2.128],
+          [53.05, -2.056],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
+        label: '1883–1894 OS Six-Inch Staffs XVIII.NW — Stoke, Fenton & Hartshill',
+        bounds: [
+          [52.992, -2.2],
+          [53.021, -2.128],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
+        label: '1883–1894 OS Six-Inch Staffs XVIII.NE — Adderley Green, Berry Hill & Ubberley',
+        bounds: [
+          [52.992, -2.128],
+          [53.021, -2.056],
+        ],
+      },
+      {
+        imageFile: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+        label: '1874–1890 OS Six-Inch 1st Ed. Stitched Leek Road Corridor Detail',
+        bounds: [
+          [53.021392, -2.164307],
+          [53.034607, -2.136841],
+        ],
+      },
     ],
   },
   'nls-25inch': {
@@ -269,20 +312,58 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-newpopular-1945': {
     layerId: 'nls-newpopular-1945',
-    label: 'Local 1945–1947 OS One-Inch New Popular Stitched Corridor Plate (Sheet 110)',
+    label: 'Local 1945–1947 OS One-Inch New Popular Sheet 110 & Corridor Plate',
     imageFile: 'nls_1945_1947_os_one_inch_new_popular_corridor.png',
     bounds: [
-      [53.021392, -2.164307],
-      [53.034607, -2.136841],
+      [52.84, -2.46],
+      [53.2, -1.949],
+    ],
+    sheetMode: 'mosaic',
+    sheets: [
+      {
+        imageFile: 'commons_1947_os_one_inch_sheet_110.jpg',
+        label: '1947 OS One-Inch Sheet 110 — Stoke-on-Trent & Staffordshire Moorlands',
+        bounds: [
+          [52.84, -2.46],
+          [53.2, -1.949],
+        ],
+      },
+      {
+        imageFile: 'nls_1945_1947_os_one_inch_new_popular_corridor.png',
+        label: '1945–1947 OS One-Inch New Popular Stitched Leek Road Corridor Detail',
+        bounds: [
+          [53.021392, -2.164307],
+          [53.034607, -2.136841],
+        ],
+      },
     ],
   },
   'nls-natgrid-10k': {
     layerId: 'nls-natgrid-10k',
-    label: 'Local 1949–1969 OS 1:10,560 National Grid Stitched Corridor Plate (SJ84NE / SJ94NW)',
+    label: 'Local 1949–1969 OS National Grid Corridor & 1962 Sheet 110 Plate',
     imageFile: 'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
     bounds: [
-      [53.021392, -2.164307],
-      [53.034607, -2.136841],
+      [52.84, -2.45],
+      [53.2, -1.953],
+    ],
+    sheetMode: 'mosaic',
+    sheets: [
+      {
+        imageFile: 'commons_1962_os_one_inch_sheet_110.jpg',
+        label: '1962 OS One-Inch Sheet 110 — Stoke-on-Trent & Upper Caldon Valley',
+        bounds: [
+          [52.84, -2.45],
+          [53.2, -1.953],
+        ],
+      },
+      {
+        imageFile: 'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
+        label: '1949–1969 OS 1:10,560 National Grid Stitched Leek Road Corridor Detail',
+        bounds: [
+          [53.021392, -2.164307],
+          [53.034607, -2.136841],
+        ],
+      },
     ],
   },
   'nls-bgs-sheet123': {

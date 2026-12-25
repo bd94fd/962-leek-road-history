@@ -537,6 +537,36 @@
     }
   },
   {
+    "file": "commons_1883_1894_os_six_inch_staffs_012_se.jpg",
+    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SE (Armshead, Cellarhead, Washerwall & Werrington)",
+    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 012-SE covering Armshead, Cellarhead, Washerwall and Werrington east of Bucknall",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / Wikimedia Commons",
+    "archiveRef": "OS Six-Inch Staffordshire 012-SE",
+    "sourceId": "commons_os_six_inch_012_se",
+    "date": "1883–1894",
+    "creator": "Ordnance Survey",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SE,_Ordnance_Survey,_1883-1894.jpg",
+    "v": {
+      "480": "b215c844",
+      "800": "393c4ca1",
+      "1200": "3d84c20b",
+      "1600": "bcfe2fc0",
+      "w": 2800,
+      "h": 1868,
+      "p": "p",
+      "f": "ab36f202",
+      "a": {
+        "480": "d562ad29",
+        "800": "1918789d",
+        "1200": "1eeb46f4",
+        "1600": "1c6811bb",
+        "f": "dc033e2f"
+      }
+    }
+  },
+  {
     "file": "commons_1883_1894_os_six_inch_staffs_012_sw.jpg",
     "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)",
     "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 012-SW detailing Hanley, Bucknall, collieries and the Biddulph Valley railway line",
@@ -563,6 +593,66 @@
         "1200": "e827b48d",
         "1600": "44c90ac8",
         "f": "695dabe7"
+      }
+    }
+  },
+  {
+    "file": "commons_1883_1894_os_six_inch_staffs_018_ne.jpg",
+    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NE (Adderley Green, Bucknall mineral railway & Ubberley)",
+    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 018-NE mapping Adderley Green, Ubberley, mineral railway sidings and eastern Bucknall collieries",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / Wikimedia Commons",
+    "archiveRef": "OS Six-Inch Staffordshire 018-NE",
+    "sourceId": "commons_os_six_inch_018_ne",
+    "date": "1883–1894",
+    "creator": "Ordnance Survey",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_018-NE,_Ordnance_Survey,_1883-1894.jpg",
+    "v": {
+      "480": "b246973c",
+      "800": "89d5420f",
+      "1200": "e18bb3f3",
+      "1600": "78682d5b",
+      "w": 2800,
+      "h": 1855,
+      "p": "p",
+      "f": "d8a99d0c",
+      "a": {
+        "480": "343e509f",
+        "800": "b09bd3af",
+        "1200": "e444a2d5",
+        "1600": "5d98f1da",
+        "f": "0c1f7bf2"
+      }
+    }
+  },
+  {
+    "file": "commons_1883_1894_os_six_inch_staffs_018_nw.jpg",
+    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NW (Boothen, Fenton, Mount Pleasant & Oak Hill)",
+    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 018-NW detailing Boothen, Fenton, Mount Pleasant and Oak Hill south of Hanley",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / Wikimedia Commons",
+    "archiveRef": "OS Six-Inch Staffordshire 018-NW",
+    "sourceId": "commons_os_six_inch_018_nw",
+    "date": "1883–1894",
+    "creator": "Ordnance Survey",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_018-NW,_Ordnance_Survey,_1883-1894.jpg",
+    "v": {
+      "480": "3fcea85a",
+      "800": "3d692b21",
+      "1200": "b0c813f1",
+      "1600": "842ee73c",
+      "w": 2800,
+      "h": 1859,
+      "p": "p",
+      "f": "8baf9943",
+      "a": {
+        "480": "190ced0a",
+        "800": "8e2893e4",
+        "1200": "38eaf0f5",
+        "1600": "d3a7e306",
+        "f": "16534747"
       }
     }
   },

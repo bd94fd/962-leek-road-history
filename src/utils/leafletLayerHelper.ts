@@ -336,35 +336,49 @@ interface ManagedLayerMountOptions {
 
 const LOCAL_PLATE_APPROX_YEAR: Readonly<Partial<Record<MapComparisonLayerId, number>>> = {
   'bl-osd-346-stoke-1836': 1836,
+  'bl-osd-347-cheadle-1837': 1837,
+  'tithe-bucknall-bagnall-1845': 1845,
   'ivy-house-bucknall-1848': 1848,
+  'tithe-botteslow-1849': 1849,
   'nls-6inch-1st': 1882,
   'crt-caldon-strip-1890': 1890,
+  'os-milton-caldon-1890': 1890,
   'hanley-park-plans-1897': 1897,
   'ash-hall-os-1899': 1899,
   'nls-6inch': 1900,
   'nls-25inch': 1900,
   'nls-1inch': 1900,
   'nls-1inch-revised-colour': 1903,
+  'nls-bartholomew-halfinch': 1902,
   'crt-cauldon-bridge-1900': 1900,
   'bucknall-hospital-1902': 1902,
+  'bgs-1906-sheet123-solid': 1906,
+  'nls-bgs-sheet123': 1913,
   'nls-popular-1919': 1922,
+  'bgs-1924-sheet123-drift': 1924,
   'crt-fowler-caldon-1932': 1932,
   'nls-land-use-1930s': 1935,
   'ash-hall-os-1937': 1937,
-  'nls-bartholomew-halfinch': 1940,
-  'nls-newpopular-1945': 1946,
+  'nls-newpopular-1945': 1947,
   'nls-25k': 1950,
   'nls-natgrid-1250': 1955,
-  'nls-natgrid-10k': 1959,
-  'nls-bgs-sheet123': 1959,
+  'nls-natgrid-10k': 1962,
+  'bgs-1961-sj84ne': 1961,
+  'os-natgrid-abbey-hulton-1967': 1967,
+  'bgs-1975-sj84ne': 1975,
+  'bgs-1979-sj94nw': 1979,
+  'bgs-1991-sj84ne': 1991,
   osm: 2026,
   'esri-aerial': 2026,
 };
 
 const WIDER_FALLBACK_PLATE_IDS: readonly MapComparisonLayerId[] = [
   'bl-osd-346-stoke-1836',
-  'nls-popular-1919',
+  'nls-6inch-1st',
   'nls-bartholomew-halfinch',
+  'nls-popular-1919',
+  'nls-newpopular-1945',
+  'nls-natgrid-10k',
   'crt-caldon-strip-1890',
   'hanley-park-plans-1897',
 ];
@@ -378,10 +392,19 @@ function isPointWithinPlateBounds(
   return lat >= south && lat <= north && lon >= west && lon <= east;
 }
 
+function isPointWithinPlateSheets(lat: number, lon: number, plate: LocalMapPlate): boolean {
+  const boxes =
+    plate.sheets && plate.sheets.length > 0
+      ? plate.sheets.map((sheet) => sheet.bounds)
+      : [plate.bounds];
+  return boxes.some((bounds) => isPointWithinPlateBounds(lat, lon, bounds));
+}
+
 /**
  * Resolves the local plate to render for `layerId` at an optional viewport coordinate.
- * When `point` lies outside the requested layer's tight corridor plate bounds, automatically
- * falls back to the closest-era wider bundled plate that covers `point`.
+ * Checks individual mosaic sheets (when `plate.sheets` is present) so gaps between
+ * multi-sheet strips automatically fall back to the closest-era wider bundled plate
+ * that physically covers `point`.
  */
 export function resolveLocalPlateForPoint(
   layerId: MapComparisonLayerId,
@@ -398,7 +421,7 @@ export function resolveLocalPlateForPoint(
   if (!point || !Number.isFinite(point.lat) || !Number.isFinite(point.lon)) {
     return primaryPlate;
   }
-  if (isPointWithinPlateBounds(point.lat, point.lon, primaryPlate.bounds)) {
+  if (isPointWithinPlateSheets(point.lat, point.lon, primaryPlate)) {
     return primaryPlate;
   }
 
@@ -409,7 +432,7 @@ export function resolveLocalPlateForPoint(
   for (const candidateId of WIDER_FALLBACK_PLATE_IDS) {
     const candidatePlate = LOCAL_MAP_PLATES[candidateId];
     if (!candidatePlate) continue;
-    if (!isPointWithinPlateBounds(point.lat, point.lon, candidatePlate.bounds)) {
+    if (!isPointWithinPlateSheets(point.lat, point.lon, candidatePlate)) {
       continue;
     }
     const candidateYear = LOCAL_PLATE_APPROX_YEAR[candidateId] ?? 1900;
