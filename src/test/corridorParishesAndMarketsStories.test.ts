@@ -77,7 +77,7 @@ describe('Corridor Parishes & Breweries/Markets Stories regression suite', () =>
   it('registers all 62 cited primary records (61 net-new + reused 1923 Act) with synced counts', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
-    expect(STORIES_COUNT).toBe(60);
+    expect(STORIES_COUNT).toBe(62);
 
     for (const sid of [...STORY_A_SOURCE_IDS, ...STORY_B_SOURCE_IDS]) {
       expect(sid in SOURCES, `Missing sourceId: ${sid}`).toBe(true);

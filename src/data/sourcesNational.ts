@@ -18188,4 +18188,446 @@ export const NATIONAL_SOURCES = {
     archiveRef: '1968 c. 73, Schedule 12, Part II',
     url: 'https://www.legislation.gov.uk/ukpga/1968/73/schedule/12/enacted',
   },
+  // ── Wave 3 Part 1: Hanley Library, Museum & School of Art (26 national/official records) ──
+  tna_ed37_259_hanley_school_of_art_1887: {
+    id: 'tna_ed37_259_hanley_school_of_art_1887',
+    label:
+      'TNA ED 37/259 (C3548821, 1887) — Benjamin Boothroyd charity trust fund investment for Hanley School of Art (T.14335)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 37/259 (C3548821)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C3548821/',
+  },
+  tna_ed37_717_hanley_school_of_art_1908: {
+    id: 'tna_ed37_717_hanley_school_of_art_1908',
+    label:
+      'TNA ED 37/717 (C3549278, 1908) — Stoke-on-Trent, Hanley, School of Art endowment file (T14240)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 37/717 (C3549278)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C3549278/',
+  },
+  tna_ed29_137_stoke_school_of_art_1866_1901: {
+    id: 'tna_ed29_137_stoke_school_of_art_1866_1901',
+    label: 'TNA ED 29/137 (C1785169, 1866–1901) — Stoke-on-Trent School of Art administrative file',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 29/137 (C1785169)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1785169/',
+  },
+  tna_ed114_832_hanley_art_schools_1919: {
+    id: 'tna_ed114_832_hanley_art_schools_1919',
+    label:
+      'TNA ED 114/832 (C2669576, 1919) — HM Inspectorate general papers for art schools at Burslem, Hanley, and London Road',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 114/832 (C2669576)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C2669576/',
+  },
+  tna_ed114_833_six_towns_art_schools_1925: {
+    id: 'tna_ed114_833_six_towns_art_schools_1925',
+    label:
+      'TNA ED 114/833 (C2669577, 1925) — HM Inspectorate general papers for Six Towns art schools and branch schools',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 114/833 (C2669577)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C2669577/',
+  },
+  tna_ed167_457_stoke_college_of_art_1945_1955: {
+    id: 'tna_ed167_457_stoke_college_of_art_1945_1955',
+    label:
+      'TNA ED 167/457 (C282926, 1945–1955) — Ministry of Education file on Stoke-on-Trent College of Art postwar consolidation',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 167/457 (C282926)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C282926/',
+  },
+  tna_ed167_458_stoke_college_of_art_1956_1965: {
+    id: 'tna_ed167_458_stoke_college_of_art_1956_1965',
+    label:
+      'TNA ED 167/458 (C282927, 1956–1965) — Ministry of Education continuation file for Stoke-on-Trent College of Art',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 167/458 (C282927)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C282927/',
+  },
+  tna_ed167_459_stoke_college_of_art_premises_1936_1955: {
+    id: 'tna_ed167_459_stoke_college_of_art_premises_1936_1955',
+    label:
+      'TNA ED 167/459 (C282928, 1936–1955) — Ministry of Education premises file for Stoke-on-Trent College of Art',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 167/459 (C282928)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C282928/',
+  },
+  tna_ed90_215_nstc_1919_1933: {
+    id: 'tna_ed90_215_nstc_1919_1933',
+    label:
+      'TNA ED 90/215 (C2025391, 1919–1933) — Board of Education file for North Staffordshire Technical College',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 90/215 (C2025391)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C2025391/',
+  },
+  tna_ed90_217_nstc_premises_1924_1933: {
+    id: 'tna_ed90_217_nstc_premises_1924_1933',
+    label:
+      'TNA ED 90/217 (C2025393, 1924–1933) — North Staffordshire Technical College premises file',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 90/217 (C2025393)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C2025393/',
+  },
+  tna_ed90_492_nstc_wartime_1936_1943: {
+    id: 'tna_ed90_492_nstc_wartime_1936_1943',
+    label:
+      'TNA ED 90/492 (C2025668, 1936–1943) — North Staffordshire Technical College wartime file',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 90/492 (C2025668)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C2025668/',
+  },
+  tna_ed114_1283_5_nstc_hmi_1952_1955: {
+    id: 'tna_ed114_1283_5_nstc_hmi_1952_1955',
+    label:
+      'TNA ED 114/1283/5 (C6350365, 1952–1955) — HM Inspectorate report on North Staffordshire Technical College',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 114/1283/5 (C6350365)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C6350365/',
+  },
+  tna_pro85_92_stoke_central_library_pod_1988: {
+    id: 'tna_pro85_92_stoke_central_library_pod_1988',
+    label:
+      'TNA PRO 85/92 (C17059520, 1988) — Place of Deposit appointment under s. 4(1) Public Records Act 1958 for Central Library, Stoke-on-Trent',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA PRO 85/92 (C17059520)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C17059520/',
+  },
+  tna_pro85_2045_stoke_central_library_pod_1997: {
+    id: 'tna_pro85_2045_stoke_central_library_pod_1997',
+    label:
+      'TNA PRO 85/2045 (C18817229, 1997) — Place of Deposit renewal for Stoke-on-Trent Central Library in 1997',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA PRO 85/2045 (C18817229)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C18817229/',
+  },
+  lg_1866_23149_hanley_art_awards: {
+    id: 'lg_1866_23149_hanley_art_awards',
+    label:
+      'The London Gazette, Issue 23149, pp. 4485–4486 (10 Aug 1866) — National Competition awards for Hanley School of Art students John Bebbington and W. Wright',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23149, pp. 4485–4486 (10 Aug 1866)',
+    url: 'https://www.thegazette.co.uk/London/issue/23149/page/4485',
+  },
+  lg_1932_33856_stoke_city_museum_approved: {
+    id: 'lg_1932_33856_stoke_city_museum_approved',
+    label:
+      'The London Gazette, Issue 33856, pp. 5362–5364 (19 Aug 1932) — Approved museums list including Stoke-on-Trent City Museum and Art Gallery',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33856, pp. 5362–5364 (19 Aug 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33856/page/5363',
+  },
+  lg_1973_45876_hanley_central_library_broad_st: {
+    id: 'lg_1973_45876_hanley_central_library_broad_st',
+    label:
+      'The London Gazette, Issue 45876, Supplement p. 506 (11 Jan 1973) — Broad Street redevelopment exhibition at Central Library, Bethesda Street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45876, Supp. p. 506 (11 Jan 1973)',
+    url: 'https://www.thegazette.co.uk/London/issue/45876/supplement/506',
+  },
+  lg_1974_46243_hanley_central_library_structure_plan: {
+    id: 'lg_1974_46243_hanley_central_library_structure_plan',
+    label:
+      'The London Gazette, Issue 46243, pp. 3686–3687 (21 Mar 1974) — Structure Plan inspection notice at Hanley Central Library, Bethesda Street',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46243, pp. 3686–3687 (21 Mar 1974)',
+    url: 'https://www.thegazette.co.uk/London/issue/46243/page/3686',
+  },
+  lg_1978_47520_hanley_central_library_deposit: {
+    id: 'lg_1978_47520_hanley_central_library_deposit',
+    label:
+      'The London Gazette, Issue 47520, p. 4809 (25 Apr 1978) — Statutory deposit notice naming Hanley Central Library, Bethesda Street',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47520, p. 4809 (25 Apr 1978)',
+    url: 'https://www.thegazette.co.uk/London/issue/47520/page/4809',
+  },
+  hansard_1887_08_23_woodall_hanley_art_museum: {
+    id: 'hansard_1887_08_23_woodall_hanley_art_museum',
+    label:
+      'House of Commons Hansard (23 Aug 1887, Vol. 319) — William Woodall MP for Hanley debates art-school and museum circulation grants',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 23 August 1887, Vol. 319 (Class IV — Education, Science, and Art)',
+    url: 'https://hansard.parliament.uk/commons/1887-08-23/debates/81ccb2f3-37f1-4fd0-86ca-c32811592ba7/classiv%E2%80%94education-science-and-art',
+  },
+  hansard_1938_07_27_hollins_nstc_silicosis: {
+    id: 'hansard_1938_07_27_hollins_nstc_silicosis',
+    label:
+      'House of Commons Hansard (27 Jul 1938) — Arthur Hollins MP cites pottery silicosis research at North Staffordshire Technical College',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 July 1938 (Home Office Administration)',
+    url: 'https://hansard.parliament.uk/commons/1938-07-27/debates/e0bd0068-2320-4b81-89ba-fb5d7da5fceb/homeofficeadministration',
+  },
+  hansard_1956_06_21_eccles_nstc_technical: {
+    id: 'hansard_1956_06_21_eccles_nstc_technical',
+    label:
+      'House of Commons Hansard (21 Jun 1956) — Minister Sir David Eccles names North Staffordshire Technical College for specialist courses',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 21 June 1956 (Technical Education)',
+    url: 'https://hansard.parliament.uk/commons/1956-06-21/debates/decefcc1-a92d-490e-a6d6-94867e6294dd/technicaleducation',
+  },
+  hansard_1974_12_13_neave_stoke_museum_grant: {
+    id: 'hansard_1974_12_13_neave_stoke_museum_grant',
+    label:
+      'House of Commons Hansard (13 Dec 1974, Vol. 883) — Airey Neave MP cites Stoke-on-Trent Museum purchase-grant squeeze',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 13 December 1974, Vol. 883 (The Arts)',
+    url: 'https://hansard.parliament.uk/commons/1974-12-13/debates/ec1087d7-a0c3-40fd-a158-80edf736d4ff/thearts',
+  },
+  hansard_2023_01_18_gullis_potteries_museum_cdf: {
+    id: 'hansard_2023_01_18_gullis_potteries_museum_cdf',
+    label:
+      'House of Commons Hansard (18 Jan 2023) — Jonathan Gullis MP raises the £5m Cultural Development Fund bid for The Potteries Museum',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 18 January 2023 (Arts Council England Funding)',
+    url: 'https://hansard.parliament.uk/commons/2023-01-18/debates/0E9F7D57-0DC9-41A0-B8B5-02F452079B55/artscouncilenglandfunding',
+  },
+  ukpga_1964_75_public_libraries_museums_act: {
+    id: 'ukpga_1964_75_public_libraries_museums_act',
+    label:
+      'UK Legislation — Public Libraries and Museums Act 1964 (c. 75, 31 Jul 1964): Statutory duty to provide a comprehensive and efficient public library service',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '1964 c. 75 (Public Libraries and Museums Act 1964)',
+    url: 'https://www.legislation.gov.uk/ukpga/1964/75/introduction',
+  },
+  uksi_1992_2097_stoke_college_fe_corporation: {
+    id: 'uksi_1992_2097_stoke_college_fe_corporation',
+    label:
+      'UK Legislation — Education (Further Education Corporations) Order 1992 (SI 1992/2097): Incorporates Stoke-on-Trent College as a further education corporation',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: 'SI 1992/2097',
+    url: 'https://www.legislation.gov.uk/uksi/1992/2097/made',
+  },
+  // ── Wave 3 Part 2: Interwar Abbey Hulton Housing Estates & Sutton Dwellings (23 national/official records) ──
+  tna_char12_6_23_william_richard_sutton_will_1900: {
+    id: 'tna_char12_6_23_william_richard_sutton_will_1900',
+    label:
+      'TNA CHAR 12/6/23 (C21005257, 12 Jun 1900) — Probate of Will and Two Codicils of William Richard Sutton founding Sutton Dwellings Trust',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA CHAR 12/6/23 (C21005257)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C21005257/',
+  },
+  tna_ts18_639_sutton_v_ag_schemes_1903_1926: {
+    id: 'tna_ts18_639_sutton_v_ag_schemes_1903_1926',
+    label:
+      'TNA TS 18/639 (C5896442, 1903–1926) — Charles T. Sutton v Attorney General estate schemes shaping provincial model estates',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA TS 18/639 (C5896442)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5896442/',
+  },
+  tna_ts18_1190_sutton_v_ag_bequest_1901_1927: {
+    id: 'tna_ts18_1190_sutton_v_ag_bequest_1901_1927',
+    label:
+      'TNA TS 18/1190 (C5896993, 1901–1927) — Sutton v Attorney General Treasury Solicitor administration of Sutton bequest',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA TS 18/1190 (C5896993)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5896993/',
+  },
+  tna_hlg49_1497_sutton_model_dwellings_1913_1926: {
+    id: 'tna_hlg49_1497_sutton_model_dwellings_1913_1926',
+    label:
+      'TNA HLG 49/1497 (C3240628, 1913–1926) — Ministry of Health file on Sutton Model Dwellings estates',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 49/1497 (C3240628)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C3240628/',
+  },
+  tna_hlg43_93_stoke_housing_schemes_1919_1929: {
+    id: 'tna_hlg43_93_stoke_housing_schemes_1919_1929',
+    label:
+      'TNA HLG 43/93 (C2068709, 1919–1929) — Ministry of Health local authority housing schemes Salisbury to Stoke-on-Trent',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 43/93 (C2068709)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C2068709/',
+  },
+  tna_hlg44_507_stoke_housing_plan_1928_1929: {
+    id: 'tna_hlg44_507_stoke_housing_plan_1928_1929',
+    label:
+      'TNA HLG 44/507 (C4287349, 1928–1929) — Ministry of Health housing scheme plan for interwar Stoke-on-Trent',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 44/507 (C4287349)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4287349/',
+  },
+  tna_hlg23_2101_tinkersclough_hanley_no1_1934: {
+    id: 'tna_hlg23_2101_tinkersclough_hanley_no1_1934',
+    label:
+      'TNA HLG 23/2101 (C4035912, 1934) — Tinkersclough Hanley No. 1 Housing Confirmation Order feeding eastern estates',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/2101 (C4035912)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4035912/',
+  },
+  tna_hlg23_2102_tinkersclough_hanley_no2_1934: {
+    id: 'tna_hlg23_2102_tinkersclough_hanley_no2_1934',
+    label:
+      'TNA HLG 23/2102 (C4035913, 1934) — Tinkersclough Hanley No. 2 Housing Confirmation Order under 1930 Housing Act',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/2102 (C4035913)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4035913/',
+  },
+  tna_hlg23_7495_hanley_no8_clearance_1936: {
+    id: 'tna_hlg23_7495_hanley_no8_clearance_1936',
+    label:
+      'TNA HLG 23/7495 (C4041306, 1936) — Stoke-on-Trent County Borough Hanley No. 8 Housing Confirmation Order',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/7495 (C4041306)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4041306/',
+  },
+  tna_hlg23_11973_hanley_no16_clearance_1937: {
+    id: 'tna_hlg23_11973_hanley_no16_clearance_1937',
+    label:
+      'TNA HLG 23/11973 (C4045783, 1937) — Stoke-on-Trent County Borough Hanley No. 16 Housing Confirmation Order',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/11973 (C4045783)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4045783/',
+  },
+  tna_hlg23_19664_hanley_no40_clearance_1939: {
+    id: 'tna_hlg23_19664_hanley_no40_clearance_1939',
+    label:
+      'TNA HLG 23/19664 (C6044784, 1939) — Stoke-on-Trent County Borough Hanley No. 40 Housing Confirmation Order',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 23/19664 (C6044784)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C6044784/',
+  },
+  tna_ed21_39716_hamilton_rd_school_1922_1931: {
+    id: 'tna_ed21_39716_hamilton_rd_school_1922_1931',
+    label:
+      'TNA ED 21/39716 (C5259034, 1922–1931) — Hamilton Road Temporary Council School Birches Head Board of Education file',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39716 (C5259034)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5259034/',
+  },
+  tna_ed21_61039_hamilton_rd_school_1936: {
+    id: 'tna_ed21_61039_hamilton_rd_school_1936',
+    label:
+      'TNA ED 21/61039 (C5311054, 1936) — Hamilton Road Temporary Council School Birches Head 1936 school expansion file',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/61039 (C5311054)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5311054/',
+  },
+  hansard_1928_12_12_stoke_council_houses_shacks: {
+    id: 'hansard_1928_12_12_stoke_council_houses_shacks',
+    label:
+      'House of Commons Hansard (12 Dec 1928, Vol. 223) — 10s./week Stoke council houses and clearing 250 people from wooden shacks',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 December 1928, Vol. 223 (Housing)',
+    url: 'https://hansard.parliament.uk/commons/1928-12-12/debates/92b60a8c-282f-412c-b7df-9842dc8d5279/Housing',
+  },
+  hansard_1933_06_07_stoke_first_five_year_clearance: {
+    id: 'hansard_1933_06_07_stoke_first_five_year_clearance',
+    label:
+      'House of Commons Hansard (7 Jun 1933, Vol. 280) — Stoke-on-Trent hailed as first city in England to submit five-year slum clearance plan',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 7 June 1933, Vol. 280 (Ministry of Health)',
+    url: 'https://hansard.parliament.uk/commons/1933-06-07/debates/acccba9e-f37a-4086-935a-7ee56954c40e/MinistryOfHealth',
+  },
+  hansard_1934_04_09_stoke_rental_shortfall: {
+    id: 'hansard_1934_04_09_stoke_rental_shortfall',
+    label:
+      'House of Commons Hansard (9 Apr 1934, Vol. 288) — Stoke City Council resolution on private enterprise rental shortfall',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 9 April 1934, Vol. 288 (Housing)',
+    url: 'https://hansard.parliament.uk/commons/1934-04-09/debates/2c73f2f3-6909-4dea-8144-255a4c72a2ad/Housing',
+  },
+  hansard_1938_02_15_ellis_smith_hanley_overcrowding: {
+    id: 'hansard_1938_02_15_ellis_smith_hanley_overcrowding',
+    label:
+      'House of Commons Hansard (15 Feb 1938, Vol. 331) — Ellis Smith MP quotes 1937 Hanley report of 32 people in a two-bedroom house',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 February 1938, Vol. 331 (Housing (Financial Provisions) Bill)',
+    url: 'https://hansard.parliament.uk/commons/1938-02-15/debates/a7534ca4-1f24-4d00-83bd-c3de02c2dd02/Housing(FinancialProvisions)Bill',
+  },
+  lg_1922_32717_copeland_farm_abbey_hulton: {
+    id: 'lg_1922_32717_copeland_farm_abbey_hulton',
+    label:
+      'The London Gazette, Issue 32717, p. 4353 (6 Jun 1922) — Copeland Farm, Abbey Hulton Foot-and-Mouth order showing pre-estate farmland',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32717, p. 4353 (6 Jun 1922)',
+    url: 'https://www.thegazette.co.uk/London/issue/32717/page/4353',
+  },
+  lg_1936_34329_abbey_pharmacy_abbey_hulton: {
+    id: 'lg_1936_34329_abbey_pharmacy_abbey_hulton',
+    label:
+      'The London Gazette, Issue 34329, p. 6392 (6 Oct 1936) — The Abbey Pharmacy, Abbey Hulton partnership notice showing new estate retail',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34329, p. 6392 (6 Oct 1936)',
+    url: 'https://www.thegazette.co.uk/London/issue/34329/page/6392',
+  },
+  lg_1937_34434_james_rowley_postman_abbey_hulton: {
+    id: 'lg_1937_34434_james_rowley_postman_abbey_hulton',
+    label:
+      'The London Gazette, Issue 34434, p. 5699 (10 Sep 1937) — Appointment of James Rowley as Postman for Abbey Hulton showing GPO buildout',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34434, p. 5699 (10 Sep 1937)',
+    url: 'https://www.thegazette.co.uk/London/issue/34434/page/5699',
+  },
+  ukpga_1924_wheatley_housing_act: {
+    id: 'ukpga_1924_wheatley_housing_act',
+    label:
+      'UK Legislation — Housing (Financial Provisions) Act 1924 (14 & 15 Geo 5 c. 35, Wheatley Act) funding 3,238 Stoke-on-Trent houses',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '14 & 15 Geo 5 c. 35 (Housing (Financial Provisions) Act 1924)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5/14-15/35/contents',
+  },
+  ukpga_1930_greenwood_housing_act: {
+    id: 'ukpga_1930_greenwood_housing_act',
+    label:
+      'UK Legislation — Housing Act 1930 (20 & 21 Geo 5 c. 39, Greenwood Act) funding five-year clearance plan and 3,212 Stoke-on-Trent houses',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '20 & 21 Geo 5 c. 39 (Housing Act 1930)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5/20-21/39/contents',
+  },
+  ukpga_1936_housing_act_consolidation: {
+    id: 'ukpga_1936_housing_act_consolidation',
+    label:
+      'UK Legislation — Housing Act 1936 (26 Geo 5 & 1 Edw 8 c. 51) consolidating interwar clearance and overcrowding rules',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '26 Geo 5 & 1 Edw 8 c. 51 (Housing Act 1936)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5and1Edw8/26/51/contents',
+  },
 } as const satisfies Record<string, SourceRecord>;

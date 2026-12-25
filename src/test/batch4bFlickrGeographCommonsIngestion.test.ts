@@ -93,7 +93,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(53);
+    expect(unpinned.length).toBe(52);
     expect(unpinned.some((e) => e.sourceId === 'flickr_b4b_49958628388')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_6088781')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_8007773')).toBe(true);

@@ -1217,6 +1217,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1847-hanley-school-of-design-pall-mall',
+    year: '1847–1870',
+    era: 'Victorian',
+    title: 'Hanley School of Design (1847) & Pall Mall Art School Prizes',
+    detail:
+      'Hanley opened its School of Design in 1847, reaching 665 drawing students on Pall Mall in 1858 under Francis Wedgwood, Edwin Powell, and Charles Hodder. National Competition awards followed in 1866 (John Bebbington and W. Wright), a £450 perpetual building grant in 1868, and 49 prizes under James Carter in 1870.',
+    landmarkId: 'hanley-pall-mall-library-museum',
+    sourceIds: [
+      'ia_1849_select_committee_schools_of_design_hanley',
+      'ia_1859_sixth_report_science_art_hanley_pall_mall',
+      'lg_1866_23149_hanley_art_awards',
+      'ia_1868_hanley_school_of_art_building_grant',
+      'ia_1870_hanley_school_of_art_james_carter',
+    ],
+  },
+  {
     id: '1850-corridor-friendly-societies-cooperatives',
     year: '1850–1899',
     era: 'Victorian',
@@ -1966,6 +1982,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1887-hanley-pall-mall-free-library-and-1890-museum',
+    year: '1887–1890',
+    era: 'Victorian',
+    title: 'Pall Mall Free Library (1887) & North Staffordshire Museum (1890)',
+    detail:
+      'After ratepayers rejected a free library in 1864 and petitioned again in 1883, Earl Granville opened Hanley Free Library on Pall Mall in April 1887 (supported by the Benjamin Boothroyd trust and Huntbach’s £220 gift, with Gilchrist lectures averaging 605 attendees). On 6 November 1890, the North Staffordshire Museum opened next door with National Gallery Turner loans and Flinders Petrie Egyptian pottery.',
+    landmarkId: 'hanley-pall-mall-library-museum',
+    sourceIds: [
+      'tna_ed37_259_hanley_school_of_art_1887',
+      'hansard_1887_08_23_woodall_hanley_art_museum',
+      'ia_1890_greenwood_public_libraries_3rd_ed_hanley',
+      'ia_1891_greenwood_public_libraries_4th_ed_hanley',
+      'ia_1901_museums_journal_vol1_hanley_museum',
+      'ia_1911_directory_of_museums_hanley_caddie',
+    ],
+  },
+  {
     id: '1889-abandoned-mine-plans-ubberley-petition',
     year: '1889–1899',
     era: 'Victorian',
@@ -2624,6 +2657,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1922-copeland-farm-and-interwar-housing-acts',
+    year: '1922–1930',
+    era: 'Interwar & WWII',
+    title: 'Copeland Farm Abbey Hulton (1922) & Wheatley/Greenwood Housing Acts',
+    detail:
+      'A June 1922 Foot-and-Mouth order at Copeland Farm and 1924 Sandholes refuse-tipping returns document Abbey Hulton as farmland before estate building, while the 1923 MOH report logged just 224 new working-class houses for 276,100 residents. The Housing Acts of 1924 (Wheatley, funding 3,238 Stoke homes) and 1930 (Greenwood, 3,212 homes) unlocked city-wide slum clearance.',
+    landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
+    sourceIds: [
+      'lg_1922_32717_copeland_farm_abbey_hulton',
+      'wellcome_b30139399_stoke_moh_1923',
+      'wellcome_b30139405_stoke_moh_1924',
+      'ukpga_1924_wheatley_housing_act',
+      'ukpga_1930_greenwood_housing_act',
+    ],
+  },
+  {
     id: '1922-bucknall-incorporation-lockett',
     year: '1922–1927',
     era: 'Interwar & WWII',
@@ -2873,6 +2922,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1933-stoke-five-year-clearance-and-abbey-hulton-sutton-dwellings',
+    year: '1933',
+    era: 'Interwar & WWII',
+    title: 'First Five-Year Clearance Plan & Abbey Hulton Sutton Dwellings Opening (1933)',
+    detail:
+      'In June 1933, Parliament hailed Stoke-on-Trent as the first city in England to submit a five-year slum clearance plan, with 1,421 new working-class houses built that year. From 1933, the Sutton Dwellings Trust opened its 403-house Abbey Hulton estate (strictly separate from the 310-house 1929 Trent Vale estate).',
+    landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
+    sourceIds: [
+      'hansard_1933_06_07_stoke_first_five_year_clearance',
+      'wellcome_b30139442_stoke_moh_1933',
+      'tla_acc2983_032_sutton_minutes_1931_1934',
+      'tla_acc2983_033_sutton_minutes_1934_1938',
+    ],
+  },
+  {
     id: '1933-sutton-dwellings-abbey-hulton',
     year: '1933–1981',
     era: 'Interwar & WWII',
@@ -2911,6 +2975,22 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ed21_61014_carmountside_junior_1936_1938',
       'tna_ed21_61006_broom_street_council_1937',
       'tna_ed21_61038_grove_council_school_1936_1938',
+    ],
+  },
+  {
+    id: '1934-zyklon-b-fumigation-and-1936-abbey-hulton-clinic',
+    year: '1934–1936',
+    era: 'Interwar & WWII',
+    title: 'Moving-Day Zyklon B Fumigation (1934) & Abbey Hulton Clinic (1936)',
+    detail:
+      'From 12 November 1934, Stoke-on-Trent’s Medical Officer of Health enforced mandatory Zyklon B fumigation of clearance families’ furniture in sealed vans on moving day to prevent bedbugs reaching new estates. By 1936, Abbey Hulton gained a new Ante-natal Clinic (136 mothers), The Abbey Pharmacy, and expanded Hamilton Road school capacity.',
+    landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
+    sourceIds: [
+      'wellcome_b30139454_stoke_moh_1934',
+      'tna_hlg23_2101_tinkersclough_hanley_no1_1934',
+      'wellcome_b30139478_stoke_moh_1936',
+      'lg_1936_34329_abbey_pharmacy_abbey_hulton',
+      'tna_ed21_61039_hamilton_rd_school_1936',
     ],
   },
   {
@@ -3031,6 +3111,22 @@ export const TIMELINE: TimelineEvent[] = [
       'ukla_1951_trent_river_board_act',
       'london_gazette_40919_trent_river_board_bucknall_1956',
       'tna_hlg50_2697_trent_pollution_1954_64',
+    ],
+  },
+  {
+    id: '1937-1938-abbey-hulton-postman-and-7583-corporation-houses',
+    year: '1937–1938',
+    era: 'Interwar & WWII',
+    title: 'Abbey Hulton GPO Postman (1937) & 7,583 Corporation Houses (1938)',
+    detail:
+      'In September 1937, James Rowley was appointed Postman for Abbey Hulton as 4,013 clearance houses reached full representation. By 1938, the Medical Officer of Health recorded a cumulative 1925–1938 total of 7,583 Stoke-on-Trent Corporation houses built across the city’s interwar estates.',
+    landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
+    sourceIds: [
+      'lg_1937_34434_james_rowley_postman_abbey_hulton',
+      'wellcome_b3013948x_stoke_moh_1937',
+      'wellcome_b30139491_stoke_moh_1938',
+      'hansard_1938_02_15_ellis_smith_hanley_overcrowding',
+      'ukpga_1936_housing_act_consolidation',
     ],
   },
   {
@@ -3637,6 +3733,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1956-broad-street-museum-and-1968-bethesda-central-library',
+    year: '1956–1968',
+    era: 'Post-War',
+    title: 'Broad Street City Museum (1956) & Bethesda Street Central Library (1968)',
+    detail:
+      'In 1956, Minister Sir David Eccles named North Staffordshire Technical College for specialist courses and Stoke-on-Trent opened its new Broad Street City Museum and Art Gallery. Following the Public Libraries and Museums Act 1964, a purpose-built City Central Library opened on Bethesda Street in 1968.',
+    landmarkId: 'hanley-pall-mall-library-museum',
+    sourceIds: [
+      'hansard_1956_06_21_eccles_nstc_technical',
+      'tna_ed167_458_stoke_college_of_art_1956_1965',
+      'ukpga_1964_75_public_libraries_museums_act',
+      'lg_1973_45876_hanley_central_library_broad_st',
+      'lg_1974_46243_hanley_central_library_structure_plan',
+    ],
+  },
+  {
     id: '1956-bucknall-park-bentley-survey',
     year: '1956–2011',
     era: 'Post-War',
@@ -3852,6 +3964,21 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_48195_pastoral_measure_1980',
       'london_gazette_57934_chapel_2006',
       'london_gazette_60664_milton_baptist_2013',
+    ],
+  },
+  {
+    id: '1988-1997-stoke-central-library-place-of-deposit',
+    year: '1988–1997',
+    era: 'Modern',
+    title: 'Stoke-on-Trent Central Library Place of Deposit (1988 & 1997)',
+    detail:
+      'Stoke-on-Trent Central Library on Bethesda Street was appointed a Place of Deposit for public records under s. 4(1) of the Public Records Act 1958 in 1988 and renewed in 1997, while SI 1992/2097 incorporated Stoke-on-Trent College and a 2023 Commons debate highlighted the £5m Cultural Development Fund bid for The Potteries Museum.',
+    landmarkId: 'hanley-pall-mall-library-museum',
+    sourceIds: [
+      'tna_pro85_92_stoke_central_library_pod_1988',
+      'tna_pro85_2045_stoke_central_library_pod_1997',
+      'uksi_1992_2097_stoke_college_fe_corporation',
+      'hansard_2023_01_18_gullis_potteries_museum_cdf',
     ],
   },
   {

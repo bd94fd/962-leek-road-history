@@ -132,6 +132,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0209,
     lon: -2.1695,
   },
+  'eaves-lane-greasley-road-abbey-hulton': {
+    shortTitle: 'Eaves Lane & Greasley Road',
+    lat: 53.0307,
+    lon: -2.1292,
+  },
   'etruria-staircase-lock-caldon-junction': {
     shortTitle: 'Etruria Staircase Lock & Junction',
     lat: 53.0191,
@@ -171,6 +176,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley Municipal Cemetery (1860)',
     lat: 53.0143,
     lon: -2.1875,
+  },
+  'hanley-pall-mall-library-museum': {
+    shortTitle: 'Hanley Library, Museum & Art School',
+    lat: 53.0235,
+    lon: -2.1726,
   },
   'hanley-park-registered-garden': {
     shortTitle: 'Hanley Park (Grade II* Registered Garden)',

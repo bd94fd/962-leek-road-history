@@ -2699,6 +2699,23 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2022_st_bartholomew_norton_7375703.jpg',
     ],
   },
+  {
+    id: 'hanley-pall-mall-library-museum',
+    shortTitle: 'Hanley Library, Museum & Art School',
+    lat: 53.0235,
+    lon: -2.1726,
+    imageFile: 'pasttrack_1963_pall_mall_and_the_old_central_libr_38212.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1963_the_old_library_and_museum_buildin_38335.jpg',
+      'potteries_1947_old_1947_the_main_city_museum_and_pot006.jpg',
+      'potteries_1956_new_the_new_city_museum_and_a_pot009.jpg',
+      'pasttrack_1957_city_museum_art_gallery_bethesda_str_6651.jpg',
+      'pasttrack_1966_the_potteries_museum_from_crown_stre_38336.jpg',
+      'pasttrack_1968_city_central_library_and_art_galle_38325.jpg',
+      'pasttrack_1968_building_the_city_central_library_38326.jpg',
+      'commons_2023_paintings_in_the_potteries_museum_7429968.jpg',
+    ],
+  },
 ];
 
 export const LANDMARK_INDEX_BY_ID: ReadonlyMap<string, LandmarkIndexEntry> = new Map(

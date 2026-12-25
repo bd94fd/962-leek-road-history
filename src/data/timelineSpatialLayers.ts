@@ -1376,6 +1376,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 48,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'hanley-pall-mall-library-museum',
+        label: 'Hanley Library & Museum',
+        xPercent: 16,
+        yPercent: 52,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png': [
@@ -2501,6 +2508,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 78,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
+        label: 'Abbey Hulton Estates',
+        xPercent: 78,
+        yPercent: 34,
+        labelPlacement: 'left',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -2950,6 +2964,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 48,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'hanley-pall-mall-library-museum',
+        label: 'Hanley Library & Museum',
+        xPercent: 16,
+        yPercent: 52,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -3207,6 +3228,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 76,
         yPercent: 22,
         labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'hanley-pall-mall-library-museum',
+        label: 'Hanley Library & Museum',
+        xPercent: 16,
+        yPercent: 52,
+        labelPlacement: 'right',
       },
     ],
     pinsByMapFile: {
