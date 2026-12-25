@@ -29,7 +29,7 @@ export const MAX_INITIAL_JS_GZIP_BYTES = 115_000;
 export const MAX_INSTALL_PRECACHE_GZIP_BYTES = 160 * 1024;
 export const MAX_PRERENDER_HTML_RAW_BYTES = 35_000;
 export const MAX_PRERENDER_HTML_GZIP_BYTES = 7_000;
-export const MAX_DIST_FILE_COUNT = 15_000;
+export const MAX_DIST_FILE_COUNT = 16_000;
 export const MAX_SUB_1KB_JS_CHUNKS = 15;
 const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
   'Filter stories by distance',
