@@ -1764,27 +1764,24 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Summarises the 17.5-mile Caldon Canal route from Etruria through Hanley, Ivy House, Birches Head, Milton, and Foxley toward Froghall."
+        "Overview of the Caldon Canal noting completion cost £23,560, the 1801 Leek branch, 1960s dereliction/closure threat (1960), 1968 remainder waterway classification, and 1974 restoration (£100,000).",
+        "Caveat: live page conflates the 1776 Caldon Canal Act (16 Geo. III c. 32) with canal completion; absent corridor place names, 17.5-mile figure, and 1777/1779 dates removed."
       ],
       "dates": [
-        "1777",
-        "1779",
+        "1776",
+        "1801",
+        "1960",
+        "1968",
         "1974"
       ],
       "personalNames": [],
       "placeNames": [
         "Caldon Canal",
         "Etruria",
-        "Ivy House",
-        "Birches Head",
-        "Milton",
         "Froghall"
       ],
       "localityTags": [
-        "Caldon Canal",
-        "Birches Head",
-        "Milton",
-        "Foxley"
+        "Caldon Canal"
       ],
       "citedPrimaryReferences": [
         {
@@ -1792,7 +1789,7 @@
           "reference": "Caldon Canal route & restoration notes"
         }
       ],
-      "notes": "Quarantined canal society page."
+      "notes": "Quarantined canal society page: removed absent places (Hanley, Ivy House, Birches Head, Milton, Foxley), absent 17.5-mile figure, and absent 1777/1779 dates. Source conflates 1776 Act (16 Geo. III c. 32) with completion (£23,560) and cites 1801, 1960, 1968, and 1974 (£100,000)."
     },
     {
       "id": "lead_cuct_caldon_introduction",
@@ -1804,12 +1801,13 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Outlines the 1776 Act of Parliament, 1779 opening, postwar commercial decline, and 1974 restoration of the Caldon Canal."
+        "Outlines the Caldon Canal preservation campaign, including the 1963 Caldon Committee, 1968 remainder waterway classification, 1974 reopening, and 1983 upgrade to cruising waterway status."
       ],
       "dates": [
-        "1776",
-        "1779",
-        "1974"
+        "1963",
+        "1968",
+        "1974",
+        "1983"
       ],
       "personalNames": [],
       "placeNames": [
@@ -1823,11 +1821,12 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Parliamentary Archives / CUCT",
-          "reference": "Caldon Canal Act (1776)"
+          "repository": "Caldon & Uttoxeter Canals Trust",
+          "reference": "Caldon Canal introduction (1963 Caldon Committee, 1974 restoration, 1983 cruising status upgrade)",
+          "notes": "Removed absent 1779 date and 1776 Act wording not present on the live page."
         }
       ],
-      "notes": "Quarantined canal society overview."
+      "notes": "Quarantined canal society overview: removed absent 1779 date and Act of Parliament wording; records 1963 Caldon Committee and 1983 cruising status upgrade."
     },
     {
       "id": "lead_cuct_caldon_chronology",
@@ -1937,30 +1936,27 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Summarises the medieval Hulton Abbey remains, Sneyd estate agricultural landscape, and 1920s–1930s Abbey Hulton garden suburb development."
+        "Live Potteries Heritage Society page (April 2010 table) lists ONLY Abbey Farm House (Grade II Listed Building, NHLE 1195823, already verified in rec-nhle-abbey-farmhouse-1195823)."
       ],
       "dates": [
-        "1223",
-        "1920s",
-        "1930s"
+        "2010"
       ],
       "personalNames": [],
       "placeNames": [
         "Abbey Hulton",
-        "Hulton Abbey",
-        "Carmountside"
+        "Abbey Farm House"
       ],
       "localityTags": [
-        "Abbey Hulton",
-        "Carmountside"
+        "Abbey Hulton"
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Potteries Heritage Society",
-          "reference": "Abbey Hulton heritage profile"
+          "repository": "Potteries Heritage Society / Historic England",
+          "reference": "Abbey Farm House (Grade II, NHLE 1195823 — already archived in rec-nhle-abbey-farmhouse-1195823)",
+          "notes": "Live page contains only a single-row April 2010 table for Abbey Farm House; unsupported Hulton Abbey (1223), Sneyd estate, Carmountside, and 1920s–1930s claims removed."
         }
       ],
-      "notes": "Quarantined local heritage society page."
+      "notes": "Quarantined local heritage society page: live HTTP 200 inspection confirms the page lists ONLY Abbey Farm House (Grade II, NHLE 1195823, already in rec-nhle-abbey-farmhouse-1195823); unsupported Hulton Abbey (1223), Sneyd estate, Carmountside, and 1920s–1930s garden suburb claims removed."
     },
     {
       "id": "lead_phs_conservation_areas",
@@ -2016,21 +2012,25 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Covers Hugh Henshall canal engineering, Planet Lock, Bedford Street locks, and Arthur Wood 1974 reopening oral-history recording."
+        "Describes the 1st June Etruria Canals Festival walk covering James Brindley (1772 survey), Hugh Henshall, Jesse Shirley's Bone & Flint Mill, Thomas Mawson's 1890s Hanley Park, and Arthur Wood's 1960s/1974 oral-history recordings."
       ],
       "dates": [
-        "1777",
-        "1779",
+        "1772",
+        "1890s",
+        "1960s",
         "1974"
       ],
       "personalNames": [
+        "James Brindley",
         "Hugh Henshall",
+        "Jesse Shirley",
+        "Thomas Mawson",
         "Arthur Wood"
       ],
       "placeNames": [
         "Caldon Canal",
-        "Planet Lock",
-        "Bedford Street"
+        "Etruria",
+        "Hanley Park"
       ],
       "localityTags": [
         "Caldon Canal",
@@ -2039,10 +2039,10 @@
       "citedPrimaryReferences": [
         {
           "repository": "Potteries Heritage Society",
-          "reference": "Arthur Wood 1974 audio oral history"
+          "reference": "1st June Etruria Canals Festival walk & Arthur Wood 1960s/1974 oral-history recordings"
         }
       ],
-      "notes": "Quarantined society heritage article."
+      "notes": "Quarantined society heritage article: removed absent 1777 and 1779 dates; records 1st June Etruria Canals Festival walk, Brindley 1772, Henshall, Shirley's Bone & Flint Mill, Mawson 1890s Hanley Park, and Arthur Wood 1960s/1974 recordings."
     },
     {
       "id": "lead_phs_heritage_at_risk_2026",
@@ -2403,24 +2403,20 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Summarises the construction, locks, wharves, and industrial heritage of the Caldon Canal through Hanley, Ivy House, and Milton."
+        "Secondary overview of the Caldon (Cauldon) Canal and Froghall Wharf containing three documented factual errors (1817 Leek Arm date, 1845 railway replacement date, and false Froghall Wharf Scheduled Ancient Monument claim)."
       ],
       "dates": [
-        "1777",
         "1779",
-        "1974"
+        "1817",
+        "1845"
       ],
       "personalNames": [],
       "placeNames": [
         "Caldon Canal",
-        "Hanley",
-        "Ivy House",
-        "Milton"
+        "Froghall Wharf"
       ],
       "localityTags": [
-        "Caldon Canal",
-        "Milton",
-        "Birches Head"
+        "Caldon Canal"
       ],
       "citedPrimaryReferences": [
         {
@@ -2428,7 +2424,7 @@
           "reference": "Caldon Canal waterways dossier"
         }
       ],
-      "notes": "Quarantined waterways heritage summary."
+      "notes": "Quarantined waterways heritage summary: removed absent places (Hanley, Ivy House, Milton) and absent 1777/1974 dates. Logged 3 live-page factual errors: (1) misdates Leek Arm to 1817 (authorised 1797 Act, opened 1801); (2) misdates Uttoxeter Canal railway replacement to 1845 (1846 Act, opened 1849); (3) falsely claims Froghall Wharf is a Scheduled Ancient Monument (planning.data.gov.uk confirms 0 Scheduled Monuments at Froghall Wharf — Grade II Listed Buildings instead)."
     },
     {
       "id": "lead_crt_caldon_canal",
@@ -2476,10 +2472,10 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Documents Etruria staircase locks, Planet Lock, Ivy House lift bridge, and 2003 Froghall subsidence remediation works."
+        "Documents Locks 1–3, Lift Bridges 11, 21 (canal bridge reference only, excluded from residential scope), and 23, the 1974 restoration, and 2003 Froghall repairs.",
+        "Caveat: live page contains an arithmetic conversion error stating \"20 miles (27 km)\" instead of 32.2 km."
       ],
       "dates": [
-        "1779",
         "1974",
         "2003"
       ],
@@ -2502,7 +2498,7 @@
           "reference": "Caldon Canal waterway guide"
         }
       ],
-      "notes": "Quarantined waterways guide."
+      "notes": "Quarantined waterways guide: removed absent 1779 date; logged live-page arithmetic error (\"20 miles (27 km)\" instead of 32.2 km), Locks 1–3, Lift Bridges 11/21/23 (Lift Bridge 21 treated strictly as a canal bridge reference, never a residential claim), 1974 restoration, and 2003 Froghall repairs."
     },
     {
       "id": "lead_graces_guide_bullers",
@@ -2624,22 +2620,16 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Records key engineering dates and limestone/flint freight traffic on the Caldon Canal branch of the Trent and Mersey Canal."
+        "Single-sentence stub noting the Caldon Canal as a branch of the Trent and Mersey Canal without dates or freight claims."
       ],
-      "dates": [
-        "1776",
-        "1779",
-        "1846"
-      ],
+      "dates": [],
       "personalNames": [],
       "placeNames": [
         "Caldon Canal",
-        "Etruria",
-        "Froghall"
+        "Trent and Mersey Canal"
       ],
       "localityTags": [
-        "Caldon Canal",
-        "Milton"
+        "Caldon Canal"
       ],
       "citedPrimaryReferences": [
         {
@@ -2647,7 +2637,7 @@
           "reference": "Caldon Canal engineering summary"
         }
       ],
-      "notes": "Quarantined industrial heritage entry."
+      "notes": "Quarantined industrial heritage entry: live inspection confirms this is a single-sentence stub; removed unsupported 1776, 1779, and 1846 dates and unsupported limestone/flint freight claims."
     },
     {
       "id": "lead_blb_abbey_farmhouse_1195823",
@@ -3328,31 +3318,43 @@
     {
       "id": "lead_fred_hughes_ash_jack_hayes_milton",
       "sourceCategory": "regional_article",
-      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 7: Hulton Abbey Waste Land & Jack Hayes Lane, Milton",
+      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 7: Ash Bank, Ash Estate, Wetley Moor & Jack Hayes Lane",
       "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/7_ash.htm",
       "retrievedDate": "2026-12-18",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Examines medieval Hulton Abbey waste land boundaries and Jack Hayes Lane near Milton and Foxley."
+        "Traces Ash Bank, the Ash Estate, Wetley Moor (described as grazing waste under Hulton Abbey, with no charter or 1223 date on the page), and Jack Hayes Lane (including a local salt-road quote).",
+        "Claims Job Meigh II purchased the Ash Estate and Mettle Estate (over 200 acres) in 1836 on the death of Mary Ash, added an 1840s gothic stone exterior, and rebuilt Ash Cottage in 1851; also names Coal Pit Field, Slack Pit Field, Hanley Hayes Colliery, and Causley Brook.",
+        "Secondary date conflict: cites 1836 for Job Meigh II's Ash Estate purchase versus 1837 in lead_potteries_ash_hall_walk (neither yet corroborated by primary deeds; SCA SD1256/EMT11/836 does NOT prove the purchase)."
       ],
       "dates": [
-        "1223",
-        "1800s"
+        "1836",
+        "1840s",
+        "1851"
       ],
       "personalNames": [
-        "Fred Hughes"
+        "Fred Hughes",
+        "Job Meigh II",
+        "Mary Ash"
       ],
       "placeNames": [
+        "Ash Bank",
+        "Ash Estate",
+        "Mettle Estate",
+        "Wetley Moor",
         "Hulton Abbey",
-        "Milton",
-        "Foxley"
+        "Jack Hayes Lane",
+        "Ash Cottage",
+        "Coal Pit Field",
+        "Slack Pit Field",
+        "Hanley Hayes Colliery",
+        "Causley Brook"
       ],
       "localityTags": [
-        "Abbey Hulton",
-        "Milton",
-        "Foxley"
+        "Bucknall",
+        "Abbey Hulton"
       ],
       "citedPrimaryReferences": [
         {
@@ -3361,7 +3363,7 @@
           "notes": "Staffordshire manorial and boundary records."
         }
       ],
-      "notes": "Wave 63 added Staffordshire primary corridor context; local oral/folklore claims regarding Ash / Jack Hayes remain unconfirmed and quarantined."
+      "notes": "Notion Sync #77 quarantined lead (7_ash.htm): removed absent Milton, Foxley, and 1223 references from sourceTitle, claims, dates, placeNames, localityTags, and notes. Records verified page text covering Ash Bank, Ash Estate, Wetley Moor (grazing waste under Hulton Abbey, no charter/1223 date), Jack Hayes Lane (salt road quote), Job Meigh II 1836 purchase of Ash Estate & Mettle Estate (over 200 acres) on death of Mary Ash, 1840s gothic stone exterior, 1851 Ash Cottage rebuild, Coal Pit Field, Slack Pit Field, Hanley Hayes Colliery, and Causley Brook. Flags the 1836-vs-1837 secondary purchase-date conflict against lead_potteries_ash_hall_walk."
     },
     {
       "id": "lead_fred_hughes_city_limits_bagnall_bucknall",
@@ -4887,8 +4889,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Records that English Heritage and Heritage Lottery Fund conservation grant schemes directly supported restoration and public-realm improvements along the Caldon Canal and at Hanley Park.",
-        "Contrasts industrial-waterway conservation areas (Trent & Mersey Canal, Caldon Canal) with residential conservation areas in Stoke-on-Trent."
+        "Unsourced civic-society advocacy note discussing general heritage-led regeneration benefits in Stoke-on-Trent; provides NO specific English Heritage or Heritage Lottery Fund funder-to-site grant attribution for the Caldon Canal or Hanley Park."
       ],
       "dates": [],
       "personalNames": [],
@@ -4904,12 +4905,12 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Historic England / National Lottery Heritage Fund",
-          "reference": "English Heritage / Heritage Lottery Fund conservation area grant records for Caldon Canal and Hanley Park (unverified lead)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "repository": "Potteries Heritage Society",
+          "reference": "Unsourced civic-society advocacy note (no funder-to-site grant attribution for Caldon Canal or Hanley Park)",
+          "notes": "Live inspection confirms no specific English Heritage or HLF grant records are cited for Caldon Canal or Hanley Park."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://www.potteries.org.uk/rss.xml); quarantined pending primary archive verification."
+      "notes": "Wave 5 quarantined lead: live inspection confirms this is an unsourced civic-society advocacy note with no funder-to-site grant attribution for Caldon Canal or Hanley Park."
     },
     {
       "id": "lead_potteries_northwood_park",
@@ -5770,8 +5771,8 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Highlights Hanley Park, opened in 1897 and designed by landscape architect Thomas H. Mawson, noting that the Caldon Canal divides the park into two halves linked by four bridges.",
-        "Profiles Stoke-on-Trent ceramic and industrial heritage across eight listed sites including Middleport Pottery (NHLE 1297939) and the Wedgwood Institute, citing Historic England Archive photographs."
+        "Highlights in-corridor Hanley Park (opened 1897, designed by Thomas H. Mawson, divided by the Caldon Canal; Historic England Archive PC10430, NHLE 1001328 — already archived in rec-hanley-park-and-joiners-square-gateway).",
+        "Separately profiles out-of-corridor Burslem site Middleport Pottery (Historic England Archive DES01/04/0136, Grade II* NHLE 1297939) and other wider Stoke-on-Trent sites."
       ],
       "dates": [
         "1897",
@@ -5795,12 +5796,12 @@
       "citedPrimaryReferences": [
         {
           "repository": "Historic England Archive / National Heritage List for England",
-          "reference": "DES01/04/0136; NHLE List Entry 1297939",
-          "notes": "Official Historic England blog citing Historic England Archive photography and NHLE entries (accessible where historicengland.org.uk returns HTTP 403 WAF)."
+          "reference": "In-corridor: Hanley Park (PC10430, NHLE 1001328, already archived in rec-hanley-park-and-joiners-square-gateway); Out-of-corridor Burslem: Middleport Pottery (DES01/04/0136, NHLE 1297939)",
+          "notes": "Separated in-corridor Hanley Park references from out-of-corridor Middleport Pottery (Burslem) references."
         }
       ],
       "promotedRecordId": null,
-      "notes": "Official Historic England blog post covering Hanley Park (1897) and the Caldon Canal."
+      "notes": "Quarantined official Historic England blog post: separates in-corridor Hanley Park (PC10430, NHLE 1001328, already archived in rec-hanley-park-and-joiners-square-gateway) from out-of-corridor Middleport Pottery (DES01/04/0136, NHLE 1297939, Burslem)."
     },
     {
       "id": "lead_tp_lost_roads_18_hulton_sneyd_green",
@@ -6028,6 +6029,7 @@
         "1536",
         "1736",
         "1766",
+        "1770",
         "1832",
         "1903",
         "1926",
@@ -6060,7 +6062,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Quarantined with factual-error caveats: 1536 Dissolution date is an error corrected to 1538 by VCH Hulton (pp. 247–252); Rushton Grange monastic trackway is only a hedged scholarly hypothesis; verified VCH facts promoted to w63_sneyd_green_parish_school_primary while unverified local lore stays quarantined."
+      "notes": "Quarantined with factual-error and scope-limit guardrails (Notion Sync #78): 1536 Dissolution date is an error corrected to 1538 by VCH Hulton (pp. 247–252); Rushton Grange monastic trackway is only a hedged scholarly hypothesis; verified VCH facts promoted to w63_sneyd_green_parish_school_primary while unverified local lore stays quarantined. Scope-limit guardrail: 017.htm has 0 occurrences of Leek Road, Trent Terrace, Abbey Road, Ivy House, or toll — only the Leek New Road (A53) homonym appears in a quote, and its 1770/1832 turnpike sentence refers to Hanley Road, not A52 Leek Road or the 1771 Hanley & Bucknall trust."
     },
     {
       "id": "lead_tp_city_limits_007_bentilee_bucknall",
@@ -8480,10 +8482,15 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Lists demolished candidate tollhouse ST 43 at Bucknall (OS grid SJ 9057 4707) in the Tollhouses of Staffordshire secondary dataset."
+        "Lists demolished candidate tollhouse ST 43 at Bucknall (OS grid SJ 9057 4707) in the Tollhouses of Staffordshire secondary dataset, citing OS 1st Series and Trade Direct. only.",
+        "Quarantined Hanley & Bucknall Turnpike Trust summary (turnpikes.org.uk): 6 main gates — Adderley Green (ST 4), Bucknall (ST 43), Canal Bridge (ST 53), Ivy House (ST 176), Mossfield (ST 221), and Withystakes (ST 345, sole extant gate, Tollbar Cottage ST9 0HL) — plus 3 side gates/bars; length 10–12 miles; toll income £291 (1820) to £1,343 (1850); debt £5,398 (1834) to £7,307 (1838)."
       ],
       "dates": [
-        "1813–1878"
+        "1820",
+        "1834",
+        "1838",
+        "1850",
+        "1771–1878"
       ],
       "personalNames": [],
       "placeNames": [
@@ -8495,12 +8502,12 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Tollhouses of Staffordshire (wpexeter.com)",
-          "reference": "ST 43 (Bucknall, SJ 9057 4707)",
-          "notes": "Secondary turnpike-trust dataset candidate; verify against OS 25-inch maps and SRO Q/RUt turnpike accounts before promotion."
+          "repository": "Tollhouses of Staffordshire (wpexeter.com) / turnpikes.org.uk",
+          "reference": "ST 43 (Bucknall, SJ 9057 4707 — Evidence: OS 1st Series & Trade Direct. only); Hanley & Bucknall Trust 6-main-gate summary",
+          "notes": "Secondary turnpike-trust dataset candidate citing OS 1st Series and Trade Direct. only. Guardrail: do not conflate ST 176 Ivy House gate's Wheatley Cottage location with Joseph Hawley's 1851 Hanley address."
         }
       ],
-      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 43, Bucknall SJ 9057 4707); unverified secondary dataset entry."
+      "notes": "Notion Sync #58 & #78 quarantined tollhouse candidate (ST 43, Bucknall SJ 9057 4707): live wpexeter inspection confirms OS 1st Series and Trade Direct. evidence only. Incorporates quarantined turnpikes.org.uk 6-main-gate trust summary (ST 4 Adderley Green, ST 43 Bucknall, ST 53 Canal Bridge, ST 176 Ivy House, ST 221 Mossfield, ST 345 Withystakes [sole extant gate, Tollbar Cottage ST9 0HL]; 3 side gates/bars; 10–12 mi; toll income £291 in 1820 to £1,343 in 1850; debt £5,398 in 1834 to £7,307 in 1838). Wheatley Cottage non-conflation guardrail: do not conflate ST 176's Wheatley Cottage gate location with Joseph Hawley's 1851 Hanley address."
     },
     {
       "id": "lead_sync58_tollhouse_st53_canal_bridge",
@@ -8512,7 +8519,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Lists demolished candidate tollhouse ST 53 at Canal Bridge (OS grid SJ 894 474) in the Tollhouses of Staffordshire secondary dataset."
+        "Lists demolished candidate tollhouse ST 53 at Canal Bridge (OS grid SJ 894 474) in the Tollhouses of Staffordshire secondary dataset, carrying the Short Notes caveat \"maybe a canal tollhouse\" and a blank Evidence-location column."
       ],
       "dates": [
         "1813–1878"
@@ -8530,11 +8537,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Tollhouses of Staffordshire (wpexeter.com)",
-          "reference": "ST 53 (Canal bridge, SJ 894 474)",
-          "notes": "Secondary turnpike-trust dataset candidate; verify against OS 25-inch maps and SRO turnpike accounts before promotion."
+          "reference": "ST 53 (Canal bridge, SJ 894 474 — Short Notes: \"maybe a canal tollhouse\"; Evidence-location blank)",
+          "notes": "Secondary turnpike-trust dataset candidate with omitted \"maybe a canal tollhouse\" caveat and blank Evidence-location; verify against OS 25-inch maps and SRO turnpike accounts before promotion."
         }
       ],
-      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 53, Canal bridge SJ 894 474); unverified secondary dataset entry."
+      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 53, Canal bridge SJ 894 474): live wpexeter inspection confirms omitted Short Notes caveat \"maybe a canal tollhouse\" and blank Evidence-location column. Planning Data API confirms 0 listed tollhouses in corridor; TNA Discovery returned HTTP 503."
     },
     {
       "id": "lead_sync58_tollhouse_st176_ivy_house",
@@ -8573,17 +8580,17 @@
     {
       "id": "lead_sync58_tollhouse_st1_abbey_hulton",
       "sourceCategory": "heritage_site",
-      "sourceTitle": "Tollhouses of Staffordshire (wpexeter.com) — Candidate ST 1: Abbey Hulton Tollhouse (distinct trust, SJ 905 487)",
+      "sourceTitle": "Tollhouses of Staffordshire (wpexeter.com) — Candidate ST 1: Abbey Hulton Tollhouse (Newcastle-under-Lyme to Leek trust, SJ 905 487)",
       "sourceUrl": "https://turnpikes.wpexeter.com/spreadsheet/tollhouses-of-staffordshire/",
       "retrievedDate": "2026-12-23",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Lists demolished candidate tollhouse ST 1 at Abbey Hulton (OS grid SJ 905 487) belonging to a distinct turnpike trust in the Tollhouses of Staffordshire secondary dataset."
+        "Lists demolished candidate tollhouse ST 1 at Abbey Hulton (OS grid SJ 905 487), assigned in the wpexeter spreadsheet to the Newcastle-under-Lyme to Leek turnpike trust on a post-1845 road (not the Hanley & Bucknall trust), with all four Evidence columns blank."
       ],
       "dates": [
-        "1813–1878"
+        "post-1845"
       ],
       "personalNames": [],
       "placeNames": [
@@ -8596,11 +8603,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Tollhouses of Staffordshire (wpexeter.com)",
-          "reference": "ST 1 (Abbey Hulton, SJ 905 487 — distinct turnpike trust)",
-          "notes": "Distinct turnpike trust from Hanley & Bucknall (53 Geo. III c. cxxxv); verify against primary trust records before promotion."
+          "reference": "ST 1 (Abbey Hulton, SJ 905 487 — Newcastle-under-Lyme to Leek trust, post-1845 road)",
+          "notes": "All 4 Evidence columns are blank on turnpikes.wpexeter.com; does not belong to the Hanley & Bucknall trust (1771/1813–1878). Verify against primary trust records before promotion."
         }
       ],
-      "notes": "Notion Sync #58 quarantined tollhouse candidate (distinct-trust ST 1, Abbey Hulton SJ 905 487); unverified secondary dataset entry."
+      "notes": "Notion Sync #58 quarantined tollhouse candidate (ST 1, Abbey Hulton SJ 905 487): live wpexeter inspection confirms Newcastle-under-Lyme to Leek trust, post-1845 road note, and all 4 Evidence columns blank (removed erroneous 1813–1878 Hanley & Bucknall dates). Planning Data API confirms 0 listed tollhouses in corridor; TNA Discovery returned HTTP 503."
     },
     {
       "id": "lead_sync58_staffs_her_mst22343",

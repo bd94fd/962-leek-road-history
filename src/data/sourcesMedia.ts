@@ -21688,4 +21688,15 @@ export const MEDIA_SOURCES = {
     archiveRef: 'MACE Archive: newcastle-under-lyme-octocentenary-grand-tourney (work52375)',
     url: 'https://www.macearchive.org/films/newcastle-under-lyme-octocentenary-grand-tourney',
   },
+  pasttrack_13138: {
+    id: 'pasttrack_13138',
+    label:
+      'Staffordshire Past Track 13138 — Ash Hall, Werrington (entrance and porch view, c.1960–1970; County Archaeology Department)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13138 · Donor ref C/P/65/7/1/3/19/2 (43/13138)',
+    url: 'https://www.search.staffspasttrack.org.uk/details.aspx?ExhibitionID=13138&PageIndex=7&ResourceID=13138&SearchType=2&ThemeID=235',
+    accessNote:
+      'County Archaeology Department photograph (c.1960–1970) showing the entrance and porch of Ash Hall, Werrington; its archive caption cites an 1837 build date, kept distinct from Historic England NHLE 1204508 ("Circa 1841").',
+  },
 } as const satisfies Record<string, SourceRecord>;

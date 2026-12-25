@@ -2870,6 +2870,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-home-front-civil-defence': [
     {
+      file: 'pasttrack_ash_hall_entrance_porch_13138.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Entrance and stone porch of Ash Hall, Werrington, photographed by the County Archaeology Department around 1960–1970 (Past Track 13138).',
+      whyItMatters:
+        'Companion view to Past Track 13137 showing the mansion doorway that welcomed evacuated Cassel Hospital patients from Kent in November 1940.',
+    },
+    {
       file: 'wellcome_1941_cassel_hospital_ash_hall.jpg',
       paragraphIndex: 2,
       whatItShows:

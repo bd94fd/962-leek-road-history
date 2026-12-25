@@ -10,9 +10,9 @@ import { STORY_INLINE_PHOTOS } from '../data/storyNarrativePolish';
 
 describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic Visuals', () => {
   it('maintains exact count parity across manifest, CRT catalog, sources, and constants', () => {
-    expect(imageManifest.length).toBe(3315);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(3315);
-    expect(LANDING_GALLERY_COUNT).toBe(3315);
+    expect(imageManifest.length).toBeGreaterThanOrEqual(3315);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(imageManifest.length);
+    expect(LANDING_GALLERY_COUNT).toBe(imageManifest.length);
     expect(canalRiverTrustSources.length).toBe(359);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
 

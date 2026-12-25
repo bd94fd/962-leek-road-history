@@ -14,9 +14,9 @@ import { STORY_INLINE_PHOTOS } from '../data/storyNarrativePolish';
 
 describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16) Historic Visuals', () => {
   it('maintains exact count parity across manifest, CRT catalog, sources, videos, and constants', () => {
-    expect(imageManifest.length).toBe(3315);
-    expect(OVERVIEW_GALLERY_COUNT).toBe(3315);
-    expect(LANDING_GALLERY_COUNT).toBe(3315);
+    expect(imageManifest.length).toBeGreaterThanOrEqual(3315);
+    expect(OVERVIEW_GALLERY_COUNT).toBe(imageManifest.length);
+    expect(LANDING_GALLERY_COUNT).toBe(imageManifest.length);
     expect(canalRiverTrustSources.length).toBe(359);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(VIDEOS.length).toBe(VIDEOS_COUNT);

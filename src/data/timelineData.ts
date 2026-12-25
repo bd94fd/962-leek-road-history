@@ -2589,7 +2589,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Stoke-on-Trent Corporation Omnibus Route No. 3 via Leek Road Junction',
     detail:
-      'On 25 November 1919, Stoke-on-Trent Corporation published statutory notice in The London Gazette (Issue 31656, p. 14444) authorizing Omnibus Route No. 3 from Crown Bank, Hanley via Bucknall Road, Leek Road Junction, and Abbey Hulton to Milton—linking Trent Terrace’s corridor directly to municipal bus transit alongside earlier 1839–1895 railway, highway, canal, and Botteslow tramway notices (Gazette 19792, 22787, 22790, 26684) and interwar parish expansion (1921 St. Jude Hanley boundary 32360; 1937 Abbey Hulton Estate curacy 34448).',
+      'On 25 November 1919, Stoke-on-Trent Corporation published statutory notice in The London Gazette (Issue 31656, p. 14444) authorizing Omnibus Route No. 3 from Crown Bank, Hanley via Bucknall Road, Leek Road Junction, and Abbey Hulton to Milton—linking Trent Terrace’s corridor directly to municipal bus transit alongside earlier 1839–1895 Blyth Marsh turnpike branch, highway, canal/railway, and Botteslow tramway notices (Gazette 19792, 22787, 22790, 26684) and interwar parish expansion (1921 St. Jude Hanley boundary 32360; 1937 Abbey Hulton Estate curacy 34448).',
     landmarkId: 'a5009-a52-bucknall-junction',
     sourceIds: [
       'gazette_1919_31656_p14444_omnibus_route_3',
