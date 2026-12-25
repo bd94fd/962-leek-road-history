@@ -9,9 +9,14 @@ import {
   getStoryMapSpotlightContext,
   STORY_SAME_PLACE_COMPARISONS,
 } from '../data/storyNarrativePolish';
-import { filterPublicLandmarks, filterPublicStories } from '../utils/publicVisibility';
+import {
+  filterPublicLandmarks,
+  filterPublicStories,
+  filterPublicStoryIds,
+  isPrivateStoryId,
+} from '../utils/publicVisibility';
 
-const PRIVATE_LEAK_RE = /\b(?:Trent Terrace|962 Leek Road)\b/i;
+const PRIVATE_LEAK_RE = /\b(?:Trent Terrace|962 Leek Road|No\.\s*962|ST1\s*6AT)\b/i;
 const WALK_PROMPT_RE = /\b(?:walk|walking|stroll|strolling)\b/i;
 
 const SPOTLIGHT_YEAR_LABELS = [
@@ -179,6 +184,14 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
     const privateStory = LOCAL_STORIES.find((s) => s.id === '962-leek-road-trent-terrace');
     expect(privateStory).toBeDefined();
     expect(privateStory?.paragraphs.join(' ')).toContain('Trent Terrace');
+    expect(isPrivateStoryId('962-leek-road-trent-terrace')).toBe(true);
+    expect(isPrivateStoryId('steam-trains-down-the-road')).toBe(false);
+    expect(
+      filterPublicStoryIds(['steam-trains-down-the-road', '962-leek-road-trent-terrace'])
+    ).toEqual(['steam-trains-down-the-road']);
+    expect(
+      filterPublicStoryIds(['steam-trains-down-the-road', '962-leek-road-trent-terrace'], true)
+    ).toEqual(['steam-trains-down-the-road', '962-leek-road-trent-terrace']);
 
     const allLandmarks = MAP_LANDMARKS;
     const publicLandmarks = filterPublicLandmarks(allLandmarks);
@@ -198,11 +211,12 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
     const storiesDir = path.join(process.cwd(), 'public', 'data', 'stories');
     for (const fileName of fs.readdirSync(storiesDir).sort()) {
       if (!fileName.endsWith('.json') || fileName === '962-leek-road-trent-terrace.json') continue;
-      const content = fs.readFileSync(path.join(storiesDir, fileName), 'utf8');
+      const raw = fs.readFileSync(path.join(storiesDir, fileName), 'utf8');
+      const serialized = JSON.stringify(JSON.parse(raw));
       if (
-        PRIVATE_LEAK_RE.test(content) ||
-        /#private\/962/i.test(content) ||
-        /rightmove_.*962|facade_966_964_962/i.test(content)
+        PRIVATE_LEAK_RE.test(serialized) ||
+        /#private\/962/i.test(serialized) ||
+        /rightmove_.*962|facade_966_964_962/i.test(serialized)
       ) {
         violations.push(`public/data/stories/${fileName}`);
       }
@@ -303,6 +317,12 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
         alt: 'Gnosall',
         sourceUrl: 'https://example.org/gnosall',
       },
+      {
+        file: 'pasttrack_1975_bagnall_lock_bridge_alrewas_37194.jpg',
+        caption: 'Bagnall Lock Bridge, Alrewas (1975–1985)',
+        alt: 'Bagnall Lock Bridge at Alrewas in East Staffordshire',
+        sourceUrl: 'https://example.org/alrewas',
+      },
     ];
     const errors: string[] = [];
     validateImageManifestHomonyms({
@@ -310,7 +330,8 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
       homonymConfig,
       addError: (msg: string) => errors.push(msg),
     });
-    expect(errors.length).toBeGreaterThanOrEqual(3);
+    expect(errors.length).toBeGreaterThanOrEqual(4);
+    expect(errors.some((e) => /Alrewas|Bagnall\\s\+Lock/i.test(e))).toBe(true);
 
     const exceptionEntry = [
       {

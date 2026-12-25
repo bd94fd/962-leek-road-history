@@ -1,5 +1,6 @@
 import type { GalleryItem } from '../data/types';
 import type { TabId } from './hashState';
+import { filterPublicStories, filterPublicStoryIds, isPrivateStoryId } from './publicVisibility';
 import {
   getChecklistRecordId,
   getEpcOnlyRecordId,
@@ -33,17 +34,21 @@ export async function loadDeepLinkImage(imgFile: string): Promise<DeepLinkImageR
 
 export async function loadDeepLinkStoryFallback(
   storyId: string,
-  allStoryIds: readonly string[]
+  allStoryIds: readonly string[],
+  includePrivate = false
 ): Promise<{ storyId: string; storyIds: readonly string[] } | null> {
+  if (!includePrivate && isPrivateStoryId(storyId)) return null;
   const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
-  const found = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
+  const visibleStories = filterPublicStories(ENRICHED_LOCAL_STORIES, includePrivate);
+  const found = visibleStories.find((s) => s.id === storyId);
   if (!found) return null;
-  const trailIds = ENRICHED_LOCAL_STORIES.filter((s) => s.adventureId === found.adventureId).map(
-    (s) => s.id
-  );
+  const trailIds = visibleStories
+    .filter((s) => s.adventureId === found.adventureId)
+    .map((s) => s.id);
+  const visibleFallbackIds = filterPublicStoryIds(allStoryIds, includePrivate);
   return {
     storyId: found.id,
-    storyIds: trailIds.length > 0 ? trailIds : allStoryIds,
+    storyIds: trailIds.length > 0 ? trailIds : visibleFallbackIds,
   };
 }
 

@@ -198,4 +198,64 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     expect(parseHashState('#tab=map&mode=side-by-side').map?.comparisonMode).toBe('fade');
     expect(parseHashState('#tab=map&mode=spyglass').map?.comparisonMode).toBe('spyglass');
   });
+
+  it('routes all 9 formerly out-of-bounds nls-25inch stories to full-corridor free layers and rejects out-of-bounds explicit overrides', () => {
+    const byId = new Map(LOCAL_STORY_SUMMARIES.map((s) => [s.id, s]));
+    const expectedLayers: ReadonlyArray<readonly [string, string]> = [
+      ['potters-lead-poisoning-and-silicosis', 'nls-6inch'],
+      ['berry-hill-colliery-and-brickworks', 'nls-popular-1919'],
+      ['milton-fenton-manor-branch-railways', 'nls-6inch'],
+      ['street-rails-to-motor-buses-pet-pmt', 'nls-6inch'],
+      ['corridor-catholic-missions-and-parishes', 'nls-6inch'],
+      ['corridor-breweries-bakeries-and-markets', 'nls-6inch'],
+      ['corridor-hartshill-infirmary-and-workhouse', 'nls-6inch'],
+      ['corridor-brickworks-and-marl-holes', 'nls-6inch'],
+      ['corridor-cinemas-dance-halls', 'nls-land-use-1930s'],
+    ];
+
+    for (const [storyId, expectedLayerId] of expectedLayers) {
+      const summary = byId.get(storyId);
+      expect(summary, `missing summary ${storyId}`).toBeDefined();
+      expect(summary?.preferredHistoricLayerId).toBeUndefined();
+      if (summary) {
+        const selected = selectHistoricLayerForStory({
+          era: summary.era,
+          lat: summary.lat,
+          lon: summary.lon,
+          preferredHistoricLayerId: summary.preferredHistoricLayerId,
+          focalMapYear: summary.focalMapYear,
+        });
+        expect(selected.layerId).toBe(expectedLayerId);
+      }
+    }
+
+    // Explicit out-of-bounds nls-25inch override must fall back to automatic era selection
+    const fallback1900 = selectHistoricLayerForStory({
+      era: '1863–1972',
+      lat: 53.05083,
+      lon: -2.15139,
+      preferredHistoricLayerId: 'nls-25inch',
+      focalMapYear: 1898,
+    });
+    expect(fallback1900.layerId).toBe('nls-6inch');
+
+    const fallback1924 = selectHistoricLayerForStory({
+      era: '1748–1977',
+      lat: 53.0124,
+      lon: -2.1518,
+      preferredHistoricLayerId: 'nls-25inch',
+      focalMapYear: 1924,
+    });
+    expect(fallback1924.layerId).toBe('nls-popular-1919');
+
+    // In-bounds 962-leek-road-trent-terrace nls-natgrid-1250 stays intact
+    const inBounds962 = selectHistoricLayerForStory({
+      era: '1904–2026',
+      lat: 53.02656,
+      lon: -2.15276,
+      preferredHistoricLayerId: 'nls-natgrid-1250',
+      focalMapYear: 1955,
+    });
+    expect(inBounds962.layerId).toBe('nls-natgrid-1250');
+  });
 });

@@ -1091,6 +1091,23 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'potteries_1890_os_milton_overview.jpg',
       'potteries_1890_os_milton_caldon_trent.jpg',
       'potteries_1898_map_finney_gardens.png',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17370.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17366.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17382.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17372.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17378.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17377.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17373.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg',
+      'potteries_1877_the_etruria_works_on_the_1877_ordnance_s_image.jpg',
+      'potteries_1877_1877_ordnance_survey_map_of_etruria_hall_image.jpg',
+      'potteries_1878_1878_ordnance_survey_map_of_lord_street_image.jpg',
+      'potteries_1878_1878_ordnance_survey_map_of_etruria_vill_image.jpg',
+      'potteries_1899_1899_ordnance_survey_map_of_the_steel_wo_image.jpg',
+      'europeana_1895_bl_staffordshire_knots_map_plate.jpg',
     ],
     summary:
       'The 1840 Leek Road Turnpike, 1859–64 Biddulph Valley Railway, Hanley & Bucknall Colliery, Goodwin’s Foundry, and Finney Gardens transformed open tithe meadows into an industrial corridor.',
@@ -1110,6 +1127,23 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'flickr_29333544505_mawson_plan_hanley_park.jpg',
       'flickr_8149094138_map_of_hanley_park.jpg',
       'thepotteries_maps_1899_ash_p1.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17370.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17366.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17382.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17372.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17378.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17377.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17373.jpg',
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg',
+      'potteries_1877_the_etruria_works_on_the_1877_ordnance_s_image.jpg',
+      'potteries_1877_1877_ordnance_survey_map_of_etruria_hall_image.jpg',
+      'potteries_1878_1878_ordnance_survey_map_of_lord_street_image.jpg',
+      'potteries_1878_1878_ordnance_survey_map_of_etruria_vill_image.jpg',
+      'potteries_1899_1899_ordnance_survey_map_of_the_steel_wo_image.jpg',
+      'europeana_1895_bl_staffordshire_knots_map_plate.jpg',
     ],
     landmarks: [
       {
@@ -1593,6 +1627,108 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         notice:
           'Wider Potteries Ordnance Survey six-inch Sheet 012-SW covering Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem (unpinned archive sheet).',
       },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Bleak Hill & Sneyd Green',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering the Burslem and Bleak Hill margin northwest of the Bucknall–Hanley corridor.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Brownhills & Tunstall Edge',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering the Burslem and Brownhills area northwest of the corridor.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Burslem Town Centre',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering central Burslem northwest of the corridor.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17370.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Burslem South & Hot Lane',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering south Burslem and Hot Lane near the Cobridge border.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17366.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Burslem East',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering eastern Burslem approaching Sneyd Green and Northwood.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17382.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Bradeley & Smallthorne Edge',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering the northern Burslem and Bradeley margin.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17372.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Cobridge North',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering Cobridge immediately west of Northwood and Hanley.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17378.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Cobridge Road',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering Cobridge Road between Burslem and Hanley.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17377.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Cobridge & Elder Road',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering Cobridge and the northern approach to Hanley.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17373.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Cobridge South',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering south Cobridge bordering Etruria and Hanley.',
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1851 Burslem Area OS Map — Cobridge Works & Canal Side',
+        notice:
+          '1851 Ordnance Survey large-scale town plan sheet covering Cobridge potteries and colliery ground.',
+      },
+      'potteries_1877_the_etruria_works_on_the_1877_ordnance_s_image.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1877 OS Map — Wedgwood Etruria Works',
+        notice:
+          '1877 Ordnance Survey extract showing Josiah Wedgwood’s Etruria Works beside the Trent & Mersey and Caldon Canal junction.',
+      },
+      'potteries_1877_1877_ordnance_survey_map_of_etruria_hall_image.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1877 OS Map — Etruria Hall & Grounds',
+        notice:
+          '1877 Ordnance Survey extract covering Etruria Hall and surrounding valley grounds west of Hanley.',
+      },
+      'potteries_1878_1878_ordnance_survey_map_of_lord_street_image.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1878 OS Map — Lord Street, Etruria',
+        notice:
+          '1878 Ordnance Survey extract showing Lord Street and workers’ housing in Etruria west of the corridor.',
+      },
+      'potteries_1878_1878_ordnance_survey_map_of_etruria_vill_image.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1878 OS Map — Etruria Village & Canal Basin',
+        notice:
+          '1878 Ordnance Survey extract showing Etruria village, canal basin, and ironworks west of Hanley.',
+      },
+      'potteries_1899_1899_ordnance_survey_map_of_the_steel_wo_image.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1899 OS Map — Shelton Steel Works, Etruria',
+        notice:
+          '1899 Ordnance Survey extract showing Shelton Bar Iron & Steel Works in Etruria adjacent to the Caldon Canal.',
+      },
+      'europeana_1895_bl_staffordshire_knots_map_plate.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1895 British Library Staffordshire Map Plate',
+        notice:
+          '1895 regional map plate illustrating Staffordshire and the Potteries railway network.',
+      },
     },
     mapHandoff: {
       base: 'osm',
@@ -1666,6 +1802,74 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         historic: 'nls-25inch',
         opacity: 80,
       },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bl_17371.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17385.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17387.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17370.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_bu_17366.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_br_17382.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17372.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17378.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17377.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17373.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'pasttrack_1851_burslem_area_ordnance_survey_maps_co_17379.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'potteries_1877_the_etruria_works_on_the_1877_ordnance_s_image.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'potteries_1877_1877_ordnance_survey_map_of_etruria_hall_image.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'potteries_1878_1878_ordnance_survey_map_of_lord_street_image.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'potteries_1878_1878_ordnance_survey_map_of_etruria_vill_image.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'potteries_1899_1899_ordnance_survey_map_of_the_steel_wo_image.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
+      'europeana_1895_bl_staffordshire_knots_map_plate.jpg': {
+        historic: 'nls-6inch',
+        opacity: 80,
+      },
     },
   },
   'Edwardian & WWI': {
@@ -1691,6 +1895,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'ia_1913_john_bull_16_trent_terrace.png',
       'ia_1914_john_bull_41_trent_terrace.png',
       'commons_pet_tramway_route_diagram.jpg',
+      'crt_1905_d4099_3_caldon_place_bridge_girder_plan.png',
+      'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
     ],
     landmarks: [
       {
@@ -1892,6 +2098,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1933_epw042671_phoenix_chemical_works.jpg',
       'bfa_1937_epw053357_bucknall_new_road.jpg',
       'bfa_1937_epw053358_trent_sanitary_works.jpg',
+      'potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg',
     ],
     summary:
       'Council housing expanded across Abbey Hulton and Bucknall, resident G. J. Timmis served as Lord Mayor (1937–38), and a German bomb fell behind Heath House Lane on 23 August 1942.',
@@ -2085,6 +2292,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1938_epw058282_howard_pottery_caldon_canal_and_caul.jpg',
       'thepotteries_maps_1937_ash_p1.jpg',
       'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
+      'potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg',
     ],
     landmarks: [
       {
@@ -2383,6 +2591,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         },
       ],
     },
+    plateCoverageByFile: {
+      'potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: '1924 OS Map — Etruria Village & Canal Basin',
+        notice:
+          '1924 Ordnance Survey extract covering Etruria village, canal junction, and steelworks immediately west of Hanley.',
+      },
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-25k',
@@ -2412,6 +2628,10 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1933_epw042671_phoenix_chemical_works.jpg': { showAerialViews: true },
       'bfa_1937_epw053357_bucknall_new_road.jpg': { showAerialViews: true },
       'bfa_1937_epw053358_trent_sanitary_works.jpg': { showAerialViews: true },
+      'potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg': {
+        historic: 'nls-popular-1919',
+        opacity: 75,
+      },
     },
   },
   'Post-War': {
@@ -2426,6 +2646,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'sabre_1960_one_inch.png',
       'commons_1962_os_one_inch_sheet_110.jpg',
       'potteries_1950s_aerial_goodwin.png',
+      'crt_w3_033_d1322_between_hardings_wood_harecastle.jpg',
     ],
     summary:
       'Trent Terrace became 938–1018 Leek Road by Nov 1953, Bucknall Park opened in 1956, Bucknall & Northwood Station closed in 1962, and Bert Bentley photographed the terrace in October 1964.',
@@ -2511,6 +2732,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1951_eaw036098_trent_sanitary_works_joiners_square.jpg',
       'bfa_1951_eaw036101_imperial_pottery_joiners_square_hanl.jpg',
       'crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg',
+      'crt_w3_033_d1322_between_hardings_wood_harecastle.jpg',
     ],
     landmarks: [
       {
@@ -2759,6 +2981,14 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         },
       ],
     },
+    plateCoverageByFile: {
+      'crt_w3_033_d1322_between_hardings_wood_harecastle.jpg': {
+        scope: 'adjacent-regional',
+        regionLabel: 'CRT Plan D1322 — Hardings Wood to Harecastle Canal Reach',
+        notice:
+          'Canal & River Trust engineering plan covering the Trent & Mersey Canal reach north of the Potteries corridor between Hardings Wood and Harecastle.',
+      },
+    },
     mapHandoff: {
       base: 'osm',
       historic: 'nls-25k',
@@ -2791,6 +3021,10 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         base: 'esri-aerial',
         opacity: 35,
         showAerialViews: true,
+      },
+      'crt_w3_033_d1322_between_hardings_wood_harecastle.jpg': {
+        historic: 'nls-natgrid-10k',
+        opacity: 80,
       },
     },
   },

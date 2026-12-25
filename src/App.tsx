@@ -58,6 +58,7 @@ import { prefersReducedMotion } from './utils/motion';
 import { useOfflineTrailStatus } from './utils/offlineTrailStatus';
 import { useOnlineStatus } from './utils/onlineStatus';
 import { DISCLOSURE_REVEAL_CLASS } from './utils/overlayPrimitives';
+import { filterPublicStories, isPrivateStoryId } from './utils/publicVisibility';
 import { getSourceRecordId, getTimelineRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
 
@@ -116,7 +117,10 @@ const TAB_TITLES: Record<TabId, string> = {
   sources: `${PRIMARY_NAV_LABELS.house} — Archival Sources (${SOURCES_COUNT})`,
 };
 
-async function resolveStoryIdsForHashAsync(storyId: string | null | undefined): Promise<{
+async function resolveStoryIdsForHashAsync(
+  storyId: string | null | undefined,
+  includePrivate = false
+): Promise<{
   storyId: string;
   storyIds: readonly string[];
   allStoryIds: readonly string[];
@@ -124,10 +128,18 @@ async function resolveStoryIdsForHashAsync(storyId: string | null | undefined): 
   if (!storyId) return null;
   const { getStorySummariesForAdventure, getStorySummaryById, LOCAL_STORY_SUMMARIES } =
     await import('./data/localStoriesIndex');
-  const allStoryIds = LOCAL_STORY_SUMMARIES.map((story) => story.id);
+  const allStoryIds = filterPublicStories(LOCAL_STORY_SUMMARIES, includePrivate).map(
+    (story) => story.id
+  );
+  if (!includePrivate && isPrivateStoryId(storyId)) {
+    return { storyId: '', storyIds: [], allStoryIds };
+  }
   const summary = getStorySummaryById(storyId);
   if (!summary) return { storyId: '', storyIds: [], allStoryIds };
-  const trailStories = getStorySummariesForAdventure(summary.adventureId).map((s) => s.id);
+  const trailStories = filterPublicStories(
+    getStorySummariesForAdventure(summary.adventureId),
+    includePrivate
+  ).map((s) => s.id);
   return {
     storyId: summary.id,
     storyIds: trailStories.length > 0 ? trailStories : allStoryIds,
@@ -666,13 +678,26 @@ export default function App() {
   );
 
   const resolveDeepLinkStory = useCallback(
-    (storyId: string | null | undefined) => {
+    (storyId: string | null | undefined, tabOverride?: TabId) => {
       const requestId = ++storyDeepLinkRequestRef.current;
       if (!storyId) {
         setStoryReaderState(null);
         return;
       }
-      void resolveStoryIdsForHashAsync(storyId)
+      const includePrivate = isHouseTab(tabOverride ?? urlStateRef.current.tab);
+      if (!includePrivate && isPrivateStoryId(storyId)) {
+        setStoryReaderState(null);
+        if (urlStateRef.current.story === storyId) {
+          commitUrlState({ story: null }, 'replace');
+        }
+        setRouteNotice({
+          message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+          actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+          actionTab: 'explore',
+        });
+        return;
+      }
+      void resolveStoryIdsForHashAsync(storyId, includePrivate)
         .then(async (resolved) => {
           if (storyDeepLinkRequestRef.current !== requestId) return;
           if (resolved?.storyId) {
@@ -680,7 +705,11 @@ export default function App() {
             return;
           }
           const { loadDeepLinkStoryFallback } = await import('./utils/deepLinkResolvers');
-          const result = await loadDeepLinkStoryFallback(storyId, resolved?.allStoryIds ?? []);
+          const result = await loadDeepLinkStoryFallback(
+            storyId,
+            resolved?.allStoryIds ?? [],
+            includePrivate
+          );
           if (storyDeepLinkRequestRef.current !== requestId) return;
           if (!result) {
             setStoryReaderState(null);
@@ -848,7 +877,7 @@ export default function App() {
       resolveDeepLinkImage(initialUrlState.img);
     }
     if (initialUrlState.story) {
-      resolveDeepLinkStory(initialUrlState.story);
+      resolveDeepLinkStory(initialUrlState.story, initialUrlState.tab);
     }
     if (initialUrlState.compare) {
       resolveDeepLinkCompare(initialUrlState.compare);
@@ -942,7 +971,7 @@ export default function App() {
         setRouteNotice(null);
       }
       lastSyncedNavRef.current = { hash: window.location.hash, eventType: event.type };
-      resolveDeepLinkStory(parsed.story);
+      resolveDeepLinkStory(parsed.story, parsed.tab);
       if (parsed.img !== lightboxFileRef.current) {
         resolveDeepLinkImage(parsed.img);
       }
@@ -1449,13 +1478,26 @@ export default function App() {
 
       if (hit.story) {
         const hitStory = hit.story;
+        const includePrivate = isHouseTab(urlStateRef.current.tab);
+        if (!includePrivate && isPrivateStoryId(hitStory.id)) {
+          setStoryReaderState(null);
+          setRouteNotice({
+            message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+            actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+            actionTab: 'explore',
+          });
+          return;
+        }
         storyReaderIdRef.current = hitStory.id;
         setStoryReaderState({
           storyId: hitStory.id,
           storyIds: [hitStory.id],
         });
         void import('./data/localStoriesIndex').then(({ getStorySummariesForAdventure }) => {
-          const trailIds = getStorySummariesForAdventure(hitStory.adventureId).map((s) => s.id);
+          const trailIds = filterPublicStories(
+            getStorySummariesForAdventure(hitStory.adventureId),
+            includePrivate
+          ).map((s) => s.id);
           if (trailIds.length > 0) {
             setStoryReaderState((prev) =>
               prev && prev.storyId === hitStory.id ? { ...prev, storyIds: trailIds } : prev
@@ -2033,7 +2075,16 @@ export default function App() {
       }
       if (target.storyId) {
         const requestedStoryId = target.storyId;
-        void resolveStoryIdsForHashAsync(requestedStoryId)
+        const includePrivate = isHouseTab(urlStateRef.current.tab);
+        if (!includePrivate && isPrivateStoryId(requestedStoryId)) {
+          setRouteNotice({
+            message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+            actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+            actionTab: 'explore',
+          });
+          return;
+        }
+        void resolveStoryIdsForHashAsync(requestedStoryId, includePrivate)
           .then((resolved) => {
             if (!resolved?.storyId) {
               setRouteNotice({
@@ -2292,10 +2343,19 @@ export default function App() {
 
   const handleJumpToSavedStory = useCallback(
     (storyId: string) => {
+      const includePrivate = isHouseTab(urlStateRef.current.tab);
+      if (!includePrivate && isPrivateStoryId(storyId)) {
+        setRouteNotice({
+          message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
+          actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
+          actionTab: 'explore',
+        });
+        return;
+      }
       resetOverlays({ keepStory: true });
-      void resolveStoryIdsForHashAsync(storyId)
+      void resolveStoryIdsForHashAsync(storyId, includePrivate)
         .then((resolved) => {
-          if (resolved && !resolved.storyId) {
+          if (!resolved?.storyId) {
             setRouteNotice({
               message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
               actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,

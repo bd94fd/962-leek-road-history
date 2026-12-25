@@ -21,8 +21,20 @@ const PUBLIC_HIDDEN_LANDMARK_IDS: ReadonlySet<string> = new Set([
 /** Default public corridor landmark selected when opening or resetting the public Map. */
 export const PUBLIC_DEFAULT_LANDMARK_ID = 'bucknall-northwood-station';
 
+export function isPrivateStoryId(storyId: string): boolean {
+  return PUBLIC_HIDDEN_STORY_IDS.has(storyId);
+}
+
 export function isPrivateLandmarkId(landmarkId: string): boolean {
   return PUBLIC_HIDDEN_LANDMARK_IDS.has(landmarkId);
+}
+
+export function filterPublicStoryIds(
+  storyIds: readonly string[],
+  includePrivate = false
+): string[] {
+  if (includePrivate) return [...storyIds];
+  return storyIds.filter((storyId) => !PUBLIC_HIDDEN_STORY_IDS.has(storyId));
 }
 
 export function filterPublicStories<T extends { id: string }>(

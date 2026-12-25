@@ -12552,14 +12552,6 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Past Track 7175 (SV-I.110 (45/7175))',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7175',
   },
-  pasttrack_p6a3_37194: {
-    id: 'pasttrack_p6a3_37194',
-    label: 'Staffordshire Past Track 37194: Bagnall Lock Bridge, Alrewas (c.1975–1985)',
-    repository: 'Staffordshire Past Track',
-    sourceTier: 'primary',
-    archiveRef: 'Past Track 37194 (07_141r (221/37194))',
-    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=37194',
-  },
   pasttrack_p6a3_16658: {
     id: 'pasttrack_p6a3_16658',
     label: 'Staffordshire Past Track 16658: Extract from the Census Return for Bagnall 1871 (1871)',

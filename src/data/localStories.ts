@@ -1982,7 +1982,6 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_p6a3_7754',
       'pasttrack_12855_abbey_hulton_tithe',
       'pasttrack_p6a3_7175',
-      'pasttrack_p6a3_37194',
       'pasttrack_p6a3_16658',
       'pasttrack_p6a3_7176',
       'pasttrack_p6a3_51986',

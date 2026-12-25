@@ -986,14 +986,6 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Captures the Blakelow ridge where colliery workings once sat directly beneath neighbourhood streets.',
     },
     {
-      file: 'coal_mine_entries_2026.png',
-      paragraphIndex: 4,
-      whatItShows:
-        'Modern official mine-entry map showing the dense cluster of capped shafts across the Bucknall corridor.',
-      whyItMatters:
-        'Visualises the hidden underground network left behind by three centuries of local coal mining.',
-    },
-    {
       file: 'potteries_1903_man_engulfed_terrible_accident_in_hanley_image.jpg',
       paragraphIndex: 1,
       whatItShows:

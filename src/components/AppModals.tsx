@@ -129,6 +129,7 @@ export default function AppModals({
             <StoryReaderModal
               storyId={storyReaderState.storyId}
               storyIds={storyReaderState.storyIds}
+              includePrivate962={isPrivateArchiveView}
               onNavigateId={onNavigateStoryReaderId}
               onClose={onCloseStoryReader}
               onShowOnMap={(landmarkId, _trailId, storyId, historicLayerId) =>

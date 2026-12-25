@@ -112,6 +112,10 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     yearLabel: '1900',
     eraTitle: 'c. 1900 OS 25-inch Town Detail',
     explicitOnly: true,
+    plateBounds: [
+      [53.024696, -2.158813],
+      [53.031304, -2.145081],
+    ],
   },
   {
     layerId: 'bucknall-hospital-1902',
@@ -147,6 +151,10 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     yearLabel: '1950s',
     eraTitle: '1950s OS 1:1,250 Street Plan',
     explicitOnly: true,
+    plateBounds: [
+      [53.024696, -2.158813],
+      [53.031304, -2.145081],
+    ],
   },
   {
     layerId: 'nls-natgrid-10k',
@@ -246,11 +254,23 @@ export function selectHistoricLayerForStory(story: {
   preferredHistoricLayerId?: HistoricOverlayId;
   focalMapYear?: number;
 }): StoryMapLayerSelection {
+  const resolvedLat = story.lat ?? story.landmark?.lat;
+  const resolvedLon = story.lon ?? story.landmark?.lon;
+  const hasCoords =
+    typeof resolvedLat === 'number' &&
+    Number.isFinite(resolvedLat) &&
+    typeof resolvedLon === 'number' &&
+    Number.isFinite(resolvedLon);
+
   if (story.preferredHistoricLayerId) {
     const preferred = STORY_HISTORIC_LAYERS.find(
       (candidate) => candidate.layerId === story.preferredHistoricLayerId
     );
-    if (preferred) {
+    const isCovered =
+      !preferred?.plateBounds ||
+      !hasCoords ||
+      isPointWithinBounds(resolvedLat as number, resolvedLon as number, preferred.plateBounds);
+    if (preferred && isCovered) {
       return {
         layerId: preferred.layerId,
         yearLabel: preferred.yearLabel,
@@ -263,13 +283,6 @@ export function selectHistoricLayerForStory(story: {
     typeof story.focalMapYear === 'number' && Number.isFinite(story.focalMapYear)
       ? story.focalMapYear
       : extractStoryFocalYear(story.era);
-  const resolvedLat = story.lat ?? story.landmark?.lat;
-  const resolvedLon = story.lon ?? story.landmark?.lon;
-  const hasCoords =
-    typeof resolvedLat === 'number' &&
-    Number.isFinite(resolvedLat) &&
-    typeof resolvedLon === 'number' &&
-    Number.isFinite(resolvedLon);
 
   const defaultCandidate =
     STORY_HISTORIC_LAYERS.find((c) => c.layerId === 'nls-6inch') ?? STORY_HISTORIC_LAYERS[0];

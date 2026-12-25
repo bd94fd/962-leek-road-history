@@ -79,7 +79,9 @@
     "\\bJeremy\\s+Hanley\\b",
     "\\bJimmy\\s+Hanley\\b",
     "\\bFentons\\s+Pictures\\b",
-    "\\bDorchester\\s+Ballroom\\b"
+    "\\bDorchester\\s+Ballroom\\b",
+    "\\bAlrewas\\b",
+    "\\bBagnall\\s+Lock\\b"
   ],
   "corridorExceptions": [
     {

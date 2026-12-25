@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2978 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **817 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**2977 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **533 entries** in `src/data/commonsSources.json`, **816 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -3661,9 +3661,6 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 ![Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7175)](../public/images/pasttrack_1848_bagnall_church_sepia_drawing_7175.jpg)
 *Bagnall Church: sepia drawing (1848) — Staffordshire Past Track (7175)*
 
-![Bagnall Lock Bridge, Alrewas (1975–1985) — Staffordshire Past Track (37194)](../public/images/pasttrack_1975_bagnall_lock_bridge_alrewas_37194.jpg)
-*Bagnall Lock Bridge, Alrewas (1975–1985) — Staffordshire Past Track (37194)*
-
 ![Extract from the Census Return for Bagnall 1871 (1871) — Staffordshire Past Track (16658)](../public/images/pasttrack_1871_extract_from_the_census_return_for_b_16658.jpg)
 *Extract from the Census Return for Bagnall 1871 (1871) — Staffordshire Past Track (16658)*
 
@@ -5557,6 +5554,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Corridor Parishes & Breweries/Markets Stories (+61 net-new sources; 5,118 total verified sources across `src/data/sources.ts`):** Publishes two new From-0 Local Stories (`corridor-catholic-missions-and-parishes` and `corridor-breweries-bakeries-and-markets`) backed by 61 net-new verified primary records (reusing existing `ukla_1923_stoke_corporation_act`), 10 chronological timeline milestones (182 total), 15 unique unused corridor cover and inline photographs, and 4 new Whisper-verified British Midlands Chatterbox-Turbo v5 MP3 narrations.
 - **Corridor Public Medicine & Brickworks/Marl Holes Stories (+74 net-new sources; 5,192 total verified sources across `src/data/sources.ts`):** Publishes two new From-0 Local Stories (`corridor-hartshill-infirmary-and-workhouse` and `corridor-brickworks-and-marl-holes`) backed by 74 net-new verified primary records (reusing existing `wellcome_stoke_moh_1947`), 7 out-of-county homonym exclusions, 10 chronological timeline milestones (192 total), 12 unique unused cover and inline photographs, and 4 new Whisper-verified British Midlands Chatterbox-Turbo v5 MP3 narrations.
 - **Corridor Sewage/Destructor/Baths & Cinemas/Dance Halls Stories (+70 net-new sources; 5,262 total verified sources across `src/data/sources.ts`):** Publishes the final two From-0 Local Stories (`corridor-sewage-destructor-baths` and `corridor-cinemas-dance-halls`) backed by 70 net-new verified primary records, 9 out-of-county homonym exclusions, 5 chronological timeline milestones (197 total), 13 unique cover and inline heritage photographs, and 4 new Whisper-verified British Midlands Chatterbox-Turbo v5 MP3 narrations.
+- **Privacy Isolation, Homonym Guardrails & Map Metadata Cleanup (-1 out-of-county Alrewas homonym; 5,261 total verified sources across `src/data/sources.ts`):** Enforces shared public visibility filtering across story navigation, deep links, modal fallbacks, and audio queues; removes `ST1 6AT` from public `coal-miners-under-bucknall` manifests; removes out-of-county `pasttrack_p6a3_37194` (Bagnall Lock Bridge, Alrewas) with `\bAlrewas\b` and `\bBagnall\s+Lock\b` homonym guards; recategorizes 21 historic maps into `Maps & Aerials`; clears 76 `(0, 0)` Commons placeholders; wires all 18 CRT `D0901` Caldon Canal subsidence plans; and removes 9 out-of-bounds `nls-25inch` story overrides with coverage-safe layer routing.
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)

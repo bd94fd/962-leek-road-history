@@ -10,7 +10,7 @@ import type { HashStoryTheme, HashWalkProximity, TabId } from '../utils/hashStat
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { type OfflineTrailStatus, useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
-import { PUBLIC_HIDDEN_STORY_COUNT } from '../utils/publicVisibility';
+import { filterPublicStories, PUBLIC_HIDDEN_STORY_COUNT } from '../utils/publicVisibility';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -200,7 +200,7 @@ const ExploreTab = memo(function ExploreTab({
   const handleStartFeaturedStory = useCallback(() => {
     void Promise.all([import('../data/localStoriesIndex'), import('../utils/storyFeedOrder')])
       .then(([{ LOCAL_STORY_SUMMARIES }, { orderStoriesForEditorialFeed }]) => {
-        const ordered = orderStoriesForEditorialFeed(LOCAL_STORY_SUMMARIES);
+        const ordered = orderStoriesForEditorialFeed(filterPublicStories(LOCAL_STORY_SUMMARIES));
         const leadStoryId = ordered[0]?.id ?? FEATURED_STORY.id;
         onOpenStory(
           leadStoryId,

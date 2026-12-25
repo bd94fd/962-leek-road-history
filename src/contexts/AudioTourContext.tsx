@@ -12,6 +12,11 @@ import audioManifestData from '../data/audioManifest.json';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
+import {
+  filterPublicStories,
+  filterPublicStoryIds,
+  isPrivateStoryId,
+} from '../utils/publicVisibility';
 import type { PendingAudioAction } from './AudioTourShellProvider';
 import { readPersistedAudioTourState, writePersistedAudioTourState } from './audioTourPersistence';
 import {
@@ -495,10 +500,15 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
         }
         const segs = buildStorySpeechSegments(story);
         const clampedIdx = Math.max(0, Math.min(saved.segmentIndex, Math.max(0, segs.length - 1)));
+        const includePrivate = isPrivateStoryId(story.id);
+        const filteredSavedQueue = filterPublicStoryIds(saved.queueStoryIds, includePrivate);
         const validQueue =
-          saved.queueStoryIds.length > 0 && saved.queueStoryIds.includes(story.id)
-            ? saved.queueStoryIds
-            : getStorySummariesForAdventure(story.adventureId).map((s) => s.id);
+          filteredSavedQueue.length > 0 && filteredSavedQueue.includes(story.id)
+            ? filteredSavedQueue
+            : filterPublicStories(
+                getStorySummariesForAdventure(story.adventureId),
+                includePrivate
+              ).map((s) => s.id);
         setActiveStory(story);
         activeStoryRef.current = story;
         setQueueStoryIds(validQueue);
@@ -880,12 +890,21 @@ function useAudioTourEngineValue(timeStore: AudioTourTimeStore): AudioTourContro
       if (!isAudioTourPlaybackSupported()) return;
 
       storyCacheRef.current.set(story.id, story);
-      const nextQueue =
+      const includePrivate = isPrivateStoryId(story.id);
+      const filteredOverrideQueue =
         queueIdsOverride && queueIdsOverride.length > 0
-          ? queueIdsOverride
-          : queueStoryIdsRef.current.includes(story.id)
-            ? queueStoryIdsRef.current
-            : getStorySummariesForAdventure(story.adventureId).map((s) => s.id);
+          ? filterPublicStoryIds(queueIdsOverride, includePrivate)
+          : [];
+      const filteredExistingQueue = filterPublicStoryIds(queueStoryIdsRef.current, includePrivate);
+      const nextQueue =
+        filteredOverrideQueue.length > 0
+          ? filteredOverrideQueue
+          : filteredExistingQueue.includes(story.id)
+            ? filteredExistingQueue
+            : filterPublicStories(
+                getStorySummariesForAdventure(story.adventureId),
+                includePrivate
+              ).map((s) => s.id);
 
       const isSameStoryMidTrack =
         activeStoryRef.current?.id === story.id && startIndex > 0 && segmentsRef.current.length > 0;
