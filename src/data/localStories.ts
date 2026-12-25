@@ -4371,6 +4371,153 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'ukpga_1952_cinematograph_act',
     ],
   },
+  'botteslow-manor-brook-house': {
+    routeTier: 'extension',
+    themeIds: ['village', 'industry'],
+    timelineEras: ['Tudor & Stuart', 'Georgian', 'Victorian', 'Post-War'],
+    tone: 'tragic',
+    paragraphs: [
+      'Long before brick terraces lined Leek Road, Botteslow was a quiet manor of woods and farms. In spring 1564, Thomas Essex granted houses, tenements, and soil at Netherwood and Collemore to Richard Powlson and Robert Whilton. By 1614, stewards were collecting chief rents across Botteslow and Berry Hill. When war shook Staffordshire, Bucknall husbandman George Fenton left his will in 1651, followed two years later by Thomas Whilton of Botteslow.',
+      'Close by stood Brook House, a half-timbered farmhouse built around 1636 with stout oak beams and a brick chimney stack. Families like the Broads and Machins leased and farmed these green slopes from 1698 onward. Yet clay and smoke were already creeping in. A manor fine from 1787 quietly lists a working potwork tucked right inside the Botteslow estate.',
+      'As the nineteenth century opened, the manor became a prize worth splitting. Bucknall yeomen Daniel and Samuel Dale passed on their holdings in 1803 and 1809, just as Thomas Broade recovered a pottery in Little Fenton and Botteslow. In 1833, Josiah Hand and Philip Broade signed a strict pact guarding game, fish, and wild fowl across the fields. Six years later, a single fifth of the manor changed hands again.',
+      'What lay under the grass soon mattered more than pheasants or wheat. Between 1851 and 1893, landlords leased the coal seams beneath Brookhouse Farm to Botteslow Colliery. Around the same years, local traders on Werrington Road, from William John Austin to George Washington, watched fields turn into streets. By January 1954, Ubberley Farm Estates went into winding-up as post-war housing swallowed the old farmland.',
+      'Brook House outlasted the manor, the potwork, and the coal leases, standing beside its lane into the twentieth century. Photographers like William Blake captured its dark oak framing decades before developers closed in. In 1974, county archaeologists recorded the old farmhouse one last time before workers took it apart beam by beam. Three years later, a land notice for Baileys Garage behind Leek Road marked how completely the valley had changed.',
+    ],
+    spotToday:
+      'Pause near Botteslow Street and the lower slopes east of Leek Road toward Bucknall. The old tithe fields and timber-framed Brook House are gone, replaced by roads, garages, and post-war estates.',
+    didYouKnow:
+      'In 1833, Botteslow’s landlords drew up a formal written pact just to protect the estate’s wild fowl, fish, and game!',
+    openQuestions: [
+      {
+        question:
+          'Where exactly stood the hidden potwork listed in the 1787 Botteslow Manor fine and Thomas Broade’s 1808 recovery?',
+        clue: 'Staffordshire Record Office D1229/1/3/9 and Stoke-on-Trent City Archives SD4842/12/1/37 confirm a pottery in Botteslow and Little Fenton, though its exact kiln footprint has not yet been pinned to a single plot on the 1849 tithe map.',
+      },
+      {
+        question: 'Which exact timbers from the c.1636 Brook House survived its 1974 dismantling?',
+        clue: 'Staffordshire County Archaeology Department recorded the house in 1974 (Past Track 13145) before removal; local exhibition notes mention reconstruction at Knighton, which still awaits primary building-record corroboration.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Look Around: 23.09.1964: The Potteries (1964)',
+        year: '1964',
+        url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+        matchNote:
+          'Filmed across Stoke-on-Trent during the same post-war redevelopment era that closed in on Botteslow and Brook House.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Captures the wider Potteries landscape as old valley estates and farms gave way to modern housing and roads.',
+      },
+    ],
+    sourceIds: [
+      'sro_d1229_1_3_15i_botteslow_gift_1564',
+      'sro_d1229_1_3_15ii_botteslow_netherwood_1564',
+      'sro_d1229_1_3_16i_botteslow_messuage_1564',
+      'sro_d1229_1_3_16ii_botteslow_whilton_1564',
+      'sro_d4452_2_2_4_1_botteslow_rents_1614_1919',
+      'sro_d4452_1_34_8_2_botteslow_concord_1632',
+      'sro_d1229_1_3_16iv_whilton_will_1653',
+      'sro_d1798_685_385_machin_botteslow_1678_1751',
+      'sro_d4452_1_34_8_4_botteslow_lease_1698',
+      'sro_d1229_1_3_9_botteslow_manor_fine_1787',
+      'sro_d1229_1_3_11_botteslow_recovery_1807',
+      'sca_sd4842_12_1_37_botteslow_pottery_1808',
+      'sca_sd4842_12_2_18_botteslow_game_1833',
+      'sca_sd4842_12_1_22_botteslow_manor_fifth_1839',
+      'sro_d1798_684_26_2_brookhouse_botteslow_minerals',
+      'tna_prob11_217_647_george_fenton_1651',
+      'tna_ir26_354_844_daniel_dale_1803',
+      'tna_ir26_359_280_samuel_dale_1809',
+      'tna_prob11_1951_135_hannah_empson_1841',
+      'london_gazette_25967_austin_bucknall_1889',
+      'london_gazette_33850_washington_bucknall_1932',
+      'london_gazette_40063_ubberley_farm_estates_1954',
+      'london_gazette_47181_baileys_garage_leek_rd_1977',
+      'pasttrack_12310',
+      'pasttrack_13145',
+      'pasttrack_11573',
+      'pasttrack_11671',
+      'pasttrack_21372',
+      'pasttrack_42602',
+    ],
+  },
+  'job-meigh-ash-hall-estate': {
+    routeTier: 'extension',
+    themeIds: ['pottery', 'village'],
+    timelineEras: ['Georgian', 'Victorian', 'Interwar & WWII'],
+    tone: 'investigative',
+    paragraphs: [
+      'For generations, local histories told a tidy story about Hanley potter Job Meigh. Yet surviving title deeds tell a richer, earlier tale. Family abstracts reach all the way back to 1750 across Hanley, Shelton, and Newcastle-under-Lyme. By May 1789, Richard Jervis was already conveying Hanley property directly to Job Meigh.',
+      'Old printed accounts often claim Job Meigh joined forces with Richard Hicks in 1807. Original parchment deeds prove that date is four years too late. On 11 November 1802, Meigh and Hicks took joint title to Hanley land, followed by a second release the following June. By 1815, the pair were buying Well Street Building Society plots together as their pottery business expanded.',
+      'Wealth from Hanley’s kilns soon carried the Meigh family up to cleaner hilltop air east of Bucknall. Deeds from 1823 and 1836 show Job Meigh the younger and Charles Meigh reshaping the family holdings. Around 1841, the stone mansion of Ash Hall rose above Werrington Road. A lodge with a carved crest guarded the drive, with a gardener’s house tucked nearby.',
+      'Success brought sharp disputes alongside fine design. In 1853, Job Meigh took William Leak to the Court of Chancery in a Staffordshire legal battle. Two years later, in July 1855, Charles Meigh and Son of Hanley registered an inventive travelling service for well-to-do Victorian travellers. Their wares travelled far beyond North Staffordshire while the family estate overlooked the valley below.',
+      'By 1899, detailed surveys showed Ash Hall sitting inside sweeping wooded parkland well clear of Hanley’s smoke. Thirty years on, the mansion opened a new chapter as the Ash Hall Golf Hotel, printing formal dining menus in 1929 for visiting players. A 1937 survey captured those peaceful fairways one last time. Soon after, wartime requisition turned the estate to a very different purpose.',
+    ],
+    spotToday:
+      'Look along Ash Bank Road and Werrington Road above Bucknall for the listed stone Entrance Lodge with its carved crest. The Victorian mansion sits back from the road beyond the old parkland drive.',
+    didYouKnow:
+      'During the summer of 1855, the Hanley potters at Meigh and Son registered a Victorian travelling service so passengers could dine on the road!',
+    openQuestions: [
+      {
+        question:
+          'Which exact conveyance records the Meigh family’s purchase of the Ash Estate from Mary Ash?',
+        clue: 'The 25 February 1836 deed from Job Meigh II to Charles Meigh (SCA SD1256/EMT11/836) does not identify the Ash Estate purchase; an enquiry with Stoke-on-Trent City Archives is pending to locate the original Ash Estate title deed.',
+      },
+      {
+        question:
+          'What exact dispute sparked Job Meigh’s 1853 Chancery lawsuit against William Leak?',
+        clue: 'TNA C 15/53/M76 preserves the Chancery pleadings for Meigh v Leak in Staffordshire; direct inspection of the bill and answer will reveal whether it concerned Hanley potbank premises, debts, or land.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'Carnival of the Queens (1937)',
+        year: '1937',
+        url: 'https://www.macearchive.org/films/carnival-queens-1937',
+        matchNote:
+          'Captures interwar North Staffordshire life in 1937, the same year surveyors mapped the Ash Hall Golf Hotel grounds.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Surveys Hanley and the wider Potteries pottery heritage that funded hilltop estates like Ash Hall.',
+      },
+    ],
+    sourceIds: [
+      'sca_sd1256_emt8_789b_jervis_to_job_meigh_1789',
+      'sca_sd1256_emt11_802_meigh_hicks_1802',
+      'sca_sd1256_emt11_803b_meigh_hicks_1803',
+      'sca_sd1256_emt11_815a_well_st_meigh_hicks_1815',
+      'sca_sd1256_emt11_815b_well_st_meigh_hicks_1815',
+      'sca_sd1256_emt14_823a_job_charles_meigh_1823',
+      'sca_sd1256_emt11_836_job_meigh_ii_to_charles_1836',
+      'keele_ugsd_65_meigh_abstracts_of_title_1750_1834',
+      'tna_c15_53_m76_meigh_v_leak_1853',
+      'tna_bt43_66_100816_charles_meigh_design_1855',
+      'os_25inch_staffs_xii_14_1937',
+      'thepotteries_maps_1899_ash',
+      'thepotteries_maps_1937_ash',
+      'he_listed_1204508',
+      'he_listed_1038007',
+      'keele_1929_ash_hall_golf_menu',
+      'london_gazette_15536_ash_hall_1802',
+    ],
+  },
 };
 
 export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {

@@ -102,7 +102,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(within(inspector).queryByTestId('landmark-cite-toggle')).toBeNull();
 
     await user.click(within(inspector).getByRole('button', { name: /Read the story/i }));
-    expect(onOpenStory).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onOpenStory).toHaveBeenCalledTimes(1));
 
     await user.click(within(inspector).getByRole('button', { name: /Next Stop/i }));
     expect(within(inspector).getByText(/STOP 2 OF 14/i)).toBeTruthy();

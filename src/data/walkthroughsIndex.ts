@@ -32,6 +32,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02344,
     lon: -2.1087,
   },
+  'ash-hall-lodge-meigh-estate': {
+    shortTitle: 'Ash Hall Lodge & Meigh Estate',
+    lat: 53.02171,
+    lon: -2.10604,
+  },
   'bentilee-ubberley-postwar-estate': {
     shortTitle: 'Bentilee, Ubberley & Bucknall New Rd Renewal',
     lat: 53.0145,
@@ -61,6 +66,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Birches Head Water Reservoir',
     lat: 53.0369,
     lon: -2.1592,
+  },
+  'botteslow-manor-brook-house': {
+    shortTitle: 'Botteslow Manor & Brook House',
+    lat: 53.0205,
+    lon: -2.155,
   },
   'bucknall-china-works': {
     shortTitle: 'Bucknall China Works',

@@ -4714,6 +4714,126 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows how the surviving civic quarter around Victoria Hall anchors modern Hanley long after the corridor’s neighbourhood picture houses closed.',
     },
   ],
+  'botteslow-manor-brook-house': [
+    {
+      file: 'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The 1849 township tithe map of Botteslow, Fenton Vivian, and Fenton Culvert.',
+      whyItMatters:
+        'Maps the old Botteslow manor meadows and rural plots just before Victorian coal leases and terraced streets transformed the valley.',
+    },
+    {
+      file: 'pasttrack_1900_1920_brook_house_bucknall_side_11573.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An Edwardian oblique photograph by William Blake showing the half-timbered frontage and brick chimney of Brook House.',
+      whyItMatters:
+        'Captures the seventeenth-century timber framing that stood near Botteslow’s lanes for more than three centuries.',
+    },
+    {
+      file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A close architectural study by William Blake of Brook House’s casement windows, timber beams, and tiled roofline.',
+      whyItMatters:
+        'Preserves the fine carpentry details of the c.1636 Bucknall farmhouse decades before its 1974 removal.',
+    },
+    {
+      file: 'thepotteries_districts_001_p1.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A turn-of-the-century heritage view of the Botteslow district along the Hanley and Bucknall corridor.',
+      whyItMatters:
+        'Shows how industry and brick housing gradually closed in around the old Botteslow manor lands.',
+    },
+    {
+      file: 'pasttrack_1960_1970_the_brook_house_bucknall_21372.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A 1960s archival photograph of The Brook House in Bucknall during its final decade standing on its original site.',
+      whyItMatters:
+        'Documents how the ancient farmhouse endured even after post-war estates and coal workings reshaped the surrounding slopes.',
+    },
+    {
+      file: 'pasttrack_1974_brook_house_bucknall_13145.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1974 archaeological record photograph of The Brook House taken shortly before workers dismantled the building.',
+      whyItMatters:
+        'Marks the final chapter of the c.1636 timber-framed farmhouse before its beams were taken down in 1974.',
+    },
+    {
+      file: 'commons_2008_botteslow_street_hanley_geograph_1092992.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A November 2008 streetscape view along Botteslow Street on the eastern edge of Hanley.',
+      whyItMatters:
+        'Shows the modern industrial and residential streetscape that replaced Botteslow’s old manor meadows and farmsteads.',
+    },
+  ],
+  'job-meigh-ash-hall-estate': [
+    {
+      file: 'thepotteries_photo_wk_195_p2.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A turn-of-the-century heritage postcard view of Ash Hall set amid its mature hillside grounds above Bucknall.',
+      whyItMatters:
+        'Shows the grand country estate funded by generations of Meigh family pottery enterprise in Hanley.',
+    },
+    {
+      file: 'potteries_walks_ash_hall_ash_hall_front.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The stone main front elevation of Ash Hall overlooking Ash Bank and Bucknall.',
+      whyItMatters:
+        'Displays the Victorian stonework built for Job Meigh above the smoke of Hanley’s potbanks.',
+    },
+    {
+      file: 'potteries_walks_ash_hall_lodge.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The Grade II listed Ash Hall Entrance Lodge beside Werrington Road.',
+      whyItMatters: 'Still stands as the public roadside gateway to the old Meigh family parkland.',
+    },
+    {
+      file: 'potteries_walks_ash_hall_lodge_crest.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A close-up of the carved stone crest set into the stonework of the Ash Hall Entrance Lodge.',
+      whyItMatters:
+        'Preserves the heraldic masonry marking the formal entrance to the nineteenth-century estate.',
+    },
+    {
+      file: 'potteries_walks_ash_hall_gardners_house.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The historic Gardener’s House tucked within the grounds of the Ash Hall estate.',
+      whyItMatters:
+        'Illustrates the working staff buildings that maintained the mansion’s gardens and parkland.',
+    },
+    {
+      file: 'thepotteries_maps_1899_ash_p1.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An 1899 survey map extract of Ash Hall, its drives, and wooded grounds along Werrington Road.',
+      whyItMatters:
+        'Shows the intact Victorian parkland before interwar golf fairways and modern housing reached Ash Bank.',
+    },
+    {
+      file: 'thepotteries_maps_1937_ash_p1.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1937 survey map extract of the Ash Hall estate during its interwar years as the Ash Hall Golf Hotel.',
+      whyItMatters:
+        'Captures the pre-war layout of the hotel grounds immediately before wartime requisition.',
+    },
+    {
+      file: 'commons_2015_ash_bank_road_a52_4578302.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A June 2015 view along Ash Bank Road climbing past the former Ash Hall estate above Bucknall.',
+      whyItMatters:
+        'Shows the modern ridge road today beside the wooded boundary of Job Meigh’s nineteenth-century parkland.',
+    },
+  ],
 };
 
 /**
