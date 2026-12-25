@@ -56,7 +56,7 @@ describe('Track A Wave ingestion (174 verified Past Track & ThePotteries.org pho
       (entry) =>
         entry.sourceId.includes('_tracka_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(trackAUnpinned.length).toBe(133);
+    expect(trackAUnpinned.length).toBe(135);
 
     for (const entry of trackAUnpinned) {
       expect('mapCoords' in entry).toBe(false);

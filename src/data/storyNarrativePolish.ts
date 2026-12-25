@@ -3666,12 +3666,12 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows the brick works frontage along the Caldon Canal where thousands of porcelain fixtures were cast.',
     },
     {
-      file: 'potteries_1930_broad_street_hanley_from_ashworth_s_chim_image.jpg',
+      file: 'bfa_1951_eaw036097_trent_sanitary_works_joiners_square.jpg',
       paragraphIndex: 0,
       whatItShows:
-        "Broad Street, Hanley, photographed from atop Ashworth's tall pottery chimney around 1930.",
+        'A May 1951 Aerofilms oblique aerial view of Johnson Brothers’ Trent Sanitary Works near Joiners Square in Hanley.',
       whyItMatters:
-        "Reveals the dense sea of bottle ovens and pottery roofs crowding right beside Hanley's streets and canal.",
+        'Captures the sprawling kiln yards and casting sheds built on the strength of Johnson Brothers’ registered sanitary-ware designs.',
     },
     {
       file: 'geograph_1984_royal_doulton_fine_china_nile_street_b_386027.jpg',
@@ -3753,12 +3753,12 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Highlights the listed bottle ovens preserved at Cliffe Vale, rare monuments to the Potteries’ global plumbing trade.',
     },
     {
-      file: 'pasttrack_1964_the_site_of_ashworth_s_and_clementson_s_38433.jpg',
+      file: 'pasttrack_1963_johnson_brothers_hanley_pottery_eastwood_r_38438.jpg',
       paragraphIndex: 4,
       whatItShows:
-        "The cleared site of Ashworth's and Clementson's potteries in Hanley, photographed in March 1964.",
+        'Johnson Brothers’ Hanley Pottery on Eastwood Road, photographed by Bert Bentley in August 1963.',
       whyItMatters:
-        "Marks the post-war wave of demolition that reshaped Hanley's old industrial pottery quarter.",
+        'Shows the working Hanley pottery complex run by the same Johnson Brothers firm that earned Royal Warrants in 1964 and 1966.',
     },
     {
       file: 'flickr_2022_52511448841_trent_sanitary_works.jpg',
@@ -4832,6 +4832,98 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A June 2015 view along Ash Bank Road climbing past the former Ash Hall estate above Bucknall.',
       whyItMatters:
         'Shows the modern ridge road today beside the wooded boundary of Job Meigh’s nineteenth-century parkland.',
+    },
+  ],
+  'milton-village-parish-and-cruck-house': [
+    {
+      file: 'potteries_1890_os_milton_overview.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An 1890 Ordnance Survey map extract of Milton village, the Caldon Canal, and surrounding farmland.',
+      whyItMatters:
+        'Maps the rural lanes and canal crossroads just four years before Milton became a civil parish in 1894.',
+    },
+    {
+      file: 'pasttrack_st_philip_and_st_james_church_milton_28160.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An 1857 archival view of St Philip and St James Church in Milton during its early chapel years.',
+      whyItMatters:
+        'Shows the modest Victorian church only six years after Curate John Anderson recorded its 1851 Religious Census congregation.',
+    },
+    {
+      file: 'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'An early twentieth-century postcard of St Philip and St James Church standing beside Leek Road in Milton.',
+      whyItMatters:
+        'Captures the parish church and enclosed churchyard gifted by Baron Norton before the 1921 patronage transfer.',
+    },
+    {
+      file: 'pasttrack_1964_adams_street_milton_stoke_on_trent_33156.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A June 1964 Bert Bentley street photograph looking along Adams Street in Milton.',
+      whyItMatters:
+        'Preserves the close-knit brick village streets that grew within Milton’s former civil parish.',
+    },
+    {
+      file: 'pasttrack_1964_leek_new_road_milton_stoke_on_trent_33175.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A June 1964 Bert Bentley view along Leek New Road through the centre of Milton.',
+      whyItMatters:
+        'Documents the main road linking Milton south toward Bucknall and north toward the Staffordshire Moorlands.',
+    },
+    {
+      file: 'pasttrack_1965_milton_norton_and_beyond_from_forresters_b_33212.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An August 1965 Bert Bentley panorama looking across Milton toward Norton-in-the-Moors from Forresters Bank.',
+      whyItMatters:
+        'Shows Milton village nestled in the valley during the exact decade St Philip and St James was extended and redesigned.',
+    },
+    {
+      file: 'commons_2007_st_phillip_and_st_james_church_milton_geograph_3.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A February 2007 modern view of St Philip and St James Parish Church on Leek Road in Milton.',
+      whyItMatters:
+        'Provides a modern comparison showing the redesigned church still anchoring Milton village today.',
+    },
+  ],
+  'norton-in-the-moors-and-st-bartholomews': [
+    {
+      file: 'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
+      paragraphIndex: 0,
+      whatItShows:
+        'An archival Caldon Canal survey sheet covering the Norton-in-the-Moors, Foxley, and Milton crossroads corridor.',
+      whyItMatters:
+        'Places the moorland parish ridge of Norton-in-the-Moors in direct geographic context above the Caldon Canal.',
+    },
+    {
+      file: 'commons_2006_st_bartholomew_norton_488691.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A July 2006 photograph of Grade II listed St Bartholomew’s Parish Church in Norton-in-the-Moors.',
+      whyItMatters:
+        'Displays the stone church rebuilt by Richard Trubshaw in 1738 and separated from Stoke-upon-Trent in 1807.',
+    },
+    {
+      file: 'pasttrack_1964_biddulph_valley_norton_colliery_33197.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A June 1964 Bert Bentley view of the Biddulph Valley railway branch running beside Norton Colliery.',
+      whyItMatters:
+        'Illustrates the coal-mining landscape whose working families prompted Norton’s 1876 School Board bye-laws.',
+    },
+    {
+      file: 'commons_2022_st_bartholomew_norton_7375703.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An April 2022 modern comparison view of the Grade II Church of St Bartholomew in Norton-in-the-Moors (NHLE 1195835).',
+      whyItMatters:
+        'Shows the historic stone nave and J. H. Beckett’s First World War chapels standing intact on the moorland ridge today.',
     },
   ],
 };

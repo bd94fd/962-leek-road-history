@@ -583,7 +583,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     tone: 'eerie',
     paragraphs: [
       'When war began in 1939, German maps already marked Hanley as an industrial target. Across Stoke-on-Trent, civil defence crews raced to dig shelters and check cellars. In 1940 alone, city officers logged 2,323 shelter checks. They even turned rail tunnels at Campbell Place and Slippery Pit into public refuges.',
-      'Out in Bucknall, families sank tin Anderson shelters into back yards. Across the city, 246 static water tanks stood ready for fire pumps. Air-raid wardens patrolled the blackout along Leek Road, watching for stray chinks of light.',
+      'Out in Bucknall, families sank tin Anderson shelters into back yards, while 246 static water tanks stood ready for fire pumps. Air-raid wardens patrolled the blackout along Leek Road, watching for stray chinks of light. In 1941, gas engineer John Edgar Stanier won the George Medal at Etruria Gas Works, and warden Thomas Meiklejohn earned one after a rescue.',
       'On 23 August 1942, the sirens wailed for real. A German bomb fell into a field behind Heath House Lane, shaking nearby brick rows and tearing a muddy crater in the grass. Local man David Salt recalled huddling in an Anderson shelter as the blast rolled past.',
       'Neighbours thought the lone bomber was hunting the British Aluminium rolling mills north at Milton. Official Home Security reports for 23 and 24 August 1942 logged the raid. Wardens Captain Thomas Lockett and Inspector William Edward Singleton later won wartime honours.',
       'One stark photo from the next morning shows the raw crater behind Heath House Lane, just short of the homes. Today, quiet gardens and flats cover the blast site. Almost no trace remains of the night the Blitz reached Bucknall.',
@@ -622,6 +622,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_ho207_1144',
       'hansard_1941_07_29_morrey_air_raid_injury',
       'pasttrack_38824',
+      'london_gazette_1941_stanier_35095',
+      'london_gazette_1941_meiklejohn_35111',
     ],
   },
   'monks-of-hulton-abbey': {
@@ -1397,8 +1399,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     tone: 'tragic',
     paragraphs: [
       'Where Marychurch Road meets Werrington Road in Bucknall, a pale stone obelisk rises above the traffic. Built after the First World War, Bucknall War Memorial bears the names of village sons. They marched off from local pits, farms, and potbanks between 1914 and 1918.',
-      'Behind each carved name sits a real local life. Private F. J. Leese appears on war graves rolls among the fallen. Royal Marines Labour Corps papers also name Northwood men John Challinor and Joseph Bailey. Churches at Birches Head and Northwood added stained glass and stone tablets.',
-      'When war returned in 1939, fresh names had to be carved. North along Leek Road, Carmountside Cemetery and Crematorium spread across nearly thirty hectares of quiet hillside. There, a stone screen wall honours Second World War service men and women cremated at Stoke-on-Trent.',
+      'Behind each carved name sits a real local life. Private F. J. Leese appears on war graves rolls, while Royal Marines Labour Corps papers name Northwood men John Challinor and Joseph Bailey. Bucknall sailors Charles Dutton, Arthur and Joseph Oates, George Lymer, Samuel Barlow, and Marine Bertram Padfield served at sea. Churches at Birches Head and Northwood added stained glass and stone tablets.',
+      'When war returned in 1939, fresh names had to be carved, and Bucknall soldier Private George Caton endured captivity at Stalag XVIIIA Wolfsberg. North along Leek Road, Carmountside Cemetery and Crematorium spread across nearly thirty hectares of quiet hillside. There, a stone screen wall honours Second World War service men and women cremated at Stoke-on-Trent.',
       'Before the Carmountside panels, visitors read the names of young airmen, soldiers, and sailors from Hanley, Bucknall, and Milton. In March 1973, church courts approved extra consecrated ground at Carmountside, extending the quiet hillside.',
       "Each November, poppy wreaths still brighten Bucknall's obelisk and the panels at Carmountside. Pits and factories have vanished from the valley. Yet these carved stones remain the corridor's most lasting roll call.",
     ],
@@ -1455,6 +1457,15 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'cwgc_leese',
       'parks_gardens_carmountside_cemetery',
       'sro_bc12_13_57_carmountside',
+      'tna_adm188_95_89210_charles_dutton',
+      'tna_adm188_287_174684_arthur_oates',
+      'tna_adm188_304_182357_joseph_oates',
+      'tna_adm188_954_43807_george_lymer',
+      'tna_adm157_2803_53_bertram_padfield',
+      'tna_adm362_55_110_samuel_barlow',
+      'tna_wo416_60_359_george_caton_pow',
+      'tna_adm157_3497_6',
+      'tna_adm157_3511_37',
     ],
   },
   'potteries-unrest-1842-and-clean-air': {
@@ -3233,11 +3244,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     timelineEras: ['Victorian', 'Interwar & WWII', 'Post-War'],
     tone: 'tragic',
     paragraphs: [
-      "Clean water and indoor toilets changed Victorian towns, and Hanley's canal works built the basins. John Ridgway fired early ware at Cauldon Place in 1853, and George Howson ran Eastwood Sanitary Works by 1893. Nearby, Johnson Brothers' Trent Sanitary Works and Twyfords shipped white fixtures worldwide.",
+      "Clean water and indoor toilets changed Victorian towns, and Hanley's canal works built the basins. John Ridgway fired early ware at Cauldon Place in 1853, and George Howson ran Eastwood Sanitary Works by 1893. Nearby, Johnson Brothers registered new sanitary ware designs at Trent Sanitary Works from 1894 and shipped white fixtures worldwide alongside Twyfords.",
       "Inside those hot sheds, however, workers breathed a hidden killer. In 1864, Dr. J. T. Arlidge studied local death tables and proved how flint dust wrecked potters' lungs. Parliament answered with the Factory Acts Extension Act 1864. For the first time, inspectors could enter pottery workshops.",
-      'Still, the toll stayed grim. An 1893 inquiry found bronchitis caused 42 percent of potter deaths in Stoke and Hanley. Oven men drew hot ware in 150 to 200 degree heat. Dippers who plunged pots into raw lead glaze suffered palsy, blindness, and early death.',
+      'Still, the toll stayed grim. An 1893 inquiry found bronchitis caused 42 percent of potter deaths in Stoke and Hanley. Johnson Brothers patented a fresh 1901 design at Trent Sanitary Works even as oven men drew hot ware in 150 to 200 degree heat. Dippers who plunged pots into raw lead glaze suffered palsy, blindness, and early death.',
       'Change took years of inquests and union pressure. In 1910, Hanley boss G. E. Meakin gave sworn evidence on lead and dust rules. Stricter laws arrived with the 1932 Silicosis Regulations and the tough Health and Welfare rules of 1950.',
-      "Even in 1947, Stoke's Silicosis Medical Board logged 73 new cases in one year. Sanitary ware stayed huge into 1985, when 1,100 people still worked at Twyfords. Today, calm canal banks hide the human price paid for clean white bathrooms.",
+      "Even in 1947, Stoke's Silicosis Medical Board logged 73 new cases in one year. Johnson Brothers still held Royal Warrants by 1964–66, and in 1985 some 1,100 people worked at Twyfords. Today, calm canal banks hide the human price paid for clean white bathrooms.",
     ],
     spotToday:
       'Look along the Caldon Canal near Joiners Square where Trent Sanitary Works once filled the bank with huge firing sheds and clay basins.',
@@ -3274,6 +3285,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'wellcome_cd5219_1910_meakin_lead_glazes',
       'hansard_1953_03_12_stoke_sanitary_ware_workers',
       'ia_twyfords_catalogue_1894_cliffe_vale',
+      'tna_bt51_76_229050',
+      'tna_bt51_107_371877',
+      'gazette_1964_43535_p67_johnson_bros',
+      'gazette_1966_43953_p4720_johnson_bros',
     ],
   },
 
@@ -4516,6 +4531,116 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'he_listed_1038007',
       'keele_1929_ash_hall_golf_menu',
       'london_gazette_15536_ash_hall_1802',
+    ],
+  },
+  'milton-village-parish-and-cruck-house': {
+    routeTier: 'extension',
+    themeIds: ['village', 'corridor'],
+    timelineEras: ['Victorian', 'Edwardian & WWI', 'Interwar & WWII', 'Post-War'],
+    tone: 'everyday',
+    paragraphs: [
+      'Until 1960, a medieval cruck-built house still stood on Easters Road in Milton. Heavy curved oak timbers arched from ground to roof, holding up a frame older than every nearby street. Photographers recorded the rare timber cottage just before demolition cleared it away.',
+      "A few steps off Leek Road, Milton's parish story had started with a modest brick chapel built in 1848. On Sunday 30 March 1851, Curate John Anderson counted just twenty worshippers at morning prayer and thirty-one in the afternoon. By 1865, Milton gained its own consolidated chapelry of St Philip and St James.",
+      "Local landowners shaped the young parish for decades. In April 1885, Charles Leigh, Baron Norton, gifted extra land to enclose a larger churchyard for Milton's growing families. Thirty-six years later, in April 1921, an Order in Council formally transferred church patronage away from Baron Norton.",
+      "Milton's life as an independent civil parish lasted just twenty-eight years. Formed in 1894 out of rural Burslem, it began a year earlier than Kelly's directory later claimed. The boundary shifted twice to take in moorland ground and cede land to Hanley before the parish ended in April 1922.",
+      'Even after the civil parish vanished, St Philip and St James kept evolving at the heart of Milton. In 1963, architects Forshaw, Greaves and Partners drew bold redesign plans for the Victorian church. Builders extended the church in 1964 and added a new baptistry in 1968, leaving the landmark still welcoming Leek Road today.',
+    ],
+    spotToday:
+      'Stand beside St Philip and St James Church on Leek Road in Milton, then look toward Easters Road where the medieval cruck house survived until 1960.',
+    didYouKnow:
+      'In March 1851, just twenty early churchgoers and thirty-one afternoon regulars filled Milton’s brand-new brick chapel on Leek Road!',
+    openQuestions: [
+      {
+        question:
+          'Were any curved oak cruck blades salvaged when the Easters Road house was demolished in 1960?',
+        clue: 'Staffordshire Past Track 10682 preserves the exterior photograph, but county archaeology demolition notes have not yet been transcribed.',
+      },
+      {
+        question:
+          'What exact interior changes did Forshaw, Greaves & Partners propose in their 1963 church drawings?',
+        clue: 'Lambeth Palace Library holds the original signed 1963 architectural plans (ICBS 13383 ff.44–56) alongside the 1964 and 1968 Lichfield diocesan faculties.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Captures Stoke-on-Trent in 1960, the exact year Milton’s medieval cruck house on Easters Road was photographed before demolition.',
+      },
+    ],
+    sourceIds: [
+      'tna_rg13_2598_burslem_milton_1901',
+      'tna_rg78_1021_burslem_milton_1911',
+      'tna_rg15_12641_milton_1921',
+      'tna_rg15_12642_milton_1921',
+      'tna_os31_2685_milton_hanley_burslem_1887_1899',
+      'ba_ms917_114_milton_burial_ground_faculty_1885',
+      'sro_bc12_4_45_milton_church_extension_1964',
+      'sro_bc12_8_39_milton_baptistry_1968',
+      'tna_ho129_372_3_milton_1851',
+      'sro_milton_parish_d3383_d6210_d6874',
+      'gazette_1921_32280_p2657_milton_patronage',
+      'lpl_icbs_13383_milton_plans_1963',
+      'london_gazette_1865_milton_chapelry_23014',
+      'pasttrack_10682',
+    ],
+  },
+  'norton-in-the-moors-and-st-bartholomews': {
+    routeTier: 'extension',
+    themeIds: ['village', 'corridor'],
+    timelineEras: ['Tudor & Stuart', 'Georgian', 'Victorian', 'Edwardian & WWI'],
+    tone: 'uncanny',
+    paragraphs: [
+      'High on the windy ridge north of Milton sits Norton-in-the-Moors, an old moorland parish with deep roots. Its parish registers begin in 1576, quietly fixing a common claim that they opened two years earlier. For centuries, hill farmers and miners brought their children here to be named.',
+      "In 1738, Staffordshire mason Richard Trubshaw rebuilt St Bartholomew's Church in solid stone. For years it still answered to Stoke-upon-Trent, until the 1807 Rectory Act set Norton free as its own parish. By 1831, the rectory tithe return reached £457 under Rev. G. B. Wildig.",
+      "That same year, writer Samuel Lewis printed an odd mix-up in his national gazetteer. He gave Norton's church the wrong saint, calling it St James. Yet the 1843 tithe map and the 1851 church count, with ninety-six morning and one hundred thirty-one afternoon worshippers, proved St Bartholomew's held firm.",
+      'Coal seams soon drew families from quiet lanes to deep pits like Norton Colliery. Sending young boys down the pit instead of to school became a sharp local fight. In 1876, the Norton-in-the-Moors School Board set firm rules to bring colliery children into class.',
+      "During the First World War, architect J. H. Beckett reshaped the stone church for a bigger crowd. Builders rebuilt the chancel and south chapel in 1914 and added a north chapel in 1916. Listed Grade II in 1951, St Bartholomew's still stands guard over the moorland ridge today.",
+    ],
+    spotToday:
+      'Look up to the Grade II stone tower of St Bartholomew’s on Norton Lane, where moorland views stretch back south toward Milton and Bagnall.',
+    didYouKnow:
+      'In 1831, a famous national gazetteer blundered and renamed Norton-in-the-Moors parish church "St James" instead of St Bartholomew!',
+    openQuestions: [
+      {
+        question:
+          'Did any pre-1576 Tudor bishop’s transcripts for Norton-in-the-Moors survive in Lichfield diocesan archives?',
+        clue: 'Staffordshire Record Office parish registers (D3525–D6710) open in 1576, leaving the widely repeated secondary 1574 date uncorroborated.',
+      },
+      {
+        question:
+          'How quickly did Norton-in-the-Moors School Board bye-laws raise classroom attendance among colliery families after 1876?',
+        clue: 'Local school log books in Stoke-on-Trent City Archives could be compared against the 1876 London Gazette bye-laws notice.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Surveys the wider Potteries and northern moorland fringes around Norton-in-the-Moors during the late coal era.',
+      },
+    ],
+    sourceIds: [
+      'nhle_1195835_st_bartholomew_norton',
+      'tna_ho129_372_2_norton_1851',
+      'tna_ir29_32_162_norton_tithe_1843',
+      'tna_ir30_32_162_norton_tithe_map_1843',
+      'sro_norton_parish_d3525_d6710',
+      'gazette_1876_24377_p5776_norton_school_board',
+      'commons_2022_st_bartholomew_norton_7375703',
+      'commons_2006_st_bartholomew_norton_488691',
+      'ward_1843_norton_st_bartholomew',
+      'blb_nhle_1195835_st_bartholomew_norton',
+      'ia_lewis_1831_vol3_norton_on_the_moors',
+      'pasttrack_p6a3_33183',
     ],
   },
 };

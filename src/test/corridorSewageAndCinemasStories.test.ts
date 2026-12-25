@@ -88,7 +88,7 @@ describe('Corridor Sewage/Destructor/Baths & Cinemas/Dance Halls Stories regress
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5261);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
-    expect(STORIES_COUNT).toBe(58);
+    expect(STORIES_COUNT).toBe(60);
 
     for (const sid of [...SEWAGE_DESTRUCTOR_SOURCE_IDS, ...CINEMAS_DANCE_HALLS_SOURCE_IDS]) {
       expect(sid in SOURCES, `Missing sourceId: ${sid}`).toBe(true);

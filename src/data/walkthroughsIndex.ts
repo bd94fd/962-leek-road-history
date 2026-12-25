@@ -242,6 +242,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.023336,
     lon: -2.159926,
   },
+  'milton-parish-cruck-house': {
+    shortTitle: 'Milton Parish & Easters Road Cruck House',
+    lat: 53.0499,
+    lon: -2.1426,
+  },
   'milton-railway-station': {
     shortTitle: 'Milton Station',
     lat: 53.05083,
@@ -256,6 +261,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Northwood School (1857–1971)',
     lat: 53.029904,
     lon: -2.16754,
+  },
+  'norton-in-the-moors-parish-ridge': {
+    shortTitle: 'Norton-in-the-Moors Parish Ridge',
+    lat: 53.0609,
+    lon: -2.1588,
   },
   'potteries-loop-line': {
     shortTitle: 'Potteries Loop Line',

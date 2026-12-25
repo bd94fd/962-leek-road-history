@@ -2670,6 +2670,35 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2015_ash_bank_road_a52_4578302.jpg',
     ],
   },
+  {
+    id: 'milton-parish-cruck-house',
+    shortTitle: 'Milton Parish & Easters Road Cruck House',
+    lat: 53.0499,
+    lon: -2.1426,
+    imageFile: 'pasttrack_1960_cruck_house_easters_road_milton_10682.jpg',
+    secondaryImageFiles: [
+      'potteries_1890_os_milton_overview.jpg',
+      'pasttrack_st_philip_and_st_james_church_milton_28160.jpg',
+      'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
+      'pasttrack_1964_adams_street_milton_stoke_on_trent_33156.jpg',
+      'pasttrack_1964_leek_new_road_milton_stoke_on_trent_33175.jpg',
+      'pasttrack_1965_milton_norton_and_beyond_from_forresters_b_33212.jpg',
+      'commons_2007_st_phillip_and_st_james_church_milton_geograph_3.jpg',
+    ],
+  },
+  {
+    id: 'norton-in-the-moors-parish-ridge',
+    shortTitle: 'Norton-in-the-Moors Parish Ridge',
+    lat: 53.0609,
+    lon: -2.1588,
+    imageFile: 'pasttrack_1964_view_from_norton_lane_towards_bagnal_33183.jpg',
+    secondaryImageFiles: [
+      'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
+      'commons_2006_st_bartholomew_norton_488691.jpg',
+      'pasttrack_1964_biddulph_valley_norton_colliery_33197.jpg',
+      'commons_2022_st_bartholomew_norton_7375703.jpg',
+    ],
+  },
 ];
 
 export const LANDMARK_INDEX_BY_ID: ReadonlyMap<string, LandmarkIndexEntry> = new Map(

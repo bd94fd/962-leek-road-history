@@ -4087,6 +4087,40 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'thepotteries_maps_1937_ash',
     ],
   },
+  {
+    id: 'milton-parish-cruck-house',
+    title: 'SS Philip & James Parish Church & Easters Road Cruck House, Milton',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1848–1968',
+    summary:
+      'Historic Milton village centre spanning the medieval cruck-built house on Easters Road (photographed 1960 before demolition), the 1848 chapel and 1865 consolidated chapelry of SS Philip and James, Baron Norton’s 1885 burial ground gift and 1921 patronage transfer, Milton’s 1894–1922 civil parish, and the 1963–1968 Forshaw, Greaves & Partners church redesign.',
+    sourceIds: [
+      'pasttrack_10682',
+      'tna_ho129_372_3_milton_1851',
+      'london_gazette_1865_milton_chapelry_23014',
+      'ba_ms917_114_milton_burial_ground_faculty_1885',
+      'gazette_1921_32280_p2657_milton_patronage',
+      'lpl_icbs_13383_milton_plans_1963',
+    ],
+  },
+  {
+    id: 'norton-in-the-moors-parish-ridge',
+    title: 'Norton-in-the-Moors Historic Parish Ridge & Norton Lane',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1576–1916',
+    summary:
+      'Moorland parish ridge of Norton-in-the-Moors (SJ 893 514) anchored by parish registers from 1576, Richard Trubshaw’s 1738 rebuild of St Bartholomew’s, the 1807 Rectory Act separation, the 1843 Tithe Award, the 1851 Religious Census, 1876 School Board bye-laws for moorland colliery children, and J. H. Beckett’s 1914–1916 chapels.',
+    sourceIds: [
+      'nhle_1195835_st_bartholomew_norton',
+      'sro_norton_parish_d3525_d6710',
+      'tna_ho129_372_2_norton_1851',
+      'gazette_1876_24377_p5776_norton_school_board',
+      'ward_1843_norton_st_bartholomew',
+      'pasttrack_p6a3_33183',
+    ],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
