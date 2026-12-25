@@ -33,7 +33,7 @@ describe('Batch 4A — 140 Verified Staffordshire Past Track (100) & ThePotterie
     expect(pastTrackSources.some((e) => e.resourceId === '21474')).toBe(false);
   });
 
-  it('keeps all 32 wider_potteries_unpinned Batch 4A plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
+  it('keeps all wider_potteries_unpinned Batch 4A plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
     const pinnedFiles = new Set(
       LANDMARK_INDEX.flatMap((lm) => [lm.imageFile, ...(lm.secondaryImageFiles ?? [])])
     );
@@ -48,7 +48,7 @@ describe('Batch 4A — 140 Verified Staffordshire Past Track (100) & ThePotterie
           entry.sourceId.startsWith('thepotteries_b4a_')) &&
         entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(32);
+    expect(unpinned.length).toBe(64);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -58,7 +58,7 @@ describe('Batch 4A — 140 Verified Staffordshire Past Track (100) & ThePotterie
     }
   });
 
-  it('wires all 108 Story-matched Batch 4A plates into STORY_INLINE_PHOTOS across 28 Stories without duplicates', () => {
+  it('wires curated Story-matched Batch 4A plates into STORY_INLINE_PHOTOS without duplicates', () => {
     const coverFiles = LOCAL_STORIES.map((story) => story.heroImageFile);
     expect(new Set(coverFiles).size).toBe(coverFiles.length);
 
@@ -91,7 +91,7 @@ describe('Batch 4A — 140 Verified Staffordshire Past Track (100) & ThePotterie
           entry.sourceId.startsWith('thepotteries_b4a_')) &&
         entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(108);
+    expect(storyMatched.length).toBe(76);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

@@ -23,7 +23,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
     expect(wave3Entries.filter((e) => e.sourceId.startsWith('europeana_wave3_')).length).toBe(9);
   });
 
-  it('keeps all 77 wider_potteries_unpinned Wave 3 plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
+  it('keeps all wider_potteries_unpinned Wave 3 plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
     const pinnedFiles = new Set(
       LANDMARK_INDEX.flatMap((lm) => [lm.imageFile, ...(lm.secondaryImageFiles ?? [])])
     );
@@ -36,7 +36,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
       (entry) =>
         entry.sourceId.includes('_wave3_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(77);
+    expect(unpinned.length).toBe(100);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -46,7 +46,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
     }
   });
 
-  it('wires all 31 unique Story-matched Wave 3 plates into STORY_INLINE_PHOTOS across 6 Stories without duplicate covers', () => {
+  it('wires curated Story-matched Wave 3 anchor plates into STORY_INLINE_PHOTOS without duplicate covers', () => {
     const coverFiles = LOCAL_STORIES.map((story) => story.heroImageFile);
     expect(new Set(coverFiles).size).toBe(coverFiles.length);
 
@@ -81,7 +81,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
     const storyMatched = imageManifest.filter(
       (entry) => entry.sourceId.includes('_wave3_') && entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(31);
+    expect(storyMatched.length).toBe(8);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

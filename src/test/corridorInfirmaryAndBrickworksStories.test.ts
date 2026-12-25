@@ -103,7 +103,8 @@ describe('Corridor Infirmary/Workhouse & Brickworks/Marl Holes Stories regressio
     expect(storyA).toBeDefined();
     expect(storyB).toBeDefined();
 
-    expect(storyA?.heroImageFile).toBe('wellcome_1866_north_staffs_new_infirmary_hartshill.jpg');
+    expect(storyA?.heroImageFile).toBe('bfa_1927_epw020009_the_north_staffordshir.jpg');
+    expect(storyA?.landmarkId).toBe('hartshill-royal-infirmary-and-workhouse');
     expect(storyB?.heroImageFile).toBe('pasttrack_marl_hole_and_coal_mine_berry_hill_s_11787.jpg');
 
     const covers = LOCAL_STORIES.map((s) => s.heroImageFile);

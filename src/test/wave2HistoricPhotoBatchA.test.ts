@@ -20,7 +20,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
     expect(wave2aEntries.length).toBe(56);
   });
 
-  it('keeps all 8 wider_potteries_unpinned Wave 2 Batch A plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
+  it('keeps all wider_potteries_unpinned Wave 2 Batch A plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
     const pinnedFiles = new Set(
       LANDMARK_INDEX.flatMap((lm) => [lm.imageFile, ...(lm.secondaryImageFiles ?? [])])
     );
@@ -33,7 +33,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(8);
+    expect(unpinned.length).toBe(11);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -43,7 +43,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
     }
   });
 
-  it('wires all 48 corridor Wave 2 Batch A plates into STORY_INLINE_PHOTOS across 17 matching Stories without duplicate covers', () => {
+  it('wires curated corridor Wave 2 Batch A plates into STORY_INLINE_PHOTOS without duplicate covers', () => {
     const coverFiles = LOCAL_STORIES.map((story) => story.heroImageFile);
     expect(new Set(coverFiles).size).toBe(coverFiles.length);
 
@@ -72,7 +72,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope !== 'wider_potteries_unpinned'
     );
-    expect(corridorWave2a.length).toBe(48);
+    expect(corridorWave2a.length).toBe(45);
     for (const entry of corridorWave2a) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

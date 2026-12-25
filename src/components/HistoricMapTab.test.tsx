@@ -86,7 +86,7 @@ describe('mapData integrity', () => {
       // Bounding box around Bucknall / Hanley, Stoke-on-Trent
       expect(landmark.lat).toBeGreaterThan(52.99);
       expect(landmark.lat).toBeLessThan(53.1);
-      expect(landmark.lon).toBeGreaterThan(-2.2);
+      expect(landmark.lon).toBeGreaterThan(-2.22);
       expect(landmark.lon).toBeLessThan(-1.9);
     }
   });

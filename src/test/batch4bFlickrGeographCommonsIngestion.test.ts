@@ -77,7 +77,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
     expect(batch4bGeoIds.size).toBeGreaterThanOrEqual(55);
   });
 
-  it('keeps all 11 wider_potteries_unpinned Batch 4B plates (including re-scoped #18 Walsall PMT and #82 golf course) out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
+  it('keeps all wider_potteries_unpinned Batch 4B plates (including re-scoped #18 Walsall PMT and #82 golf course) out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
     const pinnedFiles = new Set(
       LANDMARK_INDEX.flatMap((lm) => [lm.imageFile, ...(lm.secondaryImageFiles ?? [])])
     );
@@ -93,7 +93,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(11);
+    expect(unpinned.length).toBe(53);
     expect(unpinned.some((e) => e.sourceId === 'flickr_b4b_49958628388')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_6088781')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_8007773')).toBe(true);
@@ -106,7 +106,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
     }
   });
 
-  it('wires all 106 Story-matched Batch 4B plates into STORY_INLINE_PHOTOS across 25 Stories without duplicates', () => {
+  it('wires curated Story-matched Batch 4B plates into STORY_INLINE_PHOTOS without duplicates', () => {
     const coverFiles = LOCAL_STORIES.map((story) => story.heroImageFile);
     expect(new Set(coverFiles).size).toBe(coverFiles.length);
 
@@ -138,7 +138,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(106);
+    expect(storyMatched.length).toBe(64);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

@@ -12,6 +12,8 @@ import {
   validatePr176StoriesUiRegressions,
   validatePublicIsolationAndWalkCopy,
   validateStatutoryHeritageStoryParity,
+  validateStoryCoverPhotographicMedium,
+  validateStoryLandmarkHistoricPhotoPairing,
   validateStoryNarrativePolish,
   validateTwoTabDocsParity,
   validateWiderPotteriesIsolation,
@@ -3813,6 +3815,21 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   for (const err of validateCrossStoryUniqueCovers({
     stories: localStoriesMod.LOCAL_STORIES || [],
     landingHeroFile,
+  })) {
+    addError(err);
+  }
+
+  const manifestByFileForCoverage = new Map(manifestList.map((entry) => [entry.file, entry]));
+  for (const err of validateStoryCoverPhotographicMedium({
+    stories: storiesList,
+    manifestByFile: manifestByFileForCoverage,
+  })) {
+    addError(err);
+  }
+  for (const err of validateStoryLandmarkHistoricPhotoPairing({
+    stories: storiesList,
+    landmarks: mapDataMod.MAP_LANDMARKS ?? [],
+    manifestByFile: manifestByFileForCoverage,
   })) {
     addError(err);
   }

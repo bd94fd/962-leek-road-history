@@ -2529,10 +2529,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Bucknall China Works, Bucknall Village',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '2015 (Geograph 4535434)',
+    era: '1964–1974 / 2015',
     summary:
-      'Pottery works premises in Bucknall village close to the River Trent bridge and Finney Gardens (JThomas, CC BY-SA 2.0).',
-    sourceIds: ['nls_os_maps', 'commons_geograph_4535434'],
+      'Pottery works premises in Bucknall village close to the River Trent bridge and Finney Gardens, paired with 1964 and 1974 photographs of nearby Bucknall flint-calcining kilns on Ruxley Road and Werrington Road.',
+    sourceIds: ['nls_os_maps', 'commons_geograph_4535434', 'pasttrack_38986', 'pasttrack_15362'],
   },
   {
     id: 'railway-bridge-north-bucknall',
@@ -4015,13 +4015,15 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Birches Head Water Reservoir & Staffordshire Potteries Waterworks',
     category: 'Waterway & Canal',
     isCoreLandmark: false,
-    era: '1846–1960 / 2007',
+    era: '1846–1963 / 2007',
     summary:
       'Ridge-top service reservoir above Birches Head and Sneyd Green fed by Moorlands springs from Wall Grange under the Staffordshire Potteries Waterworks Acts (1847–1928) and Water Board supply network.',
     sourceIds: [
       'ukla_1847_staffs_potteries_waterworks',
       'london_gazette_22448_waterworks_ext_1860',
       'commons_severn_trent_reservoir_at_birches_head_sne',
+      'pasttrack_p6a3_38272',
+      'pasttrack_p6a3_30528',
     ],
   },
   {
@@ -4037,6 +4039,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1969_berry_hill_44961',
       'pasttrack_7089',
     ],
+  },
+  {
+    id: 'hartshill-royal-infirmary-and-workhouse',
+    title: 'North Staffordshire Royal Infirmary & Spittals Workhouse, Hartshill',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1866–1948 / 2025',
+    summary:
+      'Hartshill ridge campus combining the voluntary North Staffordshire Royal Infirmary (moved here from Etruria in 1869) and the neighbouring London Road Public Assistance Institution (formerly Spittals Workhouse, later City General Hospital), now Royal Stoke University Hospital.',
+    sourceIds: ['bfa_epw020009', 'bfa_epw020067', 'commons_2025_aerial_view_of_royal_stoke_uni'],
   },
 ];
 

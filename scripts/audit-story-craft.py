@@ -442,6 +442,26 @@ def evaluate_craft_gates(
     if dup_photos:
         failures.append(f"duplicate photo(s) within story: {', '.join(dup_photos)}")
 
+    cues_by_para: dict[int, int] = collections.Counter()
+    seen_why: dict[str, str] = {}
+    for cue in story["inlinePhotos"]:
+        p_idx = cue.get("paragraphIndex")
+        if isinstance(p_idx, int):
+            cues_by_para[p_idx] += 1
+        raw_why = str(cue.get("whyItMatters") or "").strip()
+        if raw_why:
+            norm_why = re.sub(r"\s+", " ", raw_why.lower())
+            if norm_why in seen_why:
+                failures.append(
+                    f"duplicate whyItMatters on {cue['file']} (matches {seen_why[norm_why]})"
+                )
+            else:
+                seen_why[norm_why] = cue["file"]
+
+    for p_idx, count in sorted(cues_by_para.items()):
+        if count > 3:
+            failures.append(f"paragraphIndex {p_idx} has {count} inline photo cues (> 3)")
+
     if wider_leaks:
         failures.append(f"wider_potteries_unpinned leak(s): {', '.join(wider_leaks)}")
 

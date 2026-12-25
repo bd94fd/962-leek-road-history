@@ -1,5 +1,29 @@
 [
   {
+    "file": "bfa_1927_epw020009_the_north_staffordshir.jpg",
+    "caption": "Britain from Above 1927 EPW020009: The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927",
+    "alt": "Oblique monochrome Aerofilms aerial photograph (1927, EPW020009) from Britain from Above showing The North Staffordshire Royal Infirmary, Hartshill, from the south-west, 1927 in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Historic England / Britain from Above (Aerofilms)",
+    "archiveRef": "EPW020009",
+    "sourceId": "bfa_epw020009",
+    "creator": "Aerofilms Ltd",
+    "date": "1927",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW020009",
+    "v": {
+      "480": "41f0b5b3",
+      "w": 580,
+      "h": 490,
+      "p": "p",
+      "f": "59c8da46",
+      "a": {
+        "480": "71dce3e2",
+        "f": "1ce6af7e"
+      }
+    }
+  },
+  {
     "file": "bfa_1931_epw036108_hanley_park_caldon_canal.jpg",
     "caption": "Britain from Above 1931 EPW036108 aerial view of Hanley Park, the Caldon Canal and environs, Hanley",
     "alt": "Oblique monochrome 1931 Aerofilms aerial photograph showing Hanley Park, the winding Caldon Canal, terraced housing and industrial works looking towards the Trent valley",
