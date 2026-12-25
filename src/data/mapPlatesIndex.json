@@ -120,6 +120,30 @@
     }
   },
   {
+    "file": "bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg",
+    "caption": "Britain from Above August 1933 EPW042672 oblique aerial of Harrison and Son Phoenix Chemical Works, Hanley (SJ886477; note that Aerofilms coverage stops west of OS Easting 389000)",
+    "alt": "Oblique monochrome Aerofilms aerial photograph taken in August 1933 showing Harrison and Son Phoenix Chemical Works, Hanley around National Grid reference SJ886477 west of OS Easting 389000 (EPW042672)",
+    "category": "Maps & Aerials",
+    "source": "Historic England / Britain from Above (Aerofilms)",
+    "archiveRef": "EPW042672",
+    "sourceId": "bfa_epw042672",
+    "date": "August 1933",
+    "creator": "Aerofilms Ltd",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EPW042672",
+    "v": {
+      "480": "10307b83",
+      "w": 580,
+      "h": 486,
+      "p": "p",
+      "f": "b54e13ca",
+      "a": {
+        "480": "878bdf0c",
+        "f": "2e573656"
+      }
+    }
+  },
+  {
     "file": "bfa_1937_epw053357_bucknall_new_road.jpg",
     "caption": "Britain from Above 1937 EPW053357 aerial view of residential area off Bucknall New Road, Hanley",
     "alt": "Oblique monochrome 1937 Aerofilms aerial photograph looking across interwar residential terraces, potbanks and Bucknall New Road in Hanley towards Bucknall",
@@ -3895,6 +3919,30 @@
       "a": {
         "480": "369a3b53",
         "f": "75ddc2f2"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.jpg",
+    "caption": "May 1930 archival photograph of Stoke-on-Trent Historical Pageant & Wedgwood Bicentenary Celebrations, Hanley Park (Hanley Park / Northwood corridor, Past Track 22176)",
+    "alt": "May 1930 archival photograph depicting Stoke-on-Trent Historical Pageant & Wedgwood Bicentenary Celebrations, Hanley Park in the Hanley Park / Northwood area along the Leek Road corridor, Stoke-on-Trent (Past Track 22176)",
+    "category": "Historic Photographs",
+    "source": "Staffordshire Past Track",
+    "archiveRef": "Past Track 22176",
+    "sourceId": "pasttrack_22176",
+    "date": "May 1930",
+    "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=22176",
+    "v": {
+      "480": "0c76cc6a",
+      "w": 720,
+      "h": 456,
+      "p": "p",
+      "f": "51633eff",
+      "a": {
+        "480": "92c42229",
+        "f": "9ab0f921"
       }
     }
   },

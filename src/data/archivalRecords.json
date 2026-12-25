@@ -598,6 +598,54 @@
       "location": "Trent Vale, Stoke-on-Trent",
       "postcode": "ST4",
       "reason": "Wave 3 strict separation guardrail: The 310-house Sutton Dwellings Trust estate at Trent Vale (opened 1929) is strictly separate from the 403-house Sutton Dwellings Trust estate at Abbey Hulton (opened from 1933)."
+    },
+    {
+      "name": "S. Wenger Limited (Newcastle-upon-Tyne)",
+      "location": "Newcastle-upon-Tyne, Tyne and Wear",
+      "postcode": "NE1",
+      "reason": "Wave 4 homonym exclusion: Newcastle-upon-Tyne firm S. Wenger Limited is unrelated to Wengers (Etruria) Ltd, ceramic colour manufacturers of Etruria, Stoke-on-Trent; strictly excluded."
+    },
+    {
+      "name": "Geo. Harrison & Sons (Bradford)",
+      "location": "Bradford, West Yorkshire",
+      "postcode": "BD1",
+      "reason": "Wave 4 homonym exclusion: Bradford company Geo. Harrison & Sons is unrelated to Harrison & Son (Hanley) Ltd of Phoenix Chemical Works, Bath Street / Garth Street, Hanley; strictly excluded."
+    },
+    {
+      "name": "Fenton deeds (Northumberland)",
+      "location": "Northumberland",
+      "postcode": "NE71",
+      "reason": "Wave 4 homonym exclusion: Northumberland Fenton estate deeds are unrelated to Fenton, Stoke-on-Trent, Staffordshire; strictly excluded."
+    },
+    {
+      "name": "James Hancock & Son (Worcester)",
+      "location": "Worcester, Worcestershire",
+      "postcode": "WR1",
+      "reason": "Wave 4 homonym exclusion: Worcester ceramic colour makers James Hancock & Son are unrelated to the Caldon Canal / Hanley / Etruria chemical works cluster; strictly excluded."
+    },
+    {
+      "name": "Modern personal insolvencies (Wenger / Harrison / Podmore / Wedgwood)",
+      "location": "National (London Gazette)",
+      "postcode": "N/A",
+      "reason": "Wave 4 privacy and homonym exclusion: Unrelated modern personal bankruptcy and insolvency notices carrying living-person PII are strictly excluded."
+    },
+    {
+      "name": "SS Etruria (Cunard ocean liner)",
+      "location": "Atlantic / Liverpool",
+      "postcode": "N/A",
+      "reason": "Wave 4 homonym exclusion: The Cunard steamship SS Etruria is unrelated to Etruria Hall and Wedgwood’s Etruria Works in Stoke-on-Trent; strictly excluded."
+    },
+    {
+      "name": "Liverpool International Garden Festival (1984)",
+      "location": "Liverpool, Merseyside",
+      "postcode": "L17",
+      "reason": "Wave 4 homonym exclusion: The 1984 Liverpool International Garden Festival is strictly separate from the 1986 Stoke-on-Trent National Garden Festival at Etruria; strictly excluded."
+    },
+    {
+      "name": "Etruscan Bone Mill (NHLE 1195818) — Pre-existing Listing",
+      "location": "Etruria, Stoke-on-Trent",
+      "postcode": "ST1 4PE",
+      "reason": "Wave 4 deduplication guardrail: NHLE 1195818 (Etruscan Bone Mill) is already registered in STATUTORY_HERITAGE_RECORDS and must not be duplicated alongside Wave 4 listings NHLE 1195817, 1291071, and 1297934."
     }
   ],
   "archives": [
@@ -8474,6 +8522,101 @@
       ],
       "transcriptionText": "Thirty-five independently verified net-new primary records documenting the transformation of Abbey Hulton from pre-estate Copeland Farm pasture (1922) and Sandholes refuse tipping (1924) into major interwar council estates and the 403-house Sutton Dwellings Trust estate (from 1933, strictly separate from the 310-house 1929 Trent Vale estate). Covers the 1900 William Richard Sutton will (CHAR 12/6/23), Treasury Solicitor schemes, signed Trustees minutes (ACC/2983/031–034), the 1924 Wheatley Act, 1930 Greenwood Act, and 1936 Housing Act, Stoke-on-Trent’s 1933 first-in-England five-year slum clearance plan, Tinkersclough & Hanley confirmation orders (HLG 23), Hamilton Road school expansion (ED 21), mandatory moving-day Zyklon B furniture fumigation from 12 Nov 1934 (Wellcome MOH 1934), the 1936 Abbey Hulton Ante-natal Clinic (136 mothers) and Abbey Pharmacy, 1937 GPO postman appointment, and cumulative 1925–1938 total of 7,583 Corporation houses.",
       "notes": "Wave 3 Part 2 dossier; strictly separates the 403-house Abbey Hulton Sutton Dwellings estate (from 1933) from the 310-house Trent Vale estate (opened 1929)."
+    },
+    {
+      "id": "rec-corridor-colour-glaze-chemical-works-1878-1972",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 31/43723–43724, BT 31/41298–41299/44182, BT 51/75/226046, RAIL 532/181, LAB 10/711, LT 13/2616, BT 70/62/S1279/38, BT 28/482, DSIR 26/897, DSIR 26/67, HLG 55/224; LG 24568, 30714, 33295, 43421, 43607, 44406, 45500; Hansard 1899–1963; IA 1914–1920; Wellcome 1910, 1958–1959; Alkali Act 1906 & S.I. 1958/497",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives (Kew), The London Gazette, UK Parliament Hansard, Internet Archive, Wellcome Collection, and UK Legislation (33 net-new primary records, 1878–1972).",
+      "sourceUrl": "https://beta.nationalarchives.gov.uk/catalogue/id/C11192779/",
+      "sourceIds": [
+        "tna_bt31_43723_harrison_son_hanley_fvol",
+        "tna_bt31_43724_harrison_son_hanley_avol",
+        "tna_bt31_41298_44182_wengers_etruria_fvol",
+        "tna_bt31_41299_44182_wengers_etruria_avol1",
+        "tna_bt51_75_226046_albert_wenger_design_1894",
+        "tna_rail532_181_wengers_etruria_sidings_1899_1957",
+        "tna_lab10_711_wengers_nspw_wages_1947",
+        "tna_lt13_2616_podmore_river_dove_1958",
+        "tna_bt70_62_s1279_38_blythe_colour_1938",
+        "tna_bt28_482_blythe_colour_storage_1942_1943",
+        "tna_dsir26_897_thorpe_lead_poisoning_1901_1909",
+        "tna_dsir26_67_fritted_lead_glaze_1901_1923",
+        "tna_hlg55_224_alkali_works_potteries_1958_1959",
+        "lg_1878_24568_emery_cobridge_dissolution",
+        "lg_1918_30714_keeling_walker_nonferrous",
+        "lg_1927_33295_podmore_potters_millers",
+        "lg_1964_43421_p7365_wengers_egm_winding_up",
+        "lg_1964_43421_p7367_wengers_liquidator",
+        "lg_1965_43607_phoenix_chemical_creditors",
+        "lg_1967_44406_phoenix_chemical_egm",
+        "lg_1971_45500_harrison_son_winding_up",
+        "hansard_1899_07_07_dilke_thorpe_oliver_glaze",
+        "hansard_1900_07_13_dilke_prendergast_fritted_lead",
+        "hansard_1912_07_17_hills_buxton_low_solubility",
+        "hansard_1958_05_14_stross_alkali_works_order",
+        "hansard_1963_04_29_stross_alkali_act_centenary",
+        "ia_1914_specimens_of_wengers_collection_etruria",
+        "wellcome_b22428707_thomason_fritted_lead_1910",
+        "ia_1919_ceramic_society_vol19_wengers_ramsden",
+        "wellcome_b30139697_stoke_moh_1958_alkali",
+        "wellcome_b30139703_stoke_moh_1959_kiln_reg",
+        "ukpga_1906_edw7_6_14_alkali_works_act",
+        "uksi_1958_497_alkali_works_order"
+      ],
+      "transcriptionText": "Thirty-three independently verified net-new primary records documenting the Caldon Canal ceramic colour, glaze, and chemical works cluster from 1878 to 1972. Traces Harrison & Son (Hanley) Ltd at Phoenix Chemical Works (Bath Street / Garth Street, Co. 65688, BT 31/43723–43724; 1965–1971 Gazette notices), Wengers (Etruria) Ltd (Co. 44182, BT 31/41298–41299; Albert Francis Wenger’s 1894 Parker Street design BT 51/75/226046; 1899–1957 NSR/LMS private sidings RAIL 532/181; 1914 museum catalogue; 1919–1920 Ceramic Society visit; 1947 NSPW wages arbitration LAB 10/711; 1964 voluntary winding-up), Emery of Cobridge (1878), Keeling & Walker (1918), Podmore potters millers (1927, 1958), and Blythe Colour Works (1938–1943). Pairs industrial records with Dr. T. E. Thorpe’s lead-poisoning and fritted-glaze solubility laboratory files (DSIR 26/897, DSIR 26/67), W. Thomason (1910), Sir Charles Dilke’s Commons debates (1899–1912), the 1906 Alkali Act, S.I. 1958/497, HLG 55/224, Dr. Barnett Stross’s 1958 and 1963 debates, and 1958–1959 Stoke-on-Trent MOH kiln registration reports.",
+      "notes": "Wave 4 Part 1 dossier (33 net-new primary records); includes TNA RAIL 532/181 without duplication in Part 2, with all homonyms logged in excludedHomonyms."
+    },
+    {
+      "id": "rec-etruria-hall-wedgwood-1930-pageant-1779-1991",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 43/64/39746, BT 43/70/304133, BT 50/50/37428, COPY 1/467/143, MH 13/84/83, C 54/10506/2, C 54/15116/19, HO 129/371/23, HO 129/371/17, MT 6/109/7, MT 6/1622/3, HO 45/19094, AT 42/75; LG 12740–52195 (11 notices); Hansard 1936–1991 (4 debates); NHLE 1195817, 1291071, 1297934; IA 1779, 1920, 1924",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives (Kew), The London Gazette, UK Parliament Hansard, Planning Data UK / Historic England NHLE, and Internet Archive (34 net-new primary records, 1779–1991).",
+      "sourceUrl": "https://beta.nationalarchives.gov.uk/catalogue/id/C13176474/",
+      "sourceIds": [
+        "tna_bt43_64_39746_wedgwood_plate_1846",
+        "tna_bt43_70_304133_wedgwood_dinner_1876",
+        "tna_bt50_50_37428_wedgwood_salad_bowl_1885",
+        "tna_copy1_467_143_etruria_works_postcards_1903",
+        "tna_mh13_84_83_lamaster_etruria_hall_1853",
+        "tna_c54_10506_2_etruria_methodists_1827_1828",
+        "tna_c54_15116_19_etruria_wesleyan_school_1857",
+        "tna_ho129_371_23_etruria_wesleyan_census_1851",
+        "tna_ho129_371_17_st_matthews_etruria_census_1851",
+        "tna_mt6_109_7_nsr_etruria_junction_1873",
+        "tna_mt6_1622_3_nsr_etruria_junction_1907",
+        "tna_ho45_19094_baronets_wedgwood_etruria_1942",
+        "tna_at42_75_ngf_derelict_land_1980_1986",
+        "lg_1786_12740_josiah_wedgwood_executor",
+        "lg_1842_20092_wedgwood_sons_retire_josiah2",
+        "lg_1870_23683_wedgwood_sons_retire_francis",
+        "lg_1889_25982_wedgwood_retire_godfrey_cecil",
+        "lg_1895_26610_shelton_iron_etruria_hall",
+        "lg_1953_39993_holditch_mines_etruria_hall",
+        "lg_1972_45856_etruria_road_side_roads_order",
+        "lg_1980_48278_etruria_road_a53_improvement",
+        "lg_1985_50331_etruria_ngf_parking_zones",
+        "lg_1988_51266_ngf86_etruria_hall_liquidation",
+        "lg_1990_52195_festival_park_path_diversion",
+        "hansard_1936_11_16_lloyd_wedgwood_bicentenary_1930",
+        "hansard_1986_04_22_lang_ngf_community_jobs",
+        "hansard_1986_06_05_skelmersdale_stoke_garden_festival",
+        "hansard_1991_05_22_shrewsbury_blatch_festival_park",
+        "nhle_etruria_1195817_etruria_hall",
+        "nhle_etruria_1291071_the_round_house",
+        "nhle_etruria_1297934_wesleyan_chapel",
+        "ia_1779_wedgwood_bentley_intaglios_catalogue",
+        "ia_1920_barnard_hodgkiss_artes_etruriae",
+        "ia_1924_wedgwood_sons_etruria_trade_catalogue"
+      ],
+      "transcriptionText": "Thirty-four independently verified net-new primary records and three statutory NHLE designations tracing Etruria Hall, Josiah Wedgwood’s Etruria Works, the 1930 Wedgwood Bicentenary Historical Pageant, and the 1986 National Garden Festival transformation into Festival Park (1779–1991). Covers the 1779 Wedgwood & Bentley intaglio catalogue, 1786–1889 Gazette estate and partnership succession notices, 1827–1857 Etruria Wesleyan Chapel and St Matthew’s Church deeds and 1851 Ecclesiastical Census returns (informants Jesse Shirley, Charles Copeland, and Henry Wynter), 1846–1885 registered tableware designs (BT 43, BT 50), 1853 Etruria Hall Local Board of Health correspondence (MH 13/84/83), 1873 and 1907 NSR Etruria Junction railway files (MT 6), 1895 Shelton Iron and 1953 Holditch Mines offices at Etruria Hall, 1903 Thomas Warham postcards (COPY 1/467/143), 1920 Artes Etruriae Renascuntur and 1924 trade catalogue, 1930 Wedgwood Bicentenary exhibition (Hansard 1936) and 1942 Baronets Wedgwood honours file (HO 45/19094), 1972 and 1986 NHLE listings (1195817 Grade II, 1291071 Grade II*, 1297934 Grade II), and 1980–1991 DoE Derelict Land (AT 42/75), Gazette, and Hansard records for the 1986 National Garden Festival and Festival Park.",
+      "notes": "Wave 4 Part 2 dossier (34 net-new primary records + 3 NHLE listings); excludes SS Etruria, Liverpool Garden Festival, and duplicate NHLE 1195818 / RAIL 532/181."
     }
   ],
   "followUpTasks": [

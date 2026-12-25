@@ -831,6 +831,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 60,
         labelPlacement: 'left',
       },
+      {
+        landmarkId: 'etruria-hall-wedgwood-works',
+        label: 'Etruria Hall',
+        xPercent: 12,
+        yPercent: 52,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'commons_1724_moll_staffordshire.jpg': [
@@ -1381,6 +1388,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Hanley Library & Museum',
         xPercent: 16,
         yPercent: 52,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'phoenix-chemical-works-hanley',
+        label: 'Phoenix Chemical Works',
+        xPercent: 12,
+        yPercent: 58,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'etruria-hall-wedgwood-works',
+        label: 'Etruria Hall & Wedgwood',
+        xPercent: 8,
+        yPercent: 44,
         labelPlacement: 'right',
       },
     ],
@@ -2010,6 +2031,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 56,
         labelPlacement: 'left',
       },
+      {
+        landmarkId: 'phoenix-chemical-works-hanley',
+        label: 'Phoenix Chemical Works',
+        xPercent: 24,
+        yPercent: 68,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png': [
@@ -2515,6 +2543,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 34,
         labelPlacement: 'left',
       },
+      {
+        landmarkId: 'etruria-hall-wedgwood-works',
+        label: 'Etruria Hall',
+        xPercent: 12,
+        yPercent: 52,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -2971,6 +3006,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 52,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'phoenix-chemical-works-hanley',
+        label: 'Phoenix Chemical Works',
+        xPercent: 12,
+        yPercent: 58,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'etruria-hall-wedgwood-works',
+        label: 'Etruria Hall & Wedgwood',
+        xPercent: 8,
+        yPercent: 44,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -3234,6 +3283,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Hanley Library & Museum',
         xPercent: 16,
         yPercent: 52,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'etruria-hall-wedgwood-works',
+        label: 'Etruria Hall & Festival Park',
+        xPercent: 8,
+        yPercent: 44,
         labelPlacement: 'right',
       },
     ],

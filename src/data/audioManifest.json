@@ -4484,6 +4484,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:corridor-colour-glaze-chemical-works": {
+      "male": {
+        "src": "/audio/male/story-corridor-colour-glaze-chemical-works.mp3",
+        "durationSec": 116.67,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.39
+          },
+          {
+            "startSec": 3.99,
+            "endSec": 28.89
+          },
+          {
+            "startSec": 29.31,
+            "endSec": 51.66
+          },
+          {
+            "startSec": 52.08,
+            "endSec": 76.19
+          },
+          {
+            "startSec": 76.61,
+            "endSec": 94.04
+          },
+          {
+            "startSec": 94.46,
+            "endSec": 116.67
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-colour-glaze-chemical-works.mp3",
+        "durationSec": 107.55,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.13
+          },
+          {
+            "startSec": 3.73,
+            "endSec": 26.75
+          },
+          {
+            "startSec": 27.17,
+            "endSec": 47.14
+          },
+          {
+            "startSec": 47.56,
+            "endSec": 69.19
+          },
+          {
+            "startSec": 69.61,
+            "endSec": 86.71
+          },
+          {
+            "startSec": 87.13,
+            "endSec": 107.55
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:etruria-hall-wedgwood-and-1930-pageant": {
+      "male": {
+        "src": "/audio/male/story-etruria-hall-wedgwood-and-1930-pageant.mp3",
+        "durationSec": 104.65,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.33
+          },
+          {
+            "startSec": 3.93,
+            "endSec": 24.7
+          },
+          {
+            "startSec": 25.12,
+            "endSec": 43.53
+          },
+          {
+            "startSec": 43.95,
+            "endSec": 65.03
+          },
+          {
+            "startSec": 65.45,
+            "endSec": 84.39
+          },
+          {
+            "startSec": 84.81,
+            "endSec": 104.65
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-etruria-hall-wedgwood-and-1930-pageant.mp3",
+        "durationSec": 96.11,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.51
+          },
+          {
+            "startSec": 4.11,
+            "endSec": 21.37
+          },
+          {
+            "startSec": 21.79,
+            "endSec": 39.69
+          },
+          {
+            "startSec": 40.11,
+            "endSec": 58.77
+          },
+          {
+            "startSec": 59.19,
+            "endSec": 77.15
+          },
+          {
+            "startSec": 77.57,
+            "endSec": 96.11
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

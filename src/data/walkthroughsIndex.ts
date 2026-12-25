@@ -137,6 +137,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0307,
     lon: -2.1292,
   },
+  'etruria-hall-wedgwood-works': {
+    shortTitle: 'Etruria Hall & Wedgwood Works',
+    lat: 53.02614,
+    lon: -2.195227,
+  },
   'etruria-staircase-lock-caldon-junction': {
     shortTitle: 'Etruria Staircase Lock & Junction',
     lat: 53.0191,
@@ -276,6 +281,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Norton-in-the-Moors Parish Ridge',
     lat: 53.0609,
     lon: -2.1588,
+  },
+  'phoenix-chemical-works-hanley': {
+    shortTitle: 'Phoenix Chemical Works (Hanley)',
+    lat: 53.0218,
+    lon: -2.1778,
   },
   'potteries-loop-line': {
     shortTitle: 'Potteries Loop Line',

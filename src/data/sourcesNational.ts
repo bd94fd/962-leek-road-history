@@ -18630,4 +18630,537 @@ export const NATIONAL_SOURCES = {
     archiveRef: '26 Geo 5 & 1 Edw 8 c. 51 (Housing Act 1936)',
     url: 'https://www.legislation.gov.uk/ukpga/Geo5and1Edw8/26/51/contents',
   },
+  // Wave 4 Part 1 — Caldon Canal Colour, Glaze & Chemical Works (28 national records)
+  tna_bt31_43723_harrison_son_hanley_fvol: {
+    id: 'tna_bt31_43723_harrison_son_hanley_fvol',
+    label:
+      'The National Archives, Kew — BT 31/43723 (1900–1972): Harrison and Son (Hanley) Limited, Company No. 65688, F Volume',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/43723 (C11192779)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C11192779/',
+  },
+  tna_bt31_43724_harrison_son_hanley_avol: {
+    id: 'tna_bt31_43724_harrison_son_hanley_avol',
+    label:
+      'The National Archives, Kew — BT 31/43724 (1900–1972): Harrison and Son (Hanley) Limited, Company No. 65688, A Volume',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/43724 (C11192780)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C11192780/',
+  },
+  tna_bt31_41298_44182_wengers_etruria_fvol: {
+    id: 'tna_bt31_41298_44182_wengers_etruria_fvol',
+    label:
+      'The National Archives, Kew — BT 31/41298/44182 (1895–1966): Wengers (Etruria) Limited, Company No. 44182, F Volume',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/41298/44182 (C5035447)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5035447/',
+  },
+  tna_bt31_41299_44182_wengers_etruria_avol1: {
+    id: 'tna_bt31_41299_44182_wengers_etruria_avol1',
+    label:
+      'The National Archives, Kew — BT 31/41299/44182 (1895–1966): Wengers (Etruria) Limited, Company No. 44182, A Volume 1',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/41299/44182 (C5035448)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5035448/',
+  },
+  tna_bt51_75_226046_albert_wenger_design_1894: {
+    id: 'tna_bt51_75_226046_albert_wenger_design_1894',
+    label:
+      'The National Archives, Kew — BT 51/75/226046 (24 Jan 1894): Registered Class 4 design 226046 by Albert Francis Wenger, Parker Street, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 51/75/226046 (C10196884)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C10196884/',
+  },
+  tna_rail532_181_wengers_etruria_sidings_1899_1957: {
+    id: 'tna_rail532_181_wengers_etruria_sidings_1899_1957',
+    label:
+      'The National Archives, Kew — RAIL 532/181 (1899–1957): North Staffordshire Railway and LMS private sidings agreement with Wengers Ltd at Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/181 (C6091272)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C6091272/',
+  },
+  tna_lab10_711_wengers_nspw_wages_1947: {
+    id: 'tna_lab10_711_wengers_nspw_wages_1947',
+    label:
+      'The National Archives, Kew — LAB 10/711 (1947): Wengers Ltd and National Society of Pottery Workers wages dispute at National Arbitration Tribunal',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LAB 10/711 (C1789636)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1789636/',
+  },
+  tna_lt13_2616_podmore_river_dove_1958: {
+    id: 'tna_lt13_2616_podmore_river_dove_1958',
+    label:
+      'The National Archives, Kew — LT 13/2616 (1958): Lands Tribunal case, W. Podmore and Sons Ltd v River Dove Water Board',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LT 13/2616 (C1425171)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1425171/',
+  },
+  tna_bt70_62_s1279_38_blythe_colour_1938: {
+    id: 'tna_bt70_62_s1279_38_blythe_colour_1938',
+    label:
+      'The National Archives, Kew — BT 70/62/S1279/38 (1938): Blythe Colour Works Ltd vitreous enamels trade accounts classification revision',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 70/62/S1279/38 (C6229836)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C6229836/',
+  },
+  tna_bt28_482_blythe_colour_storage_1942_1943: {
+    id: 'tna_bt28_482_blythe_colour_storage_1942_1943',
+    label:
+      'The National Archives, Kew — BT 28/482 (1942–1943): Ministry of Production wartime storage space review of Blythe Colour Works',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 28/482 (C3447241)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C3447241/',
+  },
+  tna_dsir26_897_thorpe_lead_poisoning_1901_1909: {
+    id: 'tna_dsir26_897_thorpe_lead_poisoning_1901_1909',
+    label:
+      'The National Archives, Kew — DSIR 26/897 (1901–1909): Dr. T. E. Thorpe Home Office pottery lead poisoning inquiry laboratory papers',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA DSIR 26/897 (C4893512)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4893512/',
+  },
+  tna_dsir26_67_fritted_lead_glaze_1901_1923: {
+    id: 'tna_dsir26_67_fritted_lead_glaze_1901_1923',
+    label:
+      'The National Archives, Kew — DSIR 26/67 (1901–1923): Government Chemist fritted lead glaze solubility testing papers for pottery manufacture',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA DSIR 26/67 (C1198642)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1198642/',
+  },
+  tna_hlg55_224_alkali_works_potteries_1958_1959: {
+    id: 'tna_hlg55_224_alkali_works_potteries_1958_1959',
+    label:
+      'The National Archives, Kew — HLG 55/224 (1958–1959): Ministry of Housing and Local Government Alkali Works Act 1958 questions on potteries',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 55/224 (C3728497)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C3728497/',
+  },
+  lg_1878_24568_emery_cobridge_dissolution: {
+    id: 'lg_1878_24568_emery_cobridge_dissolution',
+    label:
+      'The London Gazette, Issue 24568, p. 2339 (2 Apr 1878) — Partnership dissolution of Joseph P. Emery and Robert Emery, colour makers, Cobridge',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24568, p. 2339 (2 Apr 1878)',
+    url: 'https://www.thegazette.co.uk/London/issue/24568/page/2339',
+  },
+  lg_1918_30714_keeling_walker_nonferrous: {
+    id: 'lg_1918_30714_keeling_walker_nonferrous',
+    label:
+      'The London Gazette, Issue 30714, p. 6367 (31 May 1918) — Non-Ferrous Metal Industry Act licence granted to Keeling & Walker Ltd, Stoke-on-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 30714, p. 6367 (31 May 1918)',
+    url: 'https://www.thegazette.co.uk/London/issue/30714/page/6367',
+  },
+  lg_1927_33295_podmore_potters_millers: {
+    id: 'lg_1927_33295_podmore_potters_millers',
+    label:
+      'The London Gazette, Issue 33295, supp. 4674 (19 Jul 1927) — Partnership dissolution of William and Arthur James Podmore, potters millers',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33295, supp. 4674 (19 Jul 1927)',
+    url: 'https://www.thegazette.co.uk/London/issue/33295/supplement/4674',
+  },
+  lg_1964_43421_p7365_wengers_egm_winding_up: {
+    id: 'lg_1964_43421_p7365_wengers_egm_winding_up',
+    label:
+      'The London Gazette, Issue 43421, p. 7365 (28 Aug 1964) — Extraordinary General Meeting voluntary winding-up resolution for Wengers (Etruria) Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43421, p. 7365 (28 Aug 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43421/page/7365',
+  },
+  lg_1964_43421_p7367_wengers_liquidator: {
+    id: 'lg_1964_43421_p7367_wengers_liquidator',
+    label:
+      'The London Gazette, Issue 43421, p. 7367 (28 Aug 1964) — Appointment of liquidator for Wengers (Etruria) Ltd, Colour Manufacturers',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43421, p. 7367 (28 Aug 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43421/page/7367',
+  },
+  lg_1965_43607_phoenix_chemical_creditors: {
+    id: 'lg_1965_43607_phoenix_chemical_creditors',
+    label:
+      'The London Gazette, Issue 43607, p. 2985 (23 Mar 1965) — Creditors meeting notice at Phoenix Chemical Works, Garth Street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43607, p. 2985 (23 Mar 1965)',
+    url: 'https://www.thegazette.co.uk/London/issue/43607/page/2985',
+  },
+  lg_1967_44406_phoenix_chemical_egm: {
+    id: 'lg_1967_44406_phoenix_chemical_egm',
+    label:
+      'The London Gazette, Issue 44406, p. 9922 (12 Sep 1967) — Extraordinary General Meeting held at Phoenix Chemical Works, Garth Street, Hanley',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44406, p. 9922 (12 Sep 1967)',
+    url: 'https://www.thegazette.co.uk/London/issue/44406/page/9922',
+  },
+  lg_1971_45500_harrison_son_winding_up: {
+    id: 'lg_1971_45500_harrison_son_winding_up',
+    label:
+      'The London Gazette, Issue 45500, p. 11409 (21 Oct 1971) — Voluntary winding-up resolution for Harrison & Son (Hanley) Ltd',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45500, p. 11409 (21 Oct 1971)',
+    url: 'https://www.thegazette.co.uk/London/issue/45500/page/11409',
+  },
+  hansard_1899_07_07_dilke_thorpe_oliver_glaze: {
+    id: 'hansard_1899_07_07_dilke_thorpe_oliver_glaze',
+    label:
+      'UK Parliament Hansard — HC Deb 7 Jul 1899, Vol. 74: Sir Charles Dilke on Thorpe and Oliver fritted lead glaze report',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 7 Jul 1899, Vol. 74',
+    url: 'https://hansard.parliament.uk/commons/1899-07-07/debates/1159a820-4d14-49be-9788-26ff298f6f1c/',
+  },
+  hansard_1900_07_13_dilke_prendergast_fritted_lead: {
+    id: 'hansard_1900_07_13_dilke_prendergast_fritted_lead',
+    label:
+      'UK Parliament Hansard — HC Deb 13 Jul 1900, Vol. 85: Sir Charles Dilke on Dr. Prendergast and fritted lead glaze solubility',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 13 Jul 1900, Vol. 85',
+    url: 'https://hansard.parliament.uk/commons/1900-07-13/debates/8d379516-1c1f-4459-ae04-db9c68159ffe/',
+  },
+  hansard_1912_07_17_hills_buxton_low_solubility: {
+    id: 'hansard_1912_07_17_hills_buxton_low_solubility',
+    label:
+      'UK Parliament Hansard — HC Deb 17 Jul 1912, Vol. 41: Mr. Hills and Mr. Noel Buxton on low-solubility glaze committee',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 17 Jul 1912, Vol. 41',
+    url: 'https://hansard.parliament.uk/commons/1912-07-17/debates/5b58d257-480e-4e09-ba59-fe7f26afed35/',
+  },
+  hansard_1958_05_14_stross_alkali_works_order: {
+    id: 'hansard_1958_05_14_stross_alkali_works_order',
+    label:
+      'UK Parliament Hansard — HC Deb 14 May 1958, Vol. 588: Dr. Barnett Stross on Alkali, &c. Works Order 1958 and Potteries kilns',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 14 May 1958, Vol. 588',
+    url: 'https://hansard.parliament.uk/commons/1958-05-14/debates/0c839943-32d6-48f0-a93b-ddbbcd49803b/',
+  },
+  hansard_1963_04_29_stross_alkali_act_centenary: {
+    id: 'hansard_1963_04_29_stross_alkali_act_centenary',
+    label:
+      'UK Parliament Hansard — HC Deb 29 Apr 1963, Vol. 676: Dr. Barnett Stross on 1863 Alkali Act centenary and 1963 Order',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 Apr 1963, Vol. 676',
+    url: 'https://hansard.parliament.uk/commons/1963-04-29/debates/269667b1-06b0-4fb2-a637-7c402272d236/',
+  },
+  ukpga_1906_edw7_6_14_alkali_works_act: {
+    id: 'ukpga_1906_edw7_6_14_alkali_works_act',
+    label:
+      'UK Legislation — Alkali, &c. Works Regulation Act 1906 (6 Edw. 7 c. 14) statutory text governing industrial emissions',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '6 Edw. 7 c. 14 (Alkali, &c. Works Regulation Act 1906)',
+    url: 'https://www.legislation.gov.uk/ukpga/Edw7/6/14/contents',
+  },
+  uksi_1958_497_alkali_works_order: {
+    id: 'uksi_1958_497_alkali_works_order',
+    label:
+      'UK Legislation — The Alkali, &c. Works Order 1958 (S.I. 1958/497) bringing pottery kilns under Alkali Inspectorate control',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: 'S.I. 1958/497 (The Alkali, &c. Works Order 1958)',
+    url: 'https://www.legislation.gov.uk/uksi/1958/497/contents/made',
+  },
+  // Wave 4 Part 2 — Etruria Hall, Wedgwood & 1930 Historical Pageant (31 national records)
+  tna_bt43_64_39746_wedgwood_plate_1846: {
+    id: 'tna_bt43_64_39746_wedgwood_plate_1846',
+    label:
+      'The National Archives, Kew — BT 43/64/39746 (31 Dec 1846): Registered Class 4 earthenware plate design 39746 for Josiah Wedgwood and Sons, Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/64/39746 (C13176474)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C13176474/',
+  },
+  tna_bt43_70_304133_wedgwood_dinner_1876: {
+    id: 'tna_bt43_70_304133_wedgwood_dinner_1876',
+    label:
+      'The National Archives, Kew — BT 43/70/304133 (7 Oct 1876): Registered dinner ware RYC shape 304133 for Josiah Wedgwood and Sons, Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/70/304133 (C13179213)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C13179213/',
+  },
+  tna_bt50_50_37428_wedgwood_salad_bowl_1885: {
+    id: 'tna_bt50_50_37428_wedgwood_salad_bowl_1885',
+    label:
+      'The National Archives, Kew — BT 50/50/37428 (7 Nov 1885): Registered salad bowl design 37428 for J. Wedgwood and Sons, Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/50/37428 (C21946570)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C21946570/',
+  },
+  tna_copy1_467_143_etruria_works_postcards_1903: {
+    id: 'tna_copy1_467_143_etruria_works_postcards_1903',
+    label:
+      'The National Archives, Kew — COPY 1/467/143 (2 Nov 1903): Three postcard photographs of Etruria Works by Thomas Warham, copyright Reynolds Amor',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/467/143 (C14123498)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C14123498/',
+  },
+  tna_mh13_84_83_lamaster_etruria_hall_1853: {
+    id: 'tna_mh13_84_83_lamaster_etruria_hall_1853',
+    label:
+      'The National Archives, Kew — MH 13/84/83 (9 Dec 1853): Letter from John Lamaster at Etruria Hall to Earl Granville on Hanley and Shelton Local Board of Health',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/83 (C16292003)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C16292003/',
+  },
+  tna_c54_10506_2_etruria_methodists_1827_1828: {
+    id: 'tna_c54_10506_2_etruria_methodists_1827_1828',
+    label:
+      'The National Archives, Kew — C 54/10506/2 (1827–1828): Chancery Close Roll charitable trust deed for Methodists in Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/10506/2 (C19011226)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C19011226/',
+  },
+  tna_c54_15116_19_etruria_wesleyan_school_1857: {
+    id: 'tna_c54_15116_19_etruria_wesleyan_school_1857',
+    label:
+      'The National Archives, Kew — C 54/15116/19 (1857): Chancery Close Roll trust deed for Wesleyan Methodist school or chapel land in Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/15116/19 (C19123685)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C19123685/',
+  },
+  tna_ho129_371_23_etruria_wesleyan_census_1851: {
+    id: 'tna_ho129_371_23_etruria_wesleyan_census_1851',
+    label:
+      'The National Archives, Kew — HO 129/371/23 (30 Mar 1851): Ecclesiastical Census return for Wesleyan Chapel, Etruria (built 1802), informants Jesse Shirley and Charles Copeland',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/23 (C17370019)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C17370019/',
+  },
+  tna_ho129_371_17_st_matthews_etruria_census_1851: {
+    id: 'tna_ho129_371_17_st_matthews_etruria_census_1851',
+    label:
+      'The National Archives, Kew — HO 129/371/17 (30 Mar 1851): Ecclesiastical Census return for St Matthew’s Church, Etruria (built 1849), informant Henry Wynter',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 129/371/17 (C17370013)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C17370013/',
+  },
+  tna_mt6_109_7_nsr_etruria_junction_1873: {
+    id: 'tna_mt6_109_7_nsr_etruria_junction_1873',
+    label:
+      'The National Archives, Kew — MT 6/109/7 (1873): Board of Trade Railway Inspectorate file for North Staffordshire Railway, Etruria Junction',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/109/7 (C1030661)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1030661/',
+  },
+  tna_mt6_1622_3_nsr_etruria_junction_1907: {
+    id: 'tna_mt6_1622_3_nsr_etruria_junction_1907',
+    label:
+      'The National Archives, Kew — MT 6/1622/3 (1907): Board of Trade Railway Inspectorate file for North Staffordshire Railway, Etruria Junction',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/1622/3 (C1045975)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1045975/',
+  },
+  tna_ho45_19094_baronets_wedgwood_etruria_1942: {
+    id: 'tna_ho45_19094_baronets_wedgwood_etruria_1942',
+    label:
+      'The National Archives, Kew — HO 45/19094 (1942): Home Office honours file for Baronets Wedgwood of Etruria',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/19094 (C4755710)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4755710/',
+  },
+  tna_at42_75_ngf_derelict_land_1980_1986: {
+    id: 'tna_at42_75_ngf_derelict_land_1980_1986',
+    label:
+      'The National Archives, Kew — AT 42/75 (1980–1986): Department of the Environment Derelict Land file DL 802/109 on Stoke-on-Trent National Garden Festival reclamation funding',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA AT 42/75 (C11505334)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C11505334/',
+  },
+  lg_1786_12740_josiah_wedgwood_executor: {
+    id: 'lg_1786_12740_josiah_wedgwood_executor',
+    label:
+      'The London Gazette, Issue 12740, p. 149 (4 Apr 1786) — Estate notice naming Josiah Wedgwood of Etruria, Esq. as executor for Thomas Wedgwood of Burslem',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 12740, p. 149 (4 Apr 1786)',
+    url: 'https://www.thegazette.co.uk/London/issue/12740/page/149',
+  },
+  lg_1842_20092_wedgwood_sons_retire_josiah2: {
+    id: 'lg_1842_20092_wedgwood_sons_retire_josiah2',
+    label:
+      'The London Gazette, Issue 20092, p. 1086 (19 Apr 1842) — Partnership dissolution of Josiah Wedgwood and Sons at Etruria, retiring Josiah Wedgwood II',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20092, p. 1086 (19 Apr 1842)',
+    url: 'https://www.thegazette.co.uk/London/issue/20092/page/1086',
+  },
+  lg_1870_23683_wedgwood_sons_retire_francis: {
+    id: 'lg_1870_23683_wedgwood_sons_retire_francis',
+    label:
+      'The London Gazette, Issue 23683, p. 5590 (29 Nov 1870) — Partnership dissolution of Josiah Wedgwood and Sons at Etruria, retiring Francis Wedgwood',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23683, p. 5590 (29 Nov 1870)',
+    url: 'https://www.thegazette.co.uk/London/issue/23683/page/5590',
+  },
+  lg_1889_25982_wedgwood_retire_godfrey_cecil: {
+    id: 'lg_1889_25982_wedgwood_retire_godfrey_cecil',
+    label:
+      'The London Gazette, Issue 25982, p. 5385 (11 Oct 1889) — Partnership dissolution at Etruria retiring Godfrey Wedgwood in favour of his son Cecil Wedgwood',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25982, p. 5385 (11 Oct 1889)',
+    url: 'https://www.thegazette.co.uk/London/issue/25982/page/5385',
+  },
+  lg_1895_26610_shelton_iron_etruria_hall: {
+    id: 'lg_1895_26610_shelton_iron_etruria_hall',
+    label:
+      'The London Gazette, Issue 26610, p. 1889 (26 Mar 1895) — High Court petition by Shelton Iron, Steel and Coal Company Limited, registered at Etruria Hall',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26610, p. 1889 (26 Mar 1895)',
+    url: 'https://www.thegazette.co.uk/London/issue/26610/page/1889',
+  },
+  lg_1953_39993_holditch_mines_etruria_hall: {
+    id: 'lg_1953_39993_holditch_mines_etruria_hall',
+    label:
+      'The London Gazette, Issue 39993, p. 5656 (23 Oct 1953) — Voluntary liquidation of Holditch Mines Limited, registered office at Etruria Hall',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 39993, p. 5656 (23 Oct 1953)',
+    url: 'https://www.thegazette.co.uk/London/issue/39993/page/5656',
+  },
+  lg_1972_45856_etruria_road_side_roads_order: {
+    id: 'lg_1972_45856_etruria_road_side_roads_order',
+    label:
+      'The London Gazette, Issue 45856, p. 15178 (21 Dec 1972) — City of Stoke-on-Trent Etruria Road (Classified Roads) (Side Roads) Order 1972',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45856, p. 15178 (21 Dec 1972)',
+    url: 'https://www.thegazette.co.uk/London/issue/45856/page/15178',
+  },
+  lg_1980_48278_etruria_road_a53_improvement: {
+    id: 'lg_1980_48278_etruria_road_a53_improvement',
+    label:
+      'The London Gazette, Issue 48278, p. 11547 (14 Aug 1980) — Etruria Road (A53) Improvement Scheme naming Josiah Wedgwood Street, Etruria Vale Road, and Forge Lane',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48278, p. 11547 (14 Aug 1980)',
+    url: 'https://www.thegazette.co.uk/London/issue/48278/page/11547',
+  },
+  lg_1985_50331_etruria_ngf_parking_zones: {
+    id: 'lg_1985_50331_etruria_ngf_parking_zones',
+    label:
+      'The London Gazette, Issue 50331, p. 16700 (28 Nov 1985) — Traffic and residents parking zones for Josiah Wedgwood Street and Etruscan Street ahead of NGF 1986',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 50331, p. 16700 (28 Nov 1985)',
+    url: 'https://www.thegazette.co.uk/London/issue/50331/page/16700',
+  },
+  lg_1988_51266_ngf86_etruria_hall_liquidation: {
+    id: 'lg_1988_51266_ngf86_etruria_hall_liquidation',
+    label:
+      'The London Gazette, Issue 51266, p. 2868 (9 Mar 1988) — Voluntary liquidation of NGF 86 (Stoke-on-Trent, Staffordshire) Limited at Etruria Hall, ST1 5BQ',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 51266, p. 2868 (9 Mar 1988)',
+    url: 'https://www.thegazette.co.uk/London/issue/51266/page/2868',
+  },
+  lg_1990_52195_festival_park_path_diversion: {
+    id: 'lg_1990_52195_festival_park_path_diversion',
+    label:
+      'The London Gazette, Issue 52195, p. 11112 (27 Jun 1990) — City of Stoke-on-Trent (Festival Park) Public Path Diversion Order 1990 near Cobridge Road, Etruria',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 52195, p. 11112 (27 Jun 1990)',
+    url: 'https://www.thegazette.co.uk/London/issue/52195/page/11112',
+  },
+  hansard_1936_11_16_lloyd_wedgwood_bicentenary_1930: {
+    id: 'hansard_1936_11_16_lloyd_wedgwood_bicentenary_1930',
+    label:
+      'UK Parliament Hansard — HC Deb 16 Nov 1936, Vol. 317: Geoffrey Lloyd confirms Home Office mounted a special Stoke-on-Trent exhibition for the 1930 Wedgwood Bicentenary',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 16 Nov 1936, Vol. 317',
+    url: 'https://hansard.parliament.uk/Commons/1936-11-16/debates/212b153f-eff4-4a8c-945a-99b9989256c4/IndustrialMuseum',
+  },
+  hansard_1986_04_22_lang_ngf_community_jobs: {
+    id: 'hansard_1986_04_22_lang_ngf_community_jobs',
+    label:
+      'UK Parliament Hansard — HC Deb 22 Apr 1986, Vol. 96: Ian Lang reports Community Programme created two-thirds of the 1,500+ National Garden Festival jobs',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 Apr 1986, Vol. 96',
+    url: 'https://hansard.parliament.uk/Commons/1986-04-22/debates/e962edeb-96ed-4f1b-908c-ad9e1217b49e/LabourStatistics',
+  },
+  hansard_1986_06_05_skelmersdale_stoke_garden_festival: {
+    id: 'hansard_1986_06_05_skelmersdale_stoke_garden_festival',
+    label:
+      'UK Parliament Hansard — HL Deb 5 Jun 1986, Vol. 475: Lord Skelmersdale details 500 construction workers, 4 million visitor target, and permanent open space at Stoke Garden Festival',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 5 Jun 1986, Vol. 475',
+    url: 'https://hansard.parliament.uk/Lords/1986-06-05/debates/0f6edfe8-d4fa-4a2b-bad5-bb2cc1fa00ca/StokeGardenFestival',
+  },
+  hansard_1991_05_22_shrewsbury_blatch_festival_park: {
+    id: 'hansard_1991_05_22_shrewsbury_blatch_festival_park',
+    label:
+      'UK Parliament Hansard — HL Deb 22 May 1991, Vol. 529: Earl of Shrewsbury and Baroness Blatch cite the 1986 festival site transformation into Festival Park',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 22 May 1991, Vol. 529',
+    url: 'https://hansard.parliament.uk/Lords/1991-05-22/debates/3742b3fa-429e-4dc4-b43c-2d08b948aed5/InnerCitiesNeglect',
+  },
+  nhle_etruria_1195817_etruria_hall: {
+    id: 'nhle_etruria_1195817_etruria_hall',
+    label:
+      'Historic England / Planning Data UK — NHLE 1195817 (19 Apr 1972): Etruria Hall, Grade II Listed Building (53.02614, -2.195227)',
+    repository: 'Planning Data UK / Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1195817 (Grade II, 19 Apr 1972)',
+    url: 'https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1195817',
+  },
+  nhle_etruria_1291071_the_round_house: {
+    id: 'nhle_etruria_1291071_the_round_house',
+    label:
+      'Historic England / Planning Data UK — NHLE 1291071 (19 Apr 1972): The Round House, Etruria, Grade II* Listed Building (53.022893, -2.196613)',
+    repository: 'Planning Data UK / Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1291071 (Grade II*, 19 Apr 1972)',
+    url: 'https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1291071',
+  },
+  nhle_etruria_1297934_wesleyan_chapel: {
+    id: 'nhle_etruria_1297934_wesleyan_chapel',
+    label:
+      'Historic England / Planning Data UK — NHLE 1297934 (13 May 1986): Wesleyan Methodist Chapel, Etruria, Grade II Listed Building (53.020948, -2.198587)',
+    repository: 'Planning Data UK / Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1297934 (Grade II, 13 May 1986)',
+    url: 'https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1297934',
+  },
 } as const satisfies Record<string, SourceRecord>;

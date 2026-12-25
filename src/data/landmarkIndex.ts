@@ -2716,6 +2716,34 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2023_paintings_in_the_potteries_museum_7429968.jpg',
     ],
   },
+  {
+    id: 'phoenix-chemical-works-hanley',
+    shortTitle: 'Phoenix Chemical Works (Hanley)',
+    lat: 53.0218,
+    lon: -2.1778,
+    imageFile: 'bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg',
+    secondaryImageFiles: [
+      'pasttrack_harrison_sons_mill_lichfield_street_38601.jpg',
+      'pasttrack_1963_goodwins_potters_millers_on_the_caldon_can_32698.jpg',
+      'pasttrack_1963_etruria_vale_mills_on_the_caldon_canal_sto_35845.jpg',
+      'bfa_epw038485.jpg',
+      'bfa_eaw021617.jpg',
+    ],
+  },
+  {
+    id: 'etruria-hall-wedgwood-works',
+    shortTitle: 'Etruria Hall & Wedgwood Works',
+    lat: 53.02614,
+    lon: -2.195227,
+    imageFile: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22181.jpg',
+      'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22184.jpg',
+      'pasttrack_1964_etruria_station_stoke_on_trent_35909.jpg',
+      'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
+      'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
+    ],
+  },
 ];
 
 export const LANDMARK_INDEX_BY_ID: ReadonlyMap<string, LandmarkIndexEntry> = new Map(

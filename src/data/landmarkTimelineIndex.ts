@@ -313,6 +313,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Caldon Canal Corridor — Early Plan & 1963–64 Closure File"
     }
   ],
+  "etruria-hall-wedgwood-works": [
+    {
+      "id": "1779-1842-wedgwood-etruria-hall-and-methodist-village",
+      "year": "1779–1842",
+      "title": "Wedgwood & Bentley at Etruria, Early Methodist Deeds & Josiah II’s Retirement"
+    },
+    {
+      "id": "1846-1907-etruria-registered-designs-and-railway-junction",
+      "year": "1846–1907",
+      "title": "Wedgwood Registered Designs, Etruria Chapels, Hall Offices & Railway Junction"
+    },
+    {
+      "id": "1920-1942-wedgwood-bicentenary-pageant-and-baronetcy",
+      "year": "1920–1953",
+      "title": "Artes Etruriae (1920), 1930 Wedgwood Bicentenary Pageant & Baronets Wedgwood"
+    },
+    {
+      "id": "1972-1991-etruria-listings-garden-festival-and-festival-park",
+      "year": "1972–1991",
+      "title": "Etruria Statutory Listings (1972–1986), National Garden Festival & Festival Park"
+    }
+  ],
   "northwood-school-hanley": [
     {
       "id": "1784-william-ridgway-keelings-lane",
@@ -874,6 +896,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1878-fenton-low-hanley-and-cobridge-brick-companies",
       "year": "1878–1916",
       "title": "Boom and Bust of Corridor Brick, Tile & Marl Companies"
+    }
+  ],
+  "phoenix-chemical-works-hanley": [
+    {
+      "id": "1878-1900-caldon-canal-colour-and-chemical-works",
+      "year": "1878–1900",
+      "title": "Caldon Canal Colour Makers: Emery, Wengers (Etruria) & Harrison’s Phoenix Works"
+    },
+    {
+      "id": "1899-1914-fritted-lead-glaze-inquiries-and-wengers-etruria",
+      "year": "1899–1914",
+      "title": "Fritted Lead Glaze Inquiries, 1906 Alkali Act & Wengers’ Etruria Collection"
+    },
+    {
+      "id": "1918-1947-wartime-colour-works-and-wages-arbitration",
+      "year": "1918–1947",
+      "title": "Ceramic Society Visit, Wartime Colour Licences & Wengers Wages Arbitration"
+    },
+    {
+      "id": "1958-1972-alkali-works-order-and-phoenix-chemical-closure",
+      "year": "1958–1972",
+      "title": "Alkali Works Order 1958, Kiln Registration & Closure of Wengers and Phoenix Works"
     }
   ],
   "bucknall-hospital": [

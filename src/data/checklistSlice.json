@@ -1004,6 +1004,54 @@
       "location": "Trent Vale, Stoke-on-Trent",
       "postcode": "ST4",
       "reason": "Wave 3 strict separation guardrail: The 310-house Sutton Dwellings Trust estate at Trent Vale (opened 1929) is strictly separate from the 403-house Sutton Dwellings Trust estate at Abbey Hulton (opened from 1933)."
+    },
+    {
+      "name": "S. Wenger Limited (Newcastle-upon-Tyne)",
+      "location": "Newcastle-upon-Tyne, Tyne and Wear",
+      "postcode": "NE1",
+      "reason": "Wave 4 homonym exclusion: Newcastle-upon-Tyne firm S. Wenger Limited is unrelated to Wengers (Etruria) Ltd, ceramic colour manufacturers of Etruria, Stoke-on-Trent; strictly excluded."
+    },
+    {
+      "name": "Geo. Harrison & Sons (Bradford)",
+      "location": "Bradford, West Yorkshire",
+      "postcode": "BD1",
+      "reason": "Wave 4 homonym exclusion: Bradford company Geo. Harrison & Sons is unrelated to Harrison & Son (Hanley) Ltd of Phoenix Chemical Works, Bath Street / Garth Street, Hanley; strictly excluded."
+    },
+    {
+      "name": "Fenton deeds (Northumberland)",
+      "location": "Northumberland",
+      "postcode": "NE71",
+      "reason": "Wave 4 homonym exclusion: Northumberland Fenton estate deeds are unrelated to Fenton, Stoke-on-Trent, Staffordshire; strictly excluded."
+    },
+    {
+      "name": "James Hancock & Son (Worcester)",
+      "location": "Worcester, Worcestershire",
+      "postcode": "WR1",
+      "reason": "Wave 4 homonym exclusion: Worcester ceramic colour makers James Hancock & Son are unrelated to the Caldon Canal / Hanley / Etruria chemical works cluster; strictly excluded."
+    },
+    {
+      "name": "Modern personal insolvencies (Wenger / Harrison / Podmore / Wedgwood)",
+      "location": "National (London Gazette)",
+      "postcode": "N/A",
+      "reason": "Wave 4 privacy and homonym exclusion: Unrelated modern personal bankruptcy and insolvency notices carrying living-person PII are strictly excluded."
+    },
+    {
+      "name": "SS Etruria (Cunard ocean liner)",
+      "location": "Atlantic / Liverpool",
+      "postcode": "N/A",
+      "reason": "Wave 4 homonym exclusion: The Cunard steamship SS Etruria is unrelated to Etruria Hall and Wedgwood’s Etruria Works in Stoke-on-Trent; strictly excluded."
+    },
+    {
+      "name": "Liverpool International Garden Festival (1984)",
+      "location": "Liverpool, Merseyside",
+      "postcode": "L17",
+      "reason": "Wave 4 homonym exclusion: The 1984 Liverpool International Garden Festival is strictly separate from the 1986 Stoke-on-Trent National Garden Festival at Etruria; strictly excluded."
+    },
+    {
+      "name": "Etruscan Bone Mill (NHLE 1195818) — Pre-existing Listing",
+      "location": "Etruria, Stoke-on-Trent",
+      "postcode": "ST1 4PE",
+      "reason": "Wave 4 deduplication guardrail: NHLE 1195818 (Etruscan Bone Mill) is already registered in STATUTORY_HERITAGE_RECORDS and must not be duplicated alongside Wave 4 listings NHLE 1195817, 1291071, and 1297934."
     }
   ]
 }
