@@ -4356,6 +4356,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:hanley-libraries-museum-art-school": {
+      "male": {
+        "src": "/audio/male/story-hanley-libraries-museum-art-school.mp3",
+        "durationSec": 106.86,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.77
+          },
+          {
+            "startSec": 3.37,
+            "endSec": 25.0
+          },
+          {
+            "startSec": 25.42,
+            "endSec": 46.73
+          },
+          {
+            "startSec": 47.15,
+            "endSec": 68.32
+          },
+          {
+            "startSec": 68.74,
+            "endSec": 88.39
+          },
+          {
+            "startSec": 88.81,
+            "endSec": 106.86
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-libraries-museum-art-school.mp3",
+        "durationSec": 101.43,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.47
+          },
+          {
+            "startSec": 3.07,
+            "endSec": 23.48
+          },
+          {
+            "startSec": 23.9,
+            "endSec": 44.08
+          },
+          {
+            "startSec": 44.5,
+            "endSec": 64.9
+          },
+          {
+            "startSec": 65.32,
+            "endSec": 84.18
+          },
+          {
+            "startSec": 84.6,
+            "endSec": 101.43
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:abbey-hulton-interwar-estates-sutton-dwellings": {
+      "male": {
+        "src": "/audio/male/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
+        "durationSec": 113.75,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.77
+          },
+          {
+            "startSec": 3.37,
+            "endSec": 27.11
+          },
+          {
+            "startSec": 27.53,
+            "endSec": 49.64
+          },
+          {
+            "startSec": 50.06,
+            "endSec": 71.01
+          },
+          {
+            "startSec": 71.43,
+            "endSec": 89.43
+          },
+          {
+            "startSec": 89.85,
+            "endSec": 113.75
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
+        "durationSec": 103.86,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.75
+          },
+          {
+            "startSec": 3.35,
+            "endSec": 24.94
+          },
+          {
+            "startSec": 25.36,
+            "endSec": 45.75
+          },
+          {
+            "startSec": 46.17,
+            "endSec": 65.45
+          },
+          {
+            "startSec": 65.87,
+            "endSec": 82.58
+          },
+          {
+            "startSec": 83.0,
+            "endSec": 103.86
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

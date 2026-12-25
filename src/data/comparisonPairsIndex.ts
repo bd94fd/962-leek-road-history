@@ -450,6 +450,7 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'sacred-heart-church-jasper-street-hanley',
     'hanley-town-hall-albion-street',
   ],
+  'abbey-hulton-interwar-estates-sutton-dwellings': ['greasley-road-eaves-lane'],
 };
 
 /**

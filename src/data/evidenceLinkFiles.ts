@@ -1357,6 +1357,36 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1963_st_michaels_anglican_mission_church_buckna_38314.jpg',
     'commons_2016_burslem_sneyd_hill_5209142.jpg',
   ],
+  '1847-hanley-school-of-design-pall-mall': [
+    'pasttrack_1963_pall_mall_and_the_old_central_libr_38212.jpg',
+  ],
+  '1887-hanley-pall-mall-free-library-and-1890-museum': [
+    'pasttrack_1963_the_old_library_and_museum_buildin_38335.jpg',
+    'potteries_1947_old_1947_the_main_city_museum_and_pot006.jpg',
+  ],
+  '1956-broad-street-museum-and-1968-bethesda-central-library': [
+    'potteries_1956_new_the_new_city_museum_and_a_pot009.jpg',
+    'pasttrack_1968_city_central_library_and_art_galle_38325.jpg',
+  ],
+  '1988-1997-stoke-central-library-place-of-deposit': [
+    'pasttrack_1968_building_the_city_central_library_38326.jpg',
+    'commons_2023_paintings_in_the_potteries_museum_7429968.jpg',
+  ],
+  '1922-copeland-farm-and-interwar-housing-acts': [
+    'pasttrack_1964_greasley_road_abbey_hulton_33111.jpg',
+  ],
+  '1933-stoke-five-year-clearance-and-abbey-hulton-sutton-dwellings': [
+    'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
+    'pasttrack_1964_whitehouse_road_abbey_hulton_stoke_on_tren_33076.jpg',
+  ],
+  '1934-zyklon-b-fumigation-and-1936-abbey-hulton-clinic': [
+    'pasttrack_1964_barratt_gardens_abbey_hulton_33158.jpg',
+    'pasttrack_1964_hamilton_infants_school_33014.jpg',
+  ],
+  '1937-1938-abbey-hulton-postman-and-7583-corporation-houses': [
+    'pasttrack_1964_carmountside_junior_high_school_beard_grov_33147.jpg',
+    'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
+  ],
   '1544-eaves-farm-chancery': ['commons_2007_red_bank_farm_milton_339296.jpg'],
   '1618-pirehill-north-alehouses': ['commons_2015_the_travellers_rest_4535448.jpg'],
   '1630-keele-sneyd-deeds-sync16': ['commons_1775_yates_north_staffordshire.jpg'],

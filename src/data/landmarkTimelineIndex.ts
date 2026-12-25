@@ -721,6 +721,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Staffordshire Potteries Waterworks & Water Board Statutory Arc"
     }
   ],
+  "hanley-pall-mall-library-museum": [
+    {
+      "id": "1847-hanley-school-of-design-pall-mall",
+      "year": "1847–1870",
+      "title": "Hanley School of Design (1847) & Pall Mall Art School Prizes"
+    },
+    {
+      "id": "1887-hanley-pall-mall-free-library-and-1890-museum",
+      "year": "1887–1890",
+      "title": "Pall Mall Free Library (1887) & North Staffordshire Museum (1890)"
+    },
+    {
+      "id": "1956-broad-street-museum-and-1968-bethesda-central-library",
+      "year": "1956–1968",
+      "title": "Broad Street City Museum (1956) & Bethesda Street Central Library (1968)"
+    },
+    {
+      "id": "1988-1997-stoke-central-library-place-of-deposit",
+      "year": "1988–1997",
+      "title": "Stoke-on-Trent Central Library Place of Deposit (1988 & 1997)"
+    }
+  ],
   "cromer-road-destructor": [
     {
       "id": "1853-hanley-sewerage-rawlinson-and-trent-purification",
@@ -993,6 +1015,28 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1933-sutton-dwellings-abbey-hulton",
       "year": "1933–1981",
       "title": "Abbey Hulton Housing & Sutton Dwellings Trust Estate"
+    }
+  ],
+  "eaves-lane-greasley-road-abbey-hulton": [
+    {
+      "id": "1922-copeland-farm-and-interwar-housing-acts",
+      "year": "1922–1930",
+      "title": "Copeland Farm Abbey Hulton (1922) & Wheatley/Greenwood Housing Acts"
+    },
+    {
+      "id": "1933-stoke-five-year-clearance-and-abbey-hulton-sutton-dwellings",
+      "year": "1933",
+      "title": "First Five-Year Clearance Plan & Abbey Hulton Sutton Dwellings Opening (1933)"
+    },
+    {
+      "id": "1934-zyklon-b-fumigation-and-1936-abbey-hulton-clinic",
+      "year": "1934–1936",
+      "title": "Moving-Day Zyklon B Fumigation (1934) & Abbey Hulton Clinic (1936)"
+    },
+    {
+      "id": "1937-1938-abbey-hulton-postman-and-7583-corporation-houses",
+      "year": "1937–1938",
+      "title": "Abbey Hulton GPO Postman (1937) & 7,583 Corporation Houses (1938)"
     }
   ],
   "ash-hall-bucknall": [

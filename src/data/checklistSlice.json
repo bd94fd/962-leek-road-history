@@ -980,6 +980,30 @@
       "location": "Fenton, Stoke-on-Trent",
       "postcode": "ST4",
       "reason": "Notion Sync #69 homonym exclusion: street-name homonym in Fenton (distinct from Northwood, Bucknall / Hanley) mentioned in mining-subsidence context; strictly excluded from Bucknall / Northwood corridor attributions."
+    },
+    {
+      "name": "Hanley Castle, Hanley Swan, Hanley Child, and Hanley William",
+      "location": "Worcestershire",
+      "postcode": "WR8",
+      "reason": "Wave 3 homonym exclusion: Worcestershire Hanley parishes are unrelated to Hanley, Stoke-on-Trent (Staffordshire); strictly excluded."
+    },
+    {
+      "name": "Lord Henley / Hanley surname records & Jeremy Hanley MP",
+      "location": "National / UK Parliament",
+      "postcode": "N/A",
+      "reason": "Wave 3 homonym exclusion: Personal surname and parliamentary records for Lord Henley or Jeremy Hanley MP are unrelated to Hanley, Stoke-on-Trent; strictly excluded."
+    },
+    {
+      "name": "Non-Staffordshire Stokes",
+      "location": "Outside Staffordshire",
+      "postcode": "N/A",
+      "reason": "Wave 3 homonym exclusion: Non-Staffordshire Stoke parishes and towns (e.g. Stoke Poges, Stoke-by-Nayland, Stoke Newington) are strictly excluded from Stoke-on-Trent attributions."
+    },
+    {
+      "name": "Sutton Dwellings Trust Trent Vale Estate (1929)",
+      "location": "Trent Vale, Stoke-on-Trent",
+      "postcode": "ST4",
+      "reason": "Wave 3 strict separation guardrail: The 310-house Sutton Dwellings Trust estate at Trent Vale (opened 1929) is strictly separate from the 403-house Sutton Dwellings Trust estate at Abbey Hulton (opened from 1933)."
     }
   ]
 }

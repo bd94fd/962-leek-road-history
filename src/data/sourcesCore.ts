@@ -9573,4 +9573,195 @@ export const CORE_SOURCES = {
     archiveRef: 'Life of Thomas Cooper (Hodder & Stoughton, 1873)',
     url: 'https://archive.org/details/lifethomascoope00coopgoog',
   },
+  // ── Wave 3 Part 1: Hanley Library, Museum & School of Art (9 Internet Archive volumes) ──
+  ia_1849_select_committee_schools_of_design_hanley: {
+    id: 'ia_1849_select_committee_schools_of_design_hanley',
+    label:
+      'Internet Archive — Report from the Select Committee on the School of Design (1849), citing the 1847 opening of Hanley School of Design',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA 97-n-2 (Select Committee on Schools of Design, 1849)',
+    url: 'https://archive.org/details/97-n-2',
+  },
+  ia_1859_sixth_report_science_art_hanley_pall_mall: {
+    id: 'ia_1859_sixth_report_science_art_hanley_pall_mall',
+    label:
+      'Internet Archive — Sixth Report of the Science and Art Department (1859): Hanley School of Art Pall Mall returns (665 drawing students in 1858, Francis Wedgwood, Edwin Powell, Charles Hodder)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA sixth-report-of-the-science-and-art-department-of-the_1859 (1859)',
+    url: 'https://archive.org/details/sixth-report-of-the-science-and-art-department-of-the_1859',
+  },
+  ia_1868_hanley_school_of_art_building_grant: {
+    id: 'ia_1868_hanley_school_of_art_building_grant',
+    label:
+      'Internet Archive — Science and Art Department Report (1868): £450 perpetual building grant to Hanley School of Art and prize for student J. Eyre',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA india.history.resource.73463 (1868)',
+    url: 'https://archive.org/details/india.history.resource.73463',
+  },
+  ia_1870_hanley_school_of_art_james_carter: {
+    id: 'ia_1870_hanley_school_of_art_james_carter',
+    label:
+      'Internet Archive — Science and Art Department Report (1870): Hanley School of Art return under James Carter (158 students, 49 prizes, £10 bonus)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA india.history.resource.73457 (1870)',
+    url: 'https://archive.org/details/india.history.resource.73457',
+  },
+  ia_1890_greenwood_public_libraries_3rd_ed_hanley: {
+    id: 'ia_1890_greenwood_public_libraries_3rd_ed_hanley',
+    label:
+      'Internet Archive — Thomas Greenwood, Public Libraries (3rd ed., 1890), pp. 184–185: 1864 rejection, 1883 petition, and Earl Granville April 1887 opening of Hanley Free Library',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA publiclibrariesh00greeiala (Greenwood, 3rd ed., 1890, pp. 184–185)',
+    url: 'https://archive.org/details/publiclibrariesh00greeiala',
+  },
+  ia_1891_greenwood_public_libraries_4th_ed_hanley: {
+    id: 'ia_1891_greenwood_public_libraries_4th_ed_hanley',
+    label:
+      'Internet Archive — Thomas Greenwood, Public Libraries (4th ed., 1891), pp. 473 & 479: Gilchrist lectures averaging 605 attendees and Huntbach £220 gift to Hanley Free Library',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA publiclibraries01greegoog (Greenwood, 4th ed., 1891, pp. 473 & 479)',
+    url: 'https://archive.org/details/publiclibraries01greegoog',
+  },
+  ia_1901_museums_journal_vol1_hanley_museum: {
+    id: 'ia_1901_museums_journal_vol1_hanley_museum',
+    label:
+      'Internet Archive — The Museums Journal, Vol. 1 (1901), pp. 80–81: 6 Nov 1890 Hanley Museum opening, National Gallery Turner loans, and Flinders Petrie Egyptian pottery',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA museumsjournalv01assogoog (Museums Journal Vol. 1, 1901, pp. 80–81)',
+    url: 'https://archive.org/details/museumsjournalv01assogoog',
+  },
+  ia_1911_directory_of_museums_hanley_caddie: {
+    id: 'ia_1911_directory_of_museums_hanley_caddie',
+    label:
+      'Internet Archive — Directory of Museums in Great Britain and Ireland (1911), pp. 103 & 216: half-penny rate, 528 sq yds floor area, and Chief Curator A. J. Caddie',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA in.ernet.dli.2015.533634 (Directory of Museums, 1911, pp. 103 & 216)',
+    url: 'https://archive.org/details/in.ernet.dli.2015.533634',
+  },
+  ia_mccolvin_year_book_hanley_libraries: {
+    id: 'ia_mccolvin_year_book_hanley_libraries',
+    label:
+      'Internet Archive — Libraries, Museums and Art Galleries Year Book (McColvin, mid-20th c.): Pall Mall Museum, Daltry Memorial Library, Technical College Library, and Central Library',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA in.ernet.dli.2015.462791 (McColvin Year Book)',
+    url: 'https://archive.org/details/in.ernet.dli.2015.462791',
+  },
+  // ── Wave 3 Part 2: Interwar Abbey Hulton Estates & Sutton Dwellings (5 TLA + 7 Wellcome MOH) ──
+  tla_acc2983_010_sutton_octavia_hill_1906: {
+    id: 'tla_acc2983_010_sutton_octavia_hill_1906',
+    label:
+      'The London Archives ACC/2983/010/1-8 (1906) — Sutton Dwellings Trust correspondence including letters from Octavia Hill',
+    repository: 'The London Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TLA ACC/2983/010/1-8',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/eafef059-3f5d-4f45-ad55-0500c9ebd638/',
+  },
+  tla_acc2983_031_sutton_minutes_1927_1931: {
+    id: 'tla_acc2983_031_sutton_minutes_1927_1931',
+    label:
+      'The London Archives ACC/2983/031 (1927–1931) — Sutton Dwellings Trust Trustees signed minutes on provincial expansion',
+    repository: 'The London Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TLA ACC/2983/031',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/d9fb437d-c88e-4a5c-99f4-315b65e23845/',
+  },
+  tla_acc2983_032_sutton_minutes_1931_1934: {
+    id: 'tla_acc2983_032_sutton_minutes_1931_1934',
+    label:
+      'The London Archives ACC/2983/032 (1931–1934) — Sutton Dwellings Trust Trustees signed minutes covering Abbey Hulton 1933 opening (distinct from 1929 Trent Vale estate)',
+    repository: 'The London Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TLA ACC/2983/032',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/2b2ae3dd-a6ba-4dce-8133-a56c31c5dee5/',
+  },
+  tla_acc2983_033_sutton_minutes_1934_1938: {
+    id: 'tla_acc2983_033_sutton_minutes_1934_1938',
+    label:
+      'The London Archives ACC/2983/033/1,2 (1934–1938) — Sutton Dwellings Trust Trustees signed minutes covering 403-house Abbey Hulton buildout',
+    repository: 'The London Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TLA ACC/2983/033/1,2',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/c062fc42-7afa-4a3f-a328-531476ad35ad/',
+  },
+  tla_acc2983_034_sutton_minutes_1939_1942: {
+    id: 'tla_acc2983_034_sutton_minutes_1939_1942',
+    label:
+      'The London Archives ACC/2983/034 (1939–1942) — Sutton Dwellings Trust Trustees signed minutes covering wartime Abbey Hulton management',
+    repository: 'The London Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TLA ACC/2983/034',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/5e62d9cf-be3d-4aa3-9d92-0c4de5602a69/',
+  },
+  wellcome_b30139399_stoke_moh_1923: {
+    id: 'wellcome_b30139399_stoke_moh_1923',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1923): 224 new working-class houses for 276,100 population',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139399 (jkacype2)',
+    url: 'https://wellcomecollection.org/works/jkacype2',
+  },
+  wellcome_b30139405_stoke_moh_1924: {
+    id: 'wellcome_b30139405_stoke_moh_1924',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1924): pre-estate Abbey Hulton refuse tipping (104 loads) and Sandholes',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139405 (wprtc3gf)',
+    url: 'https://wellcomecollection.org/works/wprtc3gf',
+  },
+  wellcome_b30139442_stoke_moh_1933: {
+    id: 'wellcome_b30139442_stoke_moh_1933',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1933): 1,421 new working-class houses (676 LA, 745 other bodies)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139442 (z7jeeqrz)',
+    url: 'https://wellcomecollection.org/works/z7jeeqrz',
+  },
+  wellcome_b30139454_stoke_moh_1934: {
+    id: 'wellcome_b30139454_stoke_moh_1934',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1934): 1,665 new houses and mandatory Zyklon B fumigation from 12 Nov 1934',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139454 (yxb4c43n)',
+    url: 'https://wellcomecollection.org/works/yxb4c43n',
+  },
+  wellcome_b30139478_stoke_moh_1936: {
+    id: 'wellcome_b30139478_stoke_moh_1936',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1936): 2,162 new houses and new Abbey Hulton Ante-natal Clinic (136 mothers)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139478 (kmd3epxj)',
+    url: 'https://wellcomecollection.org/works/kmd3epxj',
+  },
+  wellcome_b3013948x_stoke_moh_1937: {
+    id: 'wellcome_b3013948x_stoke_moh_1937',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1937): 2,618 new houses and 4,013 clearance houses fully represented',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b3013948x (t5xjkhzy)',
+    url: 'https://wellcomecollection.org/works/t5xjkhzy',
+  },
+  wellcome_b30139491_stoke_moh_1938: {
+    id: 'wellcome_b30139491_stoke_moh_1938',
+    label:
+      'Wellcome Collection — Stoke-on-Trent Medical Officer of Health Report (1938): cumulative 1925–1938 total of 7,583 Corporation houses',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139491 (j2zz7ad4)',
+    url: 'https://wellcomecollection.org/works/j2zz7ad4',
+  },
 } as const satisfies Record<string, SourceRecord>;

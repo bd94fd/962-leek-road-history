@@ -4926,6 +4926,120 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows the historic stone nave and J. H. Beckett’s First World War chapels standing intact on the moorland ridge today.',
     },
   ],
+  'hanley-libraries-museum-art-school': [
+    {
+      file: 'pasttrack_1963_the_old_library_and_museum_buildin_38335.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An October 1963 photograph of the Victorian Pall Mall library and museum frontage in Hanley.',
+      whyItMatters:
+        'Preserves the original Pall Mall home where Earl Granville opened Hanley Free Library in April 1887.',
+    },
+    {
+      file: 'potteries_1947_old_1947_the_main_city_museum_and_pot006.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A 1947 photograph of the old Pall Mall City Museum and Art Gallery facade in central Hanley.',
+      whyItMatters:
+        'Shows the crowded Victorian gallery rooms that once held Turner loans, Egyptian pottery, and local ceramics.',
+    },
+    {
+      file: 'potteries_1956_new_the_new_city_museum_and_a_pot009.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A 1956 view of the newly opened City Museum and Art Gallery on Broad Street, Hanley.',
+      whyItMatters:
+        'Marks the postwar break from cramped Pall Mall rooms into purpose-built galleries.',
+    },
+    {
+      file: 'pasttrack_1957_city_museum_art_gallery_bethesda_str_6651.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A 1957 photograph of the City Museum and Art Gallery rising along Bethesda Street and Broad Street.',
+      whyItMatters:
+        'Documents the clean mid-century civic architecture reshaping Hanley’s cultural quarter.',
+    },
+    {
+      file: 'pasttrack_1966_the_potteries_museum_from_crown_stre_38336.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A 1966–1968 view looking toward The Potteries Museum from Crown Street in Hanley.',
+      whyItMatters: 'Shows the museum sitting amid Hanley’s post-war town centre redevelopment.',
+    },
+    {
+      file: 'pasttrack_1968_building_the_city_central_library_38326.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An April 1968 construction photograph of Stoke-on-Trent City Central Library rising on Bethesda Street.',
+      whyItMatters:
+        'Captures the building of the modern central library that later earned Place of Deposit status in 1988.',
+    },
+    {
+      file: 'pasttrack_1968_city_central_library_and_art_galle_38325.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An April 1968 view of the completed City Central Library and Art Gallery frontage on Bethesda Street.',
+      whyItMatters:
+        'Shows the paired library and museum complex serving the Six Towns from Hanley.',
+    },
+    {
+      file: 'commons_2023_paintings_in_the_potteries_museum_7429968.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A March 2023 interior view of the fine-art galleries inside The Potteries Museum and Art Gallery.',
+      whyItMatters:
+        'Provides a modern comparison showing Hanley’s public art collection still open to visitors today.',
+    },
+  ],
+  'abbey-hulton-interwar-estates-sutton-dwellings': [
+    {
+      file: 'pasttrack_1964_whitehouse_road_abbey_hulton_stoke_on_tren_33076.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'An October 1964 Bert Bentley view along Whitehouse Road on the interwar Abbey Hulton estate.',
+      whyItMatters:
+        'Shows the broad hillside streets built to rehouse families cleared from crowded Hanley terraces.',
+    },
+    {
+      file: 'pasttrack_1964_barratt_gardens_abbey_hulton_33158.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'A June 1964 Bert Bentley photograph of Barratt Gardens in Abbey Hulton.',
+      whyItMatters:
+        'Illustrates the garden-suburb layout that replaced Victorian terraced courts after the 1930 Housing Act.',
+    },
+    {
+      file: 'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'An October 1964 Bert Bentley photograph of the inscribed Sutton Dwellings Trust stone panel in Abbey Hulton.',
+      whyItMatters:
+        'Marks the 403-house Sutton Dwellings Trust estate opened at Abbey Hulton from 1933, distinct from the 1929 Trent Vale estate.',
+    },
+    {
+      file: 'pasttrack_1964_hamilton_infants_school_33014.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A June 1964 Bert Bentley view of Hamilton Infants School near Birches Head and Abbey Hulton.',
+      whyItMatters:
+        'Links to the 1922–1936 school expansion needed as thousands of young families moved onto the new eastern estates.',
+    },
+    {
+      file: 'pasttrack_1964_carmountside_junior_high_school_beard_grov_33147.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An October 1964 Bert Bentley photograph of Carmountside Junior High School on Beard Grove, Abbey Hulton.',
+      whyItMatters:
+        'Shows the permanent estate schools built to serve the rapidly growing interwar suburb.',
+    },
+    {
+      file: 'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A February 2007 modern comparison view of interwar municipal housing along Eaves Lane in Abbey Hulton.',
+      whyItMatters:
+        'Shows how the 1930s brick semis and front gardens still anchor Abbey Hulton nearly a century later.',
+    },
+  ],
 };
 
 /**
