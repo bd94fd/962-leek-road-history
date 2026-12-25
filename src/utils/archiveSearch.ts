@@ -379,6 +379,8 @@ export interface ArchiveSearchOptions {
   maxHitsPerGroup?: number;
   /** Provider IDs that should return all matching hits even when `maxHitsPerGroup` is set. */
   expandedProviderIds?: ReadonlySet<string>;
+  /** Optional allowlist of provider IDs to scan instead of searching every archive provider. */
+  providerIds?: ReadonlySet<string> | readonly string[];
 }
 
 export function countHiddenResearchHits(rawQuery: string): number {
@@ -407,15 +409,23 @@ export function searchArchive(
   const includeResearchNotes = options?.includeResearchNotes ?? false;
   const maxHitsPerGroup = options?.maxHitsPerGroup;
   const expandedProviderIds = options?.expandedProviderIds;
+  const providerIdFilter = options?.providerIds
+    ? options.providerIds instanceof Set
+      ? options.providerIds
+      : new Set(options.providerIds)
+    : null;
   const q = normalizeQuery(rawQuery);
   if (!q) return [];
   const tokens = tokenizeQuery(q);
   if (tokens.length === 0) return [];
 
   const coreProviders = getCoreProviders();
-  const providers = includeResearchNotes
+  const allProviders = includeResearchNotes
     ? [...coreProviders, ...getResearchProviders()]
     : coreProviders;
+  const providers = providerIdFilter
+    ? allProviders.filter((provider) => providerIdFilter.has(provider.id))
+    : allProviders;
 
   const scoredGroups: {
     group: ArchiveSearchGroup;

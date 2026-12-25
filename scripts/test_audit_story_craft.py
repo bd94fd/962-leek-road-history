@@ -203,6 +203,68 @@ class AuditStoryCraftTests(unittest.TestCase):
             failures,
         )
 
+    def test_check_audio_alignment_enforces_reverse_recall_and_phantom_years(self) -> None:
+        story = _sample_story(
+            id="alignment-demo",
+            title="Steam Trains at Bucknall Station",
+            paragraphs=[
+                "In 1864 the North Staffordshire Railway opened Bucknall station for passengers and coal trains.",
+                "Miners and pottery workers crossed the footbridge beside Leek Road every morning.",
+                "Freight wagons carried timber, clay, and ironstone down the valley toward Hanley.",
+                "The passenger platform closed in 1956 though goods trains kept rolling past.",
+            ],
+            spotToday="Look for the stone abutment beside the old trackbed.",
+            didYouKnow="Bucknall station served both passengers and deep coal pits.",
+        )
+
+        aligned_tracks = {
+            "story:alignment-demo": {
+                "segments": [
+                    "Steam Trains at Bucknall Station.",
+                    "In 1864 the North Staffordshire Railway opened Bucknall station for passengers and coal trains.",
+                    "Miners and pottery workers crossed the footbridge beside Leek Road every morning.",
+                    "Freight wagons carried timber, clay, and ironstone down the valley toward Hanley.",
+                    "The passenger platform closed in 1956 though goods trains kept rolling past.",
+                ]
+            }
+        }
+        good = audit.check_audio_alignment(story, aligned_tracks)
+        self.assertTrue(good["ok"], good)
+        self.assertGreaterEqual(good["reverseRecall"], 0.7)
+        self.assertEqual(good["phantomYears"], [])
+
+        # Phantom year absent from displayed story prose must fail
+        phantom_tracks = {
+            "story:alignment-demo": {
+                "segments": [
+                    "Steam Trains at Bucknall Station.",
+                    "In 1864 and 1912 the North Staffordshire Railway opened Bucknall station for passengers and coal trains.",
+                    "Miners and pottery workers crossed the footbridge beside Leek Road every morning.",
+                    "Freight wagons carried timber, clay, and ironstone down the valley toward Hanley.",
+                    "The passenger platform closed in 1956 though goods trains kept rolling past.",
+                ]
+            }
+        }
+        phantom_res = audit.check_audio_alignment(story, phantom_tracks)
+        self.assertFalse(phantom_res["ok"])
+        self.assertIn("1912", phantom_res["phantomYears"])
+
+        # Low reverseRecall (< 0.7) must fail even if forward overlap is high
+        sparse_tracks = {
+            "story:alignment-demo": {
+                "segments": [
+                    "Steam Trains at Bucknall Station.",
+                    "Bucknall station opened in 1864.",
+                    "Miners crossed Leek Road.",
+                    "Freight wagons rolled down.",
+                    "Platform closed in 1956.",
+                ]
+            }
+        }
+        sparse_res = audit.check_audio_alignment(story, sparse_tracks)
+        self.assertFalse(sparse_res["ok"])
+        self.assertLess(sparse_res["reverseRecall"], 0.7)
+
 
 if __name__ == "__main__":
     unittest.main()

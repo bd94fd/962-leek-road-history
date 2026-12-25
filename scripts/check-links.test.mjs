@@ -793,4 +793,31 @@ describe('check-links markdown & allowlist helpers', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('validates #private/962/gallery?source=<id> and #tab=pictures&source=<id> using normalizedTab', () => {
+    const spaValidators = {
+      validTabs: new Set(['explore', 'map', 'gallery', 'overview']),
+      validSourceIds: new Set(['src_valid_1']),
+      validImageFiles: new Set(),
+      validStoryIds: new Set(),
+      validLandmarkIds: new Set(),
+    };
+    const errors = [];
+    validateSpaHashRoute(
+      '#private/962/gallery?source=src_valid_1',
+      'test.md:1',
+      spaValidators,
+      (msg) => errors.push(msg)
+    );
+    validateSpaHashRoute('#tab=pictures&source=src_valid_1', 'test.md:2', spaValidators, (msg) =>
+      errors.push(msg)
+    );
+    expect(errors).toEqual([]);
+
+    const badErrors = [];
+    validateSpaHashRoute('#tab=map&source=src_valid_1', 'test.md:3', spaValidators, (msg) =>
+      badErrors.push(msg)
+    );
+    expect(badErrors.some((e) => e.includes('requires tab=gallery'))).toBe(true);
+  });
 });

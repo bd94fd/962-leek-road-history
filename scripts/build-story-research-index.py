@@ -130,7 +130,9 @@ const payload = {
   sources: Object.values(allSourcesMap).map((src) => ({
     id: src.id,
     label: src.label || '',
-    category: src.category || '',
+    category: src.category || src.repository || '',
+    repository: src.repository || '',
+    sourceTier: src.sourceTier || '',
     archiveRef: src.archiveRef || '',
     url: src.url || '',
     accessNote: src.accessNote || '',
@@ -138,6 +140,23 @@ const payload = {
   archivalRecordsCount: Array.isArray(archivalRecords.transcriptions)
     ? archivalRecords.transcriptions.length
     : 0,
+  archivalRecords: Array.isArray(archivalRecords.transcriptions)
+    ? archivalRecords.transcriptions.map((rec) => ({
+        id: rec.id || '',
+        recordType: rec.recordType || '',
+        repositoryCode: rec.repositoryCode || '',
+        archiveReference: rec.archiveReference || '',
+        transcriptionStatus: rec.transcriptionStatus || '',
+        evidenceConfidence: rec.evidenceConfidence || '',
+        sourceCitation: rec.sourceCitation || '',
+        sourceUrl: rec.sourceUrl || '',
+        sourceIds: Array.isArray(rec.sourceIds) ? rec.sourceIds : [],
+        historicAddress: rec.historicAddress || '',
+        resident: rec.resident || '',
+        transcriptionText: rec.transcriptionText || '',
+        notes: rec.notes || '',
+      }))
+    : [],
   timeline: (timelineMod.TIMELINE || []).map((ev) => ({
     id: ev.id,
     year: ev.year || '',
@@ -160,19 +179,28 @@ const payload = {
   })),
   boreholes: (mapMod.BGS_BOREHOLES || []).map((bh) => ({
     id: bh.id,
-    name: bh.name || bh.title || bh.id,
-    gridRef: bh.gridRef || '',
+    name: bh.name || bh.title || (bh.location ? `${bh.id} — ${bh.location}` : bh.id),
+    series: bh.series || '',
+    year: bh.year != null ? String(bh.year) : '',
+    location: bh.location || '',
+    depthLabel: bh.depthLabel || '',
+    accessNote: bh.accessNote || '',
+    gridRef: bh.gridRef || bh.series || '',
     lat: bh.lat,
     lon: bh.lon,
-    summary: bh.summary || bh.notes || '',
+    summary: bh.summary || bh.notes || [bh.location, bh.depthLabel, bh.accessNote].filter(Boolean).join(' — '),
   })),
   statutoryHeritage: (mapMod.STATUTORY_HERITAGE_RECORDS || []).map((sh) => ({
     id: sh.id,
     name: sh.name || sh.title || sh.id,
     designation: sh.designation || sh.grade || '',
+    reference: sh.reference || '',
+    distanceNote: sh.distanceNote || '',
+    designatedDate: sh.designatedDate || '',
+    authority: sh.authority || '',
     lat: sh.lat,
     lon: sh.lon,
-    summary: sh.summary || '',
+    summary: sh.summary || [sh.reference, sh.distanceNote, sh.designatedDate, sh.authority].filter(Boolean).join(' — '),
   })),
   secondaryLeads: Array.isArray(secondaryLeads.leads) ? secondaryLeads.leads : secondaryLeads,
   images: imageManifest.map((img) => ({
@@ -280,15 +308,37 @@ def build_documents(corpora: dict[str, Any], extra_docs: list[dict[str, Any]]) -
     docs: list[dict[str, Any]] = []
 
     for src in corpora["sources"]:
+        repository = src.get("repository", "")
+        source_tier = src.get("sourceTier", "")
+        category = src.get("category", "") or repository
         docs.append(
             {
                 "doc_id": f"source:{src['id']}",
                 "corpus": "source",
                 "title": src["label"] or src["id"],
                 "text": " ".join(
-                    filter(None, [src["id"], src["label"], src["category"], src["archiveRef"], src["accessNote"]])
+                    filter(
+                        None,
+                        [
+                            src["id"],
+                            src["label"],
+                            category,
+                            repository,
+                            source_tier,
+                            src.get("archiveRef", ""),
+                            src.get("accessNote", ""),
+                        ],
+                    )
                 ),
-                "meta": json.dumps({"url": src["url"], "category": src["category"], "archiveRef": src["archiveRef"]}),
+                "meta": json.dumps(
+                    {
+                        "url": src.get("url", ""),
+                        "category": category,
+                        "repository": repository,
+                        "sourceTier": source_tier,
+                        "archiveRef": src.get("archiveRef", ""),
+                    }
+                ),
             }
         )
 
@@ -315,24 +365,135 @@ def build_documents(corpora: dict[str, Any], extra_docs: list[dict[str, Any]]) -
         )
 
     for bh in corpora["boreholes"]:
+        series = bh.get("series", "")
+        year = bh.get("year", "")
+        location = bh.get("location", "")
+        depth_label = bh.get("depthLabel", "")
+        access_note = bh.get("accessNote", "")
         docs.append(
             {
                 "doc_id": f"borehole:{bh['id']}",
                 "corpus": "map_pin",
                 "title": bh["name"],
-                "text": " ".join(filter(None, [bh["id"], bh["name"], bh["gridRef"], bh["summary"]])),
-                "meta": json.dumps({"pinKind": "borehole", "lat": bh["lat"], "lon": bh["lon"]}),
+                "text": " ".join(
+                    filter(
+                        None,
+                        [
+                            bh["id"],
+                            bh["name"],
+                            series,
+                            year,
+                            location,
+                            depth_label,
+                            access_note,
+                            bh.get("gridRef", ""),
+                            bh.get("summary", ""),
+                        ],
+                    )
+                ),
+                "meta": json.dumps(
+                    {
+                        "pinKind": "borehole",
+                        "lat": bh.get("lat"),
+                        "lon": bh.get("lon"),
+                        "series": series,
+                        "year": year,
+                        "location": location,
+                        "depthLabel": depth_label,
+                        "accessNote": access_note,
+                    }
+                ),
             }
         )
 
     for sh in corpora["statutoryHeritage"]:
+        reference = sh.get("reference", "")
+        distance_note = sh.get("distanceNote", "")
+        designated_date = sh.get("designatedDate", "")
+        authority = sh.get("authority", "")
         docs.append(
             {
                 "doc_id": f"heritage:{sh['id']}",
                 "corpus": "map_pin",
                 "title": sh["name"],
-                "text": " ".join(filter(None, [sh["id"], sh["name"], sh["designation"], sh["summary"]])),
-                "meta": json.dumps({"pinKind": "statutory_heritage", "lat": sh["lat"], "lon": sh["lon"]}),
+                "text": " ".join(
+                    filter(
+                        None,
+                        [
+                            sh["id"],
+                            sh["name"],
+                            sh.get("designation", ""),
+                            reference,
+                            distance_note,
+                            designated_date,
+                            authority,
+                            sh.get("summary", ""),
+                        ],
+                    )
+                ),
+                "meta": json.dumps(
+                    {
+                        "pinKind": "statutory_heritage",
+                        "lat": sh.get("lat"),
+                        "lon": sh.get("lon"),
+                        "designation": sh.get("designation", ""),
+                        "reference": reference,
+                        "distanceNote": distance_note,
+                        "designatedDate": designated_date,
+                        "authority": authority,
+                    }
+                ),
+            }
+        )
+
+    def _as_text(val: Any) -> str:
+        if val is None or val == "":
+            return ""
+        if isinstance(val, str):
+            return val
+        if isinstance(val, list):
+            return " ".join(filter(None, (_as_text(item) for item in val)))
+        if isinstance(val, dict):
+            return " ".join(filter(None, (_as_text(v) for v in val.values())))
+        return str(val)
+
+    for rec in corpora.get("archivalRecords", []):
+        rec_id = rec.get("id", "")
+        if not rec_id:
+            continue
+        title = _as_text(rec.get("sourceCitation")) or _as_text(rec.get("archiveReference")) or rec_id
+        docs.append(
+            {
+                "doc_id": f"archival_record:{rec_id}",
+                "corpus": "archival_record",
+                "title": title,
+                "text": " ".join(
+                    filter(
+                        None,
+                        [
+                            rec_id,
+                            _as_text(rec.get("recordType")),
+                            _as_text(rec.get("repositoryCode")),
+                            _as_text(rec.get("archiveReference")),
+                            _as_text(rec.get("sourceCitation")),
+                            _as_text(rec.get("historicAddress")),
+                            _as_text(rec.get("resident")),
+                            _as_text(rec.get("transcriptionText")),
+                            _as_text(rec.get("notes")),
+                        ],
+                    )
+                ),
+                "meta": json.dumps(
+                    {
+                        "recordType": rec.get("recordType", ""),
+                        "repositoryCode": rec.get("repositoryCode", ""),
+                        "archiveReference": rec.get("archiveReference", ""),
+                        "transcriptionStatus": rec.get("transcriptionStatus", ""),
+                        "evidenceConfidence": rec.get("evidenceConfidence", ""),
+                        "sourceUrl": rec.get("sourceUrl", ""),
+                        "sourceIds": rec.get("sourceIds", []),
+                    }
+                ),
             }
         )
 
@@ -691,6 +852,7 @@ def query_index(query: str, cache_dir: Path, top_k: int = 10, corpus: str | None
 
             con = duckdb.connect(str(duck_path), read_only=True)
             where = "WHERE corpus = ?" if corpus else ""
+            fts_where = "WHERE corpus = ? AND score IS NOT NULL" if corpus else "WHERE score IS NOT NULL"
             params: list[Any] = [corpus] if corpus else []
             # Try DuckDB FTS BM25 first, then fallback to keyword scoring
             try:
@@ -699,8 +861,7 @@ def query_index(query: str, cache_dir: Path, top_k: int = 10, corpus: str | None
                     SELECT doc_id, corpus, title, meta,
                            fts_main_documents.match_bm25(doc_id, ?) AS score
                     FROM documents
-                    {where}
-                    WHERE score IS NOT NULL
+                    {fts_where}
                     ORDER BY score DESC
                     LIMIT ?
                 """

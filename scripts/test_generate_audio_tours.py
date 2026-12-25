@@ -267,6 +267,19 @@ class WhisperAudioAuditHelperTests(unittest.TestCase):
             self.assertFalse(ok)
             self.assertIn("year mismatch", msg)
 
+            # Hallucinated 4-digit year on a yearless chunk must also fail
+            yearless_expected = "Boats waited along the Caldon Canal beside the old stone bridge."
+            ok, msg = gen._verify_chunk_with_whisper(
+                _FakeWhisperModel(
+                    ["Boats waited in 1952 along the Caldon Canal beside the old stone bridge."]
+                ),
+                arr,
+                24000,
+                yearless_expected,
+            )
+            self.assertFalse(ok)
+            self.assertIn("year mismatch", msg)
+
             # 3-digit number mismatch detection
             ok, msg = gen._verify_chunk_with_whisper(
                 _FakeWhisperModel(

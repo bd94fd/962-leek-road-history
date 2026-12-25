@@ -17,6 +17,11 @@ interface SpotlightHarnessProps {
   markerById: Map<string, PrimaryLandmarkMarkerEntry>;
   targetLandmark: MapLandmark;
   filteredLandmarks: readonly MapLandmark[];
+  mapZoom?: number;
+  markersGroup?: L.LayerGroup | null;
+  clusterByLandmarkIdRef?: React.RefObject<
+    Map<string, { id: string; marker: L.Marker; count: number; hasSelected: boolean }>
+  >;
 }
 
 function SpotlightHarness({
@@ -25,6 +30,9 @@ function SpotlightHarness({
   markerById,
   targetLandmark,
   filteredLandmarks,
+  mapZoom = 16,
+  markersGroup = null,
+  clusterByLandmarkIdRef: externalClusterByLandmarkIdRef,
 }: SpotlightHarnessProps) {
   const mapInstanceRef = useRef<L.Map | null>(mockMap);
   const walkthroughRouteLayerRef = useRef<L.LayerGroup | null>(null);
@@ -33,7 +41,7 @@ function SpotlightHarness({
   const aerialLayerRef = useRef<L.LayerGroup | null>(null);
   const measureLayerRef = useRef<L.LayerGroup | null>(null);
   const outlineLayerRef = useRef<L.LayerGroup | null>(null);
-  const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const markersLayerRef = useRef<L.LayerGroup | null>(markersGroup);
   const spiderfyLayerRef = useRef<L.LayerGroup | null>(null);
   const spotlightLayerRef = useRef<L.LayerGroup | null>(spotlightGroup);
   const wmsLayersRef = useRef(new Map<string, L.TileLayer.WMS>());
@@ -44,16 +52,17 @@ function SpotlightHarness({
   const mountedInteractiveNodesRef = useRef<PrimaryInteractiveNode[]>([]);
   const markerByIdRef = useRef(markerById);
   const clusterMarkerByIdRef = useRef(new Map<string, PrimaryClusterMarkerEntry>());
-  const clusterByLandmarkIdRef = useRef(
+  const internalClusterByLandmarkIdRef = useRef(
     new Map<string, { id: string; marker: L.Marker; count: number; hasSelected: boolean }>()
   );
+  const clusterByLandmarkIdRef = externalClusterByLandmarkIdRef ?? internalClusterByLandmarkIdRef;
   const prevSpiderfyKeyRef = useRef('');
   const prevSelectedIdRef = useRef<string | null>(null);
   const selectedIdRef = useRef(targetLandmark.id);
   const rovingMarkerIdRef = useRef(targetLandmark.id);
   const spottedIdsRef = useRef<ReadonlySet<string>>(new Set());
   const measureModeRef = useRef<MeasureMode>('off');
-  const mapZoomRef = useRef(16);
+  const mapZoomRef = useRef(mapZoom);
 
   usePrimaryMapOverlays({
     isPrinting: false,
@@ -107,7 +116,7 @@ function SpotlightHarness({
     filteredLandmarks,
     selectedLandmarkId: targetLandmark.id,
     selectedTrailId: null,
-    mapZoom: 16,
+    mapZoom,
     expandedClusterId: null,
     setExpandedClusterId: vi.fn(),
     userLocation: null,
@@ -240,5 +249,80 @@ describe('usePrimaryMapOverlays — spotlight ring clarity', () => {
     // Far neighbor (> 48px) must remain visible (opacity 1)
     expect(setOpacityCalls.get(farNeighbor.id)?.at(-1)).toBe(1);
     expect(unbindCalls.get(farNeighbor.id)).toBe(0);
+  });
+
+  it('excludes spotlightLandmarkId from low-zoom clustering (zoom 13) while clustering close neighbors together', () => {
+    const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === '962-leek-road') as MapLandmark;
+    const neighborA: MapLandmark = {
+      ...targetLandmark,
+      id: 'low-zoom-neighbor-a',
+      shortTitle: 'Low Zoom Neighbor A',
+      lat: targetLandmark.lat + 0.0002,
+      lon: targetLandmark.lon + 0.0002,
+    };
+    const neighborB: MapLandmark = {
+      ...targetLandmark,
+      id: 'low-zoom-neighbor-b',
+      shortTitle: 'Low Zoom Neighbor B',
+      lat: targetLandmark.lat + 0.00025,
+      lon: targetLandmark.lon + 0.00025,
+    };
+
+    const markerById = new Map<string, PrimaryLandmarkMarkerEntry>();
+    const clusterByLandmarkIdRef = {
+      current: new Map<
+        string,
+        { id: string; marker: L.Marker; count: number; hasSelected: boolean }
+      >(),
+    };
+
+    const mockMap = {
+      latLngToLayerPoint: (latlng: [number, number] | { lat: number; lng: number }) => {
+        const lat = Array.isArray(latlng) ? latlng[0] : latlng.lat;
+        const lon = Array.isArray(latlng) ? latlng[1] : latlng.lng;
+        // At low zoom (13), 0.0002 deg is ~4px apart, well within the clustering radius
+        return L.point((lon - targetLandmark.lon) * 20000, (lat - targetLandmark.lat) * 20000);
+      },
+      layerPointToLatLng: (pt: L.Point) =>
+        L.latLng(targetLandmark.lat + pt.y / 20000, targetLandmark.lon + pt.x / 20000),
+      getZoom: () => 13,
+      addLayer: vi.fn(),
+      removeLayer: vi.fn(),
+    } as unknown as L.Map;
+
+    const markersGroup = {
+      clearLayers: vi.fn(),
+      addLayer: vi.fn(),
+      removeLayer: vi.fn(),
+      addTo: vi.fn(),
+    } as unknown as L.LayerGroup;
+
+    const spotlightGroup = {
+      clearLayers: vi.fn(),
+      addLayer: vi.fn(),
+      addTo: vi.fn(),
+    } as unknown as L.LayerGroup;
+
+    render(
+      createElement(SpotlightHarness, {
+        mockMap,
+        spotlightGroup,
+        markersGroup,
+        markerById,
+        targetLandmark,
+        filteredLandmarks: [targetLandmark, neighborA, neighborB],
+        mapZoom: 13,
+        clusterByLandmarkIdRef,
+      })
+    );
+
+    // Spotlight pin must remain unclustered as a standalone landmark marker
+    expect(markerById.has(targetLandmark.id)).toBe(true);
+    expect(clusterByLandmarkIdRef.current.has(targetLandmark.id)).toBe(false);
+
+    // Close neighbors must be grouped into a cluster instead of swallowing the spotlight pin
+    expect(clusterByLandmarkIdRef.current.has(neighborA.id)).toBe(true);
+    expect(clusterByLandmarkIdRef.current.has(neighborB.id)).toBe(true);
+    expect(clusterByLandmarkIdRef.current.get(neighborA.id)?.count).toBe(2);
   });
 });

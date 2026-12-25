@@ -415,7 +415,17 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   const auditCorrectionRows = mappersMod.mapAuditCorrectionRows(
     overviewMod.AUDIT_CORRECTIONS ?? []
   );
-  const audioManifestRows = mappersMod.mapAudioManifestRows(audioManifest);
+  const trackBytesBySrc = {};
+  for (const voicesMap of Object.values(audioManifest.tracks ?? {})) {
+    for (const track of Object.values(voicesMap ?? {})) {
+      if (typeof track?.src !== 'string' || !track.src) continue;
+      const mp3Path = path.join(ROOT, 'public', track.src.replace(/^\/+/, ''));
+      if (fs.existsSync(mp3Path) && fs.statSync(mp3Path).isFile()) {
+        trackBytesBySrc[track.src] = fs.statSync(mp3Path).size;
+      }
+    }
+  }
+  const audioManifestRows = mappersMod.mapAudioManifestRows(audioManifest, trackBytesBySrc);
   const arcgisGeoJsonOverlayRows = mappersMod.mapArcGisGeoJsonOverlayRows(
     mapMod.ARCGIS_GEOJSON_OVERLAYS ?? []
   );
@@ -528,10 +538,22 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   );
   const walkthroughSummary = `all ${trailIds.size} walking trail${trailIds.size === 1 ? '' : 's'} and ${tourIds.size} guided tour${tourIds.size === 1 ? '' : 's'}`;
 
-  const center = mapMod.CORRIDOR_CENTER ?? [53.02656, -2.15276];
+  const rawCenter = mapMod.CORRIDOR_CENTER;
+  const centerLat =
+    typeof rawCenter?.lat === 'number'
+      ? rawCenter.lat
+      : Array.isArray(rawCenter) && typeof rawCenter[0] === 'number'
+        ? rawCenter[0]
+        : 53.02656;
+  const centerLon =
+    typeof rawCenter?.lon === 'number'
+      ? rawCenter.lon
+      : Array.isArray(rawCenter) && typeof rawCenter[1] === 'number'
+        ? rawCenter[1]
+        : -2.15276;
   const boreholeDistances = bgsBoreholeRows
     .filter((r) => typeof r.lat === 'number' && typeof r.lon === 'number')
-    .map((r) => Math.round(haversineMetres(center[0], center[1], r.lat, r.lon)));
+    .map((r) => Math.round(haversineMetres(centerLat, centerLon, r.lat, r.lon)));
   const boreholeMaxDistanceM = boreholeDistances.length > 0 ? Math.max(...boreholeDistances) : null;
 
   const exportedAt = new Date().toISOString();

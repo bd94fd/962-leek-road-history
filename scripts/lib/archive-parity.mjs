@@ -655,22 +655,24 @@ export function validateStoryNarrativePolish({
   return errors;
 }
 
-const PUBLIC_PRIVATE_LEAK_RE = /\b(?:Trent Terrace|962 Leek Road)\b/i;
+const PUBLIC_PRIVATE_LEAK_RE =
+  /(?:\b(?:Trent Terrace|962 Leek Road)\b|#\/*private\/962\b|[?&]view=private-962\b|\bview=private-962\b)/i;
 const PUBLIC_WALK_PROMPT_RE = /\b(?:walk|walking|stroll|strolling)\b/i;
 const PUBLIC_ARTIFACT_RETIRED_WALK_COPY_RE =
   /\b(?:Local History on Foot|family walking trails|walking stories)\b/i;
 
 /**
  * Validate a public build artifact (such as a public `dist/data/stories/*.json`
- * manifest or `manifest.webmanifest`) against private `#private/962` leaks
- * (`Trent Terrace`, `962 Leek Road`) and retired walking-trail framing.
+ * manifest, `dist/index.html`, or `manifest.webmanifest`) against private `#private/962`
+ * leaks (`Trent Terrace`, `962 Leek Road`, `#private/962`, `#/private/962`,
+ * `view=private-962`) and retired walking-trail framing.
  */
 export function validatePublicArtifactIsolation({ label, content, checkRetiredWalkCopy = true }) {
   const errors = [];
   if (typeof content !== 'string' || !content) return errors;
   if (PUBLIC_PRIVATE_LEAK_RE.test(content)) {
     errors.push(
-      `Public isolation guard (${label}): must not mention "Trent Terrace" or "962 Leek Road"`
+      `Public isolation guard (${label}): must not mention "Trent Terrace", "962 Leek Road", or unlisted private routes ("#private/962", "#/private/962", "view=private-962")`
     );
   }
   if (checkRetiredWalkCopy && PUBLIC_ARTIFACT_RETIRED_WALK_COPY_RE.test(content)) {
@@ -884,6 +886,12 @@ export function validateArchiveHomonymScreening({
   manifestEntries = [],
   sources = [],
   stories = [],
+  storyNarrativePolish = null,
+  timeline = [],
+  mapData = null,
+  comparisonPairs = [],
+  overviewData = null,
+  audioNarrationScripts = null,
   homonymPolicy,
 }) {
   const errors = [];
@@ -900,7 +908,7 @@ export function validateArchiveHomonymScreening({
   }));
 
   const STOCKTON_BROOK_CORRIDOR_CONTEXT_RE =
-    /\b(?:Caldon\s+Canal|Stockton\s+Brook\s+(?:Top\s+)?Lock|Trent\s+valley\s+between\s+Bucknall\s+(?:&|and)\s+Stockton\s+Brook)\b/i;
+    /\b(?:Caldon\s+Canal|upper\s+Caldon\s+valley|Stockton\s+Brook\s+(?:(?:Top\s+)?Lock|Pumping\s+Station|Waterworks)|Trent\s+valley\s+between\s+Bucknall\s+(?:&|and)\s+Stockton\s+Brook|Stoke\s+to\s+Leek\s+railway\s+line|Canal\s+maintenance\b[^.\n]*\bStockton\s+Brook|Moorlands\s+valley\s+at\s+Stockton\s+Brook)\b/i;
 
   const findHomonymMatch = (rawText) => {
     if (!rawText || typeof rawText !== 'string') return null;
@@ -953,6 +961,189 @@ export function validateArchiveHomonymScreening({
       errors.push(
         `src/data/localStories.ts (${story.id}): contains excluded homonym reference ("${hit}")`
       );
+    }
+  }
+
+  if (storyNarrativePolish && typeof storyNarrativePolish === 'object') {
+    const inlinePhotos =
+      storyNarrativePolish.STORY_INLINE_PHOTOS || storyNarrativePolish.inlinePhotos || {};
+    for (const [storyId, cues] of Object.entries(inlinePhotos)) {
+      if (!Array.isArray(cues)) continue;
+      for (const cue of cues) {
+        const text = [cue?.whatItShows, cue?.whyItMatters].filter(Boolean).join(' ');
+        const hit = findHomonymMatch(text);
+        if (hit) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${storyId}/${cue?.file ?? 'inline'}): contains excluded homonym reference ("${hit}")`
+          );
+        }
+      }
+    }
+    const samePlace =
+      storyNarrativePolish.STORY_SAME_PLACE_COMPARISONS ||
+      storyNarrativePolish.samePlaceComparisons ||
+      {};
+    for (const [storyId, entries] of Object.entries(samePlace)) {
+      if (!Array.isArray(entries)) continue;
+      for (const entry of entries) {
+        const text = [entry?.whatYouAreLookingAt, entry?.whyItChanged].filter(Boolean).join(' ');
+        const hit = findHomonymMatch(text);
+        if (hit) {
+          errors.push(
+            `src/data/storyNarrativePolish.ts (${storyId}/${entry?.pairId ?? 'comparison'}): contains excluded homonym reference ("${hit}")`
+          );
+        }
+      }
+    }
+  }
+
+  for (const ev of timeline || []) {
+    const text = [ev?.title, ev?.detail, ev?.era].filter(Boolean).join(' ');
+    const hit = findHomonymMatch(text);
+    if (hit) {
+      errors.push(
+        `src/data/timelineData.ts (${ev?.id ?? ev?.year ?? 'event'}): contains excluded homonym reference ("${hit}")`
+      );
+    }
+  }
+
+  if (mapData && typeof mapData === 'object') {
+    for (const lm of mapData.MAP_LANDMARKS || mapData.landmarks || []) {
+      const text = [lm?.title, lm?.shortTitle, lm?.summary, lm?.era].filter(Boolean).join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/mapData.ts (landmark:${lm?.id ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+    for (const ov of mapData.HISTORIC_OVERLAYS || mapData.historicOverlays || []) {
+      const text = [ov?.label, ov?.shortLabel, ov?.description, ov?.attribution]
+        .filter(Boolean)
+        .join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/mapData.ts (overlay:${ov?.id ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+    for (const tour of mapData.GUIDED_TOURS || mapData.guidedTours || []) {
+      const tourText = [tour?.title, tour?.subtitle, tour?.description].filter(Boolean).join(' ');
+      const tourHit = findHomonymMatch(tourText);
+      if (tourHit) {
+        errors.push(
+          `src/data/mapData.ts (tour:${tour?.id ?? 'unknown'}): contains excluded homonym reference ("${tourHit}")`
+        );
+      }
+      for (const stop of tour?.stops || []) {
+        const stopText = [stop?.title, stop?.era, stop?.narrative, stop?.whatToLookFor]
+          .filter(Boolean)
+          .join(' ');
+        const stopHit = findHomonymMatch(stopText);
+        if (stopHit) {
+          errors.push(
+            `src/data/mapData.ts (tour:${tour?.id ?? 'unknown'}/${stop?.id ?? 'stop'}): contains excluded homonym reference ("${stopHit}")`
+          );
+        }
+      }
+    }
+    for (const hi of mapData.CORRIDOR_HIGHLIGHTS || mapData.corridorHighlights || []) {
+      const text = [hi?.title, hi?.summary, hi?.detail].filter(Boolean).join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/mapData.ts (highlight:${hi?.id ?? hi?.title ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+    for (const sh of mapData.STATUTORY_HERITAGE_RECORDS || mapData.statutoryHeritage || []) {
+      const text = [sh?.name, sh?.designation, sh?.distanceNote, sh?.authority]
+        .filter(Boolean)
+        .join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/mapData.ts (heritage:${sh?.id ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+  }
+
+  for (const pair of comparisonPairs || []) {
+    const text = [
+      pair?.title,
+      pair?.shortLabel,
+      pair?.location,
+      pair?.beforeLabel,
+      pair?.afterLabel,
+      pair?.notes,
+    ]
+      .filter(Boolean)
+      .join(' ');
+    const hit = findHomonymMatch(text);
+    if (hit) {
+      errors.push(
+        `src/data/comparisonPairs.ts (${pair?.id ?? 'pair'}): contains excluded homonym reference ("${hit}")`
+      );
+    }
+  }
+
+  if (overviewData && typeof overviewData === 'object') {
+    for (const kf of overviewData.KEY_FACTS || overviewData.keyFacts || []) {
+      const text = [kf?.label, kf?.value, kf?.detail].filter(Boolean).join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/overviewData.ts (keyFact:${kf?.label ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+    for (const ac of overviewData.AUDIT_CORRECTIONS || overviewData.auditCorrections || []) {
+      const text = [ac?.premise, ac?.verdict, ac?.reality].filter(Boolean).join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/overviewData.ts (auditCorrection:${ac?.premise?.slice(0, 32) ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+    for (const vid of overviewData.VIDEOS || overviewData.videos || []) {
+      const text = [vid?.title, vid?.channel, vid?.description].filter(Boolean).join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/overviewData.ts (video:${vid?.title ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+    for (const item of overviewData.OVERVIEW_CONTEXT_ITEMS ||
+      overviewData.overviewContextItems ||
+      []) {
+      const text = [item?.title, item?.summary, item?.detail, item?.label]
+        .filter(Boolean)
+        .join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/overviewData.ts (contextItem:${item?.title ?? item?.id ?? 'unknown'}): contains excluded homonym reference ("${hit}")`
+        );
+      }
+    }
+  }
+
+  const audioTracks = audioNarrationScripts?.tracks || audioNarrationScripts || {};
+  if (audioTracks && typeof audioTracks === 'object' && !Array.isArray(audioTracks)) {
+    for (const [trackId, spec] of Object.entries(audioTracks)) {
+      const segments = Array.isArray(spec?.segments) ? spec.segments : [];
+      if (segments.length === 0) continue;
+      const text = segments.filter((s) => typeof s === 'string').join(' ');
+      const hit = findHomonymMatch(text);
+      if (hit) {
+        errors.push(
+          `src/data/audioNarrationScripts.json (${trackId}): contains excluded homonym reference ("${hit}")`
+        );
+      }
     }
   }
 

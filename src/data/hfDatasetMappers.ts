@@ -528,7 +528,7 @@ export function mapLocalStoryRows(
       did_you_know: story.didYouKnow,
       open_questions: (story.openQuestions ?? []).map(({ question, clue }) => ({
         question,
-        ...(clue ? { clue } : {}),
+        clue: clue ?? null,
       })),
       matched_films: (story.matchedFilms ?? []).map((film) => ({
         kind: film.kind,
@@ -741,13 +741,13 @@ function mapSpatialPin(pin: SpatialLandmarkPin) {
 function mapSpatialHandoff(
   handoff: Partial<TimelineSpatialLayer['mapHandoff']>
 ): Record<string, unknown> {
-  const out: Record<string, unknown> = {};
-  if (handoff.base !== undefined) out.base = handoff.base;
-  if (handoff.historic !== undefined) out.historic = handoff.historic;
-  if (handoff.wms !== undefined) out.wms = [...handoff.wms];
-  if (handoff.showAerialViews !== undefined) out.show_aerial_views = handoff.showAerialViews;
-  if (handoff.opacity !== undefined) out.opacity = handoff.opacity;
-  return out;
+  return {
+    base: handoff.base ?? null,
+    historic: handoff.historic ?? null,
+    wms: handoff.wms ? [...handoff.wms] : [],
+    show_aerial_views: handoff.showAerialViews ?? null,
+    opacity: handoff.opacity ?? null,
+  };
 }
 
 export function mapTimelineSpatialLayerRows(
@@ -967,7 +967,10 @@ export function mapAuditCorrectionRows(corrections: readonly AuditCorrection[]) 
   }));
 }
 
-export function mapAudioManifestRows(manifest: AudioManifestJson) {
+export function mapAudioManifestRows(
+  manifest: AudioManifestJson,
+  trackBytesBySrc?: Readonly<Record<string, number>>
+) {
   const rows: Array<Record<string, unknown>> = [];
   let order = 0;
   for (const [trackId, voicesMap] of Object.entries(manifest.tracks ?? {})) {
@@ -984,7 +987,7 @@ export function mapAudioManifestRows(manifest: AudioManifestJson) {
         src: track.src,
         duration_sec: track.durationSec,
         revision: track.revision ?? null,
-        bytes: track.bytes ?? null,
+        bytes: track.bytes ?? trackBytesBySrc?.[track.src] ?? null,
         segment_count: track.segments.length,
         segments: track.segments.map((seg) => ({
           start_sec: seg.startSec,

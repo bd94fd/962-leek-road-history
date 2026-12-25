@@ -621,6 +621,12 @@ export function verifyDistDirectory({
           'dist/index.html leaked unlisted private route ("#private/962", "#/private/962", or "view=private-962") in prerendered HTML.'
         );
       }
+      for (const isolationErr of validatePublicArtifactIsolation({
+        label: 'dist/index.html',
+        content: indexHtml,
+      })) {
+        errors.push(isolationErr);
+      }
     }
     if (requireFontPreloads) {
       const fontPreloadLinks = [...indexHtml.matchAll(/<link\b[^>]*\bas=["']font["'][^>]*>/gi)].map(

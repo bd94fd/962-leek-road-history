@@ -1011,7 +1011,7 @@ export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
 
   const source = params.get('source');
   if (source !== null) {
-    const effectiveTab = (params.get('tab') ?? '').trim();
+    const effectiveTab = normalizedTab ?? '';
     if (effectiveTab !== 'gallery') {
       addError(`${loc}: SPA hash route source "${source}" requires tab=gallery in "${dest}"`);
     } else if (

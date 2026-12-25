@@ -1828,7 +1828,7 @@ if (liveStoryCount > 0) {
     'i'
   );
   const anyStoryCountRe =
-    /\b(\d+)(?:-story|\s+(?:verified\s+|curated\s+|read-aloud\s+|local\s+|narrative\s+)+stor(?:y|ies))\b/gi;
+    /\b(\d+)(?:-story|\s+(?:verified\s+|curated\s+|read-aloud\s+|local\s+|narrative\s+)*stor(?:y|ies))\b/gi;
   for (const [docLabel, docText] of [
     ['README.md', readmeContent],
     ['DESIGN.md', designContent],
@@ -1892,13 +1892,61 @@ for (const [docLabel, docText] of [
     );
   }
   const liveSourcesFormatted = definedSourceIds.size.toLocaleString('en-GB');
-  if (
-    !dossierContent.includes(`${liveSourcesFormatted} total verified sources`) &&
-    !dossierContent.includes(`${definedSourceIds.size} total verified sources`)
-  ) {
+  const liveImagesCount = JSON.parse(manifestContent).length;
+  const liveImagesFormatted = liveImagesCount.toLocaleString('en-GB');
+  const liveTimelineCount = (timelineContent.match(/\bid:\s*'/g) ?? []).length;
+  const liveArchiveScaleMatch = dossierContent.match(
+    /- \*\*Live Archive Scale[\s\S]*?(?=\n- \*\*|\n\n|$)/
+  );
+  if (!liveArchiveScaleMatch) {
     addError(
-      `docs/962_leek_road_dossier.md: Section 11 missing live source count (${liveSourcesFormatted} total verified sources)`
+      'docs/962_leek_road_dossier.md: Section 11 missing "Live Archive Scale" summary block'
     );
+  } else {
+    const liveArchiveScaleBlock = liveArchiveScaleMatch[0];
+    if (
+      !liveArchiveScaleBlock.includes(`${liveSourcesFormatted} total verified sources`) &&
+      !liveArchiveScaleBlock.includes(`${definedSourceIds.size} total verified sources`)
+    ) {
+      addError(
+        `docs/962_leek_road_dossier.md: Live Archive Scale block missing live source count (${liveSourcesFormatted} total verified sources)`
+      );
+    }
+    if (
+      !liveArchiveScaleBlock.includes(`${liveImagesFormatted} verified images`) &&
+      !liveArchiveScaleBlock.includes(`${liveImagesCount} verified images`)
+    ) {
+      addError(
+        `docs/962_leek_road_dossier.md: Live Archive Scale block missing live image count (${liveImagesFormatted} verified images)`
+      );
+    }
+    if (
+      liveTimelineCount > 0 &&
+      !liveArchiveScaleBlock.includes(`${liveTimelineCount} timeline entries`)
+    ) {
+      addError(
+        `docs/962_leek_road_dossier.md: Live Archive Scale block missing live timeline count (${liveTimelineCount} timeline entries)`
+      );
+    }
+    if (liveOverlayCount > 0) {
+      const overlayMatches = [
+        ...liveArchiveScaleBlock.matchAll(/\b(\d+)\s+historic\s+(?:[^\n]{0,25}?\s+)?overlays\b/gi),
+      ];
+      if (overlayMatches.length === 0) {
+        addError(
+          `docs/962_leek_road_dossier.md: Live Archive Scale block missing live historic overlay count (${liveOverlayCount} historic overlays)`
+        );
+      } else {
+        for (const m of overlayMatches) {
+          const cOverlays = Number(m[1]);
+          if (cOverlays !== liveOverlayCount) {
+            addError(
+              `docs/962_leek_road_dossier.md: Live Archive Scale block has stale historic overlay count "${m[0]}" (expected ${liveOverlayCount})`
+            );
+          }
+        }
+      }
+    }
   }
   const manifestCaptionByFile = new Map(
     JSON.parse(manifestContent).map((e) => [e.file, String(e.caption ?? '').trim()])
@@ -3926,14 +3974,24 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 13b. Full out-of-county homonym checks from src/data/homonymExclusions.json across imageManifest.json, sources.ts, and localStories.ts
+  // 13b. Full out-of-county homonym checks from src/data/homonymExclusions.json across all archive data modules
   const homonymPolicy = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'homonymExclusions.json'), 'utf8')
   );
+  const audioNarrationScriptsPath = path.join(ROOT, 'src', 'data', 'audioNarrationScripts.json');
+  const audioNarrationScripts = fs.existsSync(audioNarrationScriptsPath)
+    ? JSON.parse(fs.readFileSync(audioNarrationScriptsPath, 'utf8'))
+    : null;
   const homonymErrors = validateArchiveHomonymScreening({
     manifestEntries: manifestEntriesW86,
     sources: combinedSources,
     stories: localStoriesMod.ENRICHED_LOCAL_STORIES,
+    storyNarrativePolish: storyNarrativePolishMod,
+    timeline: timelineMod.TIMELINE,
+    mapData: mapDataMod,
+    comparisonPairs: comparisonPairsMod.COMPARISON_PAIRS,
+    overviewData: overviewDataMod,
+    audioNarrationScripts,
     homonymPolicy,
   });
   for (const err of homonymErrors) addError(err);

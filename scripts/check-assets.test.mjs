@@ -565,4 +565,15 @@ describe('check-assets Wave 91 guardrails', () => {
     expect(errors.some((e) => e.includes('middle-initial period'))).toBe(true);
     expect(errors.some((e) => e.includes('catalogue meta-talk'))).toBe(true);
   });
+
+  it('reads landing hero filename dynamically from landingHeroMedia.json without dead w640/w1600 keys or empty VERIFIED_JAN_1_FILES', () => {
+    const scriptSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, 'check-assets.mjs'),
+      'utf8'
+    );
+    expect(scriptSrc).not.toContain('VERIFIED_JAN_1_FILES');
+    expect(scriptSrc).not.toContain('landingAvif.w640');
+    expect(scriptSrc).not.toContain('landingAvif.w1600');
+    expect(scriptSrc).toContain('JSON.parse(fs.readFileSync(LANDING_HERO_MEDIA_PATH');
+  });
 });
