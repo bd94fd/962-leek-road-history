@@ -3948,6 +3948,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:corridor-sewage-destructor-baths": {
+      "male": {
+        "src": "/audio/male/story-corridor-sewage-destructor-baths.mp3",
+        "durationSec": 141.28,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.03
+          },
+          {
+            "startSec": 6.63,
+            "endSec": 33.22
+          },
+          {
+            "startSec": 33.64,
+            "endSec": 59.22
+          },
+          {
+            "startSec": 59.64,
+            "endSec": 85.95
+          },
+          {
+            "startSec": 86.37,
+            "endSec": 111.4
+          },
+          {
+            "startSec": 111.82,
+            "endSec": 141.28
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-sewage-destructor-baths.mp3",
+        "durationSec": 125.97,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.94
+          },
+          {
+            "startSec": 5.54,
+            "endSec": 30.59
+          },
+          {
+            "startSec": 31.01,
+            "endSec": 52.86
+          },
+          {
+            "startSec": 53.28,
+            "endSec": 77.17
+          },
+          {
+            "startSec": 77.59,
+            "endSec": 99.95
+          },
+          {
+            "startSec": 100.37,
+            "endSec": 125.97
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:corridor-cinemas-dance-halls": {
+      "male": {
+        "src": "/audio/male/story-corridor-cinemas-dance-halls.mp3",
+        "durationSec": 137.5,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.09
+          },
+          {
+            "startSec": 4.69,
+            "endSec": 29.42
+          },
+          {
+            "startSec": 29.84,
+            "endSec": 59.18
+          },
+          {
+            "startSec": 59.6,
+            "endSec": 85.2
+          },
+          {
+            "startSec": 85.62,
+            "endSec": 111.48
+          },
+          {
+            "startSec": 111.9,
+            "endSec": 137.5
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-cinemas-dance-halls.mp3",
+        "durationSec": 127.05,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.03
+          },
+          {
+            "startSec": 4.63,
+            "endSec": 26.13
+          },
+          {
+            "startSec": 26.55,
+            "endSec": 53.14
+          },
+          {
+            "startSec": 53.56,
+            "endSec": 78.42
+          },
+          {
+            "startSec": 78.84,
+            "endSec": 102.35
+          },
+          {
+            "startSec": 102.77,
+            "endSec": 127.05
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

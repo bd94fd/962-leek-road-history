@@ -424,6 +424,13 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
   'corridor-catholic-missions-and-parishes': ['st-benedict-church-abbey-hulton'],
   'corridor-hartshill-infirmary-and-workhouse': ['planet-lock-shelton-caldon-canal'],
   'corridor-brickworks-and-marl-holes': ['fenton-manor-station-victoria-road'],
+  'corridor-cinemas-dance-halls': [
+    'bethesda-methodist-chapel-hanley',
+    'bethesda-chapel-albion-street-1964',
+    'bethesda-chapel-albion-street-1963-2017',
+    'sacred-heart-church-jasper-street-hanley',
+    'hanley-town-hall-albion-street',
+  ],
 };
 
 /**

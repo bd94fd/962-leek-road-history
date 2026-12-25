@@ -411,6 +411,16 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Hanley, Burslem & Stoke-on-Trent Bakehouse, Food & Abattoir Inspections"
     },
     {
+      "id": "1910-corridor-cinemas-and-dance-bands",
+      "year": "1910–1938",
+      "title": "Early Hanley & Corridor Picture Houses, Grand Theatre Alterations & Dance Bands"
+    },
+    {
+      "id": "1943-stoke-sunday-cinema-battles-and-postwar-closures",
+      "year": "1942–1985",
+      "title": "Stoke-on-Trent Sunday Cinema Battles (1942–1947) & Picture Palace Closures"
+    },
+    {
       "id": "1993-albion-street-and-hanley-park-conservation",
       "year": "1993–1999",
       "title": "Albion Street Conservation Area (1993) & Hanley Park Designation (1999)"
@@ -709,6 +719,23 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1846-staffordshire-potteries-waterworks",
       "year": "1846–1928",
       "title": "Staffordshire Potteries Waterworks & Water Board Statutory Arc"
+    }
+  ],
+  "cromer-road-destructor": [
+    {
+      "id": "1853-hanley-sewerage-rawlinson-and-trent-purification",
+      "year": "1853–1871",
+      "title": "Hanley & Shelton Sewerage Surveys, Rawlinson Inquiry & Trent Purification Notices"
+    },
+    {
+      "id": "1896-hanley-refuse-destructor-and-bacterial-filter-beds",
+      "year": "1896–1929",
+      "title": "Cromer Road Refuse Destructor & Dr George Reid’s Hanley Sewage Filter Beds"
+    },
+    {
+      "id": "1947-trent-fowlea-pollution-and-1957-baths-subsidence",
+      "year": "1947–2024",
+      "title": "Fowlea Brook Pollution, 1957 Public Baths Subsidence & Modern Sewage Discharges"
     }
   ],
   "trent-sanitary-works-caldon-canal": [

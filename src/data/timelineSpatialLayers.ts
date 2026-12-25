@@ -1322,6 +1322,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 88,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'cromer-road-destructor',
+        label: 'Cromer Rd Works',
+        xPercent: 24,
+        yPercent: 48,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png': [
@@ -1756,6 +1763,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 76,
         labelPlacement: 'top',
       },
+      {
+        landmarkId: 'bethesda-methodist-chapel-hanley',
+        label: 'Hanley Centre',
+        xPercent: 18,
+        yPercent: 56,
+        labelPlacement: 'left',
+      },
     ],
     pinsByMapFile: {
       'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png': [
@@ -2177,6 +2191,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 64,
         yPercent: 58,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'bethesda-methodist-chapel-hanley',
+        label: 'Hanley Centre',
+        xPercent: 18,
+        yPercent: 56,
+        labelPlacement: 'left',
       },
       {
         landmarkId: 'st-mary-the-virgin-church-bucknall',
@@ -2622,6 +2643,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         landmarkId: 'hanley-railway-station',
         label: 'Hanley Station',
         xPercent: 14,
+        yPercent: 48,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'cromer-road-destructor',
+        label: 'Cromer Rd Works',
+        xPercent: 24,
         yPercent: 48,
         labelPlacement: 'right',
       },

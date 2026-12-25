@@ -2320,14 +2320,6 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-etruria-gasworks-and-junction': [
     {
-      file: 'pasttrack_1964_cromer_road_destructor_38983.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Cromer Road Refuse Destructor Works in Hanley, photographed by Bert Bentley in October 1964.',
-      whyItMatters:
-        'Records the municipal waste incinerator that stood right beside the Caldon Canal corridor.',
-    },
-    {
       file: 'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
       paragraphIndex: 2,
       whatItShows:
@@ -3588,6 +3580,105 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'January 2006 footpath view across the reclaimed green landscape of Berryhill Fields.',
       whyItMatters:
         'Shows the post-reclamation green space that replaced the deep clay pits and brickworks tips along the corridor ridge.',
+    },
+  ],
+  'corridor-sewage-destructor-baths': [
+    {
+      file: 'commons_2024_caldon_canal_northwood_7769322.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'May 2024 view of the Caldon Canal channel and towpath beside Cromer Road in Northwood.',
+      whyItMatters:
+        'Grounds the exact canal-side corridor where Hanley built its municipal refuse destructor after condemning the Tinkersclough tips.',
+    },
+    {
+      file: 'bfa_1935_epw047618_flint_mill_and_refuse.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        '1935 aerial photograph of a Potteries flint mill and municipal refuse destructor off Federation Road, Burslem.',
+      whyItMatters:
+        'Illustrates the chimneyed destructor architecture that Six Towns councils adopted to burn town refuse cleanly.',
+    },
+    {
+      file: 'bfa_1935_epw047619_flint_mill_and_refuse.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Second 1935 aerial angle across the Federation Road flint mill and refuse destructor complex.',
+      whyItMatters:
+        'Shows how municipal refuse destructors sat tightly woven into working industrial yards across the Potteries.',
+    },
+    {
+      file: 'flickr_50157675748.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        '1970s photograph of Hanley Sewage Works along Leek Road, where Dr George Reid’s pioneering biological filters opened in 1905.',
+      whyItMatters:
+        'Documents the Leek Road treatment works that served as a national model for bacterial sewage purification.',
+    },
+    {
+      file: 'commons_2011_caldon_canal_northwood_2483503.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'May 2011 view of the Caldon Canal at Northwood approaching Cromer Road Bridge.',
+      whyItMatters:
+        'Shows how modern blue-green waterways run past the historic sanitary engineering corridor today.',
+    },
+  ],
+  'corridor-cinemas-dance-halls': [
+    {
+      file: 'pasttrack_1920_charabanc_outside_wellington_road_garage_h_21440.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        '1920 photograph of an open-top charabanc parked outside Wellington Road Garage in Hanley.',
+      whyItMatters:
+        'Captures the early motor-coach outings that expanded working-class weekend leisure alongside the new picture houses.',
+    },
+    {
+      file: 'pasttrack_undated_resource_details_52626.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        '1924 group photograph of Mossfield Colliery workers on a charabanc outing to the British Empire Exhibition in London.',
+      whyItMatters:
+        'Shows corridor miners enjoying organised collective days out during the interwar leisure boom.',
+    },
+    {
+      file: 'pasttrack_the_royal_cinema_manor_street_fenton_39742.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'April 1963 Bert Bentley photograph of The Royal Cinema on Manor Street, Fenton.',
+      whyItMatters:
+        'Documents a classic neighbourhood picture palace serving the southern end of the corridor.',
+    },
+    {
+      file: 'pasttrack_1952_dance_troops_at_victoria_hall_hanl_24871.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Early 1950s photograph of dance troupes performing inside Victoria Hall, Hanley.',
+      whyItMatters:
+        'Captures the vibrant post-war ballroom and stage culture that packed Hanley’s flagship civic hall.',
+    },
+    {
+      file: 'pasttrack_1953_audience_at_the_victoria_hall_hanl_47732.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'October 1953 photograph of a full audience gathered inside Victoria Hall, Hanley.',
+      whyItMatters:
+        'Shows the sheer scale of post-war community nights out before television reshaped evening habits.',
+    },
+    {
+      file: 'pasttrack_1964_queen_s_cinema_palace_jupiter_street_35409.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'May 1964 Bert Bentley photograph of Queen’s Cinema Palace on Jupiter Street, Smallthorne.',
+      whyItMatters:
+        'Preserves a local neighbourhood cinema shortly after Smallthorne Picture Palace Limited was struck off in 1963.',
+    },
+    {
+      file: 'commons_2024_aerial_view_of_hanley_town_hall.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'September 2024 aerial view of Hanley Town Hall beside the Victoria Hall and Hanley Cultural Quarter.',
+      whyItMatters:
+        'Shows how the surviving civic quarter around Victoria Hall anchors modern Hanley long after the corridor’s neighbourhood picture houses closed.',
     },
   ],
 };

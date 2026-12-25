@@ -1744,6 +1744,29 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1971-marl-hole-reclamation-and-berry-hill-brickworks-closure': [
     'pasttrack_1963_cobridge_brick_marl_company_sneyd_bu_35529.jpg',
   ],
+  '1853-hanley-sewerage-rawlinson-and-trent-purification': [
+    'commons_2024_caldon_canal_northwood_7769322.jpg',
+    'commons_2011_caldon_canal_northwood_2483503.jpg',
+  ],
+  '1896-hanley-refuse-destructor-and-bacterial-filter-beds': [
+    'pasttrack_1964_cromer_road_destructor_38983.jpg',
+    'bfa_1935_epw047618_flint_mill_and_refuse.jpg',
+    'bfa_1935_epw047619_flint_mill_and_refuse.jpg',
+  ],
+  '1910-corridor-cinemas-and-dance-bands': [
+    'pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.jpg',
+    'pasttrack_1920_charabanc_outside_wellington_road_garage_h_21440.jpg',
+    'pasttrack_the_royal_cinema_manor_street_fenton_39742.jpg',
+  ],
+  '1943-stoke-sunday-cinema-battles-and-postwar-closures': [
+    'pasttrack_1952_dance_troops_at_victoria_hall_hanl_24871.jpg',
+    'pasttrack_1953_audience_at_the_victoria_hall_hanl_47732.jpg',
+    'pasttrack_1964_queen_s_cinema_palace_jupiter_street_35409.jpg',
+  ],
+  '1947-trent-fowlea-pollution-and-1957-baths-subsidence': [
+    'flickr_50157675748.jpg',
+    'pasttrack_1964_cromer_road_destructor_38983.jpg',
+  ],
 };
 
 /**

@@ -70,7 +70,16 @@
     "\\bKidderminster\\s+(?:Poor\\s+Law\\s+)?Union\\b",
     "\\bBromsgrove\\s+(?:Poor\\s+Law\\s+)?Union\\b",
     "\\bBerry\\s+Hill(?:,\\s*|\\s+(?:in\\s+)?)Mansfield\\b",
-    "\\bBucknall\\s+Steamship\\s+Lines\\b"
+    "\\bBucknall\\s+Steamship\\s+Lines\\b",
+    "\\bHarborne\\s+Local\\s+Board\\b",
+    "\\bUpton\\s+upon\\s+Severn\\b",
+    "\\bWhitstable\\b",
+    "\\bGilberts\\s+End\\b",
+    "\\bCheadle\\s+R\\.?D\\.?C\\.?\\b",
+    "\\bJeremy\\s+Hanley\\b",
+    "\\bJimmy\\s+Hanley\\b",
+    "\\bFentons\\s+Pictures\\b",
+    "\\bDorchester\\s+Ballroom\\b"
   ],
   "corridorExceptions": [
     {

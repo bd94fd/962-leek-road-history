@@ -17369,4 +17369,636 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'SJ84SE76 (ID 885084)',
     url: 'https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items/885084?f=json',
   },
+  // Corridor Sewage Works, Cromer Road Refuse Destructor & Hanley Public Baths (35 primary records, 1853–2024)
+  tna_mh13_84_45_hanley_shelton_sewerage_1853: {
+    id: 'tna_mh13_84_45_hanley_shelton_sewerage_1853',
+    label:
+      'TNA MH 13/84/45 (March 1853) — Liddle Elliot report to John Ridgway and the United Sanitary Committee on Hanley and Shelton highways and sewerage',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 13/84/45 (C16291965)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16291965',
+  },
+  tna_mh13_84_208_hanley_drainage_flooding_1862: {
+    id: 'tna_mh13_84_208_hanley_drainage_flooding_1862',
+    label:
+      'TNA MH 13/84/208 (27 March 1862) — Henry Peters (Shakespeare Inn) complaint on Hanley town drainage and coal-pit back-water flooding',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 13/84/208 (C16292128)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292128',
+  },
+  tna_mh13_84_239_hanley_sanitary_byelaws_1867: {
+    id: 'tna_mh13_84_239_hanley_sanitary_byelaws_1867',
+    label:
+      'TNA MH 13/84/239 (20 April 1867) — Hanley Town Clerk Edward Challinor submitting Local Board Bye Laws under the Sanitary Act 1866',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 13/84/239 (C16292159)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292159',
+  },
+  tna_mh13_84_249_hanley_nuisances_removal_1868: {
+    id: 'tna_mh13_84_249_hanley_nuisances_removal_1868',
+    label:
+      'TNA MH 13/84/249 (10 July 1868) — Duke of Sutherland enclosing Hanley inhabitants’ reply to the Nuisances Removal Committee (Clause 49 smoke consumption)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 13/84/249 (C16292169)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292169',
+  },
+  tna_mh13_84_257_hanley_rawlinson_report_1868: {
+    id: 'tna_mh13_84_257_hanley_rawlinson_report_1868',
+    label:
+      'TNA MH 13/84/257 (2 October 1868) — Hanley Town Clerk acknowledging Robert Rawlinson’s Local Government Board sanitary inquiry report',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 13/84/257 (C16292177)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16292177',
+  },
+  tna_mh113_41_53_copeman_hanley_sanitary_1905: {
+    id: 'tna_mh113_41_53_copeman_hanley_sanitary_1905',
+    label:
+      'TNA MH 113/41/53 (10 May 1905) — Dr S. Monckton Copeman LGB Medical Inspector report on sanitary circumstances and administration at Hanley County Borough',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 113/41/53 (C18153142)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18153142',
+  },
+  tna_hlg1_741_stoke_sewerage_public_buildings_1901_1919: {
+    id: 'tna_hlg1_741_stoke_sewerage_public_buildings_1901_1919',
+    label:
+      'TNA HLG 1/741 (1901–1919) — Stoke-on-Trent County Borough registered files: sewerage and sewage disposal schemes and public building loans',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HLG 1/741 (C2714509)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2714509',
+  },
+  tna_yhl_po_pb_3_plan1923_s3_stoke_sewage_lands_1923: {
+    id: 'tna_yhl_po_pb_3_plan1923_s3_stoke_sewage_lands_1923',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1923/S3 (1923) — Stoke-on-Trent Corporation compulsory acquisition of lands for sewage purposes (Plan and Book of Reference)',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1923/S3',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/319c2d95-83ae-4c97-a49d-49d996a29946/',
+  },
+  tna_hlg50_752_strongford_sewage_works_1927_1928: {
+    id: 'tna_hlg50_752_strongford_sewage_works_1927_1928',
+    label:
+      'TNA HLG 50/752 (1927–1928) — Ministry of Health file on Strongford sewage disposal works (Trent Valley trunk scheme)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HLG 50/752 (C5002861)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5002861',
+  },
+  tna_maf326_197_fowlea_brook_sewage_dept_1929: {
+    id: 'tna_maf326_197_fowlea_brook_sewage_dept_1929',
+    label:
+      'TNA MAF 326/197 (June 1929) — Fowlea Brook: observations by the City of Stoke-on-Trent Sewage Department',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MAF 326/197 (C1695372)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1695372',
+  },
+  wellcome_wab97a7e_hanley_moh_1896_destructor_call: {
+    id: 'wellcome_wab97a7e_hanley_moh_1896_destructor_call',
+    label:
+      'Wellcome Collection — Hanley County Borough MOH Annual Report (1896): Dr John Clare condemns Tinkersclough refuse tips and urges a municipal refuse destructor',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome wab97a7e (b29409998)',
+    url: 'https://wellcomecollection.org/works/wab97a7e',
+  },
+  wellcome_x589vprq_hanley_moh_1897_leeds_destructor: {
+    id: 'wellcome_x589vprq_hanley_moh_1897_leeds_destructor',
+    label:
+      'Wellcome Collection — Hanley County Borough MOH Annual Report (1897): Sanitary Committee inspects Leeds refuse destructor ahead of Hanley Refuse Destructor construction',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome x589vprq (b29410009)',
+    url: 'https://wellcomecollection.org/works/x589vprq',
+  },
+  wellcome_sszwupbt_hanley_moh_1907_sewage_enteric: {
+    id: 'wellcome_sszwupbt_hanley_moh_1907_sewage_enteric',
+    label:
+      'Wellcome Collection — Hanley County Borough MOH Annual Report (1907): Sewage-contaminated mussel beds enteric fever outbreak (19 removals to Bucknall Hospital, 8 deaths)',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome sszwupbt (b29410046)',
+    url: 'https://wellcomecollection.org/works/sszwupbt',
+  },
+  wellcome_zrpa3he5_hanley_moh_1908_destructor_works: {
+    id: 'wellcome_zrpa3he5_hanley_moh_1908_destructor_works',
+    label:
+      'Wellcome Collection — Hanley County Borough MOH Annual Report (1908): Hanley Refuse Destructor Works actively burning condemned biological waste',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome zrpa3he5 (b29410058)',
+    url: 'https://wellcomecollection.org/works/zrpa3he5',
+  },
+  wellcome_uypvqw4y_staffs_moh_1902_hanley_experimental_filters: {
+    id: 'wellcome_uypvqw4y_staffs_moh_1902_hanley_experimental_filters',
+    label:
+      'Wellcome Collection — Staffordshire County MOH Annual Report (1902, Dr George Reid): Large-scale experimental biological sewage filter works built at Hanley',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome uypvqw4y (b30131777)',
+    url: 'https://wellcomecollection.org/works/uypvqw4y',
+  },
+  wellcome_mse9d7kq_staffs_moh_1903_hanley_trials: {
+    id: 'wellcome_mse9d7kq_staffs_moh_1903_hanley_trials',
+    label:
+      'Wellcome Collection — Staffordshire County MOH Annual Report (1903, Dr George Reid): Continuous operation of Hanley experimental sewage plant under Borough-County agreement',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome mse9d7kq (b30131789)',
+    url: 'https://wellcomecollection.org/works/mse9d7kq',
+  },
+  wellcome_dcj8kn6m_staffs_moh_1904_willcox_raikes_fowlea: {
+    id: 'wellcome_dcj8kn6m_staffs_moh_1904_willcox_raikes_fowlea',
+    label:
+      'Wellcome Collection — Staffordshire County MOH Annual Report (1904, Dr George Reid): Willcox & Raikes plans, LGB loan sanction, and Fowlea Brook / River Trent water-quality tables',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome dcj8kn6m (b30131790)',
+    url: 'https://wellcomecollection.org/works/dcj8kn6m',
+  },
+  wellcome_juyeh9hp_staffs_moh_1905_hanley_2_5_acres: {
+    id: 'wellcome_juyeh9hp_staffs_moh_1905_hanley_2_5_acres',
+    label:
+      'Wellcome Collection — Staffordshire County MOH Annual Report (1905, Dr George Reid): First 2.5 acres of percolating filters operating at Hanley Sewage Works and Royal Commission evidence',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome juyeh9hp (b30131807)',
+    url: 'https://wellcomecollection.org/works/juyeh9hp',
+  },
+  wellcome_x4gfny6z_staffs_moh_1906_hanley_dry_weather: {
+    id: 'wellcome_x4gfny6z_staffs_moh_1906_hanley_dry_weather',
+    label:
+      'Wellcome Collection — Staffordshire County MOH Annual Report (1906, Dr George Reid): Hanley main sewage works matching experimental purification on dry-weather flow',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome x4gfny6z (b30131819)',
+    url: 'https://wellcomecollection.org/works/x4gfny6z',
+  },
+  wellcome_shkkjv72_staffs_moh_1908_hanley_regional_model: {
+    id: 'wellcome_shkkjv72_staffs_moh_1908_hanley_regional_model',
+    label:
+      'Wellcome Collection — Staffordshire County MOH Annual Report (1908, Dr George Reid): Hanley Sewage Works established as regional engineering model for Potteries towns',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome shkkjv72 (b30131820)',
+    url: 'https://wellcomecollection.org/works/shkkjv72',
+  },
+  hansard_1947_07_16_fowlea_brook_phenol_pollution: {
+    id: 'hansard_1947_07_16_fowlea_brook_phenol_pollution',
+    label:
+      'UK Parliament Hansard — HC Deb 16 July 1947 (River Pollution): Harold Davies (Leek) describes Fowlea Brook running deep red-brown from phenol and tar acids',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 16 July 1947, River Pollution',
+    url: 'https://hansard.parliament.uk/commons/1947-07-16/debates/83514e25-b97b-43ec-b6ba-9ac594d4e4f4/RiverPollution',
+  },
+  hansard_1951_05_31_stoke_modern_sewerage_works: {
+    id: 'hansard_1951_05_31_stoke_modern_sewerage_works',
+    label:
+      'UK Parliament Hansard — HC Deb 31 May 1951: Dr Barnett Stross reports Stoke-on-Trent opening a new section of modern sewerage works serving over 200,000 people',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 May 1951, Rivers (Prevention of Pollution) Bill',
+    url: 'https://hansard.parliament.uk/commons/1951-05-31/debates/b85b437a-1669-4323-bb6f-d93781b4594a/Clause2-(ProhibitionOnUseOfStreamForDisposalOfPollutingMatterRefuseEtc)',
+  },
+  hansard_1957_01_31_subsidence_baths_sewage_works: {
+    id: 'hansard_1957_01_31_subsidence_baths_sewage_works',
+    label:
+      'UK Parliament Hansard — HC Deb 31 January 1957 (Coal-Mining Subsidence Bill): Ellis Smith warns coal-mining subsidence closed public baths and collapsed sewage works in Stoke-on-Trent',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 January 1957, Coal-Mining (Subsidence) Bill',
+    url: 'https://hansard.parliament.uk/commons/1957-01-31/debates/5b0eb2a9-20f9-439f-93e3-331b688a23d6/CoalMining(Subsidence)Bill',
+  },
+  hansard_1958_05_19_trent_pollution_gas_liquor: {
+    id: 'hansard_1958_05_19_trent_pollution_gas_liquor',
+    label:
+      'UK Parliament Hansard — HC Deb 19 May 1958 (Rivers Prevention of Pollution): Harriet Slater presses on River Trent pollution and Gas Council gas-liquor treatment',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 May 1958, Rivers (Prevention of Pollution)',
+    url: 'https://hansard.parliament.uk/commons/1958-05-19/debates/7464beeb-ef3f-4102-8879-177f5c4ca895/Rivers(PreventionOfPollution)',
+  },
+  hansard_1970_10_29_trent_pollution_1_5m_sewage_works: {
+    id: 'hansard_1970_10_29_trent_pollution_1_5m_sewage_works',
+    label:
+      'UK Parliament Hansard — HC Deb 29 October 1970 (River Trent Pollution): Eldon Griffiths outlines £1.5m Stoke-on-Trent sewage disposal works and BSC effluent treatment',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 October 1970, River Trent (Pollution)',
+    url: 'https://hansard.parliament.uk/commons/1970-10-29/debates/18a97d71-5eca-42a6-b04a-016a3d09315e/RiverTrent(Pollution)',
+  },
+  hansard_2021_06_22_fowlea_brook_culverts_rewilding: {
+    id: 'hansard_2021_06_22_fowlea_brook_culverts_rewilding',
+    label:
+      'UK Parliament Hansard — HC Deb 22 June 2021: Jo Gideon on Fowlea Brook culverts through Etruria valley and blue-green corridor rewilding',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 June 2021, Planning System Reforms',
+    url: 'https://hansard.parliament.uk/commons/2021-06-22/debates/5764BFEE-48BE-43C6-8087-3200299F58A1/PlanningSystemReformsWildBeltDesignation',
+  },
+  hansard_2024_12_16_trent_fowlea_sewage_discharges: {
+    id: 'hansard_2024_12_16_trent_fowlea_sewage_discharges',
+    label:
+      'UK Parliament Hansard — HC Deb 16 December 2024 (Water Special Measures Bill): Gareth Snell and Dr Allison Gardner on River Trent and Fowlea Brook sewage discharges (337 dumps / 1,570 hours in Stoke South)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 16 December 2024, Water (Special Measures) Bill',
+    url: 'https://hansard.parliament.uk/commons/2024-12-16/debates/997D199E-23EE-43B4-89B5-6F1ECF1F07CB/Water(SpecialMeasures)Bill(Lords)',
+  },
+  london_gazette_23327_trent_purification_1867: {
+    id: 'london_gazette_23327_trent_purification_1867',
+    label:
+      'The London Gazette, Issue 23327, p. 6392 (26 November 1867) — Parliamentary Notice: Trent Purification (Upper River Trent and tributaries)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 23327, p. 6392 (26 Nov 1867)',
+    url: 'https://www.thegazette.co.uk/London/issue/23327/page/6392',
+  },
+  london_gazette_23681_potteries_joint_sewage_committee_1870: {
+    id: 'london_gazette_23681_potteries_joint_sewage_committee_1870',
+    label:
+      'The London Gazette, Issue 23681, p. 5167 (22 November 1870) — Parliamentary Notice: Joint Committee of Potteries Local Boards (Hanley, Burslem, Stoke, Fenton, Longton, Smallthorne) for Trent sewage purification',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 23681, p. 5167 (22 Nov 1870)',
+    url: 'https://www.thegazette.co.uk/London/issue/23681/page/5167',
+  },
+  london_gazette_23799_fowlea_brook_burslem_1871: {
+    id: 'london_gazette_23799_fowlea_brook_burslem_1871',
+    label:
+      'The London Gazette, Issue 23799, p. 5088 (24 November 1871) — Parliamentary Notice: Burslem parish outfall works and bank alterations along Fowlea Brook',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 23799, p. 5088 (24 Nov 1871)',
+    url: 'https://www.thegazette.co.uk/London/issue/23799/page/5088',
+  },
+  london_gazette_52294_cliffe_vale_fowlea_storm_sewage_1990: {
+    id: 'london_gazette_52294_cliffe_vale_fowlea_storm_sewage_1990',
+    label:
+      'The London Gazette, Issue 52294, p. 15726 (8 October 1990) — National Rivers Authority notice: Severn Trent Water consent application for Cliffe Vale storm sewage overflow to Fowlea Brook (SJ 8689 4622)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 52294, p. 15726 (8 Oct 1990)',
+    url: 'https://www.thegazette.co.uk/London/issue/52294/page/15726',
+  },
+  london_gazette_52426_ivy_house_hanley_green_overflow_1991: {
+    id: 'london_gazette_52426_ivy_house_hanley_green_overflow_1991',
+    label:
+      'The London Gazette, Issue 52426, p. 985 (21 January 1991) — National Rivers Authority Water Act 1989 notice: permanent consent for Ivy House Road, Hanley Green storm overflow to River Trent (SJ 8940 4701)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 52426, p. 985 (21 Jan 1991)',
+    url: 'https://www.thegazette.co.uk/London/issue/52426/page/985',
+  },
+  ia_b21358229_martin_sewage_problem_hanley_1905: {
+    id: 'ia_b21358229_martin_sewage_problem_hanley_1905',
+    label:
+      'Internet Archive — Arthur J. Martin, The Sewage Problem (1905): 22 Hanley references documenting Dr George Reid’s 18-month trials with Willcox & Raikes (64% and 62% septic-tank purification)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA b21358229 (1905)',
+    url: 'https://archive.org/details/b21358229',
+  },
+  ia_b21358266_kershaw_royal_commission_guide_hanley_1915: {
+    id: 'ia_b21358266_kershaw_royal_commission_guide_hanley_1915',
+    label:
+      'Internet Archive — G. Bertram Kershaw, Guide to the Reports of the Royal Commission on Sewage Disposal (1915, p. 87): Willcox & Raikes mechanical distributors for quarter- and half-acre Hanley bacteria beds',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'IA b21358266 (1915, p. 87)',
+    url: 'https://archive.org/details/b21358266',
+  },
+  uk_legislation_stoke_corporation_act_1970: {
+    id: 'uk_legislation_stoke_corporation_act_1970',
+    label:
+      'UK Legislation — Stoke-on-Trent Corporation Act 1970 (1970 c. xxix): Municipal infrastructure and corporate powers',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '1970 c. xxix (ukla/1970/29)',
+    url: 'https://www.legislation.gov.uk/ukla/1970/29',
+  },
+  // Corridor Cinemas, Dance Halls & Sunday Cinema Battles (35 primary records, 1910–1985)
+  tna_bt31_13069_staffs_cinematograph_1910: {
+    id: 'tna_bt31_13069_staffs_cinematograph_1910',
+    label:
+      'TNA BT 31/13069/107309 (1910–1916) — Board of Trade dissolved company file: Staffordshire Cinematograph Company Limited (Company No. 107309)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/13069/107309 (C4884115)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4884115/',
+  },
+  tna_bt34_2304_staffs_cinematograph_liquidator_1910: {
+    id: 'tna_bt34_2304_staffs_cinematograph_liquidator_1910',
+    label:
+      'TNA BT 34/2304/107309 (1910–1932) — Staffordshire Cinematograph Company Limited: Liquidator’s Accounts',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 34/2304/107309 (C7092354)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C7092354/',
+  },
+  sro_d570_60_2_staffs_cinematograph_hanley_plan: {
+    id: 'sro_d570_60_2_staffs_cinematograph_hanley_plan',
+    label:
+      'Staffordshire Record Office D570/60/2 (c. 1910–1912) — The Staffordshire Cinematograph Co. Ltd: Front elevation of proposed theatre at Hanley and district map',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D570/60/2',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/a2d83d19-fc39-473e-8932-2abc21b2c680/',
+  },
+  twa_dt_trm_1_107_grand_theatre_hanley_plans_1918: {
+    id: 'twa_dt_trm_1_107_grand_theatre_hanley_plans_1918',
+    label:
+      'Tyne & Wear Archives DT.TRM/1/107-129 (1918–1920) — Grand Theatre, Hanley: Alterations, architectural plans, sections, and elevations',
+    repository: 'Tyne & Wear Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DT.TRM/1/107-129',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/f567dbac-8a8b-4d63-87f9-aea0d5df3db9/',
+  },
+  tna_bt31_26220_empire_picture_house_hanley_1920: {
+    id: 'tna_bt31_26220_empire_picture_house_hanley_1920',
+    label:
+      'TNA BT 31/26220/170618 (1920–1932) — Board of Trade dissolved company file: Empire Picture House (Hanley) Limited (Company No. 170618)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/26220/170618 (C4974926)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4974926/',
+  },
+  tna_bt34_4617_empire_picture_house_liquidator_1920: {
+    id: 'tna_bt34_4617_empire_picture_house_liquidator_1920',
+    label:
+      'TNA BT 34/4617/170618 (1920–1932) — Empire Picture House (Hanley) Limited: Liquidator’s Accounts',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 34/4617/170618 (C7113127)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C7113127/',
+  },
+  tna_bt31_26224_savoy_picture_house_hanley_1920: {
+    id: 'tna_bt31_26224_savoy_picture_house_hanley_1920',
+    label:
+      'TNA BT 31/26224/170670 (1920–1932) — Board of Trade dissolved company file: Savoy Picture House (Hanley) Limited (Company No. 170670)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/26224/170670 (C4974950)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4974950/',
+  },
+  tna_bt34_4618_savoy_picture_house_liquidator_1920: {
+    id: 'tna_bt34_4618_savoy_picture_house_liquidator_1920',
+    label:
+      'TNA BT 34/4618/170670 (1920–1932) — Savoy Picture House (Hanley) Limited: Liquidator’s Accounts',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 34/4618/170670 (C7113135)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C7113135/',
+  },
+  tna_j13_9812_savoy_picture_house_winding_up_1922: {
+    id: 'tna_j13_9812_savoy_picture_house_winding_up_1922',
+    label:
+      'TNA J 13/9812 (1922) — Savoy Picture House (Hanley) Limited: Supreme Court Companies Winding-Up Proceedings',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'J 13/9812 (C5052804)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5052804/',
+  },
+  tna_bt31_32451_majestic_cinema_stoke_1920: {
+    id: 'tna_bt31_32451_majestic_cinema_stoke_1920',
+    label:
+      'TNA BT 31/32451/170646 (1920–1948) — Board of Trade dissolved company file: Majestic Cinema (Stoke on Trent) Limited (Company No. 170646)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/32451/170646 (C5014334)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5014334/',
+  },
+  gmcro_308_1_grand_theatre_hanley_quintet: {
+    id: 'gmcro_308_1_grand_theatre_hanley_quintet',
+    label:
+      'Greater Manchester County Record Office 308/1 (early 20th c.) — String quintet formed by members of the band at the Grand Theatre of Varieties, Hanley, for local dances',
+    repository: 'Greater Manchester County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: '308/1',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/07b43f5c-2d1a-4cff-b5f2-45dd3218d045/',
+  },
+  pa_yhc_cl_jo_10_536_118_sunday_cinemas_stoke_1943: {
+    id: 'pa_yhc_cl_jo_10_536_118_sunday_cinemas_stoke_1943',
+    label:
+      'Parliamentary Archives YHC/CL/JO/10/536/118 (26 January 1943) — Sunday Cinemas Stoke-on-Trent (House of Commons Laid Paper)',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHC/CL/JO/10/536/118',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/c81eb736-fd2f-4ade-861e-e665a2761aee/',
+  },
+  pa_yhl_po_jo_10_10_1260_179_sunday_entertainments_stoke_1943: {
+    id: 'pa_yhl_po_jo_10_10_1260_179_sunday_entertainments_stoke_1943',
+    label:
+      'Parliamentary Archives YHL/PO/JO/10/10/1260/179 (26 January 1943) — Sunday Entertainments Act: Order extending Section 1 to the City of Stoke-on-Trent',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/JO/10/10/1260/179',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/0cd8a41c-ead0-4b0c-9e0d-e51bd9a07a10/',
+  },
+  pa_yhc_cl_jo_10_568_902_sunday_cinemas_stoke_1947: {
+    id: 'pa_yhc_cl_jo_10_568_902_sunday_cinemas_stoke_1947',
+    label:
+      'Parliamentary Archives YHC/CL/JO/10/568/902 (25 July 1947) — Sunday Cinemas Laid Paper: Stoke-on-Trent permanent post-war order',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHC/CL/JO/10/568/902',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/ee6760f0-68c5-41fb-9e72-8330cccec069/',
+  },
+  sca_n15660922_north_staffs_cinema_memories_1984: {
+    id: 'sca_n15660922_north_staffs_cinema_memories_1984',
+    label:
+      'Stoke-on-Trent City Archives N15660922 (1984–1985) — Contributed memories of cinemas in North Staffordshire, following a local newspaper appeal',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'N15660922',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/N15660922/',
+  },
+  lg_1911_28516_staffs_cinematograph_winding_up: {
+    id: 'lg_1911_28516_staffs_cinematograph_winding_up',
+    label:
+      'The London Gazette, Issue 28516, p. 5580 (25 July 1911) — Staffordshire Cinematograph Company Limited: Winding-up resolution',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28516, p. 5580 (25 Jul 1911)',
+    url: 'https://www.thegazette.co.uk/London/issue/28516/page/5580',
+  },
+  lg_1912_28643_staffs_cinematograph_final_meeting: {
+    id: 'lg_1912_28643_staffs_cinematograph_final_meeting',
+    label:
+      'The London Gazette, Issue 28643, p. 6744 (10 September 1912) — Staffordshire Cinematograph Company Limited: Final winding-up meeting (Liquidator J. C. Bladen)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 28643, p. 6744 (10 Sep 1912)',
+    url: 'https://www.thegazette.co.uk/London/issue/28643/page/6744',
+  },
+  lg_1922_32565_staffs_cinematograph_1912_resolution: {
+    id: 'lg_1922_32565_staffs_cinematograph_1912_resolution',
+    label:
+      'The London Gazette, Issue 32565, p. 81 (3 January 1922) — Staffordshire Cinematograph (1912) Company Limited: Special resolution',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 32565, p. 81 (3 Jan 1922)',
+    url: 'https://www.thegazette.co.uk/London/issue/32565/page/81',
+  },
+  lg_1922_32658_savoy_picture_house_petition: {
+    id: 'lg_1922_32658_savoy_picture_house_petition',
+    label:
+      'The London Gazette, Issue 32658, p. 2652 (31 March 1922) — Savoy Picture House (Hanley) Limited: Winding-up petition notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 32658, p. 2652 (31 Mar 1922)',
+    url: 'https://www.thegazette.co.uk/London/issue/32658/page/2652',
+  },
+  lg_1927_33275_empire_picture_house_liquidation: {
+    id: 'lg_1927_33275_empire_picture_house_liquidation',
+    label:
+      'The London Gazette, Issue 33275, p. 3226 (17 May 1927) — Empire Picture House (Hanley) Limited: Voluntary liquidation resolution',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 33275, p. 3226 (17 May 1927)',
+    url: 'https://www.thegazette.co.uk/London/issue/33275/page/3226',
+  },
+  lg_1932_33883_grand_theatre_hanley_creditors: {
+    id: 'lg_1932_33883_grand_theatre_hanley_creditors',
+    label:
+      'The London Gazette, Issue 33883, p. 7282 (15 November 1932) — The Grand Theatre (Hanley) Limited: Notice to creditors (Geo. W. Spencer)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 33883, p. 7282 (15 Nov 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33883/page/7282',
+  },
+  lg_1935_34188_majestic_cinema_stoke_resolution: {
+    id: 'lg_1935_34188_majestic_cinema_stoke_resolution',
+    label:
+      'The London Gazette, Issue 34188, p. 5146 (9 August 1935) — Majestic Cinema (Stoke-on-Trent) Limited: Special resolution',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 34188, p. 5146 (9 Aug 1935)',
+    url: 'https://www.thegazette.co.uk/London/issue/34188/page/5146',
+  },
+  lg_1938_34571_danilo_stoke_land_registry: {
+    id: 'lg_1938_34571_danilo_stoke_land_registry',
+    label:
+      'The London Gazette, Issue 34571, p. 7281 (18 November 1938) — Danilo (Stoke-on-Trent) Limited: Land Registry notice (Hill Street, King Street, Cross Street, Stoke-on-Trent)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 34571, p. 7281 (18 Nov 1938)',
+    url: 'https://www.thegazette.co.uk/London/issue/34571/page/7281',
+  },
+  lg_1943_36060_odeon_hanley_liquidation: {
+    id: 'lg_1943_36060_odeon_hanley_liquidation',
+    label:
+      'The London Gazette, Issue 36060, p. 2790 (18 June 1943) — Odeon (Hanley) Limited: Voluntary liquidation notice within the Odeon cinema group',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 36060, p. 2790 (18 Jun 1943)',
+    url: 'https://www.thegazette.co.uk/London/issue/36060/page/2790',
+  },
+  lg_1948_38262_danilo_stoke_ritz_tunstall_winding_up: {
+    id: 'lg_1948_38262_danilo_stoke_ritz_tunstall_winding_up',
+    label:
+      'The London Gazette, Issue 38262, p. 2426 (16 April 1948) — Danilo (Stoke-on-Trent) Limited and Ritz Cinema (Tunstall) Limited: Winding-up notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 38262, p. 2426 (16 Apr 1948)',
+    url: 'https://www.thegazette.co.uk/London/issue/38262/page/2426',
+  },
+  lg_1963_42912_smallthorne_picture_palace_strikeoff: {
+    id: 'lg_1963_42912_smallthorne_picture_palace_strikeoff',
+    label:
+      'The London Gazette, Issue 42912, p. 1104 (5 February 1963) — The Smallthorne Picture Palace Limited: Companies Act strike-off notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 42912, p. 1104 (5 Feb 1963)',
+    url: 'https://www.thegazette.co.uk/London/issue/42912/page/1104',
+  },
+  lg_1976_46847_potteries_theatres_winding_up: {
+    id: 'lg_1976_46847_potteries_theatres_winding_up',
+    label:
+      'The London Gazette, Issue 46847, p. 3743 (11 March 1976) — The Potteries Theatres Limited: Extraordinary general meeting and winding-up notice',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 46847, p. 3743 (11 Mar 1976)',
+    url: 'https://www.thegazette.co.uk/London/issue/46847/page/3743',
+  },
+  lg_1977_47330_fenton_picture_palace_dissolved: {
+    id: 'lg_1977_47330_fenton_picture_palace_dissolved',
+    label:
+      'The London Gazette, Issue 47330, p. 12031 (22 September 1977) — Fenton Picture Palace Limited: Dissolved under Companies Act 1948 s. 353(5)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Issue 47330, p. 12031 (22 Sep 1977)',
+    url: 'https://www.thegazette.co.uk/London/issue/47330/page/12031',
+  },
+  hansard_1943_01_28_sunday_cinema_opening_stoke: {
+    id: 'hansard_1943_01_28_sunday_cinema_opening_stoke',
+    label:
+      'UK Parliament Hansard — HC Deb 28 January 1943 (Sunday Cinema Opening, Stoke-on-Trent): Andrew MacLaren (Burslem) opposes Home Secretary’s Order while Osbert Peake cites the 48–43 City Council vote of 24 September 1942',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 28 January 1943, Sunday Cinema Opening (Stoke-on-Trent)',
+    url: 'https://hansard.parliament.uk/commons/1943-01-28/debates/f2fe4c83-6716-4876-a5ce-210e8a9ff07f/SundayCinemaOpening(Stoke-On-Trent)',
+  },
+  hansard_1947_07_29_sunday_cinematograph_stoke: {
+    id: 'hansard_1947_07_29_sunday_cinematograph_stoke',
+    label:
+      'UK Parliament Hansard — HC Deb 29 July 1947 (Sunday Cinematograph Entertainments): Approval of post-war Stoke-on-Trent permanent Sunday cinema opening Order',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 July 1947, Sunday Cinematograph Entertainments',
+    url: 'https://hansard.parliament.uk/commons/1947-07-29/debates/8a798e24-e9f0-4d8c-a177-de1c6f1b2e48/SundayCinematographEntertainments',
+  },
+  hansard_1951_06_04_theatres_cinemas_smoking_stross: {
+    id: 'hansard_1951_06_04_theatres_cinemas_smoking_stross',
+    label:
+      'UK Parliament Hansard — HC Deb 4 June 1951 (Theatres and Cinemas, Smoking): Dr Barnett Stross (Stoke-on-Trent Central) raises auditorium ventilation and smoking rules',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 4 June 1951, Theatres and Cinemas (Smoking)',
+    url: 'https://hansard.parliament.uk/commons/1951-06-04/debates/cf286f71-3645-40bb-94df-78c625ebecc5/TheatresAndCinemas(Smoking)',
+  },
+  hansard_1952_10_27_cinematograph_bill_clause5_stross: {
+    id: 'hansard_1952_10_27_cinematograph_bill_clause5_stross',
+    label:
+      'UK Parliament Hansard — HC Deb 27 October 1952 (Cinematograph Bill Clause 5): Dr Barnett Stross moves amendment protecting non-commercial film societies',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 October 1952, Cinematograph Bill Clause 5',
+    url: 'https://hansard.parliament.uk/commons/1952-10-27/debates/90883b87-4765-470a-be0e-eaa4e5bcc9b1/Clause5(ExemptionsForNoncommercialExhibitions)',
+  },
+  hansard_1956_06_26_entertainments_duty_stross: {
+    id: 'hansard_1956_06_26_entertainments_duty_stross',
+    label:
+      'UK Parliament Hansard — HC Deb 26 June 1956 (Finance Bill, Entertainments Duty): Dr Barnett Stross speaks on live theatre and cinema entertainments duty',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 26 June 1956, Finance Bill (Entertainments Duty)',
+    url: 'https://hansard.parliament.uk/commons/1956-06-26/debates/cb69841b-bbee-4f37-b064-ac7dbee7af2f/NewClause(ExemptionOfCertainPerformancesFromEntertainmentsDuty)',
+  },
+  ukpga_1932_sunday_entertainments_act: {
+    id: 'ukpga_1932_sunday_entertainments_act',
+    label:
+      'UK Legislation — Sunday Entertainments Act 1932 (22 & 23 Geo. 5 c. 51): Statutory framework governing local Sunday cinema opening orders',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '22 & 23 Geo. 5 c. 51',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5/22-23/51/contents',
+  },
+  ukpga_1952_cinematograph_act: {
+    id: 'ukpga_1952_cinematograph_act',
+    label:
+      'UK Legislation — Cinematograph Act 1952 (15 & 16 Geo. 6 & 1 Eliz. 2 c. 68): Post-war cinema licensing, safety, and non-commercial film society provisions',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '15 & 16 Geo. 6 & 1 Eliz. 2 c. 68',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo6and1Eliz2/15-16/68/contents',
+  },
 } as const satisfies Record<string, SourceRecord>;
