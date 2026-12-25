@@ -9545,4 +9545,32 @@ export const CORE_SOURCES = {
     archiveRef: 'IA railways00609133 (MoT Return 1928–29)',
     url: 'https://archive.org/details/railways00609133',
   },
+  commons_emj_1901_03_09_sneyd_electrical_plant: {
+    id: 'commons_emj_1901_03_09_sneyd_electrical_plant',
+    label:
+      'The Engineering and Mining Journal, Vol. 71, No. 10 (9 March 1901), pp. 301–302 — "The Electrical Plant at the Sneyd Collieries, England" (Dr. J. A. Fleming, British Westinghouse 50-kW 440 V 3-phase alternator, Callender armored cables, Uskside haulage, 1,900-ft shaft, 62 gpm ram pump against 780-ft head; Burslem corridor context, zero 962 Leek Road claim)',
+    repository: 'Wikimedia Commons / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Engineering & Mining Journal Vol. 71 No. 10 (9 Mar 1901), pp. 301–302',
+    url: 'https://upload.wikimedia.org/wikipedia/commons/a/af/The_Engineering_and_Mining_Journal_1901-03-09-_Vol_71_Iss_10_%28IA_sim_engineering-and-mining-journal_1901-03-09_71_10%29.pdf#page=5',
+  },
+  academic_ainsworth_2018_abbey_hulton_shelters: {
+    id: 'academic_ainsworth_2018_abbey_hulton_shelters',
+    label:
+      'Ainsworth, J., Pringle, J. K., Doyle, P., Stringfellow, M., Roberts, D., Stimpson, I. G., Wisniewski, K. D. & Goodwin, J. (2018) — "Geophysical investigations of WWII air-raid shelters in the UK", Journal of Conflict Archaeology, 13(3), pp. 167–197 (Site 1: Abbey Hulton, three 9 m × 2.3 m Stanton half-sunken pre-cast concrete shelters for Carmountside School beside Hulton Abbey NHLE 1021284; open-access EarthArXiv DOI 10.31223/osf.io/udk46)',
+    repository: 'Journal of Conflict Archaeology / EarthArXiv',
+    sourceTier: 'primary',
+    archiveRef:
+      'J. Conflict Archaeol. 13(3) (2018), pp. 167–197 (DOI 10.1080/15740773.2018.1583472)',
+    url: 'https://doi.org/10.1080/15740773.2018.1583472',
+  },
+  ia_life_of_thomas_cooper_1873_hodder: {
+    id: 'ia_life_of_thomas_cooper_1873_hodder',
+    label:
+      'The Life of Thomas Cooper: Written by Himself (Hodder & Stoughton, 1873) — Primary eyewitness account confirming Hanley "perfectly quiet" on Saturday 13 Aug 1842, 8,000–10,000 Crown Bank meeting on Monday 15 Aug (John Richards resolution), midnight departure from George and Dragon to Burslem where magistrate Mr. Parker discharged Cooper while Parker’s Hanley house burned, and Cooper’s subsequent arrest in Leicester (committed to Stafford Gaol 18 Aug 1842)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Life of Thomas Cooper (Hodder & Stoughton, 1873)',
+    url: 'https://archive.org/details/lifethomascoope00coopgoog',
+  },
 } as const satisfies Record<string, SourceRecord>;

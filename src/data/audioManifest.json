@@ -784,65 +784,65 @@
     "story:hanley-pottery-bucknall-new-road": {
       "male": {
         "src": "/audio/male/story-hanley-pottery-bucknall-new-road.mp3",
-        "durationSec": 90.62,
+        "durationSec": 94.02,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.67
+            "endSec": 4.11
           },
           {
-            "startSec": 5.27,
-            "endSec": 21.67
+            "startSec": 4.71,
+            "endSec": 20.47
           },
           {
-            "startSec": 22.09,
-            "endSec": 34.65
+            "startSec": 20.89,
+            "endSec": 35.63
           },
           {
-            "startSec": 35.07,
-            "endSec": 52.56
+            "startSec": 36.05,
+            "endSec": 55.27
           },
           {
-            "startSec": 52.98,
-            "endSec": 68.55
+            "startSec": 55.69,
+            "endSec": 71.92
           },
           {
-            "startSec": 68.97,
-            "endSec": 90.62
+            "startSec": 72.34,
+            "endSec": 94.02
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-hanley-pottery-bucknall-new-road.mp3",
-        "durationSec": 85.68,
+        "durationSec": 86.55,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.84
+            "endSec": 3.75
           },
           {
-            "startSec": 4.44,
-            "endSec": 20.35
+            "startSec": 4.35,
+            "endSec": 18.98
           },
           {
-            "startSec": 20.77,
-            "endSec": 32.73
+            "startSec": 19.4,
+            "endSec": 31.79
           },
           {
-            "startSec": 33.15,
-            "endSec": 49.13
+            "startSec": 32.21,
+            "endSec": 51.07
           },
           {
-            "startSec": 49.55,
-            "endSec": 64.35
+            "startSec": 51.49,
+            "endSec": 65.89
           },
           {
-            "startSec": 64.77,
-            "endSec": 85.68
+            "startSec": 66.31,
+            "endSec": 86.55
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:eastwood-emma-bridgewater-pottery": {
@@ -1040,65 +1040,73 @@
     "story:deep-pit-sneyd-and-mossfield-disasters": {
       "male": {
         "src": "/audio/male/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 88.94,
+        "durationSec": 106.8,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.22
+            "endSec": 5.46
           },
           {
-            "startSec": 5.82,
-            "endSec": 21.35
+            "startSec": 6.06,
+            "endSec": 23.62
           },
           {
-            "startSec": 21.77,
-            "endSec": 37.4
+            "startSec": 24.04,
+            "endSec": 40.95
           },
           {
-            "startSec": 37.82,
-            "endSec": 52.79
+            "startSec": 41.37,
+            "endSec": 57.71
           },
           {
-            "startSec": 53.21,
-            "endSec": 72.63
+            "startSec": 58.13,
+            "endSec": 72.79
           },
           {
-            "startSec": 73.05,
-            "endSec": 88.94
+            "startSec": 73.21,
+            "endSec": 92.09
+          },
+          {
+            "startSec": 92.51,
+            "endSec": 106.8
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 80.64,
+        "durationSec": 100.81,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.84
+            "endSec": 4.94
           },
           {
-            "startSec": 5.44,
-            "endSec": 18.9
+            "startSec": 5.54,
+            "endSec": 21.44
           },
           {
-            "startSec": 19.32,
-            "endSec": 33.91
+            "startSec": 21.86,
+            "endSec": 36.79
           },
           {
-            "startSec": 34.33,
-            "endSec": 48.38
+            "startSec": 37.21,
+            "endSec": 53.08
           },
           {
-            "startSec": 48.8,
-            "endSec": 66.5
+            "startSec": 53.5,
+            "endSec": 67.83
           },
           {
-            "startSec": 66.92,
-            "endSec": 80.64
+            "startSec": 68.25,
+            "endSec": 86.27
+          },
+          {
+            "startSec": 86.69,
+            "endSec": 100.81
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:young-river-trent": {
@@ -1552,65 +1560,73 @@
     "story:monks-of-hulton-abbey": {
       "male": {
         "src": "/audio/male/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 89.18,
+        "durationSec": 113.97,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.51
+            "endSec": 3.64
           },
           {
-            "startSec": 4.11,
-            "endSec": 20.24
+            "startSec": 4.24,
+            "endSec": 25.43
           },
           {
-            "startSec": 20.66,
-            "endSec": 36.15
+            "startSec": 25.85,
+            "endSec": 41.29
           },
           {
-            "startSec": 36.57,
-            "endSec": 53.85
+            "startSec": 41.71,
+            "endSec": 58.65
           },
           {
-            "startSec": 54.27,
-            "endSec": 70.43
+            "startSec": 59.07,
+            "endSec": 76.03
           },
           {
-            "startSec": 70.85,
-            "endSec": 89.18
+            "startSec": 76.45,
+            "endSec": 97.91
+          },
+          {
+            "startSec": 98.33,
+            "endSec": 113.97
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 83.44,
+        "durationSec": 104.64,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.02
+            "endSec": 3.2
           },
           {
-            "startSec": 3.62,
-            "endSec": 18.68
+            "startSec": 3.8,
+            "endSec": 22.55
           },
           {
-            "startSec": 19.1,
-            "endSec": 33.67
+            "startSec": 22.97,
+            "endSec": 37.43
           },
           {
-            "startSec": 34.09,
-            "endSec": 49.84
+            "startSec": 37.85,
+            "endSec": 54.26
           },
           {
-            "startSec": 50.26,
-            "endSec": 66.02
+            "startSec": 54.68,
+            "endSec": 70.67
           },
           {
-            "startSec": 66.44,
-            "endSec": 83.44
+            "startSec": 71.09,
+            "endSec": 89.69
+          },
+          {
+            "startSec": 90.11,
+            "endSec": 104.64
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:bagnall-and-corridor-churches": {
@@ -2544,7 +2560,42 @@
     "story:corridor-home-front-civil-defence": {
       "male": {
         "src": "/audio/male/story-corridor-home-front-civil-defence.mp3",
-        "durationSec": 91.65,
+        "durationSec": 111.89,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.54
+          },
+          {
+            "startSec": 5.14,
+            "endSec": 20.75
+          },
+          {
+            "startSec": 21.17,
+            "endSec": 38.12
+          },
+          {
+            "startSec": 38.54,
+            "endSec": 55.94
+          },
+          {
+            "startSec": 56.36,
+            "endSec": 71.21
+          },
+          {
+            "startSec": 71.63,
+            "endSec": 92.48
+          },
+          {
+            "startSec": 92.9,
+            "endSec": 111.89
+          }
+        ],
+        "revision": 4
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 104.17,
         "segments": [
           {
             "startSec": 0.0,
@@ -2552,57 +2603,30 @@
           },
           {
             "startSec": 4.67,
-            "endSec": 21.48
+            "endSec": 20.45
           },
           {
-            "startSec": 21.9,
-            "endSec": 37.94
+            "startSec": 20.87,
+            "endSec": 37.17
           },
           {
-            "startSec": 38.36,
-            "endSec": 54.95
+            "startSec": 37.59,
+            "endSec": 54.12
           },
           {
-            "startSec": 55.37,
-            "endSec": 70.56
+            "startSec": 54.54,
+            "endSec": 67.81
           },
           {
-            "startSec": 70.98,
-            "endSec": 91.65
+            "startSec": 68.23,
+            "endSec": 86.66
+          },
+          {
+            "startSec": 87.08,
+            "endSec": 104.17
           }
         ],
-        "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
-        "durationSec": 85.53,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.39
-          },
-          {
-            "startSec": 4.99,
-            "endSec": 21.19
-          },
-          {
-            "startSec": 21.61,
-            "endSec": 36.61
-          },
-          {
-            "startSec": 37.03,
-            "endSec": 52.34
-          },
-          {
-            "startSec": 52.76,
-            "endSec": 66.19
-          },
-          {
-            "startSec": 66.61,
-            "endSec": 85.53
-          }
-        ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:corridor-post-office-savings-building-societies": {

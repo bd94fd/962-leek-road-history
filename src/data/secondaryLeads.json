@@ -1184,25 +1184,36 @@
       "sourceCategory": "local_blog",
       "sourceTitle": "The Red Haired Stokie — Rediscovering a Medieval Abbey (Hulton Abbey, Carmountside & Birches Head Farms)",
       "sourceUrl": "https://www.theredhairedstokie.co.uk/rediscovering-a-medieval-abbey/",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Traces the 1543 Aston grant, 1611–1951 Sneyd estate farms (Abbey Farm, Carmountside Farm, Birches Head Farm), WWII Carmountside shelters, and 1854–1994 Hulton Abbey excavations."
+        "Traces the 1543 Aston grant, 1611–1951 Sneyd estate farms (Abbey Farm, Carmountside Farm, Birches Head Farm), WWII Carmountside shelters, and Hulton Abbey excavations, subject to four VCH Vol. 3 (1970, pp. 235–237) & Vol. 8 (1963, pp. 247–252) factual corrections plus one rejected pottery claim.",
+        "VCH corrections: (1) 1611 conveyance to William Sneyd was by Sir Edward Aston's great-grandson Sir Walter Aston, not Sir Edward; (2) Carmountside farmhouse was rebuilt in 1856 (not 1855) over the abbey chancel (found 1884); (3) John Heath held the farm by 1697 (not 1698), until at least 1748; (4) c. 1758 tenant was Robert Clark (not Clarke), followed by the Worthington family, and the 1938 school is Carmountside Secondary School (not High School).",
+        "Rejected claim: VCH Vol. 3 states the monks seem to have produced encaustic tiles, with no evidence they produced pottery (though Potter was a 15th-century family name). Unverified blog-only claims remain strictly quarantined; zero 962 Leek Road / Trent Terrace claim."
       ],
       "dates": [
         "1223",
         "1543",
         "1611",
+        "1697",
+        "1748",
+        "1758",
         "1775",
         "1843",
-        "1854",
+        "1856",
+        "1884",
+        "1938",
         "1951",
         "1994"
       ],
       "personalNames": [
-        "John Ward"
+        "John Ward",
+        "Sir Walter Aston",
+        "William Sneyd",
+        "John Heath",
+        "Robert Clark"
       ],
       "placeNames": [
         "Hulton Abbey",
@@ -1221,31 +1232,36 @@
           "reference": "Hulton Abbey excavation reports (1884, 1987–1994)"
         }
       ],
-      "notes": "Quarantined local history blog post."
+      "notes": "Quarantined local history blog post (Sync #72/#74): logged 4 VCH Vol. 3 (1970, pp. 235–237) & Vol. 8 (1963, pp. 247–252) corrections (Sir Walter Aston 1611; 1856 rebuild not 1855; John Heath by 1697 not 1698; Robert Clark c. 1758 not Clarke & Carmountside Secondary School not High School) plus rejected monastic pottery claim (VCH Vol. 3: encaustic tiles only, no pottery evidence). Keep unverified blog-only claims quarantined."
     },
     {
       "id": "lead_red_haired_stokie_abbey_hulton_tunnels",
       "sourceCategory": "local_blog",
       "sourceTitle": "The Red Haired Stokie — Are There Hidden Tunnels Beneath Abbey Hulton?",
       "sourceUrl": "https://www.theredhairedstokie.co.uk/are-there-hidden-tunnels-beneath-abbey-hulton/",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Examines local folklore about monastic tunnels under Abbey Hulton against documented medieval drainage culverts and coal-mining adits."
+        "Debunks local folklore about hidden medieval monastic tunnels beneath Abbey Hulton and documents the three surviving WWII Stanton-type pre-cast concrete air-raid shelters built beside Hulton Abbey for pupils of Carmountside School (NOT medieval drainage culverts or coal-mining adits).",
+        "Verified independently via peer-reviewed geophysical survey by Ainsworth et al. (2018, Journal of Conflict Archaeology 13(3), pp. 167–197), while the blog itself remains quarantined and preserves the school-name nuance (blog describes Carmountside Secondary / Junior High School; Ainsworth et al. say Carmountside Primary School). Zero 962 Leek Road / Trent Terrace claim."
       ],
       "dates": [
-        "1223",
-        "1987"
+        "1938",
+        "1940",
+        "1941",
+        "2017"
       ],
       "personalNames": [],
       "placeNames": [
         "Abbey Hulton",
-        "Hulton Abbey"
+        "Hulton Abbey",
+        "Carmountside School"
       ],
       "localityTags": [
-        "Abbey Hulton"
+        "Abbey Hulton",
+        "Carmountside"
       ],
       "citedPrimaryReferences": [
         {
@@ -1253,7 +1269,7 @@
           "reference": "Hulton Abbey archaeological archive"
         }
       ],
-      "notes": "Quarantined local blog lead; folklore claims require primary archaeological corroboration."
+      "notes": "Quarantined local blog lead (corrected in Sync #71): post debunks monastic tunnel rumours and documents the three WWII Stanton air-raid shelters for Carmountside School (NOT medieval drainage culverts or coal-mining adits). Core shelter archaeology independently promoted via Ainsworth et al. (2018) to rec-ainsworth-2018-abbey-hulton-stanton-shelters; keep blog itself quarantined."
     },
     {
       "id": "lead_red_haired_stokie_ivy_house_trough",
@@ -3039,12 +3055,14 @@
       "sourceCategory": "heritage_site",
       "sourceTitle": "Geograph Britain & Ireland — OS 1km Grid Square SJ9050 (Milton, Foxley, Leek Road & Caldon Canal)",
       "sourceUrl": "https://www.geograph.org.uk/gridref/SJ9050",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Geo-tagged photographic survey of OS 1km square SJ9050 covering Milton, Foxley, Leek Road, and the Caldon Canal."
+        "15-photo Geograph SJ9050 syndicator audit (Milton, Foxley, Leek Road & Caldon Canal): 5 photos already indexed in archive (7770328, 7637948, 7637895, 6635747, 6378905) and 10 unindexed CC BY-SA 2.0 candidates.",
+        "10 unindexed CC BY-SA 2.0 candidates (NOT ingested in Batch 3): Railway Bridge No 19A / Stoke–Leek railway (7770130, 6377270, 6377266, 6377264); Millbrook Grove / Caldon Canal (6644885, 6644883, 7637916 — anomalous title 'Trent & Mersey Canal, Milton' actually depicts Caldon Canal main line); A53/Milton (7837023, 7837019, 7837015).",
+        "Identifies named corridor gaps (Bridge 19A, Millbrook Grove, Shakespeare Close) and confirms negative for 962 Leek Road / Trent Terrace."
       ],
       "dates": [
         "2005",
@@ -3055,7 +3073,10 @@
         "Milton",
         "Foxley",
         "Leek Road",
-        "Caldon Canal"
+        "Caldon Canal",
+        "Railway Bridge No 19A",
+        "Millbrook Grove",
+        "Shakespeare Close"
       ],
       "localityTags": [
         "Milton",
@@ -3068,7 +3089,7 @@
           "reference": "OS Grid SJ9050"
         }
       ],
-      "notes": "Quarantined photographic grid-square index."
+      "notes": "Quarantined photographic grid-square audit (Sync #72/#74): 15-photo Geograph SJ9050 syndicator audit (5 indexed: 7770328, 7637948, 7637895, 6635747, 6378905; 10 unindexed CC BY-SA 2.0 candidates: 7770130, 6377270, 6377266, 6377264, 6644885, 6644883, 7637916 [anomalous 'Trent & Mersey Canal, Milton' title — actually Caldon Canal main line], 7837023, 7837019, 7837015). Named corridor gaps: Bridge 19A, Millbrook Grove, Shakespeare Close; negative for 962 Leek Road. Do NOT ingest uninspected photos in this PR."
     },
     {
       "id": "lead_geograph_sj8948",
@@ -3220,12 +3241,14 @@
       "sourceCategory": "regional_article",
       "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 17: Hulton Abbey Excavations (1854, 1884, 1972–1994)",
       "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/17_hulton.htm",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Summarises Charles Lynam 1884 plan, Klemperer and Boothroyd 1987–1994 excavations at Hulton Abbey, and the monastic track through Birches Head."
+        "Summarises 1884 drainage work / Charles Lynam's inner-court attribution, Klemperer & Boothroyd's 1987–1994 major excavation report (Stoke-on-Trent Archaeology Department), and the monastic track through Birches Head.",
+        "Distinguishes 1972–1994 (column quotes Klemperer stating 91 individuals unearthed 'following on from the 22 individuals recovered from the earlier digs' — attribute '22 individuals' to this secondary column until verified against SMA Monograph 21) from the 1987–1994 major excavation report.",
+        "Flags an 1854 vs 1856 farmhouse rebuild conflict: column quotes Klemperer saying 1854, whereas VCH Vol. 8 p. 250 dates the rebuild to 1856 (prefer VCH 1856 unless primary estate/excavation records resolve it). Keep unverified secondary wording quarantined; zero 962 Leek Road claim."
       ],
       "dates": [
         "1854",
@@ -3236,7 +3259,8 @@
       ],
       "personalNames": [
         "Fred Hughes",
-        "Charles Lynam"
+        "Charles Lynam",
+        "William Klemperer"
       ],
       "placeNames": [
         "Hulton Abbey",
@@ -3254,7 +3278,7 @@
           "reference": "Fred Hughes Lost Roads 17; Hulton Abbey excavation archive"
         }
       ],
-      "notes": "Quarantined regional newspaper column archive."
+      "notes": "Quarantined regional newspaper column archive (Sync #72/#74): distinguishes 1972–1994 ('22 individuals' attributed solely to secondary column pending SMA Monograph 21 check) from 1987–1994 major excavation report; flags 1854 vs 1856 farmhouse rebuild conflict (prefer VCH Vol. 8 p. 250 date of 1856 unless primary estate/excavation records resolve it); notes 1884 drainage work / Lynam inner-court attribution."
     },
     {
       "id": "lead_fred_hughes_rushton_monks_route",
@@ -4257,23 +4281,30 @@
       "sourceCategory": "society_page",
       "sourceTitle": "Heritage Canoe Trail: PHS takes to the water | Potteries Heritage Society",
       "sourceUrl": "https://potteries.org.uk/news/heritage-canoe-trail-phs-takes-water",
-      "retrievedDate": "2026-12-19",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Created in 2016 as part of Stoke-on-Trent's European City of Sport programme by Stoke-on-Trent City Council, Canal & River Trust, British Canoeing, Potteries Paddlers, and Potteries Heritage Society.",
-        "The 20-mile Heritage Canoe Trail runs from Westport Lake on the Trent & Mersey Canal along the entire main line of the Caldon Canal through Hanley, Bucknall, and Milton to Froghall, with PHS-authored heritage interpretation."
+        "Created in 2016 as part of Stoke-on-Trent's European City of Sport partnership by Stoke-on-Trent City Council, Canal & River Trust, British Canoeing, Potteries Paddlers, and Potteries Heritage Society (PHS).",
+        "The 20-mile Heritage Canoe Trail runs from Westport Lake along the Caldon Canal main line to Froghall (removed previously inferred phrase 'through Hanley, Bucknall, and Milton', which does not appear on the PHS page).",
+        "Launched on 11 September 2016 during Heritage Open Days by Lord Mayor Anthony Munday, with tours guided by PHS's Andy Perkin, a BBC press trip on 7 November 2016 (BBC Radio Stoke / Midlands Today), and planned Part 2 (Etruria Junction to Stone) plus Leek Arm extension. Zero 962 Leek Road / Trent Terrace claim."
       ],
       "dates": [
-        "2016"
+        "2016-09-11",
+        "2016-11-07"
       ],
-      "personalNames": [],
+      "personalNames": [
+        "Anthony Munday",
+        "Andy Perkin"
+      ],
       "placeNames": [
         "Caldon Canal",
-        "Trent & Mersey Canal",
         "Westport Lake",
         "Froghall",
+        "Etruria Junction",
+        "Stone",
+        "Leek Arm",
         "Stoke-on-Trent"
       ],
       "localityTags": [
@@ -4281,12 +4312,12 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Stoke-on-Trent City Archives",
-          "reference": "Stoke-on-Trent Heritage Canoe Trail guide (2016, Stoke-on-Trent City Council / Canal & River Trust / PHS)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "repository": "Stoke-on-Trent City Council / Wayback Machine",
+          "reference": "HCT-Online-Master-Oct-2016-Compressed-Nov.pdf (Wayback capture 2022-04-19: https://web.archive.org/web/20220419190204/https://webapps.stoke.gov.uk/uploadedfiles/HCT-Online-Master-Oct-2016-Compressed-Nov.pdf)",
+          "notes": "Live stoke.gov.uk URL returns HTTP 503; Wayback copy is an outlined PDF not yet OCR-inspected."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://potteries.org.uk/rss.xml); quarantined pending primary archive verification."
+      "notes": "Quarantined Wave 5 / Sync #71 society-page lead: removed inferred 'through Hanley, Bucknall, and Milton' phrase not on PHS page; recorded verified 2016 launch (11 Sept 2016, Lord Mayor Anthony Munday; PHS guide Andy Perkin), 7 Nov 2016 BBC press trip (BBC Radio Stoke / Midlands Today), planned Part 2 (Etruria Junction to Stone) + Leek Arm extension, and Wayback URL for HCT-Online-Master-Oct-2016-Compressed-Nov.pdf (live URL 503; outlined PDF not yet OCR-inspected). Zero 962 Leek Road claim."
     },
     {
       "id": "lead_phs_300_years_flint",
@@ -5128,36 +5159,45 @@
       "sourceCategory": "heritage_site",
       "sourceTitle": "The Globe, Stoke, ST1 | Lost Pubs Project",
       "sourceUrl": "https://www.closedpubs.co.uk/staffordshire/stokeontrent_st1_globe.html",
-      "retrievedDate": "2026-12-19",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Locates the former Globe public house at 224 Bucknall Road, Stoke-on-Trent (ST1), on the main arterial link between Hanley and Bucknall.",
-        "Records that the public house has since been demolished, citing local contributor Bernard Lyons."
+        "Lost Pubs Project locates the former Globe public house at '224 Bucknall Road, Stoke-on-Trent (ST1)' and notes it has since been demolished, citing local contributor Bernard Lyons.",
+        "Commercial premises address correction (strictly redacted of all personal/residential PII): The London Gazette, Issue 57301, 28 May 2004, Notice L-57301-21111 (https://www.thegazette.co.uk/notice/L-57301-21111) records the trading premises as The Globe Hotel, 224 Bucknall New Road, Hanley, Stoke-on-Trent, ST1 2BQ, trading into May 2004 — flagging a street-name discrepancy with Lost Pubs' '224 Bucknall Road'.",
+        "Remains quarantined pending primary licensing-register and demolition-date verification; zero 962 Leek Road / Trent Terrace claim."
       ],
-      "dates": [],
+      "dates": [
+        "2004-05"
+      ],
       "personalNames": [
         "Bernard Lyons"
       ],
       "placeNames": [
-        "The Globe",
+        "The Globe Hotel",
+        "224 Bucknall New Road",
         "224 Bucknall Road",
-        "Bucknall Road",
+        "Hanley",
         "Stoke-on-Trent",
-        "Leek Road"
+        "ST1 2BQ"
       ],
       "localityTags": [
         "Bucknall"
       ],
       "citedPrimaryReferences": [
         {
+          "repository": "The London Gazette",
+          "reference": "Issue 57301, 28 May 2004, Notice L-57301-21111 (https://www.thegazette.co.uk/notice/L-57301-21111)",
+          "notes": "Commercial premises verification only (The Globe Hotel, 224 Bucknall New Road, Hanley, ST1 2BQ, trading into May 2004); all personal/residential PII strictly redacted and omitted."
+        },
+        {
           "repository": "Staffordshire Record Office / Trade Directories",
-          "reference": "Hanley / Stoke licensing registers & trade directories for 224 Bucknall Road (unverified lead)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "reference": "Hanley / Stoke licensing registers & trade directories for 224 Bucknall New Road (unverified lead)",
+          "notes": "Pending licensing-register and demolition-date verification."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Quarantined Wave 5 / Sync #75 lead (STRICT PII REDACTION): records ONLY verified commercial premises evidence — The Globe Hotel, 224 Bucknall New Road, Hanley, Stoke-on-Trent, ST1 2BQ, trading into May 2004 (London Gazette Issue 57301, 28 May 2004, Notice L-57301-21111), flagging street-name discrepancy with Lost Pubs' '224 Bucknall Road'. All living-person and private residential details from Notice L-57301-21111 are strictly omitted; pending licensing-register and demolition-date verification."
     },
     {
       "id": "lead_graces_guide_sneyd_collieries",
@@ -6079,11 +6119,12 @@
       "sourceCategory": "regional_article",
       "sourceTitle": "thepotteries.org — Fred Hughes City Limits 6: Hanley Deep Lane & a lost Chartist",
       "sourceUrl": "https://www.thepotteries.org/city_limits/006.htm",
-      "retrievedDate": "2026-12-20",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Recounts Chartist leader Thomas Cooper's alleged 13 August 1842 address to striking coalminers on the fields now occupied by Hanley Forest Park (date and venue refuted by Cooper 1872 pp. 186–202, which records quiet Saturday 13 August, Crown Bank meetings on 14–15 August, and midnight flight via Upper Hanley toward Chell).",
+        "Recounts Chartist leader Thomas Cooper's alleged 13 August 1842 address to striking coalminers on the fields now occupied by Hanley Forest Park — explicitly refuted by Cooper's own autobiography (Hodder & Stoughton, 1873 / 1872, Ch. XVIII–XIX), which records Hanley 'perfectly quiet' on Saturday 13 August, open-air speeches on Sunday 14 August (Fenton, Longton, Hanley Crown Bank), and the Monday morning 15 August mass meeting of 8,000–10,000 on Crown Bank (70-year-old John Richards proposing the general-strike resolution).",
+        "Burslem-discharge / Leicester-arrest refutation: Cooper states that after midnight on 15 August he left the George and Dragon, walked toward Chell/Burslem, and was brought before magistrate Mr. Parker in Burslem who discharged him ('His house was being burnt at Hanley while I was in his bedroom at Burslem.'), before Cooper travelled via Crewe to Manchester, returned to Leicester, and was arrested in Leicester (committed to Stafford Gaol 18 August 1842).",
         "Documents Hanley Deep Pit on Town Road (with photographs of the pithead gear and reclaimed spoil heaps) and the converging historic boundaries of Sneyd Green, Birches Head, Northwood, Abbey Hulton, and Hanley."
       ],
       "dates": [
@@ -6096,7 +6137,9 @@
       "personalNames": [
         "Fred Hughes",
         "Thomas Cooper",
-        "Anne Buckland"
+        "Anne Buckland",
+        "John Richards",
+        "William Parker"
       ],
       "placeNames": [
         "Hanley Forest Park",
@@ -6121,7 +6164,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Quarantined with factual-error caveats: 13 August 1842 date and Hanley Forest Park venue are refuted by Cooper (1872, pp. 186–202) in favour of 14–15 August 1842 at Crown Bank and flight via Upper Hanley toward Chell; verified facts promoted to rec-hanley-deep-pit-and-shelton-colliery and w69_track_a_ia_state_trials_cooper_1842."
+      "notes": "Quarantined with factual-error caveats (Sync #75): 13 August 1842 date, Hanley Forest Park venue, and any claim of Hanley arrest are refuted by Cooper's autobiography (1872 / Hodder & Stoughton 1873), which records quiet Saturday 13 August, Crown Bank mass meeting on 15 August (8,000–10,000; John Richards resolution), midnight departure from George and Dragon to Burslem where magistrate Mr. Parker discharged Cooper ('His house was being burnt at Hanley while I was in his bedroom at Burslem.'), and subsequent arrest in Leicester (committed to Stafford Gaol 18 Aug 1842). Verified facts promoted to rec-hanley-deep-pit-and-shelton-colliery and w69_track_a_ia_state_trials_cooper_1842."
     },
     {
       "id": "lead_tp_potworks_087_johnson_bros_imperial",
@@ -6539,11 +6582,11 @@
       "sourceCategory": "heritage_site",
       "sourceTitle": "thepotteries.org — Hulton Abbey Site Guide (Hulton Abbey to Rushton Grange)",
       "sourceUrl": "https://www.thepotteries.org/walks/11_abbey_rushton1.htm",
-      "retrievedDate": "2026-12-20",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Provides a structural site guide to the excavated Cistercian layout of Hulton Abbey, detailing the cruciform church (aisled nave, chancel, north and south transepts with side chapels, crossing tower, and wooden choir stalls), the West Range (lay brothers' dormitory and wool/estate stores), and the South Range (kitchen, refectory, and warming room)."
+        "Provides an undated secondary interpretation-panel site guide to the excavated Cistercian layout of Hulton Abbey: (1) cruciform church (aisled nave, chancel, north and south transepts with side chapels, crossing tower, and wooden choir stalls), (2) West Range (lay brothers' dormitory and wool/estate stores), (3) South Range (kitchen, refectory, and warming room), and (4) East Range (monks' dormitory on first floor linked to the church by the 'night stairs', above the ground-floor chapter house used for daily readings of the Rule of St Benedict, abbey business, punishments, and task allocation)."
       ],
       "dates": [],
       "personalNames": [],
@@ -6564,7 +6607,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new heritage_site lead verified HTTP 200; companion architectural guide to existing 11_abbey_rushton.htm lead."
+      "notes": "Quarantined Wave 6 / Sync #72/#74 heritage_site lead: added omitted section 4) The East Range (first-floor monks' dormitory with 'night stairs' above ground-floor chapter house). Undated secondary interpretation-panel guide — do NOT promote without corroboration against Wise (1985) or Klemperer & Boothroyd (2004, SMA Monograph 21); zero 962 Leek Road claim."
     },
     {
       "id": "lead_wave6_thepotteries_turnpike_packhorse_roads",
@@ -7944,21 +7987,29 @@
       "sourceCategory": "heritage_site",
       "sourceTitle": "Gavin Holman, 'Fighting at home — the brass bands that became part of the civil defence war effort on the home front during WW2' (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) & Staffs Home Guard Memories",
       "sourceUrl": "https://web.archive.org/web/20260307120644/http://www.ibew.org.uk/GH082-homeguard.pdf",
-      "retrievedDate": "2026-12-20",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Gavin Holman (11 June 2020, DOI 10.17613/N5N2-V292, p. 7) states that Bucknall Ex-Service Men's Band was renamed 2nd Battalion Staffordshire Home Guard Band in February 1941 under conductor E.W. Cotterill, who also conducted Hanley Home Guard Brass Band / 4th Staffs HG (May 1941) and Newcastle Home Guard Brass Band / 15th Staffs HG (December 1941).",
-        "Staffs Home Guard Memories (https://staffshomeguard.co.uk/DotherReminiscencesStaffsstaffshg.htm) identifies the 2nd Staffs Battalion as Burslem (Lt-Col R. Brown) and the 4th Staffs Battalion as Hanley, creating an unresolved 2nd-vs-4th Battalion discrepancy with Holman's Bucknall assignment.",
-        "Neither secondary source establishes Home Guard operational boundaries or coverage of Trent Terrace / 962 Leek Road."
+        "Internal Holman conflict (GH082-homeguard.pdf, pp. 7, 16, 23, 35, 38–39): p. 7 and index p. 38 assign 2nd Battalion Staffordshire Home Guard to BOTH Bucknall Ex-Service Men's Band (Feb 1941, conductor E.W. Cotterill) AND Burslem Imperial Band (May 1941, conductor J. Andrews).",
+        "Holman also lists Hanley 4th Staffs Home Guard Band under E.W. Cotterill (May 1941) / W. Hughes & bandmaster F. Armson (July 1941), and Newcastle 15th Staffs Home Guard Band founded Dec 1941 under E.W. Cotterill (treasurer T. Edwards, secretary W. Lovatt in Aug 1942); Tunstall member Joseph Cotterill must be kept strictly separate from E.W. Cotterill.",
+        "Staffs Home Guard Memories (https://staffshomeguard.co.uk/DotherReminiscencesStaffsstaffshg.htm) has 0 occurrences of Bucknall and identifies 2nd Staffs Battalion as Burslem (Lt-Col R. Brown) and 4th Staffs Battalion as Hanley; Wayback PDF mirror truncates at 5 MiB. Do not publish unverified battalion assignments; zero 962 Leek Road / Trent Terrace claim."
       ],
       "dates": [
         "1941-02",
         "1941-05",
-        "1941-12"
+        "1941-07",
+        "1941-12",
+        "1942-08"
       ],
       "personalNames": [
         "E.W. Cotterill",
+        "J. Andrews",
+        "W. Hughes",
+        "F. Armson",
+        "T. Edwards",
+        "W. Lovatt",
+        "Joseph Cotterill",
         "Lt-Col R. Brown"
       ],
       "placeNames": [
@@ -7977,7 +8028,7 @@
           "notes": "Secondary compilation (Holman 2020, GH082-homeguard.pdf); four previously cited out-of-locality SRO refs (D615, 6753, D4574, 5249) removed after Phase 5A Discovery parent-chain rejection."
         }
       ],
-      "notes": "Quarantined secondary lead (Phase 5A): updated to working Wayback HTTPS mirror of www.ibew.org.uk/GH082-homeguard.pdf (plain HTTP origin works where HTTPS had ERR_TLS_CERT_ALTNAME_INVALID); removed 4 rejected out-of-locality SRO refs (D615, 6753, D4574, 5249); records internal 2nd-Battalion overlap in GH082 alongside Burslem 2nd vs Hanley 4th Staffs HG discrepancy. Does not establish Home Guard coverage of Trent Terrace / 962 Leek Road.",
+      "notes": "Quarantined secondary lead (Sync #70/#73): records internal Holman GH082-homeguard.pdf conflict (pp. 7, 16, 23, 35, 38–39) assigning 2nd Battalion to both Bucknall Ex-Service Men's Band (Feb 1941, E.W. Cotterill) and Burslem Imperial Band (May 1941, J. Andrews), Hanley 4th Staffs HG (E.W. Cotterill May 1941; W. Hughes & bandmaster F. Armson Jul 1941), and Newcastle 15th Staffs HG (Dec 1941, E.W. Cotterill; T. Edwards & W. Lovatt Aug 1942). Keep Tunstall member Joseph Cotterill strictly separate from E.W. Cotterill. Note Wayback PDF mirror truncates at 5 MiB and staffshomeguard.co.uk has 0 occurrences of Bucknall. Do not publish unverified battalion claims; zero 962 Leek Road / Trent Terrace claim.",
       "promotedRecordId": null
     },
     {
@@ -7985,16 +8036,18 @@
       "sourceCategory": "heritage_site",
       "sourceTitle": "Gavin Holman, 'Brass Bands of the British Isles 1800–2018: a historical directory' (Bucknall Brass Band & Bucknall Ex-Servicemen's Band / Florence Brass)",
       "sourceUrl": "https://web.archive.org/web/20260926212052/http://www.ibew.org.uk/GH019-brassbandsofbritisles.pdf",
-      "retrievedDate": "2026-12-20",
+      "retrievedDate": "2026-12-24",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Gavin Holman’s directory (GH019-brassbandsofbritisles.pdf) distinguishes the 1890s Bucknall Brass Band from the 1920 Bucknall Ex-Servicemen’s Band (1928, conductor Mr Henshall) / Florence Brass lineage — these two entities must be kept separate rather than conflated.",
-        "Lineage claims remain uncorroborated by Staffordshire Past Track or florencebrass.com and require primary corroboration via contemporary press or band minutes."
+        "Gavin Holman's directory (GH019-brassbandsofbritisles.pdf, pp. 283 & 642) keeps the 1890s Bucknall Brass Band strictly separate from the 1920-founded Bucknall Ex-Servicemen's Band / Florence Brass (conductor Mr Henshall in 1928).",
+        "Holman also lists an unverified police-band succession (Staffordshire Police Band, Staffordshire Special Constabulary Band, Stoke on Trent City Police Band, Band of Staffordshire Police to 2001 -> Florence Brass); do not publish unverified battalion or police-band succession claims without primary press or band-minute corroboration; zero 962 Leek Road / Trent Terrace claim."
       ],
       "dates": [
         "1890s",
-        "1928"
+        "1920",
+        "1928",
+        "2001"
       ],
       "personalNames": [
         "Mr Henshall"
@@ -8014,7 +8067,7 @@
           "notes": "Uncorroborated directory entry; four previously cited out-of-locality SRO refs (D615, 6753, D4574, 5249) removed after Phase 5A Discovery parent-chain rejection."
         }
       ],
-      "notes": "Quarantined secondary lead (Phase 5A): updated to working Wayback HTTPS mirror of www.ibew.org.uk/GH019-brassbandsofbritisles.pdf (plain HTTP origin works where HTTPS had ERR_TLS_CERT_ALTNAME_INVALID); removed 4 rejected out-of-locality SRO refs (D615, 6753, D4574, 5249); explicitly separates 1890s Bucknall Brass Band from 1920 Bucknall Ex-Servicemen’s Band / Florence Brass.",
+      "notes": "Quarantined secondary lead (Sync #70/#73): Holman GH019-brassbandsofbritisles.pdf (pp. 283 & 642) keeps 1890s Bucknall Brass Band separate from 1920-founded Bucknall Ex-Servicemen's Band / Florence Brass (Mr Henshall 1928) and lists unverified police-band succession (Staffordshire Police Band, Staffordshire Special Constabulary Band, Stoke on Trent City Police Band, Band of Staffordshire Police to 2001 -> Florence Brass). Do not publish unverified battalion or police-band succession claims; zero 962 Leek Road / Trent Terrace claim.",
       "promotedRecordId": null
     },
     {
@@ -8676,6 +8729,70 @@
         }
       ],
       "notes": "Notion Sync #59 quarantined Historic England photo lead: 12-item Hulton Abbey 2025 HAR drone survey job 2K/24866 (DP574526–DP574537)."
+    },
+    {
+      "id": "lead_bgs_mra_sneyd_21859757",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — SNEYD COLLIERY, SFE234 (Surface, 1:500, undated, MRA ID 21859757)",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/plan.html?id=21859757",
+      "retrievedDate": "2026-12-24",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists plan ID 21859757 (SNEYD COLLIERY, ref. SFE234), Surface plan at 1:500 scale, undated.",
+        "Catalogue metadata only — scanned plan image has NOT been downloaded, inspected, or ingested in compliance with MRA 27 Feb 2026 terms (Section 4.5 prohibits AI input; non-OGL)."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA Plan 21859757 — SNEYD COLLIERY, SFE234 (Surface, 1:500, undated)",
+          "notes": "Uninspected catalogue metadata only; non-OGL, private study only, Section 4.5 prohibits AI input; MRA enquiry sent 24 Dec 2026."
+        }
+      ],
+      "notes": "STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
+    },
+    {
+      "id": "lead_bgs_mra_sneyd_21923829",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — NETWORK RAIL PLAN (SNEYD COLLIERY), 18518 (NR RRN1-525) (Five Feet / Yard seam, 1:792, MRA ID 21923829)",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/plan.html?id=21923829",
+      "retrievedDate": "2026-12-24",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists plan ID 21923829 (NETWORK RAIL PLAN (SNEYD COLLIERY), ref. 18518 / NR RRN1-525), Five Feet / Yard seam at 1:792 scale; the '1900-01-01' date in the catalogue is a placeholder abandonment field, not a creation date.",
+        "Catalogue metadata only — scanned plan image has NOT been downloaded, inspected, or ingested in compliance with MRA 27 Feb 2026 terms (Section 4.5 prohibits AI input; non-OGL)."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA Plan 21923829 — NETWORK RAIL PLAN (SNEYD COLLIERY), 18518 (NR RRN1-525), Five Feet / Yard seam, 1:792",
+          "notes": "Uninspected catalogue metadata only ('1900-01-01' is placeholder abandonment date, not creation date); non-OGL, private study only, Section 4.5 prohibits AI input; MRA enquiry sent 24 Dec 2026."
+        }
+      ],
+      "notes": "STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
     }
   ]
 }
