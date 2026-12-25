@@ -1792,6 +1792,10 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1930-corridor-fireclay-and-sneyd-brickworks-vesting': [
     'pasttrack_slater_s_brickworks_and_sanitary_war_39160.jpg',
   ],
+  '1930-st-bartholomew-norton-taylor-bells': [
+    'commons_2006_st_bartholomew_norton_488691.jpg',
+    'commons_2022_st_bartholomew_norton_7375703.jpg',
+  ],
   '1935-spittals-workhouse-to-city-general-hospital': [
     'bfa_1927_epw020067_public_assistance_inst.jpg',
   ],

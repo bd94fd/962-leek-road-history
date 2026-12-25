@@ -355,7 +355,7 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
   "berry-hill-colliery": [
     {
       "id": "1802-fenton-vivian-and-etruria-marl-leases",
-      "year": "1802–1847",
+      "year": "1802–1857",
       "title": "Etruria Marl Leases: Fenton Vivian, Shelton & Hanley Brickfields"
     },
     {
@@ -1105,6 +1105,13 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1954-1979-carmountside-methodist-registration",
       "year": "1954–1979",
       "title": "Carmountside Methodist School Church Marriage Registration & Cancellation"
+    }
+  ],
+  "st-bartholomew-norton-in-the-moors": [
+    {
+      "id": "1930-st-bartholomew-norton-taylor-bells",
+      "year": "1930–1949",
+      "title": "St Bartholomew’s Church, Norton-in-the-Moors — John Taylor & Co Eight-Bell Ring"
     }
   ],
   "hanley-deep-pit-central-forest-park": [

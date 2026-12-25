@@ -2008,11 +2008,13 @@ export const NATIONAL_SOURCES = {
   london_gazette_1853_abbey_hulton_21495: {
     id: 'london_gazette_1853_abbey_hulton_21495',
     label:
-      'The London Gazette, Issue 21495, pp. 3134–3135 (18 Nov 1853 — Statutory notice naming Abbey Hulton otherwise Hulton Abbey)',
+      'The London Gazette, Issue 21495, pp. 3134–3135 (18 Nov 1853 — Potteries, Biddulph, and Congleton Railway notice naming Abbey Hulton otherwise Hulton Abbey & Ivy House Mill, Bucknall)',
     repository: 'The London Gazette',
     sourceTier: 'official',
     archiveRef: 'London Gazette Issue 21495, pp. 3134–3135 (18 Nov 1853)',
     url: 'https://www.thegazette.co.uk/London/issue/21495/page/3134',
+    accessNote:
+      'Visually verified statutory notice for the proposed Potteries, Biddulph, and Congleton Railway (distinct from the North Staffordshire Railway Biddulph Valley Branch Line). Its branch-line clause names "Ivy House Mill, in the parish of Bucknall, belonging to Richard Mountford Baddeley, Esquire, and occupied by Messrs. Brock and Dunn", linking Baddeley to both Ivy House Mill (1853) and Ivy House Colliery near Hanley (1856–57; Issue 21959).',
   },
   london_gazette_1957_carmountside_41110: {
     id: 'london_gazette_1957_carmountside_41110',
@@ -19162,5 +19164,60 @@ export const NATIONAL_SOURCES = {
     sourceTier: 'official',
     archiveRef: 'NHLE 1297934 (Grade II, 13 May 1986)',
     url: 'https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1297934',
+  },
+  london_gazette_1918_berry_hill_warrington_30741: {
+    id: 'london_gazette_1918_berry_hill_warrington_30741',
+    label:
+      'The London Gazette, Issue 30741, p. 6961 (11 Jun 1918 — Debenture-holders receivership notice: Re Henry Warrington & Son Limited, Berryhill Collieries and Brickworks, Stoke-on-Trent)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 30741, p. 6961 (11 Jun 1918)',
+    url: 'https://www.thegazette.co.uk/London/issue/30741/page/6961',
+    accessNote:
+      'Visually verified WWI debenture-holders receivership claims notice for Henry Warrington & Son Limited, of the Berryhill Collieries and Brickworks, Stoke-on-Trent (Receiver C. E. Bullock, Albion-street, Hanley; solicitors Paddock & Sons, 3 Pall Mall, Hanley; claims deadline 1 July 1918). Fills the corporate gap between 1841 (W. T. Copeland) and 1952 (voluntary winding-up).',
+  },
+  london_gazette_1963_berry_hill_ncb_42909: {
+    id: 'london_gazette_1963_berry_hill_ncb_42909',
+    label:
+      'The London Gazette, Issue 42909, p. 1015 (1 Feb 1963 — NCB West Midlands Division Victoria Colliery support-withdrawal plan deposited at Area Surveying Office, Berryhill Colliery)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 42909, p. 1015 (1 Feb 1963)',
+    url: 'https://www.thegazette.co.uk/London/issue/42909/page/1015',
+    accessNote:
+      'Visually verified National Coal Board West Midlands Division notice depositing the Victoria Colliery support-withdrawal plan for inspection at the Area Surveying Office, Berryhill Colliery, Stoke-on-Trent, confirming active NCB technical office use immediately after 1961–62 colliery closure.',
+  },
+  london_gazette_1976_berry_hill_ncb_46830: {
+    id: 'london_gazette_1976_berry_hill_ncb_46830',
+    label:
+      'The London Gazette, Issue 46830, p. 2710 (20 Feb 1976 — NCB Western Area support-withdrawal plans, notices 816–818, deposited at Staffordshire House, Victoria Road, Berry Hill)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46830, p. 2710 (20 Feb 1976)',
+    url: 'https://www.thegazette.co.uk/London/issue/46830/page/2710',
+    accessNote:
+      'Visually verified National Coal Board Western Area notice (notices 816–818) depositing support-withdrawal plans at Staffordshire House, Victoria Road, Berry Hill, Stoke-on-Trent, extending the official NCB Berry Hill headquarters continuity timeline to February 1976.',
+  },
+  london_gazette_1857_fenton_vivian_manor_21958: {
+    id: 'london_gazette_1857_fenton_vivian_manor_21958',
+    label:
+      'The London Gazette, Issue 21958, p. 147 (13 Jan 1857 — Royal licence reciting the will of Philip Barnes Broade, late of the Manor House, Fenton Vivian, Esquire, deceased)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21958, p. 147 (13 Jan 1857)',
+    url: 'https://www.thegazette.co.uk/London/issue/21958/page/147',
+    accessNote:
+      'Visually verified Royal licence dated 7 January 1857 reciting the will of Philip Barnes Broade, late of the Manor House, Fenton Vivian, in the county of Stafford, Esquire, deceased, confirming a gentleman’s seat of that name by 1857. Guardrail: do not equate this 1857 Fenton Vivian Manor House with the unverified Berryhill Fields medieval hall excavation.',
+  },
+  cccbr_dove_11221_norton_st_bartholomew_bells: {
+    id: 'cccbr_dove_11221_norton_st_bartholomew_bells',
+    label:
+      'CCCBR Dove’s Guide for Church Bell Ringers — Tower 11221: St Bartholomew’s Church, Norton-in-the-Moors (8 bells by John Taylor & Co, 1930 & 1949; 1948 cast-iron frame)',
+    repository: 'Central Council of Church Bell Ringers (Dove’s Guide)',
+    sourceTier: 'primary',
+    archiveRef: 'CCCBR Dove’s Guide Tower ID 11221 (CHR 7035 / NHLE 1195835)',
+    url: 'https://dove.cccbr.org.uk/tower/11221',
+    accessNote:
+      'Independently verified technical bell-ring record for St Bartholomew’s Church, Norton-in-the-Moors (NHLE 1195835 Grade II, OS Grid SJ893514, postcode ST6 8BY, Diocese of Lichfield, Church Heritage Record 7035): full-circle ring of 8 bells cast by John Taylor & Co (Loughborough) — bells 3–8 dated 1930 (ring of 6 installed) and trebles 1–2 dated 1949 (augmenting to 8), tenor 12–2–2 cwt (1,402 lb / 636 kg) in F♯ (753.0 Hz, 40.50 in diameter), hung in a 1948 cast-iron frame by John Taylor & Co. Independently corroborates the 1930/1949 Taylor bell history while correcting two inaccuracies in the parish visitor guide (625 kg / 12 cwt and "1949 steel frame").',
   },
 } as const satisfies Record<string, SourceRecord>;

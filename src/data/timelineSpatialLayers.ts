@@ -2550,6 +2550,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 52,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'st-bartholomew-norton-in-the-moors',
+        label: 'St Bartholomew’s Norton',
+        xPercent: 56,
+        yPercent: 8,
+        labelPlacement: 'bottom',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [

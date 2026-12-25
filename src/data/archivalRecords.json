@@ -4086,9 +4086,13 @@
         "tna_coal80_96_berry_hill",
         "tna_coal80_1292_berry_hill",
         "tna_coal80_1293_berry_hill",
-        "vch_w86_staffs_vol8_fenton"
+        "vch_w86_staffs_vol8_fenton",
+        "london_gazette_1918_berry_hill_warrington_30741",
+        "london_gazette_1963_berry_hill_ncb_42909",
+        "london_gazette_1976_berry_hill_ncb_46830",
+        "london_gazette_1857_fenton_vivian_manor_21958"
       ],
-      "transcriptionText": "Primary records spanning 1748 to 1977 for Berry Hill Colliery and Berry Hill Brickworks, Stoke-on-Trent: VCH Staffordshire Vol. 8 Botteslow (pp. 246–247) and Fenton (pp. 205–224) record Godfrey Clarke leasing Berry Hill coal mines to Jeremiah Smith of Great Fenton in 1748 and W. T. Copeland operating Berry Hill Colliery by 1841 (1841 Staffordshire directory cited in VCH Vol. 8), alongside Vivian of Standon receiving Fenton in 1241, Robert of Standon holding free warren in Fenton Vivian in 1283 and 1297, and the Lawn Farm homestead moat; 1803 Rowley-to-Sneyd letter (Staffs RO D(W)1733/C/3/96); 15 April 1913 Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714); 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032); TNA NCB nationalisation, pithead baths, closure, and photographic files (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293); 1952 liquidation (Issue 39592, p. 3710); 1956 honours (Supplement 40787, p. 3119); 1965 NCB Area Surveying Office notice (Issue 43568, p. 1276); and 1969–1970 HM Land Registry notices for Berry Hill Brickworks (Issues 44961 & 45024).",
+      "transcriptionText": "Primary records spanning 1748 to 1977 for Berry Hill Colliery and Berry Hill Brickworks, Stoke-on-Trent: VCH Staffordshire Vol. 8 Botteslow (pp. 246–247) and Fenton (pp. 205–224) record Godfrey Clarke leasing Berry Hill coal mines to Jeremiah Smith of Great Fenton in 1748 and W. T. Copeland operating Berry Hill Colliery by 1841 (1841 Staffordshire directory cited in VCH Vol. 8), alongside Vivian of Standon receiving Fenton in 1241, Robert of Standon holding free warren in Fenton Vivian in 1283 and 1297, and the Lawn Farm homestead moat; 1803 Rowley-to-Sneyd letter (Staffs RO D(W)1733/C/3/96); 15 April 1913 Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714); 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032); TNA NCB nationalisation, pithead baths, closure, and photographic files (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293); 1952 liquidation (Issue 39592, p. 3710); 1956 honours (Supplement 40787, p. 3119); 1965 NCB Area Surveying Office notice (Issue 43568, p. 1276); and 1969–1970 HM Land Registry notices for Berry Hill Brickworks (Issues 44961 & 45024); 11 June 1918 WWI debenture-holders receivership claims notice Re Henry Warrington & Son Limited, of the Berryhill Collieries and Brickworks, Stoke-on-Trent (Issue 30741, p. 6961; Receiver C. E. Bullock, Albion-street, Hanley; solicitors Paddock & Sons, 3 Pall Mall, Hanley; claims deadline 1 July 1918), filling the corporate gap between 1841 and 1952; 1 February 1963 NCB West Midlands Division Victoria Colliery support-withdrawal plan deposited at the Area Surveying Office, Berryhill Colliery (Issue 42909, p. 1015), confirming post-1961 office use; 20 February 1976 NCB Western Area support-withdrawal plans (notices 816–818) deposited at Staffordshire House, Victoria Road, Berry Hill (Issue 46830, p. 2710), extending official NCB Berry Hill headquarters continuity to 1976; and 13 January 1857 Royal licence (dated 7 January 1857, Issue 21958, p. 147) reciting the will of Philip Barnes Broade, late of the Manor House, Fenton Vivian, Esquire, deceased (guardrail: do not equate this 1857 gentleman’s seat with the unverified Berryhill Fields medieval hall excavation).",
       "notes": "Strictly excludes out-of-county Forest of Dean and Mansfield Berry Hill colliery homonyms."
     },
     {
@@ -5548,10 +5552,10 @@
       "id": "w63_norton_st_bartholomew_primary",
       "recordType": "archive_slot",
       "repositoryCode": "HE",
-      "archiveReference": "NHLE 1195835 (listed 1951); TNA HO 129/372/2 (1851), IR 29/32/162 & IR 30/32/162 (1843); SRO D3525–D6710 (1576–1993); London Gazette 24377 p. 5776 (1876)",
+      "archiveReference": "NHLE 1195835 (listed 1951); TNA HO 129/372/2 (1851), IR 29/32/162 & IR 30/32/162 (1843); SRO D3525–D6710 (1576–1993); London Gazette 24377 p. 5776 (1876); CCCBR Dove’s Guide Tower 11221 (CHR 7035)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Historic England NHLE 1195835; TNA 1843 Tithe & 1851 Religious Census; Staffs CRO N14498932 (1576–1993); London Gazette 24377 (1876).",
+      "sourceCitation": "Historic England NHLE 1195835; TNA 1843 Tithe & 1851 Religious Census; Staffs CRO N14498932 (1576–1993); London Gazette 24377 (1876); CCCBR Dove’s Guide for Church Bell Ringers Tower 11221 (1930 & 1949).",
       "sourceUrl": "https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1195835",
       "sourceIds": [
         "nhle_1195835_st_bartholomew_norton",
@@ -5563,9 +5567,10 @@
         "commons_2022_st_bartholomew_norton_7375703",
         "commons_2006_st_bartholomew_norton_488691",
         "ward_1843_norton_st_bartholomew",
-        "blb_nhle_1195835_st_bartholomew_norton"
+        "blb_nhle_1195835_st_bartholomew_norton",
+        "cccbr_dove_11221_norton_st_bartholomew_bells"
       ],
-      "transcriptionText": "Primary parish and heritage dossier for Norton-in-the-Moors (SJ 893 514): Grade II listed Church of St Bartholomew (NHLE 1195835, listed 2 October 1951 at 53.060487, -2.159572; statutory description corroborated via BLB 101195835 and John Ward 1843 pp. 533–534: rebuilt 1738 by Richard Trubshaw, separated as an independent rectory by the 1807 Rectory Act, £457 tithe return in 1831 under Rev. G. B. Wildig, chancel and south chapel rebuilt 1914 and north chapel added 1916 by J. H. Beckett), 1843 Tithe Apportionment and Map (IR 29/32/162, IR 30/32/162), 1851 Religious Census return (HO 129/372/2: erected before 1800, 96 morning / 131 afternoon attendance on 30 March 1851), Staffordshire CRO parish registers starting 1576 (D3525/D5080/D5355/D6126/D6710 — note 1576 archival start date vs GENUKI secondary mention of 1574), and 1876 School Board bye-laws (London Gazette 24377 p. 5776)."
+      "transcriptionText": "Primary parish and heritage dossier for Norton-in-the-Moors (SJ 893 514): Grade II listed Church of St Bartholomew (NHLE 1195835, listed 2 October 1951 at 53.060487, -2.159572; statutory description corroborated via BLB 101195835 and John Ward 1843 pp. 533–534: rebuilt 1738 by Richard Trubshaw, separated as an independent rectory by the 1807 Rectory Act, £457 tithe return in 1831 under Rev. G. B. Wildig, chancel and south chapel rebuilt 1914 and north chapel added 1916 by J. H. Beckett), 1843 Tithe Apportionment and Map (IR 29/32/162, IR 30/32/162), 1851 Religious Census return (HO 129/372/2: erected before 1800, 96 morning / 131 afternoon attendance on 30 March 1851), Staffordshire CRO parish registers starting 1576 (D3525/D5080/D5355/D6126/D6710 — note 1576 archival start date vs GENUKI secondary mention of 1574), and 1876 School Board bye-laws (London Gazette 24377 p. 5776); and CCCBR Dove’s Guide Tower 11221 (OS Grid SJ893514, postcode ST6 8BY, Diocese of Lichfield, Church Heritage Record 7035) confirming a full-circle ring of 8 bells cast by John Taylor & Co (Loughborough) — bells 3–8 dated 1930 (ring of 6 installed) and trebles 1–2 dated 1949 (augmenting to 8), tenor 12–2–2 cwt (1,402 lb / 636 kg) in F♯ (753.0 Hz, 40.50 in diameter) hung in a 1948 cast-iron frame by John Taylor & Co (independently corroborating the 1930/1949 Taylor bell history while correcting the parish visitor guide’s 625 kg / 12 cwt and \"1949 steel frame\" inaccuracies)."
     },
     {
       "id": "w63_sneyd_green_parish_school_primary",
@@ -6530,18 +6535,19 @@
       "id": "rec-gazette-ivy-house-contextual-1829-1905",
       "recordType": "archive_slot",
       "repositoryCode": "GAZETTE",
-      "archiveReference": "London Gazette Issues 18634 (1829), 21956 (1857), 21959 (1857) & 27842 (1905)",
+      "archiveReference": "London Gazette Issues 18634 (1829), 21495 (1853), 21956 (1857), 21959 (1857) & 27842 (1905)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The London Gazette: Issues 18634 p. 2263 (1829), 21956 pp. 100 & 102 (1857), 21959 p. 193 (1857), and 27842 p. 6734 (1905).",
+      "sourceCitation": "The London Gazette: Issues 18634 p. 2263 (1829), 21495 pp. 3134–3135 (1853), 21956 pp. 100 & 102 (1857), 21959 p. 193 (1857), and 27842 p. 6734 (1905).",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/21956/page/102",
       "sourceIds": [
         "london_gazette_1829_ivy_house_mill_18634",
+        "london_gazette_1853_abbey_hulton_21495",
         "london_gazette_1857_ivy_house_shaw_21956",
         "london_gazette_1857_ivy_house_colliery_21959",
         "london_gazette_1905_ivy_house_mccluskie_27842"
       ],
-      "transcriptionText": "Visually verified wider-corridor London Gazette notices for Ivy House, Hanley (strictly contextual, NOT linked to 962 Leek Road, preserving four-strand disambiguation between Ivy House Paper Mill, Ivy House Colliery, Ivy House Estate/residence, and Ivy House Road industrial/commercial premises): (1) Issue 18634 p. 2263 (1829) Baddeley & Fynney at Ivy-House-Mill; (2) Issue 21959 p. 193 (1857) Jennings v. Baddeley regarding Ivy House Colliery; (3) Issue 21956 pp. 100 & 102 (1857) Thomas Cotterill Shaw, surveyor/NSR clerk, Ivy House, Hanley; (4) Issue 27842 p. 6734 (1905) James McCluskie, tailor and draper, Ivy House, Hanley. Excludes Gazette Issue 32424 p. 6524 (1921, Julia Amelia Bendall) as an out-of-area Birmingham estate (logged in excludedHomonyms).",
+      "transcriptionText": "Visually verified wider-corridor London Gazette notices for Ivy House, Hanley (strictly contextual, NOT linked to 962 Leek Road, preserving four-strand disambiguation between Ivy House Paper Mill, Ivy House Colliery, Ivy House Estate/residence, and Ivy House Road industrial/commercial premises): (1) Issue 18634 p. 2263 (1829) Baddeley & Fynney at Ivy-House-Mill; (2) Issue 21959 p. 193 (1857) Jennings v. Baddeley regarding Ivy House Colliery; (3) Issue 21956 pp. 100 & 102 (1857) Thomas Cotterill Shaw, surveyor/NSR clerk, Ivy House, Hanley; (4) Issue 27842 p. 6734 (1905) James McCluskie, tailor and draper, Ivy House, Hanley. Excludes Gazette Issue 32424 p. 6524 (1921, Julia Amelia Bendall) as an out-of-area Birmingham estate (logged in excludedHomonyms) (5) Issue 21495 pp. 3134–3135 (18 Nov 1853, proposed Potteries, Biddulph, and Congleton Railway — explicitly distinct from the NSR Biddulph Valley Branch Line): visually verified branch-line clause naming Ivy House Mill, in the parish of Bucknall, belonging to Richard Mountford Baddeley, Esquire, and occupied by Messrs. Brock and Dunn, linking Baddeley to both Ivy House Mill (1853) and Ivy House Colliery near Hanley (1856–57, Issue 21959).",
       "notes": "Wider-corridor Ivy House, Hanley contextual records only; strictly not linked to 962 Leek Road or Trent Terrace."
     },
     {
