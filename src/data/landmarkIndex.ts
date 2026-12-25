@@ -763,7 +763,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_visit_by_pottery_students_to_berryhi_548.jpg',
       'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
       'pasttrack_berryhill_secondary_school_stoke_on_39143.jpg',
-      'pasttrack_lawn_farm_berry_hill_stoke_on_trent_39175.jpg',
       'pasttrack_marl_hole_and_coal_tip_berry_hill_st_10477.jpg',
       'pasttrack_coal_tip_and_marl_hole_berry_hill_st_11242.jpg',
       'pasttrack_tiverton_road_berry_hill_estate_stok_39178.jpg',
@@ -1389,6 +1388,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_2000_century_street_potteries_loop_2000.jpg',
       'potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg',
       'potteries_1898_1898_os_map_of_century_street_century_1898.jpg',
+      'flickr_52574491223.jpg',
     ],
   },
   {
@@ -1458,6 +1458,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     imageFile: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
     secondaryImageFiles: [
       'commons_2018_lawn_farm_moated_site.jpg',
+      'pasttrack_lawn_farm_berry_hill_stoke_on_trent_39175.jpg',
       'pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg',
       'commons_2006_berryhill_pithead_wheels_331953.jpg',
       'commons_2015_berryhill_pithead_wheels_4769094.jpg',
@@ -2111,7 +2112,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2009_new_footbridge_across_the_caldon_canal_near_hanl.jpg',
       'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
-      'commons_2022_sacred_heart_church_hanley_7515043.jpg',
       'commons_2024_eastwood_pottery_hanley_7769316.jpg',
       'commons_1920_north_staffordshire_railway_map.jpg',
       'commons_1610_speed_staffordshire_map.jpg',
@@ -2304,7 +2304,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'flickr_2987898748.jpg',
       'flickr_5352361398.jpg',
       'flickr_34277940934.jpg',
-      'flickr_52574491223.jpg',
       'flickr_5867696824.jpg',
       'flickr_5867697466.jpg',
       'flickr_29940333935.jpg',
@@ -2566,6 +2565,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1963_hanley_town_hall_38270.jpg',
       'pasttrack_1962_hanley_tabernacle_town_road_hanley_38309.jpg',
       'pasttrack_1964_birch_terrace_synagogue_hanley_38288.jpg',
+      'commons_2022_sacred_heart_church_hanley_7515043.jpg',
     ],
   },
   {

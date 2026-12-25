@@ -50,6 +50,7 @@ import {
   DEFAULT_SPLIT_PERCENT,
   type MapUrlParams,
 } from '../utils/hashState';
+import { resolveLocalPlateForPoint } from '../utils/leafletLayerHelper';
 import { prefersReducedMotion } from '../utils/motion';
 import { useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
@@ -1456,7 +1457,11 @@ function HistoricMapTab({
       });
     };
 
-    if (isPointInPlate(activePlate)) return null;
+    const resolvedPlate = resolveLocalPlateForPoint(historicLayerId, {
+      lat: targetLandmark.lat,
+      lon: targetLandmark.lon,
+    });
+    if (resolvedPlate && isPointInPlate(resolvedPlate)) return null;
 
     const activeOverlayMeta = HISTORIC_OVERLAYS.find((o) => o.id === historicLayerId);
     const targetFocalYear =

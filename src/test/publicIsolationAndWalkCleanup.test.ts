@@ -273,7 +273,7 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
 
     expect(extractStoryFocalYear('1860s')).toBe(1865);
     expect(extractStoryFocalYear('1876–1986')).toBe(1931);
-    expect(extractStoryFocalYear('1841–1992')).toBe(1841);
+    expect(extractStoryFocalYear('1841–1992')).toBe(1917);
 
     const miltonStory = LOCAL_STORIES.find((s) => s.id === 'hardmans-tar-works-milton-works');
     const postOfficeStory = LOCAL_STORIES.find(

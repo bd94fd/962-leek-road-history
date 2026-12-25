@@ -1123,7 +1123,20 @@ export function usePrimaryMapOverlays({
 
       const radius = getClusterRadiusForZoom(mapZoom);
       if (radius === 0) {
-        const { coincidentGroups, standalonePins } = findCoincidentPinGroups(projected, 5);
+        const activeSpotlightId = spotlightLandmarkId;
+        const coincidentCandidates = activeSpotlightId
+          ? projected.filter((pin) => pin.id !== activeSpotlightId)
+          : projected;
+        if (activeSpotlightId) {
+          const spotlightPin = projected.find((pin) => pin.id === activeSpotlightId);
+          if (spotlightPin) {
+            desiredLandmarks.set(spotlightPin.item.id, { landmark: spotlightPin.item });
+          }
+        }
+        const { coincidentGroups, standalonePins } = findCoincidentPinGroups(
+          coincidentCandidates,
+          5
+        );
         for (const pin of standalonePins) {
           desiredLandmarks.set(pin.item.id, { landmark: pin.item });
         }
@@ -1631,13 +1644,36 @@ export function usePrimaryMapOverlays({
     if (!group) return;
     group.clearLayers();
 
-    // Restore opacity and tooltips on all landmark markers, then hide only the spotlighted pin
-    // visually and unbind its tooltip so the historic building / map lettering inside the hollow
-    // ring stays 100% unobstructed (the marker remains interactive for tap/click).
+    // Restore opacity and tooltips on all landmark markers, then hide the spotlighted pin
+    // and any neighboring pins within the 48px hollow ring radius so historic building
+    // footprints and map lettering inside the 96x96px ring stay 100% unobstructed.
+    const spotlightLandmark = spotlightLandmarkId ? LANDMARK_BY_ID.get(spotlightLandmarkId) : null;
+    const spotlightPt =
+      spotlightLandmark && typeof map.latLngToLayerPoint === 'function'
+        ? map.latLngToLayerPoint([spotlightLandmark.lat, spotlightLandmark.lon])
+        : null;
+    const SPOTLIGHT_CLEAR_RADIUS_PX = 48;
+
     for (const [id, entry] of markerByIdRef.current.entries()) {
       const isTarget = Boolean(spotlightLandmarkId && id === spotlightLandmarkId);
-      entry.marker.setOpacity?.(isTarget ? 0 : 1);
-      if (isTarget) {
+      let isWithinSpotlightRing = isTarget;
+      if (!isWithinSpotlightRing && spotlightPt && typeof map.latLngToLayerPoint === 'function') {
+        const markerLatLng = entry.marker.getLatLng?.();
+        const candidateLandmark = markerLatLng ? null : LANDMARK_BY_ID.get(id);
+        const pt = markerLatLng
+          ? map.latLngToLayerPoint(markerLatLng)
+          : candidateLandmark
+            ? map.latLngToLayerPoint([candidateLandmark.lat, candidateLandmark.lon])
+            : null;
+        if (
+          pt &&
+          Math.hypot(pt.x - spotlightPt.x, pt.y - spotlightPt.y) < SPOTLIGHT_CLEAR_RADIUS_PX
+        ) {
+          isWithinSpotlightRing = true;
+        }
+      }
+      entry.marker.setOpacity?.(isWithinSpotlightRing ? 0 : 1);
+      if (isWithinSpotlightRing) {
         entry.marker.closeTooltip?.();
         entry.marker.unbindTooltip?.();
       } else if (!entry.marker.getTooltip?.()) {
@@ -1648,9 +1684,9 @@ export function usePrimaryMapOverlays({
       }
     }
 
-    if (!spotlightLandmarkId) return;
-    const landmark = LANDMARK_BY_ID.get(spotlightLandmarkId);
-    if (!landmark || typeof L.marker !== 'function' || typeof L.divIcon !== 'function') return;
+    if (!spotlightLandmarkId || !spotlightLandmark) return;
+    const landmark = spotlightLandmark;
+    if (typeof L.marker !== 'function' || typeof L.divIcon !== 'function') return;
 
     const spotlightIcon = L.divIcon({
       className: 'leek962-map-spotlight-host',

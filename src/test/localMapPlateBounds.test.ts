@@ -50,20 +50,44 @@ describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
     { layerId: 'nls-bgs-sheet123', z: 16, xStart: 32374, yStart: 21338 },
   ];
 
+  const wideMosaicLayerIds = new Set<keyof typeof LOCAL_MAP_PLATES>([
+    'nls-6inch-1st',
+    'nls-newpopular-1945',
+    'nls-natgrid-10k',
+  ]);
+
   it.each(stitchedNlsGrids)(
     '$layerId matches exact EPSG:3857 5x4 tile-edge bounds within 1e-5 degrees',
     ({ layerId, z, xStart, yStart }) => {
       const plate = LOCAL_MAP_PLATES[layerId];
       expect(plate.imageFile).toMatch(/^nls_.*\.png$/);
-      expect(plate.sheets).toBeUndefined();
 
       const [[expS, expW], [expN, expE]] = expectedGridBounds(z, xStart, 5, yStart, 4);
-      const [[actS, actW], [actN, actE]] = plate.bounds;
 
-      expect(Math.abs(actS - expS)).toBeLessThan(1e-5);
-      expect(Math.abs(actW - expW)).toBeLessThan(1e-5);
-      expect(Math.abs(actN - expN)).toBeLessThan(1e-5);
-      expect(Math.abs(actE - expE)).toBeLessThan(1e-5);
+      if (wideMosaicLayerIds.has(layerId)) {
+        expect(plate.sheetMode).toBe('mosaic');
+        expect(plate.sheets && plate.sheets.length >= 2).toBe(true);
+        const detailSheet = plate.sheets?.find((s) => s.imageFile === plate.imageFile);
+        expect(detailSheet).toBeDefined();
+        if (!detailSheet) return;
+        const [[actS, actW], [actN, actE]] = detailSheet.bounds;
+        expect(Math.abs(actS - expS)).toBeLessThan(1e-5);
+        expect(Math.abs(actW - expW)).toBeLessThan(1e-5);
+        expect(Math.abs(actN - expN)).toBeLessThan(1e-5);
+        expect(Math.abs(actE - expE)).toBeLessThan(1e-5);
+        const [[outerS, outerW], [outerN, outerE]] = plate.bounds;
+        expect(outerS).toBeLessThanOrEqual(actS);
+        expect(outerW).toBeLessThanOrEqual(actW);
+        expect(outerN).toBeGreaterThanOrEqual(actN);
+        expect(outerE).toBeGreaterThanOrEqual(actE);
+      } else {
+        expect(plate.sheets).toBeUndefined();
+        const [[actS, actW], [actN, actE]] = plate.bounds;
+        expect(Math.abs(actS - expS)).toBeLessThan(1e-5);
+        expect(Math.abs(actW - expW)).toBeLessThan(1e-5);
+        expect(Math.abs(actN - expN)).toBeLessThan(1e-5);
+        expect(Math.abs(actE - expE)).toBeLessThan(1e-5);
+      }
     }
   );
 
