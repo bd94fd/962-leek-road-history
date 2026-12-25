@@ -3875,6 +3875,30 @@
     }
   },
   {
+    "file": "pasttrack_1930_1940_brook_house_bucknall_12310.jpg",
+    "caption": "1930–1940 William Blake photograph of Brook House, Bucknall (12310)",
+    "alt": "Interwar monochrome photograph by William Blake showing the exterior timber frame and surrounding lane at Brook House in Bucknall during the 1930s",
+    "category": "Historic Photographs",
+    "source": "Staffordshire Past Track (William Blake Collection)",
+    "archiveRef": "Past Track 12310 (40/12310)",
+    "sourceId": "pasttrack_12310",
+    "date": "1930–1940",
+    "creator": "William Blake",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12310",
+    "v": {
+      "480": "bd70b4ea",
+      "w": 503,
+      "h": 720,
+      "p": "p",
+      "f": "61b00480",
+      "a": {
+        "480": "369a3b53",
+        "f": "75ddc2f2"
+      }
+    }
+  },
+  {
     "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
     "caption": "23 August 1942 WWII bomb crater behind Heath House Lane, Bucknall (Past Track 21244)",
     "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
@@ -5235,6 +5259,32 @@
         "480": "1b3f8252",
         "800": "a3e6257e",
         "f": "a512c71b"
+      }
+    }
+  },
+  {
+    "file": "thepotteries_photo_wk_195_p1.jpg",
+    "caption": "Ash Hall, Bucknall / Werrington — local heritage plate curated from ThePotteries.org (Photo of the Week 195)",
+    "alt": "Curated archival local heritage photograph or postcard showing Ash Hall, Bucknall / Werrington along the Hanley, Bucknall and Caldon Canal corridor (ThePotteries.org Photo of the Week 195)",
+    "category": "Historic Photographs",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org Photo of the Week 195",
+    "sourceId": "thepotteries_photo_wk_195",
+    "date": "c.1900",
+    "creator": "Steven Birks / ThePotteries.org Contributors",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/195.htm",
+    "v": {
+      "480": "725012cf",
+      "800": "12b1e431",
+      "w": 822,
+      "h": 573,
+      "p": "p",
+      "f": "06012710",
+      "a": {
+        "480": "bdfd784c",
+        "800": "148585d6",
+        "f": "ca23b978"
       }
     }
   },

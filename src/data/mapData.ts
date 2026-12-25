@@ -4051,6 +4051,42 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'Hartshill ridge campus combining the voluntary North Staffordshire Royal Infirmary (moved here from Etruria in 1869) and the neighbouring London Road Public Assistance Institution (formerly Spittals Workhouse, later City General Hospital), now Royal Stoke University Hospital.',
     sourceIds: ['bfa_epw020009', 'bfa_epw020067', 'commons_2025_aerial_view_of_royal_stoke_uni'],
   },
+  {
+    id: 'botteslow-manor-brook-house',
+    title: 'Botteslow Manor & Brook House Valley',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1564–1977',
+    summary:
+      'Historic Botteslow Manor and the c.1636 timber-framed Brook House valley between Botteslow and Bucknall, documented across 1564 Tudor grants, seventeenth-century wills, 1787–1808 manor fines and potworks, 1851–1893 coal leases beneath Brookhouse Farm, Ubberley Farm Estates (1954), and the 1974 dismantling of Brook House.',
+    sourceIds: [
+      'sro_d1229_1_3_15i_botteslow_gift_1564',
+      'sro_d1229_1_3_9_botteslow_manor_fine_1787',
+      'sro_d1798_684_26_2_brookhouse_botteslow_minerals',
+      'pasttrack_12310',
+      'pasttrack_13145',
+      'pasttrack_42602',
+    ],
+  },
+  {
+    id: 'ash-hall-lodge-meigh-estate',
+    title: 'Ash Hall Entrance Lodge & Meigh Estate, Werrington Road',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1750–1939',
+    summary:
+      'Grade II listed Entrance Lodge (NHLE 1038007, NGR SJ 92985 47162) and pre-war parkland of the Ash Hall estate built for Hanley potter Job Meigh above Bucknall, traced from 1750s title deeds, 1802–1815 Meigh & Hicks conveyances, the 1853 Chancery suit Meigh v Leak, and the 1929 Ash Hall Golf Hotel.',
+    sourceIds: [
+      'he_listed_1038007',
+      'he_listed_1204508',
+      'sca_sd1256_emt11_802_meigh_hicks_1802',
+      'tna_c15_53_m76_meigh_v_leak_1853',
+      'tna_bt43_66_100816_charles_meigh_design_1855',
+      'keele_1929_ash_hall_golf_menu',
+      'thepotteries_maps_1899_ash',
+      'thepotteries_maps_1937_ash',
+    ],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {

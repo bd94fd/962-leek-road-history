@@ -3273,18 +3273,22 @@
     {
       "id": "lead_fred_hughes_rushton_monks_route",
       "sourceCategory": "regional_article",
-      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 19: Hulton Abbey Monks Route to Rushton",
+      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 19: Hulton Abbey Monks' Path via Sneyd Street to Cobridge Grange (9 September 2008)",
       "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/19_rushton.htm",
-      "retrievedDate": "2026-12-18",
+      "retrievedDate": "2026-12-25",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Traces the medieval monastic packhorse route running north from Hulton Abbey through Carmountside and Milton."
+        "Traces the Hulton Abbey monks' path running west/north-west via Sneyd Street to Cobridge Grange (13th century; Dissolution 1536–1541); the live page (dated 9 September 2008) contains 0 occurrences of Carmountside, Milton, 1223, or 1538.",
+        "Secondary/oral leads on the same page remain unverified against primary sources: 1794–1851 Sneyd Street housing (467 residents in 91 cottages), 1647 Burslem plague / 'Singing Kate's Holes', and 'Shepherd's Way' at St Peter's, Cobridge."
       ],
       "dates": [
-        "1223",
-        "1538"
+        "13th century",
+        "1536–1541",
+        "1647",
+        "1794–1851",
+        "2008-09-09"
       ],
       "personalNames": [
         "Fred Hughes"
@@ -3292,14 +3296,15 @@
       "placeNames": [
         "Hulton Abbey",
         "Abbey Hulton",
-        "Carmountside",
-        "Milton",
-        "Rushton Grange"
+        "Sneyd Street",
+        "Cobridge Grange",
+        "Cobridge",
+        "St Peter's Church, Cobridge",
+        "Burslem",
+        "Singing Kate's Holes"
       ],
       "localityTags": [
-        "Abbey Hulton",
-        "Carmountside",
-        "Milton"
+        "Abbey Hulton"
       ],
       "citedPrimaryReferences": [
         {
@@ -3313,7 +3318,7 @@
           "notes": "Abbot of Hulton Abbey proceedings and Horton/Endon/Stanley/Rushton/Bagnall manorial rolls."
         }
       ],
-      "notes": "Primary medieval and early-modern Hulton Abbey / Rushton records added in Wave 63 (distinct from Yorkshire/Northamptonshire homonyms). Oral/folklore route claims remain unconfirmed."
+      "notes": "Notion Sync #79 correction (page dated 9 September 2008): removed erroneous Carmountside, Milton, 1223, and 1538 claims (0 occurrences on the live page). Page traces the Hulton Abbey monks' path west/north-west via Sneyd Street to Cobridge Grange (13th century; Dissolution 1536–1541) alongside unverified secondary/oral leads (1794–1851 Sneyd Street 467 residents in 91 cottages; 1647 Burslem plague / 'Singing Kate's Holes'; 'Shepherd's Way' at St Peter's Cobridge). Kept quarantined; primary Hulton Abbey / Rushton Grange records already exist in src/data/archivalRecords.json (Wave 63)."
     },
     {
       "id": "lead_fred_hughes_ash_jack_hayes_milton",
@@ -8800,6 +8805,243 @@
         }
       ],
       "notes": "STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_d1117_sc",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: Company Records (SRO D1117/SC, 1893–1946)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists unindexed Sneyd Colliery, Burslem company records under reference D1117/SC spanning 1893–1946.",
+        "Catalogue entry only — original company records have not yet been directly inspected."
+      ],
+      "dates": [
+        "1893–1946"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "D1117/SC (1893–1946)",
+          "notes": "Sneyd Colliery, Burslem company records; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_d3224_12",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: Mineral Holdings (SRO D3224/12, c.1909–1938)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists unindexed Sneyd Colliery, Burslem mineral holdings under reference D3224/12 spanning c.1909–1938.",
+        "Catalogue entry only — original mineral holdings files have not yet been directly inspected."
+      ],
+      "dates": [
+        "c.1909–1938"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "D3224/12 (c.1909–1938)",
+          "notes": "Sneyd Colliery, Burslem mineral holdings; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_d3224_309",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: 1942 Explosion Papers (SRO D3224/309)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists unindexed Sneyd Colliery, Burslem 1942 explosion papers under reference D3224/309.",
+        "Catalogue entry only — original 1942 explosion papers have not yet been directly inspected."
+      ],
+      "dates": [
+        "1942"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "D3224/309 (1942)",
+          "notes": "Sneyd Colliery, Burslem 1942 explosion papers; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_d1133_1_2",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: 1908 North Staffordshire Railway Agreement (SRO D1133/1/2)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists an unindexed 1908 North Staffordshire Railway (NSR) agreement for Sneyd Colliery, Burslem under reference D1133/1/2.",
+        "Catalogue entry only — original NSR agreement has not yet been directly inspected."
+      ],
+      "dates": [
+        "1908"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "D1133/1/2 (1908)",
+          "notes": "1908 North Staffordshire Railway (NSR) agreement for Sneyd Colliery, Burslem; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_d1133_1_11",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: Cobridge Sidings (SRO D1133/1/11)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists unindexed Cobridge sidings papers for Sneyd Colliery, Burslem under reference D1133/1/11.",
+        "Catalogue entry only — original Cobridge sidings papers have not yet been directly inspected."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem",
+        "Cobridge"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "D1133/1/11",
+          "notes": "Sneyd Colliery, Burslem — Cobridge sidings; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_d321_m_b_72_73",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: Seam and Explosive Reports (SRO D321/M/B/72–73, 1881–1887)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists unindexed Sneyd Colliery, Burslem seam and explosive reports under reference D321/M/B/72–73 spanning 1881–1887.",
+        "Catalogue entry only — original seam and explosive reports have not yet been directly inspected."
+      ],
+      "dates": [
+        "1881–1887"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "D321/M/B/72–73 (1881–1887)",
+          "notes": "Sneyd Colliery, Burslem seam and explosive reports; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_sync79_sneyd_colliery_sd1090_6_1_2",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire & Stoke-on-Trent Archive Service Guide to Sources No. 6 (2012) — Sneyd Colliery, Burslem: Plans (Stoke-on-Trent City Archives SD 1090/6/1–6/2, 1838–c.1927)",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.6-colliery-records-2012.pdf",
+      "retrievedDate": "2026-12-25",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Guide to Sources No. 6: Colliery Records (rev. Dec 2012) lists unindexed Sneyd Colliery, Burslem plans held at Stoke-on-Trent City Archives under reference SD 1090/6/1–6/2 spanning 1838–c.1927.",
+        "Catalogue entry only — original colliery plans have not yet been directly inspected."
+      ],
+      "dates": [
+        "1838–c.1927"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Colliery",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "SD 1090/6/1–6/2 (1838–c.1927)",
+          "notes": "Sneyd Colliery, Burslem plans; uninspected catalogue lead."
+        }
+      ],
+      "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
     }
   ]
 }

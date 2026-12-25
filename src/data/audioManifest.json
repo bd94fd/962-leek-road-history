@@ -4100,6 +4100,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:botteslow-manor-brook-house": {
+      "male": {
+        "src": "/audio/male/story-botteslow-manor-brook-house.mp3",
+        "durationSec": 139.63,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.32
+          },
+          {
+            "startSec": 3.92,
+            "endSec": 34.43
+          },
+          {
+            "startSec": 34.85,
+            "endSec": 57.94
+          },
+          {
+            "startSec": 58.36,
+            "endSec": 84.26
+          },
+          {
+            "startSec": 84.68,
+            "endSec": 112.2
+          },
+          {
+            "startSec": 112.62,
+            "endSec": 139.63
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-botteslow-manor-brook-house.mp3",
+        "durationSec": 127.85,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.96
+          },
+          {
+            "startSec": 3.56,
+            "endSec": 31.4
+          },
+          {
+            "startSec": 31.82,
+            "endSec": 53.22
+          },
+          {
+            "startSec": 53.64,
+            "endSec": 78.45
+          },
+          {
+            "startSec": 78.87,
+            "endSec": 102.75
+          },
+          {
+            "startSec": 103.17,
+            "endSec": 127.85
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:job-meigh-ash-hall-estate": {
+      "male": {
+        "src": "/audio/male/story-job-meigh-ash-hall-estate.mp3",
+        "durationSec": 120.59,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.87
+          },
+          {
+            "startSec": 3.47,
+            "endSec": 24.27
+          },
+          {
+            "startSec": 24.69,
+            "endSec": 48.86
+          },
+          {
+            "startSec": 49.28,
+            "endSec": 72.73
+          },
+          {
+            "startSec": 73.15,
+            "endSec": 95.94
+          },
+          {
+            "startSec": 96.36,
+            "endSec": 120.59
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-job-meigh-ash-hall-estate.mp3",
+        "durationSec": 113.52,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.3
+          },
+          {
+            "startSec": 2.9,
+            "endSec": 23.12
+          },
+          {
+            "startSec": 23.54,
+            "endSec": 46.26
+          },
+          {
+            "startSec": 46.68,
+            "endSec": 67.24
+          },
+          {
+            "startSec": 67.66,
+            "endSec": 89.81
+          },
+          {
+            "startSec": 90.23,
+            "endSec": 113.52
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

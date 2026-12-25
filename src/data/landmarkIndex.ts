@@ -2638,6 +2638,38 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2025_aerial_view_of_royal_stoke_univers.jpg',
     ],
   },
+  {
+    id: 'botteslow-manor-brook-house',
+    shortTitle: 'Botteslow Manor & Brook House',
+    lat: 53.0205,
+    lon: -2.155,
+    imageFile: 'pasttrack_1930_1940_brook_house_bucknall_12310.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1974_brook_house_bucknall_13145.jpg',
+      'pasttrack_1900_1920_brook_house_bucknall_side_11573.jpg',
+      'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
+      'pasttrack_1960_1970_the_brook_house_bucknall_21372.jpg',
+      'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
+      'thepotteries_districts_001_p1.jpg',
+    ],
+  },
+  {
+    id: 'ash-hall-lodge-meigh-estate',
+    shortTitle: 'Ash Hall Lodge & Meigh Estate',
+    lat: 53.02171,
+    lon: -2.10604,
+    imageFile: 'thepotteries_photo_wk_195_p1.jpg',
+    secondaryImageFiles: [
+      'thepotteries_photo_wk_195_p2.jpg',
+      'potteries_walks_ash_hall_ash_hall_front.jpg',
+      'potteries_walks_ash_hall_lodge.jpg',
+      'potteries_walks_ash_hall_lodge_crest.jpg',
+      'potteries_walks_ash_hall_gardners_house.jpg',
+      'thepotteries_maps_1899_ash_p1.jpg',
+      'thepotteries_maps_1937_ash_p1.jpg',
+      'commons_2015_ash_bank_road_a52_4578302.jpg',
+    ],
+  },
 ];
 
 export const LANDMARK_INDEX_BY_ID: ReadonlyMap<string, LandmarkIndexEntry> = new Map(

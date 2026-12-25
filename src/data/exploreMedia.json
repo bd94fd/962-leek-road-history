@@ -528,6 +528,21 @@
       }
     }
   },
+  "pasttrack_1930_1940_brook_house_bucknall_12310.jpg": {
+    "file": "pasttrack_1930_1940_brook_house_bucknall_12310.jpg",
+    "alt": "Interwar monochrome photograph by William Blake showing the exterior timber frame and surrounding lane at Brook House in Bucknall during the 1930s",
+    "variant": {
+      "width": 503,
+      "height": 720,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1930_1940_brook_house_bucknall_12310.full.61b00480.webp",
+      "w480": "/images/optimized/pasttrack_1930_1940_brook_house_bucknall_12310.480w.bd70b4ea.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1930_1940_brook_house_bucknall_12310.full.75ddc2f2.avif",
+        "w480": "/images/optimized/pasttrack_1930_1940_brook_house_bucknall_12310.480w.369a3b53.avif"
+      }
+    }
+  },
   "pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg": {
     "file": "pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg",
     "alt": "Formal 1937 monochrome group portrait of senior staff standing outside J & G Meakin Ltd Eagle Pottery works near Ivy House in Hanley",
@@ -883,6 +898,23 @@
       "avif": {
         "full": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.full.aea7017f.avif",
         "w480": "/images/optimized/potteries_2009_view_telephone_buildings_corner_ma_pot021.480w.7a5621bf.avif"
+      }
+    }
+  },
+  "thepotteries_photo_wk_195_p1.jpg": {
+    "file": "thepotteries_photo_wk_195_p1.jpg",
+    "alt": "Curated archival local heritage photograph or postcard showing Ash Hall, Bucknall / Werrington along the Hanley, Bucknall and Caldon Canal corridor (ThePotteries.org Photo of the Week 195)",
+    "variant": {
+      "width": 822,
+      "height": 573,
+      "profile": "photo",
+      "full": "/images/optimized/thepotteries_photo_wk_195_p1.full.06012710.webp",
+      "w480": "/images/optimized/thepotteries_photo_wk_195_p1.480w.725012cf.webp",
+      "w800": "/images/optimized/thepotteries_photo_wk_195_p1.800w.12b1e431.webp",
+      "avif": {
+        "full": "/images/optimized/thepotteries_photo_wk_195_p1.full.ca23b978.avif",
+        "w480": "/images/optimized/thepotteries_photo_wk_195_p1.480w.bdfd784c.avif",
+        "w800": "/images/optimized/thepotteries_photo_wk_195_p1.800w.148585d6.avif"
       }
     }
   },

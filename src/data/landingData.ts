@@ -12,7 +12,7 @@ export const SOURCES_COUNT = 5615;
 
 export const VIDEOS_COUNT = 22;
 
-export const STORIES_COUNT = 56;
+export const STORIES_COUNT = 58;
 
 export const FEATURED_STORY = {
   id: 'monks-of-hulton-abbey',
