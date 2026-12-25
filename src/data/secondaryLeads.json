@@ -2012,7 +2012,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Describes the 1st June Etruria Canals Festival walk covering James Brindley (1772 survey), Hugh Henshall, Jesse Shirley's Bone & Flint Mill, Thomas Mawson's 1890s Hanley Park, and Arthur Wood's 1960s/1974 oral-history recordings."
+        "Reports a 2½-mile Etruria Canals Festival guided walk (Saturday 1 June, no year printed; likely 2024) rather than a primary canal history: mentions James Brindley (1772 survey) and Hugh Henshall without citing a primary document, alongside Jesse Shirley’s Bone & Flint Mill and Thomas Mawson’s 1890s Hanley Park.",
+        "Links two live external Potteries Heritage Society Revealing Voices oral-history MP3 recordings (recorded by Arthur Wood): Billy Weston’s 1960s reminiscences of building Hanley Park in the 1890s (https://www.potteries.org.uk/sites/default/files/Billy%20Weston%20Hanley%20Park.mp3) and Arthur Wood’s recording of the 1974 Caldon Canal reopening ceremony at Cheddleton (https://www.potteries.org.uk/sites/default/files/awc-127-B-extract-CaldonOpens.mp3)."
       ],
       "dates": [
         "1772",
@@ -2025,12 +2026,14 @@
         "Hugh Henshall",
         "Jesse Shirley",
         "Thomas Mawson",
-        "Arthur Wood"
+        "Arthur Wood",
+        "Billy Weston"
       ],
       "placeNames": [
         "Caldon Canal",
         "Etruria",
-        "Hanley Park"
+        "Hanley Park",
+        "Cheddleton"
       ],
       "localityTags": [
         "Caldon Canal",
@@ -2038,11 +2041,12 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Potteries Heritage Society",
-          "reference": "1st June Etruria Canals Festival walk & Arthur Wood 1960s/1974 oral-history recordings"
+          "repository": "Potteries Heritage Society (Revealing Voices — external-link-only)",
+          "reference": "2½-mile Etruria Canals Festival guided-walk report (Saturday 1 June, likely 2024) & Arthur Wood Revealing Voices MP3s (Billy Weston 1960s Hanley Park; 1974 Cheddleton Caldon Canal reopening)",
+          "notes": "External MP3 URLs: https://www.potteries.org.uk/sites/default/files/Billy%20Weston%20Hanley%20Park.mp3 and https://www.potteries.org.uk/sites/default/files/awc-127-B-extract-CaldonOpens.mp3 — strictly under © 2026 Potteries Heritage Society with no reuse licence; external-link-only, NEVER download or republish in this repository."
         }
       ],
-      "notes": "Quarantined society heritage article: removed absent 1777 and 1779 dates; records 1st June Etruria Canals Festival walk, Brindley 1772, Henshall, Shirley's Bone & Flint Mill, Mawson 1890s Hanley Park, and Arthur Wood 1960s/1974 recordings."
+      "notes": "Quarantined society guided-walk report (2½-mile Etruria Canals Festival walk, Saturday 1 June, no year printed; likely 2024) — not a primary canal history (Hugh Henshall / 1772 mention cites no primary document). Records two live external Revealing Voices oral-history MP3 links (recorded by Arthur Wood): https://www.potteries.org.uk/sites/default/files/Billy%20Weston%20Hanley%20Park.mp3 (Billy Weston’s 1960s reminiscences of building Hanley Park in the 1890s) and https://www.potteries.org.uk/sites/default/files/awc-127-B-extract-CaldonOpens.mp3 (Arthur Wood’s recording of the 1974 Caldon Canal reopening ceremony at Cheddleton). Copyright guardrail: both files are under © 2026 Potteries Heritage Society with no reuse licence — external-link-only, NEVER download or republish in the repository."
     },
     {
       "id": "lead_phs_heritage_at_risk_2026",
@@ -3761,8 +3765,9 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "The parish of 'Nortone' is listed in the Domesday Book, and the first written evidence of a church at Norton dates from 1180 when it was dedicated to St Nicholas.",
-        "Around 1609 the dedication was changed to St Bartholomew; the medieval building was demolished in 1737, when the western end of the present church was built, and the eastern half was completed in 1915.",
+        "The parish of 'Nortone' is listed in the Domesday Book, and the first written evidence of a church at Norton dates from 1180 when it was dedicated to St Nicholas (St Barts Guide 2024.pdf).",
+        "Around 1609 the dedication was changed to St Bartholomew; the medieval building was demolished in 1737 (refuted: 1738 by Richard Trubshaw), the eastern half completed in 1915 (refuted: 1914/1916 by J. H. Beckett), and the 1807 Rectory Act brought an immediate stipend jump (refuted: £457 was the 1831 tithe return).",
+        "Recounts unverified local traditions from St Barts Guide 2024.pdf: 1538 Hulton Abbey bell origin, 1553 \"three belles\" survey quote, 1752/1826 bell history, 1920 Norton Colliery oak-headstock Great War lychgate, 1935 Sidney Turner eagle lectern, 1643/1882 seven-sided font, 1949 coal-hole Royal Arms, 1853 W. Adams of Bagnall box-pew plaque, and 1859 lime trees; also cites 625 kg / 12 cwt tenor and \"1949 steel frame\" (both corrected by CCCBR Dove’s Guide Tower 11221 to 12–2–2 cwt / 1,402 lb / 636 kg in F♯ and a 1948 cast-iron frame by John Taylor & Co).",
         "The church on Norton Lane was awarded Grade II listed building status on 2 October 1951 (Historic England List Entry 1195835)."
       ],
       "dates": [
@@ -3801,7 +3806,7 @@
           "notes": "Corroborated in w63_norton_st_bartholomew_primary: rebuild was 1738 by Richard Trubshaw (not 1737), chancel/south chapel 1914 and north chapel 1916 by J. H. Beckett (not 1915), and £457 was the 1831 tithe return under Rev. G. B. Wildig rather than an immediate 1807 stipend jump; 1180 and 1609 remain unverified."
         }
       ],
-      "notes": "NHLE 1195835 and Ward (1843, pp. 533–534) are verified in archivalRecords.json (w63_norton_st_bartholomew_primary); lead remains quarantined (verificationStatus: unverified, promotedRecordId: null) because primary sources refute 1737 (1738 by Richard Trubshaw), 1915 (1914 and 1916 by J. H. Beckett), and the 1807 stipend jump (1831 £457 tithe return), while 1180 and 1609 remain unverified."
+      "notes": "Originates in parish visitor booklet St Barts Guide 2024.pdf. NHLE 1195835, Ward (1843, pp. 533–534), and CCCBR Dove’s Guide Tower 11221 (1930/1949 John Taylor & Co 8-bell ring, 1948 cast-iron frame, 636 kg / 12–2–2 cwt tenor in F♯) are verified in archivalRecords.json (w63_norton_st_bartholomew_primary). Lead remains strictly quarantined (verificationStatus: unverified, promotedRecordId: null) because primary sources refute 1737 (1738), 1915 (1914/1916), the 1807 wage jump (1831 £457 tithe return), 625 kg / 12 cwt, and \"1949 steel frame\", while 1180, 1609, and parish-guide local traditions (1538 Hulton Abbey bell origin, 1553 \"three belles\" survey quote, 1752/1826 bell history, 1920 Norton Colliery oak-headstock Great War lychgate, 1935 Sidney Turner eagle lectern, 1643/1882 seven-sided font, 1949 coal-hole Royal Arms, 1853 W. Adams of Bagnall box-pew plaque, and 1859 lime trees) remain unverified."
     },
     {
       "id": "lead_acny_shelton_st_mark",

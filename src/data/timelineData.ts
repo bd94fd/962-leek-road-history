@@ -426,7 +426,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Tudor & Stuart',
     title: 'Abbey Hulton Feoffment, Sneyd Manorial & Colliery Archive & Land Tax',
     detail:
-      'Post-Dissolution landholding across Abbey Hulton and Bucknall is documented in the 11 March 1672/1673 feoffment of Houldin Farm (Staffs RO D4452/4/12/1), Keele Sneyd Family Papers (GB 172 S, catalogue-level leads — originals uninspected, not proving Sneyd ownership of plot 610 or 962 Leek Road) covering 1660 Abbey Mill & crofts / Hulton messuage deeds (Deeds A–K items 42–43), Bucknall & Eaves Shallcrosse deeds (1681–1707, items 177–181), a 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof), a 1758 Samuel Dale farm deed, Estate & Manorial items (NRA List 381: S1838 [?1630s] imperfect Abbey Hulton/Bucknall survey, S1604 [17th cent.] Abbey Hulton/Chatterley/Willaston tenant list, 1680 rental S1859, S1605 [1719–1755] Sneyd estate valuation, S1607 1727 timber survey, S1613 1744/45 Ralph Sneyd Bucknall/Keele/Norton Farm particular & widow Anna’s dower agreement, S2409–S2413 1729–1840 court papers/26 court rolls/estreats incl. Sneyd Green inhabitant lists, S1629 c.1760s canal memo, S1634 1772–1775 farm surveys, S2205 [1794+] book of reference to missing Abbey Hulton & Bucknall maps, S1657–S1658 1795 timber valuations for Sneyd Green Engine & Carmountside coal engines, S2000/S2023 1797–1805 coal tonnage returns, S2211 [1810+] Birches Head fields plan, S2224 1849 Ralph Hales reference book to missing Abbey Hulton map, S2238 [1859+]/1869 map & reference books cross-referenced to S2242/S2249, S2239 1861/1867 Ralph Sneyd Bucknall map, S2122 1869–1873 Abbey Hulton/Bucknall rental, S2251 1873 reference book to missing Abbey Hulton plan, S2259 1877 Bucknall land plan, S1517 Shelton Iron & Steel, and S1526/S1815/S1819 Foxley mines), Legal item S3328 ([1749–]1830 counsel’s opinion on settlements in Bucknall, Chesterton & Abbey Hulton with 1749–1796 deed schedules), and GB 172 Bedson estate maps (SEM 19 1875–1878 XII.14 OS 1:2500 with Keele markings via W E Bedson, Map 2 1848 Abbey Hulton township, Map 3 184[9] companion to S2224, Map 8 1898+ OS 6", Folder 66 1930s Bucknall tithe correspondence; note that no 1795 Bucknall/Abbey Hulton estate map is identified in the online handlist), alongside Quarter Sessions Land Tax rolls (1781–1831, Q/RPL/5/47), the 1853 Gazette notice (Issue 21495), and Grade II Abbey Farmhouse (NHLE 1195823).',
+      'Post-Dissolution landholding across Abbey Hulton and Bucknall is documented in the 11 March 1672/1673 feoffment of Houldin Farm (Staffs RO D4452/4/12/1), Keele Sneyd Family Papers (GB 172 S, catalogue-level leads — originals uninspected, not proving Sneyd ownership of plot 610 or 962 Leek Road) covering 1660 Abbey Mill & crofts / Hulton messuage deeds (Deeds A–K items 42–43), Bucknall & Eaves Shallcrosse deeds (1681–1707, items 177–181), a 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof), a 1758 Samuel Dale farm deed, Estate & Manorial items (NRA List 381: S1838 [?1630s] imperfect Abbey Hulton/Bucknall survey, S1604 [17th cent.] Abbey Hulton/Chatterley/Willaston tenant list, 1680 rental S1859, S1605 [1719–1755] Sneyd estate valuation, S1607 1727 timber survey, S1613 1744/45 Ralph Sneyd Bucknall/Keele/Norton Farm particular & widow Anna’s dower agreement, S2409–S2413 1729–1840 court papers/26 court rolls/estreats incl. Sneyd Green inhabitant lists, S1629 c.1760s canal memo, S1634 1772–1775 farm surveys, S2205 [1794+] book of reference to missing Abbey Hulton & Bucknall maps, S1657–S1658 1795 timber valuations for Sneyd Green Engine & Carmountside coal engines, S2000/S2023 1797–1805 coal tonnage returns, S2211 [1810+] Birches Head fields plan, S2224 1849 Ralph Hales reference book to missing Abbey Hulton map, S2238 [1859+]/1869 map & reference books cross-referenced to S2242/S2249, S2239 1861/1867 Ralph Sneyd Bucknall map, S2122 1869–1873 Abbey Hulton/Bucknall rental, S2251 1873 reference book to missing Abbey Hulton plan, S2259 1877 Bucknall land plan, S1517 Shelton Iron & Steel, and S1526/S1815/S1819 Foxley mines), Legal item S3328 ([1749–]1830 counsel’s opinion on settlements in Bucknall, Chesterton & Abbey Hulton with 1749–1796 deed schedules), and GB 172 Bedson estate maps (SEM 19 1875–1878 XII.14 OS 1:2500 with Keele markings via W E Bedson, Map 2 1848 Abbey Hulton township, Map 3 184[9] companion to S2224, Map 8 1898+ OS 6", Folder 66 1930s Bucknall tithe correspondence; note that no 1795 Bucknall/Abbey Hulton estate map is identified in the online handlist), alongside Quarter Sessions Land Tax rolls (1781–1831, Q/RPL/5/47), the 1853 Gazette notice for the proposed Potteries, Biddulph, and Congleton Railway (Issue 21495, pp. 3134–3135 — distinct from the NSR Biddulph Valley Branch Line — also naming Ivy House Mill in Bucknall parish belonging to Richard Mountford Baddeley and occupied by Messrs. Brock and Dunn), and Grade II Abbey Farmhouse (NHLE 1195823).',
     landmarkId: 'abbey-farmhouse-abbey-hulton',
     sourceIds: [
       'sro_d4452_4_12_1',
@@ -644,16 +644,17 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1802-fenton-vivian-and-etruria-marl-leases',
-    year: '1802–1847',
+    year: '1802–1857',
     era: 'Georgian',
     title: 'Etruria Marl Leases: Fenton Vivian, Shelton & Hanley Brickfields',
     detail:
-      'Napoleonic-era and early Victorian deeds record clay and marl extraction across Little Stockeley in Fenton Vivian (1802), Shelton and Hanley potworks marl banks (1844), and on-site brick-burning along Church Street, Hanley (1847), grounded in the Westphalian Etruria Formation mudstones logged by BGS boreholes at Berry Hill and Fenton Manor.',
+      'Napoleonic-era and early Victorian deeds record clay and marl extraction across Little Stockeley in Fenton Vivian (1802), Shelton and Hanley potworks marl banks (1844), and on-site brick-burning along Church Street, Hanley (1847), grounded in the Westphalian Etruria Formation mudstones logged by BGS boreholes at Berry Hill and Fenton Manor. A Royal licence of 7 January 1857 (London Gazette Issue 21958, p. 147) further recites the will of Philip Barnes Broade, late of the Manor House, Fenton Vivian, confirming a gentleman’s seat of that name by 1857 (distinct from the unverified Berryhill Fields medieval hall excavation).',
     landmarkId: 'berry-hill-colliery',
     sourceIds: [
       'sca_sd4842_1802_fenton_vivian_marl_lease',
       'sro_dw1752_1844_shelton_hanley_marl_bank',
       'sro_d3272_1_17_hanley_church_street_marl_1847',
+      'london_gazette_1857_fenton_vivian_manor_21958',
       'bgs_lexicon_etruria_formation_etm',
       'bgs_borehole_sj94nw17_berry_hill',
       'bgs_borehole_sj84se76_fenton_manor',
@@ -665,17 +666,20 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: 'Berry Hill Colliery & Brickworks (Primary Records)',
     detail:
-      'Primary records span 174 years of mining and brickmaking at Berry Hill, Stoke-on-Trent: the 1803 Rowley-to-Sneyd colliery letter (Staffs RO D(W)1733/C/3/96), the 15 April 1913 London Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714), the 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032), TNA NCB nationalisation, pithead baths, closure, and photographic series (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293), the 1952 liquidation (Issue 39592), 1956 honours (Supplement 40787), 1965 NCB Area Surveying Office (Issue 43568), and 1969–1970 Berry Hill Brickworks Land Registry notices (Issues 44961 & 45024).',
+      'Primary records span 174 years of mining and brickmaking at Berry Hill, Stoke-on-Trent: the 1803 Rowley-to-Sneyd colliery letter (Staffs RO D(W)1733/C/3/96), the 15 April 1913 London Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714), the 11 June 1918 WWI debenture-holders receivership claims notice Re Henry Warrington & Son Limited of the Berryhill Collieries and Brickworks (Issue 30741, p. 6961; Receiver C. E. Bullock, Hanley), the 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032), TNA NCB nationalisation, pithead baths, closure, and photographic series (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293), the 1952 liquidation (Issue 39592), 1956 honours (Supplement 40787), 1963 and 1965 NCB Area Surveying Office notices (Issues 42909 & 43568), 1969–1970 Berry Hill Brickworks Land Registry notices (Issues 44961 & 45024), and the 20 February 1976 NCB Western Area notice depositing plans at Staffordshire House, Victoria Road, Berry Hill (Issue 46830, p. 2710).',
     landmarkId: 'berry-hill-colliery',
     sourceIds: [
       'sro_dw1733_c_3_96_berry_hill',
       'london_gazette_1913_all_saints',
+      'london_gazette_1918_berry_hill_warrington_30741',
       'hansard_1946_berry_hill_new_haden',
       'london_gazette_1952_berry_hill_39592',
       'london_gazette_1956_berry_hill_40787',
+      'london_gazette_1963_berry_hill_ncb_42909',
       'london_gazette_1965_berry_hill_43568',
       'london_gazette_1969_berry_hill_44961',
       'london_gazette_1970_berry_hill_45024',
+      'london_gazette_1976_berry_hill_ncb_46830',
       'tna_coal34_74_berry_hill',
       'tna_coal34_1049_berry_hill',
       'tna_coal35_85_berry_hill',
@@ -714,7 +718,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: 'Ivy House Paper Mill (Fourdrinier & Brittains Ltd) & Hallfield Marl Strata',
     detail:
-      'Primary industrial records trace Ivy House Paper Mill beside the Caldon Canal from the 1807 Fourdrinier patent notice (LG 16015), 1807 Ivy House Court deed (SD1256/EMT7/807B), 1810 bankruptcy files (TNA B 3/1669–1670), and 1837–39 Hansard patent debates, through the 1852–53 Smith/Fourdrinier leases and machinery schedule (D3272/1/17/4/36–37), 1865 Hallfield marl lease (D3272/1/17/4/39), and Brittains Ltd pottery-tissue trade notices and D3447/D6325 plant registers.',
+      'Primary industrial records trace Ivy House Paper Mill beside the Caldon Canal from the 1807 Fourdrinier patent notice (LG 16015), 1807 Ivy House Court deed (SD1256/EMT7/807B), 1810 bankruptcy files (TNA B 3/1669–1670), and 1837–39 Hansard patent debates, through the 1852–53 Smith/Fourdrinier leases and machinery schedule (D3272/1/17/4/36–37), the 18 November 1853 proposed Potteries, Biddulph, and Congleton Railway notice (LG 21495, pp. 3134–3135 — distinct from the NSR Biddulph Valley Branch Line — naming Ivy House Mill in Bucknall parish belonging to Richard Mountford Baddeley and occupied by Messrs. Brock and Dunn), 1865 Hallfield marl lease (D3272/1/17/4/39), and Brittains Ltd pottery-tissue trade notices and D3447/D6325 plant registers.',
     landmarkId: 'ivy-house-lift-bridge',
     sourceIds: [
       'london_gazette_16015_fourdrinier_1807',
@@ -727,6 +731,7 @@ export const TIMELINE: TimelineEvent[] = [
       'hansard_1839_04_25_fourdriniers_claim',
       'sheffield_wwm_misc_203_fourdrinier',
       'sro_d3272_1_17_4_36_37_ivy_house_mill_leases',
+      'london_gazette_1853_abbey_hulton_21495',
       'sro_d3272_1_17_4_39_hallfield_marl_lease_1865',
       'london_gazette_23292_ivy_house_mill_1867',
       'sro_d6325_brittains_ivy_house',
@@ -2965,6 +2970,19 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_d5102_69_sun_street_hanley_marl_workings',
       'tna_coal36_96_sneyd_collieries_brickworks',
       'sro_d5374_4_22_23_oldfield_brickworks_fenton_1955',
+    ],
+  },
+  {
+    id: '1930-st-bartholomew-norton-taylor-bells',
+    year: '1930–1949',
+    era: 'Interwar & WWII',
+    title: 'St Bartholomew’s Church, Norton-in-the-Moors — John Taylor & Co Eight-Bell Ring',
+    detail:
+      'CCCBR Dove’s Guide for Church Bell Ringers (Tower 11221; Church Heritage Record 7035; NHLE 1195835 Grade II; SJ893514, ST6 8BY) confirms a full-circle ring of 8 bells at St Bartholomew’s Church, Norton-in-the-Moors cast by John Taylor & Co of Loughborough: bells 3–8 dated 1930 (initial ring of 6) and trebles 1–2 dated 1949 (augmenting to 8), with a 12–2–2 cwt (1,402 lb / 636 kg) tenor in F♯ (753.0 Hz, 40.50 in diameter) hung in a 1948 cast-iron frame by John Taylor & Co—correcting the parish visitor guide’s 625 kg / 12 cwt and "1949 steel frame" inaccuracies.',
+    landmarkId: 'st-bartholomew-norton-in-the-moors',
+    sourceIds: [
+      'cccbr_dove_11221_norton_st_bartholomew_bells',
+      'nhle_1195835_st_bartholomew_norton',
     ],
   },
   {

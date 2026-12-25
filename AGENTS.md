@@ -51,7 +51,7 @@ npm run verify
   - **3316 verified images** and **15018 optimized WebP and AVIF derivatives** (7517 WebP + 7501 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
   - **64 verified local stories**, **137 map landmarks** (6 core + 131 geo-tagged), **69 BGS onshore boreholes**, and **83 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 8 Grade II* Listed Buildings + 66 Grade II Listed Buildings + 5 Scheduled Monuments)
-  - **213 timeline entries** (`Deep Time–2026`)
+  - **214 timeline entries** (`Deep Time–2026`)
   - **2-tab Stories-first public UI + unlisted `#private/962` dossier:** Public visitors see only **Stories** (audio-first story cards with Chatterbox-Turbo v5 Midlands read-aloud, local theme filters, and story-year map jumps) and **Map** (Story-Year Historic Map with Era Map / Today toggle, Touch Spyglass lens, Era & Fade slider, and local theme filters). The personal **962 & Archive** house dossier remains unlisted from public navigation (`#private/962`, `#private/962/<subtab>`, or `?view=private-962`), housing Overview, Terrace, Residents, Pictures Gallery, Timeline, Sold Prices, Checklist & Sources (all legacy `#tab=` deep-links preserved).
   - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md`, `README.md`, and `AGENTS.md` must match the 2-tab public navigation (`Stories`, `Map`), unlisted `#private/962` dossier, and `GalleryCategory` labels in `src/data/types.ts`.
 
