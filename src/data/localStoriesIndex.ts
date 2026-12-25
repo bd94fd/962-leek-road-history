@@ -590,7 +590,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     preferredHistoricLayerId: 'nls-newpopular-1945',
     focalMapYear: 1945,
     galleryQuery: 'Ash Hall',
-    plateCount: 6,
+    plateCount: 7,
     lat: 53.02344,
     lon: -2.1087,
   },

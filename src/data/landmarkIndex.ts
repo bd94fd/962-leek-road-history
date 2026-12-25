@@ -1558,6 +1558,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_walks_ash_hall_metal_farm.jpg',
       'potteries_walks_ash_hall_metal_farm_date.jpg',
       'pasttrack_1960_1970_ash_hall_werrington_13137.jpg',
+      'pasttrack_ash_hall_entrance_porch_13138.jpg',
       'thepotteries_photo_wk_195_p1.jpg',
       'thepotteries_photo_wk_195_p2.jpg',
       'potteries_ash_hall_new_houses.jpg',

@@ -7933,7 +7933,7 @@ export const NATIONAL_SOURCES = {
   gazette_1839_19792_p2316_corridor_railway_notice: {
     id: 'gazette_1839_19792_p2316_corridor_railway_notice',
     label:
-      'London Gazette Issue 19792, p. 2316 (20 Nov 1839 — Parliamentary notice for proposed railway/transport corridor via Hanley, Bucknall, Abbey Hulton, Bagnall)',
+      'London Gazette Issue 19792, p. 2316 (20 Nov 1839 — Parliamentary Bill notice for the 1840 Blyth Marsh Turnpike Trust Act, 3 & 4 Vict. c. 116, proposing a new branch turnpike road from Stoke-upon-Trent churchyard to Endon toll gate via Hanley, Bucknall, Abbey Hulton, Bagnall, and Norton)',
     repository: 'The London Gazette',
     sourceTier: 'official',
     archiveRef: 'London Gazette Issue 19792, p. 2316',
@@ -18000,5 +18000,192 @@ export const NATIONAL_SOURCES = {
     sourceTier: 'official',
     archiveRef: '15 & 16 Geo. 6 & 1 Eliz. 2 c. 68',
     url: 'https://www.legislation.gov.uk/ukpga/Geo6and1Eliz2/15-16/68/contents',
+  },
+  gazette_1840_19864_p1393_blyth_marsh_turnpike: {
+    id: 'gazette_1840_19864_p1393_blyth_marsh_turnpike',
+    label:
+      'London Gazette Issue 19864, p. 1393 (12 Jun 1840 — House of Lords Standing Orders notice amending the Blyth Marsh Turnpike Trust branch from Stoke-upon-Trent churchyard to Endon-Tollgate; plans deposited Nov/Dec 1839)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19864, p. 1393',
+    url: 'https://www.thegazette.co.uk/London/issue/19864/page/1393',
+  },
+  gazette_1874_24122_p4020_blyth_marsh_continuance: {
+    id: 'gazette_1874_24122_p4020_blyth_marsh_continuance',
+    label:
+      'London Gazette Issue 24122, p. 4020 (14 Aug 1874 — Local Government Board notice under Annual Turnpike Acts Continuance Act 1874, 37 & 38 Vict. c. 95, referring the Blyth Marsh Turnpike Trust to a House of Commons Select Committee)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24122, p. 4020',
+    url: 'https://www.thegazette.co.uk/London/issue/24122/page/4020',
+  },
+  nhle_caldon_1195818: {
+    id: 'nhle_caldon_1195818',
+    label:
+      "Historic England NHLE 1195818 — ETRUSCAN BONE MILL (Jesse Shirley's Bone & Flint Mill, Etruria Junction, Grade II* Listed Building)",
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1195818 (Grade II* Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195818',
+  },
+  nhle_caldon_1003720: {
+    id: 'nhle_caldon_1003720',
+    label: 'Historic England SM 1003720 — Etruscan Bone Mill, Etruria (Scheduled Monument)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'SM 1003720 (Scheduled Monument)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1003720',
+  },
+  nhle_caldon_1242003: {
+    id: 'nhle_caldon_1242003',
+    label:
+      'Historic England NHLE 1242003 — TRENT AND MERSEY CANAL MILEPOST AT LOCK NUMBER 37 (SJ 8743 4610, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1242003 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1242003',
+  },
+  nhle_caldon_1268635: {
+    id: 'nhle_caldon_1268635',
+    label:
+      'Historic England NHLE 1268635 — EAST TUNNEL ENTRANCE ON LEEK ARM OF CALDON CANAL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1268635 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1268635',
+  },
+  nhle_caldon_1268636: {
+    id: 'nhle_caldon_1268636',
+    label:
+      'Historic England NHLE 1268636 — WEST TUNNEL ENTRANCE ON LEEK ARM OF CALDON CANAL (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1268636 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1268636',
+  },
+  nhle_caldon_1268637: {
+    id: 'nhle_caldon_1268637',
+    label:
+      'Historic England NHLE 1268637 — BARNFIELDS CANAL AQUEDUCT (NGR SJ 979 551, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1268637 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1268637',
+  },
+  nhle_caldon_1268638: {
+    id: 'nhle_caldon_1268638',
+    label:
+      'Historic England NHLE 1268638 — BRIDGE OVER CANAL (Wall Grange Farm, NGR SJ 980 549, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1268638 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1268638',
+  },
+  nhle_caldon_1037807: {
+    id: 'nhle_caldon_1037807',
+    label:
+      'Historic England NHLE 1037807 — CALDON CANAL (LEEK BRANCH) CANAL BRIDGE (SJ 962 537, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1037807 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1037807',
+  },
+  nhle_caldon_1037809: {
+    id: 'nhle_caldon_1037809',
+    label:
+      'Historic England NHLE 1037809 — CALDON CANAL (LEEK BRANCH) CANAL BRIDGE (SJ 956 536, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1037809 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1037809',
+  },
+  nhle_caldon_1191276: {
+    id: 'nhle_caldon_1191276',
+    label:
+      'Historic England NHLE 1191276 — CALDON CANAL (LEEK BRANCH) BRIDGE (SJ 959 536, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1191276 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1191276',
+  },
+  nhle_caldon_1038043: {
+    id: 'nhle_caldon_1038043',
+    label:
+      'Historic England NHLE 1038043 — BRIDGE AT CONSALL FORGE (SJ 999 491, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038043 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038043',
+  },
+  nhle_caldon_1038082: {
+    id: 'nhle_caldon_1038082',
+    label: 'Historic England NHLE 1038082 — CONSALL FORGE (SJ 998 492, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038082 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038082',
+  },
+  nhle_caldon_1260518: {
+    id: 'nhle_caldon_1260518',
+    label:
+      'Historic England NHLE 1260518 — MILESTONE SE OF BRIDGE NO 53 CALDON CANAL (SK 0155 4802, Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1260518 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1260518',
+  },
+  nhle_caldon_1189143: {
+    id: 'nhle_caldon_1189143',
+    label:
+      'Historic England NHLE 1189143 — MILEPOST AGAINST SOUTH WEST PIER OF FROGHALL BRIDGE (Grade II Listed Building)',
+    repository: 'Historic England (National Heritage List for England)',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1189143 (Grade II Listed Building)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1189143',
+  },
+  hansard_1962_04_03_vol657_burslem_arm_closure: {
+    id: 'hansard_1962_04_03_vol657_burslem_arm_closure',
+    label:
+      'House of Commons Hansard (3 Apr 1962, Vol. 657 — British Transport Commission Bill: 660-yard Burslem Arm closure)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 3 April 1962, Vol. 657 (British Transport Commission Bill)',
+    url: 'https://hansard.parliament.uk/commons/1962-04-03/debates/422235dd-5099-4a39-abf3-77e5b94ad484/',
+  },
+  hansard_1966_11_18_vol736_caldon_canal_waterways: {
+    id: 'hansard_1966_11_18_vol736_caldon_canal_waterways',
+    label:
+      'House of Commons Hansard (18 Nov 1966, Vol. 736 — British Waterways: John Smith MP on Caldon Canal preservation)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 18 November 1966, Vol. 736 (British Waterways)',
+    url: 'https://hansard.parliament.uk/commons/1966-11-18/debates/28dbcf4e-0ba4-4f82-b719-1e8602736755/',
+  },
+  hansard_2006_12_06_vol454_caldon_canal_waterways: {
+    id: 'hansard_2006_12_06_vol454_caldon_canal_waterways',
+    label:
+      'House of Commons Hansard (6 Dec 2006, Vol. 454 — British Waterways: Charlotte Atkins MP on Caldon Canal)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 6 December 2006, Vol. 454 (British Waterways)',
+    url: 'https://hansard.parliament.uk/commons/2006-12-06/debates/06120650000003/',
+  },
+  hansard_2010_06_24_vol512_caldon_canal_waterways: {
+    id: 'hansard_2010_06_24_vol512_caldon_canal_waterways',
+    label:
+      'House of Commons Hansard (24 Jun 2010, Vol. 512 — British Waterways: Tristram Hunt MP on Caldon Canal and Hanley regatta)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 24 June 2010, Vol. 512 (British Waterways)',
+    url: 'https://hansard.parliament.uk/commons/2010-06-24/debates/10062478000034/',
+  },
+  ukpga_1968_73_schedule_12_part_2_waterways: {
+    id: 'ukpga_1968_73_schedule_12_part_2_waterways',
+    label:
+      'UK Legislation — Transport Act 1968 (c. 73), Schedule 12, Part II: Lists Trent & Mersey Canal as cruising waterway while omitting Caldon Canal (remainder waterway under s. 104(1)(c))',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '1968 c. 73, Schedule 12, Part II',
+    url: 'https://www.legislation.gov.uk/ukpga/1968/73/schedule/12/enacted',
   },
 } as const satisfies Record<string, SourceRecord>;
