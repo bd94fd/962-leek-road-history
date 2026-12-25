@@ -329,11 +329,18 @@ def check_audio_alignment(story: dict[str, Any], audio_tracks: dict[str, Any]) -
         extract_audio_content_words(story["title"]),
         extract_audio_content_words(segments[0]) if segments else set(),
     )
+    story_prose_text = " ".join([story["title"], *paragraphs])
+    story_prose_words = extract_audio_content_words(story_prose_text)
     full_story_words = extract_audio_content_words(
         " ".join([story["title"], *paragraphs, story["spotToday"], story["didYouKnow"]])
     )
-    full_script_words = extract_audio_content_words(" ".join(segments))
+    full_script_text = " ".join(segments)
+    full_script_words = extract_audio_content_words(full_script_text)
     full_overlap = overlap_ratio(full_script_words, full_story_words)
+    reverse_recall = overlap_ratio(story_prose_words, full_script_words)
+    prose_years = set(re.findall(r"\b(?:1\d{3}|20\d{2})\b", story_prose_text))
+    spoken_years = set(re.findall(r"\b(?:1\d{3}|20\d{2})\b", full_script_text))
+    phantom_years = sorted(spoken_years - prose_years)
     para_overlaps = []
     for idx, para in enumerate(paragraphs):
         seg = segments[idx + 1] if idx + 1 < len(segments) else ""
@@ -344,6 +351,8 @@ def check_audio_alignment(story: dict[str, Any], audio_tracks: dict[str, Any]) -
         seg_count_ok
         and title_overlap >= 0.6
         and full_overlap >= 0.7
+        and reverse_recall >= 0.7
+        and len(phantom_years) == 0
         and all(p >= 0.25 for p in para_overlaps)
     )
     return {
@@ -351,6 +360,8 @@ def check_audio_alignment(story: dict[str, Any], audio_tracks: dict[str, Any]) -
         "segmentCountMatch": seg_count_ok,
         "titleOverlap": round(title_overlap, 3),
         "fullOverlap": round(full_overlap, 3),
+        "reverseRecall": round(reverse_recall, 3),
+        "phantomYears": phantom_years,
         "paragraphOverlaps": para_overlaps,
     }
 

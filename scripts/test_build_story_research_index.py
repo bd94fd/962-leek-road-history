@@ -83,6 +83,27 @@ class BuildStoryResearchIndexTests(unittest.TestCase):
         self.assertEqual(report["sourceCoverage"]["unreferencedByStories"], 1)
         self.assertEqual(report["mapCoverage"]["storiedLandmarks"], 1)
 
+    def test_extract_populates_source_borehole_heritage_and_archival_record_docs(self) -> None:
+        data = idx.load_archive_corpora()
+        self.assertTrue(any(s.get("repository") for s in data["sources"]))
+        self.assertTrue(any(s.get("sourceTier") for s in data["sources"]))
+        self.assertTrue(any(b.get("location") and b.get("depthLabel") for b in data["boreholes"]))
+        self.assertTrue(
+            any(h.get("reference") and h.get("authority") for h in data["statutoryHeritage"])
+        )
+        self.assertEqual(len(data["archivalRecords"]), data["archivalRecordsCount"])
+
+        docs = idx.build_documents(data, [])
+        archival_docs = [d for d in docs if d["corpus"] == "archival_record"]
+        self.assertEqual(len(archival_docs), data["archivalRecordsCount"])
+        borehole_docs = [d for d in docs if d["doc_id"].startswith("borehole:")]
+        self.assertTrue(any("SJ84NE" in d["text"] and d["text"].strip() for d in borehole_docs))
+
+    def test_query_index_uses_single_where_clause_for_corpus_fts(self) -> None:
+        src = SCRIPT_PATH.read_text(encoding="utf-8")
+        self.assertIn("WHERE corpus = ? AND score IS NOT NULL", src)
+        self.assertNotIn("{where}\n                    WHERE score IS NOT NULL", src)
+
 
 if __name__ == "__main__":
     unittest.main()

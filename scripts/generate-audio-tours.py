@@ -728,10 +728,10 @@ def _verify_chunk_with_whisper(
     if actual_stutters:
         return False, f"stutter detected ({actual_stutters[0]!r}) in: {transcript}"
 
-    # 2. Check all 4-digit years match in exact count and order
+    # 2. Check all 4-digit years match in exact count and order (including rejecting hallucinated years on yearless chunks)
     expected_years = _extract_four_digit_years(expected_text)
     actual_years = _extract_four_digit_years(transcript)
-    if expected_years and actual_years != expected_years:
+    if actual_years != expected_years:
         return (
             False,
             f"year mismatch (expected={expected_years}, got={actual_years}) in: {transcript}",

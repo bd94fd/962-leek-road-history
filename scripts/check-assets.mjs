@@ -246,8 +246,7 @@ export function validateGalleryMetadataHygiene(entry, addError) {
     );
   }
 
-  const VERIFIED_JAN_1_FILES = new Set();
-  if (/^1 January \d{4}$/i.test(date.trim()) && !VERIFIED_JAN_1_FILES.has(file)) {
+  if (/^1 January \d{4}$/i.test(date.trim())) {
     addError(
       `src/data/imageManifest.json (${file}): synthetic "1 January YYYY" placeholder date "${date}"`
     );
@@ -278,7 +277,7 @@ export const CHATTERBOX_PROVENANCE_TAGS = {
 };
 
 // Fixed baseline of the 12 remaining legacy guided:* pre-provenance MP3 tracks pinned to their
-// exact current revision in src/data/audioManifest.json. All 45 story:* tracks and any re-voiced
+// exact current revision in src/data/audioManifest.json. All story:* tracks and any re-voiced
 // track with a bumped or missing revision must carry a verified CHATTERBOX_PROVENANCE_TAGS ID3v2 tag.
 export const GRANDFATHERED_PROVENANCE_TRACKS = new Map([
   ['guided:chronological-era:tour-1840-turnpike-tithe', { maxRevision: 2 }],
@@ -295,7 +294,7 @@ export const GRANDFATHERED_PROVENANCE_TRACKS = new Map([
   ['guided:industrial-mining-railway:ind-trent-terrace-miners-railmen', { maxRevision: 2 }],
 ]);
 
-// Zero-allowlist speech-hygiene enforcement across all 45 story:* tracks.
+// Zero-allowlist speech-hygiene enforcement across all story:* tracks.
 // Retained as an empty exported Set so existing callers/tests importing this symbol remain valid.
 export const GRANDFATHERED_SPEECH_HYGIENE_TRACKS = new Set();
 
@@ -1686,8 +1685,9 @@ async function runCheckAssets() {
       }
       if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LANDING_HERO_MEDIA_PATH)) {
         const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-        const landingHeroFile = 'commons_2011_goodwin_filling_the_ladle.jpg';
-        const landingVariant = variantsMap[landingHeroFile];
+        const landingHeroMedia = JSON.parse(fs.readFileSync(LANDING_HERO_MEDIA_PATH, 'utf8'));
+        const landingHeroFile = String(landingHeroMedia?.file ?? '').trim();
+        const landingVariant = landingHeroFile ? variantsMap[landingHeroFile] : undefined;
         const landingAvif = landingVariant?.avif;
         if (!landingVariant || !landingAvif) {
           addError(
@@ -1731,11 +1731,9 @@ async function runCheckAssets() {
             }
             const expectedAvifPaths = [
               landingAvif.w480,
-              landingAvif.w640,
               landingAvif.w800,
               landingAvif.w1200,
-              landingAvif.w1600,
-              ...(landingAvif.w1600 ? [] : [landingAvif.thumbNative ?? landingAvif.full]),
+              landingAvif.thumbNative ?? landingAvif.full,
             ].filter(Boolean);
             for (const expectedPath of expectedAvifPaths) {
               if (!preloadTag.includes(expectedPath)) {

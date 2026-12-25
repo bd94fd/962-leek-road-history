@@ -8,6 +8,69 @@ if (typeof document !== 'undefined') {
   afterEach(() => {
     cleanup();
   });
+
+  // happy-dom v21 disables external iframe page loading by default and logs a
+  // DOMException [NotSupportedError] via browserFrame.page.console.error whenever
+  // an iframe with an external src (e.g. YouTube embed) mounts. Silence only that
+  // noise so iframe.src assertions remain intact and real errors still surface.
+  const isDisabledIframeLoadMessage = (text: string): boolean =>
+    text.includes('NotSupportedError') && text.includes('Iframe page loading is disabled.');
+
+  const isDisabledIframeLoadError = (arg: unknown): boolean => {
+    if (arg && typeof arg === 'object') {
+      const err = arg as { name?: unknown; message?: unknown };
+      if (
+        err.name === 'NotSupportedError' &&
+        typeof err.message === 'string' &&
+        err.message.includes('Iframe page loading is disabled.')
+      ) {
+        return true;
+      }
+    }
+    return typeof arg === 'string' && isDisabledIframeLoadMessage(arg);
+  };
+
+  const patchConsoleError = (targetConsole: Console | undefined) => {
+    if (!targetConsole || typeof targetConsole.error !== 'function') return;
+    const originalError = targetConsole.error.bind(targetConsole);
+    targetConsole.error = (...args: unknown[]) => {
+      if (args.length > 0 && args.some(isDisabledIframeLoadError)) {
+        return;
+      }
+      originalError(...args);
+    };
+  };
+
+  patchConsoleError(globalThis.console);
+  if (typeof window !== 'undefined' && window.console && window.console !== globalThis.console) {
+    patchConsoleError(window.console);
+  }
+
+  // Vitest constructs happy-dom's GlobalWindow with Node's original console before
+  // setupFiles run, so browserFrame.page.console.error writes directly to stderr.
+  const originalStderrWrite = process.stderr.write.bind(process.stderr);
+  process.stderr.write = ((
+    chunk: string | Uint8Array,
+    encodingOrCallback?: BufferEncoding | ((err?: Error | null) => void),
+    callback?: (err?: Error | null) => void
+  ): boolean => {
+    const text = typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('utf8');
+    if (isDisabledIframeLoadMessage(text)) {
+      if (typeof encodingOrCallback === 'function') {
+        encodingOrCallback(null);
+      } else if (typeof callback === 'function') {
+        callback(null);
+      }
+      return true;
+    }
+    if (typeof encodingOrCallback === 'function') {
+      return originalStderrWrite(chunk, encodingOrCallback);
+    }
+    if (encodingOrCallback !== undefined) {
+      return originalStderrWrite(chunk, encodingOrCallback, callback);
+    }
+    return originalStderrWrite(chunk);
+  }) as typeof process.stderr.write;
 }
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);

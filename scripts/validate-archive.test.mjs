@@ -8,6 +8,7 @@ import {
   validateDossierSection9Parity,
   validateLandingCounts,
   validatePr176StoriesUiRegressions,
+  validatePublicArtifactIsolation,
   validatePublicIsolationAndWalkCopy,
   validateStatutoryHeritageStoryParity,
   validateStoryCoverPhotographicMedium,
@@ -568,5 +569,100 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     });
     expect(errs.some((e) => e.includes('paragraphIndex 0 has 4 inline photo cues'))).toBe(true);
     expect(errs.some((e) => e.includes('duplicate whyItMatters on "p2.jpg"'))).toBe(true);
+  });
+
+  it('rejects #private/962, #/private/962, and view=private-962 leaks in validatePublicArtifactIsolation', () => {
+    for (const sample of [
+      'Explore #private/962 for details',
+      'Visit #/private/962/gallery',
+      'Open /?tab=map&view=private-962 now',
+      'Built at 962 Leek Road in 1900',
+    ]) {
+      const errs = validatePublicArtifactIsolation({ label: 'test-artifact', content: sample });
+      expect(errs.length, `expected leak error for: ${sample}`).toBeGreaterThan(0);
+    }
+    expect(
+      validatePublicArtifactIsolation({
+        label: 'test-artifact',
+        content: 'Bucknall and the Caldon Canal corridor in Staffordshire.',
+      })
+    ).toEqual([]);
+  });
+
+  it('screens all 6 additional data modules in validateArchiveHomonymScreening while honoring caveats and corridorExceptions', () => {
+    const homonymPolicy = {
+      homonymPatterns: [
+        '\\bBucknall(?:,\\s*|\\s+(?:in\\s+)?)Shropshire\\b',
+        '\\bStockton\\s+Brook\\b',
+      ],
+      corridorExceptions: [
+        {
+          id: 'caldon-canal-stockton-brook-flight',
+          pattern: '\\bStockton\\s+Brook\\b',
+          requiredContext: '\\bCaldon\\s+Canal\\b',
+        },
+      ],
+    };
+
+    const errs = validateArchiveHomonymScreening({
+      homonymPolicy,
+      storyNarrativePolish: {
+        STORY_INLINE_PHOTOS: {
+          'demo-story': [
+            {
+              file: 'bad_inline.jpg',
+              whatItShows: 'Church in Bucknall, Shropshire',
+              whyItMatters: 'Leaked homonym.',
+            },
+          ],
+        },
+      },
+      timeline: [{ id: 'tl-bad', title: 'Bucknall, Shropshire event', detail: 'Details' }],
+      mapData: {
+        MAP_LANDMARKS: [{ id: 'lm-bad', title: 'Bucknall, Shropshire', summary: 'Bad pin' }],
+      },
+      comparisonPairs: [{ id: 'cp-bad', title: 'Bucknall, Shropshire', notes: 'Bad pair' }],
+      overviewData: {
+        KEY_FACTS: [{ label: 'Bad', value: 'Bucknall, Shropshire', detail: '' }],
+      },
+      audioNarrationScripts: {
+        tracks: {
+          'story:bad': { segments: ['Welcome to Bucknall, Shropshire today.'] },
+        },
+      },
+    });
+
+    expect(errs.some((e) => e.includes('src/data/storyNarrativePolish.ts'))).toBe(true);
+    expect(errs.some((e) => e.includes('src/data/timelineData.ts'))).toBe(true);
+    expect(errs.some((e) => e.includes('src/data/mapData.ts'))).toBe(true);
+    expect(errs.some((e) => e.includes('src/data/comparisonPairs.ts'))).toBe(true);
+    expect(errs.some((e) => e.includes('src/data/overviewData.ts'))).toBe(true);
+    expect(errs.some((e) => e.includes('src/data/audioNarrationScripts.json'))).toBe(true);
+
+    // Corridor exception and disambiguation caveat should pass cleanly
+    const okErrs = validateArchiveHomonymScreening({
+      homonymPolicy,
+      timeline: [
+        {
+          id: 'tl-ok',
+          title: 'Bucknall (not Shropshire) and Caldon Canal at Stockton Brook',
+          detail: 'Verified corridor entry.',
+        },
+      ],
+    });
+    expect(okErrs).toEqual([]);
+  });
+
+  it('catches unqualified stale story counts (e.g. "45 stories") via anyStoryCountRe in validate-archive.mjs', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const src = fs.readFileSync(path.resolve(import.meta.dirname, 'validate-archive.mjs'), 'utf8');
+    const reLine = src.match(/const anyStoryCountRe\s*=\s*\/([^/]+)\/([a-z]*);/);
+    expect(reLine).toBeTruthy();
+    const re = new RegExp(reLine[1], reLine[2]);
+    const matches = [...'Archive includes 45 stories and 3 stories'.matchAll(re)].map((m) =>
+      Number(m[1])
+    );
+    expect(matches).toContain(45);
   });
 });

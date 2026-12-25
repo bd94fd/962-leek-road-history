@@ -125,7 +125,9 @@ describe('Wave 68 — Archive Discoverability & Notion Sync #21', () => {
     for (const landmark of LANDMARK_INDEX) {
       const q = landmark.shortTitle;
       const searchHits =
-        searchArchive(q).find((group) => group.providerId === 'gallery')?.hits.length ?? 0;
+        searchArchive(q, { providerIds: ['gallery'] }).find(
+          (group) => group.providerId === 'gallery'
+        )?.hits.length ?? 0;
       const predicateHits = items.filter((item) =>
         matchesGalleryQuery(item, q, LANDMARK_TITLES_BY_GALLERY_FILE.get(item.file))
       ).length;

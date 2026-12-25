@@ -975,4 +975,23 @@ describe('vite.config.ts filtered public copy', () => {
       expect(result.errors.some((e) => e.includes('leaked unlisted private route'))).toBe(true);
     }
   });
+
+  it('rejects Trent Terrace and 962 Leek Road house prose leaks in dist/index.html via validatePublicArtifactIsolation', () => {
+    for (const leakedCopy of ['Historic Trent Terrace facade', 'Welcome to 962 Leek Road']) {
+      const { distDir, variantsPath } = createFixtureDist();
+      fs.writeFileSync(
+        path.join(distDir, 'index.html'),
+        `<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"></head><body><div id="root"><picture><img src="/images/optimized/sample-full.webp"></picture><p>${leakedCopy}</p></div><script type="module" src="/assets/index.js"></script></body></html>`
+      );
+      const result = verifyDistDirectory({
+        distDir,
+        publicHeadersPath: null,
+        imageVariantsPath: variantsPath,
+        requirePrerender: true,
+      });
+      expect(
+        result.errors.some((e) => e.includes('Public isolation guard (dist/index.html)'))
+      ).toBe(true);
+    }
+  });
 });

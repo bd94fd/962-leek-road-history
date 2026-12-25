@@ -164,12 +164,29 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
         const digest = crypto.createHash('sha256').update(content).digest('hex');
         checksumLines.push(`${digest}  ${fileName}`);
       }
-      const readme = '# Dataset Card\n';
+      const yamlConfigs = HF_EXPORT_SPLIT_FILES.map(
+        (fileName) =>
+          `  - config_name: ${fileName.replace(/\.jsonl$/, '')}\n    data_files:\n      - split: train\n        path: ${fileName}`
+      ).join('\n');
+      const tableRows = HF_EXPORT_SPLIT_FILES.map((fileName) =>
+        fileName === 'bgs_boreholes.jsonl'
+          ? `| \`${fileName}\` | 1 | Boreholes (corridor-wide coverage up to 1,107 m from 962 Leek Road, \`ST1 6AT\`). |`
+          : `| \`${fileName}\` | 1 | Synthetic split. |`
+      ).join('\n');
+      const readme = `---\nconfigs:\n${yamlConfigs}\n---\n\n# Dataset Card\n\n| File | Records | Description |\n| --- | ---: | --- |\n${tableRows}\n`;
       fs.writeFileSync(path.join(dir, 'README.md'), readme, 'utf8');
       checksumLines.push(`${crypto.createHash('sha256').update(readme).digest('hex')}  README.md`);
       fs.writeFileSync(path.join(dir, 'SHA256SUMS.txt'), `${checksumLines.join('\n')}\n`, 'utf8');
       return dir;
     };
+
+    // 0. Valid synthetic fixture passes cleanly
+    const validDir = buildValidDir();
+    try {
+      await expect(verifyHfDatasetExport({ dir: validDir })).resolves.toBeDefined();
+    } finally {
+      fs.rmSync(validDir, { recursive: true, force: true });
+    }
 
     // 1. Malformed JSONL
     const badJsonlDir = buildValidDir();
@@ -238,6 +255,92 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
       );
     } finally {
       fs.rmSync(symlinkDir, { recursive: true, force: true });
+    }
+
+    // 6. Rejects #private/962 route string in exported split
+    const privateLeakDir = buildValidDir();
+    try {
+      fs.writeFileSync(
+        path.join(privateLeakDir, HF_EXPORT_SPLIT_FILES[0]),
+        '{"id":"ok","note":"Open #private/962/gallery"}\n',
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: privateLeakDir })).rejects.toThrow(
+        /Unlisted private route string/
+      );
+    } finally {
+      fs.rmSync(privateLeakDir, { recursive: true, force: true });
+    }
+
+    // 7. Rejects inconsistent JSONL schema keysets across rows
+    const badSchemaDir = buildValidDir();
+    try {
+      fs.writeFileSync(
+        path.join(badSchemaDir, HF_EXPORT_SPLIT_FILES[0]),
+        '{"id":"ok"}\n{"id":"ok2","extra":1}\n',
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: badSchemaDir })).rejects.toThrow(
+        /Inconsistent JSONL schema/
+      );
+    } finally {
+      fs.rmSync(badSchemaDir, { recursive: true, force: true });
+    }
+
+    // 8. Rejects mismatched README.md row count
+    const badCountDir = buildValidDir();
+    try {
+      const readmePath = path.join(badCountDir, 'README.md');
+      const origReadme = fs.readFileSync(readmePath, 'utf8');
+      fs.writeFileSync(
+        readmePath,
+        origReadme.replace(
+          `| \`${HF_EXPORT_SPLIT_FILES[0]}\` | 1 |`,
+          `| \`${HF_EXPORT_SPLIT_FILES[0]}\` | 999 |`
+        ),
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: badCountDir })).rejects.toThrow(
+        /README\.md row count mismatch/
+      );
+    } finally {
+      fs.rmSync(badCountDir, { recursive: true, force: true });
+    }
+
+    // 9. Rejects unverified/rejected secondaryLeads.json lead-exclusive URL
+    const fullLeads = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'secondaryLeads.json'), 'utf8')
+    ) as { leads: Array<{ id: string; verificationStatus?: string; sourceUrl?: string }> };
+    const { SOURCES } = await import('../data/sources');
+    const verifiedUrls = new Set(
+      Object.values(SOURCES)
+        .map((s) =>
+          'url' in s && typeof s.url === 'string' ? s.url.replace(/\/+$/, '').toLowerCase() : null
+        )
+        .filter((u): u is string => Boolean(u))
+    );
+    const exclusiveLead = fullLeads.leads.find(
+      (l) =>
+        (l.verificationStatus === 'unverified' || l.verificationStatus === 'rejected') &&
+        typeof l.sourceUrl === 'string' &&
+        /^https?:\/\//i.test(l.sourceUrl) &&
+        !verifiedUrls.has(l.sourceUrl.replace(/\/+$/, '').toLowerCase())
+    );
+    expect(exclusiveLead?.sourceUrl).toBeTruthy();
+    if (exclusiveLead?.sourceUrl) {
+      const badLeadUrlDir = buildValidDir();
+      try {
+        fs.writeFileSync(
+          path.join(badLeadUrlDir, HF_EXPORT_SPLIT_FILES[0]),
+          `${JSON.stringify({ id: 'ok', url: exclusiveLead.sourceUrl })}\n`,
+          'utf8'
+        );
+        await expect(verifyHfDatasetExport({ dir: badLeadUrlDir })).rejects.toThrow(
+          /Quarantined (?:unverified|rejected) secondaryLeads\.json URL/
+        );
+      } finally {
+        fs.rmSync(badLeadUrlDir, { recursive: true, force: true });
+      }
     }
   });
 });

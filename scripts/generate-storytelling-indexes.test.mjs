@@ -8,6 +8,7 @@ import {
   buildStoryResidentsMap,
   buildWalkthroughLandmarkMetaBlock,
   pruneOrphanedFiles,
+  sanitizePublicStoryPlateText,
 } from './generate-storytelling-indexes.mjs';
 
 describe('generate-storytelling-indexes (Fix 3)', () => {
@@ -167,5 +168,16 @@ describe('generate-storytelling-indexes (Fix 3)', () => {
     const computeIdx = mainSrc.indexOf('computeStorytellingIndexOutputs()');
     expect(checkIdx).toBeGreaterThan(-1);
     expect(computeIdx).toBeGreaterThan(checkIdx);
+  });
+
+  it('sanitizePublicStoryPlateText strips Trent Terrace, 962 Leek Road, and private route strings', () => {
+    expect(
+      sanitizePublicStoryPlateText(
+        'View near 962 Leek Road and Trent Terrace (#private/962/gallery, #/private/962, ?view=private-962).'
+      )
+    ).not.toMatch(/Trent Terrace|962 Leek Road|#\/*private\/962|view=private-962/i);
+    expect(sanitizePublicStoryPlateText('Caldon Canal at Bucknall.')).toBe(
+      'Caldon Canal at Bucknall.'
+    );
   });
 });

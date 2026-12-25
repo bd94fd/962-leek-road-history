@@ -454,7 +454,7 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(String(row.creator).length).toBeGreaterThan(0);
       }
 
-      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all 24 splits
+      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all exported splits
       const readme = fs.readFileSync(path.join(tmpDir, 'README.md'), 'utf8');
       expect(readme.startsWith('---\n')).toBe(true);
       expect(readme).toContain('configs:');
@@ -604,17 +604,19 @@ describe('Hugging Face open dataset export (offline)', () => {
     expect(autoMergeContent).toContain('skip_verify: true');
   });
 
-  it('verifies exported dataset via scripts/verify-hf-dataset.mjs and rejects safety gate violations', () => {
+  it('verifies exported dataset via scripts/verify-hf-dataset.mjs and rejects safety gate violations', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-hf-verify-'));
     const ghOutputPath = path.join(tmpDir, 'github_output.txt');
     const exportDir = path.join(tmpDir, 'out');
     const exportScript = path.resolve(process.cwd(), 'scripts', 'export-hf-dataset.mjs');
     const verifyScript = path.resolve(process.cwd(), 'scripts', 'verify-hf-dataset.mjs');
+    // @ts-expect-error -- .mjs verifier script has no declaration file
+    const { verifyHfDatasetExport } = await import('../../scripts/verify-hf-dataset.mjs');
 
     try {
       execFileSync(process.execPath, [exportScript, '--out', exportDir], { encoding: 'utf8' });
 
-      // 1. Valid export passes and populates GITHUB_OUTPUT summary_files
+      // 1. Valid export passes via CLI subprocess and populates GITHUB_OUTPUT summary_files
       const passOut = execFileSync(process.execPath, [verifyScript, '--dir', exportDir], {
         encoding: 'utf8',
         env: { ...process.env, GITHUB_OUTPUT: ghOutputPath },
@@ -625,51 +627,118 @@ describe('Hugging Face open dataset export (offline)', () => {
         `summary_files=${HF_EXPORT_ALLOWED_FILES.map((f) => `\`${f}\``).join(', ')}`
       );
 
-      // 2. Rejects unexpected file outside allowlist
+      // Verify finite boreholeMaxDistanceM, uniform map_handoff_by_file & open_questions keysets, and populated audio bytes
+      const exportedReadme = fs.readFileSync(path.join(exportDir, 'README.md'), 'utf8');
+      expect(exportedReadme).not.toMatch(/\bNaN\b/);
+      expect(exportedReadme).toMatch(/up to [\d,]+ m from 962 Leek Road/i);
+
+      const spatialRows = fs
+        .readFileSync(path.join(exportDir, 'timeline_spatial_layers.jsonl'), 'utf8')
+        .trim()
+        .split('\n')
+        .map(
+          (line) =>
+            JSON.parse(line) as { map_handoff_by_file?: Record<string, Record<string, unknown>> }
+        );
+      const handoffKeysets = new Set<string>();
+      for (const row of spatialRows) {
+        for (const handoff of Object.values(row.map_handoff_by_file ?? {})) {
+          handoffKeysets.add(Object.keys(handoff).sort().join(','));
+        }
+      }
+      expect(handoffKeysets.size).toBe(1);
+
+      const storyRows = fs
+        .readFileSync(path.join(exportDir, 'local_stories.jsonl'), 'utf8')
+        .trim()
+        .split('\n')
+        .map((line) => JSON.parse(line) as { open_questions?: Array<Record<string, unknown>> });
+      const openQuestionKeysets = new Set<string>();
+      for (const row of storyRows) {
+        for (const q of row.open_questions ?? []) {
+          openQuestionKeysets.add(Object.keys(q).sort().join(','));
+        }
+      }
+      expect(openQuestionKeysets.size).toBe(1);
+
+      const audioRows = fs
+        .readFileSync(path.join(exportDir, 'audio_manifest.jsonl'), 'utf8')
+        .trim()
+        .split('\n')
+        .map((line) => JSON.parse(line) as { bytes: number | null });
+      expect(audioRows.length).toBeGreaterThan(0);
+      expect(audioRows.every((r) => typeof r.bytes === 'number' && r.bytes > 0)).toBe(true);
+
+      // 2. Rejects unexpected file outside allowlist (in-process)
       const extraFile = path.join(exportDir, 'unexpected.txt');
       fs.writeFileSync(extraFile, 'oops', 'utf8');
-      expect(() =>
-        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
-      ).toThrow();
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(
+        /unexpected file outside allowlist/
+      );
       fs.rmSync(extraFile);
 
-      // 3. Rejects forbidden binary file
+      // 3. Rejects forbidden binary file (in-process)
       const binaryFile = path.join(exportDir, 'leak.jpg');
       fs.writeFileSync(binaryFile, 'binary', 'utf8');
-      expect(() =>
-        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
-      ).toThrow();
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(
+        /forbidden binary file/
+      );
       fs.rmSync(binaryFile);
 
-      // 4. Rejects leaked secondaryLeads.json ID
+      // 4. Rejects leaked secondaryLeads.json ID (in-process)
       const leads = JSON.parse(
         fs.readFileSync(path.resolve(process.cwd(), 'src', 'data', 'secondaryLeads.json'), 'utf8')
-      ).leads;
+      ).leads as Array<{ id: string; verificationStatus?: string; sourceUrl?: string }>;
       const firstLeadId = leads[0]?.id;
       expect(firstLeadId).toBeTruthy();
       const targetSplit = path.join(exportDir, 'key_facts.jsonl');
       const origSplit = fs.readFileSync(targetSplit, 'utf8');
-      fs.writeFileSync(targetSplit, `${origSplit}{"leaked":"${firstLeadId}"}\n`, 'utf8');
-      expect(() =>
-        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
-      ).toThrow();
+      const firstFactObj = JSON.parse(origSplit.trim().split('\n')[0]) as Record<string, unknown>;
+      fs.writeFileSync(
+        targetSplit,
+        `${origSplit}${JSON.stringify({ ...firstFactObj, value: firstLeadId })}\n`,
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(
+        /Quarantined secondaryLeads\.json ID/
+      );
       fs.writeFileSync(targetSplit, origSplit, 'utf8');
 
-      // 5. Rejects missing allowlisted file
+      // 5. Rejects missing allowlisted file (in-process)
       fs.rmSync(targetSplit);
-      expect(() =>
-        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
-      ).toThrow();
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(
+        /Expected exported file missing or empty/
+      );
       fs.writeFileSync(targetSplit, origSplit, 'utf8');
 
-      // 6. Rejects corrupted SHA256SUMS.txt digest
+      // 6. Rejects corrupted SHA256SUMS.txt digest (in-process)
       const sumsPath = path.join(exportDir, 'SHA256SUMS.txt');
       const origSums = fs.readFileSync(sumsPath, 'utf8');
       fs.writeFileSync(sumsPath, origSums.replace(/[0-9a-f]{64}/, '0'.repeat(64)), 'utf8');
-      expect(() =>
-        execFileSync(process.execPath, [verifyScript, '--dir', exportDir], { stdio: 'pipe' })
-      ).toThrow();
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(/SHA-256 mismatch/);
       fs.writeFileSync(sumsPath, origSums, 'utf8');
+
+      // 7. Rejects #private/962 route string leak (in-process)
+      fs.writeFileSync(
+        targetSplit,
+        `${origSplit}${JSON.stringify({ ...firstFactObj, value: 'See #private/962/gallery' })}\n`,
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(
+        /Unlisted private route string/
+      );
+      fs.writeFileSync(targetSplit, origSplit, 'utf8');
+
+      // 8. Rejects inconsistent JSONL schema keysets (in-process)
+      fs.writeFileSync(
+        targetSplit,
+        `${origSplit}${JSON.stringify({ ...firstFactObj, extra_unexpected_key: true })}\n`,
+        'utf8'
+      );
+      await expect(verifyHfDatasetExport({ dir: exportDir })).rejects.toThrow(
+        /Inconsistent JSONL schema/
+      );
+      fs.writeFileSync(targetSplit, origSplit, 'utf8');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

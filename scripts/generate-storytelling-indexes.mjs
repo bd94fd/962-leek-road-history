@@ -972,8 +972,15 @@ export function buildStoryResidentsMap(localStories, residents) {
 
 const PRIVATE_HOUSE_STORY_ID = '962-leek-road-trent-terrace';
 
-function sanitizePublicStoryPlateText(value) {
-  if (typeof value !== 'string' || !/\bTrent Terrace\b/i.test(value)) return value;
+export function sanitizePublicStoryPlateText(value) {
+  if (
+    typeof value !== 'string' ||
+    !/(?:\b(?:Trent Terrace|962 Leek Road)\b|#\/*private\/962\b|[?&]view=private-962\b|\bview=private-962\b)/i.test(
+      value
+    )
+  ) {
+    return value;
+  }
   return value
     .replace(/\bLeek Road\s*\/\s*Trent Terrace\s+corridor\b/gi, 'Leek Road corridor')
     .replace(/\bLeek Road\s*\/\s*Trent Terrace\s+area\b/gi, 'Leek Road area')
@@ -994,7 +1001,11 @@ function sanitizePublicStoryPlateText(value) {
       /\bcontinuous pitched roofline of Trent Terrace\b/gi,
       'continuous pitched roofline of the Leek Road terrace'
     )
-    .replace(/\bTrent Terrace\b/gi, 'the Leek Road terrace');
+    .replace(/\bTrent Terrace\b/gi, 'the Leek Road terrace')
+    .replace(/\b962 Leek Road\b/gi, 'Leek Road in Bucknall')
+    .replace(/(?:#\/*private\/962(?:\/[A-Za-z0-9_-]*)?|[?&]?view=private-962\b)/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 function buildPerStoryManifestOutputs(

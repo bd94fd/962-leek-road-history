@@ -19,7 +19,7 @@
     "test": "vitest run",
     "test:audio": "python3 -B -m unittest scripts/test_generate_audio_tours.py",
     "test:python": "python3 -B -m unittest scripts/test_generate_audio_tours.py scripts/test_audit_story_craft.py scripts/test_build_story_research_index.py",
-    "test:smoke": "vitest run src/test/storiesFirstRebuildPreview.test.tsx src/test/storyAudioAlignment.test.tsx src/test/storyFirstRedesign.test.tsx src/test/storyPolishWave.test.tsx src/test/privacy962Isolation.test.tsx src/test/publicIsolationAndWalkCleanup.test.ts src/test/mapHomonymsSpotlightMobileWcag.test.tsx src/test/storyReaderRealDataSmoke.test.tsx src/test/phase2bUxWcagStoryMap.test.tsx src/test/phase3StoriesPhotosMapOverlays.test.tsx src/test/wave13AppSmoke.test.tsx src/test/wave62AppFlowsSmoke.test.tsx src/test/wave70OfflineMapBannerSmoke.test.tsx src/test/wave75To89AppFlowsSmoke.test.tsx src/test/wave95AppFlowsSmoke.test.tsx",
+    "test:smoke": "vitest run src/test/storiesFirstRebuildPreview.test.tsx src/test/storyAudioAlignment.test.tsx src/test/storyFirstRedesign.test.tsx src/test/storyPolishWave.test.tsx src/test/privacy962Isolation.test.tsx src/test/publicIsolationAndWalkCleanup.test.ts src/test/mapHomonymsSpotlightMobileWcag.test.tsx src/components/map/usePrimaryMapOverlays.test.ts src/test/mapSpotlightSpyglassTouchSmoke.test.tsx src/test/storyReaderRealDataSmoke.test.tsx src/test/phase2bUxWcagStoryMap.test.tsx src/test/phase3StoriesPhotosMapOverlays.test.tsx src/test/wave13AppSmoke.test.tsx src/test/wave62AppFlowsSmoke.test.tsx src/test/wave70OfflineMapBannerSmoke.test.tsx src/test/wave75To89AppFlowsSmoke.test.tsx src/test/wave95AppFlowsSmoke.test.tsx",
     "check:assets": "node scripts/check-assets.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:links:live": "node scripts/check-links.mjs --live",
@@ -77,10 +77,10 @@
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.1.4",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
