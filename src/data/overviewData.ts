@@ -8,7 +8,7 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
  * hoist all 1,761 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
-export const GALLERY_COUNT = 3234;
+export const GALLERY_COUNT = 3315;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
@@ -176,6 +176,22 @@ export const VIDEOS: VideoLink[] = [
     url: 'https://www.macearchive.org/films/theres-diamonds-under-dirt',
     description:
       'Archival Stoke-on-Trent documentary film held by the Media Archive for Central England.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield (1957)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/midlands-news-03091957-north-staffordshire-regiment-lichfield',
+    description:
+      '1957 Midlands News archival film showing the North Staffordshire Regiment parading in Lichfield.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments (1959)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/midlands-news-02021959-amalgamation-north-south-staffs-regiments',
+    description:
+      '1959 Midlands News archival film recording the formal amalgamation of the North and South Staffordshire Regiments.',
     sourceIds: ['mace_archive'],
   },
   {

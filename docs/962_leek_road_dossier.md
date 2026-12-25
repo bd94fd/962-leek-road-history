@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3234 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **564 entries** in `src/data/commonsSources.json`, **916 entries** in `src/data/pastTrackSources.json`, **328 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3315 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **564 entries** in `src/data/commonsSources.json`, **916 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5143,6 +5143,8 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 - **`Look Around: 23.09.1964: The Potteries` (Aug/Sep 1964, 25m 42s, ATV, B&W)** — Shot just weeks before Bert Bentley photographed Trent Terrace in October 1964; shows Stoke terraces, collieries, pottery factories, and Potteries Loop line: [MACE page](https://www.macearchive.org/films/look-around-23091964-potteries) | [BFI Player](https://player.bfi.org.uk/free/film/watch-look-around-23091964-the-potteries-1964-online)
 - **`The Caldon Canal - A Cut Above the Rest` (1972, 17m, Colour Documentary)** — Filmed along the parallel Caldon Canal corridor through Hanley, Milton, and Cheddleton: [MACE page](https://www.macearchive.org/films/caldon-canal-cut-above-rest)
 - **`There's Diamonds Under the Dirt` (1972, MACE)** — Archival Stoke film reference: [MACE page](https://www.macearchive.org/films/theres-diamonds-under-dirt)
+- **`Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield` (1957, MACE `work2133`)** — 1957 Midlands News film showing the North Staffordshire Regiment parading in Lichfield: [MACE page](https://www.macearchive.org/films/midlands-news-03091957-north-staffordshire-regiment-lichfield)
+- **`Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments` (1959, MACE `work2905`)** — 1959 Midlands News film recording the amalgamation of the North and South Staffordshire Regiments: [MACE page](https://www.macearchive.org/films/midlands-news-02021959-amalgamation-north-south-staffs-regiments)
 
 ### B. YouTube Railway, Drone, Archive & Local Walkthrough Footage
 | Category | Title / Channel | Coverage & Direct URL |
@@ -5558,6 +5560,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Batch 3 — Notion Syncs #70–#75 Research & Story Enrichment (+3 net-new verified sources; 5,264 total verified sources across `src/data/sources.ts`):** Ingests the 1901 *Engineering and Mining Journal* Sneyd Colliery electrical plant report (woven into `deep-pit-sneyd-and-mossfield-disasters`), Ainsworth et al. (2018) peer-reviewed geophysical survey of three Abbey Hulton WWII Stanton air-raid shelters beside Hulton Abbey (woven into `corridor-home-front-civil-defence`), VCH Vol. 3 & Vol. 8 Hulton 1086 Domesday, 1856 chancel farmhouse, and 1951 Keele estate farm break-up records (woven into `monks-of-hulton-abbey`), and Thomas Cooper's 1873 autobiography correction for William Parker's burning Hanley house and Burslem discharge / Leicester arrest (`hanley-pottery-bucknall-new-road`); logs two uninspected BGS/MRA Sneyd mine-plan catalogue leads (`21859757`, `21923829`) under strict non-OGL / Section 4.5 no-AI-input quarantine; sharpens nine quarantined secondary leads (including PII-redacted commercial-only 2004 London Gazette `L-57301-21111` address evidence for The Globe Hotel at 224 Bucknall New Road); and regenerates ONLY the 8 Whisper-verified Midlands Chatterbox-Turbo v5 MP3 tracks for the 4 edited stories.
 - **Batch 4A — Staffordshire Past Track & ThePotteries.org Historic Photographs (+131 net-new verified sources; 5,395 total verified sources across `src/data/sources.ts`):** Ingests 140 verified historic photographs, maps, and archival scans (100 Staffordshire Past Track, 40 ThePotteries.org; 108 Story-matched inline plates across 28 Stories + 32 `wider_potteries_unpinned` plates) while skipping 5 items (1 non-Potteries outlier, 1 exact SHA-256 duplicate, and 3 tiny thumbnails <250px).
 - **Batch 4B — Flickr, Geograph Britain and Ireland & Wikimedia Commons Historic Photographs (+117 net-new verified sources; 5,512 total verified sources across `src/data/sources.ts`):** Ingests 117 verified heritage photographs (50 Flickr, 36 Geograph Britain and Ireland, 31 Wikimedia Commons; 106 Story-matched inline plates across 25 Stories + 11 `wider_potteries_unpinned` plates, including 18 pre-1990 vintage captures with preserved capture dates) while skipping 3 off-topic/non-Potteries Wikimedia Commons outliers (`#113` geese footprints, `#115` 2015 Tour of Britain promotional coach, `#116` Heswall bus station) and re-scoping 2 items (`#18` Walsall PMT bus, `#82` Stockton Brook golf course) to `wider_potteries_unpinned`.
+- **Batch 4C — Canal & River Trust, Europeana, Victoria & Albert Museum & MACE Historic Visuals (+81 net-new verified sources; 5,593 total verified sources across `src/data/sources.ts`):** Ingests 81 verified archival visuals (31 Canal & River Trust Collections, 18 Europeana, 16 Victoria & Albert Museum, 16 Media Archive for Central England / MACE; 16 Story-matched inline plates across 7 Stories + 65 `wider_potteries_unpinned` plates) and wires the 2 pre-1960 MACE North Staffordshire Regiment newsreels (`work2133` 1957, `work2905` 1959) into `VIDEOS` and `carmountside-and-bucknall-war-memorials`, while honestly skipping 1 undersized Europeana thumbnail (`#35`, `156×126`, below the 250px longest-side threshold).
 
 ````carousel
 ![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
@@ -8321,6 +8324,249 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Paintings in The Potteries Museum & Art Gallery (March 2023) — Oscar Taylor (Wikimedia Commons)](../public/images/commons_2023_paintings_in_the_potteries_museum_7429968.jpg)
 *Paintings in The Potteries Museum & Art Gallery (March 2023) — Oscar Taylor (Wikimedia Commons)*
+
+![Pair of narrowboats loaded with china clay at Hardings Wood Junction in Kidsgrove on the Trent and Mersey Canal (c1963) — Kidsgrove / Hardings Wood Junction, North Staffordshire — Canal & River Trust Collections (BW192.3.2.1.30.40)](../public/images/crt_b4c_01_bw192_3_2_1_30_40_pair_of_narrowboats_loaded_w.jpg)
+*Pair of narrowboats loaded with china clay at Hardings Wood Junction in Kidsgrove on the Trent and Mersey Canal (c1963) — Kidsgrove / Hardings Wood Junction, North Staffordshire — Canal & River Trust Collections (BW192.3.2.1.30.40)*
+
+![Hardings Wood Junction on the Trent & Mersey Canal (Whitsun 1959) — Kidsgrove / Hardings Wood Junction, North Staffordshire — Canal & River Trust Collections (BW200.1.99.56)](../public/images/crt_b4c_02_bw200_1_99_56_hardings_wood_junction_on_th.jpg)
+*Hardings Wood Junction on the Trent & Mersey Canal (Whitsun 1959) — Kidsgrove / Hardings Wood Junction, North Staffordshire — Canal & River Trust Collections (BW200.1.99.56)*
+
+![Poole Lock Aqueduct on the Trent & Mersey Canal (Whitsun 1959) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.58)](../public/images/crt_b4c_03_bw200_1_99_58_poole_lock_aqueduct_on_the_t.jpg)
+*Poole Lock Aqueduct on the Trent & Mersey Canal (Whitsun 1959) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.58)*
+
+![A lock at Red Bull on the Trent & Mersey Canal (Whitsun 1956) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.43)](../public/images/crt_b4c_04_bw200_1_99_43_a_lock_at_red_bull_on_the_tr.jpg)
+*A lock at Red Bull on the Trent & Mersey Canal (Whitsun 1956) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.43)*
+
+![Red Bull Aqeduct on the Trent & Mersey Canal (Whitsun 1956) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.42)](../public/images/crt_b4c_05_bw200_1_99_42_red_bull_aqeduct_on_the_tren.jpg)
+*Red Bull Aqeduct on the Trent & Mersey Canal (Whitsun 1956) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.42)*
+
+![Red Bull Locks on the Trent & Mersey Canal (Whitsun 1955) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.23)](../public/images/crt_b4c_06_bw200_1_99_23_red_bull_locks_on_the_trent.jpg)
+*Red Bull Locks on the Trent & Mersey Canal (Whitsun 1955) — Red Bull / Kidsgrove, North Staffordshire — Canal & River Trust Collections (BW200.1.99.23)*
+
+![Trent & Mersey Canal (T&M)/ Meaford (Undated (20th century)) — Meaford, Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (EXTRASIMAGE1002)](../public/images/crt_b4c_07_extrasimage1002_trent_mersey_canal_t_m_meafo.jpg)
+*Trent & Mersey Canal (T&M)/ Meaford (Undated (20th century)) — Meaford, Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (EXTRASIMAGE1002)*
+
+![Meaford Locks on the Trent & Mersey Canal (Whitsun 1961) — Meaford, Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.68)](../public/images/crt_b4c_08_bw200_1_99_68_meaford_locks_on_the_trent_m.jpg)
+*Meaford Locks on the Trent & Mersey Canal (Whitsun 1961) — Meaford, Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.68)*
+
+![Trent & Mersey / Boothen / Stone / John Joules Brewery (c1970) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0664)](../public/images/crt_b4c_09_20022_0664_trent_mersey_boothen_stone_j.jpg)
+*Trent & Mersey / Boothen / Stone / John Joules Brewery (c1970) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0664)*
+
+![Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0657)](../public/images/crt_b4c_10_20022_0657_trent_mersey_stone.jpg)
+*Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0657)*
+
+![Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0656)](../public/images/crt_b4c_11_20022_0656_trent_mersey_stone.jpg)
+*Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0656)*
+
+![Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0655)](../public/images/crt_b4c_12_20022_0655_trent_mersey_stone.jpg)
+*Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0655)*
+
+![Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0654)](../public/images/crt_b4c_13_20022_0654_trent_mersey_stone.jpg)
+*Trent & Mersey / Stone (c1910) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0654)*
+
+![Trent & Mersey Canal (T&M)/ Stone (Undated (20th century)) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (EXTRASIMAGE1011)](../public/images/crt_b4c_14_extrasimage1011_trent_mersey_canal_t_m_stone.jpg)
+*Trent & Mersey Canal (T&M)/ Stone (Undated (20th century)) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (EXTRASIMAGE1011)*
+
+![Trent & Mersey Canal. Stone, Proposed Widening of Newcastle Street Bridge (Undated (20th century)) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (MAPSPLANSONE1158)](../public/images/crt_b4c_15_mapsplansone1158_trent_mersey_canal_stone_pro.jpg)
+*Trent & Mersey Canal. Stone, Proposed Widening of Newcastle Street Bridge (Undated (20th century)) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (MAPSPLANSONE1158)*
+
+![Trent & Mersey Canal. Stone - Proposed Widening of Newcastle Street Bridge No.95 (Undated (20th century)) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (MAPSPLANSONE1157)](../public/images/crt_b4c_16_mapsplansone1157_trent_mersey_canal_stone_pro.jpg)
+*Trent & Mersey Canal. Stone - Proposed Widening of Newcastle Street Bridge No.95 (Undated (20th century)) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (MAPSPLANSONE1157)*
+
+![Locks at Stone on the Trent & Mersey Canal (May 1971) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.104)](../public/images/crt_b4c_17_bw200_1_99_104_locks_at_stone_on_the_trent.jpg)
+*Locks at Stone on the Trent & Mersey Canal (May 1971) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.104)*
+
+![Newcastle Road Bridge at Stone on the Trent & Mersey Canal (May 1971) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.103)](../public/images/crt_b4c_18_bw200_1_99_103_newcastle_road_bridge_at_sto.jpg)
+*Newcastle Road Bridge at Stone on the Trent & Mersey Canal (May 1971) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.103)*
+
+![The Trent & Mersey Canal near Stone (May 1971) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.102)](../public/images/crt_b4c_19_bw200_1_99_102_the_trent_mersey_canal_near.jpg)
+*The Trent & Mersey Canal near Stone (May 1971) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.102)*
+
+![Taft Bridge on the Trent & Mersey Canal (Whitsun 1958) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.52)](../public/images/crt_b4c_20_bw200_1_99_52_taft_bridge_on_the_trent_mer.jpg)
+*Taft Bridge on the Trent & Mersey Canal (Whitsun 1958) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.52)*
+
+![Stone on the Trent & Mersey Canal (Whitsun 1955) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.24)](../public/images/crt_b4c_21_bw200_1_99_24_stone_on_the_trent_mersey_ca.jpg)
+*Stone on the Trent & Mersey Canal (Whitsun 1955) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW200.1.99.24)*
+
+![Trent & Mersey 1956 (1956) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW197.2.11.1)](../public/images/crt_b4c_22_bw197_2_11_1_trent_mersey_1956.jpg)
+*Trent & Mersey 1956 (1956) — Stone, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (BW197.2.11.1)*
+
+![Trent & Mersey / Sandon Lock (c1960) — Sandon, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0660)](../public/images/crt_b4c_23_20022_0660_trent_mersey_sandon_lock.jpg)
+*Trent & Mersey / Sandon Lock (c1960) — Sandon, Staffordshire (Trent & Mersey Canal) — Canal & River Trust Collections (20022.0660)*
+
+![Trent & Mersey Canal (T&M)/ Lawton (Undated (20th century)) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (EXTRASIMAGE157)](../public/images/crt_b4c_24_extrasimage157_trent_mersey_canal_t_m_lawto.jpg)
+*Trent & Mersey Canal (T&M)/ Lawton (Undated (20th century)) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (EXTRASIMAGE157)*
+
+![Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (BW192.3.2.1.30.123)](../public/images/crt_b4c_25_bw192_3_2_1_30_123_repairs_at_lawton_locks_on_t.jpg)
+*Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (BW192.3.2.1.30.123)*
+
+![Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (BW192.3.2.1.30.122)](../public/images/crt_b4c_26_bw192_3_2_1_30_122_repairs_at_lawton_locks_on_t.jpg)
+*Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (BW192.3.2.1.30.122)*
+
+![Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (BW192.3.2.1.30.121)](../public/images/crt_b4c_27_bw192_3_2_1_30_121_repairs_at_lawton_locks_on_t.jpg)
+*Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954) — Church Lawton / North Staffordshire border (Trent & Mersey Canal) — Canal & River Trust Collections (BW192.3.2.1.30.121)*
+
+![Photographs and newscuttings from the Philip Weaver collection showing various waterways, boats, trains and traction engines (19th century - 20th century) — Trent & Mersey Canal, North Staffordshire — Canal & River Trust Collections (CRT.DDX.MISC.1)](../public/images/crt_b4c_28_crt_ddx_misc_1_photographs_and_newscuttings.jpg)
+*Photographs and newscuttings from the Philip Weaver collection showing various waterways, boats, trains and traction engines (19th century - 20th century) — Trent & Mersey Canal, North Staffordshire — Canal & River Trust Collections (CRT.DDX.MISC.1)*
+
+![Railway rate Newton Abbot to Potteries. 1937 (1937) — The Potteries, Stoke-on-Trent (china clay freight) — Canal & River Trust Collections (BWWN.22.24)](../public/images/crt_b4c_29_bwwn_22_24_railway_rate_newton_abbot_to.jpg)
+*Railway rate Newton Abbot to Potteries. 1937 (1937) — The Potteries, Stoke-on-Trent (china clay freight) — Canal & River Trust Collections (BWWN.22.24)*
+
+![LMS Trent and Mersey Canal. (c1942) — Trent & Mersey Canal, North Staffordshire — Canal & River Trust Collections (MAPSPLANSTWO190)](../public/images/crt_b4c_30_mapsplanstwo190_lms_trent_and_mersey_canal.jpg)
+*LMS Trent and Mersey Canal. (c1942) — Trent & Mersey Canal, North Staffordshire — Canal & River Trust Collections (MAPSPLANSTWO190)*
+
+![Black and white photographic image of Shropshire Union and Railway Canal Carrying Company narrowboat 'Elector' (early 20th century) — The Potteries / Trent & Mersey Canal, Staffordshire — Canal & River Trust Collections (CRT.MC.IMG.2)](../public/images/crt_b4c_31_crt_mc_img_2_black_and_white_photographic.jpg)
+*Black and white photographic image of Shropshire Union and Railway Canal Carrying Company narrowboat 'Elector' (early 20th century) — The Potteries / Trent & Mersey Canal, Staffordshire — Canal & River Trust Collections (CRT.MC.IMG.2)*
+
+![Potters (c.1900-1930) — The Potteries, Staffordshire — Europeana / Wellcome Collection (Europeana 9200579/amdzzrwr (Wellcome V0046732))](../public/images/europeana_b4c_32_potters.jpg)
+*Potters (c.1900-1930) — The Potteries, Staffordshire — Europeana / Wellcome Collection (Europeana 9200579/amdzzrwr (Wellcome V0046732))*
+
+![Infant feeding bottles from various Staffordshire potteries. (19th century (objects); 20th century photo) — The Potteries, Staffordshire — Europeana / Wellcome Collection (Europeana 9200579/z7vcgdkz)](../public/images/europeana_b4c_33_infant_feeding_bottles_from_variou.jpg)
+*Infant feeding bottles from various Staffordshire potteries. (19th century (objects); 20th century photo) — The Potteries, Staffordshire — Europeana / Wellcome Collection (Europeana 9200579/z7vcgdkz)*
+
+![Gums and tongue from a case of lead poisoning (19th century) — United Kingdom (medical occupational reference) — Europeana / Wellcome Collection (Europeana 9200579/htfdjkjj)](../public/images/europeana_b4c_34_gums_and_tongue_from_a_case_of_lea.jpg)
+*Gums and tongue from a case of lead poisoning (19th century) — United Kingdom (medical occupational reference) — Europeana / Wellcome Collection (Europeana 9200579/htfdjkjj)*
+
+![Trentham Hall - The Poultry House. STAFFORDSHIRE, NO. 882. - Par estereoscópico (c.1860-1890) — Trentham, Stoke-on-Trent — Europeana / National Museum of Romanticism (Europeana 2022703/pages_Main_idt_33431_inventary_CE10457_table_FMUS_museum_MNR)](../public/images/europeana_b4c_36_trentham_hall_the_poultry_house_st.jpg)
+*Trentham Hall - The Poultry House. STAFFORDSHIRE, NO. 882. - Par estereoscópico (c.1860-1890) — Trentham, Stoke-on-Trent — Europeana / National Museum of Romanticism (Europeana 2022703/pages_Main_idt_33431_inventary_CE10457_table_FMUS_museum_MNR)*
+
+![Prinses Margaret presideert raad van curatoren van het University College of North Staffordshire te Keele (1956) — Keele, North Staffordshire — Europeana / National Archives of the Netherlands (Europeana 1417/https___archief_nl_id_foto_a96fc302_d0b4_102d_bcf8_003048976d84)](../public/images/europeana_b4c_37_prinses_margaret_presideert_raad_v.jpg)
+*Prinses Margaret presideert raad van curatoren van het University College of North Staffordshire te Keele (1956) — Keele, North Staffordshire — Europeana / National Archives of the Netherlands (Europeana 1417/https___archief_nl_id_foto_a96fc302_d0b4_102d_bcf8_003048976d84)*
+
+![Harry Coppelman (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_COP1215_3208)](../public/images/europeana_b4c_38_harry_coppelman.jpg)
+*Harry Coppelman (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_COP1215_3208)*
+
+![Alexander Solomon Schwartz (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SCH7284_3280)](../public/images/europeana_b4c_39_alexander_solomon_schwartz.jpg)
+*Alexander Solomon Schwartz (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SCH7284_3280)*
+
+![Isaac Solomon Schwartz (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SOL7734_3195)](../public/images/europeana_b4c_40_isaac_solomon_schwartz.jpg)
+*Isaac Solomon Schwartz (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SOL7734_3195)*
+
+![Phillip Shilkoff (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SHI2578_3227)](../public/images/europeana_b4c_41_phillip_shilkoff.jpg)
+*Phillip Shilkoff (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SHI2578_3227)*
+
+![Percy Phillips (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_PHI3144_3453)](../public/images/europeana_b4c_42_percy_phillips.jpg)
+*Percy Phillips (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_PHI3144_3453)*
+
+![Harry Solomon Phillips (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_PHI5063_3258)](../public/images/europeana_b4c_43_harry_solomon_phillips.jpg)
+*Harry Solomon Phillips (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_PHI5063_3258)*
+
+![Abraham Philip Solkow (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SOL3030_2950)](../public/images/europeana_b4c_44_abraham_philip_solkow.png)
+*Abraham Philip Solkow (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SOL3030_2950)*
+
+![Benjamin Jacobs (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_JAC6758_3248)](../public/images/europeana_b4c_45_benjamin_jacobs.jpg)
+*Benjamin Jacobs (c.1914-1918) — Hanley, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_JAC6758_3248)*
+
+![Abraham Jacobs (c.1914-1918) — Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_JAC9852_2968)](../public/images/europeana_b4c_46_abraham_jacobs.jpg)
+*Abraham Jacobs (c.1914-1918) — Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_JAC9852_2968)*
+
+![William Abraham Friesner (c.1914-1918) — Longton, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_FRI7859_3209)](../public/images/europeana_b4c_47_william_abraham_friesner.jpg)
+*William Abraham Friesner (c.1914-1918) — Longton, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_FRI7859_3209)*
+
+![David Rich (c.1914-1918) — Hanley / Longton, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_RIC8865_3240)](../public/images/europeana_b4c_48_david_rich.jpg)
+*David Rich (c.1914-1918) — Hanley / Longton, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_RIC8865_3240)*
+
+![Alec Udin (c.1914-1918) — North Staffordshire — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_UDI7664_3234)](../public/images/europeana_b4c_49_alec_udin.jpg)
+*Alec Udin (c.1914-1918) — North Staffordshire — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_UDI7664_3234)*
+
+![Jacob Epstein (c.1914-1918) — Longton, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_EPS2130_3243)](../public/images/europeana_b4c_50_jacob_epstein.jpg)
+*Jacob Epstein (c.1914-1918) — Longton, Stoke-on-Trent — Europeana / British Jews in the First World War (Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_EPS2130_3243)*
+
+![The Eternal City poster (1904) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1167425)](../public/images/va_b4c_51_o1167425_the_eternal_city_poster.jpg)
+*The Eternal City poster (1904) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1167425)*
+
+![Poster advertising Mrs. Wiggs of the Cabbage Patch at Theatre Royal, Hanley, 1904 (1904) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1168121)](../public/images/va_b4c_52_o1168121_poster_advertising_mrs_wiggs_o.jpg)
+*Poster advertising Mrs. Wiggs of the Cabbage Patch at Theatre Royal, Hanley, 1904 (1904) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1168121)*
+
+![Album compiled by the commercial artist George Cooke, containing caricatures of performers who appeared at The Grand Theatre of Varieties, Hanley, 1903-1905 (1903-1905) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O90429)](../public/images/va_b4c_53_o90429_album_compiled_by_the_commerci.jpg)
+*Album compiled by the commercial artist George Cooke, containing caricatures of performers who appeared at The Grand Theatre of Varieties, Hanley, 1903-1905 (1903-1905) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O90429)*
+
+![Album compiled by the commercial artist George Cooke, containing caricatures of performers who appeared at The Grand Theatre of Varieties, Hanley, 1905-1907 (1905-1907) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O93807)](../public/images/va_b4c_54_o93807_album_compiled_by_the_commerci.jpg)
+*Album compiled by the commercial artist George Cooke, containing caricatures of performers who appeared at The Grand Theatre of Varieties, Hanley, 1905-1907 (1905-1907) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O93807)*
+
+![Pattern book by the Decorative Art Tile Company, 1881-87 (1881-1887) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1078396)](../public/images/va_b4c_55_o1078396_pattern_book_by_the_decorative.jpg)
+*Pattern book by the Decorative Art Tile Company, 1881-87 (1881-1887) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1078396)*
+
+![Advertising broadsheet for Stuart Tile Works, Stoke on Trent, c.1935 (ca. 1935) — Stoke-on-Trent — Victoria and Albert Museum (V&A O201891)](../public/images/va_b4c_56_o201891_advertising_broadsheet_for_stu.jpg)
+*Advertising broadsheet for Stuart Tile Works, Stoke on Trent, c.1935 (ca. 1935) — Stoke-on-Trent — Victoria and Albert Museum (V&A O201891)*
+
+![Portrait of four boys (ca. 1880s) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1728501)](../public/images/va_b4c_57_o1728501_portrait_of_four_boys.jpg)
+*Portrait of four boys (ca. 1880s) — Hanley, Stoke-on-Trent — Victoria and Albert Museum (V&A O1728501)*
+
+![Inside a Mill; grinding bone near Moddershall (1943) — Moddershall, near Stone, Staffordshire — Victoria and Albert Museum (V&A O596451)](../public/images/va_b4c_58_o596451_inside_a_mill_grinding_bone_ne.jpg)
+*Inside a Mill; grinding bone near Moddershall (1943) — Moddershall, near Stone, Staffordshire — Victoria and Albert Museum (V&A O596451)*
+
+![Meaford Lock, Stone (1943) — Meaford, Stone, Staffordshire — Victoria and Albert Museum (V&A O596449)](../public/images/va_b4c_59_o596449_meaford_lock_stone.jpg)
+*Meaford Lock, Stone (1943) — Meaford, Stone, Staffordshire — Victoria and Albert Museum (V&A O596449)*
+
+![Coppice Mill, Stone (1943) — Stone, Staffordshire — Victoria and Albert Museum (V&A O596450)](../public/images/va_b4c_60_o596450_coppice_mill_stone.jpg)
+*Coppice Mill, Stone (1943) — Stone, Staffordshire — Victoria and Albert Museum (V&A O596450)*
+
+![The Mill, Stone (1943) — Stone, Staffordshire — Victoria and Albert Museum (V&A O596447)](../public/images/va_b4c_61_o596447_the_mill_stone.jpg)
+*The Mill, Stone (1943) — Stone, Staffordshire — Victoria and Albert Museum (V&A O596447)*
+
+![Looking towards The Boar Inn, near Moddershall (1943) — Moddershall, Staffordshire — Victoria and Albert Museum (V&A O596452)](../public/images/va_b4c_62_o596452_looking_towards_the_boar_inn_n.jpg)
+*Looking towards The Boar Inn, near Moddershall (1943) — Moddershall, Staffordshire — Victoria and Albert Museum (V&A O596452)*
+
+![The Almshouses, Newcastle-under-Lyme (1943) — Newcastle-under-Lyme, Staffordshire — Victoria and Albert Museum (V&A O1104921)](../public/images/va_b4c_63_o1104921_the_almshouses_newcastle_under.jpg)
+*The Almshouses, Newcastle-under-Lyme (1943) — Newcastle-under-Lyme, Staffordshire — Victoria and Albert Museum (V&A O1104921)*
+
+![Lower Market, Newcastle-under-Lyme (1943) — Newcastle-under-Lyme, Staffordshire — Victoria and Albert Museum (V&A O17273)](../public/images/va_b4c_64_o17273_lower_market_newcastle_under_l.jpg)
+*Lower Market, Newcastle-under-Lyme (1943) — Newcastle-under-Lyme, Staffordshire — Victoria and Albert Museum (V&A O17273)*
+
+![Old Houses, Cheadle (1943) — Cheadle, Staffordshire Moorlands — Victoria and Albert Museum (V&A O596463)](../public/images/va_b4c_65_o596463_old_houses_cheadle.jpg)
+*Old Houses, Cheadle (1943) — Cheadle, Staffordshire Moorlands — Victoria and Albert Museum (V&A O596463)*
+
+![Painting, showing construction work at the Barlaston Factory, watercolour, Eric Owen, Stoke-on-Trent, 1948 (1948) — Barlaston, Stoke-on-Trent — Victoria and Albert Museum (V&A O1769115)](../public/images/va_b4c_66_o1769115_painting_showing_construction.jpg)
+*Painting, showing construction work at the Barlaston Factory, watercolour, Eric Owen, Stoke-on-Trent, 1948 (1948) — Barlaston, Stoke-on-Trent — Victoria and Albert Museum (V&A O1769115)*
+
+![ATV Today: 12.11.1970: Report on the situation at Keele University (1970) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-12111970-report-situation-keele-university (work15250))](../public/images/mace_b4c_67_atv_today_12111970_report_situation.jpg)
+*ATV Today: 12.11.1970: Report on the situation at Keele University (1970) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-12111970-report-situation-keele-university (work15250))*
+
+![ATV Today: 14.11.1978: Keele Rapper Dancing Group (1978) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-14111978-keele-rapper-dancing-group (work29912))](../public/images/mace_b4c_68_atv_today_14111978_keele_rapper_danc.jpg)
+*ATV Today: 14.11.1978: Keele Rapper Dancing Group (1978) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-14111978-keele-rapper-dancing-group (work29912))*
+
+![ATV Today: 23.01.1969: Barlaston School (1969) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-23011969-barlaston-school (work34694))](../public/images/mace_b4c_69_atv_today_23011969_barlaston_school.jpg)
+*ATV Today: 23.01.1969: Barlaston School (1969) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-23011969-barlaston-school (work34694))*
+
+![ATV Today: 25.05.1973: Royal Visit to Newcastle under Lyme (1973) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-25051973-royal-visit-newcastle-under-lyme (work19283))](../public/images/mace_b4c_70_atv_today_25051973_royal_visit_newca.jpg)
+*ATV Today: 25.05.1973: Royal Visit to Newcastle under Lyme (1973) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-25051973-royal-visit-newcastle-under-lyme (work19283))*
+
+![ATV Today: 28.03.1974: Three 15th Century cottages in Wolstanton (1974) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-28031974-three-15th-century-cottages-wolstanton (work20985))](../public/images/mace_b4c_71_atv_today_28031974_three_15th_centur.jpg)
+*ATV Today: 28.03.1974: Three 15th Century cottages in Wolstanton (1974) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-28031974-three-15th-century-cottages-wolstanton (work20985))*
+
+![ATV Today: 30.06.1981: Keele University (1981) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-30061981-keele-university (work65673))](../public/images/mace_b4c_72_atv_today_30061981_keele_university.jpg)
+*ATV Today: 30.06.1981: Keele University (1981) — archival television broadcast still from MACE Archive (MACE Archive: atv-today-30061981-keele-university (work65673))*
+
+![Midlands News: 01.12.1965: Princess Margaret at Keele University (1965) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-01121965-princess-margaret-keele-university (work8723))](../public/images/mace_b4c_73_midlands_news_01121965_princess_marg.jpg)
+*Midlands News: 01.12.1965: Princess Margaret at Keele University (1965) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-01121965-princess-margaret-keele-university (work8723))*
+
+![Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments (1959) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-02021959-amalgamation-north-south-staffs-regiments (work2905))](../public/images/mace_b4c_74_midlands_news_02021959_amalgamation.jpg)
+*Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments (1959) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-02021959-amalgamation-north-south-staffs-regiments (work2905))*
+
+![Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield (1957) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-03091957-north-staffordshire-regiment-lichfield (work2133))](../public/images/mace_b4c_75_midlands_news_03091957_north_staffor.jpg)
+*Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield (1957) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-03091957-north-staffordshire-regiment-lichfield (work2133))*
+
+![Midlands News: 04.07.1957: Princess Margaret at Keele College (1957) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-04071957-princess-margaret-keele-college (work2043))](../public/images/mace_b4c_76_midlands_news_04071957_princess_marg.jpg)
+*Midlands News: 04.07.1957: Princess Margaret at Keele College (1957) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-04071957-princess-margaret-keele-college (work2043))*
+
+![Midlands News: 05.05.1967: News Sports centre at Keele University (1967) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-05051967-news-sports-centre-keele-university (work10461))](../public/images/mace_b4c_77_midlands_news_05051967_news_sports_c.jpg)
+*Midlands News: 05.05.1967: News Sports centre at Keele University (1967) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-05051967-news-sports-centre-keele-university (work10461))*
+
+![Midlands News: 13.12.1967: HRH Princess Margaret at Keele University (1967) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-13121967-hrh-princess-margaret-keele-university (work11269))](../public/images/mace_b4c_78_midlands_news_13121967_hrh_princess.jpg)
+*Midlands News: 13.12.1967: HRH Princess Margaret at Keele University (1967) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-13121967-hrh-princess-margaret-keele-university (work11269))*
+
+![Midlands News: 19.03.1963: Keele Services (1963) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-19031963-keele-services (work5925))](../public/images/mace_b4c_79_midlands_news_19031963_keele_service.jpg)
+*Midlands News: 19.03.1963: Keele Services (1963) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-19031963-keele-services (work5925))*
+
+![Midlands News: 25.04.1960: Radio Hams day at Trentham Gardens (1960) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-25041960-radio-hams-day-trentham-gardens (work3698))](../public/images/mace_b4c_80_midlands_news_25041960_radio_hams_da.jpg)
+*Midlands News: 25.04.1960: Radio Hams day at Trentham Gardens (1960) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-25041960-radio-hams-day-trentham-gardens (work3698))*
+
+![Midlands News: 29.02.1960: Keele College carnival (1960) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-29021960-keele-college-carnival (work3601))](../public/images/mace_b4c_81_midlands_news_29021960_keele_college.jpg)
+*Midlands News: 29.02.1960: Keele College carnival (1960) — archival television broadcast still from MACE Archive (MACE Archive: midlands-news-29021960-keele-college-carnival (work3601))*
+
+![Newcastle-under-Lyme Octocentenary Grand Tourney (1973) — archival television broadcast still from MACE Archive (MACE Archive: newcastle-under-lyme-octocentenary-grand-tourney (work52375))](../public/images/mace_b4c_82_newcastle_under_lyme_octocentenary_g.jpg)
+*Newcastle-under-Lyme Octocentenary Grand Tourney (1973) — archival television broadcast still from MACE Archive (MACE Archive: newcastle-under-lyme-octocentenary-grand-tourney (work52375))*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 

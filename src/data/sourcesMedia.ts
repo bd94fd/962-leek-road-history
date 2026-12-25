@@ -20959,4 +20959,733 @@ export const MEDIA_SOURCES = {
       'Commons: File:Paintings in The Potteries Museum & Art Gallery - geograph.org.uk - 7429968.jpg (Geograph 7429968)',
     url: 'https://commons.wikimedia.org/wiki/File:Paintings_in_The_Potteries_Museum_%26_Art_Gallery_-_geograph.org.uk_-_7429968.jpg',
   },
+  crt_b4c_bw192_3_2_1_30_40: {
+    id: 'crt_b4c_bw192_3_2_1_30_40',
+    label:
+      'Canal & River Trust Collections: Pair of narrowboats loaded with china clay at Hardings Wood Junction in Kidsgrove on the Trent and Mersey Canal (c1963, Kidsgrove / Hardings Wood Junction, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192.3.2.1.30.40',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.40',
+  },
+  crt_b4c_bw200_1_99_56: {
+    id: 'crt_b4c_bw200_1_99_56',
+    label:
+      'Canal & River Trust Collections: Hardings Wood Junction on the Trent & Mersey Canal (Whitsun 1959, Kidsgrove / Hardings Wood Junction, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.56',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.56',
+  },
+  crt_b4c_bw200_1_99_58: {
+    id: 'crt_b4c_bw200_1_99_58',
+    label:
+      'Canal & River Trust Collections: Poole Lock Aqueduct on the Trent & Mersey Canal (Whitsun 1959, Red Bull / Kidsgrove, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.58',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.58',
+  },
+  crt_b4c_bw200_1_99_43: {
+    id: 'crt_b4c_bw200_1_99_43',
+    label:
+      'Canal & River Trust Collections: A lock at Red Bull on the Trent & Mersey Canal (Whitsun 1956, Red Bull / Kidsgrove, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.43',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.43',
+  },
+  crt_b4c_bw200_1_99_42: {
+    id: 'crt_b4c_bw200_1_99_42',
+    label:
+      'Canal & River Trust Collections: Red Bull Aqeduct on the Trent & Mersey Canal (Whitsun 1956, Red Bull / Kidsgrove, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.42',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.42',
+  },
+  crt_b4c_bw200_1_99_23: {
+    id: 'crt_b4c_bw200_1_99_23',
+    label:
+      'Canal & River Trust Collections: Red Bull Locks on the Trent & Mersey Canal (Whitsun 1955, Red Bull / Kidsgrove, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.23',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.23',
+  },
+  crt_b4c_extrasimage1002: {
+    id: 'crt_b4c_extrasimage1002',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey Canal (T&M)/ Meaford (Undated (20th century), Meaford, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'EXTRASIMAGE1002',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE1002',
+  },
+  crt_b4c_bw200_1_99_68: {
+    id: 'crt_b4c_bw200_1_99_68',
+    label:
+      'Canal & River Trust Collections: Meaford Locks on the Trent & Mersey Canal (Whitsun 1961, Meaford, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.68',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.68',
+  },
+  crt_b4c_20022_0664: {
+    id: 'crt_b4c_20022_0664',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey / Boothen / Stone / John Joules Brewery (c1970, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0664',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0664',
+  },
+  crt_b4c_20022_0657: {
+    id: 'crt_b4c_20022_0657',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey / Stone (c1910, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0657',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0657',
+  },
+  crt_b4c_20022_0656: {
+    id: 'crt_b4c_20022_0656',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey / Stone (c1910, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0656',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0656',
+  },
+  crt_b4c_20022_0655: {
+    id: 'crt_b4c_20022_0655',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey / Stone (c1910, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0655',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0655',
+  },
+  crt_b4c_20022_0654: {
+    id: 'crt_b4c_20022_0654',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey / Stone (c1910, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0654',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0654',
+  },
+  crt_b4c_extrasimage1011: {
+    id: 'crt_b4c_extrasimage1011',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey Canal (T&M)/ Stone (Undated (20th century), Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'EXTRASIMAGE1011',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE1011',
+  },
+  crt_b4c_mapsplansone1158: {
+    id: 'crt_b4c_mapsplansone1158',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey Canal. Stone, Proposed Widening of Newcastle Street Bridge (Undated (20th century), Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'MAPSPLANSONE1158',
+    url: 'https://collections.canalrivertrust.org.uk/MAPSPLANSONE1158',
+  },
+  crt_b4c_mapsplansone1157: {
+    id: 'crt_b4c_mapsplansone1157',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey Canal. Stone - Proposed Widening of Newcastle Street Bridge No.95 (Undated (20th century), Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'MAPSPLANSONE1157',
+    url: 'https://collections.canalrivertrust.org.uk/MAPSPLANSONE1157',
+  },
+  crt_b4c_bw200_1_99_104: {
+    id: 'crt_b4c_bw200_1_99_104',
+    label:
+      'Canal & River Trust Collections: Locks at Stone on the Trent & Mersey Canal (May 1971, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.104',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.104',
+  },
+  crt_b4c_bw200_1_99_103: {
+    id: 'crt_b4c_bw200_1_99_103',
+    label:
+      'Canal & River Trust Collections: Newcastle Road Bridge at Stone on the Trent & Mersey Canal (May 1971, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.103',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.103',
+  },
+  crt_b4c_bw200_1_99_102: {
+    id: 'crt_b4c_bw200_1_99_102',
+    label:
+      'Canal & River Trust Collections: The Trent & Mersey Canal near Stone (May 1971, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.102',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.102',
+  },
+  crt_b4c_bw200_1_99_52: {
+    id: 'crt_b4c_bw200_1_99_52',
+    label:
+      'Canal & River Trust Collections: Taft Bridge on the Trent & Mersey Canal (Whitsun 1958, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.52',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.52',
+  },
+  crt_b4c_bw200_1_99_24: {
+    id: 'crt_b4c_bw200_1_99_24',
+    label:
+      'Canal & River Trust Collections: Stone on the Trent & Mersey Canal (Whitsun 1955, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200.1.99.24',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.24',
+  },
+  crt_b4c_bw197_2_11_1: {
+    id: 'crt_b4c_bw197_2_11_1',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey 1956 (1956, Stone, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197.2.11.1',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.1',
+  },
+  crt_b4c_20022_0660: {
+    id: 'crt_b4c_20022_0660',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey / Sandon Lock (c1960, Sandon, Staffordshire (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0660',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0660',
+  },
+  crt_b4c_extrasimage157: {
+    id: 'crt_b4c_extrasimage157',
+    label:
+      'Canal & River Trust Collections: Trent & Mersey Canal (T&M)/ Lawton (Undated (20th century), Church Lawton / North Staffordshire border (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'EXTRASIMAGE157',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE157',
+  },
+  crt_b4c_bw192_3_2_1_30_123: {
+    id: 'crt_b4c_bw192_3_2_1_30_123',
+    label:
+      'Canal & River Trust Collections: Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954, Church Lawton / North Staffordshire border (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192.3.2.1.30.123',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.123',
+  },
+  crt_b4c_bw192_3_2_1_30_122: {
+    id: 'crt_b4c_bw192_3_2_1_30_122',
+    label:
+      'Canal & River Trust Collections: Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954, Church Lawton / North Staffordshire border (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192.3.2.1.30.122',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.122',
+  },
+  crt_b4c_bw192_3_2_1_30_121: {
+    id: 'crt_b4c_bw192_3_2_1_30_121',
+    label:
+      'Canal & River Trust Collections: Repairs at Lawton Locks on the Trent and Mersey Canal (1 August 1954, Church Lawton / North Staffordshire border (Trent & Mersey Canal))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192.3.2.1.30.121',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.121',
+  },
+  crt_b4c_crt_ddx_misc_1: {
+    id: 'crt_b4c_crt_ddx_misc_1',
+    label:
+      'Canal & River Trust Collections: Photographs and newscuttings from the Philip Weaver collection showing various waterways, boats, trains and traction engines (19th century - 20th century, Trent & Mersey Canal, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'CRT.DDX.MISC.1',
+    url: 'https://collections.canalrivertrust.org.uk/crt.ddx.misc.1',
+  },
+  crt_b4c_bwwn_22_24: {
+    id: 'crt_b4c_bwwn_22_24',
+    label:
+      'Canal & River Trust Collections: Railway rate Newton Abbot to Potteries. 1937 (1937, The Potteries, Stoke-on-Trent (china clay freight))',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BWWN.22.24',
+    url: 'https://collections.canalrivertrust.org.uk/bwwn.22.24',
+  },
+  crt_b4c_mapsplanstwo190: {
+    id: 'crt_b4c_mapsplanstwo190',
+    label:
+      'Canal & River Trust Collections: LMS Trent and Mersey Canal. (c1942, Trent & Mersey Canal, North Staffordshire)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'MAPSPLANSTWO190',
+    url: 'https://collections.canalrivertrust.org.uk/MAPSPLANSTWO190',
+  },
+  crt_b4c_crt_mc_img_2: {
+    id: 'crt_b4c_crt_mc_img_2',
+    label:
+      "Canal & River Trust Collections: Black and white photographic image of Shropshire Union and Railway Canal Carrying Company narrowboat 'Elector' (early 20th century, The Potteries / Trent & Mersey Canal, Staffordshire)",
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'CRT.MC.IMG.2',
+    url: 'https://collections.canalrivertrust.org.uk/crt.mc.img.2',
+  },
+  europeana_b4c_32_potters: {
+    id: 'europeana_b4c_32_potters',
+    label: 'Europeana / Wellcome Collection: Potters (c.1900-1930, The Potteries, Staffordshire)',
+    repository: 'Europeana / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 9200579/amdzzrwr (Wellcome V0046732)',
+    url: 'https://www.europeana.eu/item/9200579/amdzzrwr',
+  },
+  europeana_b4c_33_infant_feeding_bottles_f: {
+    id: 'europeana_b4c_33_infant_feeding_bottles_f',
+    label:
+      'Europeana / Wellcome Collection: Infant feeding bottles from various Staffordshire potteries. (19th century (objects); 20th century photo, The Potteries, Staffordshire)',
+    repository: 'Europeana / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 9200579/z7vcgdkz',
+    url: 'https://www.europeana.eu/item/9200579/z7vcgdkz',
+  },
+  europeana_b4c_34_gums_and_tongue_from_a_c: {
+    id: 'europeana_b4c_34_gums_and_tongue_from_a_c',
+    label:
+      'Europeana / Wellcome Collection: Gums and tongue from a case of lead poisoning (19th century, United Kingdom (medical occupational reference))',
+    repository: 'Europeana / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 9200579/htfdjkjj',
+    url: 'https://www.europeana.eu/item/9200579/htfdjkjj',
+  },
+  europeana_b4c_36_trentham_hall_the_poultr: {
+    id: 'europeana_b4c_36_trentham_hall_the_poultr',
+    label:
+      'Europeana / National Museum of Romanticism: Trentham Hall - The Poultry House. STAFFORDSHIRE, NO. 882. - Par estereoscópico (c.1860-1890, Trentham, Stoke-on-Trent)',
+    repository: 'Europeana / National Museum of Romanticism',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2022703/pages_Main_idt_33431_inventary_CE10457_table_FMUS_museum_MNR',
+    url: 'https://www.europeana.eu/item/2022703/pages_Main_idt_33431_inventary_CE10457_table_FMUS_museum_MNR',
+  },
+  europeana_b4c_37_prinses_margaret_preside: {
+    id: 'europeana_b4c_37_prinses_margaret_preside',
+    label:
+      'Europeana / National Archives of the Netherlands: Prinses Margaret presideert raad van curatoren van het University College of North Staffordshire te Keele (1956, Keele, North Staffordshire)',
+    repository: 'Europeana / National Archives of the Netherlands',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 1417/https___archief_nl_id_foto_a96fc302_d0b4_102d_bcf8_003048976d84',
+    url: 'https://www.europeana.eu/item/1417/https___archief_nl_id_foto_a96fc302_d0b4_102d_bcf8_003048976d84',
+  },
+  europeana_b4c_38_harry_coppelman: {
+    id: 'europeana_b4c_38_harry_coppelman',
+    label:
+      'Europeana / British Jews in the First World War: Harry Coppelman (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_COP1215_3208',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_COP1215_3208',
+  },
+  europeana_b4c_39_alexander_solomon_schwar: {
+    id: 'europeana_b4c_39_alexander_solomon_schwar',
+    label:
+      'Europeana / British Jews in the First World War: Alexander Solomon Schwartz (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SCH7284_3280',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_SCH7284_3280',
+  },
+  europeana_b4c_40_isaac_solomon_schwartz: {
+    id: 'europeana_b4c_40_isaac_solomon_schwartz',
+    label:
+      'Europeana / British Jews in the First World War: Isaac Solomon Schwartz (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SOL7734_3195',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_SOL7734_3195',
+  },
+  europeana_b4c_41_phillip_shilkoff: {
+    id: 'europeana_b4c_41_phillip_shilkoff',
+    label:
+      'Europeana / British Jews in the First World War: Phillip Shilkoff (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SHI2578_3227',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_SHI2578_3227',
+  },
+  europeana_b4c_42_percy_phillips: {
+    id: 'europeana_b4c_42_percy_phillips',
+    label:
+      'Europeana / British Jews in the First World War: Percy Phillips (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_PHI3144_3453',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_PHI3144_3453',
+  },
+  europeana_b4c_43_harry_solomon_phillips: {
+    id: 'europeana_b4c_43_harry_solomon_phillips',
+    label:
+      'Europeana / British Jews in the First World War: Harry Solomon Phillips (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_PHI5063_3258',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_PHI5063_3258',
+  },
+  europeana_b4c_44_abraham_philip_solkow: {
+    id: 'europeana_b4c_44_abraham_philip_solkow',
+    label:
+      'Europeana / British Jews in the First World War: Abraham Philip Solkow (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_SOL3030_2950',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_SOL3030_2950',
+  },
+  europeana_b4c_45_benjamin_jacobs: {
+    id: 'europeana_b4c_45_benjamin_jacobs',
+    label:
+      'Europeana / British Jews in the First World War: Benjamin Jacobs (c.1914-1918, Hanley, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_JAC6758_3248',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_JAC6758_3248',
+  },
+  europeana_b4c_46_abraham_jacobs: {
+    id: 'europeana_b4c_46_abraham_jacobs',
+    label:
+      'Europeana / British Jews in the First World War: Abraham Jacobs (c.1914-1918, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_JAC9852_2968',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_JAC9852_2968',
+  },
+  europeana_b4c_47_william_abraham_friesner: {
+    id: 'europeana_b4c_47_william_abraham_friesner',
+    label:
+      'Europeana / British Jews in the First World War: William Abraham Friesner (c.1914-1918, Longton, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_FRI7859_3209',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_FRI7859_3209',
+  },
+  europeana_b4c_48_david_rich: {
+    id: 'europeana_b4c_48_david_rich',
+    label:
+      'Europeana / British Jews in the First World War: David Rich (c.1914-1918, Hanley / Longton, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_RIC8865_3240',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_RIC8865_3240',
+  },
+  europeana_b4c_49_alec_udin: {
+    id: 'europeana_b4c_49_alec_udin',
+    label:
+      'Europeana / British Jews in the First World War: Alec Udin (c.1914-1918, North Staffordshire)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_UDI7664_3234',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_UDI7664_3234',
+  },
+  europeana_b4c_50_jacob_epstein: {
+    id: 'europeana_b4c_50_jacob_epstein',
+    label:
+      'Europeana / British Jews in the First World War: Jacob Epstein (c.1914-1918, Longton, Stoke-on-Trent)',
+    repository: 'Europeana / British Jews in the First World War',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 434/https___cms_beachshore_co_uk_media_jewsfww_EPS2130_3243',
+    url: 'https://www.europeana.eu/item/434/https___cms_beachshore_co_uk_media_jewsfww_EPS2130_3243',
+  },
+  va_b4c_o1167425: {
+    id: 'va_b4c_o1167425',
+    label: 'Victoria and Albert Museum: The Eternal City poster (1904, Hanley, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1167425',
+    url: 'https://collections.vam.ac.uk/item/O1167425/',
+  },
+  va_b4c_o1168121: {
+    id: 'va_b4c_o1168121',
+    label:
+      'Victoria and Albert Museum: Poster advertising Mrs. Wiggs of the Cabbage Patch at Theatre Royal, Hanley, 1904 (1904, Hanley, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1168121',
+    url: 'https://collections.vam.ac.uk/item/O1168121/',
+  },
+  va_b4c_o90429: {
+    id: 'va_b4c_o90429',
+    label:
+      'Victoria and Albert Museum: Album compiled by the commercial artist George Cooke, containing caricatures of performers who appeared at The Grand Theatre of Varieties, Hanley, 1903-1905 (1903-1905, Hanley, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O90429',
+    url: 'https://collections.vam.ac.uk/item/O90429/',
+  },
+  va_b4c_o93807: {
+    id: 'va_b4c_o93807',
+    label:
+      'Victoria and Albert Museum: Album compiled by the commercial artist George Cooke, containing caricatures of performers who appeared at The Grand Theatre of Varieties, Hanley, 1905-1907 (1905-1907, Hanley, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O93807',
+    url: 'https://collections.vam.ac.uk/item/O93807/',
+  },
+  va_b4c_o1078396: {
+    id: 'va_b4c_o1078396',
+    label:
+      'Victoria and Albert Museum: Pattern book by the Decorative Art Tile Company, 1881-87 (1881-1887, Hanley, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1078396',
+    url: 'https://collections.vam.ac.uk/item/O1078396/',
+  },
+  va_b4c_o201891: {
+    id: 'va_b4c_o201891',
+    label:
+      'Victoria and Albert Museum: Advertising broadsheet for Stuart Tile Works, Stoke on Trent, c.1935 (ca. 1935, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O201891',
+    url: 'https://collections.vam.ac.uk/item/O201891/',
+  },
+  va_b4c_o1728501: {
+    id: 'va_b4c_o1728501',
+    label: 'Victoria and Albert Museum: Portrait of four boys (ca. 1880s, Hanley, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1728501',
+    url: 'https://collections.vam.ac.uk/item/O1728501/',
+  },
+  va_b4c_o596451: {
+    id: 'va_b4c_o596451',
+    label:
+      'Victoria and Albert Museum: Inside a Mill; grinding bone near Moddershall (1943, Moddershall, near Stone, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596451',
+    url: 'https://collections.vam.ac.uk/item/O596451/',
+  },
+  va_b4c_o596449: {
+    id: 'va_b4c_o596449',
+    label: 'Victoria and Albert Museum: Meaford Lock, Stone (1943, Meaford, Stone, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596449',
+    url: 'https://collections.vam.ac.uk/item/O596449/',
+  },
+  va_b4c_o596450: {
+    id: 'va_b4c_o596450',
+    label: 'Victoria and Albert Museum: Coppice Mill, Stone (1943, Stone, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596450',
+    url: 'https://collections.vam.ac.uk/item/O596450/',
+  },
+  va_b4c_o596447: {
+    id: 'va_b4c_o596447',
+    label: 'Victoria and Albert Museum: The Mill, Stone (1943, Stone, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596447',
+    url: 'https://collections.vam.ac.uk/item/O596447/',
+  },
+  va_b4c_o596452: {
+    id: 'va_b4c_o596452',
+    label:
+      'Victoria and Albert Museum: Looking towards The Boar Inn, near Moddershall (1943, Moddershall, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596452',
+    url: 'https://collections.vam.ac.uk/item/O596452/',
+  },
+  va_b4c_o1104921: {
+    id: 'va_b4c_o1104921',
+    label:
+      'Victoria and Albert Museum: The Almshouses, Newcastle-under-Lyme (1943, Newcastle-under-Lyme, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1104921',
+    url: 'https://collections.vam.ac.uk/item/O1104921/',
+  },
+  va_b4c_o17273: {
+    id: 'va_b4c_o17273',
+    label:
+      'Victoria and Albert Museum: Lower Market, Newcastle-under-Lyme (1943, Newcastle-under-Lyme, Staffordshire)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O17273',
+    url: 'https://collections.vam.ac.uk/item/O17273/',
+  },
+  va_b4c_o596463: {
+    id: 'va_b4c_o596463',
+    label:
+      'Victoria and Albert Museum: Old Houses, Cheadle (1943, Cheadle, Staffordshire Moorlands)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O596463',
+    url: 'https://collections.vam.ac.uk/item/O596463/',
+  },
+  va_b4c_o1769115: {
+    id: 'va_b4c_o1769115',
+    label:
+      'Victoria and Albert Museum: Painting, showing construction work at the Barlaston Factory, watercolour, Eric Owen, Stoke-on-Trent, 1948 (1948, Barlaston, Stoke-on-Trent)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1769115',
+    url: 'https://collections.vam.ac.uk/item/O1769115/',
+  },
+  mace_b4c_atv_today_12111970_report_situation_keele_un: {
+    id: 'mace_b4c_atv_today_12111970_report_situation_keele_un',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 12.11.1970: Report on the situation at Keele University (1970, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-12111970-report-situation-keele-university (work15250)',
+    url: 'https://www.macearchive.org/films/atv-today-12111970-report-situation-keele-university',
+  },
+  mace_b4c_atv_today_14111978_keele_rapper_dancing_grou: {
+    id: 'mace_b4c_atv_today_14111978_keele_rapper_dancing_grou',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 14.11.1978: Keele Rapper Dancing Group (1978, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-14111978-keele-rapper-dancing-group (work29912)',
+    url: 'https://www.macearchive.org/films/atv-today-14111978-keele-rapper-dancing-group',
+  },
+  mace_b4c_atv_today_23011969_barlaston_school: {
+    id: 'mace_b4c_atv_today_23011969_barlaston_school',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 23.01.1969: Barlaston School (1969, Barlaston, Stoke-on-Trent)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-23011969-barlaston-school (work34694)',
+    url: 'https://www.macearchive.org/films/atv-today-23011969-barlaston-school',
+  },
+  mace_b4c_atv_today_25051973_royal_visit_newcastle_und: {
+    id: 'mace_b4c_atv_today_25051973_royal_visit_newcastle_und',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 25.05.1973: Royal Visit to Newcastle under Lyme (1973, Newcastle-under-Lyme, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-25051973-royal-visit-newcastle-under-lyme (work19283)',
+    url: 'https://www.macearchive.org/films/atv-today-25051973-royal-visit-newcastle-under-lyme',
+  },
+  mace_b4c_atv_today_28031974_three_15th_century_cottag: {
+    id: 'mace_b4c_atv_today_28031974_three_15th_century_cottag',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 28.03.1974: Three 15th Century cottages in Wolstanton (1974, Wolstanton, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef:
+      'MACE Archive: atv-today-28031974-three-15th-century-cottages-wolstanton (work20985)',
+    url: 'https://www.macearchive.org/films/atv-today-28031974-three-15th-century-cottages-wolstanton',
+  },
+  mace_b4c_atv_today_30061981_keele_university: {
+    id: 'mace_b4c_atv_today_30061981_keele_university',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 30.06.1981: Keele University (1981, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-30061981-keele-university (work65673)',
+    url: 'https://www.macearchive.org/films/atv-today-30061981-keele-university',
+  },
+  mace_b4c_midlands_news_01121965_princess_margaret_kee: {
+    id: 'mace_b4c_midlands_news_01121965_princess_margaret_kee',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 01.12.1965: Princess Margaret at Keele University (1965, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef:
+      'MACE Archive: midlands-news-01121965-princess-margaret-keele-university (work8723)',
+    url: 'https://www.macearchive.org/films/midlands-news-01121965-princess-margaret-keele-university',
+  },
+  mace_b4c_midlands_news_02021959_amalgamation_north_so: {
+    id: 'mace_b4c_midlands_news_02021959_amalgamation_north_so',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments (1959, North Staffordshire Regiment (Staffordshire))',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef:
+      'MACE Archive: midlands-news-02021959-amalgamation-north-south-staffs-regiments (work2905)',
+    url: 'https://www.macearchive.org/films/midlands-news-02021959-amalgamation-north-south-staffs-regiments',
+  },
+  mace_b4c_midlands_news_03091957_north_staffordshire_r: {
+    id: 'mace_b4c_midlands_news_03091957_north_staffordshire_r',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield (1957, North Staffordshire Regiment (Staffordshire))',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef:
+      'MACE Archive: midlands-news-03091957-north-staffordshire-regiment-lichfield (work2133)',
+    url: 'https://www.macearchive.org/films/midlands-news-03091957-north-staffordshire-regiment-lichfield',
+  },
+  mace_b4c_midlands_news_04071957_princess_margaret_kee: {
+    id: 'mace_b4c_midlands_news_04071957_princess_margaret_kee',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 04.07.1957: Princess Margaret at Keele College (1957, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-04071957-princess-margaret-keele-college (work2043)',
+    url: 'https://www.macearchive.org/films/midlands-news-04071957-princess-margaret-keele-college',
+  },
+  mace_b4c_midlands_news_05051967_news_sports_centre_ke: {
+    id: 'mace_b4c_midlands_news_05051967_news_sports_centre_ke',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 05.05.1967: News Sports centre at Keele University (1967, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef:
+      'MACE Archive: midlands-news-05051967-news-sports-centre-keele-university (work10461)',
+    url: 'https://www.macearchive.org/films/midlands-news-05051967-news-sports-centre-keele-university',
+  },
+  mace_b4c_midlands_news_13121967_hrh_princess_margaret: {
+    id: 'mace_b4c_midlands_news_13121967_hrh_princess_margaret',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 13.12.1967: HRH Princess Margaret at Keele University (1967, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef:
+      'MACE Archive: midlands-news-13121967-hrh-princess-margaret-keele-university (work11269)',
+    url: 'https://www.macearchive.org/films/midlands-news-13121967-hrh-princess-margaret-keele-university',
+  },
+  mace_b4c_midlands_news_19031963_keele_services: {
+    id: 'mace_b4c_midlands_news_19031963_keele_services',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 19.03.1963: Keele Services (1963, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-19031963-keele-services (work5925)',
+    url: 'https://www.macearchive.org/films/midlands-news-19031963-keele-services',
+  },
+  mace_b4c_midlands_news_25041960_radio_hams_day_trenth: {
+    id: 'mace_b4c_midlands_news_25041960_radio_hams_day_trenth',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 25.04.1960: Radio Hams day at Trentham Gardens (1960, Trentham Gardens, Stoke-on-Trent)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-25041960-radio-hams-day-trentham-gardens (work3698)',
+    url: 'https://www.macearchive.org/films/midlands-news-25041960-radio-hams-day-trentham-gardens',
+  },
+  mace_b4c_midlands_news_29021960_keele_college_carniva: {
+    id: 'mace_b4c_midlands_news_29021960_keele_college_carniva',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 29.02.1960: Keele College carnival (1960, Keele, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-29021960-keele-college-carnival (work3601)',
+    url: 'https://www.macearchive.org/films/midlands-news-29021960-keele-college-carnival',
+  },
+  mace_b4c_newcastle_under_lyme_octocentenary_grand_tou: {
+    id: 'mace_b4c_newcastle_under_lyme_octocentenary_grand_tou',
+    label:
+      'Media Archive for Central England (MACE): Newcastle-under-Lyme Octocentenary Grand Tourney (1973, Newcastle-under-Lyme, North Staffordshire)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: newcastle-under-lyme-octocentenary-grand-tourney (work52375)',
+    url: 'https://www.macearchive.org/films/newcastle-under-lyme-octocentenary-grand-tourney',
+  },
 } as const satisfies Record<string, SourceRecord>;

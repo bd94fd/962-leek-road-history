@@ -351,11 +351,11 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(screen.getAllByText('Official').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Secondary').length).toBeGreaterThan(0);
 
-    // All 20 VIDEOS cards share one deduplicated portal footer listing MACE (Primary) and YouTube (Secondary)
+    // All 22 VIDEOS cards share one deduplicated portal footer listing MACE (Primary) and YouTube (Secondary)
     const filmsHeading = screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' });
     const filmsSection = must(filmsHeading.closest('section'), 'filmsSection');
     const filmItems = within(filmsSection).getAllByRole('listitem');
-    expect(filmItems).toHaveLength(20);
+    expect(filmItems).toHaveLength(22);
     const maceCitations = within(filmsSection).getAllByRole('link', {
       name: /Media Archive for Central England \(MACE\) \/ BFI/i,
     });
