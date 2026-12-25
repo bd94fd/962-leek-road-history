@@ -303,10 +303,10 @@ describe('check-links markdown & allowlist helpers', () => {
 
   it('loads exact landmark and story IDs (excluding WALKING_ADVENTURES_INDEX) and validates active SPA hash params', () => {
     const validators = loadSpaHashValidators(process.cwd());
-    expect(validators.validLandmarkIds.size).toBe(132);
+    expect(validators.validLandmarkIds.size).toBe(134);
     expect(validators.validLandmarkIds.has('962-leek-road')).toBe(true);
     expect(validators.validLandmarkIds.has('nls-6inch')).toBe(false);
-    expect(validators.validStoryIds.size).toBe(58);
+    expect(validators.validStoryIds.size).toBe(60);
     expect(validators.validStoryIds.has('steam-trains-down-the-road')).toBe(true);
     expect(validators.validStoryIds.has('trains-canal')).toBe(false);
     expect(validators.validTrailIds.has('trains-canal')).toBe(true);

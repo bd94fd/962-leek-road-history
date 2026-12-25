@@ -4228,6 +4228,134 @@
         ],
         "revision": 2
       }
+    },
+    "story:milton-village-parish-and-cruck-house": {
+      "male": {
+        "src": "/audio/male/story-milton-village-parish-and-cruck-house.mp3",
+        "durationSec": 103.23,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.11
+          },
+          {
+            "startSec": 3.71,
+            "endSec": 20.99
+          },
+          {
+            "startSec": 21.41,
+            "endSec": 42.45
+          },
+          {
+            "startSec": 42.87,
+            "endSec": 63.16
+          },
+          {
+            "startSec": 63.58,
+            "endSec": 82.01
+          },
+          {
+            "startSec": 82.43,
+            "endSec": 103.23
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-milton-village-parish-and-cruck-house.mp3",
+        "durationSec": 94.36,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.77
+          },
+          {
+            "startSec": 3.37,
+            "endSec": 18.56
+          },
+          {
+            "startSec": 18.98,
+            "endSec": 38.79
+          },
+          {
+            "startSec": 39.21,
+            "endSec": 57.51
+          },
+          {
+            "startSec": 57.93,
+            "endSec": 75.02
+          },
+          {
+            "startSec": 75.44,
+            "endSec": 94.36
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:norton-in-the-moors-and-st-bartholomews": {
+      "male": {
+        "src": "/audio/male/story-norton-in-the-moors-and-st-bartholomews.mp3",
+        "durationSec": 97.57,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.28
+          },
+          {
+            "startSec": 3.88,
+            "endSec": 21.59
+          },
+          {
+            "startSec": 22.01,
+            "endSec": 41.57
+          },
+          {
+            "startSec": 41.99,
+            "endSec": 61.94
+          },
+          {
+            "startSec": 62.36,
+            "endSec": 78.42
+          },
+          {
+            "startSec": 78.84,
+            "endSec": 97.57
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-norton-in-the-moors-and-st-bartholomews.mp3",
+        "durationSec": 88.77,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.19
+          },
+          {
+            "startSec": 3.79,
+            "endSec": 20.62
+          },
+          {
+            "startSec": 21.04,
+            "endSec": 40.05
+          },
+          {
+            "startSec": 40.47,
+            "endSec": 57.6
+          },
+          {
+            "startSec": 58.02,
+            "endSec": 72.07
+          },
+          {
+            "startSec": 72.49,
+            "endSec": 88.77
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

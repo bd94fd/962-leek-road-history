@@ -3923,6 +3923,30 @@
     }
   },
   {
+    "file": "pasttrack_1960_cruck_house_easters_road_milton_10682.jpg",
+    "caption": "1960 view of the medieval cruck-built house on Easters Road, Milton before demolition (10682)",
+    "alt": "Black-and-white 1960 architectural photograph of the historic timber cruck-framed cottage on Easters Road close to Leek Road in Milton shortly before its demolition",
+    "category": "Historic Photographs",
+    "source": "Staffordshire Past Track",
+    "archiveRef": "Past Track 10682 (5/10682)",
+    "sourceId": "pasttrack_10682",
+    "date": "1960",
+    "creator": "Staffordshire Past Track Archive",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10682",
+    "v": {
+      "480": "a8681dff",
+      "w": 486,
+      "h": 720,
+      "p": "p",
+      "f": "a3cb9505",
+      "a": {
+        "480": "219ef51d",
+        "f": "eff7b7fd"
+      }
+    }
+  },
+  {
     "file": "pasttrack_1963_bedford_street_lock_mellors_millers_38342.jpg",
     "caption": "October 1963 Bert Bentley view of Bedford Street Lock and Mellor's Millers on the Caldon Canal, Hanley (Past Track 38342)",
     "alt": "Black-and-white October 1963 photograph of Bedford Street staircase lock gates on the Caldon Canal overlooked by the tall brick warehouse of Mellor's Millers",
@@ -4687,6 +4711,30 @@
       "a": {
         "480": "921816cc",
         "f": "63cdd0ec"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1964_view_from_norton_lane_towards_bagnal_33183.jpg",
+    "caption": "View from Norton Lane towards Bagnall, Stoke-on-Trent (June 1964) — Staffordshire Past Track (33183)",
+    "alt": "Archival photograph (June 1964) from Staffordshire Past Track record 33183 showing View from Norton Lane towards Bagnall, Stoke-on-Trent, Stoke-on-Trent corridor.",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 33183 (SD1480/035-01 (204/33183))",
+    "sourceId": "pasttrack_p6a3_33183",
+    "creator": "Bert Bentley",
+    "date": "June 1964",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33183",
+    "v": {
+      "480": "3a35d33a",
+      "w": 720,
+      "h": 480,
+      "p": "p",
+      "f": "23da7099",
+      "a": {
+        "480": "465b46f4",
+        "f": "f51599b8"
       }
     }
   },
