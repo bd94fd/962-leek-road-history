@@ -67,6 +67,141 @@ ALL_TONES = (
     "investigative",
 )
 
+# Stories upgraded to the Expanded From-0 Craft & Inline Photo Cohesion standard (Wave 1 of 8)
+EXPANDED_STORY_IDS: frozenset[str] = frozenset(
+    {
+        "962-leek-road-trent-terrace",
+        "abbey-hulton-interwar-estates-sutton-dwellings",
+        "bagnall-and-corridor-churches",
+        "bentilee-ubberley-postwar-renewal",
+        "berry-hill-colliery-and-brickworks",
+        "botteslow-eastwood-industrial-corridor",
+        "botteslow-manor-brook-house",
+        "bucknall-farms-allotments-charities",
+    }
+)
+
+COHESION_STOP_WORDS: frozenset[str] = frozenset(
+    {
+        "about",
+        "across",
+        "after",
+        "again",
+        "along",
+        "already",
+        "also",
+        "among",
+        "another",
+        "archive",
+        "archival",
+        "around",
+        "because",
+        "became",
+        "before",
+        "behind",
+        "below",
+        "beside",
+        "between",
+        "beyond",
+        "both",
+        "built",
+        "captures",
+        "century",
+        "close",
+        "could",
+        "decade",
+        "decades",
+        "documents",
+        "during",
+        "early",
+        "every",
+        "first",
+        "from",
+        "here",
+        "historic",
+        "history",
+        "illustrates",
+        "into",
+        "just",
+        "kept",
+        "later",
+        "local",
+        "long",
+        "looking",
+        "made",
+        "many",
+        "marks",
+        "modern",
+        "more",
+        "most",
+        "much",
+        "near",
+        "nearby",
+        "nearly",
+        "never",
+        "next",
+        "once",
+        "only",
+        "open",
+        "other",
+        "over",
+        "part",
+        "past",
+        "photograph",
+        "photographed",
+        "place",
+        "preserves",
+        "proves",
+        "records",
+        "same",
+        "shows",
+        "since",
+        "site",
+        "some",
+        "soon",
+        "still",
+        "stoke",
+        "stood",
+        "story",
+        "such",
+        "than",
+        "that",
+        "their",
+        "them",
+        "then",
+        "there",
+        "these",
+        "they",
+        "this",
+        "those",
+        "three",
+        "through",
+        "time",
+        "today",
+        "toward",
+        "towards",
+        "trent",
+        "under",
+        "until",
+        "very",
+        "view",
+        "views",
+        "well",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "while",
+        "with",
+        "within",
+        "without",
+        "would",
+        "year",
+        "years",
+    }
+)
+
 # Mirrors src/test/storyAudioAlignment.test.tsx STOP_WORDS
 AUDIO_STOP_WORDS = {
     "about",
@@ -407,18 +542,72 @@ def find_didyouknow_5gram_overlap(paragraphs: list[str], did_you_know: str) -> l
     return overlaps
 
 
+def extract_cohesion_terms(text: str) -> set[str]:
+    """Extract normalized meaningful content words and 4-digit years for photo-to-paragraph cohesion."""
+    norm = text.lower().replace("’", "'")
+    words = {
+        w
+        for w in re.findall(r"[a-z]{4,}", norm)
+        if w not in COHESION_STOP_WORDS
+    }
+    years = set(re.findall(r"\b(?:1\d{3}|20\d{2})\b", norm))
+    return words | years
+
+
+def has_inline_photo_cohesion(
+    paragraph: str,
+    cue: dict[str, Any],
+    manifest_caption: str = "",
+) -> bool:
+    """Return True if an inline photo shares meaningful subject/place terms with its paragraph."""
+    para_terms = extract_cohesion_terms(paragraph)
+    cue_text = " ".join(
+        [
+            str(cue.get("whatItShows") or ""),
+            str(cue.get("whyItMatters") or ""),
+            manifest_caption,
+        ]
+    )
+    cue_terms = extract_cohesion_terms(cue_text)
+    if not para_terms or not cue_terms:
+        return False
+    shared = para_terms & cue_terms
+    if len(shared) >= 2:
+        return True
+    # Also accept singular/plural or prefix-stem overlap (e.g. farm/farms, church/churches, brick/brickworks)
+    stem_hits: set[str] = set()
+    for pt in para_terms:
+        if len(pt) < 5:
+            continue
+        p_stem = pt[:5]
+        for ct in cue_terms:
+            if len(ct) >= 5 and ct.startswith(p_stem):
+                stem_hits.add(p_stem)
+                break
+    return len(shared | stem_hits) >= 2
+
+
 def evaluate_craft_gates(
     story: dict[str, Any],
     readability: dict[str, float | int],
     clutter: list[str],
     wider_leaks: list[str],
+    manifest_by_file: dict[str, dict[str, Any]] | None = None,
 ) -> list[str]:
-    """Evaluate all approved pilot craft gates and return a list of failure messages."""
+    """Evaluate all craft gates (including Expanded From-0 gates) and return failure messages."""
     failures: list[str] = []
     paragraphs = story["paragraphs"]
+    is_expanded = story.get("id") in EXPANDED_STORY_IDS
 
-    if not (4 <= len(paragraphs) <= 6):
-        failures.append(f"paragraphs.length={len(paragraphs)} (must be 4..6)")
+    if is_expanded:
+        if not (8 <= len(paragraphs) <= 20):
+            failures.append(f"expanded story paragraphs.length={len(paragraphs)} (must be 8..20)")
+        body_words = len(re.findall(r"[A-Za-z0-9’'-]+", " ".join(paragraphs)))
+        if body_words < 450:
+            failures.append(f"expanded story bodyWords={body_words} (< 450)")
+    elif not (4 <= len(paragraphs) <= 20):
+        failures.append(f"paragraphs.length={len(paragraphs)} (must be 4..20)")
+
     if readability["fkGrade"] > 9.5:
         failures.append(f"fkGrade={readability['fkGrade']} > 9.5")
     if readability["avgSentenceWords"] > 18.0:
@@ -433,8 +622,9 @@ def evaluate_craft_gates(
 
     body_for_dashes = " ".join([story["hook"], *paragraphs, story["spotToday"], story["didYouKnow"]])
     em_dash_count = body_for_dashes.count("—")
-    if em_dash_count > 2:
-        failures.append(f"em-dashes={em_dash_count} > 2")
+    em_dash_limit = 4 if len(paragraphs) >= 8 else 2
+    if em_dash_count > em_dash_limit:
+        failures.append(f"em-dashes={em_dash_count} > {em_dash_limit}")
 
     if clutter:
         failures.append(f"catalogue/source clutter: {'; '.join(clutter)}")
@@ -458,8 +648,20 @@ def evaluate_craft_gates(
     seen_what: dict[str, str] = {}
     for cue in story["inlinePhotos"]:
         p_idx = cue.get("paragraphIndex")
-        if isinstance(p_idx, int):
+        if not isinstance(p_idx, int) or p_idx < 0 or p_idx >= len(paragraphs):
+            failures.append(
+                f"inline photo {cue['file']} has out-of-range paragraphIndex={p_idx} (paragraphs={len(paragraphs)})"
+            )
+        else:
             cues_by_para[p_idx] += 1
+            if is_expanded:
+                m_cap = ""
+                if manifest_by_file and cue["file"] in manifest_by_file:
+                    m_cap = str(manifest_by_file[cue["file"]].get("caption") or "")
+                if not has_inline_photo_cohesion(paragraphs[p_idx], cue, m_cap):
+                    failures.append(
+                        f"expanded story inline photo {cue['file']} lacks topic cohesion with paragraphs[{p_idx}]"
+                    )
         raw_what = str(cue.get("whatItShows") or "").strip()
         if raw_what:
             norm_what = re.sub(r"\s+", " ", raw_what.lower())
@@ -483,9 +685,12 @@ def evaluate_craft_gates(
             else:
                 seen_why[norm_why] = cue["file"]
 
+    max_cues_per_para = 1 if is_expanded else 3
     for p_idx, count in sorted(cues_by_para.items()):
-        if count > 3:
-            failures.append(f"paragraphIndex {p_idx} has {count} inline photo cues (> 3)")
+        if count > max_cues_per_para:
+            failures.append(
+                f"paragraphIndex {p_idx} has {count} inline photo cues (> {max_cues_per_para})"
+            )
 
     if wider_leaks:
         failures.append(f"wider_potteries_unpinned leak(s): {', '.join(wider_leaks)}")
@@ -905,7 +1110,9 @@ def main() -> int:
             if data["manifestByFile"].get(cue["file"], {}).get("linkageScope") == "wider_potteries_unpinned":
                 wider_leaks.append(f"inline:{cue['file']}")
 
-        craft_failures = evaluate_craft_gates(st, readability, clutter, wider_leaks)
+        craft_failures = evaluate_craft_gates(
+            st, readability, clutter, wider_leaks, manifest_by_file=data["manifestByFile"]
+        )
         craft_failures.extend(cross_story_cue_failures.get(st["id"], []))
         craft_gate_failures_total += len(craft_failures)
 
