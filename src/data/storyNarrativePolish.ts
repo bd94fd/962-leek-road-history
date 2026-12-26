@@ -1073,42 +1073,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'canal-milemarker-winding-hole': [
     {
-      file: 'pasttrack_1963_brittains_paper_works_commercial_road_hanl_38454.jpg',
-      paragraphIndex: 3,
+      file: 'commons_2003_replica_milemarker_by_caldon_canal_north_6076486.jpg',
+      paragraphIndex: 2,
       whatItShows:
-        "Brittains' paper works on Commercial Road in Hanley, photographed by Bert Bentley in August 1963.",
+        'A 2003 replica cast-iron milemarker beside the Caldon Canal north of Stanley Road bridge.',
       whyItMatters:
-        'Shows the red-brick mill buildings that carried on the Fourdrinier pottery-tissue tradition for over a century.',
+        'Marks the towpath distance posts that guided coal boats moving along the Caldon Canal toward Ivy House wharf.',
+    },
+    {
+      file: 'pasttrack_1963_brittains_paper_works_commercial_road_hanl_38454.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Brittains’ red-brick paper works on Commercial Road in Hanley, photographed by Bert Bentley in August 1963.',
+      whyItMatters:
+        'Shows the tall chimneys and brick ranges beside Joiners Square that carried Fourdrinier’s pottery-tissue trade into the twentieth century.',
     },
     {
       file: 'pasttrack_1930_brittain_s_paper_mills_caldon_canal_30470.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        "Brittains' sister paper mill beside the Caldon Canal at Cheddleton during the 1930s.",
+        'Brittains’ sister paper mill beside the Caldon Canal at Cheddleton during the 1930s.',
       whyItMatters:
-        'Highlights how the same company used the Caldon Canal corridor to link its Hanley and Moorlands mills.',
+        'Illustrates the Moorlands end of the canal corridor that linked Cheddleton directly to Brittains’ Hanley works by water.',
     },
     {
       file: 'commons_2015_joiners_square_caldon_canal_5576721.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows: 'The Caldon Canal near Joiners Square in July 2015 after industrial clearance.',
       whyItMatters:
-        "Contrasts today's calm waterside gateway with the crowded nineteenth-century mill yard.",
-    },
-    {
-      file: 'commons_2003_replica_milemarker_by_caldon_canal_north_6076486.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Replica cast-iron milemarker beside the Caldon Canal north of Stanley Road bridge in 2003.',
-      whyItMatters:
-        'Shows how traditional canal distance posts guided boatmen along the cut toward Leek and Froghall.',
-    },
-    {
-      file: 'commons_2003_replica_milemarker_by_the_caldon_canal_s_6076500.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Replica Caldon Canal milemarker in Stoke-on-Trent photographed in 2003.',
-      whyItMatters:
-        'Highlights the restored milepost series matching the historic milemarker near Bucknall.',
+        'Contrasts today’s calm canal water with the bustling nineteenth-century paper mill wharf that once lined these banks.',
     },
   ],
   'when-bombs-fell-1942': [
@@ -1182,59 +1175,51 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'coal-miners-under-bucknall': [
     {
       file: 'potteries_1880_os_hanley_bucknall_colliery.png',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        '1880 map extract showing the Hanley and Bucknall Colliery shafts and railway sidings at Fellbrook.',
+        'An 1880 map extract showing the Hanley and Bucknall Colliery shafts and railway sidings at Fellbrook.',
       whyItMatters:
-        'Pins down the exact industrial footprint of the pit complex directly beside Leek Road and Abbey Lane.',
-    },
-    {
-      file: 'pasttrack_1964_abbey_lane_38824.png',
-      paragraphIndex: 2,
-      whatItShows:
-        'Abbey Lane looking north from Heath House Lane in October 1964, with the old colliery ground on the right.',
-      whyItMatters:
-        'Shows the scarred pit land just before post-war housing and greenery erased the last surface traces.',
+        'Maps the exact pithead footprint east of Leek Road where wagons rolled directly onto the Biddulph Valley railway.',
     },
     {
       file: 'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 5,
       whatItShows:
-        "Bert Bentley's October 1964 view west along Whitehouse Road from Blakelow in Abbey Hulton.",
+        'Bert Bentley’s October 1964 view west along Whitehouse Road from Blakelow in Abbey Hulton.',
       whyItMatters:
-        'Captures the Blakelow ridge where colliery workings once sat directly beneath neighbourhood streets.',
-    },
-    {
-      file: 'potteries_1903_man_engulfed_terrible_accident_in_hanley_image.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A 1903 illustrated newspaper report showing a sudden pitshaft collapse in St John Street, Hanley.',
-      whyItMatters:
-        'Shows the real danger of shallow, unmapped coal workings lying directly beneath Potteries streets and houses.',
-    },
-    {
-      file: 'pasttrack_1965_the_view_from_grove_road_fenton_39503.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The industrial view looking across Fenton from Grove Road, photographed by Bert Bentley in March 1965.',
-      whyItMatters:
-        'Captures the chimneys, marl holes, and colliery skyline that surrounded the Bucknall and Hanley coalfield.',
-    },
-    {
-      file: 'mace_w3_atv_today_21011972_miners_welfare_club.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'ATV Today television broadcast still (21 January 1972) filmed inside a North Staffordshire Miners Welfare Club during the 1972 national coal strike (MACE Archive).',
-      whyItMatters:
-        'Captures the everyday solidarity and welfare-club social life of North Staffordshire colliery communities during the winter 1972 miners strike.',
+        'Frames the Blakelow ridge where Victorian colliery workings crowded beneath future Abbey Hulton streets.',
     },
     {
       file: 'geograph_2020_old_train_line_pathway_site_of_the_6371088.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 9,
       whatItShows:
-        'Old Train Line Pathway, Site of the former Adderley Green Colliery in Bucknall, Stoke-on-Trent (January 2020).',
+        'The reclaimed mineral railway pathway crossing the former Adderley Green Colliery site near Bucknall in January 2020.',
       whyItMatters:
-        'Traces the old mineral railway line across the former Adderley Green Colliery site near Bucknall.',
+        'Follows the old rail corridor that once hauled deep-mined coal out from Adderley Green and Berry Hill.',
+    },
+    {
+      file: 'potteries_1903_man_engulfed_terrible_accident_in_hanley_image.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'A 1903 illustrated newspaper report depicting a sudden pitshaft collapse in St John Street, Hanley.',
+      whyItMatters:
+        'Captures the terrifying surface danger posed by shallow, unmapped coal shafts hidden beneath busy Potteries streets.',
+    },
+    {
+      file: 'mace_w3_atv_today_21011972_miners_welfare_club.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'An ATV Today broadcast still from 21 January 1972 filmed inside a North Staffordshire Miners Welfare Club during the winter coal strike.',
+      whyItMatters:
+        'Shows the close-knit pit community solidarity that endured through nationalisation and hard coalfield disputes.',
+    },
+    {
+      file: 'pasttrack_1964_abbey_lane_38824.png',
+      paragraphIndex: 12,
+      whatItShows:
+        'Abbey Lane looking north from Heath House Lane in October 1964, with the old Fellbrook colliery ground on the right.',
+      whyItMatters:
+        'Records the scarred pit land off Abbey Lane just before modern housing and grass covered the last surface traces.',
     },
   ],
   'waterwheel-flint-mill': [
@@ -1965,117 +1950,74 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'carmountside-and-bucknall-war-memorials': [
     {
-      file: 'potteries_1914_purple_cross_horses_in_the_war_image.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A First World War Purple Cross card from 1914–1918 commemorating horses sent to the front.',
-      whyItMatters:
-        'Reflects the local wartime fundraising and remembrance culture that touched families across the Potteries.',
-    },
-    {
       file: 'pasttrack_1915_north_staffordshire_regiment_soldiers_27565.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'North Staffordshire Regiment soldiers, Belgium in Hanley (September 1915, Staffordshire Past Track 27565).',
-      whyItMatters:
-        'Pictures North Staffordshire Regiment troops resting in Belgium in September 1915, far from the kilns of home.',
-    },
-    {
-      file: 'europeana_b4c_40_isaac_solomon_schwartz.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'A First World War portrait of Isaac Solomon Schwartz from Hanley.',
-      whyItMatters:
-        'Highlights how the Great War reached into every corner of Hanley and its neighbouring valley communities.',
-    },
-    {
-      file: 'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'A First World War military funeral procession passing Milton crossroads on Leek Road around 1915–1920.',
-      whyItMatters: "Captures the raw grief of the corridor's communities during the Great War.",
-    },
-    {
-      file: 'flickr_2022_52066686095_grey_day_modernism_carmountside_cremator.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Modernist brick chapels and tower of Carmountside Crematorium in 2022.',
+        'North Staffordshire Regiment soldiers resting behind the lines in Belgium in September 1915.',
       whyItMatters:
-        'Shows the distinctive 1938 civic architecture designed for Stoke-on-Trent on the hillside north of Bucknall.',
-    },
-    {
-      file: 'pasttrack_1915_the_dyke_brothers_machine_gun_corps_27614.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'The Dyke brothers, Machine Gun Corps in Hanley (c. 1915–1916, Staffordshire Past Track 27614).',
-      whyItMatters:
-        'Portrays the Dyke brothers in Machine Gun Corps uniform, showing how single Potteries households sent multiple sons to the front.',
-    },
-    {
-      file: 'flickr_39205757732.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The Commonwealth War Graves Commission Second World War memorial at Carmountside Crematorium in 2017.',
-      whyItMatters:
-        'Honours service personnel cremated at Carmountside whose names are preserved on the stone screen wall.',
-    },
-    {
-      file: 'geograph_2026_hanley_war_memorial_8455784.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Hanley War Memorial photographed in 2026.',
-      whyItMatters:
-        'Pairs Hanley civic remembrance with the Bucknall and Carmountside war memorials along the corridor.',
-    },
-    {
-      file: 'pasttrack_1914_tom_simpson_of_burslem_27039.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Tom Simpson of Burslem in Hanley (c. 1914–1918, Staffordshire Past Track 27039).',
-      whyItMatters:
-        'Puts a human face on the local men from across the Six Towns whose names fill the corridor’s stone war memorials.',
-    },
-    {
-      file: 'flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Panel 1 of the Carmountside Crematorium Second World War Fallen Memorial, photographed in 2018.',
-      whyItMatters:
-        'Shows the engraved roll of local and regional names maintained inside the quiet cemetery grounds.',
-    },
-    {
-      file: 'flickr_2010_39205758552_carmountside_ww2_fallen_panel_3.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Panel 3 of the Second World War Roll of Honour at Carmountside.',
-      whyItMatters:
-        'Records individual local names commemorated on the hillside memorial panels serving Bucknall and Stoke-on-Trent.',
-    },
-    {
-      file: 'europeana_b4c_39_alexander_solomon_schwartz.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'A First World War portrait of Alexander Solomon Schwartz from Hanley.',
-      whyItMatters:
-        'Remembers one of the young Hanley men who served during the First World War alongside neighbours from Bucknall and Northwood.',
+        'Pictures local county troops overseas, far from the clay yards and kilns of Hanley and Bucknall.',
     },
     {
       file: 'europeana_b4c_38_harry_coppelman.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'A First World War portrait of Harry Coppelman from Hanley.',
+      paragraphIndex: 2,
+      whatItShows: 'A First World War portrait of Hanley serviceman Harry Coppelman.',
       whyItMatters:
-        'Puts a human face to the local Hanley families whose sons marched away between 1914 and 1918.',
+        'Puts a human face to the Hanley families whose sons served alongside neighbours from Bucknall and Northwood.',
+    },
+    {
+      file: 'pasttrack_1915_the_dyke_brothers_machine_gun_corps_27614.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Hanley’s Dyke brothers photographed together in Machine Gun Corps uniform around 1915–1916.',
+      whyItMatters:
+        'Shows how single Potteries households sent multiple sons to the front, echoing Bucknall’s Oates brothers.',
+    },
+    {
+      file: 'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A First World War military funeral procession passing Milton crossroads along Leek Road around 1915–1920.',
+      whyItMatters:
+        'Captures the quiet grief that met wartime processions moving through the corridor’s own villages.',
+    },
+    {
+      file: 'geograph_2026_hanley_war_memorial_8455784.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Hanley War Memorial photographed in 2026.',
+      whyItMatters:
+        'Links Hanley’s civic memorial with Bucknall’s stone obelisk and the parish memorials along the corridor.',
+    },
+    {
+      file: 'flickr_2022_52066686095_grey_day_modernism_carmountside_cremator.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'The 1938 modernist brick chapels and tower of Carmountside Crematorium photographed in 2022.',
+      whyItMatters:
+        'Shows the distinctive civic landmark built on the hillside north of Bucknall just before the Second World War.',
+    },
+    {
+      file: 'flickr_39205757732.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'The Commonwealth War Graves Commission Second World War stone screen wall at Carmountside Crematorium in 2017.',
+      whyItMatters:
+        'Honours Second World War airmen, sailors, and soldiers cremated at Stoke-on-Trent.',
+    },
+    {
+      file: 'flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'Panel 1 of the Carmountside Crematorium Second World War Fallen Memorial, photographed in 2018.',
+      whyItMatters:
+        'Shows the engraved stone roll of names preserved inside the quiet hillside memorial court.',
     },
     {
       file: 'mace_b4c_74_midlands_news_02021959_amalgamation.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
-        'A 1959 Midlands News television still showing the formal amalgamation of the North and South Staffordshire Regiments.',
+        'A 2 February 1959 Midlands News still recording the amalgamation of the North and South Staffordshire Regiments.',
       whyItMatters:
-        'Marks the historic closing chapter of the North Staffordshire Regiment in which so many Bucknall, Hanley, and Milton soldiers served.',
-    },
-    {
-      file: 'mace_b4c_75_midlands_news_03091957_north_staffor.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'A 1957 Midlands News television still showing the North Staffordshire Regiment parading in Lichfield.',
-      whyItMatters:
-        'Captures the county regiment on parade just over a decade after the Second World War names were carved onto the Carmountside memorial panels.',
+        'Marks the closing chapter of the North Staffordshire Regiment in which so many corridor men served.',
     },
   ],
   'village-school-and-st-marys': [
@@ -2204,57 +2146,59 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'bucknall-hospital-and-ash-hall': [
     {
       file: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'The 1902 architectural block plan of the Hanley, Stoke and Fenton Joint Infectious Diseases Hospital at Bucknall.',
+        'Elijah Jones’s 1902 architectural block plan of the Hanley, Stoke and Fenton Joint Infectious Diseases Hospital at Bucknall.',
       whyItMatters:
-        'Shows how separate pavilion blocks were spaced apart to stop deadly fevers spreading between wards.',
-    },
-    {
-      file: 'commons_2012_bucknall_hospital_4255253.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        "Bucknall Hospital's Victorian red-brick buildings and entrance on Eaves Lane in September 2012.",
-      whyItMatters:
-        'Captures the original nineteenth-century brickwork shortly before site clearance.',
-    },
-    {
-      file: 'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'The Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
-      whyItMatters:
-        "Preserves a final glimpse of the hospital's pavilion design before demolition.",
-    },
-    {
-      file: 'flickr_2016_29646633540_bucknall_hospital_stoke_on_trent_sta.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Bucknall Isolation Hospital, Eaves Lane (pre-demolition view, founded 1886) (22 September 2016, photographed by Jenna Goodwin).',
-      whyItMatters:
-        'Records the main red-brick entrance range of the 1886 Bucknall Isolation Hospital off Eaves Lane shortly before demolition.',
+        'Shows how detached fever pavilions were spaced across wide lawns so hillside breezes could separate infectious wards.',
     },
     {
       file: 'flickr_2016_29940589385_bucknall_hospital_stoke_on_trent_sta.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'Bucknall Isolation Hospital, Eaves Lane ward block (pre-demolition view, founded 1886) (22 September 2016, photographed by Jenna Goodwin).',
+        'One of the detached red-brick fever ward blocks at Bucknall Isolation Hospital on Eaves Lane, photographed in September 2016.',
       whyItMatters:
-        'Shows one of the detached fever ward pavilions built to keep infectious patients separated on the windy hillside.',
+        'Illustrates the airy ward architecture that cut scarlet fever mortality to 1.6 percent in 1894.',
     },
     {
-      file: 'flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg',
+      file: 'flickr_2016_29646633540_bucknall_hospital_stoke_on_trent_sta.jpg',
       paragraphIndex: 3,
-      whatItShows: 'Bucknall Hospital buildings on Eaves Lane photographed in 2016.',
+      whatItShows:
+        'The main red-brick entrance range of the 1886 Bucknall Isolation Hospital off Eaves Lane in September 2016.',
       whyItMatters:
-        'Preserves the look of the former isolation hospital complex on the ridge above Bucknall before modern redevelopment.',
+        'Shows the gateway that welcomed rising waves of scarlet fever admissions after smallpox was excluded in 1897.',
     },
     {
       file: 'flickr_2016_29857448721_bucknall_hospital_stoke_on_trent_s.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 4,
       whatItShows:
-        'Bucknall Hospital, Stoke on Trent, Staffordshire in Bucknall, Stoke-on-Trent (September 2016).',
+        'The wider Bucknall Hospital grounds and spaced ward ranges off Eaves Lane, photographed in September 2016.',
       whyItMatters:
-        'Records the historic isolation hospital grounds in Bucknall that served the Potteries from 1886 onward.',
+        'Captures the generous hillside site that expanded to 161 beds and 776 patients by 1913.',
+    },
+    {
+      file: 'flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Bucknall Hospital’s brick ward ranges on the Eaves Lane ridge, photographed in 2016.',
+      whyItMatters:
+        'Preserves the complex that shifted from childhood fevers to a 32-bed Chest Ward for miners and potters in 1963.',
+    },
+    {
+      file: 'commons_2012_bucknall_hospital_4255253.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Bucknall Hospital’s Victorian red-brick buildings and entrance gate on Eaves Lane in September 2012.',
+      whyItMatters:
+        'Records the original nineteenth-century brickwork still standing guard after decades of NHS and Abbey View Rehab care.',
+    },
+    {
+      file: 'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'The old Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
+      whyItMatters:
+        'Preserves a final glimpse of the hillside pavilion design just before clearance made way for modern housing.',
     },
   ],
   'medieval-buckenhale-manor-and-subsidies': [
@@ -4307,56 +4251,57 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1860_christ_church_cobridge_30217.jpg',
       paragraphIndex: 1,
       whatItShows:
-        '1860 view of Christ Church, Cobridge, fifteen years after its 1845 chapelry district stretched across Sneyd Green and Abbey Hulton.',
+        'An 1860 view of Christ Church, Cobridge, fifteen years after its 1845 chapelry district stretched across Sneyd Green and Abbey Hulton.',
       whyItMatters:
-        'Shows the early Victorian Anglican parish hub that later shared boundary changes with Northwood and Burslem.',
+        'Shows the early Victorian Anglican parish church that anchored Cobridge and its neighbouring hillside estates.',
     },
     {
       file: 'pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'October 1963 photograph of Sacred Heart Roman Catholic Church on Jasper Street, Hanley.',
+        'Bert Bentley’s October 1963 view of Sacred Heart Roman Catholic Church on Jasper Street, Hanley.',
       whyItMatters:
-        'Documents the permanent church that replaced the old Foundry Lane chapel school in October 1891.',
+        'Documents the permanent church that replaced the Foundry Lane chapel school in October 1891.',
     },
     {
       file: 'pasttrack_1963_st_michaels_anglican_mission_church_buckna_38314.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
         'September 1963 Bert Bentley view of St Michael’s Anglican Mission Church on Bucknall Old Road, Hanley.',
       whyItMatters:
-        'Captures the brick corridor mission whose marriage registration finally closed in June 2024.',
+        'Captures the red-brick neighbourhood mission church that served working terraces halfway down toward the valley.',
     },
     {
       file: 'pasttrack_st_margaret_s_mission_church_victori_38754.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
         'December 1962 photograph of St Margaret’s Mission Church on Victoria Road, Fenton Low.',
       whyItMatters:
-        'Illustrates how small mission churches served terraced industrial streets between Hanley and Fenton.',
-    },
-    {
-      file: 'potteries_1963_1964_abbey_lane_rc_junior_school.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        '1963–1964 view of the Roman Catholic Junior School on Abbey Lane beside Our Lady and St Benedict.',
-      whyItMatters:
-        'Shows the parish classroom life linked to the corridor schools recorded in Parliamentary education returns.',
+        'Illustrates the modest hall-style mission built to reach shift workers along industrial streets between Hanley and Fenton.',
     },
     {
       file: 'commons_2006_st_benedict_abbey_hulton_197901.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 7,
       whatItShows:
-        'July 2006 photograph of Our Lady and St Benedict Roman Catholic Church in Abbey Hulton.',
+        'July 2006 photograph of Our Lady and St Benedict Roman Catholic Church on Abbey Lane in Abbey Hulton.',
       whyItMatters:
-        'Shows how the 1938 Abbey Hulton parish church still anchors the neighbourhood decades after 1960s views.',
+        'Shows the 1938 Abbey Hulton parish church built to serve the expanding interwar estates.',
+    },
+    {
+      file: 'potteries_1963_1964_abbey_lane_rc_junior_school.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        '1963–1964 view of the Roman Catholic Junior School on Abbey Lane right beside Our Lady and St Benedict.',
+      whyItMatters:
+        'Captures the brick parish classrooms that stood beside corridor altars for generations.',
     },
     {
       file: 'commons_2012_sacred_heart_church_hanley_3006990.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'June 2012 view of Sacred Heart Roman Catholic Church in Hanley.',
+      paragraphIndex: 10,
+      whatItShows:
+        'June 2012 photograph of the Church of the Sacred Heart on Jasper Street in Hanley.',
       whyItMatters:
-        'Pairs with the 1963 street view to show the enduring Victorian Catholic landmark serving Hanley.',
+        'Shows Hanley’s Victorian Catholic landmark still anchoring its neighbourhood more than a century after opening.',
     },
   ],
   'corridor-breweries-bakeries-and-markets': [
@@ -4364,20 +4309,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'potteries_1904_abbey_hulton_corn_mill.jpg',
       paragraphIndex: 0,
       whatItShows:
-        '1904 photograph of Abbey Hulton Corn Mill along the northern edge of the Bucknall corridor.',
+        'A 1904 published illustration of Abbey Hulton Corn Mill standing along the River Trent.',
       whyItMatters:
-        'Anchors the grain-milling end of local bread supply before flour reached nearby village and town bakehouses.',
+        'Anchors the grain-milling step that supplied flour to village and town bakehouses across the Bucknall corridor.',
     },
     {
       file: 'pasttrack_caudwell_s_bakery_college_road_shelt_35804.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 5,
       whatItShows: 'September 1963 photograph of Caudwell’s Bakery on College Road, Shelton.',
       whyItMatters:
-        'Shows the kind of independent neighbourhood bakery contrasted with industrial plant bakeries in 1954 Commons debates.',
+        'Shows the classic independent family bakery firing pre-dawn ovens for surrounding terraced streets.',
     },
     {
       file: 'pasttrack_1964_bakery_maunders_road_milton_stoke_on_trent_33179.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
         'June 1964 Bert Bentley photograph of the neighbourhood bakery on Maunders Road, Milton.',
       whyItMatters:
@@ -4385,26 +4330,26 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1985_butchers_shop_near_lichfield_street_hanley_33632.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows: '1985 view of a traditional butcher’s shop near Lichfield Street in Hanley.',
       whyItMatters:
         'Shows the retail counter at the end of the meat-inspection chain running from Hanley’s Public Abattoir.',
     },
     {
       file: 'commons_2015_corner_shop_werrington_road_4578290.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
         'June 2015 photograph of a corner shop frontage on Werrington Road in Bucknall village.',
       whyItMatters:
-        'Connects historic Bucknall provision rounds to the surviving village streetscape today.',
+        'Connects historic food-hygiene rounds and local traders to Bucknall’s surviving village streetscape.',
     },
     {
       file: 'potteries_photo_wk_2010_sids_bott_sid.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         '2010 photograph of the Botteslow Arms public house and Sid’s Shop on the Leek Road corridor.',
       whyItMatters:
-        'Captures the lasting everyday pairing of local pub and corner provision shop along Leek Road.',
+        'Captures the enduring everyday pairing of neighbourhood pub and corner provision shop along Leek Road.',
     },
   ],
   'corridor-hartshill-infirmary-and-workhouse': [
@@ -4454,37 +4399,36 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_marl_hole_and_coal_tip_berry_hill_st_10477.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Edwardian view (1900–1910) of a deep marl hole and neighbouring coal tip at Berry Hill.',
+        'Edwardian view (1900–1910) of a deep Etruria marl hole and neighbouring coal tip at Berry Hill.',
       whyItMatters:
-        'Shows how Etruria clay extraction and coal mining worked side by side on the edge of the corridor.',
+        'Shows how red mudstone digging and shallow coal seams worked side by side across the Potteries.',
     },
     {
       file: 'pasttrack_coal_tip_and_marl_hole_berry_hill_st_11242.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'Early twentieth-century photograph of the coal tip and terraced clay pit at Berry Hill.',
+        'William Blake’s early twentieth-century view of the terraced clay pit and coal tip on the Berry Hill ridge.',
       whyItMatters:
-        'Captures the sheer depth of the open-cast excavations that supplied bricks and saggers for the Six Towns.',
+        'Captures the sheer depth of open-cast Berry Hill quarries that supplied bricks and saggers for the Six Towns.',
     },
     {
       file: 'pasttrack_1963_fenton_manor_marlpit_fenton_38992.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
-        'May 1963 Bert Bentley photograph of the Fenton Manor marlpit alongside the railway corridor.',
-      whyItMatters:
-        'Documents one of the steepest surviving clay excavations right along the Fenton Manor borehole belt.',
+        'May 1963 Bert Bentley photograph of the steep Fenton Manor marlpit alongside the railway corridor.',
+      whyItMatters: 'Documents the deep clay strata along the Fenton Manor borehole belt.',
     },
     {
       file: 'pasttrack_slater_s_brickworks_and_sanitary_war_39160.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
-        'May 1963 view of Slater’s Brickworks and Sanitary Ware works in Stoke-on-Trent.',
+        'May 1963 view of Slater’s Brickworks and Sanitary Ware kilns in Stoke-on-Trent.',
       whyItMatters:
-        'Shows the brick kilns and heavy clayware yards that turned local mudstone into pipes, bricks, and tiles.',
+        'Shows the heavy clayware yards that fired local mudstone into drainage pipes, bricks, and tiles.',
     },
     {
       file: 'pasttrack_1963_fireclay_pit_off_waterloo_road_cobridge_35730.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
         'October 1963 Bert Bentley photograph of the fireclay pit off Waterloo Road in Cobridge.',
       whyItMatters:
@@ -4492,19 +4436,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_cobridge_brick_marl_company_sneyd_bu_35529.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
         'November 1963 photograph of the Cobridge Brick and Marl Company works at Sneyd, Burslem.',
       whyItMatters:
-        'Captures a working brick and marl site on the northern corridor just years before city-wide land reclamation began.',
+        'Captures a working brick and marl yard at Sneyd just years before city-wide land reclamation began.',
     },
     {
       file: 'geograph_2006_footpath_berryhill_fields_345823.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         'January 2006 footpath view across the reclaimed green landscape of Berryhill Fields.',
       whyItMatters:
-        'Shows the post-reclamation green space that replaced the deep clay pits and brickworks tips along the corridor ridge.',
+        'Shows how grass and wildflowers healed the deep clay pits and brickworks tips after Berry Hill closed in 1986.',
     },
   ],
   'corridor-sewage-destructor-baths': [
@@ -4551,59 +4495,59 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-cinemas-dance-halls': [
     {
       file: 'pasttrack_1920_charabanc_outside_wellington_road_garage_h_21440.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
         '1920 photograph of an open-top charabanc parked outside Wellington Road Garage in Hanley.',
       whyItMatters:
-        'Captures the early motor-coach outings that expanded working-class weekend leisure alongside the new picture houses.',
+        'Captures the early motor-coach excursions that carried Hanley workers out beyond the smoke on summer weekends.',
     },
     {
       file: 'pasttrack_undated_resource_details_52626.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        '1924 group photograph of Mossfield Colliery workers on a charabanc outing to the British Empire Exhibition in London.',
+        '1924 group photograph of Mossfield Colliery workers on a charabanc trip to the British Empire Exhibition in London.',
       whyItMatters:
-        'Shows corridor miners enjoying organised collective days out during the interwar leisure boom.',
+        'Shows corridor miners dressed in their Sunday best for an organised collective day out.',
     },
     {
       file: 'pasttrack_the_royal_cinema_manor_street_fenton_39742.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 4,
       whatItShows:
         'April 1963 Bert Bentley photograph of The Royal Cinema on Manor Street, Fenton.',
       whyItMatters:
-        'Documents a classic neighbourhood picture palace serving the southern end of the corridor.',
+        'Documents a classic neighbourhood picture palace that packed in Fenton crowds alongside Hanley’s Capitol.',
     },
     {
       file: 'pasttrack_1952_dance_troops_at_victoria_hall_hanl_24871.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        'Early 1950s photograph of dance troupes performing inside Victoria Hall, Hanley.',
+        'Early 1950s photograph of dance troupes performing under the lights of Victoria Hall, Hanley.',
       whyItMatters:
-        'Captures the vibrant post-war ballroom and stage culture that packed Hanley’s flagship civic hall.',
+        'Captures the lively post-war ballroom and stage culture that drew cheering crowds from across the Six Towns.',
     },
     {
       file: 'pasttrack_1953_audience_at_the_victoria_hall_hanl_47732.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 8,
       whatItShows:
-        'October 1953 photograph of a full audience gathered inside Victoria Hall, Hanley.',
+        'October 1953 photograph of a full audience packed inside Victoria Hall, Hanley.',
       whyItMatters:
-        'Shows the sheer scale of post-war community nights out before television reshaped evening habits.',
+        'Shows the sheer scale of flagship civic nights out before television reshaped evening habits.',
     },
     {
       file: 'pasttrack_1964_queen_s_cinema_palace_jupiter_street_35409.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
         'May 1964 Bert Bentley photograph of Queen’s Cinema Palace on Jupiter Street, Smallthorne.',
       whyItMatters:
-        'Preserves a local neighbourhood cinema shortly after Smallthorne Picture Palace Limited was struck off in 1963.',
+        'Preserves a local neighbourhood cinema shortly after Smallthorne Picture Palace was struck off in 1963.',
     },
     {
       file: 'commons_2024_aerial_view_of_hanley_town_hall.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
-        'September 2024 aerial view of Hanley Town Hall beside the Victoria Hall and Hanley Cultural Quarter.',
+        'September 2024 aerial view of Hanley Town Hall beside Victoria Hall and the Hanley Cultural Quarter.',
       whyItMatters:
-        'Shows how the surviving civic quarter around Victoria Hall anchors modern Hanley long after the corridor’s neighbourhood picture houses closed.',
+        'Shows how the surviving civic quarter around Victoria Hall still brings live crowds back to Hanley today.',
     },
   ],
   'botteslow-manor-brook-house': [

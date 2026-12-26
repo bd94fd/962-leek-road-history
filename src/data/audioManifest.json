@@ -336,65 +336,97 @@
     "story:canal-milemarker-winding-hole": {
       "male": {
         "src": "/audio/male/story-canal-milemarker-winding-hole.mp3",
-        "durationSec": 91.87,
+        "durationSec": 186.4,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.77
+            "endSec": 4.9
           },
           {
-            "startSec": 5.37,
-            "endSec": 24.01
+            "startSec": 5.5,
+            "endSec": 24.62
           },
           {
-            "startSec": 24.43,
-            "endSec": 43.14
+            "startSec": 25.04,
+            "endSec": 41.47
           },
           {
-            "startSec": 43.56,
-            "endSec": 61.02
+            "startSec": 41.89,
+            "endSec": 61.63
           },
           {
-            "startSec": 61.44,
-            "endSec": 77.57
+            "startSec": 62.05,
+            "endSec": 81.33
           },
           {
-            "startSec": 77.99,
-            "endSec": 91.87
+            "startSec": 81.75,
+            "endSec": 101.15
+          },
+          {
+            "startSec": 101.57,
+            "endSec": 126.15
+          },
+          {
+            "startSec": 126.57,
+            "endSec": 146.41
+          },
+          {
+            "startSec": 146.83,
+            "endSec": 166.08
+          },
+          {
+            "startSec": 166.5,
+            "endSec": 186.4
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-canal-milemarker-winding-hole.mp3",
-        "durationSec": 86.37,
+        "durationSec": 170.9,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.35
+            "endSec": 4.52
           },
           {
-            "startSec": 4.95,
-            "endSec": 22.82
+            "startSec": 5.12,
+            "endSec": 23.44
           },
           {
-            "startSec": 23.24,
-            "endSec": 40.92
+            "startSec": 23.86,
+            "endSec": 39.43
           },
           {
-            "startSec": 41.34,
-            "endSec": 56.74
+            "startSec": 39.85,
+            "endSec": 57.05
           },
           {
-            "startSec": 57.16,
-            "endSec": 72.58
+            "startSec": 57.47,
+            "endSec": 74.94
           },
           {
-            "startSec": 73.0,
-            "endSec": 86.37
+            "startSec": 75.36,
+            "endSec": 93.66
+          },
+          {
+            "startSec": 94.08,
+            "endSec": 116.16
+          },
+          {
+            "startSec": 116.58,
+            "endSec": 135.82
+          },
+          {
+            "startSec": 136.24,
+            "endSec": 153.03
+          },
+          {
+            "startSec": 153.45,
+            "endSec": 170.9
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:when-bombs-fell-1942": {
@@ -528,65 +560,129 @@
     "story:coal-miners-under-bucknall": {
       "male": {
         "src": "/audio/male/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 94.17,
+        "durationSec": 284.17,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.07
+            "endSec": 3.39
           },
           {
-            "startSec": 4.67,
-            "endSec": 25.83
+            "startSec": 3.99,
+            "endSec": 26.02
           },
           {
-            "startSec": 26.25,
-            "endSec": 45.08
+            "startSec": 26.44,
+            "endSec": 48.44
           },
           {
-            "startSec": 45.5,
-            "endSec": 61.66
+            "startSec": 48.86,
+            "endSec": 70.54
           },
           {
-            "startSec": 62.08,
-            "endSec": 82.68
+            "startSec": 70.96,
+            "endSec": 90.58
           },
           {
-            "startSec": 83.1,
-            "endSec": 94.17
+            "startSec": 91.0,
+            "endSec": 112.63
+          },
+          {
+            "startSec": 113.05,
+            "endSec": 134.68
+          },
+          {
+            "startSec": 135.1,
+            "endSec": 154.11
+          },
+          {
+            "startSec": 154.53,
+            "endSec": 172.47
+          },
+          {
+            "startSec": 172.89,
+            "endSec": 191.92
+          },
+          {
+            "startSec": 192.34,
+            "endSec": 215.04
+          },
+          {
+            "startSec": 215.46,
+            "endSec": 238.97
+          },
+          {
+            "startSec": 239.39,
+            "endSec": 265.74
+          },
+          {
+            "startSec": 266.16,
+            "endSec": 284.17
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 87.88,
+        "durationSec": 261.56,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.22
+            "endSec": 3.9
           },
           {
-            "startSec": 4.82,
-            "endSec": 23.44
+            "startSec": 4.5,
+            "endSec": 25.13
           },
           {
-            "startSec": 23.86,
-            "endSec": 41.49
+            "startSec": 25.55,
+            "endSec": 43.81
           },
           {
-            "startSec": 41.91,
-            "endSec": 56.82
+            "startSec": 44.23,
+            "endSec": 63.45
           },
           {
-            "startSec": 57.24,
-            "endSec": 76.01
+            "startSec": 63.87,
+            "endSec": 83.02
           },
           {
-            "startSec": 76.43,
-            "endSec": 87.88
+            "startSec": 83.44,
+            "endSec": 103.09
+          },
+          {
+            "startSec": 103.51,
+            "endSec": 123.71
+          },
+          {
+            "startSec": 124.13,
+            "endSec": 140.83
+          },
+          {
+            "startSec": 141.25,
+            "endSec": 158.6
+          },
+          {
+            "startSec": 159.02,
+            "endSec": 178.6
+          },
+          {
+            "startSec": 179.02,
+            "endSec": 200.71
+          },
+          {
+            "startSec": 201.13,
+            "endSec": 222.38
+          },
+          {
+            "startSec": 222.8,
+            "endSec": 245.03
+          },
+          {
+            "startSec": 245.45,
+            "endSec": 261.56
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:waterwheel-flint-mill": {
@@ -1272,65 +1368,113 @@
     "story:carmountside-and-bucknall-war-memorials": {
       "male": {
         "src": "/audio/male/story-carmountside-and-bucknall-war-memorials.mp3",
-        "durationSec": 88.6,
+        "durationSec": 215.73,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.18
+            "endSec": 5.54
           },
           {
-            "startSec": 5.78,
-            "endSec": 23.18
+            "startSec": 6.14,
+            "endSec": 26.98
           },
           {
-            "startSec": 23.6,
-            "endSec": 40.87
+            "startSec": 27.4,
+            "endSec": 41.97
           },
           {
-            "startSec": 41.29,
-            "endSec": 58.31
+            "startSec": 42.39,
+            "endSec": 62.89
           },
           {
-            "startSec": 58.73,
-            "endSec": 74.77
+            "startSec": 63.31,
+            "endSec": 84.39
           },
           {
-            "startSec": 75.19,
-            "endSec": 88.6
+            "startSec": 84.81,
+            "endSec": 101.11
+          },
+          {
+            "startSec": 101.53,
+            "endSec": 118.55
+          },
+          {
+            "startSec": 118.97,
+            "endSec": 136.25
+          },
+          {
+            "startSec": 136.67,
+            "endSec": 157.53
+          },
+          {
+            "startSec": 157.95,
+            "endSec": 172.44
+          },
+          {
+            "startSec": 172.86,
+            "endSec": 195.94
+          },
+          {
+            "startSec": 196.36,
+            "endSec": 215.73
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-carmountside-and-bucknall-war-memorials.mp3",
-        "durationSec": 85.24,
+        "durationSec": 199.21,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.79
+            "endSec": 4.54
           },
           {
-            "startSec": 5.39,
-            "endSec": 21.65
+            "startSec": 5.14,
+            "endSec": 24.62
           },
           {
-            "startSec": 22.07,
-            "endSec": 40.56
+            "startSec": 25.04,
+            "endSec": 39.01
           },
           {
-            "startSec": 40.98,
-            "endSec": 57.4
+            "startSec": 39.43,
+            "endSec": 58.07
           },
           {
-            "startSec": 57.82,
-            "endSec": 72.58
+            "startSec": 58.49,
+            "endSec": 77.91
           },
           {
-            "startSec": 73.0,
-            "endSec": 85.24
+            "startSec": 78.33,
+            "endSec": 93.53
+          },
+          {
+            "startSec": 93.95,
+            "endSec": 111.51
+          },
+          {
+            "startSec": 111.93,
+            "endSec": 128.31
+          },
+          {
+            "startSec": 128.73,
+            "endSec": 146.22
+          },
+          {
+            "startSec": 146.64,
+            "endSec": 159.87
+          },
+          {
+            "startSec": 160.29,
+            "endSec": 180.94
+          },
+          {
+            "startSec": 181.36,
+            "endSec": 199.21
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:village-school-and-st-marys": {
@@ -1464,65 +1608,97 @@
     "story:bucknall-hospital-and-ash-hall": {
       "male": {
         "src": "/audio/male/story-bucknall-hospital-and-ash-hall.mp3",
-        "durationSec": 94.92,
+        "durationSec": 199.53,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.24
+            "endSec": 4.97
           },
           {
-            "startSec": 5.84,
-            "endSec": 24.62
+            "startSec": 5.57,
+            "endSec": 27.48
           },
           {
-            "startSec": 25.04,
-            "endSec": 44.49
+            "startSec": 27.9,
+            "endSec": 49.79
           },
           {
-            "startSec": 44.91,
-            "endSec": 63.02
+            "startSec": 50.21,
+            "endSec": 73.04
           },
           {
-            "startSec": 63.44,
-            "endSec": 80.23
+            "startSec": 73.46,
+            "endSec": 95.18
           },
           {
-            "startSec": 80.65,
-            "endSec": 94.92
+            "startSec": 95.6,
+            "endSec": 119.0
+          },
+          {
+            "startSec": 119.42,
+            "endSec": 138.24
+          },
+          {
+            "startSec": 138.66,
+            "endSec": 160.97
+          },
+          {
+            "startSec": 161.39,
+            "endSec": 181.79
+          },
+          {
+            "startSec": 182.21,
+            "endSec": 199.53
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-bucknall-hospital-and-ash-hall.mp3",
-        "durationSec": 90.28,
+        "durationSec": 194.22,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.71
+            "endSec": 4.24
           },
           {
-            "startSec": 5.31,
-            "endSec": 22.8
+            "startSec": 4.84,
+            "endSec": 24.85
           },
           {
-            "startSec": 23.22,
-            "endSec": 41.79
+            "startSec": 25.27,
+            "endSec": 46.39
           },
           {
-            "startSec": 42.21,
-            "endSec": 60.2
+            "startSec": 46.81,
+            "endSec": 69.57
           },
           {
-            "startSec": 60.62,
-            "endSec": 77.32
+            "startSec": 69.99,
+            "endSec": 92.48
           },
           {
-            "startSec": 77.74,
-            "endSec": 90.28
+            "startSec": 92.9,
+            "endSec": 114.89
+          },
+          {
+            "startSec": 115.31,
+            "endSec": 133.87
+          },
+          {
+            "startSec": 134.29,
+            "endSec": 156.05
+          },
+          {
+            "startSec": 156.47,
+            "endSec": 176.69
+          },
+          {
+            "startSec": 177.11,
+            "endSec": 194.22
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:medieval-buckenhale-manor-and-subsidies": {
@@ -4008,7 +4184,174 @@
     "story:corridor-catholic-missions-and-parishes": {
       "male": {
         "src": "/audio/male/story-corridor-catholic-missions-and-parishes.mp3",
-        "durationSec": 135.74,
+        "durationSec": 216.28,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.73
+          },
+          {
+            "startSec": 4.33,
+            "endSec": 25.17
+          },
+          {
+            "startSec": 25.59,
+            "endSec": 44.13
+          },
+          {
+            "startSec": 44.55,
+            "endSec": 64.46
+          },
+          {
+            "startSec": 64.88,
+            "endSec": 83.71
+          },
+          {
+            "startSec": 84.13,
+            "endSec": 102.84
+          },
+          {
+            "startSec": 103.26,
+            "endSec": 118.98
+          },
+          {
+            "startSec": 119.4,
+            "endSec": 137.02
+          },
+          {
+            "startSec": 137.44,
+            "endSec": 157.64
+          },
+          {
+            "startSec": 158.06,
+            "endSec": 180.61
+          },
+          {
+            "startSec": 181.03,
+            "endSec": 199.99
+          },
+          {
+            "startSec": 200.41,
+            "endSec": 216.28
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-catholic-missions-and-parishes.mp3",
+        "durationSec": 201.38,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.05
+          },
+          {
+            "startSec": 3.65,
+            "endSec": 23.19
+          },
+          {
+            "startSec": 23.61,
+            "endSec": 41.48
+          },
+          {
+            "startSec": 41.9,
+            "endSec": 60.95
+          },
+          {
+            "startSec": 61.37,
+            "endSec": 78.69
+          },
+          {
+            "startSec": 79.11,
+            "endSec": 95.87
+          },
+          {
+            "startSec": 96.29,
+            "endSec": 109.97
+          },
+          {
+            "startSec": 110.39,
+            "endSec": 125.36
+          },
+          {
+            "startSec": 125.78,
+            "endSec": 144.6
+          },
+          {
+            "startSec": 145.02,
+            "endSec": 167.27
+          },
+          {
+            "startSec": 167.69,
+            "endSec": 185.35
+          },
+          {
+            "startSec": 185.77,
+            "endSec": 201.38
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:corridor-breweries-bakeries-and-markets": {
+      "male": {
+        "src": "/audio/male/story-corridor-breweries-bakeries-and-markets.mp3",
+        "durationSec": 243.98,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.45
+          },
+          {
+            "startSec": 4.05,
+            "endSec": 24.25
+          },
+          {
+            "startSec": 24.67,
+            "endSec": 42.42
+          },
+          {
+            "startSec": 42.84,
+            "endSec": 63.42
+          },
+          {
+            "startSec": 63.84,
+            "endSec": 81.99
+          },
+          {
+            "startSec": 82.41,
+            "endSec": 104.52
+          },
+          {
+            "startSec": 104.94,
+            "endSec": 124.41
+          },
+          {
+            "startSec": 124.83,
+            "endSec": 150.75
+          },
+          {
+            "startSec": 151.17,
+            "endSec": 175.62
+          },
+          {
+            "startSec": 176.04,
+            "endSec": 197.23
+          },
+          {
+            "startSec": 197.65,
+            "endSec": 222.53
+          },
+          {
+            "startSec": 222.95,
+            "endSec": 243.98
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-breweries-bakeries-and-markets.mp3",
+        "durationSec": 226.82,
         "segments": [
           {
             "startSec": 0.0,
@@ -4016,121 +4359,50 @@
           },
           {
             "startSec": 4.22,
-            "endSec": 24.02
+            "endSec": 21.71
           },
           {
-            "startSec": 24.44,
-            "endSec": 51.06
+            "startSec": 22.13,
+            "endSec": 39.39
           },
           {
-            "startSec": 51.48,
-            "endSec": 78.9
+            "startSec": 39.81,
+            "endSec": 59.35
           },
           {
-            "startSec": 79.32,
-            "endSec": 107.2
+            "startSec": 59.77,
+            "endSec": 77.32
           },
           {
-            "startSec": 107.62,
-            "endSec": 135.74
+            "startSec": 77.74,
+            "endSec": 97.07
+          },
+          {
+            "startSec": 97.49,
+            "endSec": 113.66
+          },
+          {
+            "startSec": 114.08,
+            "endSec": 138.18
+          },
+          {
+            "startSec": 138.6,
+            "endSec": 162.75
+          },
+          {
+            "startSec": 163.17,
+            "endSec": 183.8
+          },
+          {
+            "startSec": 184.22,
+            "endSec": 207.46
+          },
+          {
+            "startSec": 207.88,
+            "endSec": 226.82
           }
         ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-catholic-missions-and-parishes.mp3",
-        "durationSec": 127.04,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.11
-          },
-          {
-            "startSec": 3.71,
-            "endSec": 20.65
-          },
-          {
-            "startSec": 21.07,
-            "endSec": 45.56
-          },
-          {
-            "startSec": 45.98,
-            "endSec": 71.81
-          },
-          {
-            "startSec": 72.23,
-            "endSec": 100.23
-          },
-          {
-            "startSec": 100.65,
-            "endSec": 127.04
-          }
-        ],
-        "revision": 2
-      }
-    },
-    "story:corridor-breweries-bakeries-and-markets": {
-      "male": {
-        "src": "/audio/male/story-corridor-breweries-bakeries-and-markets.mp3",
-        "durationSec": 149.74,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.28
-          },
-          {
-            "startSec": 3.88,
-            "endSec": 32.41
-          },
-          {
-            "startSec": 32.83,
-            "endSec": 61.97
-          },
-          {
-            "startSec": 62.39,
-            "endSec": 92.44
-          },
-          {
-            "startSec": 92.86,
-            "endSec": 120.7
-          },
-          {
-            "startSec": 121.12,
-            "endSec": 149.74
-          }
-        ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-breweries-bakeries-and-markets.mp3",
-        "durationSec": 140.72,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.11
-          },
-          {
-            "startSec": 3.71,
-            "endSec": 29.27
-          },
-          {
-            "startSec": 29.69,
-            "endSec": 57.15
-          },
-          {
-            "startSec": 57.57,
-            "endSec": 85.49
-          },
-          {
-            "startSec": 85.91,
-            "endSec": 112.69
-          },
-          {
-            "startSec": 113.11,
-            "endSec": 140.72
-          }
-        ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:corridor-hartshill-infirmary-and-workhouse": {
@@ -4200,65 +4472,113 @@
     "story:corridor-brickworks-and-marl-holes": {
       "male": {
         "src": "/audio/male/story-corridor-brickworks-and-marl-holes.mp3",
-        "durationSec": 127.67,
+        "durationSec": 251.01,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.24
+            "endSec": 4.41
           },
           {
-            "startSec": 4.84,
-            "endSec": 28.55
+            "startSec": 5.01,
+            "endSec": 30.06
           },
           {
-            "startSec": 28.97,
-            "endSec": 51.4
+            "startSec": 30.48,
+            "endSec": 50.7
           },
           {
-            "startSec": 51.82,
-            "endSec": 75.69
+            "startSec": 51.12,
+            "endSec": 66.5
           },
           {
-            "startSec": 76.11,
-            "endSec": 101.93
+            "startSec": 66.92,
+            "endSec": 86.97
           },
           {
-            "startSec": 102.35,
-            "endSec": 127.67
+            "startSec": 87.39,
+            "endSec": 110.11
+          },
+          {
+            "startSec": 110.53,
+            "endSec": 133.33
+          },
+          {
+            "startSec": 133.75,
+            "endSec": 160.48
+          },
+          {
+            "startSec": 160.9,
+            "endSec": 186.21
+          },
+          {
+            "startSec": 186.63,
+            "endSec": 210.15
+          },
+          {
+            "startSec": 210.57,
+            "endSec": 231.39
+          },
+          {
+            "startSec": 231.81,
+            "endSec": 251.01
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-corridor-brickworks-and-marl-holes.mp3",
-        "durationSec": 118.46,
+        "durationSec": 230.83,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.86
+            "endSec": 3.81
           },
           {
-            "startSec": 4.46,
-            "endSec": 25.53
+            "startSec": 4.41,
+            "endSec": 27.86
           },
           {
-            "startSec": 25.95,
-            "endSec": 46.93
+            "startSec": 28.28,
+            "endSec": 47.97
           },
           {
-            "startSec": 47.35,
-            "endSec": 71.15
+            "startSec": 48.39,
+            "endSec": 63.36
           },
           {
-            "startSec": 71.57,
-            "endSec": 94.38
+            "startSec": 63.78,
+            "endSec": 80.33
           },
           {
-            "startSec": 94.8,
-            "endSec": 118.46
+            "startSec": 80.75,
+            "endSec": 101.7
+          },
+          {
+            "startSec": 102.12,
+            "endSec": 123.18
+          },
+          {
+            "startSec": 123.6,
+            "endSec": 146.19
+          },
+          {
+            "startSec": 146.61,
+            "endSec": 170.05
+          },
+          {
+            "startSec": 170.47,
+            "endSec": 192.34
+          },
+          {
+            "startSec": 192.76,
+            "endSec": 212.26
+          },
+          {
+            "startSec": 212.68,
+            "endSec": 230.83
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:corridor-sewage-destructor-baths": {
@@ -4328,65 +4648,113 @@
     "story:corridor-cinemas-dance-halls": {
       "male": {
         "src": "/audio/male/story-corridor-cinemas-dance-halls.mp3",
-        "durationSec": 137.5,
+        "durationSec": 210.38,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.09
+            "endSec": 3.77
           },
           {
-            "startSec": 4.69,
-            "endSec": 29.42
+            "startSec": 4.37,
+            "endSec": 21.97
           },
           {
-            "startSec": 29.84,
-            "endSec": 59.18
+            "startSec": 22.39,
+            "endSec": 41.84
           },
           {
-            "startSec": 59.6,
-            "endSec": 85.2
+            "startSec": 42.26,
+            "endSec": 55.93
           },
           {
-            "startSec": 85.62,
-            "endSec": 111.48
+            "startSec": 56.35,
+            "endSec": 73.35
           },
           {
-            "startSec": 111.9,
-            "endSec": 137.5
+            "startSec": 73.77,
+            "endSec": 92.93
+          },
+          {
+            "startSec": 93.35,
+            "endSec": 118.41
+          },
+          {
+            "startSec": 118.83,
+            "endSec": 132.16
+          },
+          {
+            "startSec": 132.58,
+            "endSec": 146.83
+          },
+          {
+            "startSec": 147.25,
+            "endSec": 169.66
+          },
+          {
+            "startSec": 170.08,
+            "endSec": 191.19
+          },
+          {
+            "startSec": 191.61,
+            "endSec": 210.38
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-corridor-cinemas-dance-halls.mp3",
-        "durationSec": 127.05,
+        "durationSec": 195.57,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.03
+            "endSec": 3.68
           },
           {
-            "startSec": 4.63,
-            "endSec": 26.13
+            "startSec": 4.28,
+            "endSec": 20.75
           },
           {
-            "startSec": 26.55,
-            "endSec": 53.14
+            "startSec": 21.17,
+            "endSec": 41.16
           },
           {
-            "startSec": 53.56,
-            "endSec": 78.42
+            "startSec": 41.58,
+            "endSec": 53.44
           },
           {
-            "startSec": 78.84,
-            "endSec": 102.35
+            "startSec": 53.86,
+            "endSec": 68.98
           },
           {
-            "startSec": 102.77,
-            "endSec": 127.05
+            "startSec": 69.4,
+            "endSec": 86.21
+          },
+          {
+            "startSec": 86.63,
+            "endSec": 112.02
+          },
+          {
+            "startSec": 112.44,
+            "endSec": 125.23
+          },
+          {
+            "startSec": 125.65,
+            "endSec": 138.73
+          },
+          {
+            "startSec": 139.15,
+            "endSec": 158.38
+          },
+          {
+            "startSec": 158.8,
+            "endSec": 177.42
+          },
+          {
+            "startSec": 177.84,
+            "endSec": 195.57
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:botteslow-manor-brook-house": {

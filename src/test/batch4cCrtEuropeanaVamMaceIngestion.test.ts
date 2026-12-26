@@ -75,7 +75,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
     expect(maceSlugs.size).toBe(16);
   });
 
-  it('keeps all 65 wider_potteries_unpinned Batch 4C plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
+  it('keeps all 68 wider_potteries_unpinned Batch 4C plates out of LANDMARK_INDEX, Story covers, and STORY_INLINE_PHOTOS', () => {
     const pinnedFiles = new Set(
       LANDMARK_INDEX.flatMap((lm) => [lm.imageFile, ...(lm.secondaryImageFiles ?? [])])
     );
@@ -88,7 +88,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
       (entry) =>
         entry.sourceId.includes('_b4c_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(65);
+    expect(unpinned.length).toBe(68);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -98,7 +98,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
     }
   });
 
-  it('wires all 16 Story-matched Batch 4C plates into STORY_INLINE_PHOTOS and links the 2 MACE Regiment films into matchedFilms', () => {
+  it('wires all 13 Story-matched Batch 4C plates into STORY_INLINE_PHOTOS and links the 2 MACE Regiment films into matchedFilms', () => {
     const coverFiles = LOCAL_STORIES.map((story) => story.heroImageFile);
     expect(new Set(coverFiles).size).toBe(coverFiles.length);
 
@@ -129,7 +129,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
     const storyMatched = imageManifest.filter(
       (entry) => entry.sourceId.includes('_b4c_') && entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(16);
+    expect(storyMatched.length).toBe(13);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

@@ -59,7 +59,7 @@ describe('Wave 2 — Milton Village & Norton-in-the-Moors Stories + Cluster Weav
     const storyById = new Map(LOCAL_STORIES.map((s) => [s.id, s]));
 
     const memorials = storyById.get('carmountside-and-bucknall-war-memorials');
-    expect(memorials?.paragraphs).toHaveLength(5);
+    expect(memorials?.paragraphs).toHaveLength(11);
     expect(memorials?.sourceIds).toEqual(
       expect.arrayContaining([
         'tna_adm188_95_89210_charles_dutton',
