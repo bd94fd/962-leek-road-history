@@ -338,6 +338,74 @@ class AuditStoryCraftTests(unittest.TestCase):
         self.assertFalse(sparse_res["ok"])
         self.assertLess(sparse_res["reverseRecall"], 0.7)
 
+    def test_expanded_story_craft_and_photo_cohesion_gate(self) -> None:
+        readability = {
+            "fkGrade": 7.8,
+            "avgSentenceWords": 15.0,
+            "maxSentenceWords": 22,
+        }
+        expanded_id = next(iter(audit.EXPANDED_STORY_IDS))
+        long_para = (
+            "In 1933 the Sutton Dwellings Trust began building brick homes along Greasley Road in Abbey Hulton. "
+            "Families moving from crowded Hanley courts gained sunny front gardens, indoor baths, and clean air on the hillside. "
+            "By 1938 hundreds of families had settled into the new streets beside Whitehouse Road and Barratt Gardens."
+        )
+        # 10 paragraphs -> > 450 words, allows up to 4 em-dashes, requires <= 1 photo per paragraph + topic cohesion
+        good_expanded = _sample_story(
+            id=expanded_id,
+            hook="A bright new hilltop estate — built for working families — reshaped Abbey Hulton.",
+            paragraphs=[long_para for _ in range(10)],
+            spotToday="Look along Greasley Road — the stonework still marks the estate.",
+            didYouKnow="Four hundred and three homes opened on the trust estate — separate from Trent Vale.",
+            inlinePhotos=[
+                {
+                    "file": "greasley.jpg",
+                    "paragraphIndex": 0,
+                    "whatItShows": "Greasley Road and the Sutton Dwellings Trust stone panel in Abbey Hulton.",
+                    "whyItMatters": "Marks the 1933 hillside brick homes built for families moving from Hanley.",
+                },
+                {
+                    "file": "whitehouse.jpg",
+                    "paragraphIndex": 1,
+                    "whatItShows": "Whitehouse Road and Barratt Gardens in Abbey Hulton.",
+                    "whyItMatters": "Shows the wide front gardens laid out for families in the 1930s.",
+                },
+            ],
+        )
+        self.assertEqual(audit.evaluate_craft_gates(good_expanded, readability, [], []), [])
+
+        # Too few paragraphs + too few words + stacked 2 photos + off-topic photo + out-of-range index
+        bad_expanded = _sample_story(
+            id=expanded_id,
+            paragraphs=["Short paragraph about Bucknall station." for _ in range(5)],
+            inlinePhotos=[
+                {
+                    "file": "a.jpg",
+                    "paragraphIndex": 0,
+                    "whatItShows": "UFO sightings broadcast on television.",
+                    "whyItMatters": "Completely unrelated 1969 news clip.",
+                },
+                {
+                    "file": "b.jpg",
+                    "paragraphIndex": 0,
+                    "whatItShows": "Bucknall station platform.",
+                    "whyItMatters": "Second photo stacked under paragraph zero.",
+                },
+                {
+                    "file": "c.jpg",
+                    "paragraphIndex": 9,
+                    "whatItShows": "Out of range.",
+                    "whyItMatters": "Index exceeds paragraph count.",
+                },
+            ],
+        )
+        failures = audit.evaluate_craft_gates(bad_expanded, readability, [], [])
+        self.assertTrue(any("expanded story paragraphs.length=5" in f for f in failures), failures)
+        self.assertTrue(any("expanded story bodyWords=" in f for f in failures), failures)
+        self.assertTrue(any("lacks topic cohesion with paragraphs[0]" in f for f in failures), failures)
+        self.assertTrue(any("paragraphIndex 0 has 2 inline photo cues (> 1)" in f for f in failures), failures)
+        self.assertTrue(any("out-of-range paragraphIndex=9" in f for f in failures), failures)
+
 
 if __name__ == "__main__":
     unittest.main()

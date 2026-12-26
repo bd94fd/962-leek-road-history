@@ -67,13 +67,19 @@ describe('localStories verified archive dataset', () => {
       for (const cue of getInlinePhotosForStory(story.id)) {
         expect(galleryFiles.has(cue.file)).toBe(true);
         expect(
+          Number.isInteger(cue.paragraphIndex) &&
+            cue.paragraphIndex >= 0 &&
+            cue.paragraphIndex < story.paragraphs.length,
+          `${story.id} inline photo "${cue.file}" has out-of-range paragraphIndex ${cue.paragraphIndex} (paragraphs: ${story.paragraphs.length})`
+        ).toBe(true);
+        expect(
           (manifestByFile.get(cue.file) as { linkageScope?: string } | undefined)?.linkageScope,
           `${story.id} inline photo "${cue.file}" must not be wider_potteries_unpinned`
         ).not.toBe('wider_potteries_unpinned');
       }
 
       expect(story.paragraphs.length).toBeGreaterThanOrEqual(2);
-      expect(story.paragraphs.length).toBeLessThanOrEqual(6);
+      expect(story.paragraphs.length).toBeLessThanOrEqual(20);
       for (const para of story.paragraphs) {
         expect(para.trim().length).toBeGreaterThanOrEqual(60);
       }

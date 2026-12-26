@@ -11,7 +11,7 @@ export interface StorySamePlaceComparison {
 
 export interface StoryInlinePhotoCue {
   readonly file: string;
-  readonly paragraphIndex: 0 | 1 | 2 | 3 | 4 | 5;
+  readonly paragraphIndex: number;
   readonly whatItShows: string;
   readonly whyItMatters: string;
 }
@@ -1640,81 +1640,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'botteslow-eastwood-industrial-corridor': [
     {
       file: 'commons_2017_red_lion_bucknall_5441386.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
-        'The Red Lion Inn on Ruxley Road in Bucknall, roughly two hundred metres from the Lillydale shaft.',
+        'The Red Lion Inn on Ruxley Road in Bucknall, roughly two hundred metres from the Lillydale Colliery shaft.',
       whyItMatters:
-        "After the 3 May 1881 explosion, the coroner held the inquest at the Red Lion, making this corner the focal point of the village's grief.",
+        'After the 3 May 1881 Lillydale explosion, the coroner held the inquest at the Red Lion, making this Ruxley Road corner the focal point of Bucknall’s grief.',
     },
     {
       file: 'commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
         'Lillydale Road in Bucknall, which still carries the name of the small Victorian colliery.',
       whyItMatters:
-        'Even after the shafts were capped and grassed over, the street name kept Lillydale on the local map.',
+        'Even after the Cockshead, Banbury, Little Row, and Brick-kiln seams were abandoned and capped, the street name kept Lillydale on the local map.',
     },
     {
       file: 'commons_2012_ruxley_road_west_bucknall_5705046.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
         'Looking west down Ruxley Road toward Bucknall village and the green valley slopes.',
       whyItMatters:
-        "Shows how close the quiet village streets sat to the coal seams and St Mary's churchyard where Samuel Biddulph was laid to rest.",
-    },
-    {
-      file: 'flickr_2013_10333928535_botteslow_street.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Botteslow Street in Hanley photographed in 2013.',
-      whyItMatters:
-        'Captures the brick industrial streetscape linking Hanley town centre to the Caldon Canal and Eastwood works.',
-    },
-    {
-      file: 'flickr_2014_12778680173_whatever_happened_to_waterside.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Waterside and Botteslow in Hanley photographed in 2014.',
-      whyItMatters:
-        'Shows the changing face of the canal-side industrial district where potbanks and wharves once crowded the water.',
-    },
-    {
-      file: 'flickr_2016_25878063736_potter_edward_potter_stoke_on_tren.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Potter Edward Potter - STOKE-ON-TRENT (HANLEY) CEMETERY in Botteslow, Stoke-on-Trent (February 2016).',
-      whyItMatters:
-        'Shows a headstone at Hanley Cemetery near Botteslow remembering a local potter whose name matched his lifelong trade.',
-    },
-    {
-      file: 'flickr_2014_15532021041_a_mixture_of_styles_in_brickwork.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Victorian and later brickwork styles along Lichfield Street in Eastwood, Hanley.',
-      whyItMatters:
-        'Captures patched Victorian and twentieth-century brickwork along Lichfield Street where Eastwood workshops grew piecemeal.',
-    },
-    {
-      file: 'geograph_2019_derelict_canalside_factory_near_ha_6369622.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Derelict canalside factory near Hanley, Stoke-on-Trent in Botteslow, Stoke-on-Trent (September 2019).',
-      whyItMatters:
-        'Shows a silent canalside factory shell near Botteslow, marking the slow end of heavy waterside industry.',
-    },
-    {
-      file: 'geograph_2009_derelict_factory_by_the_caldon_can_6108723.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Derelict factory by the Caldon Canal near Hanley, Stoke-on-Trent in Botteslow, Stoke-on-Trent (September 2009).',
-      whyItMatters:
-        'Records crumbling red-brick loading bays rising straight from the Caldon Canal towpath in 2009.',
-    },
-    {
-      file: 'geograph_2009_caldon_canal_south_east_of_hanley_6108721.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Caldon Canal south-east of Hanley in Stoke-on-Trent in Botteslow, Stoke-on-Trent (September 2009).',
-      whyItMatters:
-        'Traces the quiet canal reach south-east of Hanley where barges once unloaded flint, clay, and coal at Eastwood wharves.',
+        'Shows how close Bucknall’s quiet lanes sit to the grassed-over Lillydale workings and St Mary’s churchyard where Samuel Biddulph was buried.',
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -2379,55 +2325,48 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'bagnall-and-corridor-churches': [
     {
       file: 'pasttrack_1834_bagnall_church_water_colour_painting_7172.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'An 1834 watercolour of St Chad’s Church at Bagnall on the upland ridge north-east of Bucknall.',
+        'An 1834 watercolour of St Chad’s Church at Bagnall on the upland ridge north-east of Hanley.',
       whyItMatters:
-        'Preserves the Georgian village church in the very year it was rebuilt as a chapelry linked to Bucknall parish.',
+        'Preserves the crisp stone outline of Bagnall’s hilltop church in the very year it was rebuilt for the joint Bucknall-cum-Bagnall parish.',
     },
     {
       file: 'commons_2008_bagnall_parish_church_geograph_1046413.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'St Chad’s Church approached across Bagnall village green.',
+      paragraphIndex: 2,
+      whatItShows: 'St Chad’s Church approached across Bagnall village green in May 2008.',
       whyItMatters:
-        'Illustrates the historic hilltop village green where eleven Grade II listed structures cluster together.',
+        'Shows the quiet stone tower and churchyard cross that anchored Bucknall-cum-Bagnall for generations.',
     },
     {
       file: 'commons_2007_stafford_arms_bagnall_geograph_339316.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'The Grade II listed Stafford Arms opposite St Chad’s Church on Bagnall green.',
+      paragraphIndex: 3,
+      whatItShows:
+        'The Grade II listed Stafford Arms inn opposite St Chad’s Church on Bagnall village green.',
       whyItMatters:
-        'Shows the remarkably preserved historic village ensemble of Bucknall-cum-Bagnall.',
+        'Highlights the preserved historic ensemble of eleven Grade II listed landmarks clustered around Bagnall green.',
     },
     {
       file: 'potteries_1879_mission_church_of_st_simon_and_mission_church.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 4,
       whatItShows:
-        'The early Mission Church of St Simon and St Jude on Beresford Street, Shelton, photographed around 1879–1895.',
+        'The Mission Church of St Simon and St Jude on Beresford Street, Shelton, photographed around 1879–1895.',
       whyItMatters:
-        'Shows how Victorian parishes planted modest mission buildings in fast-growing Potteries neighbourhoods before permanent churches were built.',
-    },
-    {
-      file: 'potteries_2000_entrance_gates_and_chapels_of_gates.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The entrance gates and Victorian chapels of Hanley Municipal Cemetery on Cemetery Road, Shelton, photographed around 2000–2005.',
-      whyItMatters:
-        'Opened in 1860 to relieve overcrowded parish churchyards, the cemetery became the resting place for generations of Hanley and corridor families.',
+        'Shows the modest Victorian mission buildings planted in fast-growing Shelton and Hanley streets before permanent churches were erected.',
     },
     {
       file: 'commons_2017_st_matthew_birches_head_012.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'St Matthew Birches Head (25 May 2017, photographed by AtticTapestry).',
+      paragraphIndex: 7,
+      whatItShows: 'St Matthew’s Church in Birches Head, photographed in May 2017.',
       whyItMatters:
-        'Documents the brick parish church built to serve the rapidly expanding terraced suburb of Birches Head between Northwood and the Caldon Canal.',
+        'Shows the brick parish church finished by Tom Foster and Sons in 1959 to serve Birches Head’s growing terraces.',
     },
     {
       file: 'commons_2019_st_stephens_bentilee_013.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'St Stephens Bentilee (4 July 2019, photographed by AtticTapestry).',
+      paragraphIndex: 10,
+      whatItShows: 'St Stephen’s Parish Church in Bentilee, photographed in July 2019.',
       whyItMatters:
-        'Shows the post-war modernist parish church erected for the new Bentilee estate, contrasting mid-twentieth-century civic worship architecture with Victorian stone churches nearby.',
+        'Captures the bold post-war modernist Anglican church built for Bentilee’s new estate, contrasting with Victorian stone towers down in Hanley.',
     },
   ],
   'hazelhurst-aqueduct-and-upper-caldon': [
@@ -2552,15 +2491,15 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'Bert Bentley’s October 1964 view along the unbroken 41-bay red-brick frontage of Trent Terrace.',
       whyItMatters:
-        'Shows the full sweep of the Edwardian terrace built c.1900 along the old Abbey Road turnpike.',
+        'Shows the full sweep of the forty-one Edwardian brick bays built around 1900 along old Abbey Road and Leek Road.',
     },
     {
       file: 'rear_elevation_956.png',
-      paragraphIndex: 2,
+      paragraphIndex: 1,
       whatItShows:
-        'The rear elevation of neighbouring No. 956 Leek Road showing English Garden Wall brickwork and canted bay.',
+        'The rear elevation of neighbouring No. 956 Leek Road showing English Garden Wall brickwork and a canted bay.',
       whyItMatters:
-        'Illustrates the matching rear construction shared across Trent Terrace’s southern bays.',
+        'Illustrates the matched English Garden Wall rear construction shared across the southern bays of the terrace.',
     },
   ],
   'hardmans-tar-works-milton-works': [
@@ -2598,86 +2537,62 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'bentilee-ubberley-postwar-renewal': [
     {
-      file: 'flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Dividy Road in 1985 linking Bucknall village to the post-war Bentilee estate.',
-      whyItMatters:
-        'Documents the main road artery that carried thousands of families out to Stoke-on-Trent’s largest post-war housing estate.',
-    },
-    {
-      file: 'potteries_1960_anchor_road_adderley_green_loo_adderley_green.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'An early twentieth-century postcard looking along Anchor Road at Adderley Green towards Dividy and Park Hall Road.',
-      whyItMatters:
-        'Shows the semi-rural colliery lanes along the southern edge of Bucknall and Ubberley decades before the post-war Bentilee estate transformed the hillside.',
-    },
-    {
-      file: 'commons_2019_bentilee_shopping_centre_014.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Bentilee shopping centre (4 July 2019, photographed by AtticTapestry).',
-      whyItMatters:
-        'Shows the planned neighbourhood shopping precinct at the heart of Bentilee, designed to serve thousands of families rehoused from inner-city Potteries terraces.',
-    },
-    {
-      file: 'commons_2019_bentilee_community_centre_6212250.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Bentilee Community Centre photographed in July 2019.',
-      whyItMatters:
-        'Represents the civic heart built to serve the brand-new post-war neighbourhood.',
-    },
-    {
       file: 'geograph_2006_bentilee_342697.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Bentilee (21 January 2006, photographed by Steven Birks).',
-      whyItMatters:
-        "Captures the sweeping hillside layout of post-war municipal housing across Bentilee, illustrating how open farmland east of Bucknall became one of Britain's largest council estates.",
-    },
-    {
-      file: 'geograph_2015_hanley_flats_stoke_on_trent_4615545.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'Hanley Flats, Stoke-on-Trent in Bentilee / Ubberley, Stoke-on-Trent (August 2015).',
+        'Sweeping hillside avenues of post-war council housing across Bentilee, photographed in January 2006.',
       whyItMatters:
-        'Shows post-war council flats rising above the eastern flank of Hanley as slum clearance reshaped the skyline.',
+        'Shows how open grazing land east of Bucknall became one of Britain’s largest post-war council estates after the 1951 Ubberley Road order.',
     },
     {
       file: 'flickr_1968_8671497023_bentilee_1968.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Bentilee 1968 in Bentilee / Ubberley, Stoke-on-Trent (1968).',
+      paragraphIndex: 4,
+      whatItShows: 'Everyday street life on the young Bentilee estate in 1968.',
       whyItMatters:
-        'Captures everyday life on the Bentilee estate in 1968, when post-war council avenues were still young.',
+        'Captures the bustling hilltop avenues in the decade after the 1962–1963 National Coal Board deal brought incoming pit families to Bentilee.',
     },
     {
-      file: 'commons_2013_disused_social_club_bentilee_3562806.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Disused social club, Bentilee in Bentilee / Ubberley, Stoke-on-Trent (July 2013).',
+      file: 'commons_2019_bentilee_shopping_centre_014.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Bentilee’s planned neighbourhood shopping precinct, photographed in July 2019.',
       whyItMatters:
-        'Records a closed Bentilee social club in 2013, marking the decline of the big estate halls built for mining families.',
+        'Links to the Dawlish Drive shopping precinct and General Post Office that gave Ubberley and Bentilee residents local shops and postal services.',
     },
     {
-      file: 'mace_w3_atv_today_27111969_ufo_sightings_stoke_trent.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'ATV Today television broadcast still (27 November 1969) interviewing Stoke-on-Trent residents about reported UFO sightings over the postwar estates (MACE Archive).',
+      file: 'commons_2019_bentilee_community_centre_6212250.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'Bentilee Community Centre photographed in July 2019.',
       whyItMatters:
-        'Preserves a candid late-1960s local news snapshot of everyday voices and streetscapes across postwar eastern Stoke-on-Trent.',
+        'Marks the civic gathering hall that helped turn newly built estate streets into a tight-knit neighbourhood.',
     },
     {
       file: 'commons_2019_berryhill_working_men_s_club_benti_6212387.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        "Berryhill Working Men's Club, Bentilee in Bentilee / Ubberley, Stoke-on-Trent (July 2019).",
+      paragraphIndex: 7,
+      whatItShows: 'Berryhill Working Men’s Club on Bentilee, photographed in July 2019.',
       whyItMatters:
-        'Shows Berryhill Working Men’s Club still anchoring neighbourly life on the hilltop estate.',
+        'Shows one of the hilltop working men’s clubs where mining and pottery families gathered for darts, concerts, and weekend socials.',
+    },
+    {
+      file: 'flickr_1985_7421473346_depressingly_dull_day_in_dividy.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'Dividy Road in 1985 linking Bucknall village up toward the Bentilee estate.',
+      whyItMatters:
+        'Documents the main bus artery that carried PMT and Stoniers passengers between the hilltop estate and Hanley’s potbanks.',
     },
     {
       file: 'commons_2013_chelmsford_drive_bentilee_3561683.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Chelmsford Drive, Bentilee in Bentilee / Ubberley, Stoke-on-Trent (July 2013).',
+      paragraphIndex: 9,
+      whatItShows:
+        'Wide curved avenues and front gardens along Chelmsford Drive in Bentilee, July 2013.',
       whyItMatters:
-        'Illustrates the wide, curved street layout of Chelmsford Drive, designed with front gardens far removed from Victorian courts.',
+        'Illustrates the airy post-war streetscape that emerged under cleaner skies after Stoke-on-Trent’s 1962 and 1966 Smoke Control Orders.',
+    },
+    {
+      file: 'commons_2013_disused_social_club_bentilee_3562806.jpg',
+      paragraphIndex: 10,
+      whatItShows: 'A closed social club on Bentilee photographed in July 2013.',
+      whyItMatters:
+        'Records the later decades of change on the post-war estate as older social halls closed alongside fresh urban regeneration.',
     },
   ],
   'hanley-etruria-gasworks-and-junction': [
@@ -3268,26 +3183,26 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'bucknall-farms-allotments-charities': [
     {
       file: 'pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'The giant 1845 hand-drawn Bucknall and Bagnall township map recording every field and farmstead.',
+        'The giant 1845 hand-drawn Bucknall and Bagnall township tithe map recording every field and farmstead.',
       whyItMatters:
-        'Preserves the lost jigsaw of meadows, lanes, and farm names before Victorian mining and housing reshaped the valley.',
+        'Preserves the exact jigsaw of meadows, hedges, mill pools, and farm names surveyed across Bucknall in May 1845.',
     },
     {
       file: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'Rural farm buildings along Jack Hayes Lane near Jack Hayes Farmhouse on the Milton border.',
+        'Stone farm buildings along Jack Hayes Lane near Jack Hayes Farmhouse on the Milton border.',
       whyItMatters:
-        'Shows the surviving rural fringe where historic stone farmsteads still face open Staffordshire fields.',
+        'Shows the surviving rural fringe where historic stone farmsteads still face open Staffordshire fields beyond the estates.',
     },
     {
       file: 'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows: 'Hay baling in the working fields off Eaves Lane above Bucknall in July 2015.',
       whyItMatters:
-        'Proves that farming never completely vanished from the Bucknall ridge, continuing a tradition documented since 1634.',
+        'Proves that working agriculture never completely vanished from the Bucknall ridge, continuing a farming tradition documented since 1634.',
     },
   ],
   'hanley-fire-brigade-and-berry-hill-rescue': [
@@ -4111,66 +4026,43 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'berry-hill-colliery-and-brickworks': [
     {
+      file: 'flickr_2009_6812749591_henry_warrington_and_son.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A stamped Henry Warrington & Son fireclay brick from Berry Hill Brickworks, photographed in September 2009.',
+      whyItMatters:
+        'Captures the crisp Warrington frog stamp fired from Berry Hill’s deep fireclay before the firm entered receivership in 1918.',
+    },
+    {
       file: 'pasttrack_1963_bucknall_station_south_38374.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
         'A September 1963 view looking south from Bucknall and Northwood Station toward the Berry Hill spoil tip.',
       whyItMatters:
-        'Captures the towering colliery spoil horizon rising just south of Bucknall at the close of deep mining at Berry Hill.',
-    },
-    {
-      file: 'commons_2015_berryhill_pithead_wheels_4769094.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'The colliery pithead wheels monument standing on the reclaimed slopes of Berryhill Fields in December 2015.',
-      whyItMatters:
-        'Marks the former colliery and brickworks landscape where deep shafts once worked coal and fireclay beneath Botteslow and Fenton.',
-    },
-    {
-      file: 'flickr_2011_6185025567_henry_warrington_stoke_on_trent.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Henry Warrington, Stoke On Trent in Berry Hill, Stoke-on-Trent (September 2011).',
-      whyItMatters:
-        'Shows a stamped Henry Warrington brick, durable proof of the fireclay hauled from Berry Hill’s deep marl pits.',
-    },
-    {
-      file: 'flickr_2009_6812749591_henry_warrington_and_son.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Henry Warrington & Son in Berry Hill, Stoke-on-Trent (September 2009).',
-      whyItMatters:
-        'Captures a crisp Henry Warrington & Son frog stamp that carried the Berry Hill name into buildings across Britain.',
-    },
-    {
-      file: 'flickr_1982_4680453584_patera_building_1982_prototype_01.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The 1982 Patera prototype building erected on the former Berry Hill industrial site.',
-      whyItMatters:
-        'Documents the sleek 1982 Patera prototype building erected on reclaimed Berry Hill colliery land.',
+        'Captures the towering colliery spoil horizon rising just south of Bucknall right after deep mining closed at Berry Hill in 1962.',
     },
     {
       file: 'flickr_2018_44279319512_h_warrington_and_son_stoke_on_tren.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 8,
       whatItShows:
-        'H Warrington & Son Stoke on Trent - Found Blackburn, Lancs. 2018 in Berry Hill, Stoke-on-Trent (August 2018).',
+        'A stamped H. Warrington & Son Stoke-on-Trent brick unearthed in Blackburn, Lancashire, photographed in August 2018.',
       whyItMatters:
-        'Shows a Berry Hill brick unearthed as far away as Blackburn, proving how widely rail sidings shipped local clay.',
+        'Shows how rail sidings carried fireclay bricks from Berry Hill Brickworks far beyond Staffordshire into northern towns.',
     },
     {
-      file: 'flickr_2017_39213707334_h_warrington_stoke_on_trent_found.jpg',
-      paragraphIndex: 4,
+      file: 'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+      paragraphIndex: 9,
       whatItShows:
-        'H Warrington Stoke on Trent - Found Southwick, Northants. 2017 in Berry Hill, Stoke-on-Trent (November 2017).',
+        'The colliery pithead wheels monument standing on Berryhill Fields in Fenton Park, December 2015.',
       whyItMatters:
-        'Records another surviving Warrington brick found in Northamptonshire, tracing the national reach of Fenton brickworks.',
+        'Marks the cleared pit yards where generations of Berry Hill miners and brickmakers worked coal and fireclay.',
     },
     {
       file: 'geograph_2016_berry_hill_fields_5190902.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Berry Hill Fields in Berry Hill, Stoke-on-Trent (November 2016).',
+      paragraphIndex: 10,
+      whatItShows: 'The wide green slopes of Berry Hill Fields photographed in November 2016.',
       whyItMatters:
-        'Shows the wide green slopes of Berry Hill Fields today, covering ground once scarred by pitheads and marl craters.',
+        'Shows the reclaimed parkland that now rolls across ground once scarred by Berry Hill’s spoil heaps and marl craters.',
     },
   ],
   'milton-fenton-manor-branch-railways': [
@@ -4716,59 +4608,59 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'botteslow-manor-brook-house': [
     {
-      file: 'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'The 1849 township tithe map of Botteslow, Fenton Vivian, and Fenton Culvert.',
-      whyItMatters:
-        'Maps the old Botteslow manor meadows and rural plots just before Victorian coal leases and terraced streets transformed the valley.',
-    },
-    {
       file: 'pasttrack_1900_1920_brook_house_bucknall_side_11573.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'An Edwardian oblique photograph by William Blake showing the half-timbered frontage and brick chimney of Brook House.',
+        'An Edwardian oblique photograph by William Blake showing the half-timbered frontage and brick chimney stack of Brook House.',
       whyItMatters:
-        'Captures the seventeenth-century timber framing that stood near Botteslow’s lanes for more than three centuries.',
+        'Captures the c.1636 oak timber framing that anchored the valley slopes between Bucknall and Botteslow for more than three centuries.',
     },
     {
-      file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A close architectural study by William Blake of Brook House’s casement windows, timber beams, and tiled roofline.',
+      file: 'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'The 1849 township tithe map of Botteslow, Fenton Vivian, and Fenton Culvert.',
       whyItMatters:
-        'Preserves the fine carpentry details of the c.1636 Bucknall farmhouse decades before its 1974 removal.',
+        'Maps the intact Botteslow manor meadows and brook-side plots just two years before Victorian coal leases pierced the farmland.',
     },
     {
       file: 'thepotteries_districts_001_p1.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
         'A turn-of-the-century heritage view of the Botteslow district along the Hanley and Bucknall corridor.',
       whyItMatters:
-        'Shows how industry and brick housing gradually closed in around the old Botteslow manor lands.',
+        'Shows how brick streets and workshops closed in around Botteslow as colliery leases reshaped the valley.',
+    },
+    {
+      file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'A close architectural study by William Blake of Brook House’s casement windows, dark oak beams, and tiled roofline.',
+      whyItMatters:
+        'Preserves the fine seventeenth-century carpentry recorded before post-war estates closed in around the old farmhouse.',
     },
     {
       file: 'pasttrack_1960_1970_the_brook_house_bucknall_21372.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
         'A 1960s archival photograph of The Brook House in Bucknall during its final decade standing on its original site.',
       whyItMatters:
-        'Documents how the ancient farmhouse endured even after post-war estates and coal workings reshaped the surrounding slopes.',
+        'Documents how the ancient farmhouse endured even after Werrington Road traders and post-war housing swallowed nearby farmland.',
     },
     {
       file: 'pasttrack_1974_brook_house_bucknall_13145.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
-        'A 1974 archaeological record photograph of The Brook House taken shortly before workers dismantled the building.',
+        'A 1974 archaeological record photograph by I. P. Bailey of The Brook House shortly before workers dismantled it.',
       whyItMatters:
-        'Marks the final chapter of the c.1636 timber-framed farmhouse before its beams were taken down in 1974.',
+        'Marks the final chapter of the c.1636 timber-framed farmhouse before its oak beams were taken apart in 1974.',
     },
     {
       file: 'commons_2008_botteslow_street_hanley_geograph_1092992.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         'A November 2008 streetscape view along Botteslow Street on the eastern edge of Hanley.',
       whyItMatters:
-        'Shows the modern industrial and residential streetscape that replaced Botteslow’s old manor meadows and farmsteads.',
+        'Shows the modern brick commercial frontage and roads that replaced Botteslow’s lost manor meadows and farmsteads.',
     },
   ],
   'job-meigh-ash-hall-estate': [
@@ -4994,50 +4886,50 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'abbey-hulton-interwar-estates-sutton-dwellings': [
     {
       file: 'pasttrack_1964_whitehouse_road_abbey_hulton_stoke_on_tren_33076.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
         'An October 1964 Bert Bentley view along Whitehouse Road on the interwar Abbey Hulton estate.',
       whyItMatters:
-        'Shows the broad hillside streets built to rehouse families cleared from crowded Hanley terraces.',
+        'Shows the broad hillside streets built under the 1933 clearance plan for families moving out of damp Tinkersclough and Hanley courts.',
     },
     {
       file: 'pasttrack_1964_barratt_gardens_abbey_hulton_33158.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 4,
       whatItShows: 'A June 1964 Bert Bentley photograph of Barratt Gardens in Abbey Hulton.',
       whyItMatters:
-        'Illustrates the garden-suburb layout that replaced Victorian terraced courts after the 1930 Housing Act.',
+        'Illustrates the airy garden-suburb crescents and sunny front plots that replaced inner-town back-to-backs.',
     },
     {
       file: 'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
         'An October 1964 Bert Bentley photograph of the inscribed Sutton Dwellings Trust stone panel in Abbey Hulton.',
       whyItMatters:
-        'Marks the 403-house Sutton Dwellings Trust estate opened at Abbey Hulton from 1933, distinct from the 1929 Trent Vale estate.',
+        'Marks the 403-house Sutton Dwellings Trust estate opened at Abbey Hulton from 1933, separate from the earlier Trent Vale estate.',
     },
     {
       file: 'pasttrack_1964_hamilton_infants_school_33014.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
         'A June 1964 Bert Bentley view of Hamilton Infants School near Birches Head and Abbey Hulton.',
       whyItMatters:
-        'Links to the 1922–1936 school expansion needed as thousands of young families moved onto the new eastern estates.',
+        'Links to the 1922–1936 Hamilton Road school expansion needed as young families filled the new eastern terraces.',
     },
     {
       file: 'pasttrack_1964_carmountside_junior_high_school_beard_grov_33147.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
         'An October 1964 Bert Bentley photograph of Carmountside Junior High School on Beard Grove, Abbey Hulton.',
       whyItMatters:
-        'Shows the permanent estate schools built to serve the rapidly growing interwar suburb.',
+        'Shows the permanent estate schools built alongside Abbey Hulton’s new chemist, ante-natal clinic, and postal round.',
     },
     {
       file: 'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         'A February 2007 modern comparison view of interwar municipal housing along Eaves Lane in Abbey Hulton.',
       whyItMatters:
-        'Shows how the 1930s brick semis and front gardens still anchor Abbey Hulton nearly a century later.',
+        'Shows how the interwar brick semis and front gardens still define Abbey Hulton nearly a century after the 1938 building milestone.',
     },
   ],
   'corridor-colour-glaze-chemical-works': [

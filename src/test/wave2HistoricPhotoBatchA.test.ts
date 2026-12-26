@@ -33,7 +33,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(11);
+    expect(unpinned.length).toBe(13);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -72,7 +72,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope !== 'wider_potteries_unpinned'
     );
-    expect(corridorWave2a.length).toBe(45);
+    expect(corridorWave2a.length).toBe(43);
     for (const entry of corridorWave2a) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }
