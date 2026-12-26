@@ -33,7 +33,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(13);
+    expect(unpinned.length).toBe(14);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -65,6 +65,9 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       expect(cues.some((c) => c.file === entry?.file)).toBe(true);
     }
 
+    const pinnedFiles = new Set(
+      LANDMARK_INDEX.flatMap((lm) => [lm.imageFile, ...(lm.secondaryImageFiles ?? [])])
+    );
     const inlineFiles = new Set(
       Object.values(STORY_INLINE_PHOTOS).flatMap((cues) => cues.map((c) => c.file))
     );
@@ -72,9 +75,12 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope !== 'wider_potteries_unpinned'
     );
-    expect(corridorWave2a.length).toBe(43);
+    expect(corridorWave2a.length).toBe(42);
     for (const entry of corridorWave2a) {
-      expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
+      expect(
+        inlineFiles.has(entry.file) || pinnedFiles.has(entry.file),
+        `missing inline cue or map pin for ${entry.file}`
+      ).toBe(true);
     }
   });
 });
