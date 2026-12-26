@@ -42,7 +42,7 @@ describe('Track C Wave ingestion (39 net-new CRT, Europeana, SMG/NRM & MACE visu
       (entry) =>
         entry.sourceId.includes('_trackc_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(trackCUnpinned.length).toBe(33);
+    expect(trackCUnpinned.length).toBe(35);
 
     for (const entry of trackCUnpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -56,13 +56,8 @@ describe('Track C Wave ingestion (39 net-new CRT, Europeana, SMG/NRM & MACE visu
     const bySourceId = new Map(imageManifest.map((item) => [item.sourceId, item]));
     const expectedAnchors: ReadonlyArray<readonly [string, string]> = [
       ['corridor-sanitary-ware-and-china-works', 'smg_trackc_co8406758'],
-      ['deep-pit-sneyd-and-mossfield-disasters', 'smg_trackc_co8594498'],
       ['deep-pit-sneyd-and-mossfield-disasters', 'smg_trackc_co8596978'],
       ['deep-pit-sneyd-and-mossfield-disasters', 'smg_trackc_co439457'],
-      [
-        'corridor-sporting-grounds-and-clubs',
-        'mace_trackc_central_news_17091982_stoke_city_football',
-      ],
       ['corridor-sporting-grounds-and-clubs', 'mace_trackc_central_news_29101982_port_vale'],
     ];
 
@@ -76,7 +71,7 @@ describe('Track C Wave ingestion (39 net-new CRT, Europeana, SMG/NRM & MACE visu
     const trackCInlineCount = imageManifest.filter(
       (entry) => entry.sourceId.includes('_trackc_') && entry.linkageScope === 'story_only_corridor'
     ).length;
-    expect(trackCInlineCount).toBe(6);
+    expect(trackCInlineCount).toBe(4);
 
     for (const [storyId, cues] of Object.entries(STORY_INLINE_PHOTOS)) {
       const files = cues.map((c) => c.file);

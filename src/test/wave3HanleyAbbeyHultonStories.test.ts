@@ -85,7 +85,7 @@ const ABBEY_HULTON_WAVE3_SOURCE_IDS = [
 describe('Wave 3 — Hanley Library/Museum/Art School & Interwar Abbey Hulton Estates Stories', () => {
   it('registers all 70 net-new primary records with synced archive counts', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(5757);
+    expect(SOURCES_COUNT).toBe(5758);
     expect(STORIES_COUNT).toBe(64);
     expect(LOCAL_STORIES).toHaveLength(64);
     expect(MAP_LANDMARKS).toHaveLength(137);

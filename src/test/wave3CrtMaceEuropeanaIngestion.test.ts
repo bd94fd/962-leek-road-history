@@ -36,7 +36,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
       (entry) =>
         entry.sourceId.includes('_wave3_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(101);
+    expect(unpinned.length).toBe(102);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -56,10 +56,6 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
       ['hazelhurst-aqueduct-and-upper-caldon', 'crt_wave3_bw192_3_2_1_5_22'],
       ['narrowboats-caldon-canal', 'crt_wave3_bw200_1_18'],
       ['coal-miners-under-bucknall', 'mace_wave3_atv_today_21011972_miners_welfare_club'],
-      [
-        'corridor-sporting-grounds-and-clubs',
-        'mace_wave3_midlands_news_21041964_garfield_sobers_joins_norton_cricket_club',
-      ],
       ['hanley-pottery-bucknall-new-road', 'europeana_wave3_101_staffordshire_pottery'],
       ['hanley-pottery-bucknall-new-road', 'europeana_wave3_102_potteries_in_hanley'],
     ];
@@ -77,7 +73,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
     const storyMatched = imageManifest.filter(
       (entry) => entry.sourceId.includes('_wave3_') && entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(7);
+    expect(storyMatched.length).toBe(6);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

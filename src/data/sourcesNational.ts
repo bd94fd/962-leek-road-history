@@ -19220,4 +19220,16 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Independently verified technical bell-ring record for St Bartholomew’s Church, Norton-in-the-Moors (NHLE 1195835 Grade II, OS Grid SJ893514, postcode ST6 8BY, Diocese of Lichfield, Church Heritage Record 7035): full-circle ring of 8 bells cast by John Taylor & Co (Loughborough) — bells 3–8 dated 1930 (ring of 6 installed) and trebles 1–2 dated 1949 (augmenting to 8), tenor 12–2–2 cwt (1,402 lb / 636 kg) in F♯ (753.0 Hz, 40.50 in diameter), hung in a 1948 cast-iron frame by John Taylor & Co. Independently corroborates the 1930/1949 Taylor bell history while correcting two inaccuracies in the parish visitor guide (625 kg / 12 cwt and "1949 steel frame").',
   },
+  crl_mining_yearbook_1906_p814_sneyd_collieries: {
+    id: 'crl_mining_yearbook_1906_p814_sneyd_collieries',
+    label:
+      'The Mining Year-Book (London: Financial Times, 1906), p. 814 — Sneyd Collieries, Ltd. (registered 5 Dec 1900; 565-acre Burslem colliery & brickworks; Nile Street offices; Banbury & Cockshead shafts; 1904–1905 accounts)',
+    repository: 'Center for Research Libraries (John Crerar Library copy)',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Mining Year-Book (1906), p. 814; OCLC 10419802; CRL Record 884904 (MARCXML: https://digitalcollections.crl.edu/record/884904?of=xm)',
+    url: 'https://digitalcollections.crl.edu/record/884904/files/0950.pdf',
+    accessNote:
+      'Raster-verified printed company entry for Sneyd Collieries, Ltd. (telegraphic address "SNEYD, BURSLEM.", registered 5 December 1900; Secretary & Offices J. Mayer, Nile Street, Burslem; Managing Director W. Tellwright; Directors S. W. Dean, J. W. Edge, J. Heath, T. Robinson, J. Mayer; Solicitors Challinors & Shaw; Auditors Bourner, Bullock & Co.). Nominal capital £250,000 (£225,000 issued fully paid) plus £89,900 balance of £100,000 5% debentures; 565 acres (12 freehold, 553 leasehold) of collieries and ironstone seams plus brickworks at Burslem (£250,000 purchase consideration); two new shafts sunk to Banbury and Cockshead seams with winding engines in erection; 30 June 1905 vs 1904 accounts (Property & Plant £292,396 vs £287,898; Net Profit £14,905 vs £19,084; Dividends £12,000 vs £13,875; Reserves £35,000). Cross-references TNA BT 31/37489/68090 (not yet inspected); keeps Burslem distinct from Sneyd Green and 962 Leek Road.',
+  },
 } as const satisfies Record<string, SourceRecord>;

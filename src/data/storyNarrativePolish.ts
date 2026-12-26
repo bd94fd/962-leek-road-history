@@ -1553,73 +1553,50 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'eastwood-emma-bridgewater-pottery': [
     {
-      file: 'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        "J. H. Weatherby's Falcon Pottery in Hanley, photographed by Bert Bentley in October 1963.",
-      whyItMatters:
-        'Shows the Grade II listed potbank architecture that lined the Northwood edge of the corridor.',
-    },
-    {
-      file: 'pasttrack_1963_j_g_meakins_eagle_pottery_hanley_38500.jpg',
-      paragraphIndex: 2,
-      whatItShows: "J. and G. Meakin's Eagle Pottery near Ivy House in August 1963.",
-      whyItMatters:
-        "Captures one of Hanley's biggest tableware exporters at the end of the traditional bottle-oven era.",
-    },
-    {
-      file: 'commons_2015_bucknall_china_works_4535434.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Bucknall China works premises in Bucknall village, photographed in June 2015.',
-      whyItMatters:
-        'Shows that ceramic work extended right out into Bucknall village beyond the main Hanley canal belt.',
-    },
-    {
-      file: 'potteries_1877_the_etruria_works_on_the_1877_ordnance_s_image.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        "1877 Ordnance Survey map of Wedgwood's Etruria Works beside the Trent and Mersey Canal.",
-      whyItMatters:
-        'Maps the canal-side factory layout that set the template for Potteries ceramics manufacturing.',
-    },
-    {
-      file: 'potteries_1924_1924_ordnance_survey_map_of_etruria_vill_image.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        '1924 Ordnance Survey map showing Etruria Village and the expanded Wedgwood Works.',
-      whyItMatters:
-        'Tracks how housing, canals, and bottle-oven ranges grew together across the valley.',
-    },
-    {
-      file: 'potteries_1930_bottle_kilns_at_wedgwood_etruria_c_1930_image.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        "Row of smoking bottle kilns at Wedgwood's Etruria Works photographed around 1930.",
-      whyItMatters:
-        'Shows the traditional coal-fired kilns that dominated the Potteries skyline until mid-century smoke laws.',
-    },
-    {
-      file: 'geograph_1999_remains_of_bottle_kiln_hanley_344579.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Remains of Bottle Kiln, Hanley (13 November 1999, photographed by Steven Birks).',
-      whyItMatters:
-        'Documents a surviving brick bottle-oven shell in Hanley at the close of the twentieth century, anchoring the coal-fired firing architecture that once dominated the Eastwood skyline.',
-    },
-    {
-      file: 'commons_2005_bottle_kilns_next_to_cauldon_canal_in_ha_73625.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Bottle kilns standing beside the Caldon Canal in Hanley in 2005.',
-      whyItMatters:
-        'Captures the unmistakable silhouette of surviving Hanley bottle ovens reflected in the canal beside Eastwood.',
-    },
-    {
       file: 'flickr_2014_12779059404_an_old_potbank_in_good_hands.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'The 1883 Charles Meakin potbank—now the Emma Bridgewater works—in Eastwood, Hanley.',
+        'The restored Victorian Eastwood potbank on Lichfield Street, now Emma Bridgewater Pottery, photographed in February 2014.',
       whyItMatters:
-        'Shows the surviving Victorian potbank on Lichfield Street where traditional earthenware production continues today.',
+        'Shows the red-brick canal-side courtyard works where narrowboats once delivered clay and coal and where mugs are still crafted today.',
+    },
+    {
+      file: 'pasttrack_j_h_weatherby_s_falcon_pottery_hanle_32786.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        "J. H. Weatherby's Grade II listed Falcon Pottery in Hanley, photographed by Bert Bentley in October 1963.",
+      whyItMatters:
+        'Captures the traditional brick workshops and bottle-oven yards standing on the Northwood edge of the potbank belt.',
+    },
+    {
+      file: 'pasttrack_1963_j_g_meakins_eagle_pottery_hanley_38500.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        "J. and G. Meakin's Eagle Pottery near Ivy House photographed by Bert Bentley in August 1963.",
+      whyItMatters:
+        "Documents one of Hanley's greatest global ironstone tableware exporters at the close of the coal-fired bottle-oven era.",
+    },
+    {
+      file: 'commons_2015_bucknall_china_works_4535434.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'Bucknall China works premises in Bucknall village near Leek Road in June 2015.',
+      whyItMatters:
+        "Proves that ceramic craft reached right out into Bucknall village beyond Hanley's main canal-side factories.",
+    },
+    {
+      file: 'geograph_1999_remains_of_bottle_kiln_hanley_344579.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'The surviving brick shell of a Hanley bottle kiln photographed in November 1999.',
+      whyItMatters:
+        "Preserves the coal-fired kiln silhouette that once towered above Eastwood and Hanley's terraced rooftops.",
+    },
+    {
+      file: 'commons_2005_bottle_kilns_next_to_cauldon_canal_in_ha_73625.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'Surviving bottle kilns reflected beside the Caldon Canal in Hanley in 2005.',
+      whyItMatters:
+        'Captures the classic pairing of bottle ovens and canal water that defined the Eastwood ceramic corridor.',
     },
   ],
   'botteslow-eastwood-industrial-corridor': [
@@ -1736,143 +1713,94 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
     {
-      file: 'pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Loaded wooden coal wagons at Sneyd Colliery in 1925, waiting beneath the screens for movement onto the Potteries Loop Line.',
-      whyItMatters:
-        'Shows the working scale of Sneyd Colliery seventeen years before the 1942 underground explosion that devastated families across Burslem, Cobridge, and Bucknall.',
-    },
-    {
-      file: 'commons_2005_central_forest_park_hanley_83578.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Central Forest Park, Hanley (24 November 2005, photographed by Phil Eptlett).',
-      whyItMatters:
-        'Shows the landscaped spoil heaps of the former Hanley Deep Pit reclaimed into Central Forest Park, marking where deep-seam coal mining shaped the valley floor.',
-    },
-    {
-      file: 'smg_1975_co439457_sneyd_colliery_coal_wagon_model.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A 1975 National Railway Museum scale model depicting Sneyd Collieries private-owner 10-ton coal wagon No. 412 in its 1910 livery (NRM 1998-7802).',
-      whyItMatters:
-        'Shows the distinctive private-owner coal wagons that carried North Staffordshire coal from Sneyd Colliery across the local rail network.',
-    },
-    {
-      file: 'pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        "Mossfield Colliery's towering dirt tip overlooking Fenton, photographed in September 1964.",
-      whyItMatters:
-        'Shows the sheer scale of the pit where the March 1940 explosion sparked a public inquiry at Hanley Town Hall.',
-    },
-    {
       file: 'pasttrack_1963_sneyd_colliery_from_nile_street_bu_33448.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 0,
       whatItShows:
-        'The headgear, surface buildings, and winding stacks of Sneyd Colliery rising above terraced housing from Nile Street in November 1963.',
+        'Sneyd Colliery headgear and surface stacks rising above terraced housing from Nile Street, Burslem, in November 1963.',
       whyItMatters:
-        'Captures how closely pithead infrastructure towered over everyday Potteries streets right through the post-war coal years.',
-    },
-    {
-      file: 'pasttrack_1920_mossfield_colliery_longton_42807.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Mossfield Colliery surface plant, chimneys, and winding gear photographed in 1920.',
-      whyItMatters:
-        'Shows the full industrial scale of the pit whose 1889 explosion claimed 64 lives across Longton, Adderley Green, and Bucknall.',
-    },
-    {
-      file: 'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'A July 1946 aerial view of Sneyd Colliery and Brick Works in Burslem, just four years after the disaster.',
-      whyItMatters:
-        'Shows the pithead buildings and densely packed surrounding homes that felt the shock of New Year’s Day 1942.',
-    },
-    {
-      file: 'pasttrack_1987_sneyd_colliery_burslem_25657.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Sneyd Colliery photographed in the late 1980s, decades after its mid-century modernisation.',
-      whyItMatters:
-        'Marks the late industrial chapter of the Sneyd site before its final clearance into landscaped parkland.',
-    },
-    {
-      file: 'pasttrack_1963_old_mossfield_colliery_tramway_wharf_gol_39812.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The old Mossfield Colliery tramway wharf on Goldenhill Road in Fenton, photographed by Bert Bentley in April 1963.',
-      whyItMatters:
-        'Shows how coal left the colliery yards by tramway and rail to supply nearby kilns and homes.',
-    },
-    {
-      file: 'pasttrack_1965_first_aid_team_mossfield_colliery_longto_42806.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Members of the Mossfield Colliery First Aid Team photographed in 1965.',
-      whyItMatters:
-        "Highlights the pit-head rescue and medical training that grew directly out of North Staffordshire's mining tragedies.",
-    },
-    {
-      file: 'smg_1931_co8596978_beyer_garratt_sneyd_collieries.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'A 1931–1955 Beyer Peacock works printing block of the 0-4-0+0-4-0 Beyer-Garratt locomotive built for Sneyd Collieries Ltd (NRM Y1966.24.1.748).',
-      whyItMatters:
-        "Documents the specialised colliery locomotive fleet that worked the steep sidings above Sneyd's deep underground seams.",
-    },
-    {
-      file: 'pasttrack_1905_florence_colliery_longton_11974.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Florence Colliery, Longton in Longton (c. 1905–1920, Staffordshire Past Track 11974).',
-      whyItMatters:
-        'Documents the North Staffordshire collieries, shaft engineering, and miners’ welfare homes built around the coalfield communities.',
-    },
-    {
-      file: 'commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'The 1942 Sneyd Colliery Disaster Memorial plaque in Burslem.',
-      whyItMatters:
-        'Preserves the public remembrance of the fifty-seven miners lost on 1 January 1942.',
-    },
-    {
-      file: 'flickr_2020_50633007617_disaster_memorial.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Memorial to the 57 men killed in the 1942 Sneyd Colliery explosion, Burslem (15 October 2020, photographed by Flickr contributor tarboat).',
-      whyItMatters:
-        "Commemorates the 57 miners lost in the New Year's Day 1942 Sneyd Colliery explosion, keeping the human cost of North Staffordshire deep mining visible in the landscape.",
-    },
-    {
-      file: 'flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Hanley Deep Pit, North Staffordshire in Shelton, Stoke-on-Trent (1930s).',
-      whyItMatters:
-        'Preserves rare views and memorials of Hanley Deep Pit and Sneyd Colliery, where generations of corridor miners worked.',
-    },
-    {
-      file: 'pasttrack_1920_engine_house_mossfield_colliery_longton_42808.jpg',
-      paragraphIndex: 5,
-      whatItShows: 'The brick winding engine house at Mossfield Colliery in 1920.',
-      whyItMatters:
-        'Captures the steam machinery that lowered miners hundreds of yards down the deep shafts each shift.',
+        'Shows the exact Nile Street frontage in Burslem where Sneyd Collieries Limited set up its registered offices in December 1900.',
     },
     {
       file: 'flickr_2009_6815710035_sneyd_collery_burslem.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 1,
       whatItShows:
-        'Sneyd Colliery and Brickworks Company stamped brick, Burslem (9 February 2009, photographed by Flickr contributor tarboat).',
+        'A building brick stamped by the Sneyd Colliery and Brickworks Company in Burslem.',
       whyItMatters:
-        'Shows how Sneyd Colliery fired its own marl into stamped building bricks alongside coal extraction, embedding the colliery name into surrounding terraced streets.',
+        "Proves how Sneyd's 565-acre Burslem estate fired local marl into branded bricks alongside deep coal and ironstone extraction.",
     },
     {
-      file: 'smg_1931_co8594498_beyer_garratt_sneyd_colliery.jpg',
+      file: 'smg_1975_co439457_sneyd_colliery_coal_wagon_model.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A National Railway Museum scale model of Sneyd Collieries 10-ton private-owner coal wagon No. 412 in 1910 livery.',
+      whyItMatters:
+        "Illustrates the private-owner mineral wagons that carried coal raised from Sneyd's newly sunk Banbury and Cockshead shafts.",
+    },
+    {
+      file: 'pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Loaded wooden coal wagons standing beneath the screens at Sneyd Colliery in 1925.',
+      whyItMatters:
+        'Captures Sneyd Colliery at full interwar stretch, feeding coal trains straight onto the Potteries Loop Line.',
+    },
+    {
+      file: 'smg_1931_co8596978_beyer_garratt_sneyd_collieries.jpg',
       paragraphIndex: 5,
       whatItShows:
-        'A 1931–1955 Beyer Peacock printing block showing a heavy Beyer-Garratt steam locomotive working at Sneyd Colliery in Burslem (NRM Y1966.24.1.253).',
+        'A Beyer Peacock printing block depicting a heavy 0-4-0+0-4-0 Beyer-Garratt steam locomotive built for Sneyd Collieries.',
       whyItMatters:
-        "Illustrates the sheer industrial haulage power needed to shift coal out of Sneyd Colliery's deep shafts during the pit's peak decades.",
+        "Highlights the massive articulated locomotives required to haul heavy coal loads up Sneyd's steep pithead sidings.",
+    },
+    {
+      file: 'flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'Hanley Deep Pit in North Staffordshire photographed during the 1930s.',
+      whyItMatters:
+        'Shows the neighbouring deep colliery where a 1935 underground roof fall sparked an Edward Medal rescue.',
+    },
+    {
+      file: 'pasttrack_1920_mossfield_colliery_longton_42807.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        "Mossfield Colliery's surface plant, brick chimneys, and winding gear photographed in 1920.",
+      whyItMatters:
+        'Sets the scene at Mossfield Colliery ahead of the wartime underground blasts that shook North Staffordshire.',
+    },
+    {
+      file: 'pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg',
+      paragraphIndex: 8,
+      whatItShows: "Mossfield Colliery's towering dirt tip overlooking Fenton in September 1964.",
+      whyItMatters:
+        "Shows the vast scale of the colliery where the 21 March 1940 explosion led to Chief Inspector Wynne's Hanley Town Hall inquiry.",
+    },
+    {
+      file: 'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
+      paragraphIndex: 9,
+      whatItShows: 'A July 1946 aerial view of Sneyd Colliery and Brick Works in Burslem.',
+      whyItMatters:
+        "Shows the pithead buildings and closely packed Burslem streets just four years after the New Year's Day 1942 tragedy.",
+    },
+    {
+      file: 'pasttrack_1965_first_aid_team_mossfield_colliery_longto_42806.jpg',
+      paragraphIndex: 10,
+      whatItShows: 'Members of the Mossfield Colliery First Aid Team photographed in 1965.',
+      whyItMatters:
+        "Honours the pit-head rescue and medical discipline forged in the wake of North Staffordshire's colliery disasters.",
+    },
+    {
+      file: 'commons_2005_central_forest_park_hanley_83578.jpg',
+      paragraphIndex: 12,
+      whatItShows: 'Central Forest Park in Hanley photographed in November 2005.',
+      whyItMatters:
+        'Shows how the spoil heaps of Hanley Deep Pit were reclaimed into green parkland after the deep shafts closed.',
+    },
+    {
+      file: 'commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg',
+      paragraphIndex: 13,
+      whatItShows: 'The 1942 Sneyd Colliery Disaster Memorial plaque in Burslem.',
+      whyItMatters:
+        "Keeps the memory of all fifty-seven miners lost on New Year's Day 1942 visible in stone for future generations.",
     },
   ],
   'young-river-trent': [
@@ -2727,50 +2655,41 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-post-office-savings-building-societies': [
     {
-      file: 'pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'The Royal Mail Delivery and Sorting Office on Leek Road photographed in 1992.',
+      file: 'thepotteries_1906_postcards_hanley_x_post_office.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'A 1906 postcard celebrating the newly opened Hanley Post Office.',
       whyItMatters:
-        'Shows the long-running postal infrastructure directly serving Leek Road and Bucknall households.',
+        "Shows the proud Edwardian post office built by Messrs Meiklejohn that opened in October 1906 to handle Hanley's surging mail and telegraph trade.",
     },
     {
       file: 'potteries_2009_detail_telephone_buildings_corner_pot023.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 4,
       whatItShows:
-        'Carved Edwardian stonework on Hanley’s Telephone Buildings at Marsh Street and Trinity Street.',
+        "Carved Edwardian stonework on Hanley's Telephone Buildings at the corner of Marsh Street and Trinity Street.",
       whyItMatters:
-        'Surviving architectural proof of the civic telegraph and telephone exchange debated in Parliament.',
-    },
-    {
-      file: 'pasttrack_1923_post_office_grocers_bake_house_cheddle_49712.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Post Office & Grocers & Bake House, Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1923–1930, Staffordshire Past Track 49712).',
-      whyItMatters:
-        'Shows a 1920s village sub-post office doubling as grocer and bakehouse, where families posted letters and kept savings books.',
-    },
-    {
-      file: 'thepotteries_1906_postcards_hanley_x_post_office.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Hanley New Post Office, 1906 (Postcard) in Hanley (1906, ThePotteries.org).',
-      whyItMatters:
-        'Celebrates Hanley’s smart new 1906 Post Office, built to handle the booming parcel, telegram, and savings trade.',
-    },
-    {
-      file: 'pasttrack_1975_hanley_economic_building_society_ironm_50332.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Hanley Economic Building Society, Ironmarket, Newcastle-under-Lyme in Hanley (June 1975, Staffordshire Past Track 50332).',
-      whyItMatters:
-        'Shows how the Hanley Economic Building Society grew from a local Victorian thrift club into a high-street institution.',
+        "Preserves the civic stonework of the exchange where Hanley's switchboard operators worked before automatic dial lines arrived in 1928.",
     },
     {
       file: 'pasttrack_1963_hanley_post_office_tontine_street_hanl_38310.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Hanley Post Office, Tontine Street, Hanley in Hanley (October 1963, Staffordshire Past Track 38310).',
+      paragraphIndex: 6,
+      whatItShows: 'Hanley Post Office on Tontine Street photographed in October 1963.',
       whyItMatters:
-        'Captures the busy Tontine Street post office frontage in October 1963 during Hanley’s mid-century shopping peak.',
+        "Captures the bustling mid-century counter frontage serving Hanley shoppers, savers, and parcel senders at the town's commercial peak.",
+    },
+    {
+      file: 'pasttrack_1975_hanley_economic_building_society_ironm_50332.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'A branch of Hanley Economic Building Society on Ironmarket, Newcastle-under-Lyme, in June 1975.',
+      whyItMatters:
+        'Illustrates how Hanley Economic grew from its 1913 mutual roots and 1959 trustee status into a familiar North Staffordshire high-street lender.',
+    },
+    {
+      file: 'pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg',
+      paragraphIndex: 10,
+      whatItShows: 'The Royal Mail Delivery and Sorting Office on Leek Road photographed in 1992.',
+      whyItMatters:
+        'Anchors the long-running postal hub on Leek Road that sorted and delivered letters directly across Bucknall and the surrounding valley.',
     },
   ],
   'shelton-bar-ironworks-and-corridor-industry': [
@@ -3152,110 +3071,49 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-sporting-grounds-and-clubs': [
     {
-      file: 'commons_1989_eastwood_hanley_vs_accrington_stanley.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Eastwood Hanley F.C. playing Accrington Stanley at the Trentmill Road ground in May 1989.',
-      whyItMatters:
-        'Captures live matchday action at the historic corridor ground just off Leek Road before the club folded.',
-    },
-    {
-      file: 'pasttrack_1956_sneyd_cricket_club_ground_and_spoi_33446.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Sneyd Cricket Club ground beneath the towering colliery spoil tip in 1956.',
-      whyItMatters:
-        'Illustrates how colliery welfare sports grounds sat directly beside working pit heaps, turning industrial edges into Saturday gathering places.',
-    },
-    {
-      file: 'potteries_1908_hanley_swifts_football_club_image.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Team portrait of Hanley Swifts Football Club photographed in 1908.',
-      whyItMatters:
-        'Shows the deep Edwardian roots of organised local football in Hanley alongside Port Vale.',
-    },
-    {
-      file: 'bfa_1935_epw047683_greyhound_racing_track_hanley.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A June 1935 Aerofilms oblique aerial photograph of the Sun Street greyhound racing track in Hanley.',
-      whyItMatters:
-        'Captures the oval stadium built on the former brick and marl site during its interwar heyday.',
-    },
-    {
       file: 'geograph_1983_the_bycars_end_at_vale_park_6103371.jpg',
       paragraphIndex: 1,
-      whatItShows: 'The Bycars End at Vale Park (12 November 1983, photographed by Steve Daniels).',
+      whatItShows: "The Bycars End terrace at Port Vale's Vale Park stadium in November 1983.",
       whyItMatters:
-        'Preserves an authentic 12 November 1983 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
-    },
-    {
-      file: 'pasttrack_1957_england_football_cap_21220.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'England Football Cap in Hanley (8 May 1957, Staffordshire Past Track 21220).',
-      whyItMatters:
-        'Highlights North Staffordshire’s rich sporting heritage and international football honours linked to the Potteries.',
-    },
-    {
-      file: 'pasttrack_1964_milton_recreation_and_bowling_club_stoke_o_33180.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Milton Recreation and Bowling Club photographed in June 1964.',
-      whyItMatters:
-        'Documents the everyday neighbourhood bowls and recreation clubs that thrived along the corridor.',
-    },
-    {
-      file: 'commons_2015_meakin_cricket_club_5078882.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Meakin Cricket Club ground in North Staffordshire in 2015.',
-      whyItMatters:
-        'Connects the Meakin family’s surviving twentieth-century cricket scrapbooks to a living local ground.',
-    },
-    {
-      file: 'pasttrack_1963_sneyd_cricket_football_and_sports_35302.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The pavilion and playing fields of Sneyd Cricket, Football and Sports Club in November 1963.',
-      whyItMatters:
-        'Documents the multi-sport club facilities that anchored working-class recreation along the northern Potteries corridor.',
-    },
-    {
-      file: 'pasttrack_1955_sir_stanley_matthews_15706.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Portrait of Hanley-born football legend Sir Stanley Matthews photographed around 1955–1960.',
-      whyItMatters:
-        "Celebrates the Potteries' most famous sporting son during his peak years on the wing.",
-    },
-    {
-      file: 'mace_1982_central_news_17091982_stoke_city_football.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        "Central News television broadcast still (17 September 1982) covering Mark Chamberlain's move from Port Vale to local rivals Stoke City (MACE Archive).",
-      whyItMatters:
-        'Captures the fierce Potteries football rivalry between Port Vale and Stoke City during the early 1980s.',
+        "Shows the Burslem home ground that Port Vale moved into in 1950 after leaving Hanley's Old Recreation Ground.",
     },
     {
       file: 'mace_1982_central_news_29101982_port_vale.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 2,
       whatItShows:
-        "Central News broadcast still (29 October 1982) from Bob Hall's television report on Port Vale Football Club in Burslem (MACE Archive).",
+        'A Central News television broadcast still from October 1982 covering Port Vale Football Club in Burslem.',
       whyItMatters:
-        "Shows Port Vale at Vale Park in Burslem during a standout 1982 season, three decades after leaving Hanley's Old Recreation Ground.",
+        'Captures the enduring local passion for Port Vale three decades after the stadium move debated in Parliament.',
     },
     {
-      file: 'pasttrack_1963_sir_stanley_matthews_the_footballer_of_t_21218.jpg',
+      file: 'bfa_1935_epw047683_greyhound_racing_track_hanley.jpg',
       paragraphIndex: 4,
       whatItShows:
-        'Sir Stanley Matthews pictured in 1963 after winning Footballer of the Year for the second time.',
+        'A June 1935 aerial photograph of the Sun Street greyhound racing track in Hanley.',
       whyItMatters:
-        'Captures the enduring pride that North Staffordshire felt for its local sporting heroes.',
+        'Documents the oval floodlit stadium built inside the former Sun Street brick and marl pit during its interwar peak.',
     },
     {
-      file: 'mace_w3_midlands_news_21041964_garfield_sobers_joins_norton_cric.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Midlands News television broadcast still (21 April 1964) reporting West Indies cricket legend Garfield Sobers joining Norton Cricket Club in North Staffordshire (MACE Archive).',
+      file: 'commons_2015_meakin_cricket_club_5078882.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'J. and G. Meakin Cricket Club ground near Ivy House and Leek Road in 2015.',
       whyItMatters:
-        'Highlights the remarkable stature of local North Staffordshire league cricket just north of Bucknall and Abbey Hulton in the 1960s.',
+        'Links the surviving twentieth-century Meakin cricket scrapbooks and scorebooks to a green corridor pitch still played on today.',
+    },
+    {
+      file: 'pasttrack_1964_milton_recreation_and_bowling_club_stoke_o_33180.jpg',
+      paragraphIndex: 7,
+      whatItShows: "Bert Bentley's June 1964 photograph of Milton Recreation and Bowling Club.",
+      whyItMatters:
+        'Shows the tidy neighbourhood bowling green and clubhouse that anchored summer recreation up the Leek Road valley.',
+    },
+    {
+      file: 'commons_1989_eastwood_hanley_vs_accrington_stanley.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Eastwood Hanley Football Club playing Accrington Stanley at Trentmill Road in May 1989.',
+      whyItMatters:
+        'Preserves live matchday action at the non-league corridor ground off Leek Road eight years before the club folded.',
     },
   ],
   'hanley-markets-halls-and-theatres': [
@@ -3377,34 +3235,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-secondary-nursery-catholic-schools': [
     {
-      file: 'pasttrack_1930_1940_broom_street_nursery_school_hanley_6568.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Broom Street Nursery School in Hanley photographed in the 1930s.',
-      whyItMatters:
-        'Captures the early-years classrooms documented in Board of Education nursery files from 1920 to 1963.',
-    },
-    {
-      file: 'pasttrack_1964_carmountside_school_33152.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Bert Bentley’s October 1964 photograph of Carmountside Junior High School on Leek Road, Abbey Hulton.',
-      whyItMatters:
-        'Shows the 1930s council school built to serve expanding northern corridor estates.',
-    },
-    {
       file: 'commons_2013_oak_street_northwood_3579086.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
         'Oak Street in Birches Head photographed in August 2013 along the Grove School and Catholic parish corridor.',
       whyItMatters:
-        'Connects the twentieth-century school catchment of Northwood and Birches Head to the neighbourhood streets still walked today.',
+        'Connects the twentieth-century school catchment of Grove County Secondary and Saints George and Martin Catholic parish to the terraced streets still walked today.',
     },
     {
-      file: 'geograph_2006_berry_hill_high_school_342681.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Berry Hill High School (21 January 2006, photographed by Steven Birks).',
+      file: 'pasttrack_1930_1940_broom_street_nursery_school_hanley_6568.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'Broom Street Nursery School in Hanley photographed during the 1930s.',
       whyItMatters:
-        'Shows the hillside campus of Berry Hill High School overlooking the Trent valley, which educated generations of secondary pupils from Bucknall, Bentilee, and surrounding estates.',
+        'Captures the bright early-years classrooms and nursery care that supported Hanley working families from 1920 into the 1960s.',
+    },
+    {
+      file: 'pasttrack_1964_carmountside_school_33152.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        "Bert Bentley's October 1964 photograph of Carmountside Junior High School on Leek Road, Abbey Hulton.",
+      whyItMatters:
+        'Shows the interwar council school on Leek Road whose foundations required costly coal-subsidence protection debated in Parliament in 1937.',
     },
   ],
   'corridor-sanitary-ware-and-china-works': [
@@ -3414,118 +3265,77 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         "Johnson Brothers' Trent Sanitary Ware Works in Hanley, photographed by Bert Bentley in August 1963.",
       whyItMatters:
-        'Shows the brick works frontage along the Caldon Canal where thousands of porcelain fixtures were cast.',
-    },
-    {
-      file: 'bfa_1951_eaw036097_trent_sanitary_works_joiners_square.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A May 1951 Aerofilms oblique aerial view of Johnson Brothers’ Trent Sanitary Works near Joiners Square in Hanley.',
-      whyItMatters:
-        'Captures the sprawling kiln yards and casting sheds built on the strength of Johnson Brothers’ registered sanitary-ware designs.',
-    },
-    {
-      file: 'geograph_1984_royal_doulton_fine_china_nile_street_b_386027.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Royal Doulton Fine China, Nile Street, Burslem (5 January 1984, photographed by Chris Allen).',
-      whyItMatters:
-        'Shows Royal Doulton’s vast Nile Street bone-china complex in winter 1984 when thousands still worked inside.',
-    },
-    {
-      file: 'pasttrack_1963_vulcan_works_clough_street_hanley_38452.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Vulcan Works on Clough Street, Hanley, photographed by Bert Bentley in October 1963.',
-      whyItMatters:
-        'Shows a classic Victorian pottery factory whose crowded workshops lay at the heart of the dust and lead debates.',
-    },
-    {
-      file: 'geograph_1984_royal_doulton_fine_china_nile_street_b_6458788.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Royal Doulton Fine China, Nile Street, Burslem - boiler house (5 January 1984, photographed by Chris Allen).',
-      whyItMatters:
-        'Focuses on the Nile Street boiler house and tall chimney that fed steam heat across Doulton’s workshops.',
-    },
-    {
-      file: 'va_b4c_66_o1769115_painting_showing_construction.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A 1948 watercolour by Eric Owen showing post-war construction at the modern Barlaston pottery factory.',
-      whyItMatters:
-        'Contrasts the clean, spacious post-war ceramics factories with the cramped Victorian potbanks where dust and lead had taken such a heavy toll.',
-    },
-    {
-      file: 'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'A May 1951 aerial view of Trent Sanitary Works and its Caldon Canal basin near Joiners Square.',
-      whyItMatters:
-        'Reveals the massive scale of the sanitary-ware complex just a year after the 1950 Health and Welfare Regulations.',
-    },
-    {
-      file: 'geograph_1989_cliffe_vale_pottery_765286.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Cliffe Vale Pottery (Caradon Twyfords) bottle ovens and yard (11 February 1989, photographed by Chris Allen).',
-      whyItMatters:
-        'Captures the busy brick yard and bottle ovens at Twyfords’ Cliffe Vale sanitary-ware factory in 1989.',
-    },
-    {
-      file: 'va_b4c_56_o201891_advertising_broadsheet_for_stu.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'A mid-1930s advertising broadsheet issued by the Stuart Tile Works in Stoke-on-Trent.',
-      whyItMatters:
-        'Illustrates how Potteries tile and sanitary-ware makers marketed modern hygienic ceramics across Britain.',
+        'Shows the working canal-side frontage where Johnson Brothers cast thousands of white porcelain basins and fixtures for Victorian and modern cities.',
     },
     {
       file: 'pasttrack_howson_s_bottle_ovens_eastwood_works_32770.jpg',
-      paragraphIndex: 3,
-      whatItShows: "George Howson's sanitary-ware bottle ovens at Eastwood Works in October 1963.",
+      paragraphIndex: 1,
+      whatItShows: "George Howson's brick bottle ovens at Eastwood Works in October 1963.",
       whyItMatters:
-        'Documents the traditional kilns where oven drawers endured fierce heat and choking dust.',
-    },
-    {
-      file: 'commons_2009_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall in September 2009.',
-      whyItMatters:
-        'Marks the exact canal-side stretch where Trent Sanitary Works once loaded crates of glazed porcelain.',
-    },
-    {
-      file: 'geograph_1989_cliffe_vale_pottery_1464245.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Cliffe Vale Pottery (Caradon Twyfords) surviving listed bottle ovens (11 February 1989, photographed by Chris Allen).',
-      whyItMatters:
-        'Highlights the listed bottle ovens preserved at Cliffe Vale, rare monuments to the Potteries’ global plumbing trade.',
-    },
-    {
-      file: 'pasttrack_1963_johnson_brothers_hanley_pottery_eastwood_r_38438.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Johnson Brothers’ Hanley Pottery on Eastwood Road, photographed by Bert Bentley in August 1963.',
-      whyItMatters:
-        'Shows the working Hanley pottery complex run by the same Johnson Brothers firm that earned Royal Warrants in 1964 and 1966.',
-    },
-    {
-      file: 'flickr_2022_52511448841_trent_sanitary_works.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Trent Sanitary Works (Johnson Bros), Hanley (20 November 2022, photographed by Nigel S).',
-      whyItMatters:
-        'Records the brick industrial frontage of Johnson Brothers Trent Sanitary Works beside the canal, where sanitaryware firing anchored corridor pottery employment well into the twentieth century.',
+        'Documents the traditional coal-fired kilns where Eastwood sanitary ware was fired beside the Caldon Canal.',
     },
     {
       file: 'smg_1900_co8406758_twyfords_sanitary_ware_toilet_bowl.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'A glazed ceramic toilet bowl made by Twyfords at Cliffe Vale Works in 1900.',
+      whyItMatters:
+        "Displays the gleaming finished plumbing ware that carried Cliffe Vale's name from Hanley into bathrooms around the world.",
+    },
+    {
+      file: 'pasttrack_1963_vulcan_works_clough_street_hanley_38452.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Vulcan Works on Clough Street, Hanley, photographed by Bert Bentley in October 1963.',
+      whyItMatters:
+        "Illustrates the cramped Victorian pottery workshops where flint dust and poor ventilation sparked Dr Arlidge's 1864 campaign for factory inspection.",
+    },
+    {
+      file: 'bfa_1951_eaw036097_trent_sanitary_works_joiners_square.jpg',
       paragraphIndex: 4,
       whatItShows:
-        'A 1900 glazed ceramic sanitary-ware toilet bowl made by Twyfords Ltd at Cliffe Vale Works in Hanley (Science Museum Group Y1988.67).',
+        "A May 1951 oblique aerial view of Johnson Brothers' Trent Sanitary Works near Joiners Square.",
       whyItMatters:
-        'Shows the finished sanitary ware that turned Potteries canal-side works like Twyfords into household names worldwide.',
+        "Reveals the dense rows of casting sheds and firing yards built on Johnson Brothers' 1894 and 1901 registered sanitary designs.",
+    },
+    {
+      file: 'pasttrack_1963_johnson_brothers_hanley_pottery_eastwood_r_38438.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        "Johnson Brothers' Hanley Pottery on Eastwood Road, photographed in August 1963.",
+      whyItMatters:
+        'Grounds the Hanley pottery factories whose workshop dust and lead glazes stood at the centre of the 1910 inquiry and 1932 rules.',
+    },
+    {
+      file: 'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'A May 1951 aerial view of Trent Sanitary Works and its Caldon Canal basin near Joiners Square.',
+      whyItMatters:
+        'Captures the sheer scale of the sanitary-ware plant just one year after the 1950 Health and Welfare rules took effect.',
+    },
+    {
+      file: 'flickr_2022_52511448841_trent_sanitary_works.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        "Surviving brick factory buildings of Johnson Brothers' Trent Sanitary Works in Hanley in November 2022.",
+      whyItMatters:
+        'Shows the enduring brick walls of the firm that held Royal Warrants in 1964 and 1966 and drew canal water for heavy casting.',
+    },
+    {
+      file: 'geograph_1989_cliffe_vale_pottery_765286.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        "Bottle ovens and factory yard at Twyfords' Cliffe Vale Pottery in February 1989.",
+      whyItMatters:
+        'Captures the historic Cliffe Vale complex where around eleven hundred people still worked in the mid-1980s.',
+    },
+    {
+      file: 'commons_2009_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall in September 2009.',
+      whyItMatters:
+        'Marks the peaceful canal stretch near Joiners Square where barges once hauled coal and crated porcelain away from Trent Sanitary Works.',
     },
   ],
   'corridor-coops-workingmens-clubs-and-retail': [
@@ -4339,42 +4149,33 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-sewage-destructor-baths': [
     {
       file: 'commons_2024_caldon_canal_northwood_7769322.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'May 2024 view of the Caldon Canal channel and towpath beside Cromer Road in Northwood.',
+        'A May 2024 view of the Caldon Canal and towpath beside Cromer Road in Northwood.',
       whyItMatters:
-        'Grounds the exact canal-side corridor where Hanley built its municipal refuse destructor after condemning the Tinkersclough tips.',
+        "Marks the exact canal-side stretch where Hanley councillors built the Cromer Road Refuse Destructor after Dr John Clare condemned Tinkersclough's open tips in 1896.",
     },
     {
       file: 'bfa_1935_epw047618_flint_mill_and_refuse.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        '1935 aerial photograph of a Potteries flint mill and municipal refuse destructor off Federation Road, Burslem.',
+        'A 1935 aerial view of the municipal refuse destructor and flint mill off Federation Road in Burslem.',
       whyItMatters:
-        'Illustrates the chimneyed destructor architecture that Six Towns councils adopted to burn town refuse cleanly.',
-    },
-    {
-      file: 'bfa_1935_epw047619_flint_mill_and_refuse.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Second 1935 aerial angle across the Federation Road flint mill and refuse destructor complex.',
-      whyItMatters:
-        'Shows how municipal refuse destructors sat tightly woven into working industrial yards across the Potteries.',
+        'Illustrates the tall chimneyed destructor furnaces that Six Towns councils built beside working industrial yards to burn town rubbish cleanly.',
     },
     {
       file: 'flickr_50157675748.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        '1970s photograph of Hanley Sewage Works along Leek Road, where Dr George Reid’s pioneering biological filters opened in 1905.',
+      paragraphIndex: 5,
+      whatItShows: 'Hanley Sewage Works along Leek Road photographed in the 1970s.',
       whyItMatters:
-        'Documents the Leek Road treatment works that served as a national model for bacterial sewage purification.',
+        'Shows the Leek Road treatment site where Dr George Reid and engineers Willcox and Raikes built their pioneering bacterial filter beds in 1905.',
     },
     {
       file: 'commons_2011_caldon_canal_northwood_2483503.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'May 2011 view of the Caldon Canal at Northwood approaching Cromer Road Bridge.',
+      paragraphIndex: 10,
+      whatItShows: 'The Caldon Canal at Northwood approaching Cromer Road Bridge in May 2011.',
       whyItMatters:
-        'Shows how modern blue-green waterways run past the historic sanitary engineering corridor today.',
+        "Contrasts today's restored blue-green canal towpath with the long municipal struggle to keep North Staffordshire's rivers and streams clean.",
     },
   ],
   'corridor-cinemas-dance-halls': [
@@ -4818,47 +4619,46 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows:
         'A 1913 historical map by Josiah C. Wedgwood showing Etruria, Hanley, and the Six Towns.',
       whyItMatters:
-        'Places Wedgwood’s Etruria works in the wider North Staffordshire canal and pottery corridor.',
+        "Places Wedgwood's 1769 Etruria Works and hilltop hall right at the heart of the North Staffordshire canal and pottery network.",
     },
     {
       file: 'pasttrack_1964_etruria_station_stoke_on_trent_35909.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A March 1964 Bert Bentley photograph of Etruria railway station in Stoke-on-Trent.',
+      paragraphIndex: 3,
+      whatItShows: "Bert Bentley's March 1964 photograph of Etruria Station in Stoke-on-Trent.",
       whyItMatters:
-        'Shows the busy railway junction that linked Etruria’s works and village directly to the main line.',
+        "Shows the busy railway junction that linked Etruria's pottery, ironworks, and village directly to the North Staffordshire main line.",
     },
     {
       file: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22181.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 6,
       whatItShows:
-        'A May 1930 photograph of costumed performers during the Stoke-on-Trent Historical Pageant.',
+        'Costumed performers photographed during the May 1930 Stoke-on-Trent Historical Pageant in Hanley Park.',
       whyItMatters:
-        'Captures the civic spectacle mounted to celebrate the two hundredth anniversary of Josiah Wedgwood’s birth.',
+        "Captures the lively civic spectacle staged across the Six Towns to celebrate Josiah Wedgwood's two hundredth birthday.",
     },
     {
       file: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22184.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        'A May 1930 archival scene from the Wedgwood Bicentenary Historical Pageant arena.',
+        'The open-air arena and packed crowds at the May 1930 Wedgwood Bicentenary Historical Pageant.',
       whyItMatters:
-        'Shows the grand open-air staging and crowds that turned Etruria’s heritage into a city-wide celebration.',
+        "Shows how thousands of Potteries residents turned Etruria's craft heritage into a shared city-wide celebration.",
     },
     {
       file: 'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'A 1970–1972 view of the Caldon Canal basin and locks at Etruria before reclamation.',
+        'The Caldon Canal basin and locks at Etruria photographed between 1970 and 1972.',
       whyItMatters:
-        'Shows the industrial waterway just as Etruria Hall gained listed status ahead of the 1986 Garden Festival.',
+        'Documents the industrial waterway just as Etruria Hall and the Round House gained listed protection ahead of valley reclamation.',
     },
     {
       file: 'commons_2004_canal_footbridge_in_etruria_geograph_315835.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         'An August 2004 view of the cast-iron footbridge spanning the restored canal junction at Etruria.',
       whyItMatters:
-        'Shows the reclaimed post-1986 waterway landscape below Josiah Wedgwood’s listed Etruria Hall ridge.',
+        "Shows the clean green waterway of Festival Park today, directly below Josiah Wedgwood's listed Etruria Hall ridge.",
     },
   ],
 };
