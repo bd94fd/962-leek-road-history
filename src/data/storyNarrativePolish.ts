@@ -2054,93 +2054,68 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-inns-and-pubs': [
     {
-      file: 'pasttrack_1920_windmill_inn_werrington_48824.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'The Windmill Inn at Werrington photographed around 1920–1923.',
-      whyItMatters:
-        'Captures a traditional wayside inn on the eastern ridge above Bucknall when horse carts and early motor buses climbed out of the Trent valley.',
-    },
-    {
       file: 'pasttrack_1775_the_raven_sneyd_street_burslem_392.jpg',
       paragraphIndex: 0,
-      whatItShows: 'An early engraving of The Raven inn on Sneyd Street, Burslem (1775–1799).',
+      whatItShows: 'A late eighteenth-century engraving of The Raven inn on Sneyd Street, Burslem.',
       whyItMatters:
-        'Shows the timbered coaching-era Potteries inn architecture that preceded the Victorian street-corner pubs.',
+        'Shows the timbered coaching-era Potteries inn architecture that sheltered travellers alongside north Pirehill’s early licensed alehouses.',
     },
     {
-      file: 'geograph_2007_sign_at_stafford_arms_pub_bagnall_341556.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Sign at Stafford Arms pub, Bagnall (15 February 2007, photographed by Steven Birks).',
+      file: 'pasttrack_1920_windmill_inn_werrington_48824.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'The Windmill Inn at Werrington photographed around 1920–1923.',
       whyItMatters:
-        'Highlights the village inn sign at the Stafford Arms in Bagnall, anchoring the historic rural pub network on the moorland edge east of Bucknall.',
-    },
-    {
-      file: 'commons_2017_red_lion_bucknall_5441392.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'The Red Lion public house in Bucknall village (June 2017).',
-      whyItMatters:
-        'Shows one of the historic Bucknall inns that served as community meeting rooms and inquest venues.',
-    },
-    {
-      file: 'pasttrack_1951_borough_hotel_trinity_street_hanle_6892.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'The Borough Hotel on Trinity Street, Hanley, photographed in 1951.',
-      whyItMatters:
-        'Records the grander town-centre hotel architecture that stood at the Hanley end of the Leek Road corridor.',
-    },
-    {
-      file: 'flickr_2019_46813995314_are_you_ready_for_an_unusual_greetin.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'The Masons Arms public house, Dilke Street, Northwood (2 April 2019, photographed by Gary Sheldon).',
-      whyItMatters:
-        'Captures the corner-plot architecture of a surviving Victorian back-street local in Northwood, typical of the neighbourhood pubs that served pottery and colliery shifts.',
+        'Captures the eastern ridge wayside inn above Bucknall just as early motor buses began replacing horse carts along the moorland road.',
     },
     {
       file: 'commons_2014_trent_tavern_bucknall_4068633.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'The Trent Tavern near Bucknall and the River Trent corridor (July 2014).',
+      paragraphIndex: 4,
+      whatItShows: 'The Trent Tavern near Bucknall crossroads photographed in July 2014.',
       whyItMatters:
-        'Illustrates the roadside pubs lining the Leek Road and Bucknall corridor for over a century.',
+        'Anchors the roadside pub where Victorian friendly societies held monthly club nights and lodge meetings.',
     },
     {
-      file: 'pasttrack_1963_the_vine_inn_and_vine_street_hanle_38769.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The Vine Inn and terraced housing along Vine Street, Hanley, photographed in October 1963.',
+      file: 'commons_2017_red_lion_bucknall_5441392.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'The Red Lion public house on Ruxley Road in Bucknall village in June 2017.',
       whyItMatters:
-        'Preserves a classic back-street Potteries corner pub shortly before 1960s urban clearance reshaped central Hanley.',
+        'Preserves the village inn that served as a solemn coroner’s court after the May 1881 Lillydale Colliery disaster.',
     },
     {
       file: 'flickr_2009_4241152513_botteslow_arms.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'The Botteslow Arms public house in Botteslow photographed in 2009.',
+      paragraphIndex: 6,
+      whatItShows: 'The Botteslow Arms public house along the Botteslow corridor in 2009.',
       whyItMatters:
-        'Documents one of the working-class corridor inns that served pottery and canal workers between Hanley and Bucknall.',
+        'Connects directly to beerseller James Dabbs’s 1875 Botteslow Arms trade beside the Leek Road turnpike, canal, and brickyards.',
+    },
+    {
+      file: 'flickr_2019_46813995314_are_you_ready_for_an_unusual_greetin.jpg',
+      paragraphIndex: 7,
+      whatItShows: 'The Masons Arms public house on Dilke Street in Northwood in April 2019.',
+      whyItMatters:
+        'Shows the corner-plot architecture of a surviving Victorian back-street local built steps from Northwood’s factory shifts.',
+    },
+    {
+      file: 'pasttrack_1951_borough_hotel_trinity_street_hanle_6892.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'The Borough Hotel on Trinity Street, Hanley, photographed in 1951.',
+      whyItMatters:
+        'Contrasts Hanley’s grander town-centre hotels, licensed each year at brewster sessions, with the surrounding back-street beerhouses.',
     },
     {
       file: 'thepotteries_1900_streets_hanley_huntbach_st_grapes.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 9,
       whatItShows:
-        'The Grapes Public House, Huntbach Street, Hanley in Hanley (c. 1900–1950, ThePotteries.org).',
+        'The Grapes public house on Huntbach Street in Hanley in the early twentieth century.',
       whyItMatters:
-        'Captures a traditional Hanley street-corner public house that served potters, travellers, and neighbours along the corridor.',
-    },
-    {
-      file: 'geograph_2024_the_albion_hotel_hanley_7737599.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'The Albion Hotel, Hanley in Hanley, Stoke-on-Trent (March 2024).',
-      whyItMatters:
-        'Shows the handsome corner frontage of the Albion Hotel, one of Hanley’s surviving Victorian town-centre inns.',
+        'Illustrates the bustling Hanley corner pubs that regional brewers like Parker’s and Ind Coope competed to tie to their taps.',
     },
     {
       file: 'flickr_2019_40558127453_a_third_incarnation.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The former Holly Bush pub in Northwood, Hanley, adapted into a later community use.',
+      paragraphIndex: 10,
+      whatItShows: 'The former Holly Bush public house in Northwood photographed in April 2019.',
       whyItMatters:
-        'Illustrates how the former Holly Bush pub in Northwood adapted to new community uses long after last orders.',
+        'Shows how older brick corner locals in Northwood adapted into new community uses long after calling last orders.',
     },
   ],
   'bucknall-hospital-and-ash-hall': [
@@ -2656,73 +2631,56 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-nonconformist-chapels': [
     {
-      file: 'pasttrack_1949_bethesda_chapel_hanley_6601.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Bethesda Methodist New Connexion Chapel on Albion Street, Hanley, photographed in April 1949.',
-      whyItMatters:
-        'Captures the Cathedral of the Potteries in full mid-century use, anchor of the corridor’s chapel congregations.',
-    },
-    {
       file: 'pasttrack_1962_hanley_tabernacle_town_road_hanley_38309.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Hanley Tabernacle on Town Road, photographed in October 1962.',
-      whyItMatters:
-        'Records one of the historic nonconformist congregations that shaped religious and civic life along the main road from Hanley towards Bucknall.',
-    },
-    {
-      file: 'flickr_2008_35489064615_51635_stoke_on_trent_bethesda_chapel.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Bethesda Methodist Chapel, Albion Street, Hanley — Nuttall Window (built 1819, remodelled 1859) (8 November 2008, photographed by Budby).',
-      whyItMatters:
-        'Highlights the monumental classical frontage and Nuttall Window of Bethesda Chapel, the Cathedral of the Potteries that anchored Methodist Nonconformity across Hanley and surrounding villages.',
-    },
-    {
-      file: 'pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg',
       paragraphIndex: 1,
-      whatItShows:
-        'Leigh Memorial Methodist Chapel on Leek Road, Milton, photographed by Bert Bentley in June 1964.',
+      whatItShows: 'Hanley Tabernacle on Town Road photographed in October 1962.',
       whyItMatters:
-        'Shows the prominent Nonconformist chapels built right along Leek Road as local congregations grew.',
-    },
-    {
-      file: 'flickr_2019_40558125583_cubs_scouts_and_jumble_sales.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Trinity Wesleyan Methodist Chapel, Keelings Road, Northwood (2 April 2019, photographed by Gary Sheldon).',
-      whyItMatters:
-        'Documents a neighbourhood Wesleyan chapel and Sunday-school hall in Northwood that anchored youth groups, choirs, and community life along Keelings Road.',
+        'Shows the historic Independent chapel whose baptism books began in 1786 and whose doors licensed nonconformist weddings from 1837.',
     },
     {
       file: 'thepotteries_1800s_bethesda_conference_church.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'Bethesda Chapel, Hanley (19th-Century Engraving) in Hanley (19th century, ThePotteries.org).',
+        'A nineteenth-century engraving of Bethesda Methodist New Connexion Chapel in Hanley.',
       whyItMatters:
-        'Preserves a nineteenth-century view of Bethesda Chapel, the towering Methodist New Connexion cathedral of the Potteries.',
+        'Captures the sweeping 1819 classical rebuilding on Albion Street that earned Bethesda its nickname as the Cathedral of the Potteries.',
     },
     {
-      file: 'pasttrack_1964_exhibition_details_38286.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Bethesda Methodist New Connexion Chapel on Albion Street, Hanley, c.1964.',
+      file: 'pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Leigh Memorial Methodist Chapel on Leek Road, Milton, photographed in June 1964.',
       whyItMatters:
-        'Captures the flagship “Cathedral of the Potteries” that anchored corridor dissent for over a century.',
+        'Illustrates how village chapels lined the Leek Road corridor beyond Hanley, serving growing congregations in Bucknall, Milton, and Abbey Hulton.',
+    },
+    {
+      file: 'flickr_2019_40558125583_cubs_scouts_and_jumble_sales.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Trinity Wesleyan Methodist Chapel on Keelings Road in Northwood in April 2019.',
+      whyItMatters:
+        'Preserves the neighbourhood Wesleyan chapel and Sunday-school hall that anchored choirs, youth groups, and jumble sales along Keelings Road.',
     },
     {
       file: 'pasttrack_1964_birch_terrace_synagogue_hanley_38288.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Birch Terrace Synagogue in Hanley, photographed in February 1964.',
+      paragraphIndex: 8,
+      whatItShows: 'Birch Terrace Synagogue in Hanley photographed in February 1964.',
       whyItMatters:
-        'Broadens the corridor’s religious history beyond Methodism and Anglicanism to include Stoke-on-Trent’s historic Jewish community.',
+        'Shows how Hanley’s diverse religious landscape reached beyond Methodism to include Stoke-on-Trent’s historic Jewish community.',
     },
     {
-      file: 'pasttrack_1900_tabernacle_congregational_church_hanle_12640.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Tabernacle Congregational Church, Hanley in Hanley (c. 1900–1910, Staffordshire Past Track 12640).',
+      file: 'pasttrack_1949_bethesda_chapel_hanley_6601.jpg',
+      paragraphIndex: 9,
+      whatItShows: 'Bethesda Chapel on Albion Street, Hanley, photographed in April 1949.',
       whyItMatters:
-        'Shows Hanley’s grand Tabernacle Congregational Church around 1900, when huge choirs and Sunday schools packed its galleries.',
+        'Shows the flagship chapel still thriving two decades after Hanley’s 1928 conference and the 1929 Methodist Union Act.',
+    },
+    {
+      file: 'flickr_2008_35489064615_51635_stoke_on_trent_bethesda_chapel.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'The restored classical portico and tall Nuttall Window of Bethesda Chapel in November 2008.',
+      whyItMatters:
+        'Demonstrates how Bethesda’s surviving stone frontage on Albion Street still honours generations of working-class Potteries worshippers.',
     },
   ],
   'corridor-home-front-civil-defence': [
@@ -2730,49 +2688,41 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_ash_hall_entrance_porch_13138.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'Entrance and stone porch of Ash Hall, Werrington, photographed by the County Archaeology Department around 1960–1970 (Past Track 13138).',
+        'The Gothic stone entrance and porch of Ash Hall, Werrington, photographed in the 1960s.',
       whyItMatters:
-        'Companion view to Past Track 13137 showing the mansion doorway that welcomed evacuated Cassel Hospital patients from Kent in November 1940.',
+        'Shows the exact mansion doorway that welcomed evacuated Cassel Hospital patients arriving from Kent in November 1940.',
     },
     {
       file: 'wellcome_1941_cassel_hospital_ash_hall.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The 1941 Cassel Hospital annual report cover showing Ash Hall during its wartime evacuation to Bucknall.',
+        'The 1941 annual report cover of the Cassel Hospital during its wartime stay at Ash Hall, Bucknall.',
       whyItMatters:
-        'Proves how the mansion operated as a small, open therapeutic hospital with gardens and workshops rather than a locked asylum.',
+        'Documents the open therapeutic routine of gardens, vegetable plots, and craft workshops that set Ash Hall apart from locked asylums.',
     },
     {
       file: 'pasttrack_1960_1970_ash_hall_werrington_13137.jpg',
       paragraphIndex: 4,
       whatItShows:
-        'Ash Hall on the ridge above Bucknall in the 1960s, after the hospital had returned to London.',
+        'Ash Hall on the ridge above Bucknall in the 1960s after the hospital returned to London.',
       whyItMatters:
-        "Captures Job Meigh's stone facade overlooking the valley where pioneering psychiatric work took place between 1940 and 1947.",
+        'Preserves Job Meigh’s stone facade overlooking the valley where Drs Rogerson, Andratschke, and Main pioneered wartime psychiatry until 1947.',
     },
     {
       file: 'pasttrack_1940_fire_watching_team_bratt_and_dyke_27621.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 6,
       whatItShows:
         'The wartime fire-watching team outside Bratt and Dyke’s department store in Hanley in 1940.',
       whyItMatters:
-        'Puts human faces to the civilian rooftop watchers who guarded Hanley’s shops and streets during the Blitz.',
-    },
-    {
-      file: 'pasttrack_1972_the_spitfire_bethesda_street_hanle_38321.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The R. J. Mitchell Spitfire displayed outside the City Museum on Bethesda Street, Hanley, in 1972.',
-      whyItMatters:
-        'Honours Potteries-born designer Reginald Mitchell and the local wartime pride that linked Stoke-on-Trent to the Battle of Britain.',
+        'Puts human faces to the civilian rooftop watchers who guarded Hanley’s shops and streets while German planners mapped industrial targets.',
     },
     {
       file: 'pasttrack_1941_arp_at_the_vicarage_cheddleton_50207.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 8,
       whatItShows:
-        'ARP at the Vicarage, Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1941–1945, Staffordshire Past Track 50207).',
+        'Air Raid Precautions volunteers gathered at Cheddleton vicarage in the Caldon valley during 1941–1945.',
       whyItMatters:
-        'Documents local Air Raid Precautions and civil-defence volunteers organising along the Staffordshire Moorlands and Potteries corridor during the Second World War.',
+        'Illustrates how civil-defence wardens and moorland volunteers organised along the Caldon valley beyond Hanley’s urban core.',
     },
   ],
   'corridor-post-office-savings-building-societies': [
@@ -2942,186 +2892,128 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-policing-courts-and-elections': [
     {
-      file: 'mace_1966_midlands_news_10031966_lord_mayor_stok.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A 10 March 1966 Midlands News archival film still featuring the Lord Mayor of Stoke-on-Trent (MACE Archive).',
-      whyItMatters:
-        'Captures mid-twentieth-century civic leadership in the federated Six Towns alongside the courts and elections documented in this story.',
-    },
-    {
-      file: 'pasttrack_1963_hanley_town_hall_38270.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Hanley Town Hall photographed in October 1963.',
-      whyItMatters:
-        'The former Queen’s Hotel became Hanley’s municipal seat and courtroom hub, anchoring local government and election counts across the corridor.',
-    },
-    {
       file: 'pasttrack_1831_address_of_the_coal_miners_of_the_north_16474.jpg',
       paragraphIndex: 0,
-      whatItShows:
-        'Printed address of the Coal Miners of the North Staffordshire District dated 5 May 1831, from the Enoch Wood scrapbook.',
+      whatItShows: 'The printed May 1831 address of the North Staffordshire District coal miners.',
       whyItMatters:
-        'Captures working-class political organizing in the Potteries eight years before Parliament created the district police force.',
-    },
-    {
-      file: 'va_o1767373_seal_of_the_corporation_of.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'The 1901 Seal of the Corporation of Stoke-upon-Trent (Victoria & Albert Museum).',
-      whyItMatters:
-        'Symbolises the municipal civic authority behind local courts, boroughs, and parliamentary elections.',
-    },
-    {
-      file: 'thepotteries_1893_descriptive_account_hanley_11bot.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Hanley Town Hall (1893 Descriptive Account, Lower View) in Hanley (1893, ThePotteries.org).',
-      whyItMatters:
-        'Shows the lower street frontage of Hanley Town Hall in 1893, where magistrates heard local court cases.',
-    },
-    {
-      file: 'geograph_2024_war_memorial_hanley_7739134.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'War memorial, Hanley in Hanley, Stoke-on-Trent (March 2024).',
-      whyItMatters:
-        'Gives a clear modern view of the cenotaph in Albion Square where crowds still gather each November.',
-    },
-    {
-      file: 'pasttrack_1964_finney_gardens_police_ground.png',
-      paragraphIndex: 2,
-      whatItShows:
-        'Bert Bentley’s October 1964 photograph of the Stoke-on-Trent Police athletic ground at Finney Gardens on Bucknall Road.',
-      whyItMatters:
-        'Anchors the city’s twentieth-century Borough Police force directly on the Bucknall–Hanley corridor.',
-    },
-    {
-      file: 'thepotteries_1893_descriptive_account_hanley_11top.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Hanley Town Hall (1893 Descriptive Account, Upper View) in Hanley (1893, ThePotteries.org).',
-      whyItMatters:
-        'Shows the upper classical facade of Hanley Town Hall in 1893, proud symbol of the borough’s self-government.',
-    },
-    {
-      file: 'geograph_2024_former_town_hall_hanley_7739150.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Former town hall, Hanley in Hanley, Stoke-on-Trent (March 2024).',
-      whyItMatters:
-        'Shows the grand former Hanley Town Hall facade surviving beside the modern city centre.',
-    },
-    {
-      file: 'thepotteries_1905_postcards_hanley_town_hall.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Hanley Town Hall (Edwardian Postcard) in Hanley (c. 1905–1915, ThePotteries.org).',
-      whyItMatters:
-        'Captures Edwardian Hanley Town Hall in postcard splendour just before the 1910 federation of the Six Towns.',
-    },
-    {
-      file: 'geograph_2019_hanley_war_memorial_and_town_hall_6342561.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Hanley War Memorial and Town Hall in Hanley, Stoke-on-Trent (December 2019).',
-      whyItMatters:
-        'Pairs Hanley’s war memorial with the former Town Hall in winter light, linking civic government to public remembrance.',
-    },
-    {
-      file: 'geograph_2026_pot_dogs_at_hanley_municipal_offic_8455790.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Pot dogs at Hanley municipal offices in Hanley, Stoke-on-Trent (September 2026).',
-      whyItMatters:
-        'Highlights the ceramic Staffordshire dogs guarding Hanley’s municipal entrance, a playful nod to the city’s craft roots.',
-    },
-    {
-      file: 'pasttrack_1838_anderton_carrying_company_document_from_17103.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'An Anderton Carrying Company notice dated 24 April 1838 from the Enoch Wood scrapbook.',
-      whyItMatters:
-        'Illustrates the canal freight trade whose thefts and disputes prompted the 1839 Potteries policing Act.',
+        'Captures rising working-class political organising across Hanley and the coalfield eight years before the 1839 Stipendiary Act.',
     },
     {
       file: 'pasttrack_1832_elections_document_from_the_enoch_wood_16578.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 1,
       whatItShows:
-        'Elections - Document from the Enoch Wood scrapbook in Hanley (November 1832, Staffordshire Past Track 16578).',
+        'A fiery November 1832 Hanley election broadside from the first Reform Act contest.',
       whyItMatters:
-        'Preserves a fiery 1832 election broadside from the first Reform Act contest to choose Stoke-on-Trent’s new MPs.',
+        'Preserves the sharp street-level rhetoric of the first parliamentary campaign to elect Stoke-on-Trent’s new Members of Parliament.',
     },
     {
-      file: 'pasttrack_1963_cheapside_from_the_town_hall_hanley_38390.jpg',
-      paragraphIndex: 4,
+      file: 'pasttrack_1838_anderton_carrying_company_document_from_17103.jpg',
+      paragraphIndex: 2,
       whatItShows:
-        'Cheapside from the Town Hall, Hanley in Hanley (June 1963, Staffordshire Past Track 38390).',
+        'An April 1838 Anderton Carrying Company freight notice from the Potteries waterways.',
       whyItMatters:
-        'Looks across Cheapside from the Town Hall steps in 1963, showing the civic square ringed by shops and buses.',
+        'Illustrates the busy canal carrying trade whose cargo thefts and waterway crimes pushed Parliament to pass the 1839 policing Act.',
+    },
+    {
+      file: 'pasttrack_1963_hanley_town_hall_38270.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Hanley Town Hall on Albion Street photographed in October 1963.',
+      whyItMatters:
+        'Shows the former Queen’s Hotel that became Hanley’s municipal seat, hosting Quarter Sessions from 1880 and borough licensing justices.',
+    },
+    {
+      file: 'thepotteries_1905_postcards_hanley_town_hall.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'An Edwardian postcard view of Hanley Town Hall from around 1905–1915.',
+      whyItMatters:
+        'Frames the Town Hall steps where Hanley’s parliamentary election counts returned William Woodall in 1885 and Enoch Edwards in 1910.',
+    },
+    {
+      file: 'va_o1767373_seal_of_the_corporation_of.jpg',
+      paragraphIndex: 7,
+      whatItShows: 'The 1901 engraved Seal of the Corporation of Stoke-upon-Trent.',
+      whyItMatters:
+        'Symbolises the civic authority that expanded into the federated County Borough of Stoke-on-Trent across all Six Towns in 1910.',
+    },
+    {
+      file: 'pasttrack_1964_finney_gardens_police_ground.png',
+      paragraphIndex: 8,
+      whatItShows:
+        'Bert Bentley’s October 1964 photograph of the Stoke-on-Trent Police athletic ground at Finney Gardens on Bucknall Road.',
+      whyItMatters:
+        'Anchors the federated Stoke-on-Trent Borough Police force directly along the Bucknall-to-Hanley road.',
+    },
+    {
+      file: 'geograph_2024_former_town_hall_hanley_7739150.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'The surviving classical facade of the former Hanley Town Hall on Albion Street in March 2024.',
+      whyItMatters:
+        'Marks the historic courtroom building where Lucy Wedgwood sat as a woman Justice of the Peace from 1920 to 1924.',
+    },
+    {
+      file: 'mace_1966_midlands_news_10031966_lord_mayor_stok.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'A 10 March 1966 Midlands News archival film still featuring the Lord Mayor of Stoke-on-Trent.',
+      whyItMatters:
+        'Captures mid-twentieth-century civic leadership steering the federated Six Towns across its modern courts and constituencies.',
     },
   ],
   'corridor-friendly-societies-unions-whitley-council': [
     {
-      file: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Bucknall New Road descending toward Hanley along the corridor linking Bucknall and Leek Road to Northwood and 16 Bucknall Road.',
-      whyItMatters:
-        'Traces the exact corridor where the 1899 Oddfellows Juvenile Friendly Society and local mutual-aid lodges met.',
-    },
-    {
-      file: 'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'A May 1951 aerial of Hanley’s dense pottery district where trade unions and employers negotiated.',
-      whyItMatters:
-        'Illustrates the pottery heartland that gave rise to Britain’s first national Whitley Council.',
-    },
-    {
-      file: 'pasttrack_1984_miners_strike_demonstration_in_han_4702.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Miners and supporters marching through Hanley during the 1984 miners’ strike demonstration.',
-      whyItMatters:
-        'Shows the late twentieth-century continuation of North Staffordshire trade-union solidarity in the same town square where earlier potters and colliers rallied.',
-    },
-    {
       file: 'pasttrack_1802_earthenware_manufacturers_discuss_the_17147.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 2,
       whatItShows:
-        'Earthenware Manufacturers discuss the claims of the Journeymen Cratemakers (Enoch Wood Scrapbook) in Stoke-on-Trent (The Potteries) (17 September 1802, Staffordshire Past Track 17147).',
+        'A September 1802 printed notice of earthenware manufacturers debating journeymen cratemakers’ wage claims.',
       whyItMatters:
-        'Shows an 1802 masters’ notice debating crate-makers’ wages, revealing how early Potteries labour disputes reached print.',
+        'Proves that Potteries craft workers were pressing organised pay disputes in print decades before Victorian trade unions registered.',
     },
     {
       file: 'pasttrack_1831_libel_handbill_from_the_enoch_wood_scr_16470.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Libel! - Handbill from the Enoch Wood Scrapbook in Hanley (6 June 1831, Staffordshire Past Track 16470).',
+      paragraphIndex: 3,
+      whatItShows: 'A sharp June 1831 Hanley handbill from the Enoch Wood Scrapbook.',
       whyItMatters:
-        'Preserves a sharp 1831 Hanley handbill from the heated union campaigns that swept the Six Towns before the Reform Act.',
+        'Captures the heated union agitation sweeping Hanley and the Six Towns in the tense years before the 1842 coalfield slump.',
+    },
+    {
+      file: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Bucknall New Road descending toward Hanley in June 2011.',
+      whyItMatters:
+        'Traces the exact corridor linking Bucknall and Northwood to 16 Bucknall Road, where the Oddfellows Juvenile Friendly Society met.',
     },
     {
       file: 'pasttrack_1825_rules_and_orders_of_the_potters_union_17058.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
-        "Rules and Orders of the Potter's Union Society, Swan Inn, Burslem in Burslem (18 April 1825, Staffordshire Past Track 17058).",
+        'The printed April 1825 Rules and Orders of the Potters’ Union Society from the Swan Inn, Burslem.',
       whyItMatters:
-        'Records the printed 1825 rulebook of the Potters’ Union Society, drafted when organised workers met in local inns.',
-    },
-    {
-      file: 'pasttrack_1984_arthur_scargill_at_a_miners_strike_dem_4703.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        "Arthur Scargill at a miner's strike demonstration, Hanley, Stoke-on-Trent 1984 in Hanley (September 1984, Staffordshire Past Track 4703).",
-      whyItMatters:
-        'Captures the tense September 1984 miners’ rally in Hanley during the bitter coalfield strike.',
+        'Documents the early formal rulebooks that paved the way for 1870s flat pressers, mould makers, and miners’ trade societies.',
     },
     {
       file: 'pasttrack_1963_pottery_workers_society_offices_hillcr_38499.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
-        "Pottery Workers' Society offices, Hillcrest Street, Hanley in Hanley (September 1963, Staffordshire Past Track 38499).",
+        'The Hanley headquarters of the National Society of Pottery Workers on Hillcrest Street in September 1963.',
       whyItMatters:
-        'Shows the Hanley headquarters of the National Society of Pottery Workers on Hillcrest Street in 1963.',
+        'Shows the union offices that managed collective negotiations and annual membership returns across North Staffordshire’s potbanks.',
+    },
+    {
+      file: 'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'A May 1951 aerial view of Hanley’s dense pottery district and surrounding industrial streets.',
+      whyItMatters:
+        'Illustrates the ceramic heartland where employers and unions forged Britain’s first National Joint Industrial Whitley Council in 1918.',
+    },
+    {
+      file: 'pasttrack_1984_miners_strike_demonstration_in_han_4702.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'North Staffordshire miners and supporters marching through Hanley during the 1984 miners’ strike.',
+      whyItMatters:
+        'Shows how the collective solidarity forged through the 1900 strike and 1926 lock-out echoed through Hanley’s streets six decades later.',
     },
   ],
   'bucknall-farms-allotments-charities': [
@@ -3639,56 +3531,49 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-coops-workingmens-clubs-and-retail': [
     {
       file: 'potteries_streets_abbey_hulton_leek_rd_coop_oct02.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 2,
       whatItShows:
         'The Abbey Hulton Co-operative Society store on Leek Road photographed in October 2002.',
       whyItMatters:
-        'Carries the carved co-operative heritage of societies founded in Burslem and Hanley in the 1850s.',
-    },
-    {
-      file: 'commons_2013_social_club_abbey_hulton_geograph_3568452.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Abbey Hulton Social Club along the Leek Road corridor in July 2013.',
-      whyItMatters:
-        'Represents the workingmen’s and social club tradition recorded in London Gazette notices from 1903 to 2015.',
-    },
-    {
-      file: 'commons_2017_ruxley_road_bucknall_attictapestry.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Ruxley Road in Bucknall village photographed in June 2017.',
-      whyItMatters:
-        'Frames the village retail and club neighbourhood beside Grove House on Marychurch Road.',
-    },
-    {
-      file: 'potteries_1895_sentinel_newspaper_building_trinity_stre_image.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'The Sentinel newspaper building on Trinity Street in Hanley around 1895.',
-      whyItMatters:
-        "Shows the busy Victorian commercial streets where Hanley's Co-op stores and local traders built loyal followings.",
-    },
-    {
-      file: 'potteries_1922_w_s_brown_butchers_27_broad_street_hanle_image.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        "W. S. Brown's butcher shop at 27 Broad Street, Hanley, photographed around 1922.",
-      whyItMatters:
-        "Captures an independent family shopfront typical of the corridor's pre-war high street trade.",
-    },
-    {
-      file: 'pasttrack_1966_lewis_s_arcade_stafford_street_hanley_38511.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        "Lewis's Arcade on Stafford Street, Hanley (photographed 1966–1969, depicting the 1934 Art Deco building).",
-      whyItMatters:
-        'Shows the landmark department-store arcade that drew shoppers up from Bucknall and Abbey Hulton.',
+        'Shows the neighbourhood Co-op branch architecture that served Abbey Hulton, Bucknall, and Northwood before the 1983 merger.',
     },
     {
       file: 'flickr_2019_46765134074_one_of_these_days_these_boots_are_go.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 3,
       whatItShows:
-        'Brassington Brothers historic shoe shop, Northwood and Hanley (24 March 2019, photographed by Gary Sheldon).',
+        'Brassington Brothers historic shoe shop in Northwood and Hanley photographed in March 2019.',
       whyItMatters:
-        'Preserves the long-standing independent shopfront of Brassington Brothers, illustrating the local footwear and high-street trades that stood alongside Co-op branches in Northwood and Hanley.',
+        'Preserves the long-standing independent footwear shopfront that stood alongside Co-op branches on Northwood and Hanley streets.',
+    },
+    {
+      file: 'commons_2017_ruxley_road_bucknall_attictapestry.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Ruxley Road in Bucknall village photographed in June 2017.',
+      whyItMatters:
+        'Frames the village shopping parade beside Marychurch Road where Bucknall families ran daily errands on foot.',
+    },
+    {
+      file: 'potteries_1922_w_s_brown_butchers_27_broad_street_hanle_image.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'W. S. Brown’s family butcher shop at 27 Broad Street in Hanley around 1922.',
+      whyItMatters:
+        'Captures the polished brass rails and independent family shopfront typical of Hanley’s Victorian and interwar high streets.',
+    },
+    {
+      file: 'pasttrack_1966_lewis_s_arcade_stafford_street_hanley_38511.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Lewis’s Arcade on Stafford Street, Hanley, photographed in 1966–1969 showing the 1934 Art Deco arcade.',
+      whyItMatters:
+        'Illustrates the central Hanley department-store shopping that drew weekend visitors up from Bucknall and Abbey Hulton.',
+    },
+    {
+      file: 'commons_2013_social_club_abbey_hulton_geograph_3568452.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Abbey Hulton Social Club along the Leek Road corridor photographed in July 2013.',
+      whyItMatters:
+        'Represents the workingmen’s club tradition that anchored evening concerts and games nights in Abbey Hulton and Bucknall.',
     },
   ],
   'hanley-cemetery-and-victorian-parishes': [
@@ -4357,41 +4242,41 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1819_north_staffordshire_infirmary_etruri_8076.jpg',
       paragraphIndex: 0,
       whatItShows:
-        '1819 line engraving of the original North Staffordshire Infirmary at Etruria, launched by public subscription in 1815.',
+        'An 1819 line engraving of the original North Staffordshire Infirmary at Etruria, launched by public subscription in 1815.',
       whyItMatters:
-        'Shows the crowded early building that pushed local trustees to buy higher ground at Hartshill in the 1860s.',
+        'Shows the crowded early Etruria hospital that pushed trustees to buy cleaner hillside ground at Hartshill.',
     },
     {
       file: 'wellcome_1866_north_staffs_new_infirmary_hartshill.jpg',
       paragraphIndex: 1,
       whatItShows:
-        '30 June 1866 wood engraving of the brand-new pavilion blocks designed for the North Staffordshire Infirmary on Hartshill ridge.',
+        'A 30 June 1866 wood engraving of the new pavilion blocks designed for the North Staffordshire Infirmary on Hartshill ridge.',
       whyItMatters:
-        'Shows the airy Victorian pavilion layout that trustees built above the smoke so Nightingale-trained nurses could run cleaner wards.',
+        'Shows the airy hillside pavilion layout built between 1866 and 1869 above the heavy smoke of the valley.',
     },
     {
       file: 'bfa_1927_epw020014_the_north_staffordshir.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
-        '1927 aerial photograph of the full Hartshill Royal Infirmary grounds and ward blocks.',
+        'A 1927 aerial photograph of the expanded North Staffordshire Royal Infirmary grounds and ward blocks at Hartshill.',
       whyItMatters:
-        'Captures the voluntary hospital at its interwar peak before the post-war transition to the National Health Service.',
+        'Captures the newly titled Royal Infirmary just two years after King George the Fifth laid its 1925 extension stone.',
     },
     {
       file: 'bfa_1927_epw020067_public_assistance_inst.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        '1927 aerial view of the London Road Public Assistance Institution, formerly Spittals Workhouse and later City General Hospital.',
+        'A 1927 aerial view of the London Road institution, formerly Spittals Workhouse and later City General Hospital.',
       whyItMatters:
-        'Documents the vast Poor Law complex just as civic reforms began turning workhouse wards into a public hospital.',
+        'Documents the vast Poor Law complex on London Road before 1930s civic reforms added mental wards and a maternity unit.',
     },
     {
       file: 'commons_2025_aerial_view_of_royal_stoke_univers.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
-        'January 2025 aerial view of Royal Stoke University Hospital on the combined Hartshill Infirmary and City General footprint.',
+        'A January 2025 aerial view of Royal Stoke University Hospital across the combined Hartshill and London Road footprint.',
       whyItMatters:
-        'Shows how the nineteenth-century voluntary infirmary and former Poor Law institution merged into one modern NHS acute campus.',
+        'Shows how the voluntary infirmary and former workhouse hospital grew together into one modern NHS acute campus.',
     },
   ],
   'corridor-brickworks-and-marl-holes': [
@@ -4878,52 +4763,52 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'corridor-colour-glaze-chemical-works': [
     {
-      file: 'pasttrack_harrison_sons_mill_lichfield_street_38601.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A May 1963 photograph of Harrison & Sons’ potters’ mill on Lichfield Street in Hanley.',
-      whyItMatters:
-        'Shows the grinding mills that prepared flint, stone, and colour bases for Phoenix Chemical Works.',
-    },
-    {
       file: 'pasttrack_1963_goodwins_potters_millers_on_the_caldon_can_32698.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
         'An August 1963 Bert Bentley view of Goodwin’s Potters Millers beside the Caldon Canal.',
       whyItMatters:
-        'Illustrates the canal-side milling yards that supplied raw glaze materials to Potteries colour firms.',
+        'Shows the canal-side grinding pans where firms like Goodwin’s and Podmore crushed raw flint and china stone off barges.',
+    },
+    {
+      file: 'pasttrack_harrison_sons_mill_lichfield_street_38601.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A May 1963 photograph of Harrison & Sons’ potters’ mill on Lichfield Street in Hanley.',
+      whyItMatters:
+        'Illustrates the Hanley milling range that prepared mineral bases for Harrison’s Phoenix Chemical Works on Garth Street.',
     },
     {
       file: 'bfa_epw038485.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
         'A 1932 aerial photograph of Wengers Ltd.’s ceramic colour and chemical works at Etruria.',
       whyItMatters:
-        'Captures the full scale of Wengers’ Etruria compound with its rail sidings and processing sheds.',
+        'Captures the full scale of Wengers’ Etruria compound with its private railway sidings and processing sheds.',
     },
     {
       file: 'pasttrack_1963_etruria_vale_mills_on_the_caldon_canal_sto_35845.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
         'A September 1963 Bert Bentley view of Etruria Vale Mills along the Caldon Canal.',
       whyItMatters:
-        'Documents the tightly packed Etruria Vale milling and chemical corridor linking Etruria to Hanley.',
+        'Documents the tightly packed Etruria Vale milling and colour corridor that ran at full stretch through two world wars.',
     },
     {
       file: 'bfa_eaw021617.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'A 1949 post-war aerial view of Wengers Ltd. ceramic colour and chemical works at Etruria.',
+        'A 1949 post-war aerial view of Wengers Ltd.’s ceramic colour and chemical works at Etruria.',
       whyItMatters:
-        'Preserves the post-war works layout shortly before the 1958 clean-air order and 1964 winding-up.',
+        'Preserves Wengers’ humming post-war Etruria site shortly after the 1947 wage arbitration and before clean-air laws bit.',
     },
     {
       file: 'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         'A June 2012 towpath view beside the Caldon Canal near Lichfield Street in Hanley.',
       whyItMatters:
-        'Shows how the modern canal corridor looks today where Harrison’s Phoenix Chemical Works and potters’ flint mills once stood.',
+        'Shows the quiet modern canal towpath where Harrison’s Phoenix Chemical Works and potters’ flint mills once stood.',
     },
   ],
   'etruria-hall-wedgwood-and-1930-pageant': [
