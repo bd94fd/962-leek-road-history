@@ -79,7 +79,7 @@ describe('Wave 2 — Milton Village & Norton-in-the-Moors Stories + Cluster Weav
     );
 
     const sanitary = storyById.get('corridor-sanitary-ware-and-china-works');
-    expect(sanitary?.paragraphs).toHaveLength(5);
+    expect(sanitary?.paragraphs).toHaveLength(10);
     expect(sanitary?.sourceIds).toEqual(
       expect.arrayContaining([
         'tna_bt51_76_229050',

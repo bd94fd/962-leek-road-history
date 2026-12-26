@@ -944,65 +944,105 @@
     "story:eastwood-emma-bridgewater-pottery": {
       "male": {
         "src": "/audio/male/story-eastwood-emma-bridgewater-pottery.mp3",
-        "durationSec": 91.87,
+        "durationSec": 198.97,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.26
+            "endSec": 5.71
           },
           {
-            "startSec": 5.86,
-            "endSec": 24.53
+            "startSec": 6.31,
+            "endSec": 24.64
           },
           {
-            "startSec": 24.95,
-            "endSec": 43.33
+            "startSec": 25.06,
+            "endSec": 44.68
           },
           {
-            "startSec": 43.75,
-            "endSec": 61.85
+            "startSec": 45.1,
+            "endSec": 64.55
           },
           {
-            "startSec": 62.27,
-            "endSec": 77.43
+            "startSec": 64.97,
+            "endSec": 81.51
           },
           {
-            "startSec": 77.85,
-            "endSec": 91.87
+            "startSec": 81.93,
+            "endSec": 102.52
+          },
+          {
+            "startSec": 102.94,
+            "endSec": 126.98
+          },
+          {
+            "startSec": 127.4,
+            "endSec": 146.41
+          },
+          {
+            "startSec": 146.83,
+            "endSec": 164.64
+          },
+          {
+            "startSec": 165.06,
+            "endSec": 182.23
+          },
+          {
+            "startSec": 182.65,
+            "endSec": 198.97
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-eastwood-emma-bridgewater-pottery.mp3",
-        "durationSec": 87.12,
+        "durationSec": 189.95,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.39
+            "endSec": 4.5
           },
           {
-            "startSec": 5.99,
-            "endSec": 23.01
+            "startSec": 5.1,
+            "endSec": 22.76
           },
           {
-            "startSec": 23.43,
-            "endSec": 40.77
+            "startSec": 23.18,
+            "endSec": 42.12
           },
           {
-            "startSec": 41.19,
-            "endSec": 58.62
+            "startSec": 42.54,
+            "endSec": 61.42
           },
           {
-            "startSec": 59.04,
-            "endSec": 72.92
+            "startSec": 61.84,
+            "endSec": 78.46
           },
           {
-            "startSec": 73.34,
-            "endSec": 87.12
+            "startSec": 78.88,
+            "endSec": 98.34
+          },
+          {
+            "startSec": 98.76,
+            "endSec": 123.14
+          },
+          {
+            "startSec": 123.56,
+            "endSec": 141.16
+          },
+          {
+            "startSec": 141.58,
+            "endSec": 157.36
+          },
+          {
+            "startSec": 157.78,
+            "endSec": 175.64
+          },
+          {
+            "startSec": 176.06,
+            "endSec": 189.95
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:botteslow-eastwood-industrial-corridor": {
@@ -1168,7 +1208,7 @@
     "story:deep-pit-sneyd-and-mossfield-disasters": {
       "male": {
         "src": "/audio/male/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 106.8,
+        "durationSec": 305.39,
         "segments": [
           {
             "startSec": 0.0,
@@ -1176,34 +1216,66 @@
           },
           {
             "startSec": 6.06,
-            "endSec": 23.62
+            "endSec": 32.36
           },
           {
-            "startSec": 24.04,
-            "endSec": 40.95
+            "startSec": 32.78,
+            "endSec": 57.62
           },
           {
-            "startSec": 41.37,
-            "endSec": 57.71
+            "startSec": 58.04,
+            "endSec": 81.93
           },
           {
-            "startSec": 58.13,
-            "endSec": 72.79
+            "startSec": 82.35,
+            "endSec": 104.3
           },
           {
-            "startSec": 73.21,
-            "endSec": 92.09
+            "startSec": 104.72,
+            "endSec": 127.08
           },
           {
-            "startSec": 92.51,
-            "endSec": 106.8
+            "startSec": 127.5,
+            "endSec": 149.94
+          },
+          {
+            "startSec": 150.36,
+            "endSec": 167.56
+          },
+          {
+            "startSec": 167.98,
+            "endSec": 185.39
+          },
+          {
+            "startSec": 185.81,
+            "endSec": 205.41
+          },
+          {
+            "startSec": 205.83,
+            "endSec": 227.23
+          },
+          {
+            "startSec": 227.65,
+            "endSec": 246.93
+          },
+          {
+            "startSec": 247.35,
+            "endSec": 268.03
+          },
+          {
+            "startSec": 268.45,
+            "endSec": 285.39
+          },
+          {
+            "startSec": 285.81,
+            "endSec": 305.39
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 100.81,
+        "durationSec": 289.31,
         "segments": [
           {
             "startSec": 0.0,
@@ -1211,30 +1283,62 @@
           },
           {
             "startSec": 5.54,
-            "endSec": 21.44
+            "endSec": 29.31
           },
           {
-            "startSec": 21.86,
-            "endSec": 36.79
+            "startSec": 29.73,
+            "endSec": 53.37
           },
           {
-            "startSec": 37.21,
-            "endSec": 53.08
+            "startSec": 53.79,
+            "endSec": 76.74
           },
           {
-            "startSec": 53.5,
-            "endSec": 67.83
+            "startSec": 77.16,
+            "endSec": 97.83
           },
           {
-            "startSec": 68.25,
-            "endSec": 86.27
+            "startSec": 98.25,
+            "endSec": 118.43
           },
           {
-            "startSec": 86.69,
-            "endSec": 100.81
+            "startSec": 118.85,
+            "endSec": 140.03
+          },
+          {
+            "startSec": 140.45,
+            "endSec": 156.22
+          },
+          {
+            "startSec": 156.64,
+            "endSec": 172.51
+          },
+          {
+            "startSec": 172.93,
+            "endSec": 191.64
+          },
+          {
+            "startSec": 192.06,
+            "endSec": 213.26
+          },
+          {
+            "startSec": 213.68,
+            "endSec": 230.94
+          },
+          {
+            "startSec": 231.36,
+            "endSec": 251.39
+          },
+          {
+            "startSec": 251.81,
+            "endSec": 270.1
+          },
+          {
+            "startSec": 270.52,
+            "endSec": 289.31
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:young-river-trent": {
@@ -3152,65 +3256,113 @@
     "story:corridor-post-office-savings-building-societies": {
       "male": {
         "src": "/audio/male/story-corridor-post-office-savings-building-societies.mp3",
-        "durationSec": 95.66,
+        "durationSec": 244.1,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.11
+            "endSec": 3.51
           },
           {
-            "startSec": 3.71,
-            "endSec": 23.46
+            "startSec": 4.11,
+            "endSec": 23.33
           },
           {
-            "startSec": 23.88,
-            "endSec": 40.57
+            "startSec": 23.75,
+            "endSec": 43.57
           },
           {
-            "startSec": 40.99,
-            "endSec": 58.18
+            "startSec": 43.99,
+            "endSec": 63.79
           },
           {
-            "startSec": 58.6,
-            "endSec": 78.73
+            "startSec": 64.21,
+            "endSec": 86.48
           },
           {
-            "startSec": 79.15,
-            "endSec": 95.66
+            "startSec": 86.9,
+            "endSec": 106.21
+          },
+          {
+            "startSec": 106.63,
+            "endSec": 126.7
+          },
+          {
+            "startSec": 127.12,
+            "endSec": 145.94
+          },
+          {
+            "startSec": 146.36,
+            "endSec": 171.64
+          },
+          {
+            "startSec": 172.06,
+            "endSec": 196.19
+          },
+          {
+            "startSec": 196.61,
+            "endSec": 221.56
+          },
+          {
+            "startSec": 221.98,
+            "endSec": 244.1
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-post-office-savings-building-societies.mp3",
-        "durationSec": 86.76,
+        "durationSec": 229.62,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.0
+            "endSec": 2.7
           },
           {
-            "startSec": 3.6,
-            "endSec": 20.45
+            "startSec": 3.3,
+            "endSec": 20.96
           },
           {
-            "startSec": 20.87,
-            "endSec": 34.65
+            "startSec": 21.38,
+            "endSec": 40.65
           },
           {
-            "startSec": 35.07,
-            "endSec": 50.09
+            "startSec": 41.07,
+            "endSec": 59.43
           },
           {
-            "startSec": 50.51,
-            "endSec": 69.02
+            "startSec": 59.85,
+            "endSec": 79.99
           },
           {
-            "startSec": 69.44,
-            "endSec": 86.76
+            "startSec": 80.41,
+            "endSec": 98.33
+          },
+          {
+            "startSec": 98.75,
+            "endSec": 117.88
+          },
+          {
+            "startSec": 118.3,
+            "endSec": 136.61
+          },
+          {
+            "startSec": 137.03,
+            "endSec": 161.71
+          },
+          {
+            "startSec": 162.13,
+            "endSec": 183.42
+          },
+          {
+            "startSec": 183.84,
+            "endSec": 207.16
+          },
+          {
+            "startSec": 207.58,
+            "endSec": 229.62
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:shelton-bar-ironworks-and-corridor-industry": {
@@ -3696,65 +3848,113 @@
     "story:corridor-sporting-grounds-and-clubs": {
       "male": {
         "src": "/audio/male/story-corridor-sporting-grounds-and-clubs.mp3",
-        "durationSec": 88.48,
+        "durationSec": 255.01,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 6.33
+            "endSec": 6.59
           },
           {
-            "startSec": 6.93,
-            "endSec": 23.99
+            "startSec": 7.19,
+            "endSec": 28.99
           },
           {
-            "startSec": 24.41,
-            "endSec": 40.41
+            "startSec": 29.41,
+            "endSec": 47.61
           },
           {
-            "startSec": 40.83,
-            "endSec": 56.18
+            "startSec": 48.03,
+            "endSec": 70.67
           },
           {
-            "startSec": 56.6,
-            "endSec": 74.16
+            "startSec": 71.09,
+            "endSec": 91.4
           },
           {
-            "startSec": 74.58,
-            "endSec": 88.48
+            "startSec": 91.82,
+            "endSec": 116.38
+          },
+          {
+            "startSec": 116.8,
+            "endSec": 137.02
+          },
+          {
+            "startSec": 137.44,
+            "endSec": 153.42
+          },
+          {
+            "startSec": 153.84,
+            "endSec": 180.94
+          },
+          {
+            "startSec": 181.36,
+            "endSec": 210.01
+          },
+          {
+            "startSec": 210.43,
+            "endSec": 239.87
+          },
+          {
+            "startSec": 240.29,
+            "endSec": 255.01
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-sporting-grounds-and-clubs.mp3",
-        "durationSec": 83.32,
+        "durationSec": 237.01,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.48
+            "endSec": 5.63
           },
           {
-            "startSec": 6.08,
-            "endSec": 23.03
+            "startSec": 6.23,
+            "endSec": 25.94
           },
           {
-            "startSec": 23.45,
-            "endSec": 38.21
+            "startSec": 26.36,
+            "endSec": 44.73
           },
           {
-            "startSec": 38.63,
-            "endSec": 53.65
+            "startSec": 45.15,
+            "endSec": 65.52
           },
           {
-            "startSec": 54.07,
-            "endSec": 69.64
+            "startSec": 65.94,
+            "endSec": 85.82
           },
           {
-            "startSec": 70.06,
-            "endSec": 83.32
+            "startSec": 86.24,
+            "endSec": 108.49
+          },
+          {
+            "startSec": 108.91,
+            "endSec": 127.32
+          },
+          {
+            "startSec": 127.74,
+            "endSec": 144.08
+          },
+          {
+            "startSec": 144.5,
+            "endSec": 170.36
+          },
+          {
+            "startSec": 170.78,
+            "endSec": 197.57
+          },
+          {
+            "startSec": 197.99,
+            "endSec": 223.43
+          },
+          {
+            "startSec": 223.85,
+            "endSec": 237.01
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:hanley-markets-halls-and-theatres": {
@@ -3824,129 +4024,217 @@
     "story:corridor-secondary-nursery-catholic-schools": {
       "male": {
         "src": "/audio/male/story-corridor-secondary-nursery-catholic-schools.mp3",
-        "durationSec": 99.33,
+        "durationSec": 251.3,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.71
+            "endSec": 5.05
           },
           {
-            "startSec": 6.31,
-            "endSec": 24.08
+            "startSec": 5.65,
+            "endSec": 26.66
           },
           {
-            "startSec": 24.5,
-            "endSec": 43.47
+            "startSec": 27.08,
+            "endSec": 49.78
           },
           {
-            "startSec": 43.89,
-            "endSec": 60.7
+            "startSec": 50.2,
+            "endSec": 69.68
           },
           {
-            "startSec": 61.12,
-            "endSec": 78.87
+            "startSec": 70.1,
+            "endSec": 89.83
           },
           {
-            "startSec": 79.29,
-            "endSec": 99.33
+            "startSec": 90.25,
+            "endSec": 112.85
+          },
+          {
+            "startSec": 113.27,
+            "endSec": 137.12
+          },
+          {
+            "startSec": 137.54,
+            "endSec": 159.49
+          },
+          {
+            "startSec": 159.91,
+            "endSec": 181.86
+          },
+          {
+            "startSec": 182.28,
+            "endSec": 203.91
+          },
+          {
+            "startSec": 204.33,
+            "endSec": 230.17
+          },
+          {
+            "startSec": 230.59,
+            "endSec": 251.3
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-secondary-nursery-catholic-schools.mp3",
-        "durationSec": 92.92,
+        "durationSec": 229.18,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 6.03
+            "endSec": 4.75
           },
           {
-            "startSec": 6.63,
-            "endSec": 22.78
+            "startSec": 5.35,
+            "endSec": 23.72
           },
           {
-            "startSec": 23.2,
-            "endSec": 40.67
+            "startSec": 24.14,
+            "endSec": 44.32
           },
           {
-            "startSec": 41.09,
-            "endSec": 56.59
+            "startSec": 44.74,
+            "endSec": 63.77
           },
           {
-            "startSec": 57.01,
-            "endSec": 72.9
+            "startSec": 64.19,
+            "endSec": 83.56
           },
           {
-            "startSec": 73.32,
-            "endSec": 92.92
+            "startSec": 83.98,
+            "endSec": 105.25
+          },
+          {
+            "startSec": 105.67,
+            "endSec": 125.85
+          },
+          {
+            "startSec": 126.27,
+            "endSec": 145.3
+          },
+          {
+            "startSec": 145.72,
+            "endSec": 165.82
+          },
+          {
+            "startSec": 166.24,
+            "endSec": 187.29
+          },
+          {
+            "startSec": 187.71,
+            "endSec": 209.99
+          },
+          {
+            "startSec": 210.41,
+            "endSec": 229.18
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:corridor-sanitary-ware-and-china-works": {
       "male": {
         "src": "/audio/male/story-corridor-sanitary-ware-and-china-works.mp3",
-        "durationSec": 97.46,
+        "durationSec": 227.66,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.86
+            "endSec": 4.45
           },
           {
-            "startSec": 5.46,
-            "endSec": 25.21
+            "startSec": 5.05,
+            "endSec": 25.54
           },
           {
-            "startSec": 25.63,
-            "endSec": 45.76
+            "startSec": 25.96,
+            "endSec": 48.61
           },
           {
-            "startSec": 46.18,
-            "endSec": 64.27
+            "startSec": 49.03,
+            "endSec": 69.38
           },
           {
-            "startSec": 64.69,
-            "endSec": 79.38
+            "startSec": 69.8,
+            "endSec": 95.57
           },
           {
-            "startSec": 79.8,
-            "endSec": 97.46
+            "startSec": 95.99,
+            "endSec": 120.42
+          },
+          {
+            "startSec": 120.84,
+            "endSec": 143.9
+          },
+          {
+            "startSec": 144.32,
+            "endSec": 167.2
+          },
+          {
+            "startSec": 167.62,
+            "endSec": 188.76
+          },
+          {
+            "startSec": 189.18,
+            "endSec": 210.0
+          },
+          {
+            "startSec": 210.42,
+            "endSec": 227.66
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-sanitary-ware-and-china-works.mp3",
-        "durationSec": 89.28,
+        "durationSec": 214.87,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.96
+            "endSec": 4.62
           },
           {
-            "startSec": 4.56,
-            "endSec": 22.72
+            "startSec": 5.22,
+            "endSec": 24.0
           },
           {
-            "startSec": 23.14,
-            "endSec": 41.37
+            "startSec": 24.42,
+            "endSec": 45.82
           },
           {
-            "startSec": 41.79,
-            "endSec": 58.2
+            "startSec": 46.24,
+            "endSec": 65.54
           },
           {
-            "startSec": 58.62,
-            "endSec": 72.78
+            "startSec": 65.96,
+            "endSec": 89.98
           },
           {
-            "startSec": 73.2,
-            "endSec": 89.28
+            "startSec": 90.4,
+            "endSec": 112.35
+          },
+          {
+            "startSec": 112.77,
+            "endSec": 135.47
+          },
+          {
+            "startSec": 135.89,
+            "endSec": 157.78
+          },
+          {
+            "startSec": 158.2,
+            "endSec": 178.51
+          },
+          {
+            "startSec": 178.93,
+            "endSec": 197.92
+          },
+          {
+            "startSec": 198.34,
+            "endSec": 214.87
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:corridor-coops-workingmens-clubs-and-retail": {
@@ -4944,65 +5232,113 @@
     "story:corridor-sewage-destructor-baths": {
       "male": {
         "src": "/audio/male/story-corridor-sewage-destructor-baths.mp3",
-        "durationSec": 141.28,
+        "durationSec": 252.88,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 6.03
+            "endSec": 5.82
           },
           {
-            "startSec": 6.63,
-            "endSec": 33.22
+            "startSec": 6.42,
+            "endSec": 28.67
           },
           {
-            "startSec": 33.64,
-            "endSec": 59.22
+            "startSec": 29.09,
+            "endSec": 50.32
           },
           {
-            "startSec": 59.64,
-            "endSec": 85.95
+            "startSec": 50.74,
+            "endSec": 71.6
           },
           {
-            "startSec": 86.37,
-            "endSec": 111.4
+            "startSec": 72.02,
+            "endSec": 91.32
           },
           {
-            "startSec": 111.82,
-            "endSec": 141.28
+            "startSec": 91.74,
+            "endSec": 112.71
+          },
+          {
+            "startSec": 113.13,
+            "endSec": 132.01
+          },
+          {
+            "startSec": 132.43,
+            "endSec": 153.19
+          },
+          {
+            "startSec": 153.61,
+            "endSec": 175.84
+          },
+          {
+            "startSec": 176.26,
+            "endSec": 197.55
+          },
+          {
+            "startSec": 197.97,
+            "endSec": 224.21
+          },
+          {
+            "startSec": 224.63,
+            "endSec": 252.88
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-corridor-sewage-destructor-baths.mp3",
-        "durationSec": 125.97,
+        "durationSec": 236.28,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.94
+            "endSec": 5.18
           },
           {
-            "startSec": 5.54,
-            "endSec": 30.59
+            "startSec": 5.78,
+            "endSec": 26.37
           },
           {
-            "startSec": 31.01,
-            "endSec": 52.86
+            "startSec": 26.79,
+            "endSec": 46.39
           },
           {
-            "startSec": 53.28,
-            "endSec": 77.17
+            "startSec": 46.81,
+            "endSec": 67.69
           },
           {
-            "startSec": 77.59,
-            "endSec": 99.95
+            "startSec": 68.11,
+            "endSec": 86.76
           },
           {
-            "startSec": 100.37,
-            "endSec": 125.97
+            "startSec": 87.18,
+            "endSec": 106.31
+          },
+          {
+            "startSec": 106.73,
+            "endSec": 123.97
+          },
+          {
+            "startSec": 124.39,
+            "endSec": 144.59
+          },
+          {
+            "startSec": 145.01,
+            "endSec": 165.64
+          },
+          {
+            "startSec": 166.06,
+            "endSec": 186.65
+          },
+          {
+            "startSec": 187.07,
+            "endSec": 209.91
+          },
+          {
+            "startSec": 210.33,
+            "endSec": 236.28
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:corridor-cinemas-dance-halls": {
@@ -5720,65 +6056,113 @@
     "story:etruria-hall-wedgwood-and-1930-pageant": {
       "male": {
         "src": "/audio/male/story-etruria-hall-wedgwood-and-1930-pageant.mp3",
-        "durationSec": 104.65,
+        "durationSec": 249.19,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.33
+            "endSec": 3.22
           },
           {
-            "startSec": 3.93,
-            "endSec": 24.7
+            "startSec": 3.82,
+            "endSec": 27.43
           },
           {
-            "startSec": 25.12,
-            "endSec": 43.53
+            "startSec": 27.85,
+            "endSec": 49.42
           },
           {
-            "startSec": 43.95,
-            "endSec": 65.03
+            "startSec": 49.84,
+            "endSec": 71.69
           },
           {
-            "startSec": 65.45,
-            "endSec": 84.39
+            "startSec": 72.11,
+            "endSec": 93.91
           },
           {
-            "startSec": 84.81,
-            "endSec": 104.65
+            "startSec": 94.33,
+            "endSec": 117.35
+          },
+          {
+            "startSec": 117.77,
+            "endSec": 138.93
+          },
+          {
+            "startSec": 139.35,
+            "endSec": 160.21
+          },
+          {
+            "startSec": 160.63,
+            "endSec": 179.21
+          },
+          {
+            "startSec": 179.63,
+            "endSec": 203.89
+          },
+          {
+            "startSec": 204.31,
+            "endSec": 226.28
+          },
+          {
+            "startSec": 226.7,
+            "endSec": 249.19
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-etruria-hall-wedgwood-and-1930-pageant.mp3",
-        "durationSec": 96.11,
+        "durationSec": 230.76,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.51
+            "endSec": 3.45
           },
           {
-            "startSec": 4.11,
-            "endSec": 21.37
+            "startSec": 4.05,
+            "endSec": 28.48
           },
           {
-            "startSec": 21.79,
-            "endSec": 39.69
+            "startSec": 28.9,
+            "endSec": 49.44
           },
           {
-            "startSec": 40.11,
-            "endSec": 58.77
+            "startSec": 49.86,
+            "endSec": 70.77
           },
           {
-            "startSec": 59.19,
-            "endSec": 77.15
+            "startSec": 71.19,
+            "endSec": 90.78
           },
           {
-            "startSec": 77.57,
-            "endSec": 96.11
+            "startSec": 91.2,
+            "endSec": 112.79
+          },
+          {
+            "startSec": 113.21,
+            "endSec": 132.75
+          },
+          {
+            "startSec": 133.17,
+            "endSec": 150.66
+          },
+          {
+            "startSec": 151.08,
+            "endSec": 168.38
+          },
+          {
+            "startSec": 168.8,
+            "endSec": 189.38
+          },
+          {
+            "startSec": 189.8,
+            "endSec": 209.49
+          },
+          {
+            "startSec": 209.91,
+            "endSec": 230.76
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     }
   }

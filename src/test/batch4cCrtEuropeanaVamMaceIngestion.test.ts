@@ -88,7 +88,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
       (entry) =>
         entry.sourceId.includes('_b4c_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(68);
+    expect(unpinned.length).toBe(70);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -111,9 +111,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
       ['hanley-markets-halls-and-theatres', 'va_b4c_o1167425'],
       ['hanley-markets-halls-and-theatres', 'va_b4c_o1168121'],
       ['hanley-pottery-bucknall-new-road', 'va_b4c_o1078396'],
-      ['corridor-sanitary-ware-and-china-works', 'va_b4c_o201891'],
       ['waterwheel-flint-mill', 'va_b4c_o596451'],
-      ['corridor-sanitary-ware-and-china-works', 'va_b4c_o1769115'],
     ];
 
     for (const [storyId, sourceId] of expectedAnchors) {
@@ -129,7 +127,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
     const storyMatched = imageManifest.filter(
       (entry) => entry.sourceId.includes('_b4c_') && entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(13);
+    expect(storyMatched.length).toBe(11);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

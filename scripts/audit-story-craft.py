@@ -67,7 +67,7 @@ ALL_TONES = (
     "investigative",
 )
 
-# Stories upgraded to the Expanded From-0 Craft & Inline Photo Cohesion standard (Waves 1–3 of 8)
+# Stories upgraded to the Expanded From-0 Craft & Inline Photo Cohesion standard (Waves 1–4 of 8)
 EXPANDED_STORY_IDS: frozenset[str] = frozenset(
     {
         "962-leek-road-trent-terrace",
@@ -94,6 +94,14 @@ EXPANDED_STORY_IDS: frozenset[str] = frozenset(
         "corridor-inns-and-pubs",
         "corridor-nonconformist-chapels",
         "corridor-policing-courts-and-elections",
+        "corridor-post-office-savings-building-societies",
+        "corridor-sanitary-ware-and-china-works",
+        "corridor-secondary-nursery-catholic-schools",
+        "corridor-sewage-destructor-baths",
+        "corridor-sporting-grounds-and-clubs",
+        "deep-pit-sneyd-and-mossfield-disasters",
+        "eastwood-emma-bridgewater-pottery",
+        "etruria-hall-wedgwood-and-1930-pageant",
     }
 )
 
