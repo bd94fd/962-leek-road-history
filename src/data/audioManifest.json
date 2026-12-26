@@ -1544,65 +1544,113 @@
     "story:corridor-inns-and-pubs": {
       "male": {
         "src": "/audio/male/story-corridor-inns-and-pubs.mp3",
-        "durationSec": 91.05,
+        "durationSec": 211.66,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.47
+            "endSec": 4.16
           },
           {
-            "startSec": 5.07,
-            "endSec": 22.12
+            "startSec": 4.76,
+            "endSec": 26.54
           },
           {
-            "startSec": 22.54,
-            "endSec": 38.54
+            "startSec": 26.96,
+            "endSec": 44.88
           },
           {
-            "startSec": 38.96,
-            "endSec": 56.74
+            "startSec": 45.3,
+            "endSec": 64.46
           },
           {
-            "startSec": 57.16,
-            "endSec": 76.08
+            "startSec": 64.88,
+            "endSec": 82.8
           },
           {
-            "startSec": 76.5,
-            "endSec": 91.05
+            "startSec": 83.22,
+            "endSec": 102.91
+          },
+          {
+            "startSec": 103.33,
+            "endSec": 120.35
+          },
+          {
+            "startSec": 120.77,
+            "endSec": 139.59
+          },
+          {
+            "startSec": 140.01,
+            "endSec": 157.06
+          },
+          {
+            "startSec": 157.48,
+            "endSec": 175.08
+          },
+          {
+            "startSec": 175.5,
+            "endSec": 194.87
+          },
+          {
+            "startSec": 195.29,
+            "endSec": 211.66
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-inns-and-pubs.mp3",
-        "durationSec": 83.71,
+        "durationSec": 201.34,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.94
+            "endSec": 3.84
           },
           {
-            "startSec": 4.54,
-            "endSec": 20.32
+            "startSec": 4.44,
+            "endSec": 25.64
           },
           {
-            "startSec": 20.74,
-            "endSec": 36.49
+            "startSec": 26.06,
+            "endSec": 42.85
           },
           {
-            "startSec": 36.91,
-            "endSec": 53.29
+            "startSec": 43.27,
+            "endSec": 62.96
           },
           {
-            "startSec": 53.71,
-            "endSec": 70.43
+            "startSec": 63.38,
+            "endSec": 78.38
           },
           {
-            "startSec": 70.85,
-            "endSec": 83.71
+            "startSec": 78.8,
+            "endSec": 97.4
+          },
+          {
+            "startSec": 97.82,
+            "endSec": 113.92
+          },
+          {
+            "startSec": 114.34,
+            "endSec": 132.63
+          },
+          {
+            "startSec": 133.05,
+            "endSec": 148.79
+          },
+          {
+            "startSec": 149.21,
+            "endSec": 166.15
+          },
+          {
+            "startSec": 166.57,
+            "endSec": 184.86
+          },
+          {
+            "startSec": 185.28,
+            "endSec": 201.34
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:bucknall-hospital-and-ash-hall": {
@@ -2864,106 +2912,7 @@
     "story:corridor-nonconformist-chapels": {
       "male": {
         "src": "/audio/male/story-corridor-nonconformist-chapels.mp3",
-        "durationSec": 97.32,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.6
-          },
-          {
-            "startSec": 4.2,
-            "endSec": 21.01
-          },
-          {
-            "startSec": 21.43,
-            "endSec": 40.35
-          },
-          {
-            "startSec": 40.77,
-            "endSec": 60.97
-          },
-          {
-            "startSec": 61.39,
-            "endSec": 81.37
-          },
-          {
-            "startSec": 81.79,
-            "endSec": 97.32
-          }
-        ],
-        "revision": 4
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-nonconformist-chapels.mp3",
-        "durationSec": 89.92,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.34
-          },
-          {
-            "startSec": 3.94,
-            "endSec": 19.13
-          },
-          {
-            "startSec": 19.55,
-            "endSec": 36.39
-          },
-          {
-            "startSec": 36.81,
-            "endSec": 54.62
-          },
-          {
-            "startSec": 55.04,
-            "endSec": 73.55
-          },
-          {
-            "startSec": 73.97,
-            "endSec": 89.92
-          }
-        ],
-        "revision": 4
-      }
-    },
-    "story:corridor-home-front-civil-defence": {
-      "male": {
-        "src": "/audio/male/story-corridor-home-front-civil-defence.mp3",
-        "durationSec": 111.89,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 4.54
-          },
-          {
-            "startSec": 5.14,
-            "endSec": 20.75
-          },
-          {
-            "startSec": 21.17,
-            "endSec": 38.12
-          },
-          {
-            "startSec": 38.54,
-            "endSec": 55.94
-          },
-          {
-            "startSec": 56.36,
-            "endSec": 71.21
-          },
-          {
-            "startSec": 71.63,
-            "endSec": 92.48
-          },
-          {
-            "startSec": 92.9,
-            "endSec": 111.89
-          }
-        ],
-        "revision": 4
-      },
-      "female": {
-        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
-        "durationSec": 104.17,
+        "durationSec": 242.23,
         "segments": [
           {
             "startSec": 0.0,
@@ -2971,30 +2920,233 @@
           },
           {
             "startSec": 4.67,
-            "endSec": 20.45
+            "endSec": 25.85
           },
           {
-            "startSec": 20.87,
-            "endSec": 37.17
+            "startSec": 26.27,
+            "endSec": 45.01
           },
           {
-            "startSec": 37.59,
-            "endSec": 54.12
+            "startSec": 45.43,
+            "endSec": 62.17
           },
           {
-            "startSec": 54.54,
-            "endSec": 67.81
+            "startSec": 62.59,
+            "endSec": 79.61
           },
           {
-            "startSec": 68.23,
-            "endSec": 86.66
+            "startSec": 80.03,
+            "endSec": 99.64
           },
           {
-            "startSec": 87.08,
-            "endSec": 104.17
+            "startSec": 100.06,
+            "endSec": 119.72
+          },
+          {
+            "startSec": 120.14,
+            "endSec": 142.89
+          },
+          {
+            "startSec": 143.31,
+            "endSec": 163.49
+          },
+          {
+            "startSec": 163.91,
+            "endSec": 183.02
+          },
+          {
+            "startSec": 183.44,
+            "endSec": 205.14
+          },
+          {
+            "startSec": 205.56,
+            "endSec": 224.7
+          },
+          {
+            "startSec": 225.12,
+            "endSec": 242.23
           }
         ],
-        "revision": 4
+        "revision": 5
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-nonconformist-chapels.mp3",
+        "durationSec": 226.32,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.69
+          },
+          {
+            "startSec": 4.29,
+            "endSec": 24.25
+          },
+          {
+            "startSec": 24.67,
+            "endSec": 42.55
+          },
+          {
+            "startSec": 42.97,
+            "endSec": 59.76
+          },
+          {
+            "startSec": 60.18,
+            "endSec": 75.73
+          },
+          {
+            "startSec": 76.15,
+            "endSec": 95.45
+          },
+          {
+            "startSec": 95.87,
+            "endSec": 114.02
+          },
+          {
+            "startSec": 114.44,
+            "endSec": 135.46
+          },
+          {
+            "startSec": 135.88,
+            "endSec": 154.57
+          },
+          {
+            "startSec": 154.99,
+            "endSec": 172.65
+          },
+          {
+            "startSec": 173.07,
+            "endSec": 191.73
+          },
+          {
+            "startSec": 192.15,
+            "endSec": 210.41
+          },
+          {
+            "startSec": 210.83,
+            "endSec": 226.32
+          }
+        ],
+        "revision": 5
+      }
+    },
+    "story:corridor-home-front-civil-defence": {
+      "male": {
+        "src": "/audio/male/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 249.77,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.75
+          },
+          {
+            "startSec": 4.35,
+            "endSec": 22.78
+          },
+          {
+            "startSec": 23.2,
+            "endSec": 46.35
+          },
+          {
+            "startSec": 46.77,
+            "endSec": 66.27
+          },
+          {
+            "startSec": 66.69,
+            "endSec": 84.52
+          },
+          {
+            "startSec": 84.94,
+            "endSec": 104.87
+          },
+          {
+            "startSec": 105.29,
+            "endSec": 126.58
+          },
+          {
+            "startSec": 127.0,
+            "endSec": 147.7
+          },
+          {
+            "startSec": 148.12,
+            "endSec": 170.54
+          },
+          {
+            "startSec": 170.96,
+            "endSec": 190.31
+          },
+          {
+            "startSec": 190.73,
+            "endSec": 209.59
+          },
+          {
+            "startSec": 210.01,
+            "endSec": 230.32
+          },
+          {
+            "startSec": 230.74,
+            "endSec": 249.77
+          }
+        ],
+        "revision": 5
+      },
+      "female": {
+        "src": "/audio/female/story-corridor-home-front-civil-defence.mp3",
+        "durationSec": 230.33,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.01
+          },
+          {
+            "startSec": 4.61,
+            "endSec": 21.27
+          },
+          {
+            "startSec": 21.69,
+            "endSec": 41.97
+          },
+          {
+            "startSec": 42.39,
+            "endSec": 59.63
+          },
+          {
+            "startSec": 60.05,
+            "endSec": 75.48
+          },
+          {
+            "startSec": 75.9,
+            "endSec": 95.27
+          },
+          {
+            "startSec": 95.69,
+            "endSec": 115.5
+          },
+          {
+            "startSec": 115.92,
+            "endSec": 136.43
+          },
+          {
+            "startSec": 136.85,
+            "endSec": 159.05
+          },
+          {
+            "startSec": 159.47,
+            "endSec": 177.12
+          },
+          {
+            "startSec": 177.54,
+            "endSec": 194.69
+          },
+          {
+            "startSec": 195.11,
+            "endSec": 213.21
+          },
+          {
+            "startSec": 213.63,
+            "endSec": 230.33
+          }
+        ],
+        "revision": 5
       }
     },
     "story:corridor-post-office-savings-building-societies": {
@@ -3128,129 +3280,241 @@
     "story:corridor-policing-courts-and-elections": {
       "male": {
         "src": "/audio/male/story-corridor-policing-courts-and-elections.mp3",
-        "durationSec": 86.9,
+        "durationSec": 237.66,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.86
+            "endSec": 4.82
           },
           {
-            "startSec": 5.46,
-            "endSec": 23.1
+            "startSec": 5.42,
+            "endSec": 24.4
           },
           {
-            "startSec": 23.52,
-            "endSec": 39.39
+            "startSec": 24.82,
+            "endSec": 44.6
           },
           {
-            "startSec": 39.81,
-            "endSec": 55.35
+            "startSec": 45.02,
+            "endSec": 65.86
           },
           {
-            "startSec": 55.77,
-            "endSec": 72.28
+            "startSec": 66.28,
+            "endSec": 86.19
           },
           {
-            "startSec": 72.7,
-            "endSec": 86.9
+            "startSec": 86.61,
+            "endSec": 103.35
+          },
+          {
+            "startSec": 103.77,
+            "endSec": 121.54
+          },
+          {
+            "startSec": 121.96,
+            "endSec": 143.15
+          },
+          {
+            "startSec": 143.57,
+            "endSec": 160.59
+          },
+          {
+            "startSec": 161.01,
+            "endSec": 180.72
+          },
+          {
+            "startSec": 181.14,
+            "endSec": 200.51
+          },
+          {
+            "startSec": 200.93,
+            "endSec": 221.22
+          },
+          {
+            "startSec": 221.64,
+            "endSec": 237.66
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-policing-courts-and-elections.mp3",
-        "durationSec": 80.44,
+        "durationSec": 223.23,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.49
+            "endSec": 4.39
           },
           {
-            "startSec": 5.09,
-            "endSec": 21.72
+            "startSec": 4.99,
+            "endSec": 22.91
           },
           {
-            "startSec": 22.14,
-            "endSec": 36.35
+            "startSec": 23.33,
+            "endSec": 41.31
           },
           {
-            "startSec": 36.77,
-            "endSec": 52.16
+            "startSec": 41.73,
+            "endSec": 60.61
           },
           {
-            "startSec": 52.58,
-            "endSec": 67.08
+            "startSec": 61.03,
+            "endSec": 79.82
           },
           {
-            "startSec": 67.5,
-            "endSec": 80.44
+            "startSec": 80.24,
+            "endSec": 97.84
+          },
+          {
+            "startSec": 98.26,
+            "endSec": 114.37
+          },
+          {
+            "startSec": 114.79,
+            "endSec": 135.18
+          },
+          {
+            "startSec": 135.6,
+            "endSec": 150.49
+          },
+          {
+            "startSec": 150.91,
+            "endSec": 169.54
+          },
+          {
+            "startSec": 169.96,
+            "endSec": 187.36
+          },
+          {
+            "startSec": 187.78,
+            "endSec": 207.22
+          },
+          {
+            "startSec": 207.64,
+            "endSec": 223.23
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:corridor-friendly-societies-unions-whitley-council": {
       "male": {
         "src": "/audio/male/story-corridor-friendly-societies-unions-whitley-council.mp3",
-        "durationSec": 95.78,
+        "durationSec": 248.36,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.45
+            "endSec": 4.88
           },
           {
-            "startSec": 5.05,
-            "endSec": 21.71
+            "startSec": 5.48,
+            "endSec": 23.87
           },
           {
-            "startSec": 22.13,
-            "endSec": 40.24
+            "startSec": 24.29,
+            "endSec": 49.5
           },
           {
-            "startSec": 40.66,
-            "endSec": 58.49
+            "startSec": 49.92,
+            "endSec": 67.48
           },
           {
-            "startSec": 58.91,
-            "endSec": 76.48
+            "startSec": 67.9,
+            "endSec": 87.93
           },
           {
-            "startSec": 76.9,
-            "endSec": 95.78
+            "startSec": 88.35,
+            "endSec": 108.56
+          },
+          {
+            "startSec": 108.98,
+            "endSec": 128.84
+          },
+          {
+            "startSec": 129.26,
+            "endSec": 149.87
+          },
+          {
+            "startSec": 150.29,
+            "endSec": 167.51
+          },
+          {
+            "startSec": 167.93,
+            "endSec": 186.53
+          },
+          {
+            "startSec": 186.95,
+            "endSec": 209.16
+          },
+          {
+            "startSec": 209.58,
+            "endSec": 228.87
+          },
+          {
+            "startSec": 229.29,
+            "endSec": 248.36
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-friendly-societies-unions-whitley-council.mp3",
-        "durationSec": 89.47,
+        "durationSec": 231.28,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.0
+            "endSec": 3.9
           },
           {
-            "startSec": 4.6,
-            "endSec": 19.37
+            "startSec": 4.5,
+            "endSec": 21.91
           },
           {
-            "startSec": 19.79,
-            "endSec": 37.68
+            "startSec": 22.33,
+            "endSec": 45.6
           },
           {
-            "startSec": 38.1,
-            "endSec": 54.52
+            "startSec": 46.02,
+            "endSec": 62.16
           },
           {
-            "startSec": 54.94,
-            "endSec": 71.54
+            "startSec": 62.58,
+            "endSec": 81.23
           },
           {
-            "startSec": 71.96,
-            "endSec": 89.47
+            "startSec": 81.65,
+            "endSec": 100.98
+          },
+          {
+            "startSec": 101.4,
+            "endSec": 119.41
+          },
+          {
+            "startSec": 119.83,
+            "endSec": 138.75
+          },
+          {
+            "startSec": 139.17,
+            "endSec": 155.4
+          },
+          {
+            "startSec": 155.82,
+            "endSec": 173.19
+          },
+          {
+            "startSec": 173.61,
+            "endSec": 193.62
+          },
+          {
+            "startSec": 194.04,
+            "endSec": 212.05
+          },
+          {
+            "startSec": 212.47,
+            "endSec": 231.28
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:bucknall-farms-allotments-charities": {
@@ -3688,65 +3952,113 @@
     "story:corridor-coops-workingmens-clubs-and-retail": {
       "male": {
         "src": "/audio/male/story-corridor-coops-workingmens-clubs-and-retail.mp3",
-        "durationSec": 85.48,
+        "durationSec": 204.71,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.39
+            "endSec": 5.1
           },
           {
-            "startSec": 4.99,
-            "endSec": 17.99
+            "startSec": 5.7,
+            "endSec": 22.68
           },
           {
-            "startSec": 18.41,
-            "endSec": 38.2
+            "startSec": 23.1,
+            "endSec": 41.06
           },
           {
-            "startSec": 38.62,
-            "endSec": 56.82
+            "startSec": 41.48,
+            "endSec": 59.4
           },
           {
-            "startSec": 57.24,
-            "endSec": 69.5
+            "startSec": 59.82,
+            "endSec": 77.52
           },
           {
-            "startSec": 69.92,
-            "endSec": 85.48
+            "startSec": 77.94,
+            "endSec": 93.58
+          },
+          {
+            "startSec": 94.0,
+            "endSec": 110.87
+          },
+          {
+            "startSec": 111.29,
+            "endSec": 130.62
+          },
+          {
+            "startSec": 131.04,
+            "endSec": 148.56
+          },
+          {
+            "startSec": 148.98,
+            "endSec": 167.52
+          },
+          {
+            "startSec": 167.94,
+            "endSec": 186.47
+          },
+          {
+            "startSec": 186.89,
+            "endSec": 204.71
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-coops-workingmens-clubs-and-retail.mp3",
-        "durationSec": 82.1,
+        "durationSec": 190.99,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.69
+            "endSec": 4.41
           },
           {
-            "startSec": 5.29,
-            "endSec": 18.72
+            "startSec": 5.01,
+            "endSec": 21.42
           },
           {
-            "startSec": 19.14,
-            "endSec": 36.88
+            "startSec": 21.84,
+            "endSec": 38.71
           },
           {
-            "startSec": 37.3,
-            "endSec": 53.03
+            "startSec": 39.13,
+            "endSec": 56.31
           },
           {
-            "startSec": 53.45,
-            "endSec": 65.43
+            "startSec": 56.73,
+            "endSec": 73.17
           },
           {
-            "startSec": 65.85,
-            "endSec": 82.1
+            "startSec": 73.59,
+            "endSec": 87.78
+          },
+          {
+            "startSec": 88.2,
+            "endSec": 103.33
+          },
+          {
+            "startSec": 103.75,
+            "endSec": 121.58
+          },
+          {
+            "startSec": 122.0,
+            "endSec": 138.36
+          },
+          {
+            "startSec": 138.78,
+            "endSec": 155.8
+          },
+          {
+            "startSec": 156.22,
+            "endSec": 171.82
+          },
+          {
+            "startSec": 172.24,
+            "endSec": 190.99
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:hanley-cemetery-and-victorian-parishes": {
@@ -4408,65 +4720,113 @@
     "story:corridor-hartshill-infirmary-and-workhouse": {
       "male": {
         "src": "/audio/male/story-corridor-hartshill-infirmary-and-workhouse.mp3",
-        "durationSec": 122.37,
+        "durationSec": 199.12,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.69
+            "endSec": 3.39
           },
           {
-            "startSec": 4.29,
-            "endSec": 25.32
+            "startSec": 3.99,
+            "endSec": 21.67
           },
           {
-            "startSec": 25.74,
-            "endSec": 53.26
+            "startSec": 22.09,
+            "endSec": 39.5
           },
           {
-            "startSec": 53.68,
-            "endSec": 77.53
+            "startSec": 39.92,
+            "endSec": 57.54
           },
           {
-            "startSec": 77.95,
-            "endSec": 98.93
+            "startSec": 57.96,
+            "endSec": 74.28
           },
           {
-            "startSec": 99.35,
-            "endSec": 122.37
+            "startSec": 74.7,
+            "endSec": 91.36
+          },
+          {
+            "startSec": 91.78,
+            "endSec": 110.27
+          },
+          {
+            "startSec": 110.69,
+            "endSec": 127.48
+          },
+          {
+            "startSec": 127.9,
+            "endSec": 143.84
+          },
+          {
+            "startSec": 144.26,
+            "endSec": 160.6
+          },
+          {
+            "startSec": 161.02,
+            "endSec": 179.97
+          },
+          {
+            "startSec": 180.39,
+            "endSec": 199.12
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-corridor-hartshill-infirmary-and-workhouse.mp3",
-        "durationSec": 113.11,
+        "durationSec": 190.47,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.64
+            "endSec": 3.94
           },
           {
-            "startSec": 4.24,
-            "endSec": 23.8
+            "startSec": 4.54,
+            "endSec": 21.1
           },
           {
-            "startSec": 24.22,
-            "endSec": 47.74
+            "startSec": 21.52,
+            "endSec": 38.16
           },
           {
-            "startSec": 48.16,
-            "endSec": 70.11
+            "startSec": 38.58,
+            "endSec": 56.62
           },
           {
-            "startSec": 70.53,
-            "endSec": 90.82
+            "startSec": 57.04,
+            "endSec": 72.1
           },
           {
-            "startSec": 91.24,
-            "endSec": 113.11
+            "startSec": 72.52,
+            "endSec": 89.05
+          },
+          {
+            "startSec": 89.47,
+            "endSec": 106.11
+          },
+          {
+            "startSec": 106.53,
+            "endSec": 123.6
+          },
+          {
+            "startSec": 124.02,
+            "endSec": 139.06
+          },
+          {
+            "startSec": 139.48,
+            "endSec": 154.88
+          },
+          {
+            "startSec": 155.3,
+            "endSec": 172.0
+          },
+          {
+            "startSec": 172.42,
+            "endSec": 190.47
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:corridor-brickworks-and-marl-holes": {
@@ -5248,65 +5608,113 @@
     "story:corridor-colour-glaze-chemical-works": {
       "male": {
         "src": "/audio/male/story-corridor-colour-glaze-chemical-works.mp3",
-        "durationSec": 116.67,
+        "durationSec": 214.94,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.39
+            "endSec": 3.03
           },
           {
-            "startSec": 3.99,
-            "endSec": 28.89
+            "startSec": 3.63,
+            "endSec": 23.87
           },
           {
-            "startSec": 29.31,
-            "endSec": 51.66
+            "startSec": 24.29,
+            "endSec": 40.23
           },
           {
-            "startSec": 52.08,
-            "endSec": 76.19
+            "startSec": 40.65,
+            "endSec": 57.32
           },
           {
-            "startSec": 76.61,
-            "endSec": 94.04
+            "startSec": 57.74,
+            "endSec": 76.23
           },
           {
-            "startSec": 94.46,
-            "endSec": 116.67
+            "startSec": 76.65,
+            "endSec": 97.96
+          },
+          {
+            "startSec": 98.38,
+            "endSec": 113.21
+          },
+          {
+            "startSec": 113.63,
+            "endSec": 134.98
+          },
+          {
+            "startSec": 135.4,
+            "endSec": 156.91
+          },
+          {
+            "startSec": 157.33,
+            "endSec": 173.24
+          },
+          {
+            "startSec": 173.66,
+            "endSec": 194.21
+          },
+          {
+            "startSec": 194.63,
+            "endSec": 214.94
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-corridor-colour-glaze-chemical-works.mp3",
-        "durationSec": 107.55,
+        "durationSec": 197.62,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.13
+            "endSec": 2.96
           },
           {
-            "startSec": 3.73,
-            "endSec": 26.75
+            "startSec": 3.56,
+            "endSec": 22.08
           },
           {
-            "startSec": 27.17,
-            "endSec": 47.14
+            "startSec": 22.5,
+            "endSec": 37.22
           },
           {
-            "startSec": 47.56,
-            "endSec": 69.19
+            "startSec": 37.64,
+            "endSec": 53.64
           },
           {
-            "startSec": 69.61,
-            "endSec": 86.71
+            "startSec": 54.06,
+            "endSec": 70.85
           },
           {
-            "startSec": 87.13,
-            "endSec": 107.55
+            "startSec": 71.27,
+            "endSec": 90.4
+          },
+          {
+            "startSec": 90.82,
+            "endSec": 105.97
+          },
+          {
+            "startSec": 106.39,
+            "endSec": 125.12
+          },
+          {
+            "startSec": 125.54,
+            "endSec": 144.4
+          },
+          {
+            "startSec": 144.82,
+            "endSec": 160.32
+          },
+          {
+            "startSec": 160.74,
+            "endSec": 179.86
+          },
+          {
+            "startSec": 180.28,
+            "endSec": 197.62
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:etruria-hall-wedgwood-and-1930-pageant": {

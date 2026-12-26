@@ -55,7 +55,7 @@ describe('Track B Wave ingestion (85 verified Flickr, Geograph & Wikimedia Commo
       (entry) =>
         entry.sourceId.includes('_trackb_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(trackBUnpinned.length).toBe(33);
+    expect(trackBUnpinned.length).toBe(34);
 
     for (const entry of trackBUnpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -86,6 +86,6 @@ describe('Track B Wave ingestion (85 verified Flickr, Geograph & Wikimedia Commo
     const trackBInlineCount = imageManifest.filter(
       (entry) => entry.sourceId.includes('_trackb_') && entry.linkageScope === 'story_only_corridor'
     ).length;
-    expect(trackBInlineCount).toBe(52);
+    expect(trackBInlineCount).toBe(51);
   });
 });
