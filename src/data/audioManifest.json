@@ -920,65 +920,113 @@
     "story:hanley-pottery-bucknall-new-road": {
       "male": {
         "src": "/audio/male/story-hanley-pottery-bucknall-new-road.mp3",
-        "durationSec": 94.02,
+        "durationSec": 242.85,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.11
+            "endSec": 4.73
           },
           {
-            "startSec": 4.71,
-            "endSec": 20.47
+            "startSec": 5.33,
+            "endSec": 27.69
           },
           {
-            "startSec": 20.89,
-            "endSec": 35.63
+            "startSec": 28.11,
+            "endSec": 50.02
           },
           {
-            "startSec": 36.05,
-            "endSec": 55.27
+            "startSec": 50.44,
+            "endSec": 73.06
           },
           {
-            "startSec": 55.69,
-            "endSec": 71.92
+            "startSec": 73.48,
+            "endSec": 89.95
           },
           {
-            "startSec": 72.34,
-            "endSec": 94.02
+            "startSec": 90.37,
+            "endSec": 117.01
+          },
+          {
+            "startSec": 117.43,
+            "endSec": 139.81
+          },
+          {
+            "startSec": 140.23,
+            "endSec": 157.8
+          },
+          {
+            "startSec": 158.22,
+            "endSec": 173.37
+          },
+          {
+            "startSec": 173.79,
+            "endSec": 196.27
+          },
+          {
+            "startSec": 196.69,
+            "endSec": 223.15
+          },
+          {
+            "startSec": 223.57,
+            "endSec": 242.85
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-hanley-pottery-bucknall-new-road.mp3",
-        "durationSec": 86.55,
+        "durationSec": 231.36,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.75
+            "endSec": 4.2
           },
           {
-            "startSec": 4.35,
-            "endSec": 18.98
+            "startSec": 4.8,
+            "endSec": 27.03
           },
           {
-            "startSec": 19.4,
-            "endSec": 31.79
+            "startSec": 27.45,
+            "endSec": 47.78
           },
           {
-            "startSec": 32.21,
-            "endSec": 51.07
+            "startSec": 48.2,
+            "endSec": 68.9
           },
           {
-            "startSec": 51.49,
-            "endSec": 65.89
+            "startSec": 69.32,
+            "endSec": 86.06
           },
           {
-            "startSec": 66.31,
-            "endSec": 86.55
+            "startSec": 86.48,
+            "endSec": 112.47
+          },
+          {
+            "startSec": 112.89,
+            "endSec": 133.73
+          },
+          {
+            "startSec": 134.15,
+            "endSec": 150.45
+          },
+          {
+            "startSec": 150.87,
+            "endSec": 165.1
+          },
+          {
+            "startSec": 165.52,
+            "endSec": 186.61
+          },
+          {
+            "startSec": 187.03,
+            "endSec": 212.79
+          },
+          {
+            "startSec": 213.21,
+            "endSec": 231.36
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:eastwood-emma-bridgewater-pottery": {
@@ -2016,7 +2064,62 @@
     "story:medieval-buckenhale-manor-and-subsidies": {
       "male": {
         "src": "/audio/male/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 87.38,
+        "durationSec": 263.01,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.86
+          },
+          {
+            "startSec": 4.46,
+            "endSec": 35.88
+          },
+          {
+            "startSec": 36.3,
+            "endSec": 57.81
+          },
+          {
+            "startSec": 58.23,
+            "endSec": 76.45
+          },
+          {
+            "startSec": 76.87,
+            "endSec": 96.24
+          },
+          {
+            "startSec": 96.66,
+            "endSec": 120.92
+          },
+          {
+            "startSec": 121.34,
+            "endSec": 140.58
+          },
+          {
+            "startSec": 141.0,
+            "endSec": 166.28
+          },
+          {
+            "startSec": 166.7,
+            "endSec": 189.96
+          },
+          {
+            "startSec": 190.38,
+            "endSec": 219.57
+          },
+          {
+            "startSec": 219.99,
+            "endSec": 243.22
+          },
+          {
+            "startSec": 243.64,
+            "endSec": 263.01
+          }
+        ],
+        "revision": 5
+      },
+      "female": {
+        "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
+        "durationSec": 241.41,
         "segments": [
           {
             "startSec": 0.0,
@@ -2024,129 +2127,162 @@
           },
           {
             "startSec": 4.09,
-            "endSec": 17.27
+            "endSec": 32.72
           },
           {
-            "startSec": 17.69,
-            "endSec": 30.13
+            "startSec": 33.14,
+            "endSec": 52.19
           },
           {
-            "startSec": 30.55,
-            "endSec": 48.85
+            "startSec": 52.61,
+            "endSec": 69.1
           },
           {
-            "startSec": 49.27,
-            "endSec": 70.54
+            "startSec": 69.52,
+            "endSec": 88.87
           },
           {
-            "startSec": 70.96,
-            "endSec": 87.38
+            "startSec": 89.29,
+            "endSec": 112.29
+          },
+          {
+            "startSec": 112.71,
+            "endSec": 129.13
+          },
+          {
+            "startSec": 129.55,
+            "endSec": 153.89
+          },
+          {
+            "startSec": 154.31,
+            "endSec": 175.92
+          },
+          {
+            "startSec": 176.34,
+            "endSec": 202.47
+          },
+          {
+            "startSec": 202.89,
+            "endSec": 224.03
+          },
+          {
+            "startSec": 224.45,
+            "endSec": 241.41
           }
         ],
-        "revision": 4
-      },
-      "female": {
-        "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 80.35,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.56
-          },
-          {
-            "startSec": 4.16,
-            "endSec": 16.57
-          },
-          {
-            "startSec": 16.99,
-            "endSec": 28.78
-          },
-          {
-            "startSec": 29.2,
-            "endSec": 44.85
-          },
-          {
-            "startSec": 45.27,
-            "endSec": 64.75
-          },
-          {
-            "startSec": 65.17,
-            "endSec": 80.35
-          }
-        ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:monks-of-hulton-abbey": {
       "male": {
         "src": "/audio/male/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 113.97,
+        "durationSec": 238.68,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.64
+            "endSec": 3.49
           },
           {
-            "startSec": 4.24,
-            "endSec": 25.43
+            "startSec": 4.09,
+            "endSec": 26.6
           },
           {
-            "startSec": 25.85,
-            "endSec": 41.29
+            "startSec": 27.02,
+            "endSec": 47.44
           },
           {
-            "startSec": 41.71,
-            "endSec": 58.65
+            "startSec": 47.86,
+            "endSec": 71.28
           },
           {
-            "startSec": 59.07,
-            "endSec": 76.03
+            "startSec": 71.7,
+            "endSec": 96.06
           },
           {
-            "startSec": 76.45,
-            "endSec": 97.91
+            "startSec": 96.48,
+            "endSec": 116.79
           },
           {
-            "startSec": 98.33,
-            "endSec": 113.97
+            "startSec": 117.21,
+            "endSec": 133.72
+          },
+          {
+            "startSec": 134.14,
+            "endSec": 154.42
+          },
+          {
+            "startSec": 154.84,
+            "endSec": 174.58
+          },
+          {
+            "startSec": 175.0,
+            "endSec": 199.57
+          },
+          {
+            "startSec": 199.99,
+            "endSec": 218.46
+          },
+          {
+            "startSec": 218.88,
+            "endSec": 238.68
           }
         ],
-        "revision": 4
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-monks-of-hulton-abbey.mp3",
-        "durationSec": 104.64,
+        "durationSec": 218.85,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.2
+            "endSec": 3.3
           },
           {
-            "startSec": 3.8,
-            "endSec": 22.55
+            "startSec": 3.9,
+            "endSec": 23.85
           },
           {
-            "startSec": 22.97,
-            "endSec": 37.43
+            "startSec": 24.27,
+            "endSec": 44.7
           },
           {
-            "startSec": 37.85,
-            "endSec": 54.26
+            "startSec": 45.12,
+            "endSec": 65.67
           },
           {
-            "startSec": 54.68,
-            "endSec": 70.67
+            "startSec": 66.09,
+            "endSec": 87.97
           },
           {
-            "startSec": 71.09,
-            "endSec": 89.69
+            "startSec": 88.39,
+            "endSec": 106.29
           },
           {
-            "startSec": 90.11,
-            "endSec": 104.64
+            "startSec": 106.71,
+            "endSec": 122.45
+          },
+          {
+            "startSec": 122.86,
+            "endSec": 142.23
+          },
+          {
+            "startSec": 142.65,
+            "endSec": 161.08
+          },
+          {
+            "startSec": 161.5,
+            "endSec": 183.58
+          },
+          {
+            "startSec": 184.0,
+            "endSec": 200.41
+          },
+          {
+            "startSec": 200.83,
+            "endSec": 218.85
           }
         ],
-        "revision": 4
+        "revision": 6
       }
     },
     "story:bagnall-and-corridor-churches": {
@@ -2280,65 +2416,121 @@
     "story:hazelhurst-aqueduct-and-upper-caldon": {
       "male": {
         "src": "/audio/male/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
-        "durationSec": 93.14,
+        "durationSec": 240.86,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.05
+            "endSec": 4.47
           },
           {
-            "startSec": 4.65,
-            "endSec": 20.99
+            "startSec": 5.07,
+            "endSec": 30.33
           },
           {
-            "startSec": 21.41,
-            "endSec": 37.62
+            "startSec": 30.75,
+            "endSec": 50.79
           },
           {
-            "startSec": 38.04,
-            "endSec": 55.55
+            "startSec": 51.21,
+            "endSec": 69.19
           },
           {
-            "startSec": 55.97,
-            "endSec": 76.04
+            "startSec": 69.61,
+            "endSec": 85.82
           },
           {
-            "startSec": 76.46,
-            "endSec": 93.14
+            "startSec": 86.24,
+            "endSec": 104.6
+          },
+          {
+            "startSec": 105.02,
+            "endSec": 123.57
+          },
+          {
+            "startSec": 123.99,
+            "endSec": 141.78
+          },
+          {
+            "startSec": 142.2,
+            "endSec": 162.51
+          },
+          {
+            "startSec": 162.93,
+            "endSec": 183.54
+          },
+          {
+            "startSec": 183.96,
+            "endSec": 202.67
+          },
+          {
+            "startSec": 203.09,
+            "endSec": 221.71
+          },
+          {
+            "startSec": 222.13,
+            "endSec": 240.86
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-hazelhurst-aqueduct-and-upper-caldon.mp3",
-        "durationSec": 84.52,
+        "durationSec": 216.5,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.45
+            "endSec": 3.73
           },
           {
-            "startSec": 4.05,
-            "endSec": 19.11
+            "startSec": 4.33,
+            "endSec": 23.59
           },
           {
-            "startSec": 19.53,
-            "endSec": 35.12
+            "startSec": 24.01,
+            "endSec": 40.99
           },
           {
-            "startSec": 35.54,
-            "endSec": 50.73
+            "startSec": 41.41,
+            "endSec": 58.88
           },
           {
-            "startSec": 51.15,
-            "endSec": 68.94
+            "startSec": 59.3,
+            "endSec": 74.46
           },
           {
-            "startSec": 69.36,
-            "endSec": 84.52
+            "startSec": 74.88,
+            "endSec": 91.63
+          },
+          {
+            "startSec": 92.05,
+            "endSec": 108.82
+          },
+          {
+            "startSec": 109.24,
+            "endSec": 125.64
+          },
+          {
+            "startSec": 126.06,
+            "endSec": 143.89
+          },
+          {
+            "startSec": 144.31,
+            "endSec": 163.57
+          },
+          {
+            "startSec": 163.99,
+            "endSec": 181.23
+          },
+          {
+            "startSec": 181.65,
+            "endSec": 198.4
+          },
+          {
+            "startSec": 198.82,
+            "endSec": 216.5
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "guided:chronological-era:tour-1840-turnpike-tithe": {
@@ -2936,65 +3128,97 @@
     "story:hardmans-tar-works-milton-works": {
       "male": {
         "src": "/audio/male/story-hardmans-tar-works-milton-works.mp3",
-        "durationSec": 100.63,
+        "durationSec": 183.0,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.31
+            "endSec": 4.67
           },
           {
-            "startSec": 5.91,
-            "endSec": 25.27
+            "startSec": 5.27,
+            "endSec": 23.32
           },
           {
-            "startSec": 25.69,
-            "endSec": 45.37
+            "startSec": 23.74,
+            "endSec": 43.66
           },
           {
-            "startSec": 45.79,
-            "endSec": 64.86
+            "startSec": 44.08,
+            "endSec": 61.94
           },
           {
-            "startSec": 65.28,
-            "endSec": 84.75
+            "startSec": 62.36,
+            "endSec": 85.57
           },
           {
-            "startSec": 85.17,
-            "endSec": 100.63
+            "startSec": 85.99,
+            "endSec": 103.56
+          },
+          {
+            "startSec": 103.98,
+            "endSec": 121.93
+          },
+          {
+            "startSec": 122.35,
+            "endSec": 143.46
+          },
+          {
+            "startSec": 143.88,
+            "endSec": 164.6
+          },
+          {
+            "startSec": 165.02,
+            "endSec": 183.0
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-hardmans-tar-works-milton-works.mp3",
-        "durationSec": 91.68,
+        "durationSec": 168.28,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.56
+            "endSec": 4.6
           },
           {
-            "startSec": 5.16,
-            "endSec": 23.18
+            "startSec": 5.2,
+            "endSec": 21.82
           },
           {
-            "startSec": 23.6,
-            "endSec": 42.71
+            "startSec": 22.24,
+            "endSec": 41.71
           },
           {
-            "startSec": 43.13,
-            "endSec": 60.11
+            "startSec": 42.13,
+            "endSec": 57.49
           },
           {
-            "startSec": 60.53,
-            "endSec": 77.89
+            "startSec": 57.91,
+            "endSec": 78.13
           },
           {
-            "startSec": 78.31,
-            "endSec": 91.68
+            "startSec": 78.55,
+            "endSec": 95.49
+          },
+          {
+            "startSec": 95.91,
+            "endSec": 113.18
+          },
+          {
+            "startSec": 113.6,
+            "endSec": 130.58
+          },
+          {
+            "startSec": 131.0,
+            "endSec": 151.37
+          },
+          {
+            "startSec": 151.79,
+            "endSec": 168.28
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:bentilee-ubberley-postwar-renewal": {
@@ -5016,65 +5240,121 @@
     "story:milton-fenton-manor-branch-railways": {
       "male": {
         "src": "/audio/male/story-milton-fenton-manor-branch-railways.mp3",
-        "durationSec": 110.79,
+        "durationSec": 249.62,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.5
+            "endSec": 3.0
           },
           {
-            "startSec": 4.1,
-            "endSec": 26.13
+            "startSec": 3.6,
+            "endSec": 24.27
           },
           {
-            "startSec": 26.55,
-            "endSec": 45.45
+            "startSec": 24.69,
+            "endSec": 44.11
           },
           {
-            "startSec": 45.87,
-            "endSec": 66.39
+            "startSec": 44.53,
+            "endSec": 63.45
           },
           {
-            "startSec": 66.81,
-            "endSec": 88.23
+            "startSec": 63.87,
+            "endSec": 85.46
           },
           {
-            "startSec": 88.65,
-            "endSec": 110.79
+            "startSec": 85.88,
+            "endSec": 106.68
+          },
+          {
+            "startSec": 107.1,
+            "endSec": 128.54
+          },
+          {
+            "startSec": 128.96,
+            "endSec": 146.37
+          },
+          {
+            "startSec": 146.79,
+            "endSec": 167.8
+          },
+          {
+            "startSec": 168.22,
+            "endSec": 190.99
+          },
+          {
+            "startSec": 191.41,
+            "endSec": 211.29
+          },
+          {
+            "startSec": 211.71,
+            "endSec": 231.7
+          },
+          {
+            "startSec": 232.12,
+            "endSec": 249.62
           }
         ],
-        "revision": 2
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-milton-fenton-manor-branch-railways.mp3",
-        "durationSec": 99.16,
+        "durationSec": 239.83,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.3
+            "endSec": 3.24
           },
           {
-            "startSec": 3.9,
-            "endSec": 22.4
+            "startSec": 3.84,
+            "endSec": 23.33
           },
           {
-            "startSec": 22.82,
-            "endSec": 39.81
+            "startSec": 23.75,
+            "endSec": 42.25
           },
           {
-            "startSec": 40.23,
-            "endSec": 59.88
+            "startSec": 42.67,
+            "endSec": 60.34
           },
           {
-            "startSec": 60.3,
-            "endSec": 80.84
+            "startSec": 60.76,
+            "endSec": 81.89
           },
           {
-            "startSec": 81.26,
-            "endSec": 99.16
+            "startSec": 82.31,
+            "endSec": 104.18
+          },
+          {
+            "startSec": 104.6,
+            "endSec": 124.97
+          },
+          {
+            "startSec": 125.39,
+            "endSec": 141.89
+          },
+          {
+            "startSec": 142.31,
+            "endSec": 163.62
+          },
+          {
+            "startSec": 164.04,
+            "endSec": 184.09
+          },
+          {
+            "startSec": 184.51,
+            "endSec": 203.69
+          },
+          {
+            "startSec": 204.11,
+            "endSec": 223.97
+          },
+          {
+            "startSec": 224.39,
+            "endSec": 239.83
           }
         ],
-        "revision": 2
+        "revision": 4
       }
     },
     "story:street-rails-to-motor-buses-pet-pmt": {
@@ -5816,7 +6096,282 @@
     "story:botteslow-manor-brook-house": {
       "male": {
         "src": "/audio/male/story-botteslow-manor-brook-house.mp3",
-        "durationSec": 239.09,
+        "durationSec": 267.04,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.17
+          },
+          {
+            "startSec": 3.77,
+            "endSec": 26.11
+          },
+          {
+            "startSec": 26.53,
+            "endSec": 51.45
+          },
+          {
+            "startSec": 51.87,
+            "endSec": 72.73
+          },
+          {
+            "startSec": 73.15,
+            "endSec": 93.2
+          },
+          {
+            "startSec": 93.62,
+            "endSec": 120.6
+          },
+          {
+            "startSec": 121.02,
+            "endSec": 137.48
+          },
+          {
+            "startSec": 137.9,
+            "endSec": 154.65
+          },
+          {
+            "startSec": 155.07,
+            "endSec": 175.64
+          },
+          {
+            "startSec": 176.06,
+            "endSec": 194.36
+          },
+          {
+            "startSec": 194.78,
+            "endSec": 209.97
+          },
+          {
+            "startSec": 210.39,
+            "endSec": 244.24
+          },
+          {
+            "startSec": 244.66,
+            "endSec": 267.04
+          }
+        ],
+        "revision": 5
+      },
+      "female": {
+        "src": "/audio/female/story-botteslow-manor-brook-house.mp3",
+        "durationSec": 250.27,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.0
+          },
+          {
+            "startSec": 3.6,
+            "endSec": 24.55
+          },
+          {
+            "startSec": 24.97,
+            "endSec": 46.62
+          },
+          {
+            "startSec": 47.04,
+            "endSec": 67.31
+          },
+          {
+            "startSec": 67.73,
+            "endSec": 87.85
+          },
+          {
+            "startSec": 88.27,
+            "endSec": 113.44
+          },
+          {
+            "startSec": 113.86,
+            "endSec": 128.71
+          },
+          {
+            "startSec": 129.13,
+            "endSec": 145.04
+          },
+          {
+            "startSec": 145.46,
+            "endSec": 165.11
+          },
+          {
+            "startSec": 165.53,
+            "endSec": 182.75
+          },
+          {
+            "startSec": 183.17,
+            "endSec": 197.84
+          },
+          {
+            "startSec": 198.26,
+            "endSec": 229.16
+          },
+          {
+            "startSec": 229.58,
+            "endSec": 250.27
+          }
+        ],
+        "revision": 5
+      }
+    },
+    "story:job-meigh-ash-hall-estate": {
+      "male": {
+        "src": "/audio/male/story-job-meigh-ash-hall-estate.mp3",
+        "durationSec": 208.84,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.49
+          },
+          {
+            "startSec": 3.09,
+            "endSec": 20.82
+          },
+          {
+            "startSec": 21.24,
+            "endSec": 40.03
+          },
+          {
+            "startSec": 40.45,
+            "endSec": 63.47
+          },
+          {
+            "startSec": 63.89,
+            "endSec": 86.01
+          },
+          {
+            "startSec": 86.43,
+            "endSec": 103.81
+          },
+          {
+            "startSec": 104.23,
+            "endSec": 123.67
+          },
+          {
+            "startSec": 124.09,
+            "endSec": 147.64
+          },
+          {
+            "startSec": 148.06,
+            "endSec": 165.87
+          },
+          {
+            "startSec": 166.29,
+            "endSec": 189.75
+          },
+          {
+            "startSec": 190.17,
+            "endSec": 208.84
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-job-meigh-ash-hall-estate.mp3",
+        "durationSec": 195.26,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.75
+          },
+          {
+            "startSec": 3.35,
+            "endSec": 19.07
+          },
+          {
+            "startSec": 19.49,
+            "endSec": 36.23
+          },
+          {
+            "startSec": 36.65,
+            "endSec": 58.09
+          },
+          {
+            "startSec": 58.51,
+            "endSec": 80.65
+          },
+          {
+            "startSec": 81.07,
+            "endSec": 98.08
+          },
+          {
+            "startSec": 98.5,
+            "endSec": 116.16
+          },
+          {
+            "startSec": 116.58,
+            "endSec": 137.11
+          },
+          {
+            "startSec": 137.53,
+            "endSec": 154.85
+          },
+          {
+            "startSec": 155.27,
+            "endSec": 177.48
+          },
+          {
+            "startSec": 177.9,
+            "endSec": 195.26
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "story:milton-village-parish-and-cruck-house": {
+      "male": {
+        "src": "/audio/male/story-milton-village-parish-and-cruck-house.mp3",
+        "durationSec": 204.0,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.05
+          },
+          {
+            "startSec": 3.65,
+            "endSec": 21.78
+          },
+          {
+            "startSec": 22.2,
+            "endSec": 42.23
+          },
+          {
+            "startSec": 42.65,
+            "endSec": 60.38
+          },
+          {
+            "startSec": 60.8,
+            "endSec": 81.74
+          },
+          {
+            "startSec": 82.16,
+            "endSec": 103.37
+          },
+          {
+            "startSec": 103.79,
+            "endSec": 122.05
+          },
+          {
+            "startSec": 122.47,
+            "endSec": 142.86
+          },
+          {
+            "startSec": 143.28,
+            "endSec": 162.39
+          },
+          {
+            "startSec": 162.81,
+            "endSec": 186.41
+          },
+          {
+            "startSec": 186.83,
+            "endSec": 204.0
+          }
+        ],
+        "revision": 3
+      },
+      "female": {
+        "src": "/audio/female/story-milton-village-parish-and-cruck-house.mp3",
+        "durationSec": 192.57,
         "segments": [
           {
             "startSec": 0.0,
@@ -5824,233 +6379,46 @@
           },
           {
             "startSec": 3.69,
-            "endSec": 27.84
+            "endSec": 21.86
           },
           {
-            "startSec": 28.26,
-            "endSec": 53.24
+            "startSec": 22.28,
+            "endSec": 41.55
           },
           {
-            "startSec": 53.66,
-            "endSec": 77.21
+            "startSec": 41.97,
+            "endSec": 58.41
           },
           {
-            "startSec": 77.63,
-            "endSec": 99.07
+            "startSec": 58.83,
+            "endSec": 78.46
           },
           {
-            "startSec": 99.49,
-            "endSec": 125.26
+            "startSec": 78.88,
+            "endSec": 98.35
           },
           {
-            "startSec": 125.68,
-            "endSec": 143.35
+            "startSec": 98.77,
+            "endSec": 115.67
           },
           {
-            "startSec": 143.77,
-            "endSec": 160.79
+            "startSec": 116.09,
+            "endSec": 137.19
           },
           {
-            "startSec": 161.21,
-            "endSec": 181.63
+            "startSec": 137.61,
+            "endSec": 155.82
           },
           {
-            "startSec": 182.05,
-            "endSec": 202.34
+            "startSec": 156.24,
+            "endSec": 176.68
           },
           {
-            "startSec": 202.76,
-            "endSec": 217.93
-          },
-          {
-            "startSec": 218.35,
-            "endSec": 239.09
+            "startSec": 177.1,
+            "endSec": 192.57
           }
         ],
         "revision": 3
-      },
-      "female": {
-        "src": "/audio/female/story-botteslow-manor-brook-house.mp3",
-        "durationSec": 211.66,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.15
-          },
-          {
-            "startSec": 3.75,
-            "endSec": 23.36
-          },
-          {
-            "startSec": 23.78,
-            "endSec": 45.13
-          },
-          {
-            "startSec": 45.55,
-            "endSec": 65.63
-          },
-          {
-            "startSec": 66.05,
-            "endSec": 85.5
-          },
-          {
-            "startSec": 85.92,
-            "endSec": 109.09
-          },
-          {
-            "startSec": 109.51,
-            "endSec": 125.19
-          },
-          {
-            "startSec": 125.61,
-            "endSec": 141.59
-          },
-          {
-            "startSec": 142.01,
-            "endSec": 160.76
-          },
-          {
-            "startSec": 161.18,
-            "endSec": 179.14
-          },
-          {
-            "startSec": 179.56,
-            "endSec": 193.34
-          },
-          {
-            "startSec": 193.76,
-            "endSec": 211.66
-          }
-        ],
-        "revision": 3
-      }
-    },
-    "story:job-meigh-ash-hall-estate": {
-      "male": {
-        "src": "/audio/male/story-job-meigh-ash-hall-estate.mp3",
-        "durationSec": 120.59,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 2.87
-          },
-          {
-            "startSec": 3.47,
-            "endSec": 24.27
-          },
-          {
-            "startSec": 24.69,
-            "endSec": 48.86
-          },
-          {
-            "startSec": 49.28,
-            "endSec": 72.73
-          },
-          {
-            "startSec": 73.15,
-            "endSec": 95.94
-          },
-          {
-            "startSec": 96.36,
-            "endSec": 120.59
-          }
-        ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-job-meigh-ash-hall-estate.mp3",
-        "durationSec": 113.52,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 2.3
-          },
-          {
-            "startSec": 2.9,
-            "endSec": 23.12
-          },
-          {
-            "startSec": 23.54,
-            "endSec": 46.26
-          },
-          {
-            "startSec": 46.68,
-            "endSec": 67.24
-          },
-          {
-            "startSec": 67.66,
-            "endSec": 89.81
-          },
-          {
-            "startSec": 90.23,
-            "endSec": 113.52
-          }
-        ],
-        "revision": 2
-      }
-    },
-    "story:milton-village-parish-and-cruck-house": {
-      "male": {
-        "src": "/audio/male/story-milton-village-parish-and-cruck-house.mp3",
-        "durationSec": 103.23,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 3.11
-          },
-          {
-            "startSec": 3.71,
-            "endSec": 20.99
-          },
-          {
-            "startSec": 21.41,
-            "endSec": 42.45
-          },
-          {
-            "startSec": 42.87,
-            "endSec": 63.16
-          },
-          {
-            "startSec": 63.58,
-            "endSec": 82.01
-          },
-          {
-            "startSec": 82.43,
-            "endSec": 103.23
-          }
-        ],
-        "revision": 2
-      },
-      "female": {
-        "src": "/audio/female/story-milton-village-parish-and-cruck-house.mp3",
-        "durationSec": 94.36,
-        "segments": [
-          {
-            "startSec": 0.0,
-            "endSec": 2.77
-          },
-          {
-            "startSec": 3.37,
-            "endSec": 18.56
-          },
-          {
-            "startSec": 18.98,
-            "endSec": 38.79
-          },
-          {
-            "startSec": 39.21,
-            "endSec": 57.51
-          },
-          {
-            "startSec": 57.93,
-            "endSec": 75.02
-          },
-          {
-            "startSec": 75.44,
-            "endSec": 94.36
-          }
-        ],
-        "revision": 2
       }
     },
     "story:norton-in-the-moors-and-st-bartholomews": {

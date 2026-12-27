@@ -1427,121 +1427,44 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-pottery-bucknall-new-road': [
     {
-      file: 'pasttrack_1963_neale_harrison_pottery_in_majolica_38672.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Neale Harrison Pottery on Majolica Street, Hanley, photographed in October 1963.',
-      whyItMatters:
-        'Captures a working Hanley potbank tucked into the terraced streets bordering the Bucknall New Road corridor.',
-    },
-    {
-      file: 'pasttrack_1930_upper_hanley_pottery_15376.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Upper Hanley Pottery in Hanley (c. 1930–1931, Staffordshire Past Track 15376).',
-      whyItMatters:
-        'Shows Upper Hanley Pottery in full swing around 1930, with brick workshops hugging the street corner.',
-    },
-    {
       file: 'europeana_b4c_32_potters.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Early twentieth-century Staffordshire potters photographed at work in the Potteries.',
+        'Early twentieth-century Staffordshire potters photographed at work inside a Potteries workshop.',
       whyItMatters:
-        'Grounds the 1842 Hanley uprising story in the skilled working community whose wages and livelihoods depended on local potbanks.',
-    },
-    {
-      file: 'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Pottery workers and young boys inside a Hanley workshop near Joiners Square at the turn of the century.',
-      whyItMatters:
-        'Shows the faces of the potbank workforce whose wages and conditions drove the bitter 1842 strike.',
-    },
-    {
-      file: 'geograph_1999_dudson_pottery_hanley_342665.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Dudson Pottery works in Hanley photographed in 1999.',
-      whyItMatters:
-        'Documents one of the longest-running family potteries in the Hanley ceramic district.',
-    },
-    {
-      file: 'europeana_w3_101_staffordshire_pottery.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Atmospheric monochrome photograph of Staffordshire pottery bottle ovens, terraced roofs, and a streetlamp across the smoky Potteries skyline (Europeana / TopFoto).',
-      whyItMatters:
-        'Conveys the dense skyline of bottle kilns and industrial smoke that framed Hanley and the Bucknall New Road approach for generations.',
-    },
-    {
-      file: 'pasttrack_1967_chromo_pottery_transfers_ltd_meigh_38675.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Chromo Pottery Transfers Ltd on Meigh Street, Hanley, photographed around 1967–1969.',
-      whyItMatters:
-        'Highlights the specialist lithographic transfer printers who supplied decorative patterns to potbanks across Hanley and Bucknall.',
-    },
-    {
-      file: 'flickr_2010_7603342780_hanley_eagle_pottery_demolished_2005.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Eagle Pottery in Hanley, demolished in 2005, recorded from archival imagery.',
-      whyItMatters:
-        'Preserves a lost Hanley potbank from the dense ceramic belt beside Bucknall New Road.',
+        'Puts real working faces to the potters whose wage cuts and hard conditions pushed the district to breaking point in August 1842.',
     },
     {
       file: 'europeana_w3_102_potteries_in_hanley.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Historic archival photograph of pottery works and bottle kilns in Hanley, Stoke-on-Trent (Europeana / International Institute of Social History).',
+        'Historic archival view of tightly packed pottery works and bottle kilns across Hanley.',
       whyItMatters:
-        'Documents the tightly packed Hanley potbanks that sat just up the hill from Bucknall New Road and employed families across the corridor.',
+        'Shows the crowded industrial streets below Crown Bank where up to ten thousand strikers gathered on 15 August 1842.',
+    },
+    {
+      file: 'europeana_w3_101_staffordshire_pottery.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Atmospheric monochrome view of Staffordshire bottle ovens, terraced roofs, and smoky Potteries skies.',
+      whyItMatters:
+        'Evokes the dense skyline of kilns and streets that glowed orange during the arsons across Hanley, Shelton, and Stoke.',
+    },
+    {
+      file: 'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Turn-of-the-century portrait of pottery mouldmakers and young boys inside a Hanley workshop near Joiners Square.',
+      whyItMatters:
+        'Illustrates the young potbank workforce that drew government inspectors to examine 150 Potteries children after the 1842 unrest.',
     },
     {
       file: 'commons_2010_falcon_works_hanley_1992584.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 10,
       whatItShows:
-        'Surviving industrial brickwork on the Hanley approach where potbanks and colliery roads met.',
+        "August 2010 view of surviving industrial brickwork at Weatherby's Grade II listed Falcon Works in Hanley.",
       whyItMatters:
-        'Grounds the story in the tight grid of factories and streets that glowed orange during the nights of 14 and 15 August 1842.',
-    },
-    {
-      file: 'thepotteries_1906_works_hanley_weatherby_kiln.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'J. H. Weatherby & Sons Falcon Pottery Kiln, Old Town Road, Hanley in Hanley (c. 1906–1950, ThePotteries.org).',
-      whyItMatters:
-        'Captures the tall brick hovel of Weatherby’s Falcon Pottery kiln towering above Old Town Road in Hanley.',
-    },
-    {
-      file: 'pasttrack_1963_blue_john_pottery_hanley_38768.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Blue John Pottery, Hanley in Hanley (October 1963, Staffordshire Past Track 38768).',
-      whyItMatters:
-        'Records Blue John Pottery in October 1963, just before wholesale redevelopment cleared many smaller Hanley works.',
-    },
-    {
-      file: 'thepotteries_1927_heritage_works_weatherby.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'J. H. Weatherby & Sons Falcon Pottery, Old Town Road, Hanley (1927) in Hanley (1927, ThePotteries.org).',
-      whyItMatters:
-        'Shows the wide 1927 yard and warehouse frontage of J. H. Weatherby & Sons during Hanley’s busy interwar trade.',
-    },
-    {
-      file: 'pasttrack_1963_dudsons_pottery_works_hanover_street_h_38444.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        "Dudson's pottery works, Hanover Street, Hanley in Hanley (October 1963, Staffordshire Past Track 38444).",
-      whyItMatters:
-        'Documents Dudson’s long-running Hanover Street factory in 1963, a survivor of Hanley’s Victorian earthenware boom.',
-    },
-    {
-      file: 'va_b4c_55_o1078396_pattern_book_by_the_decorative.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'An 1881–1887 pattern book produced by the Decorative Art Tile Company in Hanley.',
-      whyItMatters:
-        'Shows the intricate glazed-tile trade that flourished in Hanley’s potteries in the decades following the 1842 unrest.',
+        "Preserves the brick factory frontage that still anchors Hanley's historic pottery belt beside Bucknall New Road today.",
     },
   ],
   'eastwood-emma-bridgewater-pottery': [
@@ -2079,66 +2002,69 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'medieval-buckenhale-manor-and-subsidies': [
     {
       file: 'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'Great Eaves Farm on the ridge above Bucknall, photographed by Bert Bentley in October 1964.',
+        'October 1964 Bert Bentley photograph of Great Eaves Farm on the ridge above Bucknall.',
       whyItMatters:
-        'Shows the rural hillside landscape of old Buckenhale before modern estates reached the ridge.',
+        'Captures the open hillside farmstead landscape of the Eaves before modern estates reached the ridge.',
     },
     {
       file: 'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        "Open pastureland right beside the Simfields Moated Site on Bucknall's eastern fringe.",
+        "June 2015 view across open pastureland beside Simfields Moated Site on Bucknall's eastern edge.",
       whyItMatters:
-        'Gives a clear sense of the medieval farmland that sustained the sixteen taxpayers recorded in 1332.',
+        'Gives a clear sense of the medieval farmland that supported the taxpayers listed on the 1327 and 1332 rolls.',
     },
     {
       file: 'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Brookhouse Lane winding through the rural edge of Bucknall.',
+      paragraphIndex: 10,
+      whatItShows:
+        'September 2014 view along Brookhouse Lane winding through the rural fringe of Bucknall.',
       whyItMatters:
-        'Follows the ancient country lanes linking medieval farmsteads along the parish boundary.',
+        'Follows the ancient country lanes linking medieval homesteads and moated enclosures along the parish edge.',
     },
   ],
   'monks-of-hulton-abbey': [
     {
-      file: 'pasttrack_1964_hulton_abbey_33113.jpg',
-      paragraphIndex: 1,
+      file: 'flickr_2008_2318069179_hulton_abbey_stoke_on_trent.jpg',
+      paragraphIndex: 0,
       whatItShows:
-        "Bert Bentley's October 1964 view of the excavated Hulton Abbey ruins at Carmountside.",
+        'March 2008 view of the excavated sandstone foundations of Hulton Abbey on the Abbey Hulton valley floor.',
       whyItMatters:
-        'Shows the medieval church footings emerging from the turf as the surrounding post-war estate grew around them.',
+        "Reveals the quiet monastic footprint where Baron Henry de Audley's white monks settled in 1219.",
     },
     {
       file: 'commons_2015_hulton_abbey_foundations_4393311.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Low sandstone foundations outlining the monastic church and cloister walls.',
+      paragraphIndex: 3,
+      whatItShows:
+        'March 2015 view across the low sandstone church and cloister foundations of Hulton Abbey.',
       whyItMatters:
-        'Reveals the compact scale of the Cistercian house where the abbot and eight monks lived until 1538.',
+        'Frames the excavated burial ground where archaeologists uncovered ninety-one graves, a wax chalice, and prehistoric flints.',
     },
     {
       file: 'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 7,
       whatItShows:
-        'Weathered carved stone blocks resting on the grass of the former abbey precinct.',
+        'March 2015 photograph of weathered carved medieval sandstone blocks resting on the abbey grass.',
       whyItMatters:
-        'A tangible reminder of the masonry dismantled after the 1538 surrender and reused across local farms.',
-    },
-    {
-      file: 'flickr_2008_2318069179_hulton_abbey_stoke_on_trent.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Hulton Abbey Stoke-on-Trent (8 March 2008, photographed by Nick Barber).',
-      whyItMatters:
-        'Reveals the excavated medieval sandstone foundations of the 1223 Cistercian abbey on the Abbey Hulton valley floor, where monastic estates once governed the surrounding pastures.',
+        'Offers a tangible reminder of the dressed masonry dismantled after 1538 and reused across local farms.',
     },
     {
       file: 'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 9,
       whatItShows:
-        '1940 Map of Abbey Farm House, Birches Head Road, Abbey Hulton in Abbey Hulton (1940, ThePotteries.org).',
+        '1940 map of Abbey Farm House on Birches Head Road beside the medieval Hulton Abbey precinct.',
       whyItMatters:
-        'Maps the surviving Abbey Farm site on Birches Head Road beside the medieval Hulton Abbey precinct.',
+        "Records the Sneyd estate's historic farmstead eleven years before the 1951 Keele auction broke up the manor.",
+    },
+    {
+      file: 'pasttrack_1964_hulton_abbey_33113.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'October 1964 Bert Bentley photograph of the Hulton Abbey ruins at Carmountside.',
+      whyItMatters:
+        'Shows the medieval church footings emerging from the turf as post-war Abbey Hulton estates grew around them.',
     },
   ],
   'bagnall-and-corridor-churches': [
@@ -2191,116 +2117,90 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'hazelhurst-aqueduct-and-upper-caldon': [
     {
       file: 'pasttrack_1960_the_weir_knypersley_pool_5456.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'The stone weir at Knypersley Pool photographed in 1960.',
-      whyItMatters:
-        'Knypersley reservoir was built to feed the Caldon Canal summit and keep water flowing down past Milton and Bucknall through dry summers.',
-    },
-    {
-      file: 'commons_2003_cheddleton_flint_mill_3893.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Cheddleton Flint Mill beside the upper Caldon Canal and River Churnet in 2003.',
-      whyItMatters:
-        'Shows the twin waterwheels and drying kilns that ground flint for Stoke-on-Trent potteries.',
-    },
-    {
-      file: 'crt_w3_017_bw192_3_2_1_5_14_stockton_brook_top_lock_and_brid.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Stockton Brook top lock and Bridge No. 26 on the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/14).',
-      whyItMatters:
-        'Captures the five-lock flight, waterworks, and canal maintenance challenges at Stockton Brook on the Caldon Canal just northeast of Milton.',
-    },
-    {
-      file: 'pasttrack_1964_leek_canal_tunnel_31653.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'The brick portal of the Leek Canal Tunnel on the Leek branch of the Caldon Canal, photographed on 27 April 1964.',
+        '1960 photograph of the stone weir at Knypersley Pool, a key upland feeder reservoir.',
       whyItMatters:
-        'Records the quiet northern feeder branch just before volunteer restoration saved the upper Caldon network from abandonment.',
-    },
-    {
-      file: 'pasttrack_1910_working_narrow_boat_caldon_canal_stockto_30468.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        "William Blake's photograph of a working narrowboat gliding along the Caldon Canal at Stockton Brook (1910–1920).",
-      whyItMatters:
-        'Captures everyday commercial freight along the upper Caldon Canal just north of Milton before leisure boating took over.',
+        'Shows how Georgian engineers stored moorland water to keep the Caldon Canal summit flowing through dry summers.',
     },
     {
       file: 'pasttrack_1960_stockton_brook_top_lock_endon_13520.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Stockton Brook Top Lock with its lock cottage and small canal warehouses (photographed 1960–1970, depicting the 1777 canal lock).',
-      whyItMatters:
-        'Shows the stone lock chamber and waterside buildings that lifted boats up the steep climb from Milton toward Endon.',
-    },
-    {
-      file: 'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The brick arch of Hazelhurst Aqueduct carrying the Leek Branch directly over the main Caldon Canal.',
+        '1960s view of Stockton Brook Top Lock with its lock cottage and small canal warehouses.',
       whyItMatters:
-        'Shows the ingenious Georgian water-over-water crossing authorised by the 1797 Leek Branch Act.',
+        'Documents the summit of the five-lock flight that lifted narrowboats out of Milton toward Endon.',
+    },
+    {
+      file: 'pasttrack_1910_working_narrow_boat_caldon_canal_stockto_30468.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        "William Blake's 1910–1920 photograph of a working narrowboat gliding along the Caldon Canal at Stockton Brook.",
+      whyItMatters:
+        'Captures everyday commercial boatmen hauling freight along the upper cut before leisure boating took over.',
     },
     {
       file: 'pasttrack_1965_victoria_mill_stanley_moss_lane_st_33330.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'Victoria Mill on Stanley Moss Lane near Stanley Pool, photographed in August 1965.',
+        'August 1965 photograph of Victoria Mill on Stanley Moss Lane near Stanley Pool.',
       whyItMatters:
-        'Shows the water-powered milling landscape around Stanley Pool, another key feeder reservoir for the Caldon Canal.',
+        'Illustrates the rural water-milling landscape around Stanley Pool that shared streams with the canal feeders.',
     },
     {
-      file: 'geograph_2019_caldon_canal_main_line_near_hazelhurst_l_6294540.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'The Caldon Canal Main Line approaching Hazelhurst Locks in 2019.',
+      file: 'pasttrack_1964_leek_canal_tunnel_31653.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'April 1964 view of the brick portal of Leek Canal Tunnel on the Leek Branch.',
       whyItMatters:
-        'Shows the rural upper reach where the Leek Branch splits away above the Churnet valley.',
+        'Records the northern branch tunnel authorised by the 1797 Act just before volunteer restoration saved the route.',
+    },
+    {
+      file: 'geograph_2020_hazelhurst_aqueduct_6414693.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        '2020 photograph of Hazelhurst Aqueduct carrying the Leek Branch directly above the main Caldon Canal.',
+      whyItMatters:
+        'Shows the Grade II Georgian water-over-water crossing where one narrowboat can sail over another.',
+    },
+    {
+      file: 'commons_2004_below_hazelhurst_locks_61740.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        '2004 view looking down the Caldon Canal below Hazelhurst Locks toward the valley.',
+      whyItMatters:
+        'Traces the steep lock flight dropping from the junction down into the wooded Churnet gorge.',
     },
     {
       file: 'commons_2012_cheddleton_flint_mill_geograph_2836146.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Cheddleton Flint Mill standing beside the Caldon Canal and River Churnet.',
+      paragraphIndex: 8,
+      whatItShows:
+        'March 2012 view of Grade II* listed Cheddleton Flint Mill beside the Caldon Canal and River Churnet.',
       whyItMatters:
         "Preserves the water-powered wet flint-grinding mills built on Thomas Benson's life-saving 1726 and 1731 patents.",
     },
     {
-      file: 'geograph_1978_hazelhurst_aqueduct_caldon_canal_1978_6995862.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Hazelhurst Aqueduct, Caldon Canal. 1978 (28 May 1978, photographed by Robin Webster).',
-      whyItMatters:
-        'Captures Hazelhurst Aqueduct in May 1978 where the Leek Branch crosses over the main Caldon Canal line.',
-    },
-    {
       file: 'geograph_1983_cheddleton_station_1983_3846882.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Cheddleton Station on the Churnet Valley and upper Caldon corridor in 1983.',
+      paragraphIndex: 9,
+      whatItShows:
+        '1983 photograph of Cheddleton Station along the Churnet Valley Railway corridor.',
       whyItMatters:
-        'Shows the preserved North Staffordshire Railway station that once shared coal and limestone traffic with the canal.',
+        'Shows the Victorian railway station that shared coal and limestone traffic with the canal and now hosts heritage steam.',
     },
     {
       file: 'crt_r2633.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Limestone being loaded onto the narrowboat Dorothy at Froghall Wharf in 1910.',
+      paragraphIndex: 10,
+      whatItShows:
+        '1910 archival photograph of the narrowboat Dorothy loading limestone at Froghall Wharf.',
       whyItMatters:
-        'Shows the real working cargo that justified building the entire upper Caldon Canal.',
-    },
-    {
-      file: 'commons_2004_below_hazelhurst_locks_61740.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'The Caldon Canal looking below Hazelhurst Locks in 2004.',
-      whyItMatters:
-        'Shows the lock flight descending toward the Churnet valley where the canal meets the river.',
+        'Proves the real working stone cargo that justified building the entire upper Caldon Canal.',
     },
     {
       file: 'crt_w3_015_bw192_3_2_1_5_22_view_of_the_river_churnet_sectio.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 11,
       whatItShows:
-        'View of the River Churnet section of the Caldon Canal (19 September 1954), photographed in the Canal & River Trust archive (BW192/3/2/1/5/22).',
+        'September 1954 Canal & River Trust view along the River Churnet section of the Caldon Canal.',
       whyItMatters:
-        'Records the rural Churnet Valley reach of the Caldon Canal where working locks and timber lift bridges linked industrial Stoke with the Staffordshire Moorlands.',
+        'Captures the quiet moorland reach shortly before dereliction and the landmark 1974 volunteer restoration.',
     },
   ],
   '962-leek-road-trent-terrace': [
@@ -2324,34 +2224,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'hardmans-tar-works-milton-works': [
     {
       file: 'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        "Josiah Hardman's private railway wagons crossing the Caldon Canal bridge at Milton around 1900–1910.",
+        "Early 1900s view of Josiah Hardman's private railway wagons crossing the Caldon Canal bridge at Milton.",
       whyItMatters:
-        'Shows how the tar works linked its chemical stills directly into the main Leek railway network.',
+        "Shows how Hardman's tar works bridged the canal to shunt chemical wagons straight onto the Leek branch railway.",
     },
     {
       file: 'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'The British Aluminium rolling mills on Redhills Road in Milton, photographed by Bert Bentley in June 1964.',
+        'June 1964 Bert Bentley photograph of the British Aluminium rolling mills along Redhills Road in Milton.',
       whyItMatters:
-        'Records the vast metalworking sheds that made Milton a strategic target during the Second World War.',
+        "Captures the sprawling light-metal sheds that grew from British Aluminium's Milton opening into a major local employer.",
     },
     {
       file: 'pasttrack_1964_shraff_tip_at_bullers_electrical_porcelain_33176.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 6,
       whatItShows:
-        "A mound of broken white porcelain at Bullers' electrical insulator works in Milton in June 1964.",
+        "June 1964 Bert Bentley photograph of the white shraff tip at Bullers' electrical porcelain works in Milton.",
       whyItMatters:
-        'Reveals the sheer volume of industrial ceramics fired beside Milton crossroads.',
+        "Reveals the mountains of broken white insulator porcelain fired beside the railway for Britain's power lines.",
     },
     {
       file: 'flickr_34277940934.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Disused industrial railway rails crossing Leek Road at Milton in 2017.',
+      paragraphIndex: 8,
+      whatItShows:
+        '2017 photograph of disused industrial railway rails still set across Leek Road at Milton.',
       whyItMatters:
-        'Preserves physical traces of the busy sidings that once served Hardman’s Tar Works and Milton’s factories.',
+        "Preserves a visible metal trace of the busy factory sidings that once served Hardman's, British Aluminium, and Bullers.",
     },
   ],
   'bentilee-ubberley-postwar-renewal': [
@@ -3516,119 +3417,72 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1963_looking_south_from_fenton_manor_station_fe_39859.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'April 1963 Bert Bentley photograph looking south along the tracks from Fenton Manor Station on the Biddulph Valley and Leek branch line.',
+        'April 1963 Bert Bentley photograph looking south along the tracks from Fenton Manor Station.',
       whyItMatters:
-        'Shows the southern gateway station inspected by the Board of Trade in 1889 that linked Fenton, Bucknall, and Milton.',
-    },
-    {
-      file: 'flickr_1976_26283610392_milton_junction_signal_box_stoke_on_tren.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Milton Junction Signal Box beside the Biddulph Valley and Stoke-to-Leekbrook lines in April 1976.',
-      whyItMatters:
-        'Shows the surviving North Staffordshire Railway signalling hub that controlled freight and branch traffic north of Bucknall.',
-    },
-    {
-      file: 'flickr_1981_44119249704_leek_brook_junction.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Leek Brook Junction in Milton, Stoke-on-Trent (1981).',
-      whyItMatters:
-        'Captures Leek Brook Junction in 1981 where branch rails split for the Churnet Valley and the Potteries.',
+        'Shows the southern branch-line gateway inspected by the Board of Trade that linked Fenton, Bucknall, and Milton.',
     },
     {
       file: 'pasttrack_1963_hanley_station_38311.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'May 1963 view along the platforms, canopies, and trackbed of Hanley Station on the Potteries Loop Line.',
+        "May 1963 Bert Bentley view of Hanley Station's platforms and canopies on the Potteries Loop Line.",
       whyItMatters:
-        'Captures the heart of the 1865 Potteries Loop Line shortly before passenger trains ended and the city bought the trackbed.',
-    },
-    {
-      file: 'geograph_2019_cruising_on_the_caldon_canal_near_6372099.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Cruising on The Caldon Canal near Stoke-on-Trent in Stockton Brook, Staffordshire (September 2019).',
-      whyItMatters:
-        'Shows the Caldon Canal running parallel to the old railway corridor north-east of Milton.',
-    },
-    {
-      file: 'crt_b4c_29_bwwn_22_24_railway_rate_newton_abbot_to.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A 1937 freight-rate sheet comparing railway charges for carrying china clay from Newton Abbot in Devon to the Potteries.',
-      whyItMatters:
-        'Shows how tightly North Staffordshire branch lines and local canal wharves competed to deliver raw china clay into Hanley, Milton, and Fenton.',
+        'Captures the 1873 Loop Line hub in full detail shortly before passenger services ended.',
     },
     {
       file: 'pasttrack_1964_level_crossing_on_the_birches_head_road_st_33169.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'June 1964 Bert Bentley view of the railway level crossing across Birches Head Road near Hanley and Northwood.',
+        'June 1964 Bert Bentley photograph of the railway level crossing over Birches Head Road.',
       whyItMatters:
-        'Illustrates how closely branch-line trains intersected busy residential streets along the corridor.',
+        'Illustrates how closely branch-line trains intersected busy local streets and drew constant safety inspections.',
     },
     {
-      file: 'flickr_1976_27425956632_british_rail_25247_at_milton_junction_st.jpg',
-      paragraphIndex: 2,
+      file: 'flickr_1981_44119249704_leek_brook_junction.jpg',
+      paragraphIndex: 5,
       whatItShows:
-        'British Rail Class 25 locomotive 25247 working through Milton Junction in April 1976.',
+        '1981 archival photograph of Leek Brook Junction where branch rails split for the Churnet Valley.',
       whyItMatters:
-        'Captures post-steam diesel haulage keeping the Milton branch tracks alive two decades after passenger trains stopped.',
+        'Shows the northern junction inspected in 1914 that connected the Milton and Endon branch with the Moorlands.',
     },
     {
-      file: 'geograph_2019_canal_maintenance_north_east_of_st_6372172.jpg',
-      paragraphIndex: 2,
+      file: 'crt_b4c_29_bwwn_22_24_railway_rate_newton_abbot_to.jpg',
+      paragraphIndex: 6,
       whatItShows:
-        'Canal maintenance north-east of Stoke-on-Trent in Stockton Brook, Staffordshire (September 2019).',
+        '1937 freight-rate sheet comparing railway charges for carrying china clay from Newton Abbot to the Potteries.',
       whyItMatters:
-        'Records modern canal upkeep along the same valley floor where freight trains once rattled past lock gates.',
-    },
-    {
-      file: 'flickr_29126218976.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        '1975 photograph by David Hancox of the North Staffordshire Railway signal box at Milton Junction.',
-      whyItMatters:
-        'Documents the junction where the Biddulph Valley line split from the Leek branch toward Endon and Wall Grange.',
-    },
-    {
-      file: 'flickr_1976_26385983625_milton_junction_stoke_on_trent.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Trackside view across Milton Junction in Stoke-on-Trent during April 1976.',
-      whyItMatters:
-        'Illustrates the junction layout where branch tracks split toward the Biddulph Valley and the Churnet line.',
-    },
-    {
-      file: 'commons_2011_disused_railway_near_milton_stoke_2488107.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Disused railway near Milton, Stoke-on-Trent in Milton, Stoke-on-Trent (May 2011).',
-      whyItMatters:
-        'Shows the tree-lined former Biddulph Valley line near Milton, now a quiet walking path.',
+        'Proves how tightly branch railways and canal wharves competed to haul raw clay into Hanley, Milton, and Fenton.',
     },
     {
       file: 'pasttrack_north_staffordshire_lines_timetable_48786.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'North Staffordshire Lines passenger railway timetable valid from 9 September 1963 to 14 June 1964.',
+        'North Staffordshire Lines passenger timetable valid from September 1963 to June 1964.',
       whyItMatters:
-        'Shows the final Beeching-era passenger timetable just as MPs debated branch closures and main-line upgrades in 1964.',
+        'Records the final Beeching-era timetable just as MPs argued over branch closures and main-line spending in 1964.',
     },
     {
-      file: 'commons_2018_former_milton_station_building.jpg',
-      paragraphIndex: 4,
+      file: 'flickr_29126218976.jpg',
+      paragraphIndex: 9,
       whatItShows:
-        'June 2018 photograph of the surviving brick former North Staffordshire Railway station building at Milton.',
+        '1975 photograph by David Hancox of the North Staffordshire Railway signal box at Milton Junction.',
       whyItMatters:
-        'Shows how the Victorian station house still stands beside the old Leek branch trackbed decades after passenger trains ended.',
+        'Documents the surviving signalling hub that controlled freight trains splitting toward Biddulph and Leek.',
     },
     {
       file: 'commons_2011_disused_railway_track_bed_near_mil_2488503.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Disused railway track bed near Milton, Stoke-on-Trent in Milton, Stoke-on-Trent (May 2011).',
+      paragraphIndex: 10,
+      whatItShows: 'May 2011 view along the tree-lined disused railway trackbed near Milton.',
       whyItMatters:
-        'Follows the straight, level trackbed outside Milton where coal wagons rolled south toward Bucknall and Fenton Manor.',
+        'Shows how straight, level branch embankments became quiet greenway paths after British Railways lifted the rails.',
+    },
+    {
+      file: 'commons_2018_former_milton_station_building.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'June 2018 photograph of the surviving brick former North Staffordshire Railway station building at Milton.',
+      whyItMatters:
+        'Preserves the Victorian station house still standing beside the old trackbed decades after the last train left.',
     },
   ],
   'street-rails-to-motor-buses-pet-pmt': [
@@ -4068,14 +3922,6 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows how brick streets and workshops closed in around Botteslow as colliery leases reshaped the valley.',
     },
     {
-      file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
-      paragraphIndex: 8,
-      whatItShows:
-        'A close architectural study by William Blake of Brook House’s casement windows, dark oak beams, and tiled roofline.',
-      whyItMatters:
-        'Preserves the fine seventeenth-century carpentry recorded before post-war estates closed in around the old farmhouse.',
-    },
-    {
       file: 'pasttrack_1960_1970_the_brook_house_bucknall_21372.jpg',
       paragraphIndex: 7,
       whatItShows:
@@ -4084,16 +3930,24 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Documents how the ancient farmhouse endured even after Werrington Road traders and post-war housing swallowed nearby farmland.',
     },
     {
+      file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'A close architectural study by William Blake of Brook House’s casement windows, dark oak beams, and tiled roofline.',
+      whyItMatters:
+        'Preserves the fine seventeenth-century carpentry recorded before post-war estates closed in around the old farmhouse.',
+    },
+    {
       file: 'pasttrack_1974_brook_house_bucknall_13145.jpg',
       paragraphIndex: 9,
       whatItShows:
         'A 1974 archaeological record photograph by I. P. Bailey of The Brook House shortly before workers dismantled it.',
       whyItMatters:
-        'Marks the final chapter of the c.1636 timber-framed farmhouse before its oak beams were taken apart in 1974.',
+        'Marks the final chapter of the c.1636 timber-framed farmhouse in Bucknall before its oak beams were moved west to Knighton.',
     },
     {
       file: 'commons_2008_botteslow_street_hanley_geograph_1092992.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'A November 2008 streetscape view along Botteslow Street on the eastern edge of Hanley.',
       whyItMatters:
@@ -4105,120 +3959,118 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'thepotteries_photo_wk_195_p2.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'A turn-of-the-century heritage postcard view of Ash Hall set amid its mature hillside grounds above Bucknall.',
+        'Turn-of-the-century heritage postcard of Ash Hall set amid its mature hillside grounds above Bucknall.',
       whyItMatters:
-        'Shows the grand country estate funded by generations of Meigh family pottery enterprise in Hanley.',
+        'Shows the Victorian hilltop estate funded by generations of Meigh family pottery enterprise in Hanley.',
     },
     {
       file: 'potteries_walks_ash_hall_ash_hall_front.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'The stone main front elevation of Ash Hall overlooking Ash Bank and Bucknall.',
+      paragraphIndex: 3,
+      whatItShows: 'Main stone front elevation of Ash Hall overlooking Ash Bank and Bucknall.',
       whyItMatters:
-        'Displays the Victorian stonework built for Job Meigh above the smoke of Hanley’s potbanks.',
+        "Displays the circa 1841 stone mansion built for Job Meigh high above the smoke of Hanley's kilns.",
     },
     {
       file: 'potteries_walks_ash_hall_lodge.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'The Grade II listed Ash Hall Entrance Lodge beside Werrington Road.',
-      whyItMatters: 'Still stands as the public roadside gateway to the old Meigh family parkland.',
+      paragraphIndex: 4,
+      whatItShows: 'Grade II listed Ash Hall Entrance Lodge standing beside Werrington Road.',
+      whyItMatters:
+        'Still anchors the public roadside gateway leading into the old Meigh family parkland.',
     },
     {
       file: 'potteries_walks_ash_hall_lodge_crest.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
-        'A close-up of the carved stone crest set into the stonework of the Ash Hall Entrance Lodge.',
+        'Close-up of the carved stone heraldic crest set into the Ash Hall Entrance Lodge.',
       whyItMatters:
-        'Preserves the heraldic masonry marking the formal entrance to the nineteenth-century estate.',
+        "Preserves the proud nineteenth-century masonry announcing the Hanley pottery dynasty's country seat.",
     },
     {
       file: 'potteries_walks_ash_hall_gardners_house.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The historic Gardener’s House tucked within the grounds of the Ash Hall estate.',
+      paragraphIndex: 6,
+      whatItShows: "Historic Gardener's House tucked within the grounds of the Ash Hall estate.",
       whyItMatters:
-        'Illustrates the working staff buildings that maintained the mansion’s gardens and parkland.',
+        "Illustrates the working staff quarters that kept the Victorian mansion's gardens and parkland running.",
     },
     {
       file: 'thepotteries_maps_1899_ash_p1.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 7,
       whatItShows:
-        'An 1899 survey map extract of Ash Hall, its drives, and wooded grounds along Werrington Road.',
+        '1899 Ordnance Survey map extract of Ash Hall, its drives, and wooded parkland along Werrington Road.',
       whyItMatters:
-        'Shows the intact Victorian parkland before interwar golf fairways and modern housing reached Ash Bank.',
+        'Shows the intact late-Victorian estate grounds well before golf fairways and modern housing reached Ash Bank.',
     },
     {
       file: 'thepotteries_maps_1937_ash_p1.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'A 1937 survey map extract of the Ash Hall estate during its interwar years as the Ash Hall Golf Hotel.',
+        '1937 Ordnance Survey map extract of the Ash Hall estate during its Ash Hall Golf Hotel years.',
       whyItMatters:
-        'Captures the pre-war layout of the hotel grounds immediately before wartime requisition.',
+        'Captures the pre-war golf hotel layout shortly before the Cassel Hospital evacuated here in November 1940.',
     },
     {
       file: 'commons_2015_ash_bank_road_a52_4578302.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
-        'A June 2015 view along Ash Bank Road climbing past the former Ash Hall estate above Bucknall.',
+        'June 2015 view climbing Ash Bank Road past the former Ash Hall estate boundary above Bucknall.',
       whyItMatters:
-        'Shows the modern ridge road today beside the wooded boundary of Job Meigh’s nineteenth-century parkland.',
+        "Connects the modern ridge road directly to the surviving wooded edge of Job Meigh's parkland.",
     },
   ],
   'milton-village-parish-and-cruck-house': [
     {
       file: 'potteries_1890_os_milton_overview.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'An 1890 Ordnance Survey map extract of Milton village, the Caldon Canal, and surrounding farmland.',
+        '1890 Ordnance Survey map extract of Milton village, the Caldon Canal, and surrounding fields.',
       whyItMatters:
-        'Maps the rural lanes and canal crossroads just four years before Milton became a civil parish in 1894.',
+        'Maps the compact rural lanes and canal crossroads just four years before Milton became a civil parish.',
     },
     {
       file: 'pasttrack_st_philip_and_st_james_church_milton_28160.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'An 1857 archival view of St Philip and St James Church in Milton during its early chapel years.',
+        '1857 archival view of St Philip and St James Church in Milton during its early chapel years.',
       whyItMatters:
-        'Shows the modest Victorian church only six years after Curate John Anderson recorded its 1851 Religious Census congregation.',
+        'Shows the modest 1848 brick chapel only six years after Curate John Anderson counted fifty-one Sunday worshippers.',
     },
     {
       file: 'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'An early twentieth-century postcard of St Philip and St James Church standing beside Leek Road in Milton.',
+        'Early twentieth-century postcard of St Philip and St James Church beside Leek Road in Milton.',
       whyItMatters:
-        'Captures the parish church and enclosed churchyard gifted by Baron Norton before the 1921 patronage transfer.',
+        'Captures the parish church and enclosed burial ground gifted by Baron Norton before the 1921 patronage transfer.',
     },
     {
       file: 'pasttrack_1964_adams_street_milton_stoke_on_trent_33156.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'A June 1964 Bert Bentley street photograph looking along Adams Street in Milton.',
+      paragraphIndex: 5,
+      whatItShows: 'June 1964 Bert Bentley street view looking along Adams Street in Milton.',
       whyItMatters:
-        'Preserves the close-knit brick village streets that grew within Milton’s former civil parish.',
+        "Preserves the close-knit brick village streets that grew within Milton's 1894–1922 civil parish.",
     },
     {
       file: 'pasttrack_1964_leek_new_road_milton_stoke_on_trent_33175.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        'A June 1964 Bert Bentley view along Leek New Road through the centre of Milton.',
+        'June 1964 Bert Bentley photograph along Leek New Road through the centre of Milton.',
       whyItMatters:
-        'Documents the main road linking Milton south toward Bucknall and north toward the Staffordshire Moorlands.',
+        'Documents the bustling main road linking Milton south toward Bucknall and north to the Moorlands.',
     },
     {
       file: 'pasttrack_1965_milton_norton_and_beyond_from_forresters_b_33212.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'An August 1965 Bert Bentley panorama looking across Milton toward Norton-in-the-Moors from Forresters Bank.',
+        'August 1965 Bert Bentley panorama looking across Milton toward Norton-in-the-Moors from Forresters Bank.',
       whyItMatters:
-        'Shows Milton village nestled in the valley during the exact decade St Philip and St James was extended and redesigned.',
+        'Shows Milton nestled in the valley during the exact years St Philip and St James was extended and redesigned.',
     },
     {
       file: 'commons_2007_st_phillip_and_st_james_church_milton_geograph_3.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
-        'A February 2007 modern view of St Philip and St James Parish Church on Leek Road in Milton.',
-      whyItMatters:
-        'Provides a modern comparison showing the redesigned church still anchoring Milton village today.',
+        'February 2007 photograph of St Philip and St James Parish Church on Leek Road in Milton.',
+      whyItMatters: 'Shows the extended church still anchoring Milton village on Leek Road today.',
     },
   ],
   'norton-in-the-moors-and-st-bartholomews': [

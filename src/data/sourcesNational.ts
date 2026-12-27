@@ -19232,4 +19232,28 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Raster-verified printed company entry for Sneyd Collieries, Ltd. (telegraphic address "SNEYD, BURSLEM.", registered 5 December 1900; Secretary & Offices J. Mayer, Nile Street, Burslem; Managing Director W. Tellwright; Directors S. W. Dean, J. W. Edge, J. Heath, T. Robinson, J. Mayer; Solicitors Challinors & Shaw; Auditors Bourner, Bullock & Co.). Nominal capital £250,000 (£225,000 issued fully paid) plus £89,900 balance of £100,000 5% debentures; 565 acres (12 freehold, 553 leasehold) of collieries and ironstone seams plus brickworks at Burslem (£250,000 purchase consideration); two new shafts sunk to Banbury and Cockshead seams with winding engines in erection; 30 June 1905 vs 1904 accounts (Property & Plant £292,396 vs £287,898; Net Profit £14,905 vs £19,084; Dividends £12,000 vs £13,875; Reserves £35,000). Cross-references TNA BT 31/37489/68090 (not yet inspected); keeps Burslem distinct from Sneyd Green and 962 Leek Road.',
   },
+  planning_nhle_1377588_the_brookhouse: {
+    id: 'planning_nhle_1377588_the_brookhouse',
+    label:
+      'Historic England / planning.data.gov.uk — NHLE 1377588: THE BROOKHOUSE, Smithy Lane, Knighton, Loggerheads (Grade II, listed 14 May 1985; NGR SJ 72831 40379; relocated from Bucknall with 1636 datestone & 13th-century Hulton Abbey cellar stonework)',
+    repository: 'Historic England / planning.data.gov.uk',
+    sourceTier: 'official',
+    archiveRef:
+      'NHLE 1377588 (Grade II, listed 14 May 1985; NGR SJ 72831 40379; Wikidata Q26658040)',
+    url: 'https://www.planning.data.gov.uk/entity.json?dataset=listed-building&reference=1377588',
+    accessNote:
+      'Authoritative statutory designation, listing date (14 May 1985), Grade II status, and coordinates (POINT -2.405902 52.960096, Smithy Lane, Knighton, Loggerheads parish / Mucklestone ward, Newcastle-under-Lyme, NGR SJ 72831 40379) verified via planning.data.gov.uk. Because Historic England’s own web page is Turnstile-blocked, listing-text wording is corroborated via British Listed Buildings transcription (101377588 / Wikidata Q26658040) alongside Staffordshire Past Track 21120, 21372, and 13145 (1974 pre-removal photo by I. P. Bailey). Settles the relocation site as Knighton near Mucklestone (Loggerheads), resolving Past Track 21120’s conflicting "Knighton near Adbaston" wording, and confirms re-erection in a disused railway cutting was still underway in 1984 with its axis reversed (east became west), its gabled sandstone porch carrying the 1636 datestone, and its cellar incorporating mason-marked 13th-century stonework from Hulton Abbey. Zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_duignan_1902_staffs_place_names_bucknall: {
+    id: 'ia_duignan_1902_staffs_place_names_bucknall',
+    label:
+      'W. H. Duignan, Notes on Staffordshire Place Names (London: Henry Frowde, 1902), pp. 27–28 — Bucknall etymology (Buca prefix; conflicting Buchenhole / Bukenhale / Bokenhowe / Buckenhale terminals)',
+    repository: 'Internet Archive',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Duignan (1902), Notes on Staffordshire Place Names, pp. 27–28 (IA notesonstafford00duiggoog)',
+    url: 'https://archive.org/details/notesonstafford00duiggoog',
+    accessNote:
+      'Raster-verified printed etymology discussion (pp. 27–28): Duignan agrees the prefix is the Old English personal name Buca, but flags conflicting historical terminals (Domesday printed as Buchenhole [Phillimore Buchenole]; 13th-century Bukenhale, Bokenhowe; 14th-century Buckenhale) so whether Bucknall meant Buca’s hollow, hall, or meadow-land remains uncertain. Secondary scholarly caveat only; keeps rec-anglo-saxon-bucknall-etymology quarantined and establishes zero link to 962 Leek Road.',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -420,8 +420,10 @@ describe('Hugging Face open dataset export (offline)', () => {
       // Enforce zero excluded homonyms across all 24 exported JSONL splits
       // (skipping excluded_homonyms.jsonl which intentionally documents exclusions)
       const CALDON_UPPER_CORRIDOR_SPLITS = new Set([
+        'audio_narration_scripts.jsonl',
         'image_manifest.jsonl',
         'landmarks.jsonl',
+        'local_stories.jsonl',
         'sources.jsonl',
         'statutory_heritage.jsonl',
         'timeline.jsonl',

@@ -33,7 +33,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(20);
+    expect(unpinned.length).toBe(25);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -49,7 +49,6 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
 
     const bySourceId = new Map(imageManifest.map((item) => [item.sourceId, item]));
     const expectedAnchors: ReadonlyArray<readonly [string, string]> = [
-      ['milton-fenton-manor-branch-railways', 'flickr_wave2a_26283610392'],
       ['steam-trains-down-the-road', 'flickr_wave2a_26547559771'],
       ['hazelhurst-aqueduct-and-upper-caldon', 'geograph_wave2a_3846882'],
       ['narrowboats-caldon-canal', 'geograph_wave2a_5579115'],
@@ -74,7 +73,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
       (entry) =>
         entry.sourceId.includes('_wave2a_') && entry.linkageScope !== 'wider_potteries_unpinned'
     );
-    expect(corridorWave2a.length).toBe(36);
+    expect(corridorWave2a.length).toBe(31);
     for (const entry of corridorWave2a) {
       expect(
         inlineFiles.has(entry.file) || pinnedFiles.has(entry.file),

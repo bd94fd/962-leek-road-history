@@ -54,9 +54,9 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Deep Time & Early',
     title: 'Anglo-Saxon Settlement & Bucknall ("bucca + halh") Etymology',
     detail:
-      'The place-name Bucknall derives from the Old English "bucca" (buck / male deer, or personal name Bucca) and "halh" (nook, corner of land, or remote valley), establishing a pre-Conquest Anglo-Saxon settlement predating the 1086 Domesday Survey.',
+      'The place-name Bucknall is commonly linked to Old English "bucca" (buck / male deer, or personal name Bucca/Buca) and "halh" (nook, corner of land, or remote valley), pointing to a pre-Conquest Anglo-Saxon settlement predating the 1086 Domesday Survey. W. H. Duignan’s Notes on Staffordshire Place Names (1902, pp. 27–28) agrees the prefix is the Old English personal name Buca, but flags conflicting historical terminals (Domesday Buchenhole [Phillimore Buchenole]; 13th-century Bukenhale, Bokenhowe; 14th-century Buckenhale) — so whether the name meant Buca’s hollow, hall, or meadow-land remains uncertain.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
-    sourceIds: ['pasttrack_bucknall_etymology'],
+    sourceIds: ['pasttrack_bucknall_etymology', 'ia_duignan_1902_staffs_place_names_bucknall'],
   },
   {
     id: '1066-domesday-bucknall',
@@ -468,7 +468,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: '1715–1716 Mellor & Brunt Wills, Bucknall School, Hugh Bourne & Village Heritage',
     detail:
-      'Early 18th-century village and Abbey Hulton life is documented in two verified Staffordshire Past Track probate transcriptions: the 28 October 1715 will and inventory of Richard Mellor of Abbey Hulton (Past Track 60/12906, Lichfield B/C/11 1715 Mellor, Richard: burial at Burslem, lands at "hob Hills" — contextualised by Horovitz 2003 Hob Hill, SJ 9148, 1836 OS — son Thomas, father Thomas Mellor, wife Sarah, and father-in-law John Burgess) and the 7 November 1716 will and inventory of Bucknall blacksmith Thomas Brunt (Past Track 21373: five children William, Thomas, Mary Rowley, Ellen Whitehurst, and James; livestock, blacksmith tools, and Michaelmas rent). Bucknall School was endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (Board of Education files TNA ED 21/15920, ED 21/39686, ED 21/61010). Hugh Bourne (1772–1852), co-founder of Primitive Methodism, was born at Ford Hayes and baptised at Bucknall (DNB 1885–1900). Local-history exhibition leads in Past Track 21120 also note Brook House (c. 1636, reconstructed at Knighton in 1974), Bucknall Pickled Onion Wakes, John Tomlinson’s 1868 school land gift, and reused abbey stone pending primary archival verification.',
+      'Early 18th-century village and Abbey Hulton life is documented in two verified Staffordshire Past Track probate transcriptions: the 28 October 1715 will and inventory of Richard Mellor of Abbey Hulton (Past Track 60/12906, Lichfield B/C/11 1715 Mellor, Richard: burial at Burslem, lands at "hob Hills" — contextualised by Horovitz 2003 Hob Hill, SJ 9148, 1836 OS — son Thomas, father Thomas Mellor, wife Sarah, and father-in-law John Burgess) and the 7 November 1716 will and inventory of Bucknall blacksmith Thomas Brunt (Past Track 21373: five children William, Thomas, Mary Rowley, Ellen Whitehurst, and James; livestock, blacksmith tools, and Michaelmas rent). Bucknall School was endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (Board of Education files TNA ED 21/15920, ED 21/39686, ED 21/61010). Hugh Bourne (1772–1852), co-founder of Primitive Methodism, was born at Ford Hayes and baptised at Bucknall (DNB 1885–1900). Statutory Grade II listing NHLE 1377588 (listed 14 May 1985; planning.data.gov.uk & BLB transcription) now corroborates the survival of Bucknall’s Brook House, settling its relocation site as Smithy Lane, Knighton near Mucklestone (Loggerheads, NGR SJ 72831 40379 — resolving Past Track 21120’s conflicting "Knighton near Adbaston" text) and confirming re-erection in a disused railway cutting was still underway in 1984 with its axis reversed (east became west), its gabled sandstone porch carrying the 1636 datestone, and its cellar incorporating mason-marked 13th-century stonework from Hulton Abbey; other Past Track 21120 exhibition leads (Bucknall Pickled Onion Wakes and John Tomlinson’s 1868 school land gift) remain pending primary archival verification.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
       'pasttrack_12906_richard_mellor_will_1715',
@@ -483,6 +483,7 @@ export const TIMELINE: TimelineEvent[] = [
       'vision_of_britain_bucknall',
       'vch_staffs_vol8',
       'pasttrack_21120',
+      'planning_nhle_1377588_the_brookhouse',
       'tna_c54_16824_2',
       'tna_c54_16760_10',
       'tna_ed70_3776',

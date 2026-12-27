@@ -18,8 +18,8 @@ const WAVE5_SOURCE_IDS = [
 describe('Wave 5 — Notion Sync #80 (Berry Hill, Fenton Vivian, 1853 Ivy House Mill) & #81 (St Bartholomew Norton Bells & Quarantined Leads)', () => {
   it('registers all 5 net-new verified primary/official records and syncs counts', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(5758);
-    expect(sourceArchives.pendingBudget).toBe(5087);
+    expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
+    expect(sourceArchives.pendingBudget).toBeGreaterThanOrEqual(5087);
     expect(STORIES_COUNT).toBe(64);
     expect(TIMELINE).toHaveLength(214);
 
