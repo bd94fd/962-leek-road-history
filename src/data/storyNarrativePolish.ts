@@ -812,237 +812,149 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'narrowboats-caldon-canal': [
     {
-      file: 'geograph_2010_planet_lock_caldon_canal_1684316.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Planet Lock on the Caldon Canal photographed in 2010.',
-      whyItMatters:
-        'Gives a clear view of the stone lock gates and towpath that volunteers helped rescue from 1960s dereliction.',
-    },
-    {
-      file: 'commons_1993_caldon_canal_604021.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'The Caldon Canal photographed in 1993.',
-      whyItMatters:
-        'Records the canal corridor two decades after its 1974 reopening to navigation.',
-    },
-    {
-      file: 'geograph_1985_narrowboat_at_kidd_s_bridge_near_e_8440249.jpg',
+      file: 'commons_2009_canal_junction_at_etruria_6906569.jpg',
       paragraphIndex: 0,
       whatItShows:
-        "Narrowboat at Kidd's Bridge near Endon, Staffordshire in Caldon Canal, Stoke-on-Trent (October 1985).",
+        'The canal junction at Etruria where the Caldon Canal branches away from the Trent and Mersey Canal.',
       whyItMatters:
-        'Shows narrowboats and historic canal reaches along the Caldon Canal between Joiners Square, Abbey Hulton, and Endon.',
+        'Marks the Georgian gateway opened in 1779 that sent limestone, coal, and flint traffic east toward Hanley and Bucknall.',
+    },
+    {
+      file: 'geograph_2010_planet_lock_caldon_canal_1684316.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'Planet Lock on the Caldon Canal north of Shelton, photographed in 2010.',
+      whyItMatters:
+        'Shows the stone lock chamber that lifted narrowboats up from Etruria toward Northwood and Birches Head.',
     },
     {
       file: 'crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A stone-laden working narrowboat passing Ivy House Bridge on the Caldon Canal around 1900.',
-      whyItMatters:
-        "Captures the everyday working freight that kept Hanley's flint mills, paper mill, and potbanks supplied.",
-    },
-    {
-      file: 'pasttrack_1925_punting_on_the_caldon_canal_30453.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Punting along a quiet stretch of the Caldon Canal around 1925–1930.',
-      whyItMatters:
-        'Shows that even during its working commercial era, the Caldon Canal offered rural leisure outings just beyond Hanley and Bucknall.',
-    },
-    {
-      file: 'flickr_2011_6255529106_looking_along_the_canal_towards_the_ivy.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Looking along the Caldon Canal toward Ivy House Road Lift Bridge in 2011.',
-      whyItMatters:
-        'Shows the working canal approach just west of Bucknall where narrowboats still wait for the counterbalanced bridge.',
-    },
-    {
-      file: 'crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'The old timber Ivy House Lift Bridge standing semi-lifted on 19 September 1954.',
+        'A stone-laden working knobstick narrowboat passing under Ivy House Bridge around 1900.',
       whyItMatters:
-        'Shows the hand-operated wooden crossing before modern steel and electric motors took over.',
-    },
-    {
-      file: 'commons_2009_canal_junction_at_etruria_6906569.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Canal junction at Etruria (14 November 2009, photographed by Chris Allen).',
-      whyItMatters:
-        'Marks the historic junction where the Caldon branch leaves the Trent and Mersey Canal at Etruria, funneling limestone and flint traffic eastward through Hanley and Bucknall.',
-    },
-    {
-      file: 'geograph_2015_ivy_house_lift_bridge_near_hanley_stoke_5579115.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Ivy House Lift Bridge spanning the Caldon Canal near Hanley in 2015.',
-      whyItMatters:
-        'Shows the steel counterbalanced road bridge carrying Ivy House Road over the busy narrowboat cut.',
+        'Captures the heavy limestone and flint cargoes that rode low in the water past Bucknall every day.',
     },
     {
       file: 'flickr_2011_6540186167_broken_reflections.jpg',
       paragraphIndex: 3,
-      whatItShows:
-        'Botteslow Street Bridge over the Caldon Canal, Hanley (18 December 2011, photographed by Gary Sheldon).',
+      whatItShows: 'Botteslow Street Bridge crossing the Caldon Canal in Hanley in December 2011.',
       whyItMatters:
-        'Captures the low-clearance road bridge and narrow cut where working boats passed between Hanley wharves and the eastern valley corridor toward Bucknall.',
+        'Frames the waterside corridor linking Ivy House Paper Mill, Westwood Mills, and Mellor Mineral Mills.',
     },
     {
-      file: 'geograph_2019_planet_lock_north_of_shelton_in_stoke_on_6386500.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Planet Lock on the Caldon Canal north of Shelton in 2019.',
+      file: 'crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'The old hand-worked timber Ivy House Lift Bridge standing semi-lifted on 19 September 1954.',
       whyItMatters:
-        'Captures the restored lock chamber that lifts boats up from Etruria toward Hanley Park and Bucknall.',
+        'Preserves Bridge No. 11 in action while wooden decks still rose skyward to stop road traffic for passing narrowboats.',
+    },
+    {
+      file: 'pasttrack_1925_punting_on_the_caldon_canal_30453.jpg',
+      paragraphIndex: 7,
+      whatItShows: 'Local people punting along a quiet stretch of the Caldon Canal around 1925.',
+      whyItMatters:
+        'Shows how the canal offered green breathing space between the wars just yards from smoking bottle ovens.',
     },
     {
       file: 'crt_w3_011_bw200_1_18_caldon_canal.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Historic view of the Caldon Canal (1958–1971) from the Canal & River Trust archive (BW200/1/18).',
+      paragraphIndex: 9,
+      whatItShows: 'A mid-century working view of the Caldon Canal captured between 1958 and 1971.',
       whyItMatters:
-        'Shows the working character of the Caldon Canal during the mid-twentieth-century transition from commercial freight narrowboats to restoration.',
-    },
-    {
-      file: 'commons_2004_caldon_canal_ivy_house_345112.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'The restored Caldon Canal towpath at Ivy House with colourful leisure boats moored beside the banks.',
-      whyItMatters:
-        'Shows how a working industrial artery transformed into a peaceful green corridor.',
+        'Records the cut during the decisive years when volunteers fought off closure and won the 1974 reopening.',
     },
     {
       file: 'flickr_2023_52638498243_caldon_canal.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
-        'Caldon Canal looking towards Albion Bridge, Eastwood Road, Hanley (20 January 2023, photographed by Nigel S).',
+        'The Caldon Canal looking toward Albion Bridge on Eastwood Road in January 2023.',
       whyItMatters:
-        'Illustrates the surviving Eastwood reach of the Caldon Canal near Albion Bridge, where pottery works once unloaded coal and raw clay directly from the water.',
+        'Shows the Eastwood waterside reach where pottery firms once registered wharves and unloaded clay straight from barges.',
     },
     {
-      file: 'geograph_2019_caldon_canal_south_east_of_hanley_in_sto_6370225.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'The Caldon Canal south-east of Hanley photographed in 2019.',
+      file: 'commons_2004_caldon_canal_ivy_house_345112.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'Colourful leisure narrowboats moored along the restored Caldon Canal towpath at Ivy House.',
       whyItMatters:
-        'Shows the quiet tree-lined towpath linking Hanley Park toward Ivy House and Bucknall.',
+        'Contrasts today’s peaceful moorings beside the former Goodwin Foundry with two centuries of heavy stone barges.',
     },
   ],
   'northwood-park-schools-and-loop-line': [
     {
+      file: 'flickr_2011_5980919709_potteries_loop_line_etruria_station.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The former Potteries Loop Line route leaving Etruria Station northward in July 2011.',
+      whyItMatters:
+        'Marks Etruria Junction, where North Staffordshire Railway Loop Line trains swung off the main line in 1873.',
+    },
+    {
       file: 'flickr_1975_38492975082_hanley.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Hanley Station on the Potteries Loop Line (27 April 1975, photographed by David Blower).',
+      paragraphIndex: 1,
+      whatItShows: 'The disused cutting and buildings of Hanley Station in April 1975.',
       whyItMatters:
-        'Preserves an authentic 27 April 1975 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
-    },
-    {
-      file: 'geograph_2019_caldon_canal_near_northwood_in_sto_6341742.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Caldon Canal near Northwood in Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (September 2019).',
-      whyItMatters:
-        'Shows how the quiet Caldon Canal still curves right past the back gardens and slopes of Northwood.',
-    },
-    {
-      file: 'geograph_2015_canalside_housing_near_northwood_s_5579814.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Canalside housing near Northwood, Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (July 2015).',
-      whyItMatters:
-        'Highlights the tight rows of red-brick terraces built within easy walking distance of both the canal and Northwood schools.',
+        'Shows the tight, sunken town-centre hollow where Hanley’s curving platforms sat beneath echoing street bridges.',
     },
     {
       file: 'pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'The dark brick portal of Cobridge Tunnel on the Potteries Loop Line in October 1963.',
-      whyItMatters:
-        "Captures the dramatic underground passage that carried trains beneath Cobridge's streets.",
-    },
-    {
-      file: 'potteries_1902_burslem_and_cobridge_on_the_potteries_lo_image.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        '1902 Ordnance Survey map and historic Loop Line view tracing the railway curve through Burslem and Cobridge.',
-      whyItMatters:
-        'Maps how the Potteries Loop Line threaded tightly between potbanks, streets, and tunnels just north of Northwood.',
-    },
-    {
-      file: 'flickr_2011_5979091487_potteries_loop_line_burlsem_station.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Potteries Loop Line Burlsem station looking south 260711 (26 July 2011, photographed by Flickr contributor fugly ucker).',
-      whyItMatters:
-        'Shows the wooded greenway where Burslem Loop Line platforms once carried workers south past Cobridge and Hanley.',
-    },
-    {
-      file: 'pasttrack_1963_burslem_railway_station_35403.jpg',
       paragraphIndex: 2,
-      whatItShows:
-        'Burslem Railway Station on the Potteries Loop Line, photographed by Bert Bentley in November 1963.',
+      whatItShows: 'The dark brick mouth of Cobridge Tunnel photographed in October 1963.',
       whyItMatters:
-        'Shows the busy Potteries suburban station just months before passenger services ceased in 1964.',
-    },
-    {
-      file: 'potteries_1902_tunstall_on_the_potteries_loop_line_image.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        "1902 Ordnance Survey map and historic Loop Line view showing Tunstall's station and sidings.",
-      whyItMatters:
-        'Shows the northern suburban stations that linked Northwood and Hanley commuters across the Six Towns.',
-    },
-    {
-      file: 'pasttrack_1964_tunstall_station_35218.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Tunstall Station on the Potteries Loop Line, photographed by Bert Bentley in March 1964.',
-      whyItMatters:
-        'Captures the station platforms just before passenger services along the Loop Line closed for good.',
-    },
-    {
-      file: 'pasttrack_1964_newfield_branch_line_in_tunstall_35012.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'The Newfield branch line cutting through Tunstall in March 1964.',
-      whyItMatters:
-        'Shows the industrial mineral spurs that fed coal and clay off the main Loop Line tracks.',
-    },
-    {
-      file: 'flickr_2011_5980919709_potteries_loop_line_etruria_station.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Potteries Loop Line etruria station looking north 270711 (27 July 2011, photographed by Flickr contributor fugly ucker).',
-      whyItMatters:
-        'Shows the northern departure of the Potteries Loop Line from Etruria, the suburban railway arc that linked Northwood, Hanley, and the northern pottery towns.',
-    },
-    {
-      file: 'geograph_2015_caldon_canal_near_northwood_stoke_5579824.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Caldon canal near Northwood, Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (July 2015).',
-      whyItMatters:
-        'Captures the leafy eastern reach of the canal where boatmen once hauled clay and coal past Hanley’s northern edge.',
-    },
-    {
-      file: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'National Cycle Network Route 5 signpost along the former Potteries Loop Line at Burslem in June 2021.',
-      whyItMatters:
-        'Shows how the dismantled railway cutting found a second life as a greenway across the city.',
+        'Captures the smoky underground portal that swallowed Loop Line locomotives leaving Hanley.',
     },
     {
       file: 'flickr_2011_5979095295_potteries_loop_line_cobridge_station.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Potteries Loop Line Cobridge Station looking south 260711 (26 July 2011, photographed by Flickr contributor fugly ucker).',
+      paragraphIndex: 3,
+      whatItShows: 'The sunken former trackbed of Cobridge Station looking south in July 2011.',
       whyItMatters:
-        'Reveals the sunken trackbed at Cobridge where Loop Line trains climbed the bank just west of Northwood.',
+        'Traces the narrow cutting where coal wagons and commuter coaches once emerged north of Cobridge Tunnel.',
     },
     {
-      file: 'geograph_2011_canal_and_housing_near_northwood_s_2483457.jpg',
+      file: 'potteries_1902_burslem_and_cobridge_on_the_potteries_lo_image.jpg',
       paragraphIndex: 4,
       whatItShows:
-        'Canal and housing near Northwood, Stoke-on-Trent in Northwood, Hanley, Stoke-on-Trent (May 2011).',
+        'A 1902 Ordnance Survey map tracing the curving Loop Line between Cobridge and Burslem.',
       whyItMatters:
-        'Traces the towpath embankment dividing older terraced streets on the Northwood hillside from the valley floor.',
+        'Shows how engineers threaded double tracks tightly between marl pits, bottle ovens, and terraced streets.',
+    },
+    {
+      file: 'pasttrack_1963_burslem_railway_station_35403.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Burslem Railway Station on the Potteries Loop Line, photographed by Bert Bentley in November 1963.',
+      whyItMatters:
+        'Preserves the sunken Mother Town platforms just months before passenger services ended.',
+    },
+    {
+      file: 'potteries_1902_tunstall_on_the_potteries_loop_line_image.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'A 1902 Ordnance Survey map of Tunstall Station and its branching industrial sidings.',
+      whyItMatters:
+        'Illustrates the collieries, ironworks, and tile spurs that fed freight onto the northern Loop Line.',
+    },
+    {
+      file: 'pasttrack_1964_tunstall_station_35218.jpg',
+      paragraphIndex: 7,
+      whatItShows: 'Tunstall Station photographed by Bert Bentley in March 1964.',
+      whyItMatters:
+        'Captures the quiet platforms on the eve of the 1964 Beeching passenger closure.',
+    },
+    {
+      file: 'pasttrack_1964_newfield_branch_line_in_tunstall_35012.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'The Newfield branch line cutting through Tunstall in March 1964.',
+      whyItMatters:
+        'Records one of the short mineral spurs that wound down alongside the main Loop Line before track lifting in 1977.',
+    },
+    {
+      file: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'A National Cycle Network Route 5 signpost along the former Loop Line at Burslem in June 2021.',
+      whyItMatters:
+        'Shows how the dismantled railway cutting found a second life as a leafy walking and cycling greenway.',
     },
   ],
   'statutory-heritage-caldon-and-abbey': [
@@ -1157,19 +1069,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'secret-wwi-gas-depot': [
     {
       file: 'potteries_1900_os_abbey_hulton.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        '1900 large-scale map of Leek Road and the Biddulph Valley railway sidings serving the timber yard.',
+        'A 1900 large-scale map of Leek Road and the Biddulph Valley railway sidings curving into the timber yard.',
       whyItMatters:
-        'Shows the direct rail connection that let wartime wagons roll straight into the cylinder depot out of public view.',
+        'Shows the discreet rail connection that let wartime wagons roll straight behind the depot fences out of public view.',
     },
     {
       file: 'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
         'The old stone signpost between Bucknall and Abbey Hulton on Leek Road, photographed in October 1964.',
       whyItMatters:
-        'Marks the everyday roadside stretch where thousands passed by without knowing a wartime chemical-warfare depot had stood just behind the fences.',
+        'Marks the everyday roadside stretch where neighbours passed for decades unaware of the wartime cylinder depot behind the gates.',
     },
   ],
   'coal-miners-under-bucknall': [
@@ -1337,50 +1249,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'potteries-unrest-1842-and-clean-air': [
     {
-      file: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'The widened A5009 Leek Road running north through Abbey Hulton toward Milton in July 2014.',
-      whyItMatters:
-        'Shows the broad modern carriageway that finally replaced the dangerous pre-war bottleneck.',
-    },
-    {
-      file: 'commons_2014_leek_road_a52_4068614.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The A52 Leek Road approach climbing through Bucknall toward the city corridor in July 2014.',
-      whyItMatters:
-        'Illustrates the steep, busy arterial stretch at the heart of the 1959 Commons safety debate.',
-    },
-    {
-      file: 'commons_2000_old_milepost_a5009.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'An old cast-iron milepost surviving beside the A5009 Leek Road in 2000.',
-      whyItMatters: "Anchors the historic turnpike alignment beneath today's widened highway.",
-    },
-    {
       file: 'thepotteries_districts_001_p2.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'A c.1900 archival view along the Botteslow and Leek Road corridor between Hanley and Bucknall.',
+        'An early archival view along the Botteslow and Leek Road turnpike corridor between Hanley and Bucknall.',
       whyItMatters:
-        'Shows the narrow pre-motorway road alignment before rising lorry traffic made Bucknall’s junctions deadly.',
+        'Shows the narrow pre-motorway road alignment laid out for horse carts long before twentieth-century lorry traffic.',
     },
     {
-      file: 'pasttrack_1900_a_bit_thick_for_father_christmas_in_th_10499.jpg',
-      paragraphIndex: 0,
+      file: 'commons_2014_leek_road_a52_4068614.jpg',
+      paragraphIndex: 4,
       whatItShows:
-        'A Bit Thick for Father Christmas In the Potteries. Photographed by William Blake in Longton (c. 1900–1940, Staffordshire Past Track 10499).',
+        'The A52 Leek Road approach climbing through Bucknall toward the city corridor in July 2014.',
       whyItMatters:
-        'Uses grim local humour to show how thick kiln smoke choked winter skies across the Potteries for generations.',
+        'Frames the steep, busy stretch near the railway and River Trent crossings where tight carriageways stayed hazardous for years.',
     },
     {
-      file: 'thepotteries_1842_maps_1842_hanley.jpg',
-      paragraphIndex: 1,
+      file: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+      paragraphIndex: 7,
       whatItShows:
-        '1842 Map of the Townships of Hanley and Shelton in Hanley (1842, ThePotteries.org).',
+        'The widened A5009 Leek Road running north through Abbey Hulton toward Milton in July 2014.',
       whyItMatters:
-        'Maps the exact crowded Hanley and Shelton streets where striking potters and miners gathered during the summer of 1842.',
+        'Shows the broader modern highway that eventually replaced the dangerous junctions and right-turn traps along Leek Road.',
+    },
+    {
+      file: 'commons_2000_old_milepost_a5009.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'An old cast-iron milepost surviving beside the A5009 Leek Road in 2000.',
+      whyItMatters:
+        'Anchors the historic Georgian turnpike alignment beneath today’s widened Bucknall crossroads.',
     },
   ],
   'glowing-steel-ivy-house-foundry': [
@@ -2502,119 +2399,81 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'shelton-bar-ironworks-and-corridor-industry': [
     {
-      file: 'commons_1873_etruria1.jpg',
+      file: 'thepotteries_1841_shelton_painting1.jpg',
       paragraphIndex: 0,
       whatItShows:
-        "Samuel Griffiths' 1873 engraving of the Etruria Ironworks blast furnaces rising above the canal.",
+        'An 1841 painting of the early Shelton ironworks smoking beside the Trent and Mersey Canal.',
       whyItMatters:
-        'Shows the Victorian ironmaking giant at the moment Shelton Bar was expanding across the Etruria valley.',
+        'Captures the valley’s first blast furnaces burning local coal and ironstone long before the steel era.',
     },
     {
-      file: 'commons_2005_yorkshire_engine_janus_2787_at_shelton_002.jpg',
-      paragraphIndex: 0,
+      file: 'commons_1873_etruria1.jpg',
+      paragraphIndex: 1,
       whatItShows:
-        'Yorkshire Engine Janus 2787 at Shelton (29 October 2005, photographed by AHEMSLTD (Wikimedia Commons)).',
+        'Samuel Griffiths’ 1873 engraving of the towering blast furnaces at Etruria Ironworks.',
       whyItMatters:
-        'Shows the preserved Yorkshire Engine Janus diesel-electric shunter returning to Shelton, recalling the heavy internal railway fleet that moved molten iron and steel billets across the works.',
+        'Shows the Victorian ironmaking giant right as the Shelton Bar Iron Company scaled up output.',
     },
     {
       file: 'thepotteries_1900_shelton_1900map.jpg',
-      paragraphIndex: 0,
-      whatItShows: '1900 Map of Shelton Iron & Steel Works in Shelton (1900, ThePotteries.org).',
+      paragraphIndex: 2,
+      whatItShows: 'A 1900 map of Shelton Iron, Steel and Coal Company across the Shelton valley.',
       whyItMatters:
-        'Maps the sprawling rail sidings, blast furnaces, and rolling mills that made Shelton Bar a self-contained industrial town.',
-    },
-    {
-      file: 'potteries_1968_shelton_iron_steel_works_from_etruria_pa_image.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Shelton Iron and Steel Works rising behind Etruria Park (photographed in 1968, depicting the early-1900s ironworks).',
-      whyItMatters:
-        "Shows how closely Shelton's blast furnaces and chimneys loomed over the neighbouring Victorian park.",
-    },
-    {
-      file: 'geograph_1982_on_the_trent_mersey_canal_passing_thro_6437837.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'On the Trent & Mersey Canal passing through Shelton Steel Works (13 September 1982, photographed by Colin Park).',
-      whyItMatters:
-        'Shows the Trent and Mersey Canal cutting straight through the working Shelton Steel Works in September 1982 before clearance.',
+        'Reveals the vast self-contained city of rail sidings, slag banks, coke ovens, and furnaces.',
     },
     {
       file: 'commons_2023_1901_dubs_no_4101_0_4_0ct_crane_tank_ex_w2a55.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'Preserved 1901 Dübs No. 4101 0-4-0CT crane tank locomotive, formerly of Shelton Steelworks, in 2023.',
+        'The preserved 1901 Dübs No. 4101 steam crane tank locomotive that worked at Shelton Steelworks.',
       whyItMatters:
-        'Brings to life the heavy industrial steam locomotives that shunted hot metal and slag around Shelton Bar.',
+        'Brings to life the rugged internal steam fleet that shunted hot iron and slag around the yards.',
     },
     {
-      file: 'flickr_1994_49153332017_0_6_0de_atlas_ye_2787_1961_at_shelto.jpg',
-      paragraphIndex: 2,
+      file: 'potteries_1968_shelton_iron_steel_works_from_etruria_pa_image.jpg',
+      paragraphIndex: 5,
       whatItShows:
-        "0-6-0DE 'Atlas' (YE 2787/1961) at Shelton Bar Steelworks (7 March 1994, photographed by Adrian Nicholls).",
+        'Shelton Iron and Steel Works rising in a wall of chimneys and steam behind Etruria Park in 1968.',
       whyItMatters:
-        "Captures locomotive Atlas actively working the Shelton Bar steelworks sidings in 1994 during the rolling mill's final decade of operations.",
-    },
-    {
-      file: 'flickr_2008_2688382747_berry_hill_brickworks_stoke_on_trent.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Berry Hill Brickworks in Stoke-on-Trent photographed in 2008.',
-      whyItMatters:
-        'Illustrates the heavy clay and marl extraction industry that operated right across the valley from Shelton Bar.',
-    },
-    {
-      file: 'thepotteries_1841_shelton_painting1.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Shelton Iron & Steel Works (1841 Painting) in Shelton (1841, ThePotteries.org).',
-      whyItMatters:
-        'Preserves an 1841 painting of the earliest Shelton furnaces lighting up the sky beside the Trent and Mersey Canal.',
+        'Shows the nationalised steel plant looming over neighbouring homes at the height of post-war employment.',
     },
     {
       file: 'flickr_1975_2653689860_shelton_bar_steelworks_1975.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Shelton Bar Steelworks blast furnaces and plant in 1975, the year of the Beswick Closure Review.',
+      paragraphIndex: 7,
+      whatItShows: 'Shelton Bar’s blast furnaces and gas mains standing against the sky in 1975.',
       whyItMatters:
-        'Captures the towering steelworks during the intense campaign to keep steelmaking alive in Stoke-on-Trent.',
+        'Captures the works during the tense Beswick Closure Review while local families fought to save steelmaking.',
     },
     {
       file: 'pasttrack_1970_blast_furnace_demolition_at_shelton_553.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Demolition of a blast furnace at Shelton Bar steelworks in the late 1970s.',
+      paragraphIndex: 8,
+      whatItShows:
+        'The demolition of a blast furnace stack at Shelton Bar steelworks in the late 1970s.',
       whyItMatters:
-        'Marks the dramatic end of more than a century of iron and steel smelting in the valley.',
+        'Marks the dramatic fall of the landmarks that had lit up the Stoke-on-Trent skyline for over a century.',
     },
     {
-      file: 'commons_2004_etruria_staircase_lock_geograph_315836.jpg',
-      paragraphIndex: 3,
+      file: 'geograph_1982_on_the_trent_mersey_canal_passing_thro_6437837.jpg',
+      paragraphIndex: 9,
       whatItShows:
-        'Etruria Staircase Lock on the Caldon Canal directly below the former Shelton Bar valley in August 2004.',
+        'The Trent and Mersey Canal passing straight through the working Shelton Steel Works in September 1982.',
       whyItMatters:
-        'Shows the green post-industrial waterway that replaced a century of blast furnaces and rolling mills.',
-    },
-    {
-      file: 'flickr_1999_52649066935_bsc_shelton_bar_steelworks_locoshed.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'BSC Shelton Bar Steelworks Locoshed - Steam Locomotive Preparations! - 28.iii.1999 (28 March 1999, photographed by Robin Stewart-Smith).',
-      whyItMatters:
-        'Preserves an authentic 28 March 1999 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+        'Shows the rolling mill still operating beside the waterway years after the blast furnaces came down.',
     },
     {
       file: 'flickr_2000_32591709140_shelton_steelworks.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Shelton Steelworks (7 April 2000, photographed by Michael Atkinson).',
+      paragraphIndex: 10,
+      whatItShows: 'The rolling mill sheds at Shelton Steelworks on 7 April 2000.',
       whyItMatters:
-        'Documents the rolling mill sheds at Shelton in April 2000 on the very eve of closure, marking the end of more than 160 years of iron and steelmaking in the valley.',
+        'Documents the site on the very eve of its April 2000 closure, ending more than 160 years of Shelton steel.',
     },
     {
-      file: 'commons_1999_the_steel_man_hanley_272800.jpg',
-      paragraphIndex: 4,
-      whatItShows: '"The Steel Man" sculpture in Hanley photographed in 1999.',
+      file: 'commons_2004_etruria_staircase_lock_geograph_315836.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'Etruria Staircase Lock on the Caldon Canal directly below the former Shelton Bar valley in August 2004.',
       whyItMatters:
-        'Shows the public tribute honouring generations of Shelton Bar iron and steelworkers.',
+        'Shows the quiet green slopes and lock flights that replaced a century of blast furnaces and glowing skies.',
     },
   ],
   'corridor-policing-courts-and-elections': [
@@ -3165,210 +3024,98 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'staffordshire-potteries-waterworks': [
     {
-      file: 'pasttrack_1990_ashton_frost_pumping_engine_mill_meece_17819.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Ashton Frost pumping engine , Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (1990, Staffordshire Past Track 17819).',
-      whyItMatters:
-        'Shows the gleaming Ashton Frost steam engine at Mill Meece, built to pump deep borehole water to the Six Towns.',
-    },
-    {
-      file: 'pasttrack_1992_weir_pump_mill_meece_pumping_station_17820.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Weir pump, Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1992, Staffordshire Past Track 17820).',
-      whyItMatters:
-        'Details the auxiliary Weir feed pump inside Mill Meece, showing the precision engineering behind Victorian public water.',
-    },
-    {
-      file: 'flickr_2007_2422519161_stockton_brook.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Stockton Brook in Stockton Brook, Staffordshire (September 2007).',
-      whyItMatters:
-        'Shows the quiet Moorlands valley at Stockton Brook where clean spring water was gathered for urban reservoirs.',
-    },
-    {
       file: 'pasttrack_1950_caldon_canal_at_wall_grange_30528.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'A 1950–1960 view along the Caldon Canal valley at Wall Grange in the Staffordshire Moorlands.',
+        'A 1950s view along the Caldon Canal valley at Wall Grange in the Staffordshire Moorlands.',
       whyItMatters:
-        'Shows the Wall Grange valley where the Duke of Sutherland conveyed clean spring water to the Staffordshire Potteries Waterworks in July 1850.',
+        'Shows the green Moorlands valley whose cold springs Simpson and Elliot planned to pipe south over the ridge to Hanley.',
     },
     {
       file: 'pasttrack_1980_cresswell_pumping_station_draycott_in_23228.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 6,
+      whatItShows: 'Cresswell Pumping Station in Draycott-in-the-Moors, photographed in 1980.',
+      whyItMatters:
+        'Illustrates the rural pumping outstations that lifted deep groundwater into the growing Staffordshire Potteries network.',
+    },
+    {
+      file: 'pasttrack_1990_ashton_frost_pumping_engine_mill_meece_17819.jpg',
+      paragraphIndex: 7,
       whatItShows:
-        'Cresswell Pumping Station, Draycott-in-the-Moors in Mill Meece / Cresswell (Staffs Potteries Waterworks) (1980, Staffordshire Past Track 23228).',
+        'The gleaming Ashton Frost steam pumping engine inside Mill Meece Pumping Station in 1990.',
       whyItMatters:
-        'Records Cresswell Pumping Station in 1980, one of the rural outstations keeping Potteries taps flowing.',
-    },
-    {
-      file: 'flickr_2008_51117629630_pumping_station.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Pumping station in Stoke-on-Trent, Staffordshire (August 2008).',
-      whyItMatters:
-        'Highlights the ornate Victorian brickwork of the local pumping station built to outlast a century of steam.',
-    },
-    {
-      file: 'pasttrack_1966_mill_meece_pumping_session_32229.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Mill Meece Pumping Station (1966 Survey) in Mill Meece / Cresswell (Staffs Potteries Waterworks) (1966, Staffordshire Past Track 32229).',
-      whyItMatters:
-        'Captures Mill Meece Pumping Station in 1966 while steam still drove the main waterworks pumps.',
-    },
-    {
-      file: 'flickr_2017_49522696952_mill_meece_pumping_station.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Mill Meece pumping station in Stoke-on-Trent, Staffordshire (March 2017).',
-      whyItMatters:
-        'Shows Mill Meece Pumping Station in 2017, kept alive by volunteers who still steam the historic engines.',
-    },
-    {
-      file: 'flickr_2013_8609335505_stockton_brook_pumping_station.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Stockton Brook pumping station in Stockton Brook, Staffordshire (April 2013).',
-      whyItMatters:
-        'Captures a spring view of Stockton Brook Pumping Station overlooking the upper Caldon valley.',
+        'Shows the heavy Victorian steam machinery that kept water pressure steady across Six Towns taps and standpipes.',
     },
     {
       file: 'pasttrack_1963_staffordshire_water_board_offices_al_38272.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 8,
       whatItShows:
         'The Staffordshire Potteries Water Board offices on Albion Street in Hanley, photographed in October 1963.',
       whyItMatters:
-        'Anchors the public Water Board created in 1924 to manage piped water supplies from Wall Grange and Birches Head across the Six Towns.',
-    },
-    {
-      file: 'pasttrack_1985_mill_meece_pumping_station_48004.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1985–1995, Staffordshire Past Track 48004).',
-      whyItMatters:
-        'Shows the handsome red-brick engine house at Mill Meece preserved as an industrial heritage landmark.',
-    },
-    {
-      file: 'flickr_2016_30594744584_stockton_brook_pumping_station_cal.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Stockton Brook Pumping Station, Caldon Canal in Stockton Brook, Staffordshire (November 2016).',
-      whyItMatters:
-        'Places Stockton Brook Pumping Station right beside the Caldon Canal, which delivered coal straight to its boilers.',
-    },
-    {
-      file: 'pasttrack_1985_steam_engines_mill_meece_pumping_stati_48005.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Steam engines, Mill Meece Pumping Station in Mill Meece / Cresswell (Staffs Potteries Waterworks) (c. 1985–1995, Staffordshire Past Track 48005).',
-      whyItMatters:
-        'Looks inside the engine hall at the massive flywheels and brass fittings that lifted millions of gallons a day.',
-    },
-    {
-      file: 'flickr_2018_44211000571_victorian_stockton_brook_pumping_s.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Victorian Stockton Brook Pumping Station in Stockton Brook, Staffordshire (August 2018).',
-      whyItMatters:
-        'Shows the tall arched windows and chimney stack of the Victorian Stockton Brook waterworks.',
-    },
-    {
-      file: 'flickr_2026_55166798797_stockton_brook_waterworks_and_pump.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Stockton Brook Waterworks and Pumping Station in Stockton Brook, Staffordshire (March 2026).',
-      whyItMatters:
-        'Shows the surviving Stockton Brook waterworks buildings in 2026, a lasting monument to the fight against cholera.',
+        'Anchors the public Water Board created under the 1924 Act to run piped water supplies across the Six Towns.',
     },
   ],
   'potters-lead-poisoning-and-silicosis': [
     {
-      file: 'pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'October 1964 Bert Bentley photograph of calcining kilns at Bucknall Flint Mill on Ruxley Road.',
-      whyItMatters:
-        'Shows where raw flint was roasted and crushed into fine white silica dust for Potteries clay bodies—the exact airborne hazard behind potters’ silicosis.',
-    },
-    {
-      file: 'commons_2007_preserved_bottle_kilns_hanley_staffordshire_geog.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Preserved brick pottery bottle kilns standing in Hanley, photographed in October 2007.',
-      whyItMatters:
-        'Reminds modern visitors of the Hanley kiln yards where generations of oven men, dippers, and placers fought for safer lead-free and dust-controlled workshops.',
-    },
-    {
-      file: 'pasttrack_1910_dippers_at_work_15202.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Dippers at Work in Stoke-on-Trent (The Potteries) (c. 1910, Staffordshire Past Track 15202).',
-      whyItMatters:
-        'Shows Edwardian dippers plunging bare hands into vats of liquid lead glaze, the exact daily risk doctors fought to end.',
-    },
-    {
-      file: 'pasttrack_1920_dipping_ware_15197.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Dipping Ware in Stoke-on-Trent (The Potteries) (1920, Staffordshire Past Track 15197).',
-      whyItMatters:
-        'Captures a 1920 dipping house stacked high with plates waiting to be coated before glost firing.',
-    },
-    {
-      file: 'pasttrack_1930_dipping_ware_15198.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Dipping Ware in Stoke-on-Trent (The Potteries) (c. 1930–1939, Staffordshire Past Track 15198).',
-      whyItMatters:
-        'Shows a 1930s pottery dipper working in heavy apron and rolled sleeves as safer low-solubility glazes slowly spread.',
-    },
-    {
       file: 'pasttrack_1890_dipping_ware_15199.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Dipping Ware in Stoke-on-Trent (The Potteries) (c. 1890–1899, Staffordshire Past Track 15199).',
-      whyItMatters:
-        'Preserves a rare 1890s photograph of Victorian dippers at the height of the campaign against potter’s lead poisoning.',
-    },
-    {
-      file: 'pasttrack_1950_dipping_ware_in_a_pottery_factory_15196.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Dipping ware in a pottery factory in Stoke-on-Trent (The Potteries) (c. 1950–1959, Staffordshire Past Track 15196).',
-      whyItMatters:
-        'Shows post-war dipping-house work in the 1950s, after strict factory rules had finally tamed raw lead glaze.',
-    },
-    {
-      file: 'pasttrack_1920_dipping_15200.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Dipping in Stoke-on-Trent (The Potteries) (1920, Staffordshire Past Track 15200).',
+        'Victorian pottery dippers coating ware in liquid glaze in Stoke-on-Trent during the 1890s.',
       whyItMatters:
-        'Illustrates the rapid, repetitive handwork of dipping ware, where tiny splashes quickly dried into toxic dust.',
-    },
-    {
-      file: 'pasttrack_1930_dipping_15201.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Dipping in Stoke-on-Trent (The Potteries) (c. 1930–1939, Staffordshire Past Track 15201).',
-      whyItMatters:
-        'Shows interwar dippers and young helpers sharing crowded wooden racks inside a Six Towns potbank.',
-    },
-    {
-      file: 'pasttrack_1960_dipping_ware_spode_stoke_on_trent_15195.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Dipping Ware, Spode, Stoke-on-Trent in Stoke-on-Trent (The Potteries) (1960, Staffordshire Past Track 15195).',
-      whyItMatters:
-        'Captures glazing at Spode in 1960, showing cleaner modernised workbenches compared with Victorian dipping rooms.',
+        'Shows bare-handed work at the raw lead glaze tub—the everyday routine at the heart of potters’ poisoning.',
     },
     {
       file: 'europeana_b4c_34_gums_and_tongue_from_a_case_of_lea.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'A nineteenth-century medical illustration showing the characteristic dark gum line caused by chronic lead poisoning.',
+        'A nineteenth-century medical plate showing the dark blue gum line caused by chronic lead poisoning.',
       whyItMatters:
-        'Illustrates the unmistakable physical symptom that doctors and factory inspectors looked for among Potteries glaze dippers exposed to raw lead.',
+        'Illustrates the unmistakable clinical sign doctors checked for among Potteries glaze dippers.',
+    },
+    {
+      file: 'pasttrack_1910_dippers_at_work_15202.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Edwardian dippers working side by side at glaze vats in a Stoke-on-Trent potbank around 1910.',
+      whyItMatters:
+        'Shows how crowded dipping houses remained decades after the first 1864 Factory Acts rules.',
+    },
+    {
+      file: 'pasttrack_1920_dipping_ware_15197.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'A 1920 Stoke-on-Trent dipping room stacked high with plates waiting for glaze.',
+      whyItMatters:
+        'Reflects the gradual shift toward safer low-lead glazes pioneered by William Burton’s Hanley trials.',
+    },
+    {
+      file: 'pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Bert Bentley’s October 1964 view of calcining kilns at Bucknall Flint Mill on Ruxley Road.',
+      whyItMatters:
+        'Shows where raw flint was roasted and crushed into fine silica dust—the airborne killer behind potters’ lung disease.',
+    },
+    {
+      file: 'pasttrack_1930_dipping_ware_15198.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'A 1930s Stoke-on-Trent pottery dipper in heavy apron and rolled sleeves beside drying racks.',
+      whyItMatters:
+        'Captures workshop conditions during the interwar years when the 1932 Silicosis Regulations first took effect.',
+    },
+    {
+      file: 'pasttrack_1950_dipping_ware_in_a_pottery_factory_15196.jpg',
+      paragraphIndex: 9,
+      whatItShows: 'Post-war glaze dipping inside a Stoke-on-Trent pottery factory in the 1950s.',
+      whyItMatters:
+        'Shows cleaner post-war dipping rooms just as Parliament debated silicosis care and disabled workers.',
+    },
+    {
+      file: 'commons_2007_preserved_bottle_kilns_hanley_staffordshire_geog.jpg',
+      paragraphIndex: 10,
+      whatItShows: 'Preserved brick pottery bottle kilns standing in Hanley in October 2007.',
+      whyItMatters:
+        'Stands as a lasting monument to the Hanley potters who fought for raw-lead bans and clean workshop air.',
     },
   ],
   'berry-hill-colliery-and-brickworks': [
@@ -4075,36 +3822,36 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'norton-in-the-moors-and-st-bartholomews': [
     {
-      file: 'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
-      paragraphIndex: 0,
-      whatItShows:
-        'An archival Caldon Canal survey sheet covering the Norton-in-the-Moors, Foxley, and Milton crossroads corridor.',
-      whyItMatters:
-        'Places the moorland parish ridge of Norton-in-the-Moors in direct geographic context above the Caldon Canal.',
-    },
-    {
       file: 'commons_2006_st_bartholomew_norton_488691.jpg',
       paragraphIndex: 1,
       whatItShows:
-        'A July 2006 photograph of Grade II listed St Bartholomew’s Parish Church in Norton-in-the-Moors.',
+        'A July 2006 view of Grade II listed St Bartholomew’s Parish Church on Norton Lane.',
       whyItMatters:
-        'Displays the stone church rebuilt by Richard Trubshaw in 1738 and separated from Stoke-upon-Trent in 1807.',
+        'Shows the solid stone church rebuilt by Staffordshire mason Richard Trubshaw in 1738.',
+    },
+    {
+      file: 'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
+      paragraphIndex: 3,
+      whatItShows:
+        'An archival Caldon Canal survey sheet tracing the Norton-in-the-Moors, Foxley, and Milton edge.',
+      whyItMatters:
+        'Places the moorland parish described by Samuel Lewis in 1831 right above the Caldon Canal.',
     },
     {
       file: 'pasttrack_1964_biddulph_valley_norton_colliery_33197.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 6,
       whatItShows:
-        'A June 1964 Bert Bentley view of the Biddulph Valley railway branch running beside Norton Colliery.',
+        'Bert Bentley’s June 1964 view of the Biddulph Valley railway curving beside Norton Colliery.',
       whyItMatters:
-        'Illustrates the coal-mining landscape whose working families prompted Norton’s 1876 School Board bye-laws.',
+        'Shows the deep coal pit and rail link that transformed Norton’s rural lanes into a mining community.',
     },
     {
       file: 'commons_2022_st_bartholomew_norton_7375703.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
-        'An April 2022 modern comparison view of the Grade II Church of St Bartholomew in Norton-in-the-Moors (NHLE 1195835).',
+        'An April 2022 view of St Bartholomew’s stone tower and nave standing on the moorland ridge.',
       whyItMatters:
-        'Shows the historic stone nave and J. H. Beckett’s First World War chapels standing intact on the moorland ridge today.',
+        'Frames the Grade II church tower housing John Taylor’s full ring of eight bells above Norton-in-the-Moors today.',
     },
   ],
   'hanley-libraries-museum-art-school': [
