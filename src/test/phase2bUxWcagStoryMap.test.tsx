@@ -156,7 +156,7 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     }
   });
 
-  it('uses verified photographic covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with 4–6 paragraphs', () => {
+  it('uses verified photographic covers for the 5 swapped stories and keeps secret-wwi-gas-depot hook factual with expanded Wave 7 paragraphs', () => {
     const expectedCovers: Record<string, { file: string; landscape: boolean }> = {
       'corridor-nonconformist-chapels': {
         file: 'pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg',
@@ -197,8 +197,8 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
 
     const gasStory = LOCAL_STORIES.find((s) => s.id === 'secret-wwi-gas-depot');
     expect(gasStory).toBeDefined();
-    expect(gasStory?.paragraphs.length).toBeGreaterThanOrEqual(4);
-    expect(gasStory?.paragraphs.length).toBeLessThanOrEqual(6);
+    expect(gasStory?.paragraphs.length).toBeGreaterThanOrEqual(8);
+    expect(gasStory?.paragraphs.length).toBeLessThanOrEqual(20);
     const gasText = [gasStory?.title, gasStory?.hook, ...(gasStory?.paragraphs ?? [])].join(' ');
     expect(gasText).toContain('650,000');
     expect(gasText).toContain('459');

@@ -93,7 +93,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(74);
+    expect(unpinned.length).toBe(86);
     expect(unpinned.some((e) => e.sourceId === 'flickr_b4b_49958628388')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_6088781')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_8007773')).toBe(true);
@@ -114,8 +114,6 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
     const expectedAnchors: ReadonlyArray<readonly [string, string]> = [
       ['street-rails-to-motor-buses-pet-pmt', 'flickr_b4b_4603814891'],
       ['street-rails-to-motor-buses-pet-pmt', 'flickr_b4b_53716175900'],
-      ['staffordshire-potteries-waterworks', 'flickr_b4b_30594744584'],
-      ['narrowboats-caldon-canal', 'geograph_b4b_8440249'],
       ['glowing-steel-ivy-house-foundry', 'commons_b4b_62'],
       ['deep-pit-sneyd-and-mossfield-disasters', 'flickr_b4b_5642930057'],
     ];
@@ -137,7 +135,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(42);
+    expect(storyMatched.length).toBe(30);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

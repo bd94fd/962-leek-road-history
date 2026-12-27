@@ -67,7 +67,7 @@ ALL_TONES = (
     "investigative",
 )
 
-# Stories upgraded to the Expanded From-0 Craft & Inline Photo Cohesion standard (Waves 1–6 of 8)
+# Stories upgraded to the Expanded From-0 Craft & Inline Photo Cohesion standard (Waves 1–7 of 8)
 EXPANDED_STORY_IDS: frozenset[str] = frozenset(
     {
         "962-leek-road-trent-terrace",
@@ -118,6 +118,14 @@ EXPANDED_STORY_IDS: frozenset[str] = frozenset(
         "milton-fenton-manor-branch-railways",
         "milton-village-parish-and-cruck-house",
         "monks-of-hulton-abbey",
+        "narrowboats-caldon-canal",
+        "northwood-park-schools-and-loop-line",
+        "norton-in-the-moors-and-st-bartholomews",
+        "potteries-unrest-1842-and-clean-air",
+        "potters-lead-poisoning-and-silicosis",
+        "secret-wwi-gas-depot",
+        "shelton-bar-ironworks-and-corridor-industry",
+        "staffordshire-potteries-waterworks",
     }
 )
 
