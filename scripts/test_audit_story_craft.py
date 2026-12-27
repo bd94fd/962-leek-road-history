@@ -195,7 +195,7 @@ class AuditStoryCraftTests(unittest.TestCase):
         )
         failures = audit.evaluate_craft_gates(dense_story, readability, [], [])
         self.assertTrue(
-            any("paragraphIndex 0 has 4 inline photo cues (> 3)" in f for f in failures),
+            any("paragraphIndex 0 has 4 inline photo cues (> 1)" in f for f in failures),
             failures,
         )
         self.assertTrue(
@@ -338,21 +338,21 @@ class AuditStoryCraftTests(unittest.TestCase):
         self.assertFalse(sparse_res["ok"])
         self.assertLess(sparse_res["reverseRecall"], 0.7)
 
-    def test_expanded_story_craft_and_photo_cohesion_gate(self) -> None:
+    def test_global_expanded_story_craft_and_photo_cohesion_gate(self) -> None:
+        self.assertFalse(hasattr(audit, "EXPANDED_STORY_IDS"))
         readability = {
             "fkGrade": 7.8,
             "avgSentenceWords": 15.0,
             "maxSentenceWords": 22,
         }
-        expanded_id = next(iter(audit.EXPANDED_STORY_IDS))
         long_para = (
             "In 1933 the Sutton Dwellings Trust began building brick homes along Greasley Road in Abbey Hulton. "
             "Families moving from crowded Hanley courts gained sunny front gardens, indoor baths, and clean air on the hillside. "
             "By 1938 hundreds of families had settled into the new streets beside Whitehouse Road and Barratt Gardens."
         )
-        # 10 paragraphs -> > 450 words, allows up to 4 em-dashes, requires <= 1 photo per paragraph + topic cohesion
-        good_expanded = _sample_story(
-            id=expanded_id,
+        # Global gate applies to any Story ID: 8..20 paragraphs, >= 450 body words, <= 4 em-dashes, <= 1 photo per paragraph + topic cohesion
+        good_story = _sample_story(
+            id="any-arbitrary-story-id",
             hook="A bright new hilltop estate — built for working families — reshaped Abbey Hulton.",
             paragraphs=[long_para for _ in range(10)],
             spotToday="Look along Greasley Road — the stonework still marks the estate.",
@@ -372,11 +372,11 @@ class AuditStoryCraftTests(unittest.TestCase):
                 },
             ],
         )
-        self.assertEqual(audit.evaluate_craft_gates(good_expanded, readability, [], []), [])
+        self.assertEqual(audit.evaluate_craft_gates(good_story, readability, [], []), [])
 
         # Too few paragraphs + too few words + stacked 2 photos + off-topic photo + out-of-range index
-        bad_expanded = _sample_story(
-            id=expanded_id,
+        bad_story = _sample_story(
+            id="any-arbitrary-story-id",
             paragraphs=["Short paragraph about Bucknall station." for _ in range(5)],
             inlinePhotos=[
                 {
@@ -399,9 +399,9 @@ class AuditStoryCraftTests(unittest.TestCase):
                 },
             ],
         )
-        failures = audit.evaluate_craft_gates(bad_expanded, readability, [], [])
-        self.assertTrue(any("expanded story paragraphs.length=5" in f for f in failures), failures)
-        self.assertTrue(any("expanded story bodyWords=" in f for f in failures), failures)
+        failures = audit.evaluate_craft_gates(bad_story, readability, [], [])
+        self.assertTrue(any("paragraphs.length=5 (must be 8..20)" in f for f in failures), failures)
+        self.assertTrue(any("bodyWords=" in f and "< 450" in f for f in failures), failures)
         self.assertTrue(any("lacks topic cohesion with paragraphs[0]" in f for f in failures), failures)
         self.assertTrue(any("paragraphIndex 0 has 2 inline photo cues (> 1)" in f for f in failures), failures)
         self.assertTrue(any("out-of-range paragraphIndex=9" in f for f in failures), failures)

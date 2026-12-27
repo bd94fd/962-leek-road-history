@@ -48,7 +48,7 @@ describe('Batch 4A — 140 Verified Staffordshire Past Track (100) & ThePotterie
           entry.sourceId.startsWith('thepotteries_b4a_')) &&
         entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(93);
+    expect(unpinned.length).toBe(105);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -91,7 +91,7 @@ describe('Batch 4A — 140 Verified Staffordshire Past Track (100) & ThePotterie
           entry.sourceId.startsWith('thepotteries_b4a_')) &&
         entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(47);
+    expect(storyMatched.length).toBe(35);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

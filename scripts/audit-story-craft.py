@@ -67,67 +67,11 @@ ALL_TONES = (
     "investigative",
 )
 
-# Stories upgraded to the Expanded From-0 Craft & Inline Photo Cohesion standard (Waves 1–7 of 8)
-EXPANDED_STORY_IDS: frozenset[str] = frozenset(
-    {
-        "962-leek-road-trent-terrace",
-        "abbey-hulton-interwar-estates-sutton-dwellings",
-        "bagnall-and-corridor-churches",
-        "bentilee-ubberley-postwar-renewal",
-        "berry-hill-colliery-and-brickworks",
-        "botteslow-eastwood-industrial-corridor",
-        "botteslow-manor-brook-house",
-        "bucknall-farms-allotments-charities",
-        "bucknall-hospital-and-ash-hall",
-        "canal-milemarker-winding-hole",
-        "carmountside-and-bucknall-war-memorials",
-        "coal-miners-under-bucknall",
-        "corridor-breweries-bakeries-and-markets",
-        "corridor-brickworks-and-marl-holes",
-        "corridor-catholic-missions-and-parishes",
-        "corridor-cinemas-dance-halls",
-        "corridor-colour-glaze-chemical-works",
-        "corridor-coops-workingmens-clubs-and-retail",
-        "corridor-friendly-societies-unions-whitley-council",
-        "corridor-hartshill-infirmary-and-workhouse",
-        "corridor-home-front-civil-defence",
-        "corridor-inns-and-pubs",
-        "corridor-nonconformist-chapels",
-        "corridor-policing-courts-and-elections",
-        "corridor-post-office-savings-building-societies",
-        "corridor-sanitary-ware-and-china-works",
-        "corridor-secondary-nursery-catholic-schools",
-        "corridor-sewage-destructor-baths",
-        "corridor-sporting-grounds-and-clubs",
-        "deep-pit-sneyd-and-mossfield-disasters",
-        "eastwood-emma-bridgewater-pottery",
-        "etruria-hall-wedgwood-and-1930-pageant",
-        "finney-gardens-brass-bands",
-        "glowing-steel-ivy-house-foundry",
-        "hanley-cemetery-and-victorian-parishes",
-        "hanley-etruria-gasworks-and-junction",
-        "hanley-fire-brigade-and-berry-hill-rescue",
-        "hanley-libraries-museum-art-school",
-        "hanley-markets-halls-and-theatres",
-        "hanley-park-and-joiners-square",
-        "hanley-pottery-bucknall-new-road",
-        "hardmans-tar-works-milton-works",
-        "hazelhurst-aqueduct-and-upper-caldon",
-        "job-meigh-ash-hall-estate",
-        "medieval-buckenhale-manor-and-subsidies",
-        "milton-fenton-manor-branch-railways",
-        "milton-village-parish-and-cruck-house",
-        "monks-of-hulton-abbey",
-        "narrowboats-caldon-canal",
-        "northwood-park-schools-and-loop-line",
-        "norton-in-the-moors-and-st-bartholomews",
-        "potteries-unrest-1842-and-clean-air",
-        "potters-lead-poisoning-and-silicosis",
-        "secret-wwi-gas-depot",
-        "shelton-bar-ironworks-and-corridor-industry",
-        "staffordshire-potteries-waterworks",
-    }
-)
+# Permanent global Expanded From-0 Craft & Inline Photo Cohesion Gate (all 64 Stories)
+MIN_STORY_PARAGRAPHS = 8
+MAX_STORY_PARAGRAPHS = 20
+MIN_STORY_BODY_WORDS = 450
+MAX_INLINE_PHOTOS_PER_PARAGRAPH = 1
 
 COHESION_STOP_WORDS: frozenset[str] = frozenset(
     {
@@ -642,19 +586,17 @@ def evaluate_craft_gates(
     wider_leaks: list[str],
     manifest_by_file: dict[str, dict[str, Any]] | None = None,
 ) -> list[str]:
-    """Evaluate all craft gates (including Expanded From-0 gates) and return failure messages."""
+    """Evaluate permanent global Expanded From-0 craft and photo-cohesion gates for every Story."""
     failures: list[str] = []
     paragraphs = story["paragraphs"]
-    is_expanded = story.get("id") in EXPANDED_STORY_IDS
 
-    if is_expanded:
-        if not (8 <= len(paragraphs) <= 20):
-            failures.append(f"expanded story paragraphs.length={len(paragraphs)} (must be 8..20)")
-        body_words = len(re.findall(r"[A-Za-z0-9’'-]+", " ".join(paragraphs)))
-        if body_words < 450:
-            failures.append(f"expanded story bodyWords={body_words} (< 450)")
-    elif not (4 <= len(paragraphs) <= 20):
-        failures.append(f"paragraphs.length={len(paragraphs)} (must be 4..20)")
+    if not (MIN_STORY_PARAGRAPHS <= len(paragraphs) <= MAX_STORY_PARAGRAPHS):
+        failures.append(
+            f"paragraphs.length={len(paragraphs)} (must be {MIN_STORY_PARAGRAPHS}..{MAX_STORY_PARAGRAPHS})"
+        )
+    body_words = len(re.findall(r"[A-Za-z0-9’'-]+", " ".join(paragraphs)))
+    if body_words < MIN_STORY_BODY_WORDS:
+        failures.append(f"bodyWords={body_words} (< {MIN_STORY_BODY_WORDS})")
 
     if readability["fkGrade"] > 9.5:
         failures.append(f"fkGrade={readability['fkGrade']} > 9.5")
@@ -670,7 +612,7 @@ def evaluate_craft_gates(
 
     body_for_dashes = " ".join([story["hook"], *paragraphs, story["spotToday"], story["didYouKnow"]])
     em_dash_count = body_for_dashes.count("—")
-    em_dash_limit = 4 if len(paragraphs) >= 8 else 2
+    em_dash_limit = 4
     if em_dash_count > em_dash_limit:
         failures.append(f"em-dashes={em_dash_count} > {em_dash_limit}")
 
@@ -702,14 +644,13 @@ def evaluate_craft_gates(
             )
         else:
             cues_by_para[p_idx] += 1
-            if is_expanded:
-                m_cap = ""
-                if manifest_by_file and cue["file"] in manifest_by_file:
-                    m_cap = str(manifest_by_file[cue["file"]].get("caption") or "")
-                if not has_inline_photo_cohesion(paragraphs[p_idx], cue, m_cap):
-                    failures.append(
-                        f"expanded story inline photo {cue['file']} lacks topic cohesion with paragraphs[{p_idx}]"
-                    )
+            m_cap = ""
+            if manifest_by_file and cue["file"] in manifest_by_file:
+                m_cap = str(manifest_by_file[cue["file"]].get("caption") or "")
+            if not has_inline_photo_cohesion(paragraphs[p_idx], cue, m_cap):
+                failures.append(
+                    f"inline photo {cue['file']} lacks topic cohesion with paragraphs[{p_idx}]"
+                )
         raw_what = str(cue.get("whatItShows") or "").strip()
         if raw_what:
             norm_what = re.sub(r"\s+", " ", raw_what.lower())
@@ -733,11 +674,10 @@ def evaluate_craft_gates(
             else:
                 seen_why[norm_why] = cue["file"]
 
-    max_cues_per_para = 1 if is_expanded else 3
     for p_idx, count in sorted(cues_by_para.items()):
-        if count > max_cues_per_para:
+        if count > MAX_INLINE_PHOTOS_PER_PARAGRAPH:
             failures.append(
-                f"paragraphIndex {p_idx} has {count} inline photo cues (> {max_cues_per_para})"
+                f"paragraphIndex {p_idx} has {count} inline photo cues (> {MAX_INLINE_PHOTOS_PER_PARAGRAPH})"
             )
 
     if wider_leaks:
