@@ -1385,51 +1385,44 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'glowing-steel-ivy-house-foundry': [
     {
-      file: 'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
-      paragraphIndex: 0,
-      whatItShows: "Goodwin's Engineering Works and Foundry on Ivy House Road in September 1963.",
-      whyItMatters:
-        'Shows the Victorian street frontage and workshop roofs eighty years after the first 1883 casting.',
-    },
-    {
-      file: 'commons_2011_goodwin_filling_the_ladle.jpg',
-      paragraphIndex: 2,
+      file: 'geograph_2015_caldon_canal_south_east_of_hanley_5578065.jpg',
+      paragraphIndex: 1,
       whatItShows:
-        'Liquid steel pouring into a giant foundry ladle inside Goodwin Steel Castings in January 2011.',
+        'The straight cut of the Caldon Canal running south-east of Hanley beside the Ivy House industrial banks in July 2015.',
       whyItMatters:
-        'Captures the raw heat and scale of heavy steel casting still carried out beside the towpath.',
-    },
-    {
-      file: 'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Surviving bottle kilns at the former Bullers Works beside the Caldon Canal in July 2008.',
-      whyItMatters:
-        "Marks Goodwin's industrial neighbour, which fired high-voltage electrical porcelain along the same canal reach.",
-    },
-    {
-      file: 'flickr_2011_6407418663_not_sure_whether_i_m_a_fan_of_this.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Canalside industrial pipework and brickwork along the Ivy House corridor in Hanley.',
-      whyItMatters:
-        'Shows surviving canalside pipework and heavy brickwork beside the old Ivy House industrial yards.',
+        'Traces the exact canal reach that brought coal, pig iron, and sand barges straight to the foundry wharves.',
     },
     {
       file: 'commons_2015_ivy_house_lift_bridge_near_hanley_5578802.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Ivy House Lift Bridge near Hanley, Stoke-on-Trent in Ivy House, Hanley, Stoke-on-Trent (July 2015).',
-      whyItMatters:
-        'Highlights the Ivy House lift bridge where narrowboats still pass inches from the site of the former iron foundry.',
-    },
-    {
-      file: 'geograph_2015_caldon_canal_south_east_of_hanley_5578065.jpg',
       paragraphIndex: 2,
       whatItShows:
-        'Caldon Canal south-east of Hanley, Stoke-on-Trent in Ivy House, Hanley, Stoke-on-Trent (July 2015).',
+        'Ivy House Lift Bridge spanning the Caldon Canal right beside Goodwin’s foundry yard in July 2015.',
       whyItMatters:
-        'Traces the straight canal cut south-east of Hanley that once carried raw iron and coal straight to foundry wharves.',
+        'Shows the steel lift bridge where wagons rolled finished iron gear out onto Leek Road while narrowboats glided past the workshops.',
+    },
+    {
+      file: 'commons_2011_goodwin_filling_the_ladle.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Molten steel pouring into a giant swinging ladle inside Goodwin Steel Castings in January 2011.',
+      whyItMatters:
+        'Captures the raw heat and heavy furnace work inside the Ivy House foundry bays.',
+    },
+    {
+      file: 'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Preserved brick bottle kilns at the former Bullers Works beside the Caldon Canal in July 2008.',
+      whyItMatters:
+        'Marks Goodwin’s electrical-porcelain neighbour, incorporated in 1890 along the very same canal stretch.',
+    },
+    {
+      file: 'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Bert Bentley’s September 1963 view of Goodwin’s Engineering Works and Foundry on Ivy House Road.',
+      whyItMatters:
+        'Shows the Victorian street frontage and workshop roofs eighty years after the foundry’s first 1883 casting.',
     },
   ],
   'hanley-pottery-bucknall-new-road': [
@@ -1627,88 +1620,74 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-park-and-joiners-square': [
     {
-      file: 'potteries_1930_parks_hanley_12_post_chartist.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'A 1930 postcard view of Hanley Park commemorating the Potteries Chartist heritage along the Cauldon Grounds.',
-      whyItMatters:
-        'Connects Hanley’s Victorian civic park with the nineteenth-century working-class reform movement across the Six Towns.',
-    },
-    {
-      file: 'commons_2006_hanley_park_lake_129296.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Hanley Park Lake (27 February 2006, photographed by Phil Eptlett).',
-      whyItMatters:
-        'Shows the broad ornamental boating lake laid out by Thomas Mawson in the 1890s to give industrial Hanley and Joiners Square open water and public parkland.',
-    },
-    {
       file: 'thepotteries_1952_streets_hanley_hampton_st_1952_map_joiner_sq.jpg',
       paragraphIndex: 0,
       whatItShows:
-        '1952 Map of Joiners Square and Hampton Street, Hanley in Hanley (1952, ThePotteries.org).',
+        'A 1952 street map of Joiners Square and Hampton Street showing the tightly packed yards beside Hanley Park.',
       whyItMatters:
-        'Maps Joiners Square and Hampton Street in 1952, showing the dense industrial neighbourhood bordering Hanley Park and Leek Road.',
+        'Maps the dense industrial neighbourhood of clay works and terraced streets bordering the park edge.',
+    },
+    {
+      file: 'commons_2006_hanley_park_lake_129296.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The broad ornamental boating lake inside Hanley Park, photographed in February 2006.',
+      whyItMatters:
+        'Shows the open water Thomas Mawson carved across scarred clay ground when Hanley Park opened in 1897.',
     },
     {
       file: 'commons_2005_hanley_hanley_park.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 4,
       whatItShows:
-        'Thomas Mawson’s landscaped paths and green lawns inside Grade II* Registered Hanley Park.',
+        'Thomas Mawson’s sweeping green lawns and tree-lined walks inside Hanley Park in July 2005.',
       whyItMatters:
-        'Shows the grand Victorian civic park opened in 1897 as a green sanctuary for Potteries families.',
-    },
-    {
-      file: 'commons_2002_all_saints_church_joiners_square_344847.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'All Saints Church, Joiners Square in Joiners Square, Hanley, Stoke-on-Trent (January 2002).',
-      whyItMatters:
-        'Shows All Saints Church standing watch over Joiners Square, a Victorian landmark at the gateway to Leek Road.',
-    },
-    {
-      file: 'commons_2012_looking_towards_joiners_square_3236146.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Looking towards Joiners square in Joiners Square, Hanley, Stoke-on-Trent (November 2012).',
-      whyItMatters:
-        'Looks down the busy approach into Joiners Square where main roads, former tram routes, and the canal all meet.',
+        'Captures the bright Victorian parkland where Sunday crowds gathered for bandstand music and fresh air.',
     },
     {
       file: 'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
-        'Bert Bentley’s 1963 photograph of the Caldon Canal skirting the edge of Hanley Park.',
+        'Bert Bentley’s September 1963 photograph of the Caldon Canal passing straight through Hanley Park.',
       whyItMatters:
-        'Captures how the working waterway and Mawson’s landscaped parkland met right beside Joiners Square.',
-    },
-    {
-      file: 'flickr_2008_2334828464_hanley_park_stoke_on_trent_6.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Hanley Park grounds and mature trees photographed in 2008.',
-      whyItMatters:
-        'Highlights the Victorian public park laid out right beside the Caldon Canal between Shelton and Joiners Square.',
+        'Shows how Mawson wove the working waterway right through the middle of the landscaped lawns.',
     },
     {
       file: 'commons_2019_cruising_through_hanley_park_in_st_6367458.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 6,
       whatItShows:
-        'Cruising through Hanley Park in Stoke-on-Trent in Hanley, Stoke-on-Trent (September 2019).',
+        'A narrowboat cruising beneath the leafy ornamental bridges of Hanley Park in September 2019.',
       whyItMatters:
-        'Shows a narrowboat gliding under the leafy bridges of Hanley Park along the Caldon Canal.',
+        'Illustrates how canal boats still glide quietly through the centre of the park just as they did in Victorian days.',
     },
     {
       file: 'flickr_2023_52841101782_bullers_co_joiners_sq_hanley.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Bullers & Co electrical porcelain premises at Joiners Square, Hanley, in 2023.',
+      paragraphIndex: 7,
+      whatItShows:
+        'Former Bullers electrical porcelain premises beside Joiners Square photographed in 2023.',
       whyItMatters:
-        'Links the Joiners Square industrial hub to the wider Hanley and Milton electrical-porcelain trade.',
+        'Highlights the heavy industrial neighbour whose kilns stood just beyond Hanley Park’s green boundary.',
     },
     {
-      file: 'commons_2013_hanley_park_3570291.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Hanley Park in Hanley, Stoke-on-Trent (July 2013).',
+      file: 'commons_2002_all_saints_church_joiners_square_344847.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'Grade II listed All Saints Church rising above Joiners Square in January 2002.',
       whyItMatters:
-        'Captures the broad lawns and mature trees of Thomas Mawson’s Victorian park, built to give potters clean air.',
+        'Shows the Victorian stone spire that watched over potters, boatmen, and shoppers crossing the junction.',
+    },
+    {
+      file: 'commons_2012_looking_towards_joiners_square_3236146.jpg',
+      paragraphIndex: 9,
+      whatItShows: 'A November 2012 view looking down the busy road approach into Joiners Square.',
+      whyItMatters:
+        'Frames the bustling eastern gateway where main roads, former tram routes, and the canal meet.',
+    },
+    {
+      file: 'potteries_1930_parks_hanley_12_post_chartist.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'A 1930 Hanley Park postcard commemorating the Potteries Chartist speeches along the old Cauldon Grounds.',
+      whyItMatters:
+        'Connects Hanley’s beloved civic park with the proud working-class history of the Six Towns.',
     },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
@@ -1854,26 +1833,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'finney-gardens-brass-bands': [
     {
       file: 'potteries_1898_map_finney_gardens.png',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        '1898 large-scale map showing the sixteen-acre layout of Finney Gardens beside the River Trent.',
+        'An 1898 large-scale map tracing the sixteen-acre layout of Finney Gardens beside the River Trent and Bucknall station.',
       whyItMatters:
-        'Maps the Victorian pleasure grounds at the height of their rose shows, brass band contests, and footraces.',
+        'Maps Theophilus Cartlidge’s Victorian pleasure grounds at the height of their summer rose shows, brass bands, and footraces.',
     },
     {
       file: 'flickr_1956_35913183623_rally_in_the_bucknall_park_1956.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'A 1956 public rally on the levelled green playing fields of Bucknall Park.',
-      whyItMatters:
-        'Shows how the filled-in Victorian hollow became the open community park still enjoyed by Bucknall families today.',
-    },
-    {
-      file: 'pasttrack_1970_royal_doulton_brass_band_trentham_gard_13586.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 9,
       whatItShows:
-        'Royal Doulton Brass Band, Trentham Gardens in Longton (c. 1970–1979, Staffordshire Past Track 13586).',
+        'A crowded 1956 public rally gathered on the levelled green playing fields of Bucknall Park.',
       whyItMatters:
-        'Captures the Potteries works brass-band tradition performing in public at Trentham Gardens.',
+        'Shows how the filled-in Victorian hollow grew into the open community park still enjoyed by Bucknall families.',
     },
   ],
   'carmountside-and-bucknall-war-memorials': [
@@ -2447,114 +2419,49 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'pasttrack_1969_etruria_gasworks_17655.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Etruria Gasworks and its towering gasholders photographed between 1969 and 1971.',
+        'Towering coal-gas holders at Etruria Gasworks photographed between 1969 and 1971.',
       whyItMatters:
-        'Shows the massive coal-gas utility complex that lit Hanley and Bucknall before electricity took over.',
-    },
-    {
-      file: 'flickr_2014_16057313410_etruria_junction.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Etruria Junction where the Caldon Canal leaves the Trent & Mersey Canal in 2014.',
-      whyItMatters:
-        'Marks the western gateway of the Caldon Canal corridor that runs east past Hanley and Bucknall.',
+        'Shows the massive gasworks complex that lit Hanley and Bucknall streets before electric switches took over.',
     },
     {
       file: 'commons_2004_the_start_of_the_caldon_canal_315837.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'The start of the Caldon Canal at Etruria Junction in 2004.',
+      paragraphIndex: 1,
+      whatItShows:
+        'The junction basin at Etruria where the Caldon Canal branches east off the Trent and Mersey Canal in 2004.',
       whyItMatters:
-        'Frames the exact basin where the Caldon Canal branches east off the Trent & Mersey Canal.',
+        'Frames the exact waterway turning that fed coal, clay, and lime boats into the Hanley industrial valley.',
     },
     {
       file: 'potteries_1969_hanley_electricity_works_bethesda_road_h_image.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'Hanley Electricity Works on Bethesda Road (photographed in 1969, depicting the 1894 municipal power station).',
+        'A 1969 view of Hanley’s red-brick 1894 municipal electricity works on Bethesda Road.',
       whyItMatters:
-        'Preserves the Victorian red-brick generating station that first brought electric light to Hanley.',
-    },
-    {
-      file: 'geograph_2019_etruria_industrial_museum_etruscan_bone_6334017.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Etruria Industrial Museum and the Etruscan Bone & Stone Mill in 2019.',
-      whyItMatters:
-        'Shows the surviving steam-powered flint and bone mill right beside Etruria Junction on the Caldon Canal.',
-    },
-    {
-      file: 'commons_1990_etruria_industrial_museum_6904428.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'Etruria Industrial Museum buildings beside the canal junction in 1990.',
-      whyItMatters:
-        'Shows the restored nineteenth-century bone and stone mill soon after its preservation as a working museum.',
+        'Preserves the Victorian generating station the Mayor of Hanley switched on in July 1894.',
     },
     {
       file: 'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
-        'An August 1933 aerial view of Stoke-on-Trent Corporation Electricity Works beside the Caldon Canal.',
+        'An August 1933 aerial view of Stoke-on-Trent Corporation Electricity Works steaming beside the Caldon Canal and flint mills.',
       whyItMatters:
-        'Shows how the generating station drew cooling water straight from the canal network.',
-    },
-    {
-      file: 'pasttrack_undated_canal_at_stoke_station_17683.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The canal near Stoke Station with electric railway gantries and the tall gasworks holder behind (c.1970s).',
-      whyItMatters:
-        'Shows how canals, gasworks, and electrified railways shared the same narrow industrial valley.',
+        'Shows how the generating station pulled cooling water directly from the canal cut to keep its turbines turning.',
     },
     {
       file: 'flickr_1975_40239873532_etruria_former_junction.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Former Etruria Junction railway lines and industrial backdrop in 1975.',
+      paragraphIndex: 6,
+      whatItShows:
+        'Former railway lines and industrial sidings at Etruria Junction photographed in 1975.',
       whyItMatters:
-        'Records the rail interchange that linked Hanley, Shelton Bar, and the Caldon Canal corridor to the main line.',
+        'Records the busy rail interchange that once rolled coal wagons straight to the gasworks and generating boilers.',
     },
     {
       file: 'commons_2024_aerial_hanley_park.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 9,
       whatItShows:
-        'A September 2024 aerial view over Hanley Park and the Caldon Canal beside the former Ridgway Road Power Station.',
+        'A September 2024 aerial view over Hanley Park and the Caldon Canal beside the former Ridgway Road power station.',
       whyItMatters:
-        'Reveals the clear skies over the corridor decades after clean-air laws ended the coal-smoke era.',
-    },
-    {
-      file: 'geograph_2015_canal_bridge_in_etruria_stoke_on_trent_6883423.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Canal bridge in Etruria, Stoke-on-Trent, photographed in 2015.',
-      whyItMatters:
-        'Illustrates the brick and iron crossings threading the Etruria canal and gasworks basin.',
-    },
-    {
-      file: 'commons_1995_etruria_station_3461833.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Etruria Station photographed by Ben Brooksbank in 1995.',
-      whyItMatters:
-        'Documents the West Coast Main Line station beside Etruria Junction a decade before its 2005 closure.',
-    },
-    {
-      file: 'commons_1986_stoke_garden_festival_1986_280767.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Stoke-on-Trent National Garden Festival on the reclaimed Etruria and Shelton Bar site in July 1986.',
-      whyItMatters:
-        'Captures the landmark 1986 regeneration that transformed heavy steelworks ground into Festival Park.',
-    },
-    {
-      file: 'commons_1990_etruria_industrial_museum_boiler_6904468.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'The historic coal-fired boiler at Etruria Industrial Museum in 1990.',
-      whyItMatters:
-        'Reveals the steam plant that powered grinding pans preparing raw materials for Potteries potbanks.',
-    },
-    {
-      file: 'pasttrack_1964_longport_gas_works_canal_street_stoke_35633.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Longport Gas Works, Canal Street., Stoke-on-Trent in Etruria (April 1964, Staffordshire Past Track 35633).',
-      whyItMatters:
-        'Documents the gasworks, street-lamp maintenance, and railway junctions that powered the Etruria, Shelton, and Hanley corridor.',
+        'Reveals clean modern skies over the valley decades after Smoke Control Orders cleared the winter smog.',
     },
   ],
   'corridor-nonconformist-chapels': [
@@ -2962,111 +2869,59 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-fire-brigade-and-berry-hill-rescue': [
     {
-      file: 'pasttrack_1910_burslem_fire_brigade_6570.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Burslem Fire Brigade in Burslem (c. 1910–1920, Staffordshire Past Track 6570).',
-      whyItMatters:
-        'Shows Burslem’s uniformed firemen posed with their polished brass engine around 1910.',
-    },
-    {
-      file: 'pasttrack_1977_fire_station_fenton_6872.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Fire Station, Fenton in Hanley (1977, Staffordshire Past Track 6872).',
-      whyItMatters:
-        'Documents Fenton’s brick fire station in 1977, part of the citywide network backing up Hanley and Berry Hill crews.',
-    },
-    {
-      file: 'flickr_2005_5934164263_hanley_fire_station.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Hanley Fire station in Hanley, Stoke-on-Trent (July 2005).',
-      whyItMatters:
-        'Shows Hanley Fire Station in 2005 with its appliance bay doors facing the busy ring road.',
-    },
-    {
-      file: 'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Berry Hill Mines Rescue Station in Hanley, photographed by Bert Bentley in May 1963.',
-      whyItMatters:
-        "Shows the brick headquarters where North Staffordshire's breathing-apparatus teams stayed on standby for pit emergencies.",
-    },
-    {
-      file: 'pasttrack_1949_the_theatre_royal_hanley_after_the_23615.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'The gutted shell of Hanley’s Theatre Royal on Pall Mall after the June 1949 fire.',
-      whyItMatters:
-        'Demonstrates the major town-centre blazes that tested Stoke-on-Trent’s newly reorganised post-war fire brigade.',
-    },
-    {
-      file: 'pasttrack_1945_glebe_colliery_fenton_mines_rescue_tea_17811.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Glebe colliery Fenton, Mines Rescue team in Fenton (c. 1945–1950, Staffordshire Past Track 17811).',
-      whyItMatters:
-        'Portrays Fenton’s Glebe Colliery rescue squad in breathing gear, trained to enter smoke-filled underground roadways.',
-    },
-    {
       file: 'pasttrack_slater_s_fireclay_pit_berry_hill_sto_39159.jpg',
       paragraphIndex: 2,
-      whatItShows: "Slater's Fireclay Pit at Berry Hill, photographed in May 1963.",
-      whyItMatters:
-        'Illustrates the rugged mining and marl-pit terrain directly beside the Berry Hill rescue station.',
-    },
-    {
-      file: 'pasttrack_1909_longton_fire_brigade_15246.jpg',
-      paragraphIndex: 2,
       whatItShows:
-        'Longton Fire Brigade in Longton (c. 1909–1910, Staffordshire Past Track 15246).',
+        'Bert Bentley’s May 1963 photograph of Slater’s Fireclay Pit cut deep into the Berry Hill hillside.',
       whyItMatters:
-        'Captures Longton’s horse-drawn brigade ready to race through narrow kiln-lined streets before motor appliances arrived.',
-    },
-    {
-      file: 'flickr_2017_33682599093_staffordshire_fire_and_rescue_serv.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Staffordshire Fire & Rescue Service (Hanley) in Hanley, Stoke-on-Trent (April 2017).',
-      whyItMatters:
-        'Shows the modern Staffordshire Fire and Rescue station continuing Hanley’s long tradition of rapid response.',
+        'Illustrates the steep coal and fireclay workings dug across Berry Hill since the early 1800s.',
     },
     {
       file: 'pasttrack_1900_mines_rescue_team_chatterley_whitfield_7028.jpg',
       paragraphIndex: 3,
       whatItShows:
-        'Mines Rescue Team, Chatterley Whitfield, Stoke-on-Trent in Stoke-on-Trent (The Potteries) (c. 1900–1901, Staffordshire Past Track 7028).',
+        'An early North Staffordshire mines rescue team posed in heavy oxygen breathing sets around 1900.',
       whyItMatters:
-        'Records an early North Staffordshire mines rescue team equipped with heavy oxygen sets at the turn of the century.',
+        'Shows the pioneering breathing gear local colliery crews strapped on before entering poisoned underground roadways.',
     },
     {
-      file: 'flickr_2009_3196470725_hanley_fire_station_staffordshire.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Hanley Fire Station, Staffordshire in Hanley, Stoke-on-Trent (January 2009).',
-      whyItMatters:
-        'Captures a 2009 view of Hanley’s central fire station before the later rebuild.',
-    },
-    {
-      file: 'flickr_2026_55334457414_staffordshire_fire_and_rescue_serv.jpg',
-      paragraphIndex: 3,
+      file: 'pasttrack_1949_the_theatre_royal_hanley_after_the_23615.jpg',
+      paragraphIndex: 6,
       whatItShows:
-        'Staffordshire Fire And Rescue Service Hanley Fire Station in Hanley, Stoke-on-Trent (June 2026).',
+        'The smoking, gutted shell of Hanley’s Theatre Royal on Pall Mall after the June 1949 blaze.',
       whyItMatters:
-        'Records Hanley Fire Station in 2026, guarding the same hillside streets where Victorian steam pumps once clattered.',
-    },
-    {
-      file: 'commons_2006_berry_hill_stoke_120585.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Reclaimed green hillside at Berry Hill overlooking Bucknall and Stoke-on-Trent in 2006.',
-      whyItMatters:
-        "Contrasts today's peaceful hilltop open space with the busy colliery and rescue hub that once stood here.",
+        'Demonstrates the major town-centre fires that tested Stoke-on-Trent’s newly reorganised post-war brigade.',
     },
     {
       file: 'pasttrack_1950_stoke_on_trent_fire_brigade_31538.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 7,
       whatItShows:
-        'Stoke-on-Trent Fire Brigade in Longton (c. 1950–1951, Staffordshire Past Track 31538).',
+        'Post-war Stoke-on-Trent Fire Brigade crews lined up beside gleaming red pump escapes around 1950.',
       whyItMatters:
-        'Shows post-war Stoke-on-Trent firefighters lined up beside modernised red pump escapes around 1950.',
+        'Captures the smartly drilled city fire brigade led by honoured officers like William Smith and John Kelly.',
+    },
+    {
+      file: 'pasttrack_berry_hill_mines_rescue_station_hanl_38316.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'Bert Bentley’s May 1963 view of Berry Hill Mines Rescue Station in Hanley.',
+      whyItMatters:
+        'Shows the brick colliery foreground building converted around 1956 into North Staffordshire’s round-the-clock rescue headquarters.',
+    },
+    {
+      file: 'flickr_2005_5934164263_hanley_fire_station.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'Hanley Fire Station’s appliance bay doors facing Lower Bethesda Street and the ring road in July 2005.',
+      whyItMatters:
+        'Records the busy central station whose fast road access was safeguarded by the 1995 traffic order.',
+    },
+    {
+      file: 'commons_2006_berry_hill_stoke_120585.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'Reclaimed green slopes of Berryhill Fields overlooking Bucknall and Stoke-on-Trent in February 2006.',
+      whyItMatters:
+        'Contrasts today’s quiet hilltop walks with the busy colliery shafts and rescue station that once stood here.',
     },
   ],
   'corridor-sporting-grounds-and-clubs': [
@@ -3118,119 +2973,83 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'hanley-markets-halls-and-theatres': [
     {
-      file: 'pasttrack_1833_district_bank_market_square_hanley_8180.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'An 1833 lithograph of the District Bank facing Market Square in Hanley.',
-      whyItMatters:
-        'Preserves one of the earliest visual records of Hanley’s commercial centre before Victorian rebuilding transformed the square.',
-    },
-    {
       file: 'pasttrack_1813_peace_meeting_at_hanley_town_hall_a_docu_16664.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'A printed notice from the Enoch Wood scrapbook calling a peace meeting at Hanley Town Hall on 27 January 1813.',
+        'A printed notice calling a public peace meeting at Hanley Town Hall on 27 January 1813.',
       whyItMatters:
-        "Documents Hanley's early civic meeting hall in the very year Parliament granted the town its 1813 Market Act.",
+        'Documents Hanley’s early civic meeting hall in the very year Parliament granted the 1813 Market Act.',
     },
     {
-      file: 'flickr_1989_337326732_89_hanley_theatre_royal_26.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Hanley Theatre Royal exterior (scanned negative frame 26) (May 1989, photographed by Ian).',
-      whyItMatters:
-        'Preserves rare May 1989 scanned-negative views of Hanley Theatre Royal while it was still open as a working theatre.',
-    },
-    {
-      file: 'bfa_1937_epw053356_fountain_square_hanley.jpg',
+      file: 'pasttrack_1833_district_bank_market_square_hanley_8180.jpg',
       paragraphIndex: 1,
-      whatItShows:
-        'A May 1937 Aerofilms aerial view across Fountain Square and Market Square in Hanley.',
+      whatItShows: 'An 1833 lithograph of the District Bank facing Market Square in Hanley.',
       whyItMatters:
-        'Shows the bustling civic and market geometry created under Hanley’s 1813 and 1825 parliamentary Acts.',
-    },
-    {
-      file: 'pasttrack_1947_theatre_royal_pall_mall_hanley_23613.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'The Pall Mall frontage of the Theatre Royal in Hanley, photographed in 1947.',
-      whyItMatters:
-        'Shows the busy post-war playhouse just two years before the devastating June 1949 fire forced a full rebuild.',
-    },
-    {
-      file: 'thepotteries_1905_postcards_hanley_grand_theatre.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Grand Theatre, Trinity Street, Hanley in Hanley (c. 1905–1915, ThePotteries.org).',
-      whyItMatters:
-        'Shows Edwardian Hanley’s bustling Market Square and Grand Theatre at the height of the town’s commercial and entertainment life.',
-    },
-    {
-      file: 'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Bethesda Methodist Chapel on Albion Street in Hanley in 2017.',
-      whyItMatters:
-        'Stands alongside Hanley Town Hall and Victoria Hall inside the Albion Street Conservation Area designated in 1993.',
-    },
-    {
-      file: 'pasttrack_1963_parliament_square_and_hanley_meat_38605.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Parliament Square and Hanley’s Victorian meat market hall photographed in October 1963.',
-      whyItMatters:
-        'Captures the bustling market-day streetscape at the heart of Hanley before modern shopping-centre redevelopment.',
+        'Preserves one of the earliest views of Hanley’s Georgian commercial centre shortly after the 1825 Improvement Act.',
     },
     {
       file: 'potteries_1934_hanley_market_square_c_1934_image.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows:
-        'Bustling Hanley Market Square around 1934, packed with shoppers and delivery vans.',
+        'Bustling Hanley Market Square around 1934, packed with shoppers, kerbside stalls, and delivery vans.',
       whyItMatters:
-        'Shows the dense Victorian market heart at full tilt when Bucknall and Northwood families rode up the hill to shop.',
+        'Shows Hanley’s interwar shopping hub at full tilt when Bucknall and Northwood families rode up the hill to trade.',
     },
     {
-      file: 'va_b4c_51_o1167425_the_eternal_city_poster.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'A colourful 1904 theatrical poster advertising The Eternal City at Hanley.',
+      file: 'bfa_1937_epw053356_fountain_square_hanley.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'A May 1937 Aerofilms aerial view looking down across Fountain Square and Upper Market Square in Hanley.',
       whyItMatters:
-        'Captures the bold Edwardian street publicity that filled Hanley playhouses night after night.',
+        'Freezes the tight civic grid of banks, awnings, and crowded pavements at the heart of the Six Towns.',
+    },
+    {
+      file: 'pasttrack_1963_parliament_square_and_hanley_meat_38605.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Bert Bentley’s October 1963 photograph of Parliament Square and Hanley’s Victorian Meat Market.',
+      whyItMatters:
+        'Captures the covered market streetscape shortly before post-war shopping-centre clearance swept it away.',
     },
     {
       file: 'va_b4c_52_o1168121_poster_advertising_mrs_wiggs_o.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
-        'A 1904 playbill advertising Mrs. Wiggs of the Cabbage Patch at the Theatre Royal in Hanley.',
+        'A colourful 1904 playbill advertising Mrs. Wiggs of the Cabbage Patch at the Theatre Royal in Hanley.',
       whyItMatters:
-        'Shows touring stage productions drawing packed audiences to Hanley just up the hill from Bucknall New Road.',
+        'Shows how touring stage productions drew packed audiences to Hanley night after night.',
     },
     {
-      file: 'va_b4c_53_o90429_album_compiled_by_the_commerci.jpg',
-      paragraphIndex: 3,
+      file: 'thepotteries_1905_postcards_hanley_grand_theatre.jpg',
+      paragraphIndex: 8,
       whatItShows:
-        'A page from commercial artist George Cooke’s 1903–1905 album sketching performers who appeared at the Grand Theatre of Varieties in Hanley.',
+        'An Edwardian postcard view of the Grand Theatre of Varieties on Trinity Street in Hanley.',
       whyItMatters:
-        'Preserves lively firsthand caricatures of the variety acts who entertained Potteries crowds in Edwardian Hanley.',
+        'Captures the bustling music-hall rival that packed Trinity Street audiences alongside Theatre Royal.',
     },
     {
-      file: 'pasttrack_1963_piccadilly_hanley_38612.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Piccadilly in central Hanley photographed by Bert Bentley in October 1963.',
+      file: 'pasttrack_1947_theatre_royal_pall_mall_hanley_23613.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'The Pall Mall frontage of Hanley’s Theatre Royal photographed in 1947, two years before the fire.',
       whyItMatters:
-        "Preserves the everyday streetscape linking Hanley's shops, cafes, and theatres before modern redevelopment.",
+        'Shows the beloved playhouse whose June 1949 blaze sparked MP Hugh Fraser’s rebuilding plea in Parliament.',
     },
     {
       file: 'pasttrack_1960_ceramic_city_choir_victoria_hall_hanley_6636.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
-        'The Ceramic City Choir performing inside Victoria Hall, Hanley, around 1960–1967.',
+        'The Ceramic City Choir singing inside grand Victoria Hall on Bagnall Street in the 1960s.',
       whyItMatters:
-        "Captures the grand concert hall acoustic that still anchors Hanley's Cultural Quarter today.",
+        'Captures the soaring concert acoustic that paired music with decades of fierce civic debate.',
     },
     {
-      file: 'va_b4c_54_o93807_album_compiled_by_the_commerci.jpg',
-      paragraphIndex: 4,
+      file: 'commons_2017_bethesda_chapel_albion_street_geograph_5614250.jpg',
+      paragraphIndex: 11,
       whatItShows:
-        'A second volume of George Cooke’s 1905–1907 caricatures of variety performers at Hanley’s Grand Theatre.',
+        'Bethesda Methodist Church on Albion Street photographed in November 2017 inside Hanley’s Cultural Quarter.',
       whyItMatters:
-        'Documents the sustained golden age of live entertainment in Hanley’s theatre district.',
+        'Stands alongside Hanley Town Hall and Victoria Hall inside the Albion Street Conservation Area designated in 1993.',
     },
   ],
   'corridor-secondary-nursery-catholic-schools': [
@@ -3389,70 +3208,58 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'hanley-cemetery-and-victorian-parishes': [
     {
       file: 'pasttrack_holy_trinity_church_northwood_30237.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'An 1860 archival view of Holy Trinity Church in Northwood.',
+      paragraphIndex: 2,
+      whatItShows: 'An 1860 archival view of Holy Trinity Church watching over Northwood.',
       whyItMatters:
-        'Captures the Victorian parish church whose 1851 Religious Census return recorded 326 Sunday attendances.',
-    },
-    {
-      file: 'bfa_epw023582.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'A 1928 Aerofilms aerial photograph looking across Hanley Municipal Cemetery and the Cliffe Vale potbanks.',
-      whyItMatters:
-        'Shows the 1860 municipal burial ground laid out to relieve overcrowded Hanley and Shelton churchyards.',
+        'Captures the Victorian parish church created under the 1845 Northwood Peel District order.',
     },
     {
       file: 'commons_2015_st_philip_st_james_milton_4518074.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The Church of St Philip and St James on Leek Road in Milton photographed in June 2015.',
-      whyItMatters:
-        'Stands as a living Victorian parish landmark endowed through four Ecclesiastical Commissioners grants between 1869 and 1897.',
-    },
-    {
-      file: 'pasttrack_1976_potbank_seen_from_cemetery_15357.jpg',
       paragraphIndex: 3,
       whatItShows:
-        'A pottery factory seen rising directly behind the headstones of Hanley Cemetery in 1976.',
+        'The stone Church of Saints Philip and James on Leek Road in Milton, photographed in June 2015.',
       whyItMatters:
-        'Captures the stark Potteries contrast between quiet Victorian burial grounds and working potbanks.',
-    },
-    {
-      file: 'flickr_2019_47471487672_built_in_the_early_english_style.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Holy Trinity Parish Church, Lower Mayer Street, Northwood (2 April 2019, photographed by Gary Sheldon).',
-      whyItMatters:
-        'Shows the Early English Gothic parish church carved out for Victorian Northwood as industrial streets spread eastward toward Hanley Cemetery and the Trent valley.',
+        'Stands as a living Victorian parish landmark backed by four Ecclesiastical Commissioners grants between 1869 and 1897.',
     },
     {
       file: 'flickr_2012_7676451334_hanley_cemetery_033.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'hanley cemetery 033 in Hanley, Stoke-on-Trent (May 2012).',
+      paragraphIndex: 7,
+      whatItShows:
+        'Pale ashlar Gothic stonework of Hanley Municipal Cemetery’s 1860 chapels rising above weathered headstones in May 2012.',
       whyItMatters:
-        'Shows the Gothic stonework of Hanley Cemetery’s Victorian chapels rising above weathered family headstones.',
-    },
-    {
-      file: 'flickr_2012_7676672388_hanley_cemetery_109.jpg',
-      paragraphIndex: 1,
-      whatItShows: 'hanley cemetery 109 in Hanley, Stoke-on-Trent (May 2012).',
-      whyItMatters:
-        'Captures the tree-lined paths laid out when Hanley opened its municipal burial ground away from crowded town churchyards.',
-    },
-    {
-      file: 'geograph_2011_canal_in_stoke_on_trent_7149773.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Canal in Stoke-on-Trent in Hanley, Stoke-on-Trent (September 2011).',
-      whyItMatters:
-        'Shows how the Caldon Canal runs right along the boundary wall of Hanley Cemetery.',
+        'Shows the Grade II listed twin chapels built among dark cypress trees when the new cemetery opened.',
     },
     {
       file: 'commons_2014_the_old_registry_hanley_cemetery_b4b63.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'The Old Registry, Hanley Cemetery in Hanley, Stoke-on-Trent (March 2014).',
+      paragraphIndex: 8,
+      whatItShows:
+        'The stone Old Registry lodge beside Hanley Cemetery’s entrance gates in March 2014.',
       whyItMatters:
-        'Documents the stone registry lodge at the cemetery gates where burial books recorded generations of Hanley families.',
+        'Documents the gatehouse where clerks recorded generations of Hanley, Shelton, and Northwood burials in heavy ledger books.',
+    },
+    {
+      file: 'geograph_2011_canal_in_stoke_on_trent_7149773.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'The quiet canal waterway passing right beside Hanley Cemetery’s boundary wall in September 2011.',
+      whyItMatters:
+        'Shows how closely narrowboats and working water ran beneath the hillside burial paths.',
+    },
+    {
+      file: 'bfa_epw023582.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'A 1928 Aerofilms aerial photograph looking across Hanley Municipal Cemetery straight down onto Cliffe Vale Pottery Works.',
+      whyItMatters:
+        'Reveals the haunting contrast between the neat 1860 burial ground and the smoking potbanks below.',
+    },
+    {
+      file: 'pasttrack_1976_potbank_seen_from_cemetery_15357.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'A working pottery factory rising directly behind mossy headstones in Hanley Cemetery in 1976.',
+      whyItMatters:
+        'Captures the stark Potteries pairing of quiet Victorian graves and industrial skyline.',
     },
   ],
   'staffordshire-potteries-waterworks': [
@@ -4451,7 +4258,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'hanley-libraries-museum-art-school': [
     {
       file: 'pasttrack_1963_the_old_library_and_museum_buildin_38335.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
         'An October 1963 photograph of the Victorian Pall Mall library and museum frontage in Hanley.',
       whyItMatters:
@@ -4459,58 +4266,51 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'potteries_1947_old_1947_the_main_city_museum_and_pot006.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
-        'A 1947 photograph of the old Pall Mall City Museum and Art Gallery facade in central Hanley.',
+        'A 1947 photograph of the cramped Victorian Pall Mall City Museum and Art Gallery facade in Hanley.',
       whyItMatters:
-        'Shows the crowded Victorian gallery rooms that once held Turner loans, Egyptian pottery, and local ceramics.',
+        'Shows the 528-square-yard rooms where Chief Curator A. J. Caddie displayed ceramics, fossils, and loaned paintings.',
     },
     {
       file: 'potteries_1956_new_the_new_city_museum_and_a_pot009.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 7,
       whatItShows:
         'A 1956 view of the newly opened City Museum and Art Gallery on Broad Street, Hanley.',
       whyItMatters:
-        'Marks the postwar break from cramped Pall Mall rooms into purpose-built galleries.',
+        'Marks the bright post-war break from cramped Pall Mall rooms into purpose-built galleries.',
     },
     {
       file: 'pasttrack_1957_city_museum_art_gallery_bethesda_str_6651.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 8,
       whatItShows:
-        'A 1957 photograph of the City Museum and Art Gallery rising along Bethesda Street and Broad Street.',
+        'A 1957 photograph of the City Museum and Art Gallery rising cleanly along Broad Street and Bethesda Street.',
       whyItMatters:
-        'Documents the clean mid-century civic architecture reshaping Hanley’s cultural quarter.',
+        'Documents the crisp mid-century civic architecture reshaping Hanley’s cultural quarter.',
     },
     {
       file: 'pasttrack_1966_the_potteries_museum_from_crown_stre_38336.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 9,
       whatItShows:
-        'A 1966–1968 view looking toward The Potteries Museum from Crown Street in Hanley.',
-      whyItMatters: 'Shows the museum sitting amid Hanley’s post-war town centre redevelopment.',
+        'A 1966–1968 view looking across Hanley’s redevelopment toward The Potteries Museum from Crown Street.',
+      whyItMatters:
+        'Frames the modern museum block just before builders raised the new Central Library beside it.',
     },
     {
       file: 'pasttrack_1968_building_the_city_central_library_38326.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 10,
       whatItShows:
         'An April 1968 construction photograph of Stoke-on-Trent City Central Library rising on Bethesda Street.',
       whyItMatters:
-        'Captures the building of the modern central library that later earned Place of Deposit status in 1988.',
-    },
-    {
-      file: 'pasttrack_1968_city_central_library_and_art_galle_38325.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'An April 1968 view of the completed City Central Library and Art Gallery frontage on Bethesda Street.',
-      whyItMatters:
-        'Shows the paired library and museum complex serving the Six Towns from Hanley.',
+        'Captures the building of the modern central library that later became a Place of Deposit for public records.',
     },
     {
       file: 'commons_2023_paintings_in_the_potteries_museum_7429968.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 11,
       whatItShows:
         'A March 2023 interior view of the fine-art galleries inside The Potteries Museum and Art Gallery.',
       whyItMatters:
-        'Provides a modern comparison showing Hanley’s public art collection still open to visitors today.',
+        'Shows Hanley’s public art collection still shining today, carrying on a tradition begun on Pall Mall in 1847.',
     },
   ],
   'abbey-hulton-interwar-estates-sutton-dwellings': [
