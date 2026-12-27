@@ -88,7 +88,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
       (entry) =>
         entry.sourceId.includes('_b4c_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(73);
+    expect(unpinned.length).toBe(74);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -109,7 +109,6 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
       ['potters-lead-poisoning-and-silicosis', 'europeana_b4c_34_gums_and_tongue_from_a_c'],
       ['carmountside-and-bucknall-war-memorials', 'europeana_b4c_38_harry_coppelman'],
       ['hanley-markets-halls-and-theatres', 'va_b4c_o1168121'],
-      ['hanley-pottery-bucknall-new-road', 'va_b4c_o1078396'],
       ['waterwheel-flint-mill', 'va_b4c_o596451'],
     ];
 
@@ -126,7 +125,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
     const storyMatched = imageManifest.filter(
       (entry) => entry.sourceId.includes('_b4c_') && entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(8);
+    expect(storyMatched.length).toBe(7);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

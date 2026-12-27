@@ -179,8 +179,9 @@ PRONUNCIATION_RULES: list[tuple[re.Pattern[str], str]] = [
     # Strip periods after single-letter initials (e.g., "H. and R. Johnson's", "J. H. Weatherby's", "F. Heaton")
     # so Chatterbox-Turbo never mistakes them for sentence endings or loops on them.
     (re.compile(r"\b([A-Z])\.(?=\s+(?:[A-Z]|and\b))"), r"\1"),
-    # Spell out years that Chatterbox-Turbo frequently misreads as digits ("1302" -> "22", "1880" -> "8080").
+    # Spell out years that Chatterbox-Turbo frequently misreads as digits ("1302" -> "22", "1306" -> "136", "1880" -> "8080").
     (re.compile(r"\b1302\b"), "thirteen oh two"),
+    (re.compile(r"\b1306\b"), "thirteen oh six"),
     (re.compile(r"\b1880\b"), "eighteen eighty"),
     (re.compile(r"\bNos\.\s*(\d+)[–-](\d+)"), r"Numbers \1 to \2"),
     (re.compile(r"\bNos\.\s*(\d+)"), r"Numbers \1"),

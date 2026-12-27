@@ -36,7 +36,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
       (entry) =>
         entry.sourceId.includes('_wave3_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(102);
+    expect(unpinned.length).toBe(103);
 
     for (const entry of unpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -52,7 +52,6 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
 
     const bySourceId = new Map(imageManifest.map((item) => [item.sourceId, item]));
     const expectedAnchors: ReadonlyArray<readonly [string, string]> = [
-      ['hazelhurst-aqueduct-and-upper-caldon', 'crt_wave3_bw192_3_2_1_5_14'],
       ['hazelhurst-aqueduct-and-upper-caldon', 'crt_wave3_bw192_3_2_1_5_22'],
       ['narrowboats-caldon-canal', 'crt_wave3_bw200_1_18'],
       ['coal-miners-under-bucknall', 'mace_wave3_atv_today_21011972_miners_welfare_club'],
@@ -73,7 +72,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
     const storyMatched = imageManifest.filter(
       (entry) => entry.sourceId.includes('_wave3_') && entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(6);
+    expect(storyMatched.length).toBe(5);
     for (const entry of storyMatched) {
       expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
     }

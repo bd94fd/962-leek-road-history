@@ -217,10 +217,11 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Staffordshire Past Track, ResourceID 21120 (Bucknall).",
       "sourceIds": [
-        "pasttrack_bucknall_etymology"
+        "pasttrack_bucknall_etymology",
+        "ia_duignan_1902_staffs_place_names_bucknall"
       ],
-      "summary": "The place-name Bucknall derives from the Old English 'bucca' (buck / male deer, or personal name Bucca) and 'halh' (nook, corner of land, or remote valley), indicating an Anglo-Saxon settlement predating the 1086 Domesday Survey.",
-      "notes": "Quarantined secondary local-history exhibition text (Staffordshire Past Track ResourceID 21120, dated 1086 - 2015 (c.)); does not constitute a primary Anglo-Saxon source."
+      "summary": "The place-name Bucknall is commonly linked to Old English \"bucca\" (buck / male deer, or personal name Bucca/Buca) and \"halh\" (nook, corner of land, or remote valley), pointing to a pre-Conquest Anglo-Saxon settlement predating the 1086 Domesday Survey. W. H. Duignan, Notes on Staffordshire Place Names (1902, pp. 27–28, Archive.org) agrees the prefix is the Old English personal name Buca, but flags conflicting historical terminals (D. Buchenhole [Phillimore Buchenole]; 13 c. Bukenhale, Bokenhowe; 14 c. Buckenhale) — so whether Bucknall meant Buca’s hollow, hall, or meadow-land remains uncertain.",
+      "notes": "Quarantined secondary local-history exhibition text (Staffordshire Past Track ResourceID 21120, dated 1086 - 2015 (c.)) supplemented by raster-verified secondary etymology caveat from W. H. Duignan, Notes on Staffordshire Place Names (1902, pp. 27–28, Archive.org notesonstafford00duiggoog); does not constitute a primary Anglo-Saxon source and establishes zero link to 962 Leek Road."
     },
     {
       "id": "lead-toms-wills-1931-1939-leek-road-renumbering",
@@ -250,10 +251,11 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Staffordshire Past Track ResourceID 21120 (Bucknall local-history exhibition text; primary verification pending).",
       "sourceIds": [
-        "pasttrack_21120"
+        "pasttrack_21120",
+        "planning_nhle_1377588_the_brookhouse"
       ],
-      "summary": "Local-history exhibition leads preserved in Staffordshire Past Track 21120 record Brook House's c. 1636 date and 1974 reconstruction at Knighton, Bucknall Pickled Onion Wakes, John Tomlinson's 1868 school land gift, and traditions of reused Hulton Abbey stone in Bucknall buildings.",
-      "notes": "Explicitly framed as local-history exhibition leads pending independent primary archival verification."
+      "summary": "Local-history exhibition leads preserved in Staffordshire Past Track 21120 record Brook House’s c. 1636 date and re-erection at Knighton, Bucknall Pickled Onion Wakes, John Tomlinson’s 1868 school land gift, and traditions of reused Hulton Abbey stone. Statutory Grade II listing NHLE 1377588 (rec-nhle-1377588-the-brookhouse-knighton, listed 14 May 1985) now independently corroborates Brook House’s survival, settling the location as Knighton near Mucklestone (Loggerheads parish, NGR SJ 72831 40379 — resolving Past Track 21120’s conflicting \"Knighton near Adbaston\" text) and confirming re-erection in a disused railway cutting was still underway in 1984 with its axis reversed (east became west), its gabled sandstone porch carrying the 1636 datestone, and its cellar incorporating mason-marked 13th-century stonework from Hulton Abbey.",
+      "notes": "Brook House relocation, 1636 datestone, and reused 13th-century Hulton Abbey cellar stone are now corroborated by verified statutory record rec-nhle-1377588-the-brookhouse-knighton (NHLE 1377588); remaining Past Track 21120 exhibition leads (Bucknall Pickled Onion Wakes and John Tomlinson’s 1868 school land gift) stay quarantined pending independent primary archival verification. Zero link to 962 Leek Road or Trent Terrace."
     }
   ],
   "followUpTasks": [
