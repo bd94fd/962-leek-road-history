@@ -55,7 +55,7 @@ describe('Track B Wave ingestion (85 verified Flickr, Geograph & Wikimedia Commo
       (entry) =>
         entry.sourceId.includes('_trackb_') && entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(trackBUnpinned.length).toBe(39);
+    expect(trackBUnpinned.length).toBe(41);
 
     for (const entry of trackBUnpinned) {
       expect('mapCoords' in entry).toBe(false);
@@ -71,7 +71,6 @@ describe('Track B Wave ingestion (85 verified Flickr, Geograph & Wikimedia Commo
       ['hazelhurst-aqueduct-and-upper-caldon', 'geograph_trackb_6995862'],
       ['turnpike-road-and-buses', 'flickr_trackb_30203869274'],
       ['shelton-bar-ironworks-and-corridor-industry', 'geograph_trackb_6437837'],
-      ['hanley-markets-halls-and-theatres', 'flickr_trackb_337326732'],
       ['bucknall-hospital-and-ash-hall', 'flickr_trackb_29646633540'],
       ['steam-trains-down-the-road', 'flickr_trackb_20536537186'],
     ];
@@ -86,6 +85,6 @@ describe('Track B Wave ingestion (85 verified Flickr, Geograph & Wikimedia Commo
     const trackBInlineCount = imageManifest.filter(
       (entry) => entry.sourceId.includes('_trackb_') && entry.linkageScope === 'story_only_corridor'
     ).length;
-    expect(trackBInlineCount).toBe(46);
+    expect(trackBInlineCount).toBe(44);
   });
 });
