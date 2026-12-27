@@ -37,12 +37,22 @@ describe('Wave 4 Story Expansion & Notion Sync #89 (1906 Mining Year-Book — Sn
     expect(rec?.evidenceConfidence).toBe('verified');
     expect(rec?.sourceIds).toContain('crl_mining_yearbook_1906_p814_sneyd_collieries');
     expect(rec?.sourceIds).toContain('tna_bt31_37489_68090_sneyd_1900_1958');
+    expect(rec?.sourceIds).toContain('bgs_memoir_1998_stoke_sheet_123');
     expect(rec?.transcriptionText).toContain('565 acres');
     expect(rec?.transcriptionText).toContain('Banbury and Cockshead');
     expect(rec?.notes).toContain('not yet inspected');
+    expect(rec?.notes).toContain('Seven-Foot Banbury');
 
     const sneydStory = LOCAL_STORIES.find((s) => s.id === 'deep-pit-sneyd-and-mossfield-disasters');
     expect(sneydStory?.sourceIds).toContain('crl_mining_yearbook_1906_p814_sneyd_collieries');
+    expect(sneydStory?.sourceIds).toContain('bgs_memoir_1998_stoke_sheet_123');
+    const sneydBody = sneydStory?.paragraphs.join(' ') ?? '';
+    expect(sneydBody).toContain('Seven-Foot Banbury');
+    expect(sneydBody).toContain('Littlemine');
+    expect(sneydBody).toContain('Main Coal');
+    expect(sneydBody).toContain('Two Feet');
+    expect(sneydBody).toContain('Mossfield Coal');
+    expect(sneydBody).toContain('Stinkers');
   });
 
   it('expands all 8 Wave 4 stories to >= 8 paragraphs and >= 450 words with <= 1 inline photo per paragraph', () => {

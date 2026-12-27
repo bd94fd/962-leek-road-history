@@ -1717,7 +1717,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'Loaded wooden coal wagons standing beneath the screens at Sneyd Colliery in 1925.',
       whyItMatters:
@@ -1725,7 +1725,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'smg_1931_co8596978_beyer_garratt_sneyd_collieries.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'A Beyer Peacock printing block depicting a heavy 0-4-0+0-4-0 Beyer-Garratt steam locomotive built for Sneyd Collieries.',
       whyItMatters:
@@ -1733,14 +1733,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows: 'Hanley Deep Pit in North Staffordshire photographed during the 1930s.',
       whyItMatters:
         'Shows the neighbouring deep colliery where a 1935 underground roof fall sparked an Edward Medal rescue.',
     },
     {
       file: 'pasttrack_1920_mossfield_colliery_longton_42807.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         "Mossfield Colliery's surface plant, brick chimneys, and winding gear photographed in 1920.",
       whyItMatters:
@@ -1748,35 +1748,35 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows: "Mossfield Colliery's towering dirt tip overlooking Fenton in September 1964.",
       whyItMatters:
         "Shows the vast scale of the colliery where the 21 March 1940 explosion led to Chief Inspector Wynne's Hanley Town Hall inquiry.",
     },
     {
       file: 'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows: 'A July 1946 aerial view of Sneyd Colliery and Brick Works in Burslem.',
       whyItMatters:
         "Shows the pithead buildings and closely packed Burslem streets just four years after the New Year's Day 1942 tragedy.",
     },
     {
       file: 'pasttrack_1965_first_aid_team_mossfield_colliery_longto_42806.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows: 'Members of the Mossfield Colliery First Aid Team photographed in 1965.',
       whyItMatters:
         "Honours the pit-head rescue and medical discipline forged in the wake of North Staffordshire's colliery disasters.",
     },
     {
       file: 'commons_2005_central_forest_park_hanley_83578.jpg',
-      paragraphIndex: 12,
+      paragraphIndex: 13,
       whatItShows: 'Central Forest Park in Hanley photographed in November 2005.',
       whyItMatters:
         'Shows how the spoil heaps of Hanley Deep Pit were reclaimed into green parkland after the deep shafts closed.',
     },
     {
       file: 'commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg',
-      paragraphIndex: 13,
+      paragraphIndex: 14,
       whatItShows: 'The 1942 Sneyd Colliery Disaster Memorial plaque in Burslem.',
       whyItMatters:
         "Keeps the memory of all fifty-seven miners lost on New Year's Day 1942 visible in stone for future generations.",
