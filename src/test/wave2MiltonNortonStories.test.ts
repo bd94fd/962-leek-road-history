@@ -70,7 +70,7 @@ describe('Wave 2 — Milton Village & Norton-in-the-Moors Stories + Cluster Weav
     );
 
     const bombs = storyById.get('when-bombs-fell-1942');
-    expect(bombs?.paragraphs).toHaveLength(5);
+    expect(bombs?.paragraphs).toHaveLength(10);
     expect(bombs?.sourceIds).toEqual(
       expect.arrayContaining([
         'london_gazette_1941_stanier_35095',

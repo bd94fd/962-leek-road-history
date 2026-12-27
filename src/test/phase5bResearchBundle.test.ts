@@ -86,11 +86,11 @@ describe('Phase 5B + Notion Sync #48 & #49 research bundles & companion Local St
     }
   });
 
-  it('applies Notion Sync #48 refinements to village-school-and-st-marys (Wave 3 5-paragraph rebuild)', () => {
+  it('applies Notion Sync #48 refinements to village-school-and-st-marys (Wave 8 expanded rebuild)', () => {
     const stMarys = LOCAL_STORIES.find((s) => s.id === 'village-school-and-st-marys');
     expect(stMarys).toBeDefined();
-    expect(stMarys?.paragraphs.length).toBeGreaterThanOrEqual(4);
-    expect(stMarys?.paragraphs.length).toBeLessThanOrEqual(6);
+    expect(stMarys?.paragraphs.length).toBeGreaterThanOrEqual(8);
+    expect(stMarys?.paragraphs.length).toBeLessThanOrEqual(20);
 
     const prose = stMarys?.paragraphs.join(' ') ?? '';
     expect(prose).toContain('1536');

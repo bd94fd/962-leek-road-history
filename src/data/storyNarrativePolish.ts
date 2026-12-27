@@ -606,208 +606,125 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
 export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePhotoCue[]>> = {
   'steam-trains-down-the-road': [
     {
+      file: 'flickr_2026_55300414397_bucknall_and_northwood_station.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The quiet green site of Bucknall and Northwood Station along the former Biddulph Valley line in 2026.',
+      whyItMatters:
+        'Marks the exact spot behind Leek Road where Biddulph Valley mineral trains began running in 1859 and passenger trains stopped from 1 June 1864.',
+    },
+    {
       file: 'commons_1920_north_staffordshire_railway_map.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
-        'A 1920 North Staffordshire Railway system map showing the Biddulph Valley line through Bucknall and Milton.',
+        'A 1920 North Staffordshire Railway system map showing the Biddulph Valley and Leek branches through Bucknall and Milton.',
       whyItMatters:
-        'Shows how Bucknall and Northwood Station linked directly into Stoke, Leek, and the wider coalfield.',
-    },
-    {
-      file: 'commons_2009_biddulph_valley_way_1342722.jpg',
-      paragraphIndex: 0,
-      whatItShows: 'Biddulph Valley Way (7 June 2009, photographed by Jonathan Kington).',
-      whyItMatters:
-        'Shows the former Biddulph Valley mineral railway trackbed repurposed as a greenway, tracing the freight alignment that once carried coal and ironstone north from the Trent valley.',
-    },
-    {
-      file: 'pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Wall Grange Station, near Cheddleton in Milton (1958, Staffordshire Past Track 31645).',
-      whyItMatters:
-        'Shows Wall Grange Station near the end of its working steam years, just before rural passenger services vanished.',
+        'Shows how Bucknall sat at the working junction linking Stoke and Fenton Manor north to Milton and east toward Cheddleton.',
     },
     {
       file: 'pasttrack_1963_fenton_manor_station_38752.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
         'Fenton Manor Station on the Biddulph Valley and Leek branch, photographed by Bert Bentley in April 1963.',
       whyItMatters:
-        'Captures the next station south down the line, built in the same North Staffordshire Railway style.',
-    },
-    {
-      file: 'pasttrack_1910_wall_grange_station_near_cheddleton_30454.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Wall Grange Station near Cheddleton on the Stoke to Leek branch line around 1910–1915.',
-      whyItMatters:
-        "Shows the North Staffordshire Railway's tidy rural station architecture up the line from Bucknall and Milton.",
+        'Captures the next red-brick North Staffordshire Railway stop south down the valley toward Stoke and Hanley.',
     },
     {
       file: 'flickr_1910_20536537186_north_staffordshire_railway.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 4,
       whatItShows:
-        'North Staffordshire Railway Class E 0-6-0 locomotive No. 120, built by Beyer Peacock in 1874 (vintage pre-grouping print scan, c. 1874–1923).',
+        'North Staffordshire Railway Class E 0-6-0 locomotive No. 120, built by Beyer Peacock in 1874.',
       whyItMatters:
-        'Shows the sturdy freight steam power that hauled coal and pottery traffic past Bucknall and Northwood before the 1923 grouping.',
+        'Pictures the sturdy pre-grouping steam freight locomotives that hauled coal, clay, and pottery past Bucknall before 1923.',
     },
     {
       file: 'potteries_1953_mineral_railway_crossing_birches_head_ro_image.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'A steam mineral train crossing Birches Head Road around 1953.',
-      whyItMatters:
-        'Captures coal trains rumbling right across the corridor streets between Hanley, Birches Head, and Bucknall.',
-    },
-    {
-      file: 'flickr_1975_26547559771_british_rail_24056_biddulph_valley_branc.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 5,
       whatItShows:
-        'British Rail Class 24 locomotive 24056 hauling wagons on the Biddulph Valley Branch in 1975.',
+        'A steam mineral train rumbling across the Birches Head Road level crossing around 1953.',
       whyItMatters:
-        'Documents late mineral freight still using the Bucknall and Milton rail corridor long after passenger services ended in 1956.',
+        'Shows coal wagons halting everyday street traffic along the valley corridor between Hanley, Birches Head, and Bucknall.',
     },
     {
-      file: 'pasttrack_1910_wall_grange_station_near_cheddleton_49871.jpg',
-      paragraphIndex: 2,
+      file: 'pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg',
+      paragraphIndex: 7,
       whatItShows:
-        'Wall Grange Station, near Cheddleton in Wall Grange / Cheddleton (Caldon Valley) (c. 1910–1915, Staffordshire Past Track 49871).',
+        'Wall Grange Station near Cheddleton photographed in 1958 during its final steam years.',
       whyItMatters:
-        'Pictures Wall Grange in the 1910s as commuters, milk churns, and day-trippers moved up and down the Churnet Valley line.',
-    },
-    {
-      file: 'pasttrack_1965_the_railway_at_stockton_brook_33133.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The Stoke to Leek railway line at Stockton Brook (photographed in September 1965, depicting the 1867 branch line).',
-      whyItMatters:
-        'Shows the quiet trackbed and road bridge just as steam-era traffic was fading from the corridor.',
-    },
-    {
-      file: 'geograph_2011_disused_railway_north_of_bucknall_stoke_2484157.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'The disused Biddulph Valley railway trackbed north of Bucknall in 2011.',
-      whyItMatters:
-        'Traces the greened cutting just north of Bucknall where mineral trains ran until the 1980s.',
-    },
-    {
-      file: 'pasttrack_1900_wall_grange_station_near_cheddleton_31649.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Wall Grange Station, near Cheddleton in Milton (c. 1900–1905, Staffordshire Past Track 31649).',
-      whyItMatters:
-        'Captures the tidy Edwardian platforms at Wall Grange when North Staffordshire Railway trains linked Bucknall straight to Leek.',
-    },
-    {
-      file: 'commons_2019_disused_railway_bridge_canal_6080362.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'The disused Biddulph Valley railway bridge crossing the Caldon Canal in February 2019.',
-      whyItMatters:
-        'Shows a solid brick survival where the mineral railway once crossed over the waterway.',
-    },
-    {
-      file: 'flickr_2026_55300414397_bucknall_and_northwood_station.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'The site of Bucknall & Northwood Station along the former Biddulph Valley line in 2026.',
-      whyItMatters:
-        'Shows how the old station cutting near Leek Road has matured into a quiet green corridor.',
+        'Illustrates the rural Churnet Valley stops that carried Bucknall day-trippers and farm milk churns east of Milton.',
     },
     {
       file: 'flickr_2017_35122612585_on_rail_level_at_bucknall_and_northwood.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'Standing at rail level along the former trackbed of Bucknall & Northwood Station in 2017.',
+        'Standing at rail level inside the former Bucknall and Northwood Station cutting beneath the A52 road bridge in 2017.',
       whyItMatters:
-        'Lets readers picture the exact platform level where Bucknall commuters once boarded trains for Stoke and Leek.',
+        'Shows the trackbed and strengthened A52 bridge structure that carried Leek Road buses above the fading passenger platforms.',
+    },
+    {
+      file: 'flickr_1975_26547559771_british_rail_24056_biddulph_valley_branc.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'British Rail Class 24 diesel locomotive 24056 hauling coal wagons along the Biddulph Valley Branch in 1975.',
+      whyItMatters:
+        'Proves how heavy mineral freight kept rolling past Bucknall and Milton long after regular passenger trains ended.',
+    },
+    {
+      file: 'commons_2019_disused_railway_bridge_canal_6080362.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'The disused Biddulph Valley railway brick bridge arching across the Caldon Canal in February 2019.',
+      whyItMatters:
+        'Preserves a solid masonry survival along the greenway where mineral trains once crossed above the canal.',
     },
   ],
   'turnpike-road-and-buses': [
     {
-      file: 'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
-      paragraphIndex: 3,
-      whatItShows: "A Stonier's bus working the Bucknall and Hanley route in the late 1950s.",
-      whyItMatters:
-        'Captures the local bus operator that became a daily lifeline for corridor commuters.',
-    },
-    {
-      file: 'commons_1979_stoniers_bus_bentilee_7449819.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        "A Stonier's bus serving the Bentilee estate just south-east of Bucknall in July 1979.",
-      whyItMatters:
-        'Shows how independent buses linked post-war estates directly onto the old Leek Road corridor.',
-    },
-    {
-      file: 'commons_2012_joiners_square_geograph_3234047.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Joiners Square crossroads in November 2012 on the former Potteries Electric Traction tram route.',
-      whyItMatters:
-        'Marks the busy southern junction where tram wires and buses met the Caldon Canal gateway.',
-    },
-    {
       file: 'pasttrack_1965_old_turnpike_milestone_on_leek_new_road_33253.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'An old turnpike milestone on Leek New Road (photographed in August 1965, depicting the 1828 coaching-era milestone).',
+        'An 1828 coaching-era turnpike milestone standing beside Leek New Road, photographed in August 1965.',
       whyItMatters:
-        'Preserves a physical relic of the turnpike trusts that paved and measured the road out of Hanley toward Leek.',
+        'Preserves a physical distance marker left by the Georgian turnpike trusts that paved and drained the road out of Hanley toward Leek.',
     },
     {
-      file: 'potteries_1970_hanley_bus_station_image.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Hanley Bus Station busy with Potteries buses in 1970.',
+      file: 'commons_2012_joiners_square_geograph_3234047.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Joiners Square crossroads in November 2012 along the former Potteries Electric Traction route out of Hanley.',
       whyItMatters:
-        'Shows the central interchange where Leek Road and Bucknall services converged every few minutes.',
+        'Marks the busy gateway where overhead tram wires once carried streetcars up toward Bucknall and Werrington Road.',
     },
     {
       file: 'flickr_1958_30203869274_beckett_of_bucknall.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 6,
       whatItShows:
-        'Beckett of Bucknall fleet vehicles including ex-London Transport RT1430 and a Guy Arab bus (vintage print scan, c. 1954–1960s).',
+        'Beckett of Bucknall independent bus fleet vehicles, including an ex-London Transport RT double-decker and Guy Arab, around 1958.',
       whyItMatters:
-        "Preserves a rare period view of Bucknall's own independent bus operator working the corridor alongside Potteries Motor Traction.",
+        'Preserves a rare period view of Bucknall’s own local bus operator running alongside Stonier’s and PMT along Leek Road.',
     },
     {
-      file: 'flickr_1974_35804211013_pmt_trainers.jpg',
-      paragraphIndex: 1,
+      file: 'commons_1979_stoniers_bus_bentilee_7449819.jpg',
+      paragraphIndex: 7,
       whatItShows:
-        'Potteries Motor Traction AEC Reliance and lowbridge PD2 training buses in Stoke-on-Trent (October 1974).',
+        'A maroon-and-cream Stonier’s bus serving the post-war Bentilee estate near Bucknall in July 1979.',
       whyItMatters:
-        'Documents the everyday fleet training vehicles that kept Hanley and Leek Road bus services running through the 1970s.',
-    },
-    {
-      file: 'flickr_1980_8486191535_hanley_bus_station_in_the_nbc_era.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'Hanley bus station in the NBC era (c.1980, photographed by Martyn Hearson).',
-      whyItMatters:
-        'Preserves an authentic c.1980 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
-    },
-    {
-      file: 'flickr_1986_36915393992_slide_102_98.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Hanley Bus Station (scanned slide 102-98) (May 1986, photographed by Steve Guess).',
-      whyItMatters:
-        'Preserves an authentic May 1986 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
-    },
-    {
-      file: 'flickr_2013_43990652505_hanley_bus_station.jpg',
-      paragraphIndex: 4,
-      whatItShows:
-        'Preserved 1959 PMT Leyland Atlantean 766 EVT at Hanley Bus Station (17 February 2013, photographed by Flickr contributor tarboat).',
-      whyItMatters:
-        'Preserves the red-and-cream Potteries Motor Traction double-decker livery and Hanley terminus that carried commuters along Leek Road after tramways gave way to motor buses.',
+        'Shows how independent operators knitted new post-war housing estates directly onto the ancient Hanley–Bucknall turnpike corridor.',
     },
     {
       file: 'flickr_2022_52018245804_last_week_of_first_potteries_at_abbey_hu.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 8,
       whatItShows:
-        'First Potteries buses operating through Abbey Hulton during their final week in 2022.',
+        'First Potteries buses working through Abbey Hulton during their final week of operation in 2022.',
       whyItMatters:
-        'Records a modern turning point in the long Leek Road bus corridor from PMT red buses to today.',
+        'Records a modern livery milestone along the same Leek Road bus route once worked by red-and-cream PMT fleets.',
+    },
+    {
+      file: 'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
+      paragraphIndex: 9,
+      whatItShows: 'A Stonier’s bus climbing the Bucknall and Hanley corridor in the late 1950s.',
+      whyItMatters:
+        'Captures the everyday commuter lifeline that followed the exact Georgian turnpike line over Ivy House Bridge.',
     },
   ],
   'narrowboats-caldon-canal': [
@@ -960,27 +877,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'statutory-heritage-caldon-and-abbey': [
     {
       file: 'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
-        'The neglected Caldon Canal at Etruria Junction in 1969, right after the Transport Act 1968 downgraded it.',
+        'The silted, weed-choked Caldon Canal at Etruria Junction in 1969, right after the Transport Act 1968 downgraded it.',
       whyItMatters:
-        'Shows just how derelict and overgrown the waterway had become before volunteers intervened.',
+        'Shows how derelict the western gateway had become before Caldon Canal Society volunteers stepped in.',
     },
     {
       file: 'crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 5,
       whatItShows:
-        'Sir Frank Price lowering a new lock gate into Engine Lock around 1973 to launch the restoration.',
+        'British Waterways chairman Sir Frank Price lowering a brand-new lock gate into Engine Lock around 1973.',
       whyItMatters:
-        'Captures the turning point when official backing joined the grassroots campaign to reopen the canal.',
+        'Captures the turning point when official engineering backing joined the local volunteer restoration.',
     },
     {
       file: 'crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 9,
       whatItShows:
         'The restored Caldon Canal gliding beneath an abandoned mineral railway bridge around 1998.',
       whyItMatters:
-        'A striking reversal of history: the coal railway above had closed, while the rescued canal below thrived.',
+        'Highlights the historic reversal: the coal railway above had closed, while the rescued canal below thrived as a protected greenway.',
     },
   ],
   'canal-milemarker-winding-hole': [
@@ -1021,49 +938,33 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       file: 'potteries_1940_os_abbey_hulton.png',
       paragraphIndex: 0,
       whatItShows:
-        'A 1940 Ordnance Survey map extract of Abbey Hulton and Leek Road at the outbreak of the war.',
+        'A 1940 map extract of Abbey Hulton and Leek Road at the outbreak of the Second World War.',
       whyItMatters:
-        'Shows the exact wartime layout of fields and terraced lanes just north of Heath House Lane.',
-    },
-    {
-      file: 'potteries_districts_abbey_hulton_map_1940_abbey_road.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'A 1940 map extract showing Abbey Road and the surrounding wartime corridor in Abbey Hulton.',
-      whyItMatters:
-        'Illustrates how close the open fields behind Heath House Lane lay to busy residential streets.',
-    },
-    {
-      file: 'commons_2015_werrington_road_a52_4578288.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Werrington Road (A52) at Bucknall in June 2015, just moments from Heath House Lane and Finney Gardens.',
-      whyItMatters:
-        'Shows the peaceful residential Bucknall hillside where families once crouched in backyard Anderson shelters.',
+        'Shows how tightly terraced homes sat beside open fields, factories, and railway lines near Heath House Lane.',
     },
     {
       file: 'pasttrack_1941_bomb_damage_pittshill_stoke_on_trent_21245.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 4,
       whatItShows:
-        'Bomb Damage, Pittshill, Stoke-on-Trent in Pittshill (14 March 1941, Staffordshire Past Track 21245).',
+        'Shattered terraced roofs and brickwork at Pittshill in northern Stoke-on-Trent after the 14 March 1941 air raid.',
       whyItMatters:
-        'Records shattered roofs and brickwork at Pittshill the morning after the March 1941 air raid hit northern Stoke-on-Trent.',
+        'Shows the harsh reality of high-explosive Blitz damage across ordinary Potteries streets just months before Bucknall was hit.',
     },
     {
-      file: 'pasttrack_1941_bomb_damage_pitts_hill_stoke_on_trent_7034.jpg',
-      paragraphIndex: 1,
+      file: 'potteries_districts_abbey_hulton_map_1940_abbey_road.jpg',
+      paragraphIndex: 5,
       whatItShows:
-        'Bomb damage, Pitts Hill, Stoke-on-Trent in Pittshill (1941, Staffordshire Past Track 7034).',
+        'A 1940 map extract covering Abbey Road and the open fields behind Heath House Lane in Abbey Hulton.',
       whyItMatters:
-        'Shows neighbours and rescue crews picking through wrecked terraced homes after high-explosive bombs struck Pitts Hill.',
+        'Illustrates how close the 23 August 1942 bomb crater fell to packed residential rows along Abbey Road and Leek Road.',
     },
     {
-      file: 'pasttrack_1941_bomb_damage_pittshill_stoke_on_trent_21242.jpg',
-      paragraphIndex: 2,
+      file: 'commons_2015_werrington_road_a52_4578288.jpg',
+      paragraphIndex: 9,
       whatItShows:
-        'Bomb damage, Pittshill, Stoke-on-Trent in Pittshill (14 March 1941, Staffordshire Past Track 21242).',
+        'The peaceful Bucknall hillside along Werrington Road (A52) in June 2015, moments from Heath House Lane.',
       whyItMatters:
-        'Captures a wider street view of the 14 March 1941 blast zone, showing how exposed ordinary Potteries terraces were during the Blitz.',
+        'Contrasts today’s quiet gardens and modern streets with the wartime blackout night when bombs fell behind Heath House Lane.',
     },
   ],
   'secret-wwi-gas-depot': [
@@ -1136,115 +1037,44 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'waterwheel-flint-mill': [
     {
-      file: 'geograph_1978_cheddleton_church_from_the_flint_mill_1612166.jpg',
-      paragraphIndex: 0,
+      file: 'va_b4c_58_o596451_inside_a_mill_grinding_bone_ne.jpg',
+      paragraphIndex: 3,
       whatItShows:
-        'Cheddleton church from the flint mill (29 May 1978, photographed by Robin Webster).',
+        'A 1943 watercolour painting capturing the damp interior of a Staffordshire wet-pan grinding mill near Moddershall.',
       whyItMatters:
-        'Frames Cheddleton parish church rising above the mill roof, showing how close water-powered industry sat to village life.',
-    },
-    {
-      file: 'pasttrack_1896_brittains_paper_mills_cheddleton_30456.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        "Brittain's Paper Mills, Cheddleton in Hanley (1896, Staffordshire Past Track 30456).",
-      whyItMatters:
-        'Captures Brittain’s paper mill in 1896, where fine tissue paper was made for transfer-printing patterns onto Potteries china.',
+        'Gives a rare colour look inside the circular stone pans where bone and flint were ground into white slop for local potbanks.',
     },
     {
       file: 'pasttrack_1964_bucknall_flint_mill_38988.png',
-      paragraphIndex: 1,
+      paragraphIndex: 5,
       whatItShows:
-        "George Edwards' Flint Mill standing beside the River Trent mill race near Finney Gardens in October 1964.",
+        'George Edwards’s Bucknall Flint Mill standing beside the River Trent mill race near Finney Gardens in October 1964.',
       whyItMatters:
-        'Preserves the brick mill house and water channel shortly before road realignment cleared the site.',
-    },
-    {
-      file: 'geograph_1978_waterwheel_cheddleton_flint_mill_1978_6996211.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'Waterwheel, Cheddleton Flint Mill, 1978 (29 May 1978, photographed by Robin Webster).',
-      whyItMatters:
-        'Gives a close look at one massive timber-and-iron waterwheel that drove the heavy stone flint-grinding pans.',
-    },
-    {
-      file: 'pasttrack_1905_brittains_paper_mills_cheddleton_30498.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        "Brittain's Paper Mills, Cheddleton in Hanley (c. 1905–1910, Staffordshire Past Track 30498).",
-      whyItMatters:
-        'Shows how Brittain’s mill had expanded by the Edwardian years to keep pace with booming Six Towns pottery exports.',
-    },
-    {
-      file: 'geograph_1978_waterwheels_cheddleton_flint_mill_1978_6996229.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Waterwheels, Cheddleton Flint Mill, 1978 (29 May 1978, photographed by Robin Webster).',
-      whyItMatters:
-        'Shows both waterwheels working side by side in 1978, illustrating how the River Churnet powered round-the-clock grinding.',
-    },
-    {
-      file: 'pasttrack_1960_cheddleton_flint_mill_13338.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Cheddleton Flint Mill in Wall Grange / Cheddleton (Caldon Valley) (c. 1960–1970, Staffordshire Past Track 13338).',
-      whyItMatters:
-        'Documents the weathered stone mill buildings in the 1960s, right as local volunteers stepped in to save the site as a museum.',
-    },
-    {
-      file: 'va_b4c_58_o596451_inside_a_mill_grinding_bone_ne.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'A 1943 watercolour painting showing the interior of a traditional Staffordshire bone-grinding mill near Moddershall.',
-      whyItMatters:
-        'Gives a rare colour glimpse inside the wet-grinding pan mills that prepared bone and flint for Potteries clay bodies, just like Bucknall’s own waterwheel flint mill.',
+        'Preserves the dark brick mill house and water channel on Ruxley Road shortly before road realignment cleared the site.',
     },
     {
       file: 'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 6,
       whatItShows:
-        'An August 1933 aerial view of Westwood and New Mills grinding flint and stone beside the Caldon Canal.',
+        'An August 1933 aerial view of Westwood Mills and New Mills beside the Caldon Canal on Lichfield Street.',
       whyItMatters:
-        'Shows how canal-side steam mills grew far larger than the older water-powered mill in Bucknall.',
-    },
-    {
-      file: 'commons_2012_caldon_canal_northwood_geograph_3030347.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The quiet modern Caldon Canal reach passing Northwood and Ivy House near Bucknall in June 2012.',
-      whyItMatters:
-        'Contrasts today’s leafy towpath with the grinding flint mills and boat basins that once lined this bank.',
-    },
-    {
-      file: 'geograph_1987_steam_engine_cheddleton_flint_mill_656247.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'Steam engine, Cheddleton Flint Mill (19 July 1987, photographed by Chris Allen).',
-      whyItMatters:
-        'Preserves an authentic 19 July 1987 period view directly illustrating this stretch of the Bucknall–Hanley and Caldon corridor.',
+        'Shows how canal-side steam flint mills drew barges straight to their wharves and outgrew smaller rural waterwheels.',
     },
     {
       file: 'bfa_1933_epw042668_central_flint_mill_hanley.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 7,
       whatItShows:
-        'Central Mill for flint and stone in Hanley photographed from the air in August 1933.',
+        'Central Mill for flint and stone in Hanley photographed from the air beside the Caldon Canal in August 1933.',
       whyItMatters:
-        'Illustrates the dense cluster of grinding mills that kept every nearby potbank supplied with white flint.',
+        'Illustrates the dense cluster of grinding mills along the Northwood and Ivy House canal reach feeding Six Towns potbanks.',
     },
     {
-      file: 'flickr_2017_33974298204_cheddleton_flint_mills.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'Cheddleton Flint Mills (18 May 2017, photographed by Blue-Pelican).',
-      whyItMatters:
-        'Preserves the working water-powered flint grinding complex along the Churnet and Caldon corridor, showing the exact pan-milling machinery that supplied white body material to local potbanks.',
-    },
-    {
-      file: 'pasttrack_1960_cheddleton_flint_mill_and_silk_mill_13352.jpg',
-      paragraphIndex: 4,
+      file: 'geograph_1978_waterwheels_cheddleton_flint_mill_1978_6996229.jpg',
+      paragraphIndex: 8,
       whatItShows:
-        'Cheddleton Flint Mill and Silk Mill in Wall Grange / Cheddleton (Caldon Valley) (c. 1960–1970, Staffordshire Past Track 13352).',
+        'The twin working waterwheels turning side by side at Cheddleton Flint Mill in May 1978.',
       whyItMatters:
-        'Pairs the flint mill with its neighbouring silk mill, showing how tightly water-powered trades packed the valley floor.',
+        'Shows the surviving Churnet valley wet-pan machinery preserved by volunteers in the 1960s and 1970s.',
     },
   ],
   'potteries-unrest-1842-and-clean-air': [
@@ -1604,50 +1434,52 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'young-river-trent': [
     {
-      file: 'pasttrack_1964_river_trent_33007.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'The River Trent curving past Leek Road and the old railway embankment in October 1964, before the 1972 realignment.',
-      whyItMatters:
-        "Captures the older, wilder course of the valley stream flowing right over Bucknall's buried coal measures.",
-    },
-    {
-      file: 'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The old Biddulph Valley railway bridge spanning the young River Trent near Bucknall Park in 2009.',
-      whyItMatters:
-        'Shows how Victorian coal trains once crossed directly over the narrow stream that gave the valley its shape.',
-    },
-    {
-      file: 'commons_2009_river_trent_waterside_park_1500142.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'The River Trent leaving Waterside Park beside Bucknall Bridge on Leek Road.',
-      whyItMatters: "Shows the modern managed channel monitored by Bucknall's flood-warning gauge.",
-    },
-    {
       file: 'pasttrack_1910_source_of_the_river_trent_biddulph_moo_40170.jpg',
       paragraphIndex: 0,
       whatItShows:
-        'Source of the River Trent, Biddulph Moor in Hanley (c. 1910–1911, Staffordshire Past Track 40170).',
+        'The spring headwaters of the River Trent on Biddulph Moor photographed around 1910–1911.',
       whyItMatters:
-        'Traces the River Trent back to its spring headwaters on Biddulph Moor before it flows south past Milton and Bucknall.',
-    },
-    {
-      file: 'geograph_2009_river_trent_downstream_of_the_a50_1501783.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'River Trent - Downstream of the A50 in Stoke-on-Trent, Staffordshire (September 2009).',
-      whyItMatters:
-        'Shows the young River Trent gathering pace south of Hanley after winding past Bucknall’s valley meadows.',
+        'Traces the narrow Bucknall Park stream back to its hillside source just a few miles north above Milton.',
     },
     {
       file: 'geograph_2019_botany_bay_bridge_north_east_of_ha_6341170.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'Botany Bay Bridge north-east of Hanley, Stoke-on-Trent in Bucknall, Stoke-on-Trent (September 2019).',
+        'Botany Bay Bridge crossing the upper River Trent near Bucknall in September 2019.',
       whyItMatters:
-        'Captures Botany Bay Bridge crossing the upper Trent near Bucknall, where road and water still share a narrow valley.',
+        'Shows how tightly historic stone crossings, pasture, and water share this narrow Staffordshire valley floor.',
+    },
+    {
+      file: 'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'The disused Biddulph Valley railway bridge spanning the young River Trent near Bucknall Park in September 2009.',
+      whyItMatters:
+        'Shows how Victorian coal trains once rumbled straight over the narrow stream that carved the valley.',
+    },
+    {
+      file: 'pasttrack_1964_river_trent_33007.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Bert Bentley’s October 1964 view of the River Trent curving between Leek Road and the old railway embankment.',
+      whyItMatters:
+        'Captures the older, wilder meandering channel across the meadow eight years before the 1972 realignment.',
+    },
+    {
+      file: 'geograph_2009_river_trent_downstream_of_the_a50_1501783.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'The River Trent gathering pace downstream of the A50 in Stoke-on-Trent in September 2009.',
+      whyItMatters:
+        'Follows the young river south after it passes Bucknall’s flood-monitoring gauge on its journey toward the sea.',
+    },
+    {
+      file: 'commons_2009_river_trent_waterside_park_1500142.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'The managed River Trent leaving Waterside Park beside Bucknall Bridge on Leek Road in September 2009.',
+      whyItMatters:
+        'Shows the modern channel watched after every moorland storm right beside Bucknall’s footbridge.',
     },
   ],
   'finney-gardens-brass-bands': [
@@ -1744,32 +1576,33 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     {
       file: 'pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg',
       paragraphIndex: 0,
-      whatItShows: 'St Mary’s Parish Church in Bucknall photographed in winter 1955–1956.',
+      whatItShows: 'St Mary’s Parish Church in Bucknall standing in winter snow during 1955–1956.',
       whyItMatters:
-        'Shows the hilltop parish heart of a village already recorded in the 1086 Domesday Book.',
+        'Shows the hilltop churchyard heart of an ancient farming ridge already recorded as Buchenole in 1086.',
     },
     {
       file: 'pasttrack_1900_1920_brook_house_bucknall_11571.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 3,
       whatItShows:
-        'William Blake’s early-twentieth-century view of historic Brook House in Bucknall.',
+        'William Blake’s early-twentieth-century photograph of historic Brook House in Bucknall.',
       whyItMatters:
-        'Illustrates the older rural village fabric that existed around Bucknall’s endowed 1719 charity school.',
-    },
-    {
-      file: 'flickr_2009_3635409014_staffordshire_bagnall.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        "St Chad's Church, Bagnall exterior (16 May 2009, photographed by jmc4 (Church Explorer)).",
-      whyItMatters:
-        "Shows the upland stone parish church at Bagnall that long shared ecclesiastical ties with St Mary's in Bucknall across the rural eastern ridge.",
+        'Illustrates the older rural lanes and farmhouses that surrounded Bucknall’s endowed 1719 charity school.',
     },
     {
       file: 'flickr_2015_22822366463_mary_church_bucknall.jpg',
-      paragraphIndex: 2,
-      whatItShows: "St Mary's Church in Bucknall village photographed in 2015.",
+      paragraphIndex: 5,
+      whatItShows:
+        'Ward and Son’s 1856 stone St Mary’s Church in Bucknall village photographed in 2015.',
       whyItMatters:
-        'Shows the parish church that anchored Bucknall village life beside the school and churchyard.',
+        'Shows the sturdy Victorian church that anchored Bucknall village life beside the National School and churchyard.',
+    },
+    {
+      file: 'flickr_2009_3635409014_staffordshire_bagnall.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'The stone tower and exterior of St Chad’s Church on Bagnall village green, photographed in May 2009.',
+      whyItMatters:
+        'Frames Bucknall’s hilltop twin chapelry, surrounded by eleven protected landmarks above the eastern ridge.',
     },
   ],
   'corridor-inns-and-pubs': [
@@ -3234,119 +3067,66 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'street-rails-to-motor-buses-pet-pmt': [
     {
-      file: 'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
-      paragraphIndex: 0,
-      whatItShows:
-        '29 September 1905 County Borough of Hanley engineering section drawing showing Cauldon Bridge raised with tram rails from Chatham Street to Cemetery Road.',
-      whyItMatters:
-        'Documents the exact street-level engineering that carried Potteries Electric Traction rails out of Hanley toward Bucknall.',
-    },
-    {
-      file: 'pasttrack_1880_horse_drawn_tram_hanley_or_burslem_7078.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'Horse Drawn Tram, Hanley or Burslem in Hanley (1880, Staffordshire Past Track 7078).',
-      whyItMatters:
-        'Shows an 1880 horse-drawn tram clattering along Potteries street rails before overhead electric wires arrived.',
-    },
-    {
-      file: 'pasttrack_1963_pmt_garage_in_clough_street_hanley_38445.jpg',
-      paragraphIndex: 0,
-      whatItShows:
-        'PMT Garage in Clough Street, Hanley in Hanley (September 1963, Staffordshire Past Track 38445).',
-      whyItMatters:
-        'Shows the busy PMT garage on Clough Street, Hanley, in September 1963 where red double-deckers lined up for morning shifts.',
-    },
-    {
-      file: 'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'c.1900 Canal & River Trust engineering cross-section drawing of Cauldon Bridge over the Caldon Canal.',
-      whyItMatters:
-        'Shows the masonry canal arch before Hanley Corporation raised the deck in 1905 to carry electric tram rails.',
-    },
-    {
       file: 'pasttrack_1867_horse_tram_in_hope_street_hanley_32694.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 0,
       whatItShows:
-        'Horse tram in Hope Street, Hanley in Hanley (c. 1867–1870, Staffordshire Past Track 32694).',
+        'An early horse-drawn street tram working along Hope Street in Hanley around 1867–1870.',
       whyItMatters:
-        'Captures one of the earliest street trams in Hope Street, Hanley, around 1867 when public road transit was brand new.',
-    },
-    {
-      file: 'pasttrack_1964_pmt_depot_scotia_road_burslem_35484.jpg',
-      paragraphIndex: 1,
-      whatItShows:
-        'PMT depot, Scotia Road, Burslem in Burslem (February 1964, Staffordshire Past Track 35484).',
-      whyItMatters:
-        'Records PMT’s Scotia Road depot in Burslem in 1964, one of the big maintenance hubs serving northern routes.',
-    },
-    {
-      file: 'pasttrack_1959_pmt_bus_burslem_38419.jpg',
-      paragraphIndex: 2,
-      whatItShows: 'PMT Bus, Burslem in Burslem (1959, Staffordshire Past Track 38419).',
-      whyItMatters:
-        'Shows a red-and-cream PMT bus working Burslem’s streets in 1959 at the height of municipal bus travel.',
-    },
-    {
-      file: 'pasttrack_1963_potteries_motor_traction_company_pmt_d_32692.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'Potteries Motor Traction Company (PMT) depot, Clough Street, Hanley in Hanley (September 1963, Staffordshire Past Track 32692).',
-      whyItMatters:
-        'Gives a wider view of the Clough Street depot yard in Hanley as crews prepared buses for the Leek Road corridor.',
+        'Captures the earliest years of public street rails in Hanley before steam and electric trams linked the Six Towns.',
     },
     {
       file: 'flickr_1928_4603814891_potteries_electric_traction.jpg',
       paragraphIndex: 2,
-      whatItShows: 'Potteries Electric Traction in Stoke-on-Trent, Staffordshire (1928).',
+      whatItShows: 'A Potteries Electric Traction vehicle operating in Stoke-on-Trent in 1928.',
       whyItMatters:
-        'Shows a Potteries Electric Traction vehicle in 1928 right as the company retired its final electric trams.',
+        'Pictures the Potteries Electric Traction network that replaced smoky steam trams with electric streetcars.',
     },
     {
-      file: 'pasttrack_1936_potteries_motor_traction_co_ltd_butler_11625.jpg',
+      file: 'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
       paragraphIndex: 3,
       whatItShows:
-        'Potteries Motor Traction Co. Ltd., Butler Street, Stoke-on-Trent in Hanley (10 March 1936, Staffordshire Past Track 11625).',
+        '29 September 1905 County Borough of Hanley engineering section drawing raising Cauldon Bridge with tram rails from Chatham Street to Cemetery Road.',
       whyItMatters:
-        'Documents the PMT Butler Street works in 1936, when motor buses had replaced the old street tramways.',
-    },
-    {
-      file: 'flickr_1959_50771528192_775_775_evt_potteries.jpg',
-      paragraphIndex: 3,
-      whatItShows: 'Potteries Motor Traction bus 775 EVT in service in Hanley in 1959.',
-      whyItMatters:
-        'Shows PMT bus 775 EVT picking up passengers in Hanley in 1959, wearing the familiar red livery.',
-    },
-    {
-      file: 'flickr_2024_53716175900_red_lion.jpg',
-      paragraphIndex: 3,
-      whatItShows:
-        'The former Red Lion pub—originally opposite the PET tram depot in Stoke-on-Trent and later rebuilt brick-by-brick at Crich.',
-      whyItMatters:
-        'Shows the Red Lion pub—once opposite Stoke’s tram depot and rebuilt brick by brick at Crich Tramway Village.',
-    },
-    {
-      file: 'commons_2015_leek_road_joiners_square_4520527.jpg',
-      paragraphIndex: 4,
-      whatItShows: 'June 2015 photograph looking along Leek Road toward Joiners Square and Hanley.',
-      whyItMatters:
-        'Shows the modern road corridor where electric tram rails once ran before PMT buses took over in 1928.',
+        'Documents the exact canal-bridge reconstruction that let electric tram rails climb smoothly out of Hanley toward Bucknall.',
     },
     {
       file: 'pasttrack_1920_the_strand_longton_6884.jpg',
       paragraphIndex: 4,
-      whatItShows: 'The Strand, Longton in Longton (c. 1920–1921, Staffordshire Past Track 6884).',
+      whatItShows:
+        'The Strand in Longton around 1920–1921 with overhead electric tram wires crossing the busy shopping street.',
       whyItMatters:
-        'Captures The Strand in Longton around 1920 with electric tram wires criss-crossing the busy shopping street.',
+        'Shows the Six Towns electric tramway at its bustling peak carrying workers and shoppers across the Potteries.',
     },
     {
-      file: 'flickr_1969_49120998671_potteries_motor_traction_s5626_wjo.jpg',
-      paragraphIndex: 4,
+      file: 'flickr_2024_53716175900_red_lion.jpg',
+      paragraphIndex: 6,
       whatItShows:
-        'Potteries Motor Traction . S5626 WJO744 . Hanley Bus Station , Staffordshire in Hanley, Stoke-on-Trent (August 1969).',
+        'The former Red Lion pub—originally opposite Stoke’s PET tram depot and rebuilt brick by brick at Crich Tramway Village.',
       whyItMatters:
-        'Captures PMT single-decker WJO 744 waiting at Hanley Bus Station in August 1969.',
+        'Preserves a tangible Stoke-on-Trent streetcar landmark saved long after the final Potteries electric tram ran on 11 July 1928.',
+    },
+    {
+      file: 'pasttrack_1936_potteries_motor_traction_co_ltd_butler_11625.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Potteries Motor Traction Co. Ltd.’s Butler Street works in Stoke-on-Trent photographed on 10 March 1936.',
+      whyItMatters:
+        'Documents PMT’s expanding motor-bus headquarters right after North Staffordshire Tramways handed over its books.',
+    },
+    {
+      file: 'pasttrack_1963_pmt_garage_in_clough_street_hanley_38445.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'Potteries Motor Traction’s Clough Street bus garage in Hanley in September 1963.',
+      whyItMatters:
+        'Shows the busy Hanley depot where red-and-cream PMT buses lined up for daily shifts across the Six Towns.',
+    },
+    {
+      file: 'commons_2015_leek_road_joiners_square_4520527.jpg',
+      paragraphIndex: 11,
+      whatItShows: 'Looking along Leek Road toward Joiners Square and Hanley in June 2015.',
+      whyItMatters:
+        'Traces the modern tarmac corridor where steel electric tram rails once ran beneath overhead wires.',
     },
   ],
   'corridor-catholic-missions-and-parishes': [
