@@ -19355,4 +19355,48 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified Internet Archive OCR record logging a retail-pharmacy listing for G. Staples, Leek Road, Bucknall (no street number printed). Corridor-level retail context only; zero link to 962 Leek Road or Trent Terrace.',
   },
+  london_gazette_24235_bucknall_church_colliery_1875: {
+    id: 'london_gazette_24235_bucknall_church_colliery_1875',
+    label:
+      'The London Gazette — Issue 24235, p. 4056 (10 August 1875): Bucknall Church Colliery (Henry Whitehead) Liquidation by Arrangement',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24235, p. 4056 (10 August 1875)',
+    url: 'https://www.thegazette.co.uk/London/issue/24235/page/4056',
+    accessNote:
+      "Visually verified primary notice documenting liquidation by arrangement proceedings in the County Court of Staffordshire at Hanley, Burslem, and Tunstall for Henry Whitehead of Bucknall Church Colliery (also 20 Winton-terrace, Stoke-upon-Trent); first general meeting of creditors at the Saracen's Head Inn, Hanley, on 18 August 1875 (dated 3 August 1875; attorney Henry Hand, Church-side, Macclesfield). Strictly zero link to 962 Leek Road or Trent Terrace.",
+  },
+  london_gazette_24250_bucknall_church_colliery_1875: {
+    id: 'london_gazette_24250_bucknall_church_colliery_1875',
+    label:
+      'The London Gazette — Issue 24250, p. 4717 (1 October 1875): Bucknall Church Colliery (Henry Whitehead) Adjudged Bankrupt (27 September 1875)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24250, p. 4717 (1 October 1875)',
+    url: 'https://www.thegazette.co.uk/London/issue/24250/page/4717',
+    accessNote:
+      'Visually verified primary notice documenting bankruptcy petition proceedings; Henry Whitehead of Bucknall Church Colliery (also 20 Winton-terrace, Stoke-upon-Trent) adjudged bankrupt on 27 September 1875 (Arthur Challinor, Deputy-Registrar); first general meeting at County Court Office, Cheapside, Hanley, on 18 October 1875. Strictly zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_24299_bucknall_church_colliery_1876: {
+    id: 'london_gazette_24299_bucknall_church_colliery_1876',
+    label:
+      'The London Gazette — Issue 24299, p. 947 (25 February 1876): Bucknall Church Colliery (Henry Whitehead) Dividend Intended',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24299, p. 947 (25 February 1876)',
+    url: 'https://www.thegazette.co.uk/London/issue/24299/page/947',
+    accessNote:
+      'Visually verified primary notice documenting dividend intended in the bankruptcy of Henry Whitehead of Bucknall Church Colliery (also 20 Winton-terrace, Stoke-upon-Trent); creditors to prove debts by 11 March 1876 (dated 17 February 1876; Samuel Hayes, Trustee). Strictly zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_24349_bucknall_church_colliery_1876: {
+    id: 'london_gazette_24349_bucknall_church_colliery_1876',
+    label:
+      'The London Gazette — Issue 24349, p. 4298 (28 July 1876): Bucknall Church Colliery (Henry Whitehead) Dividend of 2s. 11d. in the Pound',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24349, p. 4298 (28 July 1876)',
+    url: 'https://www.thegazette.co.uk/London/issue/24349/page/4298',
+    accessNote:
+      'Visually verified primary notice declaring a dividend of 2s. 11d. in the pound in the bankruptcy of Henry Whitehead of Bucknall Church Colliery (also 20 Winton-terrace, Stoke-upon-Trent), payable by Samuel Hayes, Trustee, at 24 Cheapside, Hanley, from 7 August 1876 (dated 25 July 1876; Paddock and Sons, Solicitors to the Trustee). Strictly zero link to 962 Leek Road or Trent Terrace.',
+  },
 } as const satisfies Record<string, SourceRecord>;
