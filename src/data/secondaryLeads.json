@@ -2428,7 +2428,7 @@
           "reference": "Caldon Canal waterways dossier"
         }
       ],
-      "notes": "Quarantined waterways heritage summary: removed absent places (Hanley, Ivy House, Milton) and absent 1777/1974 dates. Logged 3 live-page factual errors: (1) misdates Leek Arm to 1817 (authorised 1797 Act, opened 1801); (2) misdates Uttoxeter Canal railway replacement to 1845 (1846 Act, opened 1849); (3) falsely claims Froghall Wharf is a Scheduled Ancient Monument (planning.data.gov.uk confirms 0 Scheduled Monuments at Froghall Wharf — Grade II Listed Buildings instead)."
+      "notes": "Quarantined waterways heritage summary: removed absent places (Hanley, Ivy House, Milton) and absent 1777/1974 dates. Three verified primary refutations: (1) Priestley (1831) refutes the 1817 Leek Arm date (authorised 1797 Act, opened 1801); (2) London Gazette 1844–1845 notices refute the 1845 railway replacement date (1846 Act, opened 1849); (3) planning.data.gov.uk confirms Froghall Wharf warehouse (NHLE 1038041) is a Grade II Listed Building, not a Scheduled Monument."
     },
     {
       "id": "lead_crt_caldon_canal",
@@ -2624,7 +2624,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Single-sentence stub noting the Caldon Canal as a branch of the Trent and Mersey Canal without dates or freight claims."
+        "Short two-sentence quantified summary noting the Caldon Canal as a branch of the Trent and Mersey Canal without dates or primary citations."
       ],
       "dates": [],
       "personalNames": [],
@@ -2641,7 +2641,7 @@
           "reference": "Caldon Canal engineering summary"
         }
       ],
-      "notes": "Quarantined industrial heritage entry: live inspection confirms this is a single-sentence stub; removed unsupported 1776, 1779, and 1846 dates and unsupported limestone/flint freight claims."
+      "notes": "Quarantined industrial heritage entry: live inspection confirms a short two-sentence quantified summary with no dates or primary citations; unsupported 1776, 1779, and 1846 dates and unsupported limestone/flint freight claims remain removed."
     },
     {
       "id": "lead_blb_abbey_farmhouse_1195823",
@@ -3006,7 +3006,7 @@
           "reference": "OS Grid SJ9048"
         }
       ],
-      "notes": "Quarantined photographic grid-square index."
+      "notes": "Quarantined photographic grid-square index. Completed perpage=100 full-square negative audit across all 211 Geograph items in SJ8947, SJ9047, SJ8948, SJ9048, and SJ9049 confirming zero Trent Terrace / 962 Leek Road photographs."
     },
     {
       "id": "lead_geograph_sj9049",
@@ -3042,7 +3042,7 @@
           "reference": "OS Grid SJ9049"
         }
       ],
-      "notes": "Quarantined photographic grid-square index."
+      "notes": "Quarantined photographic grid-square index. Completed perpage=100 full-square negative audit across all 211 Geograph items in SJ8947, SJ9047, SJ8948, SJ9048, and SJ9049 confirming zero Trent Terrace / 962 Leek Road photographs."
     },
     {
       "id": "lead_geograph_sj9050",
@@ -3118,7 +3118,7 @@
           "reference": "OS Grid SJ8948"
         }
       ],
-      "notes": "Quarantined photographic grid-square index."
+      "notes": "Quarantined photographic grid-square index. Completed perpage=100 full-square negative audit across all 211 Geograph items in SJ8947, SJ9047, SJ8948, SJ9048, and SJ9049 confirming zero Trent Terrace / 962 Leek Road photographs."
     },
     {
       "id": "lead_bbc_stoke_caldon_canal_breach",
@@ -4261,8 +4261,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Documents practical navigation heritage along the full Caldon Canal main line from Etruria to Froghall and the Leek branch, noting the 65-foot winding hole and gauge immediately after Flint Mill Lock before Froghall Tunnel.",
-        "Identifies Froghall Basin as a historic canal terminus at the eastern end of the Caldon Canal corridor."
+        "Modern visitor FAQ covering practical navigation along the Caldon Canal main line (Etruria to Froghall) and the Leek branch, noting the 65-foot winding hole and gauge immediately after Flint Mill Lock before Froghall Tunnel, and recent Lichfield Street–Ivy House towpath re-flagging.",
+        "Distinguishes the Hazlehurst plaque spelling from Hazelhurst junction/locks spelling; identifies Froghall Basin as a historic canal terminus."
       ],
       "dates": [],
       "personalNames": [],
@@ -4286,7 +4286,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://cuct.org.uk/rss.xml); quarantined pending primary archive verification."
+      "notes": "Wave 5 corridor lead (monitored via RSS feed https://cuct.org.uk/rss.xml); refined as a modern visitor FAQ noting Hazlehurst plaque vs Hazelhurst junction/locks spelling and Lichfield Street–Ivy House towpath re-flagging. Quarantined pending primary archive verification; zero link to 962 Leek Road or Trent Terrace."
     },
     {
       "id": "lead_phs_heritage_canoe_trail",
@@ -4770,7 +4770,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://www.theredhairedstokie.co.uk/rss/); quarantined pending primary archive verification. Wave 86 audit: zero Staffordshire Civil War registered battlefield or primary archival corroboration found; kept strictly quarantined."
+      "notes": "Wave 5 folklore-only corridor lead (monitored via RSS feed https://www.theredhairedstokie.co.uk/rss/); quarantined pending primary archive verification. Hopton Heath (1643, NHLE 1000015) is the only registered battlefield within 25 km; zero primary archival corroboration for any Werrington Civil War skirmish."
     },
     {
       "id": "lead_red_haired_stokie_churnet_valley",
@@ -5576,7 +5576,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "First-hand narrowboat cruise log recording passage from Etruria Junction onto the Caldon Canal past Hanley Park (including Bridge 5A) to Birches Head across 8 locks and 6.75 miles."
+        "First-hand narrowboat cruise log titled 'Birches Head' recording passage from Etruria Junction onto the Caldon Canal past Hanley Park (including Bridge 5A) and mooring between bridges 14 and 14A across 8 locks and 6.75 miles."
       ],
       "dates": [
         "2024-04-01"
@@ -5598,7 +5598,7 @@
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Independent narrowboat travel blog documenting modern navigation conditions along the urban Caldon Canal through Hanley Park to Birches Head."
+      "notes": "Independent narrowboat travel blog: 'to Birches Head' reflects the post title only (actual mooring recorded between bridges 14 and 14A); modern navigation conditions only."
     },
     {
       "id": "lead_blog_nbbriarrose_caldon_cruise_day9_2025",
@@ -5635,7 +5635,7 @@
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Contemporary canal navigation blog recording key Caldon Canal structures between Milton and Etruria."
+      "notes": "Contemporary canal navigation blog: verified 25 April 2025 southbound sequence from Milton through Bridge 14, Ivy House Lift Bridge, Hanley Park, Planet Lock, and Bedford Street staircase locks to Etruria Junction; checked negative for 962 Leek Road / corridor archival facts."
     },
     {
       "id": "lead_blog_jannock_onto_caldon_2018",
@@ -5677,7 +5677,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Narrowboat logbook entry describing southbound passage down Engine Lock into Milton for provisions, past Ivy House Lift Bridge moorings, and through Planet Lock on the Caldon Canal."
+        "Narrowboat logbook entry (preserving source 1 June / 1 July date typo) describing southbound passage down Engine Lock into Milton for provisions, past Ivy House Lift Bridge moorings, and along the Planet Lock reach on the Caldon Canal."
       ],
       "dates": [
         "2018-07-01"
@@ -5699,7 +5699,7 @@
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Independent narrowboat logbook documenting Engine Lock, Milton, Ivy House Lift Bridge, and Planet Lock."
+      "notes": "Independent narrowboat logbook documenting Engine Lock, Milton, Ivy House Lift Bridge, and the Planet Lock reach (preserves source 1 June / 1 July date typo; softened 'through Planet Lock' wording)."
     },
     {
       "id": "lead_blog_festina_lente_caldon_canal_2014",
@@ -5710,7 +5710,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Narrowboat diary documenting entry onto the Caldon Canal at Etruria Junction beside the James Brindley statue and Etruria Industrial Museum, working through the Bedford Street staircase locks and Planet Lock past surviving bottle kilns, and mooring at Milton above the A53 near The Miners Arms and The Foxley."
+        "Narrowboat diary documenting entry onto the Caldon Canal at Etruria Junction beside the James Brindley statue and Etruria Industrial Museum, working through the Bedford Street staircase locks and Planet Lock with surviving bottle kilns noted across both canals, and mooring at Milton above the A53 noting The Miners Arms and The Foxley as alternative nearby pubs."
       ],
       "dates": [
         "1940",
@@ -5738,7 +5738,7 @@
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Independent narrowboat blog documenting Caldon Canal industrial landmarks and Milton/Foxley pubs."
+      "notes": "Independent narrowboat blog documenting Caldon Canal industrial landmarks (qualifying surviving bottle kilns as seen across both canals, and The Miners Arms / The Foxley as alternative Milton/Foxley pubs)."
     },
     {
       "id": "lead_blog_erin_mae_milton_caldon_2017",
@@ -5749,7 +5749,7 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Narrowboat blog post describing mooring at Milton on the Caldon Canal and summarising the origin of the Caldon Canal branching from the Trent and Mersey Canal at Etruria Junction, founded by Josiah Wedgwood."
+        "Narrowboat blog post describing mooring at Milton on the Caldon Canal and summarising the Caldon Canal branching from the Trent and Mersey Canal at Etruria Junction."
       ],
       "dates": [
         "2017-10-17"
@@ -5770,7 +5770,7 @@
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Independent canal blog noting Milton moorings and Etruria Junction canal history."
+      "notes": "Independent canal blog noting Milton moorings and Etruria Junction canal history; erroneous 'founded by Josiah Wedgwood' claim removed."
     },
     {
       "id": "lead_blog_heritage_calling_stoke_8_places_2025",
@@ -5811,7 +5811,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Quarantined official Historic England blog post: separates in-corridor Hanley Park (PC10430, NHLE 1001328, already archived in rec-hanley-park-and-joiners-square-gateway) from out-of-corridor Middleport Pottery (DES01/04/0136, NHLE 1297939, Burslem)."
+      "notes": "Quarantined official Historic England blog post: checked/closed negative for Bucknall, Abbey Hulton, Leek Road, and Trent Terrace; separates in-corridor Hanley Park (PC10430, NHLE 1001328, already archived in rec-hanley-park-and-joiners-square-gateway) from out-of-corridor Middleport Pottery (DES01/04/0136, NHLE 1297939, Burslem)."
     },
     {
       "id": "lead_tp_lost_roads_18_hulton_sneyd_green",
@@ -7221,7 +7221,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Wave 6 net-new society_page lead verified HTTP 200; documents the Etruria junction connecting the Caldon Canal corridor to the national Grand Trunk network."
+      "notes": "Wave 6 society_page lead verified HTTP 200: verified IWA Facts & Stats / Sandon Lock branch-table overlap covering Etruria Junction and the Caldon Canal connection; checked negative for 962 Leek Road / Bucknall corridor archival facts."
     },
     {
       "id": "lead_staffs_name_indexes_shelton_finney_township_boundary",
@@ -7263,7 +7263,7 @@
         }
       ],
       "promotedRecordId": null,
-      "notes": "Sync #27 quarantined township-boundary lead: keeps the Hanley & Shelton vs Bucknall & Bagnall plot attribution question explicit until plot-level award comparison is completed. Phase 5A correction: Plot 246 (Part of Big Finney) names Sampson Hawkins (not Moses Hawkins); township-boundary attribution stays strictly quarantined pending physical tithe-award inspection."
+      "notes": "Sync #27 quarantined township-boundary lead: verified free Staffordshire Name Indexes Town=shelton page 8 Baddeley rows including Plot 246 (Part of Big Finney, occupier Hawkins, Sampson — not Moses Hawkins) and Plots 250–251 (occupier Leese, John); county Plot=trent query returned 3 Hanley & Shelton plots and 0 in Bucknall & Bagnall. Township-boundary attribution stays strictly quarantined pending physical tithe-award inspection."
     },
     {
       "id": "lead_epns_d593_b_1_20_1_4_hylton_1255",
@@ -8354,7 +8354,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "North Staffordshire Railway Study Group portal describing the member nsrail research discussion group hosted on groups.io for North Staffordshire Railway historical enquiries covering the Biddulph Valley and Stoke-to-Leek corridors."
+        "North Staffordshire Railway Study Group members-only nsrail discussion stub; companion research.php and famhist.php pages confirm surviving NSR staff records at TNA RAIL 532 are arranged by station/surname, incomplete, and cover mainly station/signalling rather than footplate staff, and document the 'Manifold' pseudonym."
       ],
       "dates": [],
       "personalNames": [],
@@ -8368,7 +8368,7 @@
         "Milton"
       ],
       "citedPrimaryReferences": [],
-      "notes": "Wave 7 quarantined lead added directly to secondaryLeads.json rather than active harvester seeds because nsrsg.org.uk returns HTTP 429 under the harvester User-Agent."
+      "notes": "Wave 7 quarantined lead (members-only stub; nsrsg.org.uk returns HTTP 429 under harvester User-Agent). Companion research.php/famhist.php confirm surviving NSR staff records at TNA RAIL 532 by station/surname (incomplete, mainly station/signalling rather than footplate staff) and explain the 'Manifold' pseudonym. Strictly quarantined; zero 962 Leek Road claim."
     },
     {
       "id": "lead_wave7_nsrsg_rail532",
@@ -8649,7 +8649,7 @@
           "notes": "Uninspected HER monument reference quarantined pending direct HER extract."
         }
       ],
-      "notes": "Notion Sync #58 / Sync #69 quarantined Staffordshire HER lead (MST22343): route-level corridor scope note only (turnpike/tollhouse corridor lead); kept quarantined pending direct primary Staffordshire HER monument confirmation."
+      "notes": "Notion Sync #58 / #69 / Post-Wave 8 quarantined Staffordshire HER lead (MST22343): stored Heritage Gateway URL returns a 301 redirect behind Cloudflare Turnstile 403; Wayback snapshot 20220626085706 exists but remains uninspected. Route-level corridor scope note only; kept strictly quarantined pending direct primary Staffordshire HER monument confirmation."
     },
     {
       "id": "lead_sync58_staffs_her_mst22374",
@@ -8681,7 +8681,7 @@
           "notes": "Uninspected HER monument reference quarantined pending direct HER extract."
         }
       ],
-      "notes": "Notion Sync #58 / Sync #69 quarantined Staffordshire HER lead (MST22374): route-level corridor scope note only (turnpike/tollhouse corridor lead); kept quarantined pending direct primary Staffordshire HER monument confirmation."
+      "notes": "Notion Sync #58 / #69 / Post-Wave 8 quarantined Staffordshire HER lead (MST22374): stored Heritage Gateway URL returns a 301 redirect behind Cloudflare Turnstile 403, with 0 Wayback Machine snapshots available. Route-level corridor scope note only; kept strictly quarantined pending direct primary Staffordshire HER monument confirmation."
     },
     {
       "id": "lead_sync59_he_bf101124_bucknall_hospital_1993",
@@ -8777,7 +8777,7 @@
           "notes": "Uninspected catalogue metadata only; non-OGL, private study only, Section 4.5 prohibits AI input; MRA enquiry sent 24 Dec 2026."
         }
       ],
-      "notes": "STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
+      "notes": "Catalogue-only record (has_public_visible_scans_yn = N). STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
     },
     {
       "id": "lead_bgs_mra_sneyd_21923829",
@@ -8809,7 +8809,7 @@
           "notes": "Uninspected catalogue metadata only ('1900-01-01' is placeholder abandonment date, not creation date); non-OGL, private study only, Section 4.5 prohibits AI input; MRA enquiry sent 24 Dec 2026."
         }
       ],
-      "notes": "STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
+      "notes": "Catalogue-only record (has_public_visible_scans_yn = N). STRICT NO-AI-INPUT & NON-OGL GUARDRAIL: Mining Remediation Authority (MRA) 27 Feb 2026 terms (https://www.gov.uk/government/publications/scanned-images-terms-and-conditions-mining-remediation-authority/terms-and-conditions-for-access-to-the-mining-remediations-scanned-images) are NOT Open Government Licence, permit private study viewing only, require written permission for website reproduction, and Section 4.5 explicitly prohibits inputting Digital Content into any AI system. Do NOT download, inspect, or ingest MRA scanned plan images. Quarantined uninspected catalogue lead only; pending MRA reply (enquiry sent 24 Dec 2026); zero 962 Leek Road / Trent Terrace claim."
     },
     {
       "id": "lead_sync79_sneyd_colliery_d1117_sc",
@@ -9047,6 +9047,283 @@
         }
       ],
       "notes": "Notion Sync #79 uninspected archive catalogue lead from Staffordshire and Stoke-on-Trent Archive Service, Guide to Sources No. 6: Colliery Records (rev. Dec 2012). NON-CONFLATION GUARDRAIL: Sneyd Colliery was in Burslem (distinct from Sneyd Green and wholly separate from 962 Leek Road / Trent Terrace, Bucknall). Does not duplicate the already-covered 1901 electrical-plant record (commons_emj_1901_03_09_sneyd_electrical_plant). Quarantined pending direct archival inspection."
+    },
+    {
+      "id": "lead_bgs_mra_bucknall_2416",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — Bucknall Abandoned-Mine Plan Catalogue Ref 2416",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/?ref=2416",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 2416 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA / BGS Bucknall Catalogue Ref 2416",
+          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+        }
+      ],
+      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+    },
+    {
+      "id": "lead_bgs_mra_bucknall_2536",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — Bucknall Abandoned-Mine Plan Catalogue Ref 2536",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/?ref=2536",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 2536 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA / BGS Bucknall Catalogue Ref 2536",
+          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+        }
+      ],
+      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+    },
+    {
+      "id": "lead_bgs_mra_bucknall_9299",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — Bucknall Abandoned-Mine Plan Catalogue Ref 9299",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/?ref=9299",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 9299 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA / BGS Bucknall Catalogue Ref 9299",
+          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+        }
+      ],
+      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+    },
+    {
+      "id": "lead_bgs_mra_bucknall_9300",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — Bucknall Abandoned-Mine Plan Catalogue Ref 9300",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/?ref=9300",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 9300 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA / BGS Bucknall Catalogue Ref 9300",
+          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+        }
+      ],
+      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+    },
+    {
+      "id": "lead_bgs_mra_bucknall_9307",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — Bucknall Abandoned-Mine Plan Catalogue Ref 9307",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/?ref=9307",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 9307 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA / BGS Bucknall Catalogue Ref 9307",
+          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+        }
+      ],
+      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+    },
+    {
+      "id": "lead_bgs_mra_bucknall_wm733",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "BGS / Mining Remediation Authority Mine Plan Catalogue — Bucknall Abandoned-Mine Plan Catalogue Ref WM733",
+      "sourceUrl": "https://mine-plans.bgs.ac.uk/?ref=WM733",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference WM733 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / British Geological Survey",
+          "reference": "MRA / BGS Bucknall Catalogue Ref WM733",
+          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+        }
+      ],
+      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+    },
+    {
+      "id": "lead_ia_crockfords_1959_60_947_leek_road",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Internet Archive Lending-Restricted Index Lead — Crockford's Clerical Directory 1959–60 (bwb_KU-996-229: 947, Leek Road, Bucknall)",
+      "sourceUrl": "https://archive.org/details/bwb_KU-996-229",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Internet Archive search-inside index snippet for Crockford's Clerical Directory 1959–60 (bwb_KU-996-229) matches '947, Leek Road, Bucknall' (lending-restricted item; full page scan uninspected)."
+      ],
+      "dates": [
+        "1959–1960"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "947 Leek Road",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Internet Archive",
+          "reference": "bwb_KU-996-229 (Crockford's Clerical Directory 1959–60)",
+          "notes": "Lending-restricted index-only lead; full page not inspected; distinct from 962 Leek Road."
+        }
+      ],
+      "notes": "Notion Sync #98 strictly quarantined lending-restricted Internet Archive index-only lead (bwb_KU-996-229, '947, Leek Road, Bucknall'); page image uninspected and zero link to 962 Leek Road."
+    },
+    {
+      "id": "lead_ia_staffordshire_potters_1781_1900_darius_roberts",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Internet Archive Lending-Restricted Index Lead — Staffordshire Potters, 1781–1900 (staffordshirepot0000henr: Darius Roberts)",
+      "sourceUrl": "https://archive.org/details/staffordshirepot0000henr",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Internet Archive search-inside index snippet for Staffordshire Potters, 1781–1900 (staffordshirepot0000henr) references Darius Roberts (lending-restricted item; full page scan uninspected)."
+      ],
+      "dates": [
+        "1781–1900"
+      ],
+      "personalNames": [
+        "Darius Roberts"
+      ],
+      "placeNames": [
+        "Staffordshire",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Internet Archive",
+          "reference": "staffordshirepot0000henr (Staffordshire Potters, 1781–1900)",
+          "notes": "Lending-restricted index-only lead for Darius Roberts; full page uninspected."
+        }
+      ],
+      "notes": "Notion Sync #98 strictly quarantined lending-restricted Internet Archive index-only lead (staffordshirepot0000henr, Darius Roberts); page image uninspected."
+    },
+    {
+      "id": "lead_ia_river_trent_2005_flora_caption",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Internet Archive Lending-Restricted Index Lead — The River Trent (2005, rivertrent0000ston: flora caption)",
+      "sourceUrl": "https://archive.org/details/rivertrent0000ston",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Internet Archive search-inside index snippet for The River Trent (2005, rivertrent0000ston) contains a flora caption reference (lending-restricted item; full page scan uninspected)."
+      ],
+      "dates": [
+        "2005"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "River Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Internet Archive",
+          "reference": "rivertrent0000ston (The River Trent, 2005)",
+          "notes": "Lending-restricted index-only flora caption lead; full page uninspected."
+        }
+      ],
+      "notes": "Notion Sync #98 strictly quarantined lending-restricted Internet Archive index-only lead (rivertrent0000ston, flora caption); page image uninspected."
     }
   ]
 }

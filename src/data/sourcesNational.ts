@@ -19256,4 +19256,103 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Raster-verified printed etymology discussion (pp. 27–28): Duignan agrees the prefix is the Old English personal name Buca, but flags conflicting historical terminals (Domesday printed as Buchenhole [Phillimore Buchenole]; 13th-century Bukenhale, Bokenhowe; 14th-century Buckenhale) so whether Bucknall meant Buca’s hollow, hall, or meadow-land remains uncertain. Secondary scholarly caveat only; keeps rec-anglo-saxon-bucknall-etymology quarantined and establishes zero link to 962 Leek Road.',
   },
+  london_gazette_46248_bucknall_hospital_1974: {
+    id: 'london_gazette_46248_bucknall_hospital_1974',
+    label:
+      'The London Gazette — Issue 46248, p. 3989 (26 March 1974): Trustee Act 1925 s.27 Notice (Mary Parry, Bucknall Hospital, formerly Newcastle-under-Lyme)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46248, p. 3989 (26 March 1974)',
+    url: 'https://www.thegazette.co.uk/London/issue/46248/page/3989',
+    accessNote:
+      'Verified Trustee Act 1925 s.27 estate notice for Mary Parry, last address "Bucknall Hospital, Bucknall Road, Stoke-on-Trent, formerly Flat 25, Dayson Place, Newcastle-under-Lyme, Spinster", died 14 January 1974 (Sproston, Slaney & Swann, Newcastle-under-Lyme). Documents Bucknall Hospital inpatient care and wider North Staffordshire catchment; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_52560_bucknall_hospital_1991: {
+    id: 'london_gazette_52560_bucknall_hospital_1991',
+    label:
+      'The London Gazette — Issue 52560, p. 9258 (14 June 1991): Trustee Act 1925 s.27 Notice (Alice Thomason, Bucknall Hospital, formerly Cheadle)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 52560, p. 9258 (14 June 1991)',
+    url: 'https://www.thegazette.co.uk/London/issue/52560/page/9258',
+    accessNote:
+      'Verified Trustee Act 1925 s.27 estate notice for Alice Thomason, last address "Bucknall Hospital, Bucknall, Stoke-on-Trent, Staffordshire (formerly of 9, Shelsley Road, Cheadle, Stoke-on-Trent, Staffordshire), Widow", died 4 June 1991 (Eric Whitehead & Co, Cheadle). Documents Bucknall Hospital inpatient care and Cheadle catchment; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_59383_bucknall_hospital_2010: {
+    id: 'london_gazette_59383_bucknall_hospital_2010',
+    label:
+      'The London Gazette — Notice L-59383-1086794, Issue 59383, p. 5921 (6 April 2010): Trustee Act 1925 s.27 Notice (Frances Ivy Ball, Bucknall Hospital ST2 8LD)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 59383, p. 5921, Notice L-59383-1086794 (6 April 2010)',
+    url: 'https://www.thegazette.co.uk/London/issue/59383/page/5921',
+    accessNote:
+      'Verified Trustee Act 1925 s.27 estate notice for Frances Ivy Ball, died 7 October 2009, last address "Bucknall Hospital, Eaves Lane, Bucknall, Stoke on Trent ST2 8LD", claims by 11 June 2010 (executors Tinsdills Solicitors, 10 Derby Street, Leek; no former Cheadle address appears in this notice). Zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_59976_bucknall_hospital_2011: {
+    id: 'london_gazette_59976_bucknall_hospital_2011',
+    label:
+      'The London Gazette — Notice L-59976-1482470, Issue 59976, p. 22613 (24 November 2011): Trustee Act 1925 s.27 Notice (Basil Trafford Lear, Bucknall Hospital)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 59976, p. 22613, Notice L-59976-1482470 (24 November 2011)',
+    url: 'https://www.thegazette.co.uk/London/issue/59976/page/22613',
+    accessNote:
+      'Verified Trustee Act 1925 s.27 estate notice for Basil Trafford Lear, died 7 November 2011, last address "Bucknall Hospital, Bucknall, Stoke-on-Trent, Staffordshire", claims by 3 February 2012 (executors Knight & Sons Solicitors, Newcastle-under-Lyme). Documents late-life inpatient continuity right up to November 2011 prior to 2012 closure; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_45347_birches_head_red_hills_weight_1971: {
+    id: 'london_gazette_45347_birches_head_red_hills_weight_1971',
+    label:
+      'The London Gazette — Issue 45347, p. 3914 (20 April 1971): Made Canal-Bridge Axle-Weight Orders Operative 1 May 1971 (Birches Head 5-Ton & Red Hills 4-Ton, Leek Road Diversion)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45347, p. 3914 (20 April 1971)',
+    url: 'https://www.thegazette.co.uk/London/issue/45347/page/3914',
+    accessNote:
+      'Confirms the made Orders operative 1 May 1971 imposing a 5-ton axle-weight limit on Birches Head Road canal bridge and a 4-ton axle-weight limit on Red Hills Road canal bridge, diverting heavy traffic onto Leek Road via Bucknall New Road, Keelings Road, Millrise Road, Maunders Road, and Foxley Lane. Zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_architects_journal_1935_04_04_bucknall: {
+    id: 'ia_architects_journal_1935_04_04_bucknall',
+    label:
+      "The Architects' Journal, Vol. 81 (4 April 1935, pp. 539–540) — Six Houses off Leek Road, Bucknall (Mr. R. Moore)",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: "The Architects' Journal, Vol. 81 (4 April 1935), pp. 539–540",
+    url: 'https://archive.org/details/sim_architects-journal_january-3-june-27-1935_81/page/539/mode/1up',
+    accessNote:
+      'Verified Internet Archive OCR record documenting interwar private infill approval for 6 houses off Leek Road, Bucknall for Mr. R. Moore. Corridor-level interwar building context only; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_architects_journal_1935_04_18_leek_road: {
+    id: 'ia_architects_journal_1935_04_18_leek_road',
+    label:
+      "The Architects' Journal, Vol. 81 (18 April 1935, p. 612) — Ball & Robinson Estate (Leek Road & Austin Street, Hanley) and 20 Houses off Milton Road, Sneyd Green",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: "The Architects' Journal, Vol. 81 (18 April 1935), p. 612",
+    url: 'https://archive.org/details/sim_architects-journal_january-3-june-27-1935_81/page/612/mode/1up',
+    accessNote:
+      'Verified Internet Archive OCR record documenting interwar plans for Messrs. Ball and Robinson estate in Leek Road and Austin Street, Hanley, plus 20 houses off Milton Road, Sneyd Green for Mr. B. S. Phillips. Corridor-level interwar building context only; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_architects_journal_1935_06_13_bucknall_carmountside: {
+    id: 'ia_architects_journal_1935_06_13_bucknall_carmountside',
+    label:
+      "The Architects' Journal, Vol. 81 (13 June 1935, pp. 931–933) — Greasley Road, Leek Road Private Housebuilding & Carmountside Cemetery Crematorium Plans (£61,145)",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: "The Architects' Journal, Vol. 81 (13 June 1935), pp. 931–933",
+    url: 'https://archive.org/details/sim_architects-journal_january-3-june-27-1935_81/page/931/mode/1up',
+    accessNote:
+      'Verified Internet Archive OCR record logging 3 houses plus 1 shop on Greasley Road, Bucknall for Mr. W. Withington, 9 houses on Leek Road for Mr. R. J. Cooper, 19 houses on Leek Road (Burslem list) for Mr. A. Gurney, and Carmountside Cemetery crematorium plans (£61,145). Corridor-level interwar context only; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_chemist_and_druggist_1988_05_07_staples: {
+    id: 'ia_chemist_and_druggist_1988_05_07_staples',
+    label:
+      'Chemist & Druggist (7 May 1988, p. 877) — Retail-Pharmacy Listing for G. Staples, Leek Road, Bucknall',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Chemist & Druggist (7 May 1988), p. 877 (IA b19974760M5860)',
+    url: 'https://archive.org/details/b19974760M5860/page/877/mode/1up',
+    accessNote:
+      'Verified Internet Archive OCR record logging a retail-pharmacy listing for G. Staples, Leek Road, Bucknall (no street number printed). Corridor-level retail context only; zero link to 962 Leek Road or Trent Terrace.',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -15,7 +15,7 @@
       "name": "Trent Terrace, Ball Lane",
       "location": "Norton Green, Stoke-on-Trent",
       "postcode": "ST6 8PE",
-      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records. Also excludes Past Track 33485 (SD1480/053-11, May 1965 Bert Bentley, \"Trent Terrace and the River Trent, Norton Green\")."
+      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records. Also excludes Past Track 33485 (SD1480/053-11, May 1965 Bert Bentley, \"Trent Terrace and the River Trent, Norton Green\"). Also excludes the 1958 Leek Rural District Council MOH Report (printed Nov 1960, p. 9, Wellcome/IA b29723711) citing Dec 1958 redraining of 9 properties forming Trent Terrace, Norton Green (early 1959 WC conversions), alongside the completed IA full-text negative for Bucknall/Hanley Trent Terrace."
     },
     {
       "name": "Bucknall, Lincolnshire (Lindsey)",
@@ -441,7 +441,7 @@
       "name": "Trent Terrace (out-of-area London & Edinburgh Gazette homonyms)",
       "location": "Burton-upon-Trent, Shardlow & Litchurch (Derby), Aberystwyth, Sheffield, Crowle, Conisbrough",
       "postcode": "N/A",
-      "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road."
+      "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road; plus London Gazette Issue 23374 p. 2480 (28 April 1868, Litchurch, Derby) and Notice L-56995-520 / Issue 56995 p. 8606 (10 July 2003, Marley Building Materials, Branston — \"River Trent Terrace Gravels\" groundwater abstraction)."
     },
     {
       "name": "Bucknall, Lincolnshire education & friendly-society homonyms (ED 21/34084, ED 21/56461, IR 30/20/61, FS 15/408, Gazette 29224/6738)",
@@ -1110,7 +1110,7 @@
         "tradeOrRole": "1911 Census Household (with son Charles)",
         "biography": "Recorded in a 1911 Census (TNA RG 14) transcription at \"57 Leek Road Trent Terrace, Bucknall\" (awaiting direct RG 14 piece check). Annie born c.1865 in Caverswall. John Frederick Matthews died in 1919 aged 55 in Hanley (Staffordshire BMD HAN/096/063)."
       },
-      "transcriptionText": "John Frederick Matthews and Annie Maude Mary Matthews (with son Charles), 57 Leek Road Trent Terrace, Bucknall (1911); death of John Frederick Matthews aged 55 registered in Hanley, 1919 (HAN/096/063)."
+      "transcriptionText": "John Frederick Matthews and Annie Maude Mary Matthews (with son Charles), 57 Leek Road Trent Terrace, Bucknall (1911); death of John Frederick Matthews aged 55 registered in Hanley, 1919 (HAN/096/063). FreeBMD GRO Deaths index (Dec 1919: Matthews, John F, age 55, Stoke T., vol. 6b p. 172) corroborates Staffordshire BMD HAN/096/063 at index level (certificate and original 1911 RG 14 scan remain uninspected)."
     },
     {
       "id": "res-no61-timmis-1911-1960",
@@ -1997,7 +1997,8 @@
       "sourceIds": [
         "staffs_bmd"
       ],
-      "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification."
+      "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification. FreeBMD death-index checks: (1) No. 24 Louisa Emma Leese — 3 Stoke-district deaths 1918–1970, narrowed by age arithmetic to Dec 1942 age 72 (vol. 6b p. 231, b. c.1870; remains unverified pending certificate and 1921 census); (2) No. 61 Alderman George James Timmis — negative across Stoke districts 1938–1992 as transcribed (keeps GRO death check open).",
+      "transcriptionText": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification. FreeBMD death-index checks: (1) No. 24 Louisa Emma Leese — 3 Stoke-district deaths 1918–1970, narrowed by age arithmetic to Dec 1942 age 72 (vol. 6b p. 231, b. c.1870; remains unverified pending certificate and 1921 census); (2) No. 61 Alderman George James Timmis — negative across Stoke districts 1938–1992 as transcribed (keeps GRO death check open)."
     },
     {
       "id": "cat-yhl-1771-turnpike",
@@ -3826,7 +3827,7 @@
       "id": "rec-keele-sneyd-abbey-hulton-manorial-1680-1922",
       "recordType": "archive_slot",
       "repositoryCode": "KEELE",
-      "archiveReference": "Keele University Special Collections GB 172 S (NRA List 381: 1517, 1526, 1604, 1605, 1607, 1613, 1629, 1634, 1657–1658, 1815, 1819, 1838, 1859, 2000, 2023, 2122, 2205, 2211, 2224, 2238–2239, 2242, 2249, 2251, 2259, 2279–2280, 2409–2413)",
+      "archiveReference": "Keele University Special Collections GB 172 S (NRA List 381 / May 1975 handlist: 1469, 1517, 1526, 1604, 1605, 1607, 1613, 1629, 1634, 1657–1658, 1815, 1819, 1838, 1859, 2000, 2023, 2040, 2045, 2049, 2054, 2095, 2100, 2106, 2122, 2205, 2211, 2224, 2238–2239, 2242, 2249, 2251, 2259, 2272, 2279–2280, 2299, 2302, 2363, 2365, 2384, 2409–2413)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Keele University Special Collections, Sneyd Family Papers Estate & Manorial Handlist (GB 172 S, NRA List 381, 1630s–1922).",
@@ -3835,8 +3836,8 @@
         "keele_sneyd_estate_manorial",
         "keele_sneyd_collection_overview"
       ],
-      "transcriptionText": "Keele Sneyd Estate & Manorial catalogue items for Abbey Hulton and Bucknall (GB 172 S, NRA List 381; catalogue descriptions only, originals uninspected): S1838 ([?1630s], p. 235, imperfect survey of [Abbey] Hulton, Bucknall, Burslem & Keele); S1604 ([17th cent.], p. 221, list of tenants in Abbey Hulton, Chatterley & Willaston); S1859 (1680 rental); S1605 ([1719–1755], p. 221, copy valuation of Sneyd estate with lease abstracts, schedules & memoranda); S1607 (1727, p. 221, timber survey in Bradwell Wood, Chatterley & Abbey Hulton); S1613 (1744/45, p. 221, particular of Ralph Sneyd [d. 1733] property in Bucknall, Keele, Knutton, Norton Farm, Red Street & Wolstanton, with widow Anna's dower agreement); S2409–S2413 (2409: 1729–1840 Abbey Hulton court papers incl. Sneyd Green inhabitant lists; 2410: 1733–1765, 26 court rolls; 2411–2413: 1734–1741 & 1770–1781 estreats); S1629 (c. 1760s Trent & Mersey Canal memo); S1634 (1772–1775 farm surveys); S2205 ([1794 or later], pp. 257–258, book of reference to missing maps of Abbey Hulton [Abbey, Abbey Mill, Birches Head, Carmountside, Sneyd Green, Wood Head] & Bucknall/Chesterton); S1657–S1658 (1795 timber valuations in 'Worthington's Ground' for 'Sneyd Green Engine' and at 'Carman Side' [Carmountside] for coal engines); S2000 & S2023 (1797–1805 weekly coal tonnage returns); S2211 ([1810 or later], p. 258, plan of fields at Birches Head); S2224 (1849, p. 259, surveyor Ralph Hales, imperfect book of reference to missing Abbey Hulton map — cross-referenced to GB 172 Bedson Map 3); S2238 ([1859 or later]/1869, p. 260, imperfect Keele estate map & two books of reference cross-referenced to S2242 [1869] & S2249 [1871]); S2239 (1861, signed 1867, p. 260, map of Ralph Sneyd's property at Bucknall); S2122 (1869–1873, p. 253, rental with property descriptions, areas & tenants for Abbey Hulton & Bucknall); S2251 (1873, p. 260, book of reference to missing plan of estates in the manor of Abbey Hulton, Burslem); S2259 (1877, p. 261, plan of land at Bucknall); S2279 (1878, pp. 260–262, plan of Carmountside Farm, Abbey Hulton); S2280 (1878, pp. 260–262, plan of Abbey Farm and the North Staffordshire Railway near Foxley Bridge); S1517 (1889–1905 Shelton Iron & Steel lease papers); and S1526/S1815/S1819 (1902–1922 Foxley mines records).",
-      "notes": "Catalogue-level leads only (originals uninspected — do not infer Sneyd ownership of plot 610 or 962 Leek Road until original manuscripts and the pre-1950s Trent Terrace numbering bridge are inspected). Explicit 1795 estate-map qualification: no 1795 Bucknall or Abbey Hulton estate map is identified in the online GB 172 S handlist (the 1794–1795 items are timber valuations S1657–S1658 and reference book S2205 to missing maps), so any reputed 1795 map must not be treated as verified. Remote-access status (18 December 2026): Keele University Special Collections confirmed that no transcripts, digital copies, or published versions exist for the requested Sneyd items (in-person consultation only; closed until January; catalogue descriptions only)."
+      "transcriptionText": "Keele Sneyd Estate & Manorial catalogue items for Abbey Hulton and Bucknall (GB 172 S, NRA List 381; catalogue descriptions only, originals uninspected): S1838 ([?1630s], p. 235, imperfect survey of [Abbey] Hulton, Bucknall, Burslem & Keele); S1604 ([17th cent.], p. 221, list of tenants in Abbey Hulton, Chatterley & Willaston); S1859 (1680 rental); S1605 ([1719–1755], p. 221, copy valuation of Sneyd estate with lease abstracts, schedules & memoranda); S1607 (1727, p. 221, timber survey in Bradwell Wood, Chatterley & Abbey Hulton); S1613 (1744/45, p. 221, particular of Ralph Sneyd [d. 1733] property in Bucknall, Keele, Knutton, Norton Farm, Red Street & Wolstanton, with widow Anna's dower agreement); S2409–S2413 (2409: 1729–1840 Abbey Hulton court papers incl. Sneyd Green inhabitant lists; 2410: 1733–1765, 26 court rolls; 2411–2413: 1734–1741 & 1770–1781 estreats); S1629 (c. 1760s Trent & Mersey Canal memo); S1634 (1772–1775 farm surveys); S2205 ([1794 or later], pp. 257–258, book of reference to missing maps of Abbey Hulton [Abbey, Abbey Mill, Birches Head, Carmountside, Sneyd Green, Wood Head] & Bucknall/Chesterton); S1657–S1658 (1795 timber valuations in 'Worthington's Ground' for 'Sneyd Green Engine' and at 'Carman Side' [Carmountside] for coal engines); S2000 & S2023 (1797–1805 weekly coal tonnage returns); S2211 ([1810 or later], p. 258, plan of fields at Birches Head); S2224 (1849, p. 259, surveyor Ralph Hales, imperfect book of reference to missing Abbey Hulton map — cross-referenced to GB 172 Bedson Map 3); S2238 ([1859 or later]/1869, p. 260, imperfect Keele estate map & two books of reference cross-referenced to S2242 [1869] & S2249 [1871]); S2239 (1861, signed 1867, p. 260, map of Ralph Sneyd's property at Bucknall); S2122 (1869–1873, p. 253, rental with property descriptions, areas & tenants for Abbey Hulton & Bucknall); S2251 (1873, p. 260, book of reference to missing plan of estates in the manor of Abbey Hulton, Burslem); S2259 (1877, p. 261, plan of land at Bucknall); S2279 (1878, pp. 260–262, plan of Carmountside Farm, Abbey Hulton); S2280 (1878, pp. 260–262, plan of Abbey Farm and the North Staffordshire Railway near Foxley Bridge); S1517 (1889–1905 Shelton Iron & Steel lease papers); and S1526/S1815/S1819 (1902–1922 Foxley mines records); plus 13 net-new May 1975 handlist catalogue-only leads (originals uninspected, Sneyd Green Colliery kept strictly distinct from Sneyd Colliery Burslem, zero 962 Leek Road / Trent Terrace claim): S1469, S2040, S2045, S2049, S2054, S2095, S2100, S2106, S2272, S2299, S2302, S2365, and S2384.",
+      "notes": "Catalogue-level leads only (originals uninspected — do not infer Sneyd ownership of plot 610 or 962 Leek Road until original manuscripts and the pre-1950s Trent Terrace numbering bridge are inspected; keep Sneyd Green Colliery strictly distinct from Sneyd Colliery, Burslem). Explicit 1795 estate-map qualification: no 1795 Bucknall or Abbey Hulton estate map is identified in the online GB 172 S handlist (the 1794–1795 items are timber valuations S1657–S1658 and reference book S2205 to missing maps), so any reputed 1795 map must not be treated as verified. Remote-access status (18 December 2026, not re-contacted): Keele University Special Collections confirmed that no transcripts, digital copies, or published versions exist for the requested Sneyd items (in-person consultation only; closed until January; catalogue descriptions only)."
     },
     {
       "id": "rec-prehistoric-roman-hulton-abbey-evidence-limits",
@@ -5200,7 +5201,7 @@
       "id": "rec-statutory-gazette-transport-canal-1905-1991",
       "recordType": "archive_slot",
       "repositoryCode": "GAZETTE",
-      "archiveReference": "London Gazette Issues 27797 p. 3697 (1905), 45253 p. 13680 (1970), 45325 p. 2561 (1971), 52622 p. 11919 (1991)",
+      "archiveReference": "London Gazette Issues 27797 p. 3697 (1905), 45253 p. 13680 (1970), 45325 p. 2561 (1971), 45347 p. 3914 (1971), 52622 p. 11919 (1991)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette (1905–1991) — Statutory railway, canal water abstraction, and canal bridge weight-limit notices across the Bucknall and Birches Head corridor.",
@@ -5209,9 +5210,11 @@
         "london_gazette_27797_light_railway_1905",
         "london_gazette_45253_caldon_abstraction_1970",
         "london_gazette_45325_birches_head_weight_1971",
+        "london_gazette_45347_birches_head_red_hills_weight_1971",
         "london_gazette_52622_birches_head_metric_1991"
       ],
-      "transcriptionText": "Four statutory London Gazette notices: 23 May 1905 Light Railway Commissioners application for Bucknall and Adderley Green branches (27797 p. 3697); 15 December 1970 Caldon Canal industrial water abstraction at Eastwood Road, Hanley (45253 p. 13680); 19 March 1971 Birches Head & Red Hills canal bridge weight limits and Leek Road diversion corridor (45325 p. 2561); and 5 August 1991 Birches Head bridge 7.5-tonne metric weight restriction (52622 p. 11919)."
+      "transcriptionText": "Five statutory London Gazette notices: 23 May 1905 Light Railway Commissioners application for Bucknall and Adderley Green branches (27797 p. 3697); 15 December 1970 Caldon Canal industrial water abstraction at Eastwood Road, Hanley (45253 p. 13680); 19 March 1971 proposed Birches Head & Red Hills canal bridge weight limits and Leek Road diversion corridor (45325 p. 2561); 20 April 1971 confirmed made Orders operative 1 May 1971 imposing a 5-ton axle limit on Birches Head Road canal bridge and a 4-ton axle limit on Red Hills Road canal bridge, diverting heavy traffic onto Leek Road via Bucknall New Road, Keelings Road, Millrise Road, Maunders Road, and Foxley Lane (45347 p. 3914); and 5 August 1991 Birches Head bridge 7.5-tonne metric weight restriction (52622 p. 11919).",
+      "notes": "Corridor transport and canal statutory notices (1905–1991); zero link to 962 Leek Road or Trent Terrace."
     },
     {
       "id": "rec-statutory-local-acts-1921-1923",
@@ -8660,6 +8663,84 @@
       ],
       "transcriptionText": "Statutory Grade II listing NHLE 1377588 (\"THE BROOKHOUSE\", listed 14 May 1985; planning.data.gov.uk POINT -2.405902 52.960096, Smithy Lane, Knighton, Loggerheads parish / Mucklestone ward, Newcastle-under-Lyme, NGR SJ 72831 40379) corroborates the survival of Bucknall’s dismantled timber-framed Brook House (photographed prior to 1974 removal by I. P. Bailey in Past Track 13145). Settles the relocation site as Knighton near Mucklestone (Loggerheads), resolving Past Track 21120’s conflicting \"Knighton near Adbaston\" text, and confirms re-erection in a disused railway cutting was still underway in 1984 with its axis reversed (east became west), its gabled sandstone porch carrying the 1636 datestone, and its cellar incorporating mason-marked 13th-century stonework from Hulton Abbey.",
       "notes": "Notion Sync #90 verified statutory record. Historic England’s own web page is Turnstile-blocked, so designation, listing date (14 May 1985), and coordinates come from authoritative planning.data.gov.uk and listing-text wording from British Listed Buildings transcription (101377588 / Wikidata Q26658040). Corridor heritage context only; zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-bucknall-hospital-gazette-estates-1974-2011",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 46248 p. 3989 (26 Mar 1974), 52560 p. 9258 (14 Jun 1991), 59383 p. 5921 / Notice L-59383-1086794 (6 Apr 2010), 59976 p. 22613 / Notice L-59976-1482470 (24 Nov 2011)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette (1974–2011) — Four Trustee Act 1925 s.27 estate notices documenting Bucknall Hospital inpatient care and wider North Staffordshire catchment.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/46248/page/3989",
+      "sourceIds": [
+        "london_gazette_46248_bucknall_hospital_1974",
+        "london_gazette_52560_bucknall_hospital_1991",
+        "london_gazette_59383_bucknall_hospital_2010",
+        "london_gazette_59976_bucknall_hospital_2011"
+      ],
+      "transcriptionText": "Four verified Trustee Act 1925 s.27 London Gazette notices documenting Bucknall Hospital's late-life inpatient care continuity and North Staffordshire catchment: (1) Issue 46248 p. 3989 (26 March 1974): Mary Parry, last address \"Bucknall Hospital, Bucknall Road, Stoke-on-Trent, formerly Flat 25, Dayson Place, Newcastle-under-Lyme, Spinster\", died 14 January 1974 (Sproston, Slaney & Swann, Newcastle-under-Lyme); (2) Issue 52560 p. 9258 (14 June 1991): Alice Thomason, last address \"Bucknall Hospital, Bucknall, Stoke-on-Trent, Staffordshire (formerly of 9, Shelsley Road, Cheadle, Stoke-on-Trent, Staffordshire), Widow\", died 4 June 1991 (Eric Whitehead & Co, Cheadle); (3) Notice L-59383-1086794, Issue 59383 p. 5921 (6 April 2010): Frances Ivy Ball, died 7 October 2009, last address \"Bucknall Hospital, Eaves Lane, Bucknall, Stoke on Trent ST2 8LD\", claims by 11 June 2010 (executors Tinsdills Solicitors, 10 Derby Street, Leek; no former Cheadle address appears in this notice); (4) Notice L-59976-1482470, Issue 59976 p. 22613 (24 November 2011): Basil Trafford Lear, died 7 November 2011, last address \"Bucknall Hospital, Bucknall, Stoke-on-Trent, Staffordshire\", claims by 3 February 2012 (executors Knight & Sons Solicitors, Newcastle-under-Lyme).",
+      "notes": "Institutional Bucknall Hospital continuity record (1974–2011) confirming active inpatient care right up to November 2011 prior to the 2012 closure/demolition and wider North Staffordshire catchment (Newcastle-under-Lyme 1974, Cheadle 1991). Zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-ia-architects-journal-1935-04-04-bucknall",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Architects' Journal, Vol. 81 (4 April 1935), pp. 539–540",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Architects' Journal, Vol. 81 (4 April 1935), pp. 539–540 via Internet Archive OCR.",
+      "sourceUrl": "https://archive.org/details/sim_architects-journal_january-3-june-27-1935_81/page/539/mode/1up",
+      "sourceIds": [
+        "ia_architects_journal_1935_04_04_bucknall"
+      ],
+      "transcriptionText": "Interwar building-plan approval notice in The Architects' Journal (Vol. 81, 4 April 1935, pp. 539–540) recording 6 houses off Leek Road, Bucknall for Mr. R. Moore.",
+      "notes": "Verified Internet Archive OCR record for interwar private infill building along Leek Road, Bucknall; zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-ia-architects-journal-1935-04-18-leek-road",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Architects' Journal, Vol. 81 (18 April 1935), p. 612",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Architects' Journal, Vol. 81 (18 April 1935), p. 612 via Internet Archive OCR.",
+      "sourceUrl": "https://archive.org/details/sim_architects-journal_january-3-june-27-1935_81/page/612/mode/1up",
+      "sourceIds": [
+        "ia_architects_journal_1935_04_18_leek_road"
+      ],
+      "transcriptionText": "Interwar building-plan approval notice in The Architects' Journal (Vol. 81, 18 April 1935, p. 612) recording Messrs. Ball and Robinson estate in Leek Road and Austin Street, Hanley, together with 20 houses off Milton Road, Sneyd Green for Mr. B. S. Phillips.",
+      "notes": "Verified Internet Archive OCR record for interwar private housebuilding along the Hanley–Sneyd Green corridor; zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-ia-architects-journal-1935-06-13-bucknall-carmountside",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Architects' Journal, Vol. 81 (13 June 1935), pp. 931–933",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Architects' Journal, Vol. 81 (13 June 1935), pp. 931–933 via Internet Archive OCR.",
+      "sourceUrl": "https://archive.org/details/sim_architects-journal_january-3-june-27-1935_81/page/931/mode/1up",
+      "sourceIds": [
+        "ia_architects_journal_1935_06_13_bucknall_carmountside"
+      ],
+      "transcriptionText": "Interwar building-plan notices in The Architects' Journal (Vol. 81, 13 June 1935, pp. 931–933) recording 3 houses plus 1 shop on Greasley Road, Bucknall for Mr. W. Withington, 9 houses on Leek Road for Mr. R. J. Cooper, 19 houses on Leek Road (Burslem list) for Mr. A. Gurney, and Carmountside Cemetery crematorium plans (£61,145).",
+      "notes": "Verified Internet Archive OCR record for interwar Bucknall/Leek Road private infill and Carmountside crematorium plans; zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-ia-chemist-druggist-1988-05-07-staples",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Chemist & Druggist (7 May 1988), p. 877 (IA b19974760M5860)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Chemist & Druggist (7 May 1988), p. 877 via Internet Archive OCR (b19974760M5860).",
+      "sourceUrl": "https://archive.org/details/b19974760M5860/page/877/mode/1up",
+      "sourceIds": [
+        "ia_chemist_and_druggist_1988_05_07_staples"
+      ],
+      "transcriptionText": "Retail-pharmacy trade listing in Chemist & Druggist (7 May 1988, p. 877) for G. Staples, Leek Road, Bucknall (no street number printed).",
+      "notes": "Verified Internet Archive OCR retail-pharmacy listing along Leek Road, Bucknall; no street number printed and zero link to 962 Leek Road or Trent Terrace."
     }
   ],
   "followUpTasks": [
@@ -8711,7 +8792,7 @@
         "staffs_bmd",
         "wellcome_stoke_health_1961_b30139727"
       ],
-      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Alderman G. J. Timmis's exit from Stoke-on-Trent's Health Committee is confirmed by December 1961 (Wellcome b30139727 p. 8). Completed negative-search audit: 1962–1972 Stoke-on-Trent MOH reports (Wellcome b30139739–b30139867), The London Gazette (1955–1995), and Staffordshire BMD (1960–1985) returned zero death notices for George James Timmis. Remaining offline checks: GRO death index, Evening Sentinel obituary, and post-1960 electoral registers for 61 Trent Terrace."
+      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Alderman G. J. Timmis's exit from Stoke-on-Trent's Health Committee is confirmed by December 1961 (Wellcome b30139727 p. 8). Completed negative-search audit: 1962–1972 Stoke-on-Trent MOH reports (Wellcome b30139739–b30139867), The London Gazette (1955–1995), and Staffordshire BMD (1960–1985) returned zero death notices for George James Timmis. Remaining offline checks: GRO death index, Evening Sentinel obituary, and post-1960 electoral registers for 61 Trent Terrace; FreeBMD death-index check across Stoke districts (1938–1992 as transcribed) also returned negative, keeping the offline GRO death check open."
     },
     {
       "id": "followup-ceramic-society-later-vols",
