@@ -9,11 +9,14 @@ import {
   extractMarkdownHeadings,
   extractTnaReferenceTokensFromLabel,
   findUnusedAllowlistDomains,
+  isGazetteLinksOnlyManifest,
   loadSpaHashValidators,
   parseLiveLinkCliArgs,
   partitionItemsByHostShard,
+  partitionSingleHostShard,
   probeGazetteUrl,
   probeTnaDiscoveryUrl,
+  runLiveLinkChecks,
   scanMarkdownDocument,
   scanPublicUiForPrivateRouteLeaks,
   selectLiveLinkQueues,
@@ -819,5 +822,306 @@ describe('check-links markdown & allowlist helpers', () => {
       badErrors.push(msg)
     );
     expect(badErrors.some((e) => e.includes('requires tab=gallery'))).toBe(true);
+  });
+
+  it('accepts historical London Gazette links-only /data.json manifests while rejecting empty/mismatched manifests and 404s', async () => {
+    const breaker = createCircuitBreaker();
+    const validManifest = {
+      links: {
+        '@xmlns': 'http://www.w3.org/1999/xhtml',
+        link: [
+          {
+            '@href': 'https://www.thegazette.co.uk/London/issue/26090/page/5122',
+            '@rel': 'self',
+            '@title': 'HTML',
+          },
+          {
+            '@href': 'https://www.thegazette.co.uk/London/issue/26090/page/5122/data.pdf',
+            '@rel': 'alternate',
+            '@title': 'PDF',
+          },
+        ],
+      },
+    };
+    expect(isGazetteLinksOnlyManifest(validManifest)).toBe(true);
+    expect(isGazetteLinksOnlyManifest({ entry: [{ title: 'Notice' }] })).toBe(false);
+
+    const passed = await probeGazetteUrl(
+      {
+        url: 'https://www.thegazette.co.uk/London/issue/26090/page/5122',
+        expectedDate: '1890-09-23',
+        expectedKeywords: ['Mary Price', 'Finney Gardens'],
+      },
+      breaker,
+      {
+        fetchImpl: async () => ({
+          ok: true,
+          status: 200,
+          text: async () => JSON.stringify(validManifest),
+        }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(passed.ok).toBe(true);
+    expect(passed.status).toBe(200);
+
+    const mismatchedManifest = await probeGazetteUrl(
+      {
+        url: 'https://www.thegazette.co.uk/London/issue/26090/page/5122',
+        expectedKeywords: ['Mary Price'],
+      },
+      breaker,
+      {
+        fetchImpl: async () => ({
+          ok: true,
+          status: 200,
+          text: async () =>
+            JSON.stringify({
+              links: {
+                link: [
+                  {
+                    '@href': 'https://www.thegazette.co.uk/London/issue/99999/page/1',
+                    '@rel': 'self',
+                  },
+                ],
+              },
+            }),
+        }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(mismatchedManifest.ok).toBe(false);
+    expect(mismatchedManifest.error).toContain('does not reference requested page');
+
+    const notFound = await probeGazetteUrl(
+      { url: 'https://www.thegazette.co.uk/London/issue/26090/page/999999' },
+      breaker,
+      {
+        fetchImpl: async () => ({ ok: false, status: 404, text: async () => '{}' }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(notFound.ok).toBe(false);
+    expect(notFound.status).toBe(404);
+  });
+
+  it('falls back to HTML GET for modern /notice/<id> Gazette URLs when /data.json returns HTTP 500', async () => {
+    const breaker = createCircuitBreaker();
+    const requestedUrls = [];
+    const passed = await probeGazetteUrl(
+      {
+        url: 'https://www.thegazette.co.uk/notice/4651432',
+        expectedDate: '2024-06-24',
+        expectedKeywords: ['Marriage', 'Grace'],
+      },
+      breaker,
+      {
+        fetchImpl: async (url) => {
+          const target = String(url);
+          requestedUrls.push(target);
+          if (target.endsWith('/data.json')) {
+            return {
+              ok: false,
+              status: 500,
+              text: async () => '<error><status>500</status></error>',
+            };
+          }
+          return {
+            ok: true,
+            status: 200,
+            text: async () =>
+              '<html><body><time datetime="2024-06-24T12:30:08">24 June 2024</time><p>Marriage Acts — Our Lady of Grace</p></body></html>',
+          };
+        },
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(passed.ok).toBe(true);
+    expect(requestedUrls).toContain('https://www.thegazette.co.uk/notice/4651432/data.json');
+    expect(requestedUrls).toContain('https://www.thegazette.co.uk/notice/4651432');
+
+    const kwMismatch = await probeGazetteUrl(
+      {
+        url: 'https://www.thegazette.co.uk/notice/4651432',
+        expectedKeywords: ['UnrelatedKeyword'],
+      },
+      breaker,
+      {
+        fetchImpl: async (url) => {
+          if (String(url).endsWith('/data.json')) {
+            return { ok: false, status: 500, text: async () => '' };
+          }
+          return {
+            ok: true,
+            status: 200,
+            text: async () => '<html><body>Marriage Acts</body></html>',
+          };
+        },
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(kwMismatch.ok).toBe(false);
+    expect(kwMismatch.error).toContain('did not match any expected subject keyword');
+  });
+
+  it('shards single-host queues (TNA / Gazette) evenly across shards without overlap or drops', () => {
+    const tnaItems = Array.from({ length: 10 }, (_, idx) => ({
+      recordId: `C${1000 + idx}`,
+      item: { url: `https://discovery.nationalarchives.gov.uk/details/r/C${1000 + idx}` },
+    }));
+    const seen = new Set();
+    const counts = [];
+    for (let i = 1; i <= 4; i += 1) {
+      const bucket = partitionSingleHostShard(tnaItems, { index: i, total: 4 });
+      counts.push(bucket.length);
+      for (const entry of bucket) {
+        expect(seen.has(entry.recordId)).toBe(false);
+        seen.add(entry.recordId);
+      }
+    }
+    expect(seen.size).toBe(10);
+    expect(counts).toEqual([3, 3, 2, 2]);
+  });
+
+  it('isolates HTTP 429 rate-limiting per host in runLiveLinkChecks and skips remaining URLs on that host without aborting other hosts', async () => {
+    const fetchedUrls = [];
+    const { passed, skipped, failed } = await runLiveLinkChecks({
+      standardToCheck: [
+        { url: 'https://throttled.example/1', hostname: 'throttled.example' },
+        { url: 'https://throttled.example/2', hostname: 'throttled.example' },
+        { url: 'https://throttled.example/3', hostname: 'throttled.example' },
+        { url: 'https://healthy.example/ok', hostname: 'healthy.example' },
+        { url: 'https://healthy.example/missing', hostname: 'healthy.example' },
+      ],
+      tnaToCheck: [],
+      sourceArchiveRefsByUrl: new Map(),
+      concurrency: 1,
+      perHostConcurrency: 1,
+      sleepFn: async () => {},
+      probeOptions: {
+        baseDelayMs: 0,
+        sleepFn: async () => {},
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        fetchImpl: async (url) => {
+          const target = String(url);
+          fetchedUrls.push(target);
+          if (target.includes('throttled.example')) {
+            return { ok: false, status: 429, headers: new Headers() };
+          }
+          if (target.endsWith('/ok')) {
+            return { ok: true, status: 200, headers: new Headers() };
+          }
+          return { ok: false, status: 404, headers: new Headers() };
+        },
+      },
+    });
+
+    expect(passed.map((p) => p.url)).toEqual(['https://healthy.example/ok']);
+    expect(failed.map((f) => f.url)).toEqual(['https://healthy.example/missing']);
+    expect(skipped.map((s) => s.url)).toEqual([
+      'https://throttled.example/1',
+      'https://throttled.example/2',
+      'https://throttled.example/3',
+    ]);
+    // Third URL on throttled.example should be skipped without making a network request
+    expect(fetchedUrls.some((u) => u.includes('throttled.example/3'))).toBe(false);
+  });
+
+  it('soft-skips allowlisted WAF 403/503 and transient archive timeouts/5xx while failing loudly on 404', async () => {
+    const allowlistDomains = [
+      { domain: 'waf.example', reason: 'Bot-blocked WAF', allowTransient: false },
+      { domain: 'flaky.example', reason: 'Transient archive', allowTransient: true },
+    ];
+    const { passed, skipped, failed } = await runLiveLinkChecks({
+      standardToCheck: [
+        { url: 'https://waf.example/403', hostname: 'waf.example' },
+        { url: 'https://waf.example/503', hostname: 'waf.example' },
+        { url: 'https://waf.example/404', hostname: 'waf.example' },
+        { url: 'https://flaky.example/500', hostname: 'flaky.example' },
+        { url: 'https://flaky.example/timeout', hostname: 'flaky.example' },
+        { url: 'https://flaky.example/404', hostname: 'flaky.example' },
+      ],
+      tnaToCheck: [],
+      sourceArchiveRefsByUrl: new Map(),
+      allowlistDomains,
+      concurrency: 2,
+      sleepFn: async () => {},
+      probeOptions: {
+        baseDelayMs: 0,
+        sleepFn: async () => {},
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        fetchImpl: async (url) => {
+          const target = String(url);
+          if (target.endsWith('/timeout')) throw new Error('fetch failed');
+          const status = Number(target.split('/').pop());
+          return { ok: false, status, headers: new Headers() };
+        },
+      },
+    });
+
+    expect(passed).toEqual([]);
+    expect(skipped.map((s) => s.url).sort()).toEqual([
+      'https://flaky.example/500',
+      'https://flaky.example/timeout',
+      'https://waf.example/403',
+      'https://waf.example/503',
+    ]);
+    expect(failed.map((f) => f.url).sort()).toEqual([
+      'https://flaky.example/404',
+      'https://waf.example/404',
+    ]);
+  });
+
+  it('excludes generated archiveSearchCoreIndex.json, archiveSearchResearchIndex.json, and sourceBacklinks shards from URL extraction', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-links-search-index-'));
+    try {
+      const dataDir = path.join(tmpDir, 'src', 'data');
+      const backlinksDir = path.join(dataDir, 'sourceBacklinks');
+      fs.mkdirSync(backlinksDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(dataDir, 'sources.ts'),
+        `export const SOURCES = { real: { url: 'https://www.theredhairedstokie.co.uk/the-real-article/' } };\n`,
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(dataDir, 'archiveSearchCoreIndex.json'),
+        JSON.stringify([
+          { entries: [['id', 't', 's', 'https://www.theredhairedstokie.co.uk/the']] },
+        ]),
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(dataDir, 'archiveSearchResearchIndex.json'),
+        JSON.stringify([
+          {
+            entries: [
+              ['id', 't', 's', 'https://collection.sciencemuseumgroup.org.uk/objects/co8185602/st'],
+            ],
+          },
+        ]),
+        'utf8'
+      );
+      fs.writeFileSync(
+        path.join(backlinksDir, 'b1.json'),
+        JSON.stringify({ t: [{ id: 'https://example.org/from-backlink-shard' }] }),
+        'utf8'
+      );
+
+      const collected = collectRepoExternalLinks(tmpDir);
+      const urls = collected.externalLinks.map((l) => l.url);
+      expect(urls).toContain('https://www.theredhairedstokie.co.uk/the-real-article/');
+      expect(urls).not.toContain('https://www.theredhairedstokie.co.uk/the');
+      expect(urls).not.toContain(
+        'https://collection.sciencemuseumgroup.org.uk/objects/co8185602/st'
+      );
+      expect(urls).not.toContain('https://example.org/from-backlink-shard');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

@@ -21,8 +21,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: 'TNA Discovery'
-            args: '--queue=tna'
+          - label: 'TNA Discovery 1/4'
+            args: '--queue=tna --shard=1/4'
+          - label: 'TNA Discovery 2/4'
+            args: '--queue=tna --shard=2/4'
+          - label: 'TNA Discovery 3/4'
+            args: '--queue=tna --shard=3/4'
+          - label: 'TNA Discovery 4/4'
+            args: '--queue=tna --shard=4/4'
           - label: 'London Gazette'
             args: '--queue=gazette'
           - label: 'Standard 1/4'

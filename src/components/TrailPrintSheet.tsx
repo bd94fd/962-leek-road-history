@@ -17,7 +17,7 @@ import {
 import { readSpottedStoryIds } from '../utils/walkPassport';
 import { PrintableCorridorMap } from './PrintableCorridorMap';
 
-const CANONICAL_ARCHIVE_BASE_URL = 'https://bd94fd.github.io/962-leek-road-history/';
+const CANONICAL_ARCHIVE_BASE_URL = 'https://962-leek-road-history.bobbymichaeldean.workers.dev/';
 
 function buildLiveUrl(hash: string): string {
   const normalized = hash.startsWith('#') ? hash : `#${hash}`;

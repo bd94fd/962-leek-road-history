@@ -739,7 +739,21 @@ export async function runSecondaryHarvester(
     return preview;
   }
 
-  const circuitBreaker = createCircuitBreaker();
+  const hostBreakers = new Map();
+  const getHostBreaker = (targetUrl) => {
+    let hostKey = '__unknown__';
+    try {
+      hostKey = new URL(targetUrl).hostname.toLowerCase();
+    } catch {
+      hostKey = '__unknown__';
+    }
+    let breaker = hostBreakers.get(hostKey);
+    if (!breaker) {
+      breaker = createCircuitBreaker();
+      hostBreakers.set(hostKey, breaker);
+    }
+    return breaker;
+  };
   const retrievedDate = new Date(now()).toISOString().slice(0, 10);
   const leads = [];
 
@@ -763,7 +777,7 @@ export async function runSecondaryHarvester(
               timeoutMs: 20_000,
               maxRetries: 2,
               baseDelayMs: 500,
-              circuitBreaker,
+              circuitBreaker: getHostBreaker(targetUrl),
               fetchImpl,
               ...(lookup ? { lookup } : {}),
               validateUrl: (candidateUrl) => {
