@@ -107,7 +107,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     await user.click(await screen.findByRole('tab', { name: 'Residents' }));
     await screen.findByLabelText(/Filter residents by surname/i);
     await user.type(screen.getByLabelText(/Filter residents by surname/i), 'Cooper');
-    expect(screen.getByText(/Showing 1 of 9 verified households/i)).toBeTruthy();
+    expect(screen.getByText(/Showing 1 of 11 verified households/i)).toBeTruthy();
     expect(screen.getByText('H. F. Cooper')).toBeTruthy();
 
     // Sold Prices table semantics & numeric sorting (6 columns including £/m²)
@@ -685,14 +685,16 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // 2. Post-1950s residents derived separately from pre-1950s Trent Terrace anchors
     expect(RESIDENTS).toHaveLength(6);
-    expect(MODERN_RESIDENTS).toHaveLength(3);
+    expect(MODERN_RESIDENTS).toHaveLength(5);
     expect(MODERN_RESIDENTS.map((r) => r.name)).toEqual([
+      'Clarence Adams',
       'May Billings',
+      'Bertram Brereton',
       'Mary Jane Lawton',
       'Arthur Bratt Chell',
     ]);
 
-    // 3. Residents tab era filter pills filter to Post-1950s (3)
+    // 3. Residents tab era filter pills filter to Post-1950s (5)
     window.history.replaceState(null, '', '/#tab=residents');
     render(<App />);
     await screen.findByRole('heading', {
@@ -700,11 +702,13 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       name: 'Verified Trent Terrace & Leek Road Residents',
     });
     const eraGroup = screen.getByRole('group', { name: 'Filter residents by era' });
-    expect(within(eraGroup).getByRole('button', { name: 'All (9)' })).toBeTruthy();
+    expect(within(eraGroup).getByRole('button', { name: 'All (11)' })).toBeTruthy();
     expect(within(eraGroup).getByRole('button', { name: 'Pre-1950s (6)' })).toBeTruthy();
-    const postBtn = within(eraGroup).getByRole('button', { name: 'Post-1950s (3)' });
+    const postBtn = within(eraGroup).getByRole('button', { name: 'Post-1950s (5)' });
     await user.click(postBtn);
+    expect(screen.getByText('Clarence Adams')).toBeTruthy();
     expect(screen.getByText('May Billings')).toBeTruthy();
+    expect(screen.getByText('Bertram Brereton')).toBeTruthy();
     expect(screen.getByText('Mary Jane Lawton')).toBeTruthy();
     expect(screen.getByText('Arthur Bratt Chell')).toBeTruthy();
 

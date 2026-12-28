@@ -91,6 +91,21 @@
   ],
   "modernResidents": [
     {
+      "id": "res-946-adams-1956-1957",
+      "modernHouseNo": "946",
+      "bayIndexFromRiver": 5,
+      "addressAsRecorded": "946 Leek-road, Hanley, Stoke-upon-Trent",
+      "parish": "Hanley",
+      "name": "Clarence Adams",
+      "dates": "d. 13 Nov 1956 (Admin. 11 Feb 1957)",
+      "tradeOrRole": "Resident · Southern Block (946 · Bay 5); widow Alice Adams",
+      "biography": "Visually verified in the National Probate Calendar (England and Wales), 1957, p. 17 (right column, PDF 000018_adams_1957.pdf): Clarence Adams of 946 Leek-road, Hanley, Stoke-upon-Trent died 13 November 1956; Administration London 11 February 1957 to Alice Adams, widow (effects £680 9s.). No. 946 is Bay 5 from the River Trent bridge; confirms 946 Leek-road is a post-war (1956/1957) grant, not a 1931–1939 entry.",
+      "sourceIds": [
+        "probate_calendar_1957_adams_946"
+      ],
+      "highlight": "Post-War Southern Block (946 · Bay 5)"
+    },
+    {
       "id": "res-964-billings-1983",
       "modernHouseNo": "964",
       "bayIndexFromRiver": 14,
@@ -104,6 +119,21 @@
         "london_gazette_1983_billings_964"
       ],
       "highlight": "Next-Door Neighbour (964 · Bay 14)"
+    },
+    {
+      "id": "res-978-brereton-1958",
+      "modernHouseNo": "978",
+      "bayIndexFromRiver": 21,
+      "addressAsRecorded": "978 Trent Terrace, Leek Road, Hanley, Stoke-upon-Trent",
+      "parish": "Hanley",
+      "name": "Bertram Brereton",
+      "dates": "d. 13 Apr 1958 (Probate 21 May 1958)",
+      "tradeOrRole": "Resident · Southern Passage-Side Bay (978 · Bay 21); widow Ethel Brereton",
+      "biography": "Visually verified in the National Probate Calendar (England and Wales), 1958, p. 713 (left column, PDF 001008_brentnall_1958.pdf): Bertram Brereton of 978 Trent Terrace, Leek Road, Hanley, Stoke-upon-Trent died 13 April 1958; Probate Chester 21 May 1958 to Ethel Brereton, widow (effects £1143 14s. 3d.). No. 978 is Bay 21 from the River Trent bridge, immediately south of the central passage. Proves the 900-series number (978) and old terrace name (Trent Terrace) were used together in 1958 (not 1930s evidence); keep strictly distinct from Sam Brereton of No. 41 Trent Terrace (1914) and do not claim a bay-to-old-number bridge for 962 Leek Road.",
+      "sourceIds": [
+        "probate_calendar_1958_brereton_978"
+      ],
+      "highlight": "South Passage-Side (978 · Bay 21, 1958)"
     },
     {
       "id": "res-978-lawton-1969",
