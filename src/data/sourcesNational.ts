@@ -19399,4 +19399,15 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Visually verified primary notice declaring a dividend of 2s. 11d. in the pound in the bankruptcy of Henry Whitehead of Bucknall Church Colliery (also 20 Winton-terrace, Stoke-upon-Trent), payable by Samuel Hayes, Trustee, at 24 Cheapside, Hanley, from 7 August 1876 (dated 25 July 1876; Paddock and Sons, Solicitors to the Trustee). Strictly zero link to 962 Leek Road or Trent Terrace.',
   },
+  hm_inspectors_1884_mineral_statistics_p136_bucknall_collieries: {
+    id: 'hm_inspectors_1884_mineral_statistics_p136_bucknall_collieries',
+    label:
+      'Mining and Mineral Statistics of the United Kingdom for 1884 (H.M. Inspectors of Mines), p. 136 — Hanley List: Hanley and Bucknall, Bucknall (Elijah Lingard, Standing), and Bucknall Church (Whitehead & Co., Standing)',
+    repository: 'H.M. Inspectors of Mines (Parliamentary Papers)',
+    sourceTier: 'official',
+    archiveRef: 'Mining and Mineral Statistics of the United Kingdom for 1884, p. 136 (PDF p. 136)',
+    url: 'https://lyrs.org.uk/wp-content/uploads/Document_1884_Mineral_Statistics.pdf',
+    accessNote:
+      'Verified primary official Parliamentary colliery return (printed p. 136 / PDF p. 136, North Staffordshire District, Hanley postal-address list) recording three distinct colliery entries separately: Hanley and Bucknall (New Hanley and Bucknall Co., Limited; manager J. MacGowan; Coal), Bucknall (Elijah Lingard; Standing), and Bucknall Church (Whitehead & Co.; Standing). Does not establish physical pit coordinates, legal continuity from Henry Whitehead’s 1875–1876 bankruptcy, or any reason beyond the printed Standing status; strictly zero link to 962 Leek Road or Trent Terrace.',
+  },
 } as const satisfies Record<string, SourceRecord>;
