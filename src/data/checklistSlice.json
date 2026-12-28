@@ -203,8 +203,8 @@
       "sourceIds": [
         "staffs_bmd"
       ],
-      "summary": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification.",
-      "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification."
+      "summary": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification. FreeBMD death-index checks: (1) No. 24 Louisa Emma Leese — 3 Stoke-district deaths 1918–1970, narrowed by age arithmetic to Dec 1942 age 72 (vol. 6b p. 231, b. c.1870; remains unverified pending certificate and 1921 census); (2) No. 61 Alderman George James Timmis — negative across Stoke districts 1938–1992 as transcribed (keeps GRO death check open).",
+      "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification. FreeBMD death-index checks: (1) No. 24 Louisa Emma Leese — 3 Stoke-district deaths 1918–1970, narrowed by age arithmetic to Dec 1942 age 72 (vol. 6b p. 231, b. c.1870; remains unverified pending certificate and 1921 census); (2) No. 61 Alderman George James Timmis — negative across Stoke districts 1938–1992 as transcribed (keeps GRO death check open)."
     },
     {
       "id": "rec-anglo-saxon-bucknall-etymology",
@@ -307,7 +307,7 @@
         "staffs_bmd",
         "wellcome_stoke_health_1961_b30139727"
       ],
-      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Alderman G. J. Timmis's exit from Stoke-on-Trent's Health Committee is confirmed by December 1961 (Wellcome b30139727 p. 8). Completed negative-search audit: 1962–1972 Stoke-on-Trent MOH reports (Wellcome b30139739–b30139867), The London Gazette (1955–1995), and Staffordshire BMD (1960–1985) returned zero death notices for George James Timmis. Remaining offline checks: GRO death index, Evening Sentinel obituary, and post-1960 electoral registers for 61 Trent Terrace."
+      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Alderman G. J. Timmis's exit from Stoke-on-Trent's Health Committee is confirmed by December 1961 (Wellcome b30139727 p. 8). Completed negative-search audit: 1962–1972 Stoke-on-Trent MOH reports (Wellcome b30139739–b30139867), The London Gazette (1955–1995), and Staffordshire BMD (1960–1985) returned zero death notices for George James Timmis. Remaining offline checks: GRO death index, Evening Sentinel obituary, and post-1960 electoral registers for 61 Trent Terrace; FreeBMD death-index check across Stoke districts (1938–1992 as transcribed) also returned negative, keeping the offline GRO death check open."
     },
     {
       "id": "followup-ceramic-society-later-vols",
@@ -423,7 +423,7 @@
       "name": "Trent Terrace, Ball Lane",
       "location": "Norton Green, Stoke-on-Trent",
       "postcode": "ST6 8PE",
-      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records. Also excludes Past Track 33485 (SD1480/053-11, May 1965 Bert Bentley, \"Trent Terrace and the River Trent, Norton Green\")."
+      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records. Also excludes Past Track 33485 (SD1480/053-11, May 1965 Bert Bentley, \"Trent Terrace and the River Trent, Norton Green\"). Also excludes the 1958 Leek Rural District Council MOH Report (printed Nov 1960, p. 9, Wellcome/IA b29723711) citing Dec 1958 redraining of 9 properties forming Trent Terrace, Norton Green (early 1959 WC conversions), alongside the completed IA full-text negative for Bucknall/Hanley Trent Terrace."
     },
     {
       "name": "Bucknall, Lincolnshire (Lindsey)",
@@ -849,7 +849,7 @@
       "name": "Trent Terrace (out-of-area London & Edinburgh Gazette homonyms)",
       "location": "Burton-upon-Trent, Shardlow & Litchurch (Derby), Aberystwyth, Sheffield, Crowle, Conisbrough",
       "postcode": "N/A",
-      "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road."
+      "reason": "Out-of-area Trent Terrace street and River Trent Terrace gravel notices (including London Gazette issues 51824 p. 8816, 50667 p. 12513, 34782 p. 629, 35263 p. 5114, 23367 p. 2083, 32890 p. 8933, 53982 p. 4029, 54819 p. 7518; Edinburgh Gazette issue 7839 p. 408) migrated from quarantined lead_gazette_trent_terrace_homonyms_out_of_area; strictly excluded from Trent Terrace, Bucknall / 962 Leek Road; plus London Gazette Issue 23374 p. 2480 (28 April 1868, Litchurch, Derby) and Notice L-56995-520 / Issue 56995 p. 8606 (10 July 2003, Marley Building Materials, Branston — \"River Trent Terrace Gravels\" groundwater abstraction)."
     },
     {
       "name": "Bucknall, Lincolnshire education & friendly-society homonyms (ED 21/34084, ED 21/56461, IR 30/20/61, FS 15/408, Gazette 29224/6738)",
