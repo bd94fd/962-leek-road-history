@@ -9324,6 +9324,85 @@
         }
       ],
       "notes": "Notion Sync #98 strictly quarantined lending-restricted Internet Archive index-only lead (rivertrent0000ston, flora caption); page image uninspected."
+    },
+    {
+      "id": "lead_geograph_sj9046_sj9147_negative",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph Britain & Ireland — Default-Square Negative Audit for SJ9046 (13 items) & SJ9147 (18 items), Completing All Five Default Corridor Squares",
+      "sourceUrl": "https://www.geograph.org.uk/gridref/SJ9046",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Completed default-square Geograph negative audit for OS 1km grid squares SJ9046 (13 items) and SJ9147 (18 items): 0 titles or descriptions mentioning Leek Road, Trent Terrace, Abbey Road, or 962.",
+        "Completes all five default corridor squares (SJ9047, SJ8947, SJ9046, SJ9048, SJ9147) as negative for a free Geograph photograph of Trent Terrace / 962 Leek Road.",
+        "Three minor Berryhill Fields items (345820, 327428, 327426) sit 1.37–1.87 km south of the terrace and are not ingested."
+      ],
+      "dates": [
+        "2005",
+        "2026"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "SJ9046",
+        "SJ9147",
+        "Berryhill Fields",
+        "Bucknall",
+        "Leek Road",
+        "Trent Terrace"
+      ],
+      "localityTags": [
+        "962 Leek Road",
+        "Trent Terrace",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain & Ireland",
+          "reference": "OS Grid SJ9046 (13 items) & SJ9147 (18 items); negative control completing SJ9047, SJ8947, SJ9046, SJ9048, SJ9147",
+          "notes": "0 titles/descriptions mentioning Leek Road, Trent Terrace, Abbey Road, or 962; 3 minor Berryhill Fields items (345820, 327428, 327426) sit 1.37–1.87 km south. Do not add images."
+        }
+      ],
+      "notes": "Notion Sync #100 quarantined negative audit completing all five default Geograph squares (SJ9047, SJ8947, SJ9046, SJ9048, SJ9147) as negative for a free Geograph photo of Trent Terrace / 962 Leek Road. SJ9046 (13 items) and SJ9147 (18 items) yielded 0 matches for Leek Road, Trent Terrace, Abbey Road, or 962; 3 minor Berryhill Fields items (345820, 327428, 327426) sit 1.37–1.87 km south. No images added."
+    },
+    {
+      "id": "lead_geograph_national_placename_sweep_negative",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph Britain & Ireland — National Place-Name Sweep Negative (Bucknall, Abbey Hulton, Trent Terrace)",
+      "sourceUrl": "https://www.geograph.org.uk/search.php?q=Trent+Terrace",
+      "retrievedDate": "2026-12-27",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Completed national Geograph place-name sweep for 'Bucknall', 'Abbey Hulton', and 'Trent Terrace': complete corridor coverage confirmed, with 0 corridor-square matches for 'Trent Terrace'.",
+        "The only 'Trent Terrace' matches in Stoke-on-Trent belong to the excluded out-of-corridor SJ9052 homonym (Geograph 555378 and 1501877, logged under excludedHomonyms in archivalRecords.json)."
+      ],
+      "dates": [
+        "2005",
+        "2026"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Abbey Hulton",
+        "Trent Terrace"
+      ],
+      "localityTags": [
+        "962 Leek Road",
+        "Trent Terrace",
+        "Bucknall",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain & Ireland",
+          "reference": "National place-name sweep: Bucknall, Abbey Hulton, Trent Terrace",
+          "notes": "Complete corridor coverage confirmed; 0 corridor-square matches for Trent Terrace (out-of-corridor SJ9052 homonym controls 555378 and 1501877 logged in archivalRecords.json excludedHomonyms). No images added."
+        }
+      ],
+      "notes": "Notion Sync #101 quarantined national Geograph place-name sweep negative ('Bucknall', 'Abbey Hulton', 'Trent Terrace'): complete corridor coverage confirmed with 0 corridor-square matches for 'Trent Terrace'. Out-of-corridor SJ9052 homonym-control IDs 555378 (2007-09-14) and 1501877 (2009-09-20) are excluded in archivalRecords.json. No images added."
     }
   ]
 }

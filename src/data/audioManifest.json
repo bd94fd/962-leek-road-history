@@ -872,129 +872,129 @@
     "story:coal-miners-under-bucknall": {
       "male": {
         "src": "/audio/male/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 284.17,
+        "durationSec": 293.69,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.39
+            "startSec": 0.0,
+            "endSec": 4.01
           },
           {
-            "startSec": 3.99,
-            "endSec": 26.02
+            "startSec": 4.61,
+            "endSec": 27.79
           },
           {
-            "startSec": 26.44,
-            "endSec": 48.44
+            "startSec": 28.21,
+            "endSec": 47.72
           },
           {
-            "startSec": 48.86,
-            "endSec": 70.54
+            "startSec": 48.14,
+            "endSec": 67.48
           },
           {
-            "startSec": 70.96,
-            "endSec": 90.58
+            "startSec": 67.9,
+            "endSec": 87.45
           },
           {
-            "startSec": 91,
-            "endSec": 112.63
+            "startSec": 87.87,
+            "endSec": 108.82
           },
           {
-            "startSec": 113.05,
-            "endSec": 134.68
+            "startSec": 109.24,
+            "endSec": 143.74
           },
           {
-            "startSec": 135.1,
-            "endSec": 154.11
+            "startSec": 144.16,
+            "endSec": 163.23
           },
           {
-            "startSec": 154.53,
-            "endSec": 172.47
+            "startSec": 163.65,
+            "endSec": 182.9
           },
           {
-            "startSec": 172.89,
-            "endSec": 191.92
+            "startSec": 183.32,
+            "endSec": 203.05
           },
           {
-            "startSec": 192.34,
-            "endSec": 215.04
+            "startSec": 203.47,
+            "endSec": 226.46
           },
           {
-            "startSec": 215.46,
-            "endSec": 238.97
+            "startSec": 226.88,
+            "endSec": 249.92
           },
           {
-            "startSec": 239.39,
-            "endSec": 265.74
+            "startSec": 250.34,
+            "endSec": 275.39
           },
           {
-            "startSec": 266.16,
-            "endSec": 284.17
+            "startSec": 275.81,
+            "endSec": 293.69
           }
         ],
-        "revision": 4
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 261.56,
+        "durationSec": 277.42,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.9
+            "startSec": 0.0,
+            "endSec": 3.64
           },
           {
-            "startSec": 4.5,
-            "endSec": 25.13
+            "startSec": 4.24,
+            "endSec": 24.04
           },
           {
-            "startSec": 25.55,
-            "endSec": 43.81
+            "startSec": 24.46,
+            "endSec": 43.61
           },
           {
-            "startSec": 44.23,
-            "endSec": 63.45
+            "startSec": 44.03,
+            "endSec": 63.02
           },
           {
-            "startSec": 63.87,
-            "endSec": 83.02
+            "startSec": 63.44,
+            "endSec": 81.62
           },
           {
-            "startSec": 83.44,
-            "endSec": 103.09
+            "startSec": 82.04,
+            "endSec": 102.41
           },
           {
-            "startSec": 103.51,
-            "endSec": 123.71
+            "startSec": 102.83,
+            "endSec": 136.94
           },
           {
-            "startSec": 124.13,
-            "endSec": 140.83
+            "startSec": 137.36,
+            "endSec": 155.35
           },
           {
-            "startSec": 141.25,
-            "endSec": 158.6
+            "startSec": 155.77,
+            "endSec": 173.48
           },
           {
-            "startSec": 159.02,
-            "endSec": 178.6
+            "startSec": 173.9,
+            "endSec": 193.14
           },
           {
-            "startSec": 179.02,
-            "endSec": 200.71
+            "startSec": 193.56,
+            "endSec": 214.57
           },
           {
-            "startSec": 201.13,
-            "endSec": 222.38
+            "startSec": 214.99,
+            "endSec": 237.52
           },
           {
-            "startSec": 222.8,
-            "endSec": 245.03
+            "startSec": 237.94,
+            "endSec": 260.66
           },
           {
-            "startSec": 245.45,
-            "endSec": 261.56
+            "startSec": 261.08,
+            "endSec": 277.42
           }
         ],
-        "revision": 4
+        "revision": 6
       }
     },
     "story:waterwheel-flint-mill": {
