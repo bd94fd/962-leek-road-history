@@ -510,7 +510,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                             </a>
                           ) : (
                             <a
-                              href="https://shop.bgs.ac.uk/GeoRecords/"
+                              href="https://www.bgs.ac.uk/information-hub/borehole-records/"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:underline"

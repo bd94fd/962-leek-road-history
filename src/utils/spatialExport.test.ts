@@ -222,7 +222,9 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
     expect(avProps?.imageFile).toBe(aerial.imageFile ?? null);
 
     // Wave 91: GPX landmarks emit archive <link> and <cmt> sourceIds; GeoJSON boreholes always emit null-safe scanUrl
-    expect(gpx).toContain('<link href="https://bd94fd.github.io/962-leek-road-history/#tab=map');
+    expect(gpx).toContain(
+      '<link href="https://962-leek-road-history.bobbymichaeldean.workers.dev/#tab=map'
+    );
     if (landmarkWithSecondary.sourceIds.length > 0) {
       expect(gpx).toContain('<cmt>Sources:');
     }

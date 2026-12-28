@@ -49,6 +49,7 @@ export function loadAllowlistDomains(allowlistPath = ALLOWLIST_PATH) {
   return parsed.domains.map((d) => ({
     domain: String(d.domain).toLowerCase(),
     reason: String(d.reason || 'Allowlisted'),
+    allowTransient: Boolean(d.allowTransient),
   }));
 }
 
@@ -1201,6 +1202,13 @@ function collectNonTestTsFiles(dir, prefix) {
   return results;
 }
 
+const EXCLUDED_DYNAMIC_DATA_DIRS = new Set([
+  'sourceBacklinks',
+  'comparisonPlatesShards',
+  'mapPlatesShards',
+  'timelinePlatesShards',
+]);
+
 function collectDynamicDataFiles(dataDir, prefix = 'src/data') {
   if (!fs.existsSync(dataDir)) return [];
   const results = [];
@@ -1208,6 +1216,7 @@ function collectDynamicDataFiles(dataDir, prefix = 'src/data') {
     const full = path.join(dataDir, entry.name);
     const label = `${prefix}/${entry.name}`;
     if (entry.isDirectory()) {
+      if (EXCLUDED_DYNAMIC_DATA_DIRS.has(entry.name)) continue;
       results.push(...collectDynamicDataFiles(full, label));
       continue;
     }
@@ -1834,6 +1843,8 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     'src/data/sourcesCore.ts',
     'src/data/sourcesNational.ts',
     'src/data/sourcesMedia.ts',
+    'src/data/archiveSearchCoreIndex.json',
+    'src/data/archiveSearchResearchIndex.json',
     'src/data/sourcesSummaryIndex.json',
     'src/data/comparisonPlatesIndex.json',
     'src/data/mapPlatesIndex.json',
@@ -2270,19 +2281,47 @@ export async function runTnaQueue(
   const sharedTnaCache = probeOptions.tnaCache ?? new Map();
   const sharedProbeOptions = { ...probeOptions, tnaCache: sharedTnaCache };
   const results = [];
+  let rateLimitReason = null;
   for (let i = 0; i < tnaToCheck.length; i += 1) {
     const { item, recordId } = tnaToCheck[i];
+    if (rateLimitReason) {
+      results.push({
+        item,
+        result: { ok: false, status: 429, rateLimited: true, error: rateLimitReason },
+      });
+      continue;
+    }
     if (i > 0 && tnaDelayMs > 0) {
       await sleepFn(tnaDelayMs);
     }
-    const result = await probeTnaDiscoveryUrl(
-      item,
-      recordId,
-      sourceArchiveRefsByUrl,
-      circuitBreaker,
-      sharedProbeOptions
-    );
-    results.push({ item, result });
+    try {
+      const result = await probeTnaDiscoveryUrl(
+        item,
+        recordId,
+        sourceArchiveRefsByUrl,
+        circuitBreaker,
+        sharedProbeOptions
+      );
+      if (result.status === 429 && circuitBreaker?.isOpen) {
+        rateLimitReason =
+          circuitBreaker.reason || 'TNA Discovery rate-limited (HTTP 429); skipping remaining URLs';
+        console.warn(`Warning: ${rateLimitReason}`);
+        results.push({ item, result: { ...result, rateLimited: true } });
+      } else {
+        results.push({ item, result });
+      }
+    } catch (err) {
+      if (err?.code === 'CIRCUIT_OPEN') {
+        rateLimitReason = err.message;
+        console.warn(`Warning: ${rateLimitReason}`);
+        results.push({
+          item,
+          result: { ok: false, status: 429, rateLimited: true, error: rateLimitReason },
+        });
+      } else {
+        throw err;
+      }
+    }
   }
   return results;
 }
@@ -2298,7 +2337,8 @@ function getHostKey(item, targetUrl) {
   }
 }
 
-const ALLOWLIST_SOFT_SKIP_STATUSES = new Set([202, 403, 405]);
+export const ALLOWLIST_SOFT_SKIP_STATUSES = new Set([202, 403, 405, 503]);
+export const ALLOWLIST_TRANSIENT_SKIP_STATUSES = new Set([0, 500, 502, 503, 504]);
 
 function normalizeIsoDateString(raw) {
   if (!raw || typeof raw !== 'string') return null;
@@ -2329,6 +2369,68 @@ function extractGazettePublicationDates(data) {
   return dates;
 }
 
+function extractGazetteHtmlDates(html) {
+  const dates = new Set();
+  for (const match of String(html ?? '').matchAll(/<time\b[^>]*\bdatetime=["']([^"']+)["']/gi)) {
+    const iso = normalizeIsoDateString(match[1]);
+    if (iso) dates.add(iso);
+  }
+  return dates;
+}
+
+/**
+ * Historical scanned London Gazette pages (/issue/<N>/page/<P>/data.json and
+ * /issue/<N>/supplement/<P>/data.json) return a links-only JSON manifest
+ * (`{ links: { link: [...] } }`) with no notice text or OCR content.
+ */
+export function isGazetteLinksOnlyManifest(data) {
+  if (!data || typeof data !== 'object') return false;
+  const hasNoticeFields =
+    data.entry !== undefined ||
+    typeof data.title === 'string' ||
+    typeof data.content === 'string' ||
+    typeof data.summary === 'string' ||
+    data['f:notice-code'] !== undefined;
+  if (hasNoticeFields) return false;
+  return Boolean(data.links && typeof data.links === 'object');
+}
+
+function validateGazetteLinksManifest(data, rawUrl) {
+  const rawLinks = data?.links?.link;
+  const linkList = Array.isArray(rawLinks) ? rawLinks : rawLinks ? [rawLinks] : [];
+  if (linkList.length === 0) {
+    return 'Gazette links manifest contains no link entries';
+  }
+  let expectedPath = '';
+  try {
+    expectedPath = new URL(rawUrl).pathname
+      .replace(/\/data\.json\/?$/i, '')
+      .replace(/\/+$/, '')
+      .toLowerCase();
+  } catch {
+    expectedPath = '';
+  }
+  const hasMatchingLink = linkList.some((entry) => {
+    const href = String(entry?.['@href'] ?? entry?.href ?? '').trim();
+    const rel = String(entry?.['@rel'] ?? entry?.rel ?? '').toLowerCase();
+    if (!href) return false;
+    if (!expectedPath) return rel === 'self' || rel === 'alternate';
+    try {
+      const hrefPath = new URL(href).pathname
+        .replace(/\/data\.pdf\/?$/i, '')
+        .replace(/\/+$/, '')
+        .toLowerCase();
+      return hrefPath === expectedPath && (rel === 'self' || rel === 'alternate');
+    } catch {
+      return false;
+    }
+  });
+  if (!hasMatchingLink) {
+    return `Gazette links manifest does not reference requested page "${expectedPath || rawUrl}"`;
+  }
+  return null;
+}
+
 export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
   const {
     timeoutMs = REQUEST_TIMEOUT_MS,
@@ -2348,6 +2450,8 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
       error: `Gazette URL matches excluded personal bankruptcy reference (${rawUrl})`,
     };
   }
+  const isNoticeUrl = /\/notice\/\d+(?:\/data\.json)?\/?$/i.test(rawUrl);
+  const canonicalNoticeHtmlUrl = rawUrl.replace(/\/data\.json\/?$/i, '').replace(/\/+$/, '');
   const apiUrl = /\/data\.json\/?$/i.test(rawUrl)
     ? rawUrl.replace(/\/+$/, '')
     : `${rawUrl.replace(/\/+$/, '')}/data.json`;
@@ -2377,6 +2481,89 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
         status: 204,
         error: `Gazette JSON API returned HTTP 204 No Content (${apiUrl})`,
       };
+    }
+    // Modern /notice/<id>/data.json endpoints can return HTTP 500 on The Gazette even when
+    // the canonical /notice/<id> HTML page is live with full notice text and publication date.
+    if (
+      !res.ok &&
+      isNoticeUrl &&
+      (res.status === 500 || res.status === 406 || res.status === 501)
+    ) {
+      await drainResponseBody(res);
+      const htmlRes = await fetchWithGuard(
+        canonicalNoticeHtmlUrl,
+        {
+          method: 'GET',
+          headers: {
+            'user-agent': headers['user-agent'],
+            accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+          },
+        },
+        {
+          timeoutMs,
+          maxRetries: 2,
+          baseDelayMs,
+          circuitBreaker,
+          fetchImpl,
+          ...(lookup ? { lookup } : {}),
+          sleep: sleepFn,
+        }
+      );
+      if (!htmlRes.ok) {
+        await drainResponseBody(htmlRes);
+        return {
+          ok: false,
+          status: htmlRes.status,
+          error: `Gazette notice HTML fallback HTTP ${htmlRes.status} (${canonicalNoticeHtmlUrl})`,
+        };
+      }
+      const htmlText = (await readBoundedResponseText(htmlRes, maxResponseBytes)).trim();
+      if (!htmlText) {
+        return {
+          ok: false,
+          status: htmlRes.status,
+          error: `Gazette notice HTML fallback returned empty body (${canonicalNoticeHtmlUrl})`,
+        };
+      }
+      const visibleText = htmlText
+        .replace(
+          /<(?:script|style|nav|header|footer)\b[\s\S]*?<\/(?:script|style|nav|header|footer)>/gi,
+          ' '
+        )
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const isCorporateInsolvency = /Notice category:\s*Corporate Insolvency\b/i.test(visibleText);
+      if (!isCorporateInsolvency && isExcludedBankruptcyReference(visibleText)) {
+        return {
+          ok: false,
+          status: htmlRes.status,
+          error: `Gazette notice HTML matches excluded personal bankruptcy reference (${canonicalNoticeHtmlUrl})`,
+        };
+      }
+      if (expectedDate) {
+        const expectedIso = normalizeIsoDateString(expectedDate);
+        const foundDates = extractGazetteHtmlDates(htmlText);
+        if (expectedIso && foundDates.size > 0 && !foundDates.has(expectedIso)) {
+          return {
+            ok: false,
+            status: htmlRes.status,
+            error: `Gazette publication date mismatch: expected ${expectedIso}, got [${[...foundDates].join(', ')}] (${canonicalNoticeHtmlUrl})`,
+          };
+        }
+      }
+      if (Array.isArray(expectedKeywords) && expectedKeywords.length > 0) {
+        const lower = htmlText.toLowerCase();
+        const matched = expectedKeywords.some((kw) => lower.includes(String(kw).toLowerCase()));
+        if (!matched) {
+          return {
+            ok: false,
+            status: htmlRes.status,
+            error: `Gazette notice HTML did not match any expected subject keyword [${expectedKeywords.join(', ')}] (${canonicalNoticeHtmlUrl})`,
+          };
+        }
+      }
+      return { ok: true, status: htmlRes.status };
     }
     if (!res.ok) {
       await drainResponseBody(res);
@@ -2426,6 +2613,17 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
         error: `Gazette JSON payload matches excluded personal bankruptcy reference (${apiUrl})`,
       };
     }
+    if (isGazetteLinksOnlyManifest(data)) {
+      const manifestError = validateGazetteLinksManifest(data, rawUrl);
+      if (manifestError) {
+        return {
+          ok: false,
+          status: res.status,
+          error: `${manifestError} (${apiUrl})`,
+        };
+      }
+      return { ok: true, status: res.status };
+    }
     if (expectedDate) {
       const expectedIso = normalizeIsoDateString(expectedDate);
       const foundDates = extractGazettePublicationDates(data);
@@ -2464,13 +2662,42 @@ export async function runGazetteQueue(gazetteToCheck, circuitBreaker, options = 
     probeOptions = {},
   } = options;
   const results = [];
+  let rateLimitReason = null;
   for (let i = 0; i < gazetteToCheck.length; i += 1) {
     const item = gazetteToCheck[i];
+    if (rateLimitReason) {
+      results.push({
+        item,
+        result: { ok: false, status: 429, rateLimited: true, error: rateLimitReason },
+      });
+      continue;
+    }
     if (i > 0 && gazetteDelayMs > 0) {
       await sleepFn(gazetteDelayMs);
     }
-    const result = await probeGazetteUrl(item, circuitBreaker, probeOptions);
-    results.push({ item, result });
+    try {
+      const result = await probeGazetteUrl(item, circuitBreaker, probeOptions);
+      if (result.status === 429 && circuitBreaker?.isOpen) {
+        rateLimitReason =
+          circuitBreaker.reason ||
+          'London Gazette rate-limited (HTTP 429); skipping remaining URLs';
+        console.warn(`Warning: ${rateLimitReason}`);
+        results.push({ item, result: { ...result, rateLimited: true } });
+      } else {
+        results.push({ item, result });
+      }
+    } catch (err) {
+      if (err?.code === 'CIRCUIT_OPEN') {
+        rateLimitReason = err.message;
+        console.warn(`Warning: ${rateLimitReason}`);
+        results.push({
+          item,
+          result: { ok: false, status: 429, rateLimited: true, error: rateLimitReason },
+        });
+      } else {
+        throw err;
+      }
+    }
   }
   return results;
 }
@@ -2501,14 +2728,72 @@ export async function runLiveLinkChecks({
     return pool;
   };
 
+  // Per-host circuit breakers isolate HTTP 429 rate-limiting to the affected host
+  // instead of crashing the entire shard when a single archive throttles CI runners.
+  const hostBreakers = new Map();
+  const rateLimitedHosts = new Map();
+  const getHostBreaker = (hostKey) => {
+    let breaker = hostBreakers.get(hostKey);
+    if (!breaker) {
+      breaker = createCircuitBreaker({ maxConsecutiveRateLimits: 2 });
+      hostBreakers.set(hostKey, breaker);
+    }
+    return breaker;
+  };
+
   const [standardResults, tnaResults, gazetteResults] = await Promise.all([
     standardToCheck.length > 0
       ? mapWithConcurrency(standardToCheck, concurrency, async (item) => {
           const targetUrl = item.canonicalUrl ?? item.url;
-          const hostPool = getHostPool(getHostKey(item, targetUrl));
-          const result = await hostPool.run(() =>
-            probeUrl(targetUrl, circuitBreaker, probeOptions)
-          );
+          const hostKey = getHostKey(item, targetUrl);
+          const existingRateLimit = rateLimitedHosts.get(hostKey);
+          if (existingRateLimit) {
+            return {
+              item,
+              result: {
+                ok: false,
+                status: 429,
+                rateLimited: true,
+                error: existingRateLimit,
+              },
+            };
+          }
+          const hostPool = getHostPool(hostKey);
+          const hostBreaker = getHostBreaker(hostKey);
+          const result = await hostPool.run(async () => {
+            const lockedReason = rateLimitedHosts.get(hostKey);
+            if (lockedReason) {
+              return { ok: false, status: 429, rateLimited: true, error: lockedReason };
+            }
+            try {
+              const probeRes = await probeUrl(targetUrl, hostBreaker, probeOptions);
+              if (probeRes.status === 429) {
+                if (hostBreaker.isOpen && !rateLimitedHosts.has(hostKey)) {
+                  const reason = `Host "${hostKey}" rate-limited (HTTP 429); skipping remaining URLs on this host`;
+                  rateLimitedHosts.set(hostKey, reason);
+                  console.warn(`Warning: ${reason}`);
+                }
+                return {
+                  ...probeRes,
+                  rateLimited: true,
+                  error:
+                    probeRes.error ||
+                    `Host "${hostKey}" returned HTTP 429 rate limit after retries`,
+                };
+              }
+              return probeRes;
+            } catch (err) {
+              if (err?.code === 'CIRCUIT_OPEN') {
+                const reason = `Host "${hostKey}" rate-limited (HTTP 429); skipping remaining URLs on this host`;
+                if (!rateLimitedHosts.has(hostKey)) {
+                  rateLimitedHosts.set(hostKey, reason);
+                  console.warn(`Warning: ${reason}`);
+                }
+                return { ok: false, status: 429, rateLimited: true, error: reason };
+              }
+              throw err;
+            }
+          });
           return { item, result };
         })
       : Promise.resolve([]),
@@ -2534,10 +2819,20 @@ export async function runLiveLinkChecks({
   for (const { item, result } of [...standardResults, ...tnaResults, ...gazetteResults]) {
     if (result.ok) {
       passed.push({ ...item, status: result.status });
+    } else if (result.rateLimited || result.status === 429) {
+      skipped.push({
+        ...item,
+        status: 429,
+        reason: result.error || 'Host rate-limited (HTTP 429)',
+      });
     } else {
       const host = item.hostname ?? getHostKey(item, item.canonicalUrl ?? item.url);
       const allowMatch = findAllowlistMatch(host, allowlistDomains);
-      if (allowMatch && ALLOWLIST_SOFT_SKIP_STATUSES.has(result.status)) {
+      const softSkip =
+        Boolean(allowMatch) &&
+        (ALLOWLIST_SOFT_SKIP_STATUSES.has(result.status) ||
+          (allowMatch.allowTransient && ALLOWLIST_TRANSIENT_SKIP_STATUSES.has(result.status)));
+      if (softSkip) {
         skipped.push({ ...item, status: result.status, reason: allowMatch.reason });
       } else {
         failed.push({ ...item, status: result.status, error: result.error });
@@ -2710,6 +3005,26 @@ export function selectLiveLinkQueues(
 }
 
 /**
+ * Deterministic item-level sharding for single-host queues (TNA Discovery and London Gazette)
+ * where all URLs share one hostname and host-grouped sharding would place 100% of items in shard 1.
+ */
+export function partitionSingleHostShard(items, shard) {
+  if (!shard || shard.total <= 1) return items;
+  const sorted = [...items].sort((a, b) => {
+    const aKey = String(a?.recordId ?? a?.item?.canonicalUrl ?? a?.canonicalUrl ?? a?.url ?? '');
+    const bKey = String(b?.recordId ?? b?.item?.canonicalUrl ?? b?.canonicalUrl ?? b?.url ?? '');
+    return aKey.localeCompare(bKey);
+  });
+  const bucket = [];
+  for (let i = 0; i < sorted.length; i += 1) {
+    if (i % shard.total === shard.index - 1) {
+      bucket.push(sorted[i]);
+    }
+  }
+  return bucket;
+}
+
+/**
  * Deterministic host-grouped sharding (Longest Processing Time first):
  * assigns all URLs for the same hostname to the same shard so per-host rate limits
  * remain intact while balancing URL counts across shards with zero overlap or drops.
@@ -2815,8 +3130,8 @@ async function runCli() {
     { tnaToCheck, gazetteToCheck, standardToCheck },
     queue
   );
-  const shardedTna = partitionItemsByHostShard(selectedQueues.tnaToCheck, shard);
-  const shardedGazette = partitionItemsByHostShard(selectedQueues.gazetteToCheck, shard);
+  const shardedTna = partitionSingleHostShard(selectedQueues.tnaToCheck, shard);
+  const shardedGazette = partitionSingleHostShard(selectedQueues.gazetteToCheck, shard);
   const shardedStandard = partitionItemsByHostShard(selectedQueues.standardToCheck, shard);
 
   const circuitBreaker = createCircuitBreaker();

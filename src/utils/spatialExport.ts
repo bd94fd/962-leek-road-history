@@ -41,7 +41,7 @@ function formatCoord(value: number): string {
   return value.toFixed(6);
 }
 
-const ARCHIVE_BASE_URL = 'https://bd94fd.github.io/962-leek-road-history/';
+const ARCHIVE_BASE_URL = 'https://962-leek-road-history.bobbymichaeldean.workers.dev/';
 
 function buildLandmarkArchiveHref(landmarkId: string): string {
   return `${ARCHIVE_BASE_URL}#tab=map&item=${encodeURIComponent(landmarkId)}`;

@@ -23,6 +23,62 @@
     {
       "domain": "findmypast.co.uk",
       "reason": "Paywalled / bot-blocked genealogy portal"
+    },
+    {
+      "domain": "collection.sciencemuseumgroup.org.uk",
+      "reason": "Bot-blocked WAF (Cloudflare HTTP 403/503 on headless CI clients)"
+    },
+    {
+      "domain": "loc.gov",
+      "reason": "Library of Congress WAF blocks automated GitHub Actions clients (HTTP 403/503)"
+    },
+    {
+      "domain": "doi.org",
+      "reason": "DOI resolver redirects to publisher WAFs returning HTTP 403 on headless clients"
+    },
+    {
+      "domain": "tandfonline.com",
+      "reason": "Academic publisher Cloudflare WAF blocks headless clients (HTTP 403)"
+    },
+    {
+      "domain": "journals.sagepub.com",
+      "reason": "Academic publisher Cloudflare WAF blocks headless clients (HTTP 403)"
+    },
+    {
+      "domain": "leicester.contentdm.oclc.org",
+      "reason": "OCLC CONTENTdm WAF blocks headless CI clients (HTTP 403/503)"
+    },
+    {
+      "domain": "gallica.bnf.fr",
+      "reason": "BnF Gallica anti-bot WAF returns HTTP 403/503 to CI user agents"
+    },
+    {
+      "domain": "cmhrc.co.uk",
+      "reason": "Coal Mining History Resource Centre WAF blocks headless CI clients (HTTP 403)"
+    },
+    {
+      "domain": "geograph.org.uk",
+      "reason": "Geograph UK anti-bot challenge returns HTTP 403/503 to CI runners"
+    },
+    {
+      "domain": "visionofbritain.org.uk",
+      "reason": "Vision of Britain archive intermittently times out or returns 5xx under CI probes",
+      "allowTransient": true
+    },
+    {
+      "domain": "dmm.org.uk",
+      "reason": "Durham Mining Museum archive intermittently times out or returns 5xx under CI probes",
+      "allowTransient": true
+    },
+    {
+      "domain": "calmview.bham.ac.uk",
+      "reason": "Birmingham CalmView archive catalogue intermittently times out or returns 5xx",
+      "allowTransient": true
+    },
+    {
+      "domain": "earthwise.bgs.ac.uk",
+      "reason": "BGS Earthwise wiki intermittently times out or returns 5xx under CI probes",
+      "allowTransient": true
     }
   ]
 }
