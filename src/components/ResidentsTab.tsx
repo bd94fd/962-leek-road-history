@@ -129,7 +129,9 @@ export default function ResidentsTab({
       minNo: nums[0],
       maxNo: nums[nums.length - 1],
       numbersList: nums.join(', '),
-      modernNumbersList: MODERN_RESIDENTS.map((r) => r.modernHouseNo).join(', '),
+      modernNumbersList: Array.from(new Set(MODERN_RESIDENTS.map((r) => r.modernHouseNo))).join(
+        ', '
+      ),
     };
   }, []);
 
@@ -206,9 +208,10 @@ export default function ResidentsTab({
             </strong>{' '}
             (<strong>{residentStats.numbersList}</strong>), plus{' '}
             <strong>{residentStats.postCount} verified post-1950s Leek Road residents</strong> at{' '}
-            <strong>Nos. {residentStats.modernNumbersList}</strong> (London Gazette probate
-            notices). Use the pre-1950s surnames to orient the 1911/1921 Census enumerator walk and
-            1910 IR 58 field book (strictly excluding Ball Lane, Norton Green, ST6 8PE).
+            <strong>Nos. {residentStats.modernNumbersList}</strong> (GOV.UK National Probate
+            Calendar &amp; London Gazette probate notices). Use the pre-1950s surnames to orient the
+            1911/1921 Census enumerator walk and 1910 IR 58 field book (strictly excluding Ball
+            Lane, Norton Green, ST6 8PE).
           </p>
         </div>
 

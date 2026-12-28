@@ -66,15 +66,17 @@ export const KEY_FACTS: KeyFact[] = [
 export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   {
     premise: '900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)',
-    verdict: 'Qualified / Under Review',
+    verdict: 'Corrected',
     reality:
-      'Stoke-on-Trent street-renaming tables record Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace being absorbed into Leek Road and renumbered (R) in the early 1950s, and six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81. However, 1930s 900-series numbering on Leek Road cannot be categorically dismissed: derivative 1931–1939 Tom’s Wills Stoke-on-Trent probate card-index leads (pending original probate calendar checks) list 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road alongside 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Caution on 978 Trent Terrace (Brereton): opening the detail view on Tom’s Wills (haine.org.uk, index titled 1931–1939) returned Year: 1958 and truncated name "BRERE.." with no forename, grant date, or folio—its date and identity are disputed/unverified pending original National Probate Calendar inspection; do not treat it as proof of a 1930s or 1958 978 Trent Terrace address or conflate it with Sam Brereton of No. 41 Trent Terrace (1914). Definitive resolution requires offline archival checks (TNA IR 58 / IR 132/6/128, 1940 & 1953 gas-main plans RE/DP/936 item 418 & RE/DP/775 item 1092, 1932 Kelly’s Directory / Midland Ancestors K 4 33, and 1950s Ward 28 electoral registers per Staffs Archive Guide No. 9).',
+      'Stoke-on-Trent street-renaming tables record Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace being absorbed into Leek Road and renumbered (R) in the early 1950s (already active by November 1953, when JBIS listed 1039 Leek Road, Bucknall), and six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81. Earlier 1930s caveat withdrawn: Tom’s Wills (haine.org.uk, page 3) is mis-dated as 1931–1939—its twelve 900/1000-series Leek Road rows actually carry post-war grant years (1956–1967), and 940, 976, 994, and 1108 do not appear on the cited URL today. Visual inspection of original National Probate Calendar PDF scans on GOV.UK verified Clarence Adams at 946 Leek-road (died 13 November 1956; Administration London 11 February 1957 to widow Alice Adams, £680 9s.) and Bertram Brereton at 978 Trent Terrace, Leek Road (died 13 April 1958; Probate Chester 21 May 1958 to widow Ethel Brereton, £1143 14s. 3d.)—proving 978 and Trent Terrace were used together post-war (not 1930s evidence, and distinct from Sam Brereton of No. 41 Trent Terrace in 1914). Definitive bay-to-number resolution for 962 Leek Road still requires offline archival checks (TNA IR 58 / IR 132/6/128, 1940 & 1953 gas-main plans RE/DP/936 item 418 & RE/DP/775 item 1092, 1932 Kelly’s Directory / Midland Ancestors K 4 33, and 1950s Ward 28 electoral registers per Staffs Archive Guide No. 9).',
     sourceIds: [
       'thepotteries_renaming',
       'ia_john_bull_1913',
       'london_gazette_1923_dutton',
       'stoke_archives_renumbering',
       'toms_wills_stoke_index',
+      'probate_calendar_1957_adams_946',
+      'probate_calendar_1958_brereton_978',
       'nottingham_re_dp_936_418',
       'staffs_archive_guide_9_electoral',
     ],

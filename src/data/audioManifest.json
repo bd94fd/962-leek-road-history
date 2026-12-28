@@ -3480,113 +3480,113 @@
     "story:962-leek-road-trent-terrace": {
       "male": {
         "src": "/audio/male/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 274.2,
+        "durationSec": 281.54,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.58
+            "startSec": 0.0,
+            "endSec": 5.54
           },
           {
-            "startSec": 6.18,
-            "endSec": 27.33
+            "startSec": 6.14,
+            "endSec": 26.69
           },
           {
-            "startSec": 27.75,
-            "endSec": 51.52
+            "startSec": 27.11,
+            "endSec": 50.1
           },
           {
-            "startSec": 51.94,
-            "endSec": 72.83
+            "startSec": 50.52,
+            "endSec": 72.43
           },
           {
-            "startSec": 73.25,
-            "endSec": 100.77
+            "startSec": 72.85,
+            "endSec": 99.44
           },
           {
-            "startSec": 101.19,
-            "endSec": 123.38
+            "startSec": 99.86,
+            "endSec": 121.33
           },
           {
-            "startSec": 123.8,
-            "endSec": 145.52
+            "startSec": 121.75,
+            "endSec": 143.19
           },
           {
-            "startSec": 145.94,
-            "endSec": 167.83
+            "startSec": 143.61,
+            "endSec": 164.94
           },
           {
-            "startSec": 168.25,
-            "endSec": 195.02
+            "startSec": 165.36,
+            "endSec": 191.99
           },
           {
-            "startSec": 195.44,
-            "endSec": 226.96
+            "startSec": 192.41,
+            "endSec": 236.51
           },
           {
-            "startSec": 227.38,
-            "endSec": 249.24
+            "startSec": 236.93,
+            "endSec": 260.06
           },
           {
-            "startSec": 249.66,
-            "endSec": 274.2
+            "startSec": 260.48,
+            "endSec": 281.54
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 250.24,
+        "durationSec": 263.3,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.73
+            "startSec": 0.0,
+            "endSec": 4.97
           },
           {
-            "startSec": 5.33,
-            "endSec": 25.3
+            "startSec": 5.57,
+            "endSec": 25.85
           },
           {
-            "startSec": 25.72,
-            "endSec": 46.73
+            "startSec": 26.27,
+            "endSec": 48.61
           },
           {
-            "startSec": 47.15,
-            "endSec": 66.89
+            "startSec": 49.03,
+            "endSec": 68.06
           },
           {
-            "startSec": 67.31,
-            "endSec": 92.25
+            "startSec": 68.48,
+            "endSec": 94.45
           },
           {
-            "startSec": 92.67,
-            "endSec": 112.47
+            "startSec": 94.87,
+            "endSec": 115.62
           },
           {
-            "startSec": 112.89,
-            "endSec": 132.09
+            "startSec": 116.04,
+            "endSec": 135.14
           },
           {
-            "startSec": 132.51,
-            "endSec": 151.71
+            "startSec": 135.56,
+            "endSec": 155.93
           },
           {
-            "startSec": 152.13,
-            "endSec": 176.57
+            "startSec": 156.35,
+            "endSec": 180.22
           },
           {
-            "startSec": 176.99,
-            "endSec": 203.06
+            "startSec": 180.64,
+            "endSec": 221.95
           },
           {
-            "startSec": 203.48,
-            "endSec": 225.44
+            "startSec": 222.37,
+            "endSec": 243.17
           },
           {
-            "startSec": 225.86,
-            "endSec": 250.24
+            "startSec": 243.59,
+            "endSec": 263.3
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:hardmans-tar-works-milton-works": {

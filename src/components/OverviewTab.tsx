@@ -288,9 +288,10 @@ export default function OverviewTab({
                   confirmed {RESIDENT_SUMMARY.minYear}–{RESIDENT_SUMMARY.maxYear} resident records
                   show the row was known as Trent Terrace (low mixed odd/even numbers spanning Nos.{' '}
                   {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo}) until the{' '}
-                  <strong>early 1950s</strong>. Whether No. 962 already carried 900s numbering in
-                  the 1939 Register remains <strong>qualified / under review</strong> while
-                  derivative 1931–1939 probate card-index leads await original calendar checks.
+                  <strong>early 1950s</strong>. The 900s numbering was <strong>not</strong> active
+                  in the 1939 Register—primary post-war probate scans confirm 946 Leek-road
+                  (1956/1957) and 978 Trent Terrace, Leek Road (1958), while 962’s pre-1950s number
+                  awaits offline archive checks.
                 </p>
               </div>
 
@@ -299,8 +300,8 @@ export default function OverviewTab({
                   data-testid="overview-dossier-footer"
                   className="print-hidden flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-border-hairline"
                 >
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FDF3E7] text-[#7A5714] border border-[#E7D09D]">
-                    Qualified / Under Review
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-paper-bg text-potteries-brick border border-potteries-brick/40">
+                    Post-War Renumbering Confirmed
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
                     {onJumpToTerraceBay13 && (
@@ -444,7 +445,7 @@ export default function OverviewTab({
                       {(() => {
                         const segments = row.reality
                           .split(
-                            /(?=However, 1930s|Caution on 978 Trent Terrace|Definitive resolution requires)/
+                            /(?=Earlier 1930s caveat withdrawn:|Visual inspection of original|Definitive bay-to-number resolution)/
                           )
                           .map((part) => part.trim())
                           .filter(Boolean);

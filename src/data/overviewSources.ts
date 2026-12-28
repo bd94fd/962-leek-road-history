@@ -246,13 +246,33 @@ export const OVERVIEW_SOURCES = {
   toms_wills_stoke_index: {
     id: 'toms_wills_stoke_index',
     label:
-      'Tom’s Wills Stoke-on-Trent Probate Card Index (1931–1939 Leek Road, Trent Terrace & Abbey Terrace Leads)',
+      'Tom’s Wills Stoke-on-Trent Probate Card Index (Mis-Dated 1931–1939 Header; Post-War 1956–1967 Leek Road Rows)',
     repository: 'Tom’s Wills Online Index (Derivative)',
     sourceTier: 'secondary',
     archiveRef: 'Tom’s Wills Stoke-on-Trent Index (page 3)',
     url: 'https://www.haine.org.uk/toms_wills/wills_data.php?page=3&parish=Stoke-on-Trent',
     accessNote:
-      'Derivative card-index leads pending original probate calendar checks: 1931–1939 entries at 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road, plus 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Detail-page anomaly: opening BRERETON of 978 Trent Terrace Leek Road Hanley on haine.org.uk (index titled 1931–1939) returned Year: 1958 and truncated name "BRERE.." with no forename, grant date, or folio; treat its date and identity as disputed/unverified pending original National Probate Calendar inspection—do not cite it as confirmed 1930s or 1958 address evidence or conflate it with Sam Brereton of No. 41 Trent Terrace (1914).',
+      'Mis-dated derivative index: despite its 1931–1939 header, the twelve 900/1000-series Leek Road rows on page 3 carry post-war grant years (1956–1967), and 940, 976, 994, and 1108 do not appear on the cited URL today. Independent visual inspection of original National Probate Calendar PDF scans on GOV.UK (probatesearch.service.gov.uk) verified Clarence Adams at 946 Leek-road (died 13 Nov 1956; Admin. 11 Feb 1957) and Bertram Brereton at 978 Trent Terrace, Leek Road (died 13 Apr 1958; Probate 21 May 1958), resolving the 1930s anomaly—neither is 1930s evidence, and Bertram Brereton (978, 1958) must not be conflated with Sam Brereton of No. 41 Trent Terrace (1914).',
+  },
+  probate_calendar_1957_adams_946: {
+    id: 'probate_calendar_1957_adams_946',
+    label:
+      'National Probate Calendar (England and Wales), 1957 p. 17 — Clarence Adams, 946 Leek-road, Hanley (d. 13 Nov 1956)',
+    repository: 'HM Courts & Tribunals Service (GOV.UK Find a Will / National Probate Calendar)',
+    sourceTier: 'official',
+    archiveRef: 'National Probate Calendar 1957, p. 17 (right col., PDF 000018_adams_1957.pdf)',
+    accessNote:
+      'Visually verified original National Probate Calendar PDF scan on GOV.UK (probatesearch.service.gov.uk): "ADAMS Clarence of 946 Leek-road Hanley Stoke-upon-Trent died 13 November 1956 Administration London 11 February to Alice Adams widow. Effects £680 9s." Confirms 946 Leek-road is a post-war (1956/1957) grant, not a 1931–1939 entry.',
+  },
+  probate_calendar_1958_brereton_978: {
+    id: 'probate_calendar_1958_brereton_978',
+    label:
+      'National Probate Calendar (England and Wales), 1958 p. 713 — Bertram Brereton, 978 Trent Terrace, Leek Road, Hanley (d. 13 Apr 1958)',
+    repository: 'HM Courts & Tribunals Service (GOV.UK Find a Will / National Probate Calendar)',
+    sourceTier: 'official',
+    archiveRef: 'National Probate Calendar 1958, p. 713 (left col., PDF 001008_brentnall_1958.pdf)',
+    accessNote:
+      'Visually verified original National Probate Calendar PDF scan on GOV.UK (probatesearch.service.gov.uk): "BRERETON Bertram of 978 Trent Terrace Leek Road Hanley Stoke-upon-Trent died 13 April 1958 Probate Chester 21 May to Ethel Brereton widow. Effects £1143 14s. 3d." Proves the 900-series number (978) and old terrace name (Trent Terrace) were used together in 1958 (not 1930s evidence); keep strictly distinct from Sam Brereton of No. 41 Trent Terrace (1914) and do not claim a bay-to-old-number bridge for 962 Leek Road.',
   },
   nottingham_re_dp_936_418: {
     id: 'nottingham_re_dp_936_418',
