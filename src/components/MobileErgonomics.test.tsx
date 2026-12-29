@@ -42,36 +42,15 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       return el;
     });
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(63);
+    expect(allCards.length).toBe(64);
+    expect(allCards.length % 3).toBe(1);
+    expect(allCards[0].className).toContain('lg:col-span-3');
+    expect(allCards[1].className).not.toContain('lg:col-span-3');
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
     }
     unmount();
-
-    // Filter to a subset with count % 3 === 1 ('canal' theme -> 13 stories) so the lead story card is promoted to lg:col-span-3
-    const user = userEvent.setup();
-    render(
-      <ExploreTab
-        onSelectTab={vi.fn()}
-        onStartGuidedWalk={vi.fn()}
-        onJumpToMapLandmark={vi.fn()}
-        onWalkTrailOnMap={vi.fn()}
-        onOpenStory={vi.fn()}
-      />
-    );
-    const canalPill = await screen.findByRole('button', { name: /Caldon Canal & Trent/i });
-    await user.click(canalPill);
-    const filteredGrid = await waitFor(() => {
-      const el = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
-      expect(el).toBeTruthy();
-      return el;
-    });
-    const filteredCards = filteredGrid?.querySelectorAll('article') ?? [];
-    expect(filteredCards.length).toBeGreaterThanOrEqual(4);
-    expect(filteredCards.length % 3).toBe(1);
-    expect(filteredCards[0].className).toContain('lg:col-span-3');
-    expect(filteredCards[1].className).not.toContain('lg:col-span-3');
   });
 
   it('collapses secondary Gallery filters behind Filters & sort disclosure with active count badge', async () => {
@@ -894,7 +873,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(63);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(64);
       });
       const desktopHazelhurst = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
@@ -918,7 +897,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(63);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(64);
       });
       const mobileHazelhurst = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')

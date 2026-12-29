@@ -5352,6 +5352,73 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'ia_1924_wedgwood_sons_etruria_trade_catalogue',
     ],
   },
+  'foxley-lift-bridge-british-aluminium-milton': {
+    routeTier: 'extension',
+    themeIds: ['canal', 'industry'],
+    timelineEras: ['Georgian', 'Victorian', 'Edwardian & WWI', 'Interwar & WWII', 'Post-War'],
+    tone: 'everyday',
+    paragraphs: [
+      'Walk north along the Caldon Canal past Bucknall and the valley narrows at Foxley. Today you hear birdsong, cyclists, and the gentle lap of narrowboats tied outside Milton. Two centuries ago, this quiet curve beside Foxley Brook sat right at the edge of an ambitious Georgian transport plan.',
+      'On 1 September 1801, an official notice announced plans for a new Trent and Mersey Canal branch. It also mapped a railway running from Foxley to Knipersley. Early nineteenth-century canal plans plotted Foxley Brook and the surrounding estate lands with care. A carved date stone at Foxley still reminds passers-by how deep local roots run here.',
+      'Before long, smoke and steam followed the water north from Hanley into Milton. Canalside cottages and small shops grew up beside Milton Bridge, where Bagnall Road crossed the cut. Boatmen paused by the stone bridge while coal, timber, and raw stone moved steadily up and down the valley.',
+      'In 1867, chemical maker Josiah Hardman opened his oil and chemical works right beside Foxley Bridge. His stills and yards worked on this bank for over seventy years, running right through to 1940. Close by, a neighbouring vitriol works made strong industrial acid for three decades until 1913.',
+      'Then came a bold new metal for the twentieth century. By 1900, the British Aluminium Company had opened a rolling mill on the Milton canal bank. For sixty years, heavy rollers flattened glowing aluminium sheets for factories across Britain. The works turned a rural corner of Staffordshire into a metalworking hub.',
+      'Boats and workers needed a crossing directly into the mill yard. Factory Bridge spanned the Caldon Canal right beside the rolling sheds. When British Waterways inspectors checked the bridge in September 1954, the aluminium works was still in full swing, linking water traffic directly to the factory floor.',
+      'Just up the towpath stood Foxley Lift Bridge, known to boatmen as Bridge 17. Unlike heavy brick arches, its wooden deck lifted clean out of the way so tall narrowboats could pass through. Canal photographs from Whitsun 1962 and June 1971 caught its timber beams and counterweights still standing guard over the cut.',
+      'By 1960, aluminium rolling had ended at Milton, yet the big brick sheds found a fresh Potteries life. Johnson Brothers took over the old rolling mill and turned it into a busy pottery packing house. Even in 1985, two unladen Johnson Brothers narrowboats still moored along the Milton canal reach.',
+      'The old packing sheds were finally cleared by 1994, leaving nature to reclaim the industrial bank. Today, only the low brick abutments of Bridge 17 survive beside the wooded towpath. Yet Factory Bridge and Milton Bridge still carry walkers across the water, linking old stonework to quiet green banks.',
+      'A short stroll away stands The Foxley, the familiar local pub and hotel watching over the Milton road. Look across the canal from the towpath and you can still trace the whole two-century shift. Georgian plans, Victorian acid works, sixty years of rolled aluminium, and modern narrowboats all share the same narrow bend.',
+    ],
+    spotToday:
+      'Visit the Caldon Canal towpath north of Milton Bridge (Bridge 18). Spot the stone abutments of Foxley Lift Bridge and Factory Bridge, then look up to The Foxley.',
+    didYouKnow:
+      'For sixty years from 1900 to 1960, the British Aluminium Company rolled sheets beside the Caldon Canal at Milton. Johnson Brothers later turned the mill into a pottery packing house!',
+    openQuestions: [
+      {
+        question:
+          'What exact years did the Foxley-to-Knipersley railway scheme of September 1801 progress on the ground?',
+        clue: 'Staffordshire Record Office canal plans and Foxley estate papers (D3191/1/4 and B47/S21) map the early brook and estate boundaries, inviting a closer check of Parliamentary deposited plans.',
+      },
+      {
+        question:
+          'How did day-to-day narrowboat crews operate the wooden Foxley Lift Bridge No. 17 before its timber deck was removed?',
+        clue: 'Canal & River Trust Whitsun 1962 and June 1971 plates (BW200/1/18/10 and BW200/1/18/18) capture the timber deck and towpath approaches in detail ahead of canal restoration.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Caldon Canal — A Cut Above the Rest (1972)',
+        year: '1972',
+        url: 'https://www.macearchive.org/films/caldon-canal-cut-above-rest',
+        matchNote:
+          'Colour documentary following the Caldon Canal corridor through Hanley, Milton, and Cheddleton just one year after the 1971 Foxley Lift Bridge photographs.',
+      },
+      {
+        kind: 'youtube',
+        youtubeId: 'Qyi4LJoEyBY',
+        title: 'Discovering the Old Milton Junction on the Leek to Stoke-on-Trent Line',
+        matchNote:
+          'Ground-level walk exploring the neighbouring Milton Junction rail corridor right beside the Foxley and Milton canal reach.',
+      },
+    ],
+    sourceIds: [
+      'london_gazette_1801_foxley_canal_15403',
+      'sro_d3191_1_4',
+      'sro_b47_s21_foxley_estate',
+      'stoke_caldon_canal_caa_2012',
+      'crt_bw192_3_2_1_5_9',
+      'crt_bw200_1_18_10',
+      'crt_bw200_1_18_18',
+      'commons_2019_factory_bridge_milton_caldon_canal_6372240',
+      'commons_2020_the_remains_of_bridge_17_caldon_canal_6635747',
+      'commons_2011_the_foxley_at_milton_stoke_on_trent_2486300',
+      'commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652',
+      'commons_geograph_1415775',
+      'commons_2007_red_bank_farm_milton_339296',
+    ],
+  },
 };
 
 export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {

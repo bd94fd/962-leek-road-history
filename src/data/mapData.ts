@@ -4066,7 +4066,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Botteslow Manor & Brook House Valley',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1564–1977',
+    era: '1310–2009',
     summary:
       'Historic Botteslow Manor and the c.1636 timber-framed Brook House valley between Botteslow and Bucknall, documented across 1564 Tudor grants, seventeenth-century wills, 1787–1808 manor fines and potworks, 1851–1893 coal leases beneath Brookhouse Farm, Ubberley Farm Estates (1954), and the 1974 dismantling of Brook House.',
     sourceIds: [
@@ -4155,7 +4155,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Phoenix Chemical Works & Caldon Canal Colour Works',
     category: 'Waterway & Canal',
     isCoreLandmark: false,
-    era: '1878–1972',
+    era: '1870–2017',
     summary:
       'Caldon Canal colour, glaze, and chemical works centred on Harrison & Son’s Phoenix Chemical Works (Bath Street / Garth Street, Hanley) and Wengers (Etruria) Ltd, alongside Podmore’s potters millers, Blythe Colour Works, and the national struggle over fritted lead glazes and the 1958 Alkali Works Order.',
     sourceIds: [
@@ -4175,7 +4175,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Etruria Hall, Wedgwood Works & 1930 Pageant Ground',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1769–1991',
+    era: '1769–2014',
     summary:
       'Josiah Wedgwood’s Grade II Etruria Hall (NHLE 1195817), the Grade II* Round House (NHLE 1291071), and the Grade II Wesleyan Methodist Chapel (NHLE 1297934): heart of the Etruria factory village, the 1930 Wedgwood Bicentenary Historical Pageant, and the 1986 National Garden Festival reclamation into Festival Park.',
     sourceIds: [
@@ -4187,6 +4187,27 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'hansard_1936_11_16_lloyd_wedgwood_bicentenary_1930',
       'tna_at42_75_ngf_derelict_land_1980_1986',
       'hansard_1986_06_05_skelmersdale_stoke_garden_festival',
+    ],
+  },
+  {
+    id: 'victoria-hall-hanley-cinemas',
+    title: 'Victoria Hall & Hanley Picture Palaces',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1910–1985 / 2000',
+    summary:
+      'Civic concert hall and neighbouring Hanley entertainment quarter around Bagnall Street, Pall Mall, and Albion Street: linking Victoria Hall dances and Hanley Town Hall with the 1910 Staffordshire Cinematograph Company, the Grand Theatre, Capitol Cinema, Empire, Savoy, Odeon Hanley, and the 1943–1947 Parliamentary debates over Sunday cinema opening.',
+    sourceIds: [
+      'tna_bt31_13069_staffs_cinematograph_1910',
+      'sro_d570_60_2_staffs_cinematograph_hanley_plan',
+      'twa_dt_trm_1_107_grand_theatre_hanley_plans_1918',
+      'tna_bt31_26220_empire_picture_house_hanley_1920',
+      'tna_bt31_26224_savoy_picture_house_hanley_1920',
+      'pa_yhc_cl_jo_10_536_118_sunday_cinemas_stoke_1943',
+      'pa_yhc_cl_jo_10_568_902_sunday_cinemas_stoke_1947',
+      'hansard_1943_01_28_sunday_cinema_opening_stoke',
+      'hansard_1947_07_29_sunday_cinematograph_stoke',
+      'sca_n15660922_north_staffs_cinema_memories_1984',
     ],
   },
 ];

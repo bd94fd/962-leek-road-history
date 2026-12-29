@@ -3840,6 +3840,71 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         "Shows the clean green waterway of Festival Park today, directly below Josiah Wedgwood's listed Etruria Hall ridge.",
     },
   ],
+  'foxley-lift-bridge-british-aluminium-milton': [
+    {
+      file: 'potteries_date_stone_hanley_foxley.jpg',
+      paragraphIndex: 1,
+      whatItShows: 'A weathered historic date stone carved into stonework at Foxley.',
+      whyItMatters:
+        'Anchors the long rural and estate history of Foxley before the nineteenth-century canal and railway works arrived.',
+    },
+    {
+      file: 'crt_1962_bw200_1_18_10_foxley_milton_1.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Canalside cottages and approaches beside Foxley Bridge and Milton Bridge No. 18 at Whitsun 1962.',
+      whyItMatters:
+        'Captures the working village edge where Bagnall Road and local homes hugged the Caldon Canal bank.',
+    },
+    {
+      file: 'crt_1962_bw200_1_18_10_foxley_milton_3.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'The Caldon Canal towpath and timber structure at Foxley Lift Bridge No. 17 at Whitsun 1962.',
+      whyItMatters:
+        'Shows the industrial waterway just as sixty years of aluminium rolling at Milton gave way to a new era.',
+    },
+    {
+      file: 'commons_2019_factory_bridge_milton_caldon_canal_6372240.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Factory Bridge crossing the Caldon Canal beside the former British Aluminium rolling mill site in September 2019.',
+      whyItMatters:
+        'Marks the exact canal crossing that once linked the Milton rolling sheds to the opposite bank.',
+    },
+    {
+      file: 'crt_1971_bw200_1_18_18_foxley_lift_bridge_2.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Alternate towpath elevation of the wooden Foxley Lift Bridge on the Caldon Canal in June 1971.',
+      whyItMatters:
+        'Documents the timber lift-bridge deck and balance beams before restoration altered the crossing.',
+    },
+    {
+      file: 'commons_1985_johnson_narrowboats_milton_3318467.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Two unladen Johnson Brothers narrowboats moored along the Caldon Canal at Milton in 1985.',
+      whyItMatters:
+        'Shows the pottery firm still linked to the Milton canal reach after converting the aluminium mill into a packing house.',
+    },
+    {
+      file: 'commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'The surviving brick abutments of Bridge 17 along the wooded Caldon Canal bank in September 2020.',
+      whyItMatters:
+        'Shows what walkers can still spot beside the water where the old wooden lift bridge once stood.',
+    },
+    {
+      file: 'commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'The Foxley hotel and public house beside Milton Road, photographed in May 2011.',
+      whyItMatters:
+        'Links the quiet modern canal towpath back to the landmark local pub that still carries the Foxley name.',
+    },
+  ],
 };
 
 /**

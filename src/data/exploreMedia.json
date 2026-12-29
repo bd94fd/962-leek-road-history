@@ -477,6 +477,21 @@
       }
     }
   },
+  "crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg": {
+    "file": "crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg",
+    "alt": "June 1971 monochrome photograph showing the weathered wooden deck and timber counterbalanced beams of Foxley Lift Bridge spanning the Caldon Canal near Milton",
+    "variant": {
+      "width": 600,
+      "height": 385,
+      "profile": "photo",
+      "full": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.full.cfc1e4cd.webp",
+      "w480": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.480w.cf70b91c.webp",
+      "avif": {
+        "full": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.full.20349576.avif",
+        "w480": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.480w.897ddf26.avif"
+      }
+    }
+  },
   "facade_966_964_962_leek_road.png": {
     "file": "facade_966_964_962_leek_road.png",
     "alt": "Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge",
