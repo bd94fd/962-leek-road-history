@@ -19410,4 +19410,92 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified primary official Parliamentary colliery return (printed p. 136 / PDF p. 136, North Staffordshire District, Hanley postal-address list) recording three distinct colliery entries separately: Hanley and Bucknall (New Hanley and Bucknall Co., Limited; manager J. MacGowan; Coal), Bucknall (Elijah Lingard; Standing), and Bucknall Church (Whitehead & Co.; Standing). Does not establish physical pit coordinates, legal continuity from Henry Whitehead’s 1875–1876 bankruptcy, or any reason beyond the printed Standing status; strictly zero link to 962 Leek Road or Trent Terrace.',
   },
+  london_gazette_29060_botteslow_mill_1915: {
+    id: 'london_gazette_29060_botteslow_mill_1915',
+    label:
+      'The London Gazette — Issue 29060, p. 1227 (5 February 1915): Botteslow Mill Company Limited — s.242(3) Companies (Consolidation) Act 1908 Strike-Off Warning',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 29060, p. 1227 (5 February 1915)',
+    url: 'https://www.thegazette.co.uk/London/issue/29060/page/1227',
+    accessNote:
+      'Visually verified primary PDF scan recording the 3-month strike-off warning under s.242(3) of the Companies (Consolidation) Act 1908 for Botteslow Mill Company Limited; pairs with the already-ingested dissolution notice in Issue 29171 p. 5020 (25 May 1915). Strictly corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_32329_hobson_botteslow_mills_1921: {
+    id: 'london_gazette_32329_hobson_botteslow_mills_1921',
+    label:
+      'The London Gazette — Issue 32329, p. 4055 (20 May 1921): Thomas Hobson (Hobson & Company), Botteslow Mills, Leek-road, Hanley — Insolvency Order No. 1,206',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32329, p. 4055 (20 May 1921)',
+    url: 'https://www.thegazette.co.uk/London/issue/32329/page/4055',
+    accessNote:
+      'Visually verified primary PDF scan recording Insolvency Order No. 1,206 (17 May 1921, petition 12 April 1921) for Thomas Hobson, trading as Hobson & Company, timber and general merchant at Botteslow Mills, Leek-road, Hanley. Strictly corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_33056_hobson_botteslow_mills_1925: {
+    id: 'london_gazette_33056_hobson_botteslow_mills_1925',
+    label:
+      'The London Gazette — Issue 33056, p. 4010 (12 June 1925): Thomas Hobson (Botteslow Mills, Hanley) — Release of Trustee Parkin Stanley Booth (11 October 1924)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33056, p. 4010 (12 June 1925)',
+    url: 'https://www.thegazette.co.uk/London/issue/33056/page/4010',
+    accessNote:
+      'Visually verified primary PDF scan recording the release on 11 October 1924 of trustee Parkin Stanley Booth (Liverpool) in the Botteslow Mills bankruptcy of Thomas Hobson. Strictly corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_33720_milton_garage_lindop_alexander_1931: {
+    id: 'london_gazette_33720_milton_garage_lindop_alexander_1931',
+    label:
+      'The London Gazette — Issue 33720, p. 3511 (29 May 1931): Partnership Dissolution — Herbert Lindop & Samuel Alexander ("The Milton Garage", Leek-road, Milton / "Lindop and Alexander", Leek-road, Hanley)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33720, p. 3511 (29 May 1931)',
+    url: 'https://www.thegazette.co.uk/London/issue/33720/page/3511',
+    accessNote:
+      'Visually verified primary PDF scan recording the partnership dissolution (from 9 May 1931) of Herbert Lindop and Samuel Alexander, Motor Garage Proprietors and Engineers, formerly trading as "The Milton Garage", Leek-road, Milton, and latterly as "Lindop and Alexander", Leek-road, Hanley. Strictly corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_33657_earp_309_leek_road_1930: {
+    id: 'london_gazette_33657_earp_309_leek_road_1930',
+    label:
+      'The London Gazette — Issue 33657, p. 6874 (31 October 1930): Frederick Charles Earp, 309 Leek-road, Hanley, Sausage Casing Merchant (died 10 August 1930)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33657, p. 6874 (31 October 1930)',
+    url: 'https://www.thegazette.co.uk/London/issue/33657/page/6874',
+    accessNote:
+      'Visually verified primary PDF scan recording Frederick Charles Earp of 309 Leek-road, Hanley, Sausage Casing Merchant, who died on 10 August 1930 (will proved 14 October 1930 by Barclays Bank Ltd). Strictly corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_32934_lloyd_168_leek_road_1924: {
+    id: 'london_gazette_32934_lloyd_168_leek_road_1924',
+    label:
+      'The London Gazette — Issue 32934, p. 3814 (9 May 1924): Charles Lloyd, 168 Leek-road & 5A Lichfield-street, Hanley, Boot & Shoe Dealer — Insolvency Order (6 May 1924)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32934, p. 3814 (9 May 1924)',
+    url: 'https://www.thegazette.co.uk/London/issue/32934/page/3814',
+    accessNote:
+      'Visually verified primary PDF scan recording Insolvency Order (6 May 1924) for Charles Lloyd, Boot and Shoe Dealer of 168 Leek-road and 5A Lichfield-street, Hanley. Strictly corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_33230_moss_167_leek_road_smallthorne_1926: {
+    id: 'london_gazette_33230_moss_167_leek_road_smallthorne_1926',
+    label:
+      'The London Gazette — Issue 33230, p. 8314 (17 December 1926): Joseph Moss, 167 Leek-road, Smallthorne, Plumber and Painter — Insolvency Order (14 December 1926)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33230, p. 8314 (17 December 1926)',
+    url: 'https://www.thegazette.co.uk/London/issue/33230/page/8314',
+    accessNote:
+      'Visually verified primary PDF scan recording Insolvency Order (14 December 1926) for Joseph Moss, Plumber and Painter of 167 Leek-road, Smallthorne. Strictly wider corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
+  london_gazette_33863_hulme_61_leek_road_smallthorne_1932: {
+    id: 'london_gazette_33863_hulme_61_leek_road_smallthorne_1932',
+    label:
+      'The London Gazette — Issue 33863, p. 5870 (13 September 1932): Jack Hulme, 38 Church Street & 61 Leek Road, Smallthorne (Smallthorne Wireless & Gramophone Depot / Imperial Window Cleaning Co.) — Insolvency Order (7 September 1932)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33863, p. 5870 (13 September 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33863/page/5870',
+    accessNote:
+      'Visually verified primary PDF scan recording Insolvency Order (7 September 1932) for Jack Hulme of 38 Church Street and 61 Leek Road, Smallthorne (trading as Smallthorne Wireless and Gramophone Depot and Imperial Window Cleaning Company). Strictly wider corridor context with zero link to 962 Leek Road or Trent Terrace.',
+  },
 } as const satisfies Record<string, SourceRecord>;

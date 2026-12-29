@@ -3889,11 +3889,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         "Places Wedgwood's 1769 Etruria Works and hilltop hall right at the heart of the North Staffordshire canal and pottery network.",
     },
     {
+      file: 'va_w108_o1770233_josiah_wedgwood_ii_portrait.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'William Owen’s oil portrait of Josiah Wedgwood II painted around 1800, preserved at the Victoria and Albert Museum.',
+      whyItMatters:
+        'Shows the second-generation head of the Etruria factory who guided the family pottery forward after Josiah Wedgwood’s death.',
+    },
+    {
       file: 'pasttrack_1964_etruria_station_stoke_on_trent_35909.jpg',
       paragraphIndex: 3,
       whatItShows: "Bert Bentley's March 1964 photograph of Etruria Station in Stoke-on-Trent.",
       whyItMatters:
         "Shows the busy railway junction that linked Etruria's pottery, ironworks, and village directly to the North Staffordshire main line.",
+    },
+    {
+      file: 'va_w108_o1410485_wedgwood_1787_etruria_catalogue.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'The 1787 Etruria trade catalogue listing cameos, intaglios, medals, bas-reliefs, and busts issued by Josiah Wedgwood.',
+      whyItMatters:
+        'Illustrates the long print tradition of Etruria craft catalogues that carried Wedgwood designs around the world from 1787 into the twentieth century.',
     },
     {
       file: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22181.jpg',

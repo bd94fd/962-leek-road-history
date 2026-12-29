@@ -1252,7 +1252,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     preferredHistoricLayerId: 'nls-6inch',
     focalMapYear: 1900,
     galleryQuery: 'Etruria',
-    plateCount: 7,
+    plateCount: 9,
     lat: 53.02614,
     lon: -2.195227,
   },

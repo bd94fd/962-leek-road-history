@@ -9479,6 +9479,43 @@
         }
       ],
       "notes": "Notion Sync #105 strictly quarantined NSMG Mould's Pits specialist-index lead for grouped Abandonment Plan 9307 (Banbury 1877, Cockshead 1888; OS Staffs 12SW 1926). Retains main's existing 'visually verified' wording on the four 1875–1876 London Gazette notices (Issues 24235, 24250, 24299, 24349) and does not create a duplicate Bucknall Church Colliery Story."
+    },
+    {
+      "id": "lead_gazette_1904_john_frederick_matthews_17_leek_road_milton",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "London Gazette Issue 27748 (pp. 8899, 8906; 27 Dec 1904) & Edinburgh Gazette Issue 11685 (p. 1410; 30 Dec 1904) — John Frederick Matthews, 17 Leek-road, Milton (Unproven Identity Link)",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/27748/page/8899",
+      "retrievedDate": "2026-12-28",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "London Gazette Issue 27748, p. 8899 (Court Order No. 4505) and p. 8906 (Adjudication, 27 December 1904), corroborated by Edinburgh Gazette Issue 11685, p. 1410 (30 December 1904), record \"Matthews, John Frederick, 17, Leek-road, Milton, in the county of Stafford, and formerly carrying on business at Leek-road, Milton, and Bucknall Old-road, Hanley ... Formerly Earthenware Manufacturer, now out of business\" (Hanley County Court, No. 30 of 1904, petition filed 22 December 1904).",
+        "Shares a full name with confirmed 1911–1919 Trent Terrace resident John Frederick Matthews (res-no57-matthews-1911-1919), but the 1904 Gazette notices lack age, family details, or any 1911 Bucknall/Trent Terrace address.",
+        "Strictly quarantined as an unproven identity lead; do NOT merge into Trent Terrace resident records or private 962 Leek Road house dossier without independent genealogical/census corroboration."
+      ],
+      "dates": [
+        "1904"
+      ],
+      "personalNames": [
+        "John Frederick Matthews"
+      ],
+      "placeNames": [
+        "17 Leek-road, Milton",
+        "Bucknall Old-road, Hanley"
+      ],
+      "localityTags": [
+        "Milton",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The London Gazette / The Edinburgh Gazette",
+          "reference": "London Gazette Issue 27748 pp. 8899 & 8906 (27 December 1904); Edinburgh Gazette Issue 11685 p. 1410 (30 December 1904)",
+          "notes": "Hanley Court No. 30 of 1904 (Order No. 4505; petition filed 22 Dec 1904). Quarantined strictly as an unproven name-match lead distinct from res-no57-matthews-1911-1919."
+        }
+      ],
+      "notes": "Notion Sync #108 strictly quarantined unproven identity lead for John Frederick Matthews (1904, 17 Leek-road, Milton). Never merge into Trent Terrace / private 962 Leek Road house dossier resident records without corroborating age, family, and address continuity."
     }
   ]
 }

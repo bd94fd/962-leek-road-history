@@ -646,6 +646,12 @@
       "location": "Etruria, Stoke-on-Trent",
       "postcode": "ST1 4PE",
       "reason": "Wave 4 deduplication guardrail: NHLE 1195818 (Etruscan Bone Mill) is already registered in STATUTORY_HERITAGE_RECORDS and must not be duplicated alongside Wave 4 listings NHLE 1195817, 1291071, and 1297934."
+    },
+    {
+      "name": "Walter Baker (1922) — 100 Leek-road, Norton Green / 7 High-street, Norton-in-the-Moors (London Gazette Issue 32774, p. 8674)",
+      "location": "Norton Green / Norton-in-the-Moors, Stoke-on-Trent (out-of-corridor)",
+      "postcode": "ST6 8PE",
+      "reason": "Notion Sync #108 visually verified London Gazette Issue 32774 p. 8674 (5 December 1922, https://www.thegazette.co.uk/London/issue/32774/page/8674) for Walter Baker, Motor Proprietor and Engineer, residing at 100 Leek-road, Norton Green with business at 7 High-street, Norton-in-the-Moors; logged strictly under excludedHomonyms because Norton Green and Norton-in-the-Moors former Leek Road are distinct from Bucknall / Trent Terrace (938–1018 Leek Road, ST1 6AT)."
     }
   ],
   "archives": [
@@ -8828,6 +8834,42 @@
       ],
       "transcriptionText": "Four visually verified 1875–1876 London Gazette notices documenting Bucknall Church Colliery and its proprietor Henry Whitehead (also of 20 Winton-terrace, Stoke-upon-Trent): (1) Issue 24235 p. 4056 (10 Aug 1875): liquidation by arrangement proceedings in the County Court of Staffordshire at Hanley, Burslem, and Tunstall, first general meeting of creditors at the Saracen's Head Inn, Hanley, on 18 Aug 1875 (dated 3 Aug 1875; attorney Henry Hand, Church-side, Macclesfield); (2) Issue 24250 p. 4717 (1 Oct 1875): bankruptcy petition, Henry Whitehead adjudged bankrupt on 27 Sep 1875 (Arthur Challinor, Deputy-Registrar), first general meeting at County Court Office, Cheapside, Hanley, on 18 Oct 1875; (3) Issue 24299 p. 947 (25 Feb 1876): dividend intended, creditors to prove debts by 11 Mar 1876 (dated 17 Feb 1876; Samuel Hayes, Trustee); (4) Issue 24349 p. 4298 (28 Jul 1876): dividend of 2s. 11d. in the pound declared, payable by Samuel Hayes at 24 Cheapside, Hanley, from 7 Aug 1876 (dated 25 Jul 1876; Paddock and Sons, Solicitors to the Trustee). Supplemented by Mining and Mineral Statistics of the United Kingdom for 1884 (H.M. Inspectors of Mines, printed p. 136 / PDF p. 136), which under the Hanley postal-address list (North Staffordshire District) records three separate colliery entries: Hanley and Bucknall (New Hanley and Bucknall Co., Limited; manager J. MacGowan; Coal), Bucknall (Elijah Lingard; Standing), and Bucknall Church (Whitehead & Co.; Standing).",
       "notes": "Notion Sync #101 & #103 Bucknall colliery primary bundle. Strictly zero link to 962 Leek Road or Trent Terrace (excluded from terrace bay records). Exact pit site, physical coordinates, legal continuity between Henry Whitehead's 1875–1876 bankruptcy and Whitehead & Co. in 1884, and any reason beyond the printed Standing entry remain open questions. Out-of-county Gazette homonym (Issue 34461 p. 7665, 7 Dec 1937) is logged separately in excludedHomonyms."
+    },
+    {
+      "id": "rec-gazette-1915-1925-botteslow-mills-strikeoff-and-hobson",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 29060 p. 1227 (5 Feb 1915), 32329 p. 4055 (20 May 1921), & 33056 p. 4010 (12 Jun 1925)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette Issues 29060 p. 1227 (5 February 1915), 32329 p. 4055 (20 May 1921), and 33056 p. 4010 (12 June 1925).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/29060/page/1227",
+      "sourceIds": [
+        "london_gazette_29060_botteslow_mill_1915",
+        "london_gazette_32329_hobson_botteslow_mills_1921",
+        "london_gazette_33056_hobson_botteslow_mills_1925"
+      ],
+      "transcriptionText": "Three visually verified London Gazette notices tracing Botteslow Mills on Leek Road, Hanley (1915–1925): (1) Issue 29060 p. 1227 (5 February 1915): s.242(3) Companies (Consolidation) Act 1908 3-month strike-off warning for Botteslow Mill Company Limited (pairing with the already-ingested dissolution in Issue 29171 p. 5020, 25 May 1915); (2) Issue 32329 p. 4055 (20 May 1921): Insolvency Order No. 1,206 (17 May 1921; petition 12 April 1921) for Thomas Hobson, trading as Hobson & Company, timber and general merchant at Botteslow Mills, Leek-road, Hanley; (3) Issue 33056 p. 4010 (12 June 1925): release on 11 October 1924 of trustee Parkin Stanley Booth (Liverpool) in Thomas Hobson’s Botteslow Mills bankruptcy.",
+      "notes": "Notion Sync #108 Botteslow Mills primary Gazette bundle (complements existing rec-corridor-flint-and-corn-mills Issue 29171 p. 5020 without duplication). Strictly corridor context with zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-gazette-1924-1932-leek-road-corridor-businesses",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 32934 p. 3814 (1924), 33230 p. 8314 (1926), 33657 p. 6874 (1930), 33720 p. 3511 (1931), & 33863 p. 5870 (1932)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette Issues 32934 p. 3814 (9 May 1924), 33230 p. 8314 (17 December 1926), 33657 p. 6874 (31 October 1930), 33720 p. 3511 (29 May 1931), and 33863 p. 5870 (13 September 1932).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/33720/page/3511",
+      "sourceIds": [
+        "london_gazette_32934_lloyd_168_leek_road_1924",
+        "london_gazette_33230_moss_167_leek_road_smallthorne_1926",
+        "london_gazette_33657_earp_309_leek_road_1930",
+        "london_gazette_33720_milton_garage_lindop_alexander_1931",
+        "london_gazette_33863_hulme_61_leek_road_smallthorne_1932"
+      ],
+      "transcriptionText": "Five visually verified pre-1935 London Gazette business notices along the Leek Road corridor (Hanley, Milton, and Smallthorne): (1) Issue 32934 p. 3814 (9 May 1924): Charles Lloyd, 168 Leek-road and 5A Lichfield-street, Hanley, Boot & Shoe Dealer, Insolvency Order 6 May 1924; (2) Issue 33230 p. 8314 (17 December 1926): Joseph Moss, 167 Leek-road, Smallthorne, Plumber and Painter, Insolvency Order 14 December 1926; (3) Issue 33657 p. 6874 (31 October 1930): Frederick Charles Earp, 309 Leek-road, Hanley, Sausage Casing Merchant, died 10 August 1930, will proved 14 October 1930 by Barclays Bank Ltd; (4) Issue 33720 p. 3511 (29 May 1931): partnership dissolution (from 9 May 1931) of Herbert Lindop and Samuel Alexander, Motor Garage Proprietors and Engineers, formerly \"The Milton Garage\", Leek-road, Milton, and latterly \"Lindop and Alexander\", Leek-road, Hanley; (5) Issue 33863 p. 5870 (13 September 1932): Jack Hulme, 38 Church Street and 61 Leek Road, Smallthorne (Smallthorne Wireless and Gramophone Depot / Imperial Window Cleaning Company), Insolvency Order 7 September 1932.",
+      "notes": "Notion Sync #108 pre-1935 Leek Road corridor business notices (visually verified against original PDFs, including Frederick Charles Earp’s 10 August 1930 death date). Strictly corridor commercial context with zero link to 962 Leek Road or Trent Terrace."
     }
   ],
   "followUpTasks": [

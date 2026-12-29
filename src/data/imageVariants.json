@@ -15643,6 +15643,63 @@
       "f": "78ab866c"
     }
   },
+  "europeana_w108_1895_staffordshire_knots_bazaar_p76.jpg": {
+    "480": "7b608511",
+    "w": 768,
+    "h": 1024,
+    "p": "p",
+    "f": "d1e74ab7",
+    "a": {
+      "480": "eb771898",
+      "f": "314a87eb"
+    }
+  },
+  "europeana_w108_1895_staffordshire_knots_bazaar_p78.jpg": {
+    "480": "68622df6",
+    "w": 757,
+    "h": 1024,
+    "p": "p",
+    "f": "4bd2b875",
+    "a": {
+      "480": "41ec8b8c",
+      "f": "5f526b73"
+    }
+  },
+  "europeana_w108_1895_staffordshire_knots_bazaar_poem.jpg": {
+    "480": "05d746a5",
+    "800": "f042f990",
+    "w": 862,
+    "h": 1024,
+    "p": "p",
+    "f": "ff864236",
+    "a": {
+      "480": "5dd9ece1",
+      "800": "3a485e44",
+      "f": "fa1a4fe4"
+    }
+  },
+  "europeana_w108_north_staffs_regiment_drumstick_4674.jpg": {
+    "480": "29283110",
+    "w": 800,
+    "h": 101,
+    "p": "p",
+    "f": "47aff682",
+    "a": {
+      "480": "b742383f",
+      "f": "effde159"
+    }
+  },
+  "europeana_w108_north_staffs_regiment_drumstick_4675.jpg": {
+    "480": "98926b0e",
+    "w": 800,
+    "h": 112,
+    "p": "p",
+    "f": "668eaaf9",
+    "a": {
+      "480": "0fcdb4b2",
+      "f": "a9ff34cc"
+    }
+  },
   "europeana_w3_100_biddulph_grange_garden_near_stoke_on.jpg": {
     "480": "b1905ad0",
     "800": "4ed95dba",
@@ -21315,6 +21372,60 @@
     "a": {
       "480": "106824b6",
       "f": "b8eba21a"
+    }
+  },
+  "mace_w108_1953_coronation_celebrations_leek.jpg": {
+    "w": 330,
+    "h": 220,
+    "p": "p",
+    "f": "c931879a",
+    "a": {
+      "f": "fa9a8ea2"
+    }
+  },
+  "mace_w108_1961_amateur_radio_enthusiasts_rally_trentham.jpg": {
+    "w": 330,
+    "h": 220,
+    "p": "p",
+    "f": "ed70ce3b",
+    "a": {
+      "f": "eb04ca71"
+    }
+  },
+  "mace_w108_1966_george_eastham_stoke_city.jpg": {
+    "w": 330,
+    "h": 220,
+    "p": "p",
+    "f": "efebc689",
+    "a": {
+      "f": "97469e8e"
+    }
+  },
+  "mace_w108_1972_gordon_banks_interview.jpg": {
+    "w": 330,
+    "h": 220,
+    "p": "p",
+    "f": "fcdf9db7",
+    "a": {
+      "f": "90be664d"
+    }
+  },
+  "mace_w108_1975_shouts_for_city_stoke.jpg": {
+    "w": 330,
+    "h": 220,
+    "p": "p",
+    "f": "15e7fbf6",
+    "a": {
+      "f": "7a685d2c"
+    }
+  },
+  "mace_w108_1985_central_news_gordon_banks.jpg": {
+    "w": 330,
+    "h": 220,
+    "p": "p",
+    "f": "e172c855",
+    "a": {
+      "f": "67904ef3"
     }
   },
   "mace_w3_atv_today_01061972_report_hunt_ghost.jpg": {
@@ -38134,6 +38245,338 @@
       "480": "48d09354",
       "800": "cbfd1f6b",
       "f": "b4669f9e"
+    }
+  },
+  "va_w108_o1410485_wedgwood_1787_etruria_catalogue.jpg": {
+    "480": "3a08d287",
+    "800": "808f2740",
+    "w": 804,
+    "h": 1200,
+    "p": "p",
+    "f": "5df23039",
+    "a": {
+      "480": "20931bd0",
+      "800": "50ab5a4f",
+      "f": "77706b1b"
+    }
+  },
+  "va_w108_o1425179_chinese_honeymoon_theatre_royal_hanley.jpg": {
+    "480": "1e3e914e",
+    "800": "f5453c27",
+    "w": 827,
+    "h": 1200,
+    "p": "p",
+    "f": "46d9fe4e",
+    "a": {
+      "480": "4530bccd",
+      "800": "e95f416d",
+      "f": "14f29316"
+    }
+  },
+  "va_w108_o1682131_daniel_stoke_border_designs_pattern_book.jpg": {
+    "480": "837ad009",
+    "800": "4767bbd7",
+    "w": 989,
+    "h": 1200,
+    "p": "p",
+    "f": "99af0022",
+    "a": {
+      "480": "8e154d7e",
+      "800": "8a4f0164",
+      "f": "82c99f39"
+    }
+  },
+  "va_w108_o1682132_daniel_stoke_plate_designs_pattern_book.jpg": {
+    "480": "8969b6ad",
+    "800": "4bc849b0",
+    "w": 995,
+    "h": 1200,
+    "p": "p",
+    "f": "2a03f3d2",
+    "a": {
+      "480": "164fa73e",
+      "800": "d25a7ba1",
+      "f": "10418865"
+    }
+  },
+  "va_w108_o1732239_powerhouse_workshop_wedgwood_barlaston.jpg": {
+    "480": "9bc1b76d",
+    "800": "8eab215b",
+    "w": 1200,
+    "h": 900,
+    "p": "p",
+    "f": "740f3563",
+    "a": {
+      "480": "c390fec3",
+      "800": "f940eddb",
+      "f": "f83d4107"
+    }
+  },
+  "va_w108_o1770233_josiah_wedgwood_ii_portrait.jpg": {
+    "480": "d9a58b7e",
+    "800": "0d78827a",
+    "w": 1059,
+    "h": 1200,
+    "p": "p",
+    "f": "a2385422",
+    "a": {
+      "480": "64fb4a36",
+      "800": "f1095a61",
+      "f": "c959394f"
+    }
+  },
+  "va_w108_o1817889_street_stoke_geometric_floor_tile_sheet.jpg": {
+    "480": "5432a90c",
+    "800": "940e3e65",
+    "w": 1158,
+    "h": 1200,
+    "p": "p",
+    "f": "87dc3dd4",
+    "a": {
+      "480": "02f65e08",
+      "800": "67dbd792",
+      "f": "5bb269b8"
+    }
+  },
+  "va_w108_o1817890_street_stoke_ceramic_floor_tile_sheet.jpg": {
+    "480": "3490f03b",
+    "800": "acdba4c7",
+    "w": 1147,
+    "h": 1200,
+    "p": "p",
+    "f": "e71c052d",
+    "a": {
+      "480": "481eb4d1",
+      "800": "deadbdb8",
+      "f": "2d20ce87"
+    }
+  },
+  "va_w108_o560696_burslem_transfer_printed_pottery_sheet.jpg": {
+    "480": "fb0f845a",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "de7f92d9",
+    "a": {
+      "480": "c8ea3685",
+      "f": "a66ff286"
+    }
+  },
+  "va_w108_o560874_burslem_transfer_printed_pottery_volume.jpg": {
+    "480": "9d37e1bb",
+    "800": "457beb54",
+    "w": 1200,
+    "h": 1074,
+    "p": "p",
+    "f": "bf1ed10f",
+    "a": {
+      "480": "a16296b0",
+      "800": "8076b4df",
+      "f": "7f55f199"
+    }
+  },
+  "va_w108_o74506_solon_ewer_design_stoke_on_trent.jpg": {
+    "480": "a3642e28",
+    "w": 788,
+    "h": 1200,
+    "p": "p",
+    "f": "bc38935c",
+    "a": {
+      "480": "7c5d3387",
+      "f": "b86f3e18"
+    }
+  },
+  "va_w108_o84827_cooke_george_gray_grand_theatre_hanley.jpg": {
+    "480": "048e6c2d",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "110ed24d",
+    "a": {
+      "480": "10120c7b",
+      "f": "05fb40f7"
+    }
+  },
+  "va_w108_o84848_cooke_phil_ray_hanley_album.jpg": {
+    "480": "dd0b6103",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "471c7086",
+    "a": {
+      "480": "2bbde6a7",
+      "f": "d885ec51"
+    }
+  },
+  "va_w108_o84872_cooke_great_carlton_grand_theatre_hanley.jpg": {
+    "480": "fff665ba",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "17e72055",
+    "a": {
+      "480": "6585069a",
+      "f": "55b6fcd7"
+    }
+  },
+  "va_w108_o84948_cooke_neil_kenyon_grand_theatre_hanley.jpg": {
+    "480": "6a0da76a",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "103c1660",
+    "a": {
+      "480": "8d454dde",
+      "f": "18e8f9d6"
+    }
+  },
+  "va_w108_o85088_cooke_malcolm_scott_grand_theatre_hanley.jpg": {
+    "480": "f9735eb6",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "bc602039",
+    "a": {
+      "480": "fdd838a6",
+      "f": "7fabedf3"
+    }
+  },
+  "va_w108_o85104_cooke_eugene_stratton_grand_theatre_hanley.jpg": {
+    "480": "1f097754",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "941f4b00",
+    "a": {
+      "480": "279f080e",
+      "f": "1b61a398"
+    }
+  },
+  "va_w108_o85152_cooke_vesta_victoria_hanley_album.jpg": {
+    "480": "a6ea6087",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "4f12c36a",
+    "a": {
+      "480": "4b8ca059",
+      "f": "8214afc8"
+    }
+  },
+  "va_w108_o85177_cooke_charles_aldrich_grand_theatre_hanley.jpg": {
+    "480": "b408b097",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "06fa35f7",
+    "a": {
+      "480": "dd70426e",
+      "f": "2151a56b"
+    }
+  },
+  "va_w108_o85180_cooke_morney_cash_cinderella_hanley.jpg": {
+    "480": "6c0fa1c5",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "043d288d",
+    "a": {
+      "480": "17a76cb6",
+      "f": "bd396db0"
+    }
+  },
+  "va_w108_o85398_cooke_jack_pleasants_grand_theatre_hanley.jpg": {
+    "480": "20b767ea",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "0f4f8d51",
+    "a": {
+      "480": "baf6698f",
+      "f": "13143592"
+    }
+  },
+  "va_w108_o862816_alma_tadema_hadrian_british_potteries.jpg": {
+    "480": "45c08967",
+    "800": "3fb3cdff",
+    "w": 1200,
+    "h": 1092,
+    "p": "p",
+    "f": "111baddd",
+    "a": {
+      "480": "58bbc15b",
+      "800": "381c183b",
+      "f": "ec31a16d"
+    }
+  },
+  "va_w108_o862817_alma_tadema_the_potteries_print.jpg": {
+    "480": "6b00aa61",
+    "800": "4c5ce122",
+    "w": 1200,
+    "h": 853,
+    "p": "p",
+    "f": "ce8a366d",
+    "a": {
+      "480": "f914dd26",
+      "800": "0bb925d2",
+      "f": "cacfec18"
+    }
+  },
+  "va_w108_o86311_cooke_william_stephens_theatre_royal_hanley.jpg": {
+    "480": "786b9e15",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "4f865101",
+    "a": {
+      "480": "edeaad78",
+      "f": "c476da82"
+    }
+  },
+  "va_w108_o86458_cooke_macnally_brokers_men_cinderella_hanley.jpg": {
+    "480": "cd10f995",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "5f432994",
+    "a": {
+      "480": "7935268b",
+      "f": "424f1fe6"
+    }
+  },
+  "va_w108_o86496_cooke_hanley_caricature_album_frontispiece.jpg": {
+    "480": "84283917",
+    "800": "9e840b76",
+    "w": 1200,
+    "h": 800,
+    "p": "p",
+    "f": "8168297f",
+    "a": {
+      "480": "4dd0aaf0",
+      "800": "5adcdf28",
+      "f": "bdce1eb0"
+    }
+  },
+  "va_w108_o86786_cooke_william_mackintosh_fagin_hanley.jpg": {
+    "480": "72c7cc86",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "4310e35d",
+    "a": {
+      "480": "7cc06a09",
+      "f": "c5059fb1"
+    }
+  },
+  "va_w108_o86930_cooke_william_grant_sylvaine_hanley.jpg": {
+    "480": "d711b09e",
+    "w": 800,
+    "h": 1200,
+    "p": "p",
+    "f": "67863cf0",
+    "a": {
+      "480": "6380b659",
+      "f": "029f588f"
     }
   },
   "wellcome_1846_rxkff3kw_v0041158.jpg": {

@@ -1645,6 +1645,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_1967_heath_house_turn_44479',
       'london_gazette_1968_heath_house_turn_44516',
       'commons_2000_old_milepost_a5009',
+      'london_gazette_32934_lloyd_168_leek_road_1924',
+      'london_gazette_33230_moss_167_leek_road_smallthorne_1926',
+      'london_gazette_33657_earp_309_leek_road_1930',
+      'london_gazette_33720_milton_garage_lindop_alexander_1931',
+      'london_gazette_33863_hulme_61_leek_road_smallthorne_1932',
     ],
   },
   'medieval-buckenhale-manor-and-subsidies': {
@@ -2245,6 +2250,15 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
         matchNote:
           '1972 archival film documenting the restoration of the Caldon Canal and its upper reaches toward Cheddleton and Froghall.',
       },
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: 'The Coronation Celebrations in Leek (1953)',
+        year: '1953',
+        url: 'https://www.macearchive.org/films/coronation-celebrations-leek',
+        matchNote:
+          '1953 archival newsreel capturing Coronation Day festivities in Leek at the northern terminus of the Caldon Canal’s Leek Branch.',
+      },
     ],
     sourceIds: [
       'ukla_w86_1797_caldon_leek_branch',
@@ -2436,6 +2450,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_rail792_4',
       'sro_4531_2_9_bullers',
       'crt_bw192_3_2_1_5_9',
+      'london_gazette_33720_milton_garage_lindop_alexander_1931',
     ],
   },
   'bentilee-ubberley-postwar-renewal': {
@@ -4815,6 +4830,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'london_gazette_33850_washington_bucknall_1932',
       'london_gazette_40063_ubberley_farm_estates_1954',
       'london_gazette_47181_baileys_garage_leek_rd_1977',
+      'london_gazette_29060_botteslow_mill_1915',
+      'london_gazette_32329_hobson_botteslow_mills_1921',
+      'london_gazette_33056_hobson_botteslow_mills_1925',
       'pasttrack_12310',
       'pasttrack_13145',
       'pasttrack_11573',
