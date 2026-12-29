@@ -1145,6 +1145,23 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     lat: 53.04775,
     lon: -2.1496,
   },
+  {
+    id: 'ubberley-adderley-green-mineral-railway',
+    title: 'Ubberley, Adderley Green & the Mineral Railway',
+    hook: 'Beneath quiet greenways south of Bucknall lay deadly coal seams, bitter pit disputes, and a century-long mineral railway hauling coal out of Adderley Green.',
+    adventureId: 'coal-mills-secrets',
+    routeTier: 'extension',
+    themeIds: ['industry', 'corridor'],
+    timelineEras: ['Georgian', 'Victorian', 'Edwardian & WWI', 'Interwar & WWII', 'Post-War'],
+    era: '1772–1965',
+    landmarkId: 'adderley-green-bucknall-mineral-railway',
+    heroImageFile: 'potteries_1925_adderley_green_colliery.jpg',
+    focalMapYear: 1894,
+    galleryQuery: 'Adderley Green',
+    plateCount: 8,
+    lat: 53.00775,
+    lon: -2.12677,
+  },
 ];
 // END GENERATED: STORY_SUMMARY_BASES
 

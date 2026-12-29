@@ -7748,6 +7748,110 @@
         ],
         "revision": 2
       }
+    },
+    "story:ubberley-adderley-green-mineral-railway": {
+      "male": {
+        "src": "/audio/male/story-ubberley-adderley-green-mineral-railway.mp3",
+        "durationSec": 212.47,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.73
+          },
+          {
+            "startSec": 3.33,
+            "endSec": 23.59
+          },
+          {
+            "startSec": 24.01,
+            "endSec": 43.34
+          },
+          {
+            "startSec": 43.76,
+            "endSec": 64.33
+          },
+          {
+            "startSec": 64.75,
+            "endSec": 86.93
+          },
+          {
+            "startSec": 87.35,
+            "endSec": 112.0
+          },
+          {
+            "startSec": 112.42,
+            "endSec": 132.96
+          },
+          {
+            "startSec": 133.38,
+            "endSec": 154.1
+          },
+          {
+            "startSec": 154.52,
+            "endSec": 173.19
+          },
+          {
+            "startSec": 173.61,
+            "endSec": 192.89
+          },
+          {
+            "startSec": 193.31,
+            "endSec": 212.47
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-ubberley-adderley-green-mineral-railway.mp3",
+        "durationSec": 202.88,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.43
+          },
+          {
+            "startSec": 3.03,
+            "endSec": 22.87
+          },
+          {
+            "startSec": 23.29,
+            "endSec": 41.66
+          },
+          {
+            "startSec": 42.08,
+            "endSec": 61.51
+          },
+          {
+            "startSec": 61.93,
+            "endSec": 84.48
+          },
+          {
+            "startSec": 84.9,
+            "endSec": 107.9
+          },
+          {
+            "startSec": 108.32,
+            "endSec": 127.47
+          },
+          {
+            "startSec": 127.89,
+            "endSec": 147.41
+          },
+          {
+            "startSec": 147.83,
+            "endSec": 165.67
+          },
+          {
+            "startSec": 166.09,
+            "endSec": 184.73
+          },
+          {
+            "startSec": 185.15,
+            "endSec": 202.88
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

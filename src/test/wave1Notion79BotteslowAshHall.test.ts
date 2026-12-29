@@ -45,8 +45,8 @@ describe('Wave 1 — Notion Sync #79 + Botteslow Manor & Job Meigh Ash Hall Stor
   });
 
   it('publishes botteslow-manor-brook-house and job-meigh-ash-hall-estate with unique landmarks, covers, and plates', () => {
-    expect(STORIES_COUNT).toBe(65);
-    expect(LOCAL_STORIES).toHaveLength(65);
+    expect(STORIES_COUNT).toBe(66);
+    expect(LOCAL_STORIES).toHaveLength(66);
 
     const storyById = new Map(LOCAL_STORIES.map((s) => [s.id, s]));
     const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));

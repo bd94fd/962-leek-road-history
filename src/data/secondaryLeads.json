@@ -4816,12 +4816,12 @@
       "sourceTitle": "Fenton Then & Now",
       "sourceUrl": "https://www.theredhairedstokie.co.uk/fenton-then-now/",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "rejected",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Compares historic and modern views of Fenton, including Newtown (City Road, formerly Newton), noting The Newtown pub appears on a 1922 map of the area.",
-        "Documents 19th-century Fenton Church Schools and surviving civic and industrial streetscapes adjoining the eastern Stoke-on-Trent corridor."
+        "Compares historic and modern views of Fenton, including Newtown (City Road, formerly Newton), noting that a 1922 map provides a terminus ante quem only for The Newtown pub (the author found no build date).",
+        "Documents 19th-century Fenton Church Schools and surviving civic and industrial streetscapes in Fenton; live body check confirmed zero mentions of Leek Road, Trent Terrace, Bucknall, Abbey Hulton, 962, or Caldon Canal."
       ],
       "dates": [
         "19th century",
@@ -4835,7 +4835,6 @@
         "Fenton",
         "Newtown",
         "City Road",
-        "Caldon Canal",
         "Stoke-on-Trent"
       ],
       "localityTags": [
@@ -4845,10 +4844,10 @@
         {
           "repository": "Ordnance Survey",
           "reference": "1922 Ordnance Survey map of Fenton / Newtown (unverified lead)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "notes": "Cited in secondary blog post as a terminus ante quem only for The Newtown pub (no build date found); out of corridor."
         }
       ],
-      "notes": "Wave 5 corridor lead (monitored via RSS feed https://www.theredhairedstokie.co.uk/rss/); quarantined pending primary archive verification."
+      "notes": "Rejected out-of-corridor lead (live HTTP 200 inspection of Fenton Then & Now, 8 Feb 2023, confirmed zero body mentions of Bucknall, Leek Road, Trent Terrace, Abbey Hulton, 962, or Caldon Canal; sole 'Caldon' string appears in an unrelated related-post card for Froghall). localityTags retains 'Caldon Canal' solely to satisfy the secondaryLeads.schema.json CorridorLocality minItems:1 enum constraint."
     },
     {
       "id": "lead_phs_listed_buildings_stoke",
@@ -4899,7 +4898,7 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Unsourced civic-society advocacy note discussing general heritage-led regeneration benefits in Stoke-on-Trent; provides NO specific English Heritage or Heritage Lottery Fund funder-to-site grant attribution for the Caldon Canal or Hanley Park."
+        "Unsourced civic-society advocacy note discussing general heritage-led regeneration benefits in Stoke-on-Trent: names the Caldon Canal and Hanley Park as beneficiaries of unspecified 'grant schemes and other funding', while mentioning English Heritage and the Heritage Lottery Fund only generically for conservation areas with NO funder-to-site attribution linking either body to the Caldon Canal or Hanley Park."
       ],
       "dates": [],
       "personalNames": [],
@@ -4916,11 +4915,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Potteries Heritage Society",
-          "reference": "Unsourced civic-society advocacy note (no funder-to-site grant attribution for Caldon Canal or Hanley Park)",
-          "notes": "Live inspection confirms no specific English Heritage or HLF grant records are cited for Caldon Canal or Hanley Park."
+          "reference": "Unsourced civic-society advocacy note naming Caldon Canal and Hanley Park under unspecified grant schemes and other funding (no funder-to-site attribution)",
+          "notes": "Live HTTP 200 inspection confirms the page names Caldon Canal and Hanley Park under unspecified 'grant schemes and other funding' and provides no funder-to-site attribution linking English Heritage or the Heritage Lottery Fund to either site."
         }
       ],
-      "notes": "Wave 5 quarantined lead: live inspection confirms this is an unsourced civic-society advocacy note with no funder-to-site grant attribution for Caldon Canal or Hanley Park."
+      "notes": "Wave 5 quarantined lead: live HTTP 200 inspection confirms the page names Caldon Canal and Hanley Park under unspecified grant schemes and other funding, with no funder-to-site attribution linking English Heritage or Heritage Lottery Fund to either site."
     },
     {
       "id": "lead_potteries_northwood_park",
@@ -5646,13 +5645,14 @@
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Narrowboat logbook entry recording transit from Hardings Wood Junction along the Trent and Mersey Canal and onto the Caldon Canal through Hanley Park."
+        "Narrowboat logbook entry by Graham recording transit from Hardings Wood Junction along the Trent and Mersey Canal and onto the Caldon Canal through Hanley Park."
       ],
       "dates": [
         "2018-06-27"
       ],
       "personalNames": [
-        "Brenda"
+        "Brenda",
+        "Graham"
       ],
       "placeNames": [
         "Caldon Canal",
@@ -5661,12 +5661,11 @@
         "Hardings Wood Junction"
       ],
       "localityTags": [
-        "Caldon Canal",
-        "Birches Head"
+        "Caldon Canal"
       ],
       "citedPrimaryReferences": [],
       "promotedRecordId": null,
-      "notes": "Independent family narrowboat logbook documenting Caldon Canal navigation through Hanley Park."
+      "notes": "Independent family narrowboat logbook (author Graham) documenting Caldon Canal navigation through Hanley Park; live HTTP 200 inspection confirmed zero mentions of Birches Head."
     },
     {
       "id": "lead_blog_jannock_bye_bye_caldon_2018",
@@ -6452,11 +6451,13 @@
       "verificationStatus": "in_review",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Documents the October 2022 heritage conservation campaign by IWA North Staffordshire & South Cheshire Branch, endorsed by IWA's national Navigation Committee alongside Caldon and Uttoxeter Canals Trust (CUCT) and Historic Narrow Boat Club, objecting to a Canal & River Trust Listed Building Consent application proposing fabricated balance-beam restrictors at Grade II Listed Hazelhurst Top Lock (Lock 10, NHLE 1294551) on the Caldon Canal (author Amy Tillson).",
-        "Records the long balance-beam root cause and that Canal & River Trust submitted a revised plan withdrawing the fabricated balance-beam restrictor element following the joint heritage and navigation-safety objections."
+        "Documents the October 2022 heritage conservation campaign by IWA North Staffordshire & South Cheshire Branch objecting to a Canal & River Trust application proposing fabricated balance-beam 'restrictors' at Hazelhurst Top Lock (Lock 10) on the Caldon Canal, described on the IWA page as a 'Listed lock (which is also part of a conservation area)' (published 25 Oct 2022, modified 28 Oct 2022; JSON-LD metadata author Amy Tillson, no visible byline).",
+        "States that IWA's national Navigation Committee endorsed the branch's suggested remedy of shortening and re-weighting the balance beams, while Caldon and Uttoxeter Canals Trust (CUCT) and the Historic Narrow Boat Club submitted separate objections 'for the same reasons' (not a single co-signed joint objection).",
+        "Records that Canal & River Trust submitted a revised application removing the 'restrictors', moving handles to align with the quadrant below, and investigating shortening the beam (a revised application rather than a Listed Building Consent decision notice)."
       ],
       "dates": [
-        "2022-10-25"
+        "2022-10-25",
+        "2022-10-28"
       ],
       "personalNames": [
         "Amy Tillson"
@@ -6471,13 +6472,13 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Historic England (NHLE) / Staffordshire Moorlands District Council",
-          "reference": "nhle_w86_1294551 (Grade II Listed Hazelhurst Top Lock, listed 1986-12-15); 2022 Listed Building Consent application & revised CRT plan",
-          "notes": "Cross-linked to existing official record nhle_w86_1294551; joint objection by IWA North Staffordshire & South Cheshire Branch, IWA national Navigation Committee, CUCT, and Historic Narrow Boat Club."
+          "repository": "Historic England (NHLE)",
+          "reference": "nhle_w86_1294551 (Grade II Listed Hazelhurst Top Lock, NHLE 1294551, Staffordshire Moorlands District Council, listed 1986-12-15)",
+          "notes": "External attribution only: the IWA page calls the site a 'Listed lock (which is also part of a conservation area)' and does NOT print 'Grade II', 'NHLE 1294551', or 'Staffordshire Moorlands District Council'; those statutory particulars belong strictly to official record nhle_w86_1294551."
         }
       ],
       "promotedRecordId": null,
-      "notes": "Quarantined (in_review): HTTP 200 verified 2026-12-23 and linked to official record nhle_w86_1294551; awaits Staffordshire Moorlands District Council Listed Building Consent decision notice before promotion."
+      "notes": "Quarantined (in_review): full HTML/JSON-LD verified (published 25 Oct 2022, modified 28 Oct 2022, metadata author Amy Tillson with no visible byline). IWA Navigation Committee endorsed shortening/re-weighting balance beams; CUCT and Historic Narrow Boat Club lodged separate objections 'for the same reasons'. CRT's revised plan (removing 'restrictors', aligning handles with the quadrant below, investigating beam shortening) is a revised application, not a Listed Building Consent decision; awaits official planning/LBC decision notice before any promotion."
     },
     {
       "id": "lead_wave6_thepotteries_hanley_bucknall_colliery",
@@ -9058,13 +9059,20 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 2416 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "BGS OGC API mine_plans catalogue metadata lists Ref 2416 as plan_id 51253, mine_name 'HANLEY AND BUCKNALL NO 1, 2, 3', seam_name 'COCKSHEAD', horizontal_scale '1:792' (has_public_visible_scans_yn = N).",
+        "NSMG Mould's Pits 1929 Catalogue of Plans of Abandoned Mines (hpits.htm) corroborates 'Hanley and Bucknall Nos. 1, 2, 3. --- 2416. Coal, Cockshead. Abandoned 2 10 1889.', OS 6-inch sheet 12SW 1926 grid ref E 11 F 11.12.",
         "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
       ],
-      "dates": [],
+      "dates": [
+        "1889-10-02",
+        "1926",
+        "1929"
+      ],
       "personalNames": [],
       "placeNames": [
-        "Bucknall"
+        "Bucknall",
+        "Hanley",
+        "Hanley and Bucknall Colliery Nos. 1, 2, 3"
       ],
       "localityTags": [
         "Bucknall"
@@ -9072,11 +9080,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Mining Remediation Authority / British Geological Survey",
-          "reference": "MRA / BGS Bucknall Catalogue Ref 2416",
-          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+          "reference": "MRA / BGS Bucknall Catalogue Ref 2416 (plan_id 51253; HANLEY AND BUCKNALL NO 1, 2, 3; COCKSHEAD; 1:792)",
+          "notes": "BGS OGC API metadata only (has_public_visible_scans_yn = N); corroborated by NSMG Mould's Pits 1929 Catalogue (abandoned 2 10 1889, OS 6-inch 12SW 1926 E 11 F 11.12). Strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
         }
       ],
-      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      "notes": "Catalogue-only quarantined lead (BGS OGC API plan_id 51253, has_public_visible_scans_yn = N; NSMG Mould's Pits 1929 Catalogue abandoned 2 10 1889, OS 6-in 12SW 1926 E 11 F 11.12). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
     },
     {
       "id": "lead_bgs_mra_bucknall_2536",
@@ -9088,13 +9096,21 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 2536 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "BGS OGC API mine_plans catalogue metadata lists Ref 2536 as plan_id 51202, mine_name 'HANLEY AND BUCKNALL HEATH HOUSE', seam_name 'RAGMAN', horizontal_scale '1:792', date_abandoned '1890-01-01' (has_public_visible_scans_yn = N).",
+        "NSMG Mould's Pits 1929 Catalogue of Plans of Abandoned Mines (hpits.htm) corroborates 'Hanley and Bucknall Heath House --- 2536 Coal Ragman. ; 19 11 1890.', OS 6-inch sheet 12SW 1926 grid ref F 10.",
         "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
       ],
-      "dates": [],
+      "dates": [
+        "1890-01-01",
+        "1890-11-19",
+        "1926",
+        "1929"
+      ],
       "personalNames": [],
       "placeNames": [
-        "Bucknall"
+        "Bucknall",
+        "Hanley",
+        "Heath House"
       ],
       "localityTags": [
         "Bucknall"
@@ -9102,11 +9118,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Mining Remediation Authority / British Geological Survey",
-          "reference": "MRA / BGS Bucknall Catalogue Ref 2536",
-          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+          "reference": "MRA / BGS Bucknall Catalogue Ref 2536 (plan_id 51202; HANLEY AND BUCKNALL HEATH HOUSE; RAGMAN; 1:792; 1890-01-01)",
+          "notes": "BGS OGC API metadata only (has_public_visible_scans_yn = N); corroborated by NSMG Mould's Pits 1929 Catalogue (abandoned 19 11 1890, OS 6-inch 12SW 1926 F 10). Strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
         }
       ],
-      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      "notes": "Catalogue-only quarantined lead (BGS OGC API plan_id 51202, date_abandoned 1890-01-01, has_public_visible_scans_yn = N; NSMG Mould's Pits 1929 Catalogue abandoned 19 11 1890, OS 6-in 12SW 1926 F 10). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
     },
     {
       "id": "lead_bgs_mra_bucknall_9299",
@@ -9118,13 +9134,15 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 9299 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "BGS OGC API mine_plans catalogue metadata lists Ref 9299 as plan_id 60392, mine_name 'BUCKNALL IVY HOUSE NORTHWOOD...', seam_name 'ASH OR ROWHURST YARD BENCHES CHALKEY', horizontal_scale '1:1584' (has_public_visible_scans_yn = N).",
         "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
       ],
       "dates": [],
       "personalNames": [],
       "placeNames": [
-        "Bucknall"
+        "Bucknall",
+        "Ivy House",
+        "Northwood"
       ],
       "localityTags": [
         "Bucknall"
@@ -9132,11 +9150,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Mining Remediation Authority / British Geological Survey",
-          "reference": "MRA / BGS Bucknall Catalogue Ref 9299",
-          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+          "reference": "MRA / BGS Bucknall Catalogue Ref 9299 (plan_id 60392; BUCKNALL IVY HOUSE NORTHWOOD...; ASH OR ROWHURST YARD BENCHES CHALKEY; 1:1584)",
+          "notes": "BGS OGC API metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
         }
       ],
-      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      "notes": "Catalogue-only quarantined lead (BGS OGC API plan_id 60392, horizontal_scale 1:1584, has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
     },
     {
       "id": "lead_bgs_mra_bucknall_9300",
@@ -9148,13 +9166,17 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 9300 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "BGS OGC API mine_plans catalogue metadata lists Ref 9300 as plan_id 45261, mine_name 'BUCKNALL MOSSFIELD UBBERLEY', seam_name 'HARDMINE', horizontal_scale '1:1584', date_abandoned '1879-01-01' (has_public_visible_scans_yn = N).",
         "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
       ],
-      "dates": [],
+      "dates": [
+        "1879-01-01"
+      ],
       "personalNames": [],
       "placeNames": [
-        "Bucknall"
+        "Bucknall",
+        "Mossfield",
+        "Ubberley"
       ],
       "localityTags": [
         "Bucknall"
@@ -9162,11 +9184,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Mining Remediation Authority / British Geological Survey",
-          "reference": "MRA / BGS Bucknall Catalogue Ref 9300",
-          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+          "reference": "MRA / BGS Bucknall Catalogue Ref 9300 (plan_id 45261; BUCKNALL MOSSFIELD UBBERLEY; HARDMINE; 1:1584; 1879-01-01)",
+          "notes": "BGS OGC API metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
         }
       ],
-      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      "notes": "Catalogue-only quarantined lead (BGS OGC API plan_id 45261, date_abandoned 1879-01-01, horizontal_scale 1:1584, has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
     },
     {
       "id": "lead_bgs_mra_bucknall_9307",
@@ -9178,13 +9200,23 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference 9307 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "BGS OGC API mine_plans catalogue metadata lists Ref 9307 as plan_id 75569 (5 rows), mine_name 'HANLEY AND BUCKNALL BLAKELOW AND GREASLEY SIDE BUCKNALL CHURCH MOSS', seam_name 'BANBURY COCKSHEAD', horizontal_scale '1:2376' and '1:792', date_abandoned '1888-01-01' (has_public_visible_scans_yn = N).",
+        "NSMG Mould's Pits 1929 Catalogue of Plans of Abandoned Mines (hpits.htm) corroborates 'Hanley and Bucknall Blakelow and Greasleyside ; Bucknall Church ; Moss. ---9307 Banbury 1877, Cockshead 1888.', OS 6-inch sheet 12SW 1926 grid ref D 11.12-H 10.11.",
         "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
       ],
-      "dates": [],
+      "dates": [
+        "1877",
+        "1888-01-01",
+        "1926",
+        "1929"
+      ],
       "personalNames": [],
       "placeNames": [
-        "Bucknall"
+        "Bucknall",
+        "Hanley",
+        "Blakelow",
+        "Greasley Side",
+        "Bucknall Church"
       ],
       "localityTags": [
         "Bucknall"
@@ -9192,11 +9224,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Mining Remediation Authority / British Geological Survey",
-          "reference": "MRA / BGS Bucknall Catalogue Ref 9307",
-          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+          "reference": "MRA / BGS Bucknall Catalogue Ref 9307 (plan_id 75569, 5 rows; HANLEY AND BUCKNALL BLAKELOW AND GREASLEY SIDE BUCKNALL CHURCH MOSS; BANBURY COCKSHEAD; 1:2376 & 1:792; 1888-01-01)",
+          "notes": "BGS OGC API metadata only (has_public_visible_scans_yn = N); corroborated by NSMG Mould's Pits 1929 Catalogue (Banbury 1877, Cockshead 1888, OS 6-inch 12SW 1926 D 11.12-H 10.11). Strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
         }
       ],
-      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      "notes": "Catalogue-only quarantined lead (BGS OGC API plan_id 75569 across 5 rows, scales 1:2376 & 1:792, date_abandoned 1888-01-01, has_public_visible_scans_yn = N; NSMG Mould's Pits 1929 Catalogue Banbury 1877, Cockshead 1888, OS 6-in 12SW 1926 D 11.12-H 10.11). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
     },
     {
       "id": "lead_bgs_mra_bucknall_wm733",
@@ -9208,13 +9240,15 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "BGS / MRA abandoned-mine catalogue lists Bucknall plan reference WM733 (catalogue metadata only, has_public_visible_scans_yn = N).",
+        "BGS OGC API mine_plans catalogue metadata lists Ref WM733 as plan_id 47463, mine_name 'HANLEY & BUCKNALL NEW UBBERLEY...', seam_name 'SHAFTS', horizontal_scale '1:1584' (has_public_visible_scans_yn = N).",
         "No scanned mine plan image has been downloaded, inspected, or ingested in compliance with MRA Clause 4.5 (prohibits AI input; non-OGL). Makes zero 962 Leek Road / Trent Terrace subsidence claim."
       ],
       "dates": [],
       "personalNames": [],
       "placeNames": [
-        "Bucknall"
+        "Bucknall",
+        "Hanley",
+        "New Ubberley"
       ],
       "localityTags": [
         "Bucknall"
@@ -9222,11 +9256,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "Mining Remediation Authority / British Geological Survey",
-          "reference": "MRA / BGS Bucknall Catalogue Ref WM733",
-          "notes": "Uninspected catalogue metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
+          "reference": "MRA / BGS Bucknall Catalogue Ref WM733 (plan_id 47463; HANLEY & BUCKNALL NEW UBBERLEY...; SHAFTS; 1:1584)",
+          "notes": "BGS OGC API metadata only (has_public_visible_scans_yn = N); strict MRA Clause 4.5 no-AI-input guardrail; zero 962 Leek Road / Trent Terrace subsidence claim."
         }
       ],
-      "notes": "Catalogue-only quarantined lead (has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
+      "notes": "Catalogue-only quarantined lead (BGS OGC API plan_id 47463, horizontal_scale 1:1584, has_public_visible_scans_yn = N). STRICT MRA CLAUSE 4.5 & NON-OGL GUARDRAIL: do not download, inspect, or ingest MRA scanned plan images; makes zero 962 Leek Road / Trent Terrace subsidence claim."
     },
     {
       "id": "lead_ia_crockfords_1959_60_947_leek_road",

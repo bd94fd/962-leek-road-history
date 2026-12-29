@@ -446,6 +446,11 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
   'corridor-cinemas-dance-halls': ['hanley-town-hall-albion-street'],
   'abbey-hulton-interwar-estates-sutton-dwellings': ['greasley-road-eaves-lane'],
   'foxley-lift-bridge-british-aluminium-milton': ['foxley-lift-bridge-caldon-canal'],
+  'ubberley-adderley-green-mineral-railway': [
+    'eaton-park-mineral-railway',
+    'adderley-green-colliery-greenway',
+    'lawn-farm-berry-hill-moated-site',
+  ],
 };
 
 /**

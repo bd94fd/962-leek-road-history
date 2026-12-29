@@ -571,6 +571,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'coal-miners-under-bucknall',
       'hanley-fire-brigade-and-berry-hill-rescue',
       'berry-hill-colliery-and-brickworks',
+      'ubberley-adderley-green-mineral-railway',
     ],
     timelineEventId: '1949-colliery-liquidations-railway-closures',
     sourceIds: ['pasttrack_38857', 'coal_authority_2026'],
@@ -712,6 +713,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the 1925 pithead winding gear and sidings at Adderley Green Colliery against the greenway footpath skirting Anchor Road after post-mining reclamation.',
     landmarkId: 'adderley-green-colliery-anchor-road',
     storyId: 'coal-miners-under-bucknall',
+    storyIds: ['coal-miners-under-bucknall', 'ubberley-adderley-green-mineral-railway'],
     timelineEventId: '1949-colliery-liquidations-railway-closures',
     sourceIds: [
       'potteries_adderley_green_colliery_1925',

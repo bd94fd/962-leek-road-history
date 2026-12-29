@@ -5419,6 +5419,86 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2007_red_bank_farm_milton_339296',
     ],
   },
+  'ubberley-adderley-green-mineral-railway': {
+    routeTier: 'extension',
+    themeIds: ['industry', 'corridor'],
+    timelineEras: ['Georgian', 'Victorian', 'Edwardian & WWI', 'Interwar & WWII', 'Post-War'],
+    tone: 'tragic',
+    paragraphs: [
+      'South of Bucknall, Anchor Road curves past quiet houses and green footpaths where heavy pit gear once blackened the sky. From 1772 through 1913, long bundles of title and mineral deeds tracked rich coal seams running under Adderley Green and neighbouring Ubberley. Generations of miners spent their working lives beneath these fields.',
+      'Even in Georgian times, the wealth under Ubberley sparked fierce courtroom battles. Between 1823 and 1832, the long Chancery dispute of Clarke v Houlditch fought over who held the rights to work Ubberley coal mines. Papers piled up in London while colliers still went down the shafts into dark, gassy ground.',
+      'In February 1851, a mortgage release settled financial claims over Adderley Green Colliery, yet real peril waited underground. On 25 August 1851, a terrible explosion tore through Ubberley Colliery in Bucknall. Seven miners lost their lives in that blast, sending shock waves through families right across the eastern Potteries.',
+      'Just seven days later, on 1 September 1851, a Home Office Mines Inspector wrote to Stirrup and Pye at Adderley Green Colliery. Coal owners kept reshaping their leases as deeper seams opened up. An 1859 Rigby and Ridgway covenant and a fresh copartnership draft three years later led to an 1872 Copeland and Chatterley Iron Company lease at Ubberley.',
+      'Life above the seams tied pit work directly to nearby homes and money. At Adderley Green, a cottage lease was surrendered on 19 January 1880. An 1883 mortgage drew fresh letters twelve years later. When geologists mapped the coalfields in 1905, they logged eighty notes on Adderley Green and ten on Ubberley, where New Ubberley later sank nearly 390 metres.',
+      'Moving all that coal by road cart was slow and costly, so pit owners backed a mineral railway. Deposited plans and an 1866 Act launched the Longton, Adderley Green and Bucknall Railway. Further notices followed three years later. An amending Act in 1872 and an 1881 railway bill kept the coal branch growing.',
+      'By 1894, a Transfer Act and a land conveyance from the Duke of Sutherland folded the line into the wider Potteries network. Coal wagons clanked day and night past Bentilee slopes and Brookhouse Green toward Bucknall. Official National Coal Board cameras still captured Adderley Green Colliery at work in 1910 and again in 1960.',
+      'Small ventures also clung to the shallower edges of the coalfield. On 29 November 1922, partners signed an agreement to work Oak Tree Footrill Colliery along the Ubberley and Bucknall fringe. Yet coal traffic slowly faded after the Second World War as older pits closed and freight shifted onto roads.',
+      'In September 1964, local photographer Bert Bentley stood beside the single-track mineral line near Hall Hill Drive bridge and Bentilee. His black-and-white frames caught the quiet rails on the very eve of closure. British Railways formally shut the branch from Botteslow Junction to Adderley Green between 1964 and 1965.',
+      'Today, trees shade the public footpath off Anchor Road where winding towers and sidings once stood. Further north at Eaton Park, a sturdy stone-and-brick railway bridge still spans the reclaimed greenway. Pause beside its weathered arches and you stand directly above the vanished coal road that shaped Ubberley and Adderley Green.',
+    ],
+    spotToday:
+      'Visit the greenway path off Anchor Road in Adderley Green and the surviving stone railway bridge at Eaton Park. Look along the tree-lined cutting where coal wagons once ran toward Bucknall.',
+    didYouKnow:
+      'The 1905 official geological survey of North Staffordshire cited Adderley Green eighty times, Mossfield sixteen times, and Ubberley ten times across its deep-seam records!',
+    openQuestions: [
+      {
+        question:
+          'What were the names, ages, and home streets of all seven miners killed in the 25 August 1851 Ubberley Colliery explosion?',
+        clue: 'Home Office disaster file TNA HO 45/3493 (25 August 1851) and neighbouring Mines Inspector letter HO 45/3505 (1 September 1851) at Kew await full on-site transcription alongside Bucknall parish burials.',
+      },
+      {
+        question:
+          'Which exact local families and mining engineers formed the November 1922 Oak Tree Footrill Colliery partnership?',
+        clue: 'Staffordshire Record Office deed D4452/10/1/1 (29 November 1922) holds the full partnership terms and names for this shallow Ubberley-Bucknall footrill.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE',
+        title: "There's Diamonds Under the Dirt (1972)",
+        year: '1972',
+        url: 'https://www.macearchive.org/films/theres-diamonds-under-dirt',
+        matchNote:
+          '1972 MACE documentary exploring North Staffordshire coal-mining communities and reclaimed pit landscapes across Stoke-on-Trent.',
+      },
+      {
+        kind: 'youtube',
+        youtubeId: 'k0Hcpi4JNOg',
+        title: 'Biddulph Valley Coal Train (terminating at Bucknall Station remains)',
+        channel: '@5DVIDEO',
+        matchNote:
+          'Archive film of coal wagons moving along the adjoining Bucknall mineral corridor that once connected with the Adderley Green branch.',
+      },
+    ],
+    sourceIds: [
+      'tna_j90_556',
+      'tna_ho45_3493',
+      'tna_ho45_3505',
+      'sro_d1798_684_26_4',
+      'cheshire_ddx426_21',
+      'sro_d1798_684_26_7',
+      'sro_d1798_684_26_5',
+      'sro_d4452_1_19_2_1',
+      'sro_d4452_1_19_1_7',
+      'sro_d4452_1_19_1_10',
+      'sca_sd4842_11_1_149',
+      'tna_coal80_1268_1',
+      'tna_coal80_11_1',
+      'yhl_po_pb_1866_l8',
+      'ukla_1866_longton_adderley_green_bucknall',
+      'london_gazette_1869_colliery_23500',
+      'ukla_1872_longton_adderley_green_bucknall',
+      'tna_bt285_274',
+      'london_gazette_1881_railway_bill',
+      'yhl_po_pb_1894_n145',
+      'sro_d5569_1_5_sutherland_lagbr_conveyance_1894',
+      'tna_an155_182',
+      'sro_d4452_10_1_1',
+      'ia_geological_survey_1905_north_staffs',
+      'bgs_borehole_sj94nw1_new_ubberley_colliery',
+    ],
+  },
 };
 
 export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {
