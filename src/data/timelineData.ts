@@ -2972,6 +2972,16 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1923-abbey-road-werrington-road-relief-works',
+    year: '1923',
+    era: 'Interwar & WWII',
+    title: '1923 Abbey Road (Locketts Smithy) & Werrington Road Relief Works',
+    detail:
+      'Under Stoke-on-Trent Corporation’s 1923 unemployment relief works (E. J. D. Warrillow, A Sociological History of the City of Stoke-on-Trent, 1960, p. 42), the level of Abbey Road, Hanley adjoining Locketts Smithy — linked to blacksmith Thomas Lockett of 219 Abbey Road (London Gazette, 1927) — was to be raised, alongside £5,000 spent on the foundation of Werrington Road, Bucknall and other road improvements.',
+    landmarkId: 'river-trent-bridge-railway',
+    sourceIds: ['warrillow_1960_stoke_sociological_p42', 'london_gazette_1927_lockett'],
+  },
+  {
     id: '1925-abbey-hulton-housing-land-acquisition',
     year: '1925–1937',
     era: 'Interwar & WWII',

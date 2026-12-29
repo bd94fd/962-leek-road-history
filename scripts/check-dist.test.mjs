@@ -1054,4 +1054,45 @@ describe('vite.config.ts filtered public copy', () => {
     expect(warned.warnings.some((w) => w.includes('Low dist/ file count headroom'))).toBe(true);
     expect(warned.warnings.some((w) => w.includes('Low initial JS gzip headroom'))).toBe(true);
   });
+
+  it('rejects eager lucide-icons- chunks in initialJsAssets and static print-chunk imports in HistoricMapTab-', () => {
+    const { distDir, assetsDir, variantsPath } = createFixtureDist();
+    fs.writeFileSync(
+      path.join(distDir, 'index.html'),
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"><link rel="modulepreload" href="/assets/lucide-icons-abc123.js"></head><body><script type="module" src="/assets/index.js"></script></body></html>'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'lucide-icons-abc123.js'),
+      'export const Icon = () => null;'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'HistoricMapTab-abc123.js'),
+      'import{a}from"./HistoricMapPrintSummary-111.js";import{b}from"./PrintableCorridorMap-222.js";console.log(a,b);'
+    );
+    fs.writeFileSync(path.join(assetsDir, 'HistoricMapPrintSummary-111.js'), 'export const a=1;');
+    fs.writeFileSync(path.join(assetsDir, 'PrintableCorridorMap-222.js'), 'export const b=2;');
+
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requireStaticChunkGuards: false,
+    });
+
+    expect(
+      result.errors.some(
+        (e) => e.includes('lucide-icons-abc123.js') && e.includes('ENTRY_LUCIDE_ICON_NAMES')
+      )
+    ).toBe(true);
+    expect(
+      result.errors.some(
+        (e) => e.includes('HistoricMapTab') && e.includes('HistoricMapPrintSummary-111.js')
+      )
+    ).toBe(true);
+    expect(
+      result.errors.some(
+        (e) => e.includes('HistoricMapTab') && e.includes('PrintableCorridorMap-222.js')
+      )
+    ).toBe(true);
+  });
 });

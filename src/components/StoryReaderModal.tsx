@@ -868,7 +868,7 @@ function StoryReaderModalInner({
                 }
                 copiedIcon={
                   <Check
-                    className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 text-[#3E5C45]"
+                    className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 text-[#C8E6C9]"
                     aria-hidden="true"
                   />
                 }

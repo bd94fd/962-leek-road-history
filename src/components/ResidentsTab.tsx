@@ -319,7 +319,7 @@ export default function ResidentsTab({
                       </span>
                     )}
                     {item.data.highlight && (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-brass-gold/15 text-[#7A5714]">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-brass-gold/15 text-brass-gold">
                         {item.data.highlight}
                       </span>
                     )}

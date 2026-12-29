@@ -181,7 +181,7 @@ export function ExportMenu({
         className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
       >
         {exportedFormat ? (
-          <Check className="w-3.5 h-3.5 text-[#2B593F] shrink-0" aria-hidden="true" />
+          <Check className="w-3.5 h-3.5 text-[#C8E6C9] shrink-0" aria-hidden="true" />
         ) : (
           <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         )}
@@ -203,7 +203,7 @@ export function ExportMenu({
           role="alert"
           className={`absolute ${
             resolvedAlign === 'left' ? 'left-0' : 'right-0'
-          } ${openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} z-30 w-56 rounded-lg bg-[#FDF3E7] border border-potteries-brick/40 px-2.5 py-1.5 text-xs font-medium text-potteries-brick shadow-card`}
+          } ${openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} z-30 w-56 rounded-lg bg-surface-muted border border-potteries-brick/40 px-2.5 py-1.5 text-xs font-medium text-potteries-brick shadow-card`}
         >
           {exportError}
         </p>

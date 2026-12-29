@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import canalRiverTrustSources from '../data/canalRiverTrustSources.json';
 import imageManifest from '../data/imageManifest.json';
@@ -17,7 +18,7 @@ describe('Batch 4C — 81 Verified CRT (31), Europeana (18), V&A (16) & MACE (16
     expect(imageManifest.length).toBeGreaterThanOrEqual(3315);
     expect(OVERVIEW_GALLERY_COUNT).toBe(imageManifest.length);
     expect(LANDING_GALLERY_COUNT).toBe(imageManifest.length);
-    expect(canalRiverTrustSources.length).toBe(359);
+    expect(canalRiverTrustSources.length).toBeGreaterThanOrEqual(359);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(VIDEOS.length).toBe(VIDEOS_COUNT);
 

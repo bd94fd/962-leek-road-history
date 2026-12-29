@@ -9839,4 +9839,14 @@ export const CORE_SOURCES = {
     archiveRef: 'Internet Archive frick-31072003726165 (1924)',
     url: 'https://archive.org/details/frick-31072003726165',
   },
+  warrillow_1960_stoke_sociological_p42: {
+    id: 'warrillow_1960_stoke_sociological_p42',
+    label:
+      'E. J. D. Warrillow (1960), A Sociological History of the City of Stoke-on-Trent (Etruscan Publications, Hanley), p. 42 — 1923 Corporation unemployment relief works raising Abbey Road adjoining Locketts Smithy and £5,000 foundation works on Werrington Road, Bucknall',
+    repository: 'Internet Archive',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Warrillow (1960) p. 42 (Internet Archive leaf n60; note p. 35 internally contradictory 1850 Leek Road date is treated as secondary-source caution only and does not supersede primary 1840 turnpike acts)',
+    url: 'https://archive.org/details/sociological-history-of-stoke/page/n60/mode/1up',
+  },
 } as const satisfies Record<string, SourceRecord>;

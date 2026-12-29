@@ -350,7 +350,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
             </span>
             {walk && (
               <span
-                className={`inline-flex items-center gap-1 text-xs font-semibold ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-card-surface border border-border-hairline text-[#1F4E5F]`}
+                className={`inline-flex items-center gap-1 text-xs font-semibold ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-card-surface border border-border-hairline text-blue-brick`}
               >
                 <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                 <span>{walk.shortLabel}</span>
@@ -426,7 +426,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
                     key={pairId}
                     type="button"
                     onClick={() => onJumpToCompare(pairId)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>

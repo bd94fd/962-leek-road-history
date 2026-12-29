@@ -17,26 +17,24 @@ const SRC_DIR = path.join(ROOT, 'src');
 const INDEX_HTML = path.join(ROOT, 'index.html');
 
 /**
- * Documented allowlist of intentional domain, status, map, geology, and dark photo-well
- * hex colours that are outside the 10-token archival UI palette in DESIGN.md.
+ * Documented allowlist of intentional dark-safe surface, filled-badge, map, geology,
+ * and dark photo-well hex colours outside the 10-token archival UI palette in DESIGN.md.
  */
-const ALLOWED_DOMAIN_HEX = new Set([
+export const DARK_SAFE_DOMAIN_HEX = new Set([
   // Pure white text, strokes, and badge interiors on dark or terracotta accents
   '#FFFFFF',
-  // Canal, map & wayfinding teal accents
+  // Canal, map & wayfinding teal accents (filled badges with text-white & map markers)
   '#1F4E5F',
   '#163B49',
   '#1F5E5B',
   '#174846',
   '#4A6378',
-  // Verified / spotted / completion forest greens
+  // Verified / spotted / completion forest greens (filled badges with text-white & high-contrast mint)
   '#3E5C45',
   '#2B593F',
   '#1F3A26',
-  '#EEF4F0',
   '#C8E6C9',
-  // Heritage brass / amber callouts & badges ("Did you know?", alerts, highlights)
-  '#FDF3E7',
+  // Heritage brass / amber accents & dark-safe highlights
   '#E7D09D',
   '#F4D39E',
   '#7A5714',
@@ -57,6 +55,116 @@ const ALLOWED_DOMAIN_HEX = new Set([
   '#6D28D9',
   '#E07A5F',
 ]);
+
+/**
+ * Legacy light-mode pale surfaces restricted to print-only sheets or explicit
+ * dark-ink light-surface containers (never paired with dark-theme @theme light inks).
+ */
+export const RESTRICTED_LEGACY_HEX = new Set(['#FDF3E7', '#EEF4F0']);
+
+const ALLOWED_DOMAIN_HEX = new Set([...DARK_SAFE_DOMAIN_HEX, ...RESTRICTED_LEGACY_HEX]);
+
+const DARK_PAPER_BG = '#171614';
+const DARK_CARD_SURFACE = '#22201D';
+const MIN_WCAG_AA_TEXT_CONTRAST = 4.5;
+
+const PRINT_ONLY_FILES = new Set(['src/components/TrailPrintSheet.tsx']);
+const EXPLICIT_LIGHT_BANNER_FILES = new Set([
+  'src/components/OfflineStatusBanner.tsx',
+  'src/components/MapStatusBanner.tsx',
+]);
+
+const TEXT_HEX_UTILITY_RE =
+  /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*text-\[#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\](?:\/[0-9]{1,3})?/g;
+const RESTRICTED_PALE_BG_RE =
+  /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*bg-\[#(FDF3E7|EEF4F0)\](?:\/[0-9]{1,3})?/gi;
+const DARK_THEME_LIGHT_INK_RE =
+  /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*text-(?:ink-primary|ink-secondary|potteries-brick|blue-brick|brass-gold|white)(?:\/[0-9]{1,3})?(?=[\s"'`]|$)/;
+const EXPLICIT_LIGHT_BG_RE =
+  /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*bg-(?:white|\[#(?:FFFFFF|FFF|FDF3E7|EEF4F0)\])(?:\/[0-9]{1,3})?(?=[\s"'`]|$)/i;
+
+function normalizeHex6(hex) {
+  const clean = String(hex).replace(/^#/, '').toUpperCase();
+  if (clean.length === 3) {
+    return `#${clean[0]}${clean[0]}${clean[1]}${clean[1]}${clean[2]}${clean[2]}`;
+  }
+  return `#${clean.slice(0, 6)}`;
+}
+
+export function relativeLuminance(hex) {
+  const full = normalizeHex6(hex);
+  const r = Number.parseInt(full.slice(1, 3), 16) / 255;
+  const g = Number.parseInt(full.slice(3, 5), 16) / 255;
+  const b = Number.parseInt(full.slice(5, 7), 16) / 255;
+  const linearize = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+}
+
+export function contrastRatio(hexA, hexB) {
+  const l1 = relativeLuminance(hexA);
+  const l2 = relativeLuminance(hexB);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function findDarkThemeContrastViolations(line, file, lineNum) {
+  const found = [];
+  const normalizedFile = file.replaceAll('\\', '/');
+  if (PRINT_ONLY_FILES.has(normalizedFile) || file.endsWith('.css')) {
+    return found;
+  }
+
+  const trimmed = line.trim();
+  if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) {
+    return found;
+  }
+
+  const hasDarkThemeLightInk = DARK_THEME_LIGHT_INK_RE.test(line);
+  const hasExplicitLightBg = EXPLICIT_LIGHT_BG_RE.test(line);
+  const isExplicitLightBanner = EXPLICIT_LIGHT_BANNER_FILES.has(normalizedFile);
+
+  RESTRICTED_PALE_BG_RE.lastIndex = 0;
+  for (let m = RESTRICTED_PALE_BG_RE.exec(line); m !== null; m = RESTRICTED_PALE_BG_RE.exec(line)) {
+    const bgHex = `#${m[1].toUpperCase()}`;
+    if (hasDarkThemeLightInk || !isExplicitLightBanner) {
+      found.push({
+        file: normalizedFile,
+        line: lineNum,
+        kind: 'dark-theme-surface-contrast',
+        token: m[0].trim(),
+        detail: `Legacy pale surface ${bgHex} in dark-theme component${hasDarkThemeLightInk ? ' paired with light @theme ink' : ''} — use bg-surface-muted or bg-card-surface instead`,
+      });
+    }
+  }
+
+  if (isExplicitLightBanner) {
+    return found;
+  }
+
+  TEXT_HEX_UTILITY_RE.lastIndex = 0;
+  for (let m = TEXT_HEX_UTILITY_RE.exec(line); m !== null; m = TEXT_HEX_UTILITY_RE.exec(line)) {
+    const fullHex = normalizeHex6(`#${m[1]}`);
+    // Allow explicit dark-ink text when paired with an explicit light surface on the same element
+    if (hasExplicitLightBg && !hasDarkThemeLightInk) {
+      continue;
+    }
+    const paperContrast = contrastRatio(fullHex, DARK_PAPER_BG);
+    const cardContrast = contrastRatio(fullHex, DARK_CARD_SURFACE);
+    const worstContrast = Math.min(paperContrast, cardContrast);
+    if (worstContrast < MIN_WCAG_AA_TEXT_CONTRAST) {
+      found.push({
+        file: normalizedFile,
+        line: lineNum,
+        kind: 'dark-theme-text-contrast',
+        token: m[0].trim(),
+        detail: `Low-contrast text colour ${fullHex} on dark theme (${cardContrast.toFixed(2)}:1 on card-surface, ${paperContrast.toFixed(2)}:1 on paper-bg; requires >= 4.5:1 WCAG AA) — use a compliant @theme token`,
+      });
+    }
+  }
+
+  return found;
+}
 
 const INDEX_CSS = path.join(SRC_DIR, 'index.css');
 const ARCHIVAL_PALETTE_FILE = path.join(SRC_DIR, 'constants', 'archivalPalette.ts');
@@ -577,6 +685,9 @@ export function runTokenChecks() {
 
       // 5. Enforce warm archival espresso scrims and @theme elevation tokens
       violations.push(...findPureBlackAndArbitraryShadowViolations(line, rel, i + 1));
+
+      // 6. Enforce WCAG AA >= 4.5:1 dark-theme text contrast and reject pale alert surfaces paired with light inks
+      violations.push(...findDarkThemeContrastViolations(line, rel, i + 1));
     }
 
     // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast and SC 2.4.7 focus visibility on interactive controls

@@ -428,7 +428,7 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
             >
               {shareFeedbackMessage ? (
                 <>
-                  <Check className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 shrink-0 text-[#C8E6C9]" aria-hidden="true" />
                   <span>{shareFeedbackMessage}</span>
                 </>
               ) : (

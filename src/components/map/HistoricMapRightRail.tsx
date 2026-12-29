@@ -896,7 +896,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg border border-control-border hover:border-[#2B593F] hover:bg-surface-muted text-xs font-mono-ref font-medium text-ink-primary cursor-pointer transition-colors"
                               >
                                 <Pickaxe
-                                  className="w-3.5 h-3.5 shrink-0 text-[#2B593F]"
+                                  className="w-3.5 h-3.5 shrink-0 text-[#C8E6C9]"
                                   aria-hidden="true"
                                 />
                                 <span>

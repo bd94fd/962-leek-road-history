@@ -1,6 +1,10 @@
+// @vitest-environment node
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', () => ({ default: {} }));
+
 import { LOCAL_STORIES } from '../data/localStories';
 import { STORY_SUMMARY_BASES } from '../data/localStoriesIndex';
 import { LOCAL_MAP_PLATES, MAP_LANDMARKS } from '../data/mapData';

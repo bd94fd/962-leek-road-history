@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HistoricMapPrintSummary from '../components/HistoricMapPrintSummary';
 import LightboxModal from '../components/LightboxModal';
 import LookAroundYouPanel from '../components/LookAroundYouPanel';
@@ -34,11 +34,20 @@ import { getSavedItemKey, useSavedCollection } from '../utils/savedCollection';
 import { SAVED_COLLECTION_STORAGE_KEY } from '../utils/savedCollectionCount';
 
 const REPO_ROOT = path.resolve(__dirname, '../..');
+const originalAudioDescriptor = Object.getOwnPropertyDescriptor(window, 'Audio');
 
 describe('Wave 79 — Competitor Parity Bundle (all 8 workstreams)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.history.replaceState(null, '', '/');
+  });
+
+  afterEach(() => {
+    if (originalAudioDescriptor) {
+      Object.defineProperty(window, 'Audio', originalAudioDescriptor);
+    } else {
+      delete (window as { Audio?: unknown }).Audio;
+    }
   });
 
   describe('Workstream 1: Expanded scholarly citations & timeline permalinks', () => {

@@ -8,7 +8,7 @@ import {
   within,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import LightboxModal from '../components/LightboxModal';
 import StoryReaderModal from '../components/StoryReaderModal';
@@ -27,6 +27,8 @@ import { WALKTHROUGHS } from '../data/walkthroughs';
 import { resolveCanonicalStampId, WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import { useWalkPassport } from '../utils/walkPassport';
 
+const originalAudioDescriptor = Object.getOwnPropertyDescriptor(window, 'Audio');
+
 describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation & interactive sync', () => {
   beforeEach(() => {
     window.localStorage.clear();
@@ -35,6 +37,14 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
       result.current.resetPassport();
     });
     unmount();
+  });
+
+  afterEach(() => {
+    if (originalAudioDescriptor) {
+      Object.defineProperty(window, 'Audio', originalAudioDescriptor);
+    } else {
+      delete (window as { Audio?: unknown }).Audio;
+    }
   });
 
   it('Workstream 1: includes Sync #6 Lillydale/Caldon sources, 782+ source count, and 1779 canal opening', () => {

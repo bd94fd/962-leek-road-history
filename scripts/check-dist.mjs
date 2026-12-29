@@ -246,6 +246,16 @@ const STATIC_CHUNK_CLOSURE_GUARDS = [
         excludeChunkPrefixes: ['landmarkIndex-'],
         hint: 'lazy-load secondary landmark plates from galleryData when the Plates inspector tab opens',
       },
+      {
+        name: 'HistoricMapPrintSummary',
+        chunkPrefix: 'HistoricMapPrintSummary-',
+        hint: 'lazy-load HistoricMapPrintSummary via createRetryableLazy inside HistoricMapTab.tsx',
+      },
+      {
+        name: 'PrintableCorridorMap',
+        chunkPrefix: 'PrintableCorridorMap-',
+        hint: 'keep PrintableCorridorMap inside the lazy HistoricMapPrintSummary print chunk',
+      },
     ],
   },
   {
@@ -729,6 +739,12 @@ export function verifyDistDirectory({
     indexStylesheetAssets = extractIndexStylesheetAssets(indexHtml);
     for (const jsUrl of initialJsAssets) {
       const jsRelPath = jsUrl.replace(/^\/+/, '');
+      const jsFileName = path.basename(jsRelPath);
+      if (jsFileName.startsWith('lucide-icons-')) {
+        errors.push(
+          `Initial JS chunk ${jsRelPath} eagerly loaded lazy lucide-icons bundle; add entry-shell icon names to ENTRY_LUCIDE_ICON_NAMES in vite.config.ts.`
+        );
+      }
       const jsFilePath = path.join(distDir, jsRelPath);
       if (fs.existsSync(jsFilePath) && fs.statSync(jsFilePath).isFile()) {
         const jsBuffer = fs.readFileSync(jsFilePath);
@@ -783,6 +799,11 @@ export function verifyDistDirectory({
         if (sub1KbChunks.length > MAX_SUB_1KB_JS_CHUNKS) {
           errors.push(
             `dist/assets/ contains ${sub1KbChunks.length} sub-1 kB JS chunks (budget <= ${MAX_SUB_1KB_JS_CHUNKS}); consolidate micro-chunks in vite.config.ts manualChunks.`
+          );
+        }
+        if (!assetFiles.some((file) => file.startsWith('lucide-icons-'))) {
+          errors.push(
+            'Missing required lazy chunk "lucide-icons-*" in dist/assets/; verify lucide-icons codeSplitting group in vite.config.ts.'
           );
         }
         // Self-check: verify every configured forbidden marker or chunkPrefix still matches >= 1 built chunk

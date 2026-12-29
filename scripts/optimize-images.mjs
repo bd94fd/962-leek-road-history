@@ -59,7 +59,7 @@ export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
 export const AVIF_QUALITY = 55;
 export const AVIF_EFFORT = 4;
-const CACHE_SCHEMA_VERSION = 7;
+const CACHE_SCHEMA_VERSION = 8;
 
 /**
  * Explicit, non-destructive build-time crop regions for archival plates captured
@@ -770,7 +770,9 @@ export async function optimizeImages(options = {}) {
           })
       : Promise.resolve(null);
 
-    const thumbWidthsForImage = entryThumbWidths.filter((targetWidth) => cappedWidth > targetWidth);
+    const thumbWidthsForImage = entryThumbWidths.filter(
+      (targetWidth) => cappedWidth > targetWidth && !(targetWidth === 480 && cappedWidth <= 640)
+    );
     const thumbWebpTasks = thumbWidthsForImage.map((targetWidth) =>
       basePipeline
         .clone()

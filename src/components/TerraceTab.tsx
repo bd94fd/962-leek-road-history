@@ -361,7 +361,7 @@ export default function TerraceTab({
             : hasComparable
               ? 'bg-blue-brick/12 text-blue-brick font-semibold border border-dashed border-blue-brick'
               : hasEpcOnly
-                ? 'bg-[#6F4E37]/10 text-[#6F4E37] font-semibold border border-dotted border-[#6F4E37]'
+                ? 'bg-potteries-brick/10 text-potteries-brick font-semibold border border-dotted border-potteries-brick'
                 : 'bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted'
         } ${isSelected ? 'ring-2 ring-potteries-brick ring-offset-2' : ''} ${
           isDimmedByFilter ? 'opacity-35' : ''
@@ -421,7 +421,7 @@ export default function TerraceTab({
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#6F4E37]/10 text-[#6F4E37] font-semibold border border-dotted border-[#6F4E37]"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-potteries-brick/10 text-potteries-brick font-semibold border border-dotted border-potteries-brick"
             >
               ◇
             </span>
@@ -735,7 +735,7 @@ export default function TerraceTab({
                                 : ''}
                             </span>
                           ) : selectedEpcOnly.epcValidUntil ? (
-                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#2B593F]/12 text-[#2B593F] border border-[#2B593F]/30">
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#2B593F]/20 text-[#C8E6C9] border border-[#C8E6C9]/35">
                               Valid until {selectedEpcOnly.epcValidUntil}
                             </span>
                           ) : null}
@@ -753,7 +753,7 @@ export default function TerraceTab({
                         <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Reference
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#6F4E37] mt-0.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-potteries-brick mt-0.5">
                           {selectedEpcOnly.epcRef}
                         </dd>
                       </div>
@@ -797,10 +797,10 @@ export default function TerraceTab({
                   (resident) => (
                     <div
                       key={`${resident.modernHouseNo}-${resident.name}`}
-                      className="rounded-lg bg-card-surface border border-[#1F4E5F]/30 p-3.5 space-y-1.5"
+                      className="rounded-lg bg-card-surface border border-blue-brick/35 p-3.5 space-y-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#1F4E5F]">
+                        <span className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
                           Verified Post-1950s Resident · {resident.modernHouseNo} Leek Road (Bay{' '}
                           {resident.bayIndexFromRiver})
                         </span>
@@ -829,7 +829,7 @@ export default function TerraceTab({
                                 ),
                               })
                             }
-                            className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-paper-bg text-[#1F4E5F] border border-[#1F4E5F]/30 hover:bg-surface-muted cursor-pointer transition-colors"
+                            className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-paper-bg text-blue-brick border border-blue-brick/40 hover:bg-surface-muted cursor-pointer transition-colors"
                           >
                             View {resident.name} in Residents →
                           </button>

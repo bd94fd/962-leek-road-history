@@ -213,7 +213,7 @@ export default function OverviewTab({
       {evidenceLoadError && (
         <div
           role="alert"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-[#FDF3E7] border border-potteries-brick/40 text-xs text-ink-primary"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-surface-muted border border-potteries-brick/40 text-xs text-ink-primary"
         >
           <span>{evidenceLoadError.message}</span>
           <div className="flex items-center gap-3 shrink-0">

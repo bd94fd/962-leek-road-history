@@ -136,7 +136,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     tileLayerInstances.length = 0;
   });
 
-  it('includes the 6 Guided Era Tour stops in the PrintModeContext fallback', () => {
+  it('includes the 6 Guided Era Tour stops in the PrintModeContext fallback', async () => {
     render(
       <PrintModeContext value={true}>
         <HistoricMapTab onSelectImage={vi.fn()} />
@@ -144,7 +144,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     );
 
     expect(
-      screen.getByRole('heading', {
+      await screen.findByRole('heading', {
         level: 3,
         name: /Guided Era Tour — Chronological Corridor Walkthrough \(6 Stops\)/i,
       })

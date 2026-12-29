@@ -1,7 +1,9 @@
 // @vitest-environment node
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   collectActiveSourceIds,
+  collectNonTestSourceFiles,
   validateArchiveHomonymScreening,
   validateCrossStoryUniqueCovers,
   validateDossierLiveSummaryParity,
@@ -890,5 +892,92 @@ describe('scripts/lib/archive-parity.mjs (validate-archive helpers)', () => {
     expect(
       errs.some((e) => e.includes('duplicate whatItShows on "i3.jpg"') && e.includes('story-1'))
     ).toBe(true);
+  });
+
+  it('collectNonTestSourceFiles discovers nested map components and data modules while excluding test files', () => {
+    const repoRoot = path.resolve(import.meta.dirname, '..');
+    const dataFiles = collectNonTestSourceFiles(path.join(repoRoot, 'src', 'data'), repoRoot).map(
+      ([rel]) => rel
+    );
+    const componentFiles = collectNonTestSourceFiles(
+      path.join(repoRoot, 'src', 'components'),
+      repoRoot
+    ).map(([rel]) => rel);
+
+    expect(dataFiles).toContain('src/data/storyNarrativePolish.ts');
+    expect(dataFiles).toContain('src/data/walkthroughs.ts');
+    expect(dataFiles.some((f) => f.endsWith('.test.ts') || f.endsWith('.test.tsx'))).toBe(false);
+
+    expect(componentFiles).toContain('src/components/map/HistoricMapRightRail.tsx');
+    expect(componentFiles).toContain('src/components/map/MobileMapPinCard.tsx');
+    expect(componentFiles.some((f) => f.endsWith('.test.ts') || f.endsWith('.test.tsx'))).toBe(
+      false
+    );
+  });
+
+  it('validateStoryNarrativePolish enforces maximum 1 inline photo cue per paragraph', () => {
+    const manifestByFile = new Map([
+      ['c1.jpg', { file: 'c1.jpg' }],
+      ['p1.jpg', { file: 'p1.jpg' }],
+      ['p2.jpg', { file: 'p2.jpg' }],
+    ]);
+    const errs = validateStoryNarrativePolish({
+      stories: [{ id: 'story-1', heroImageFile: 'c1.jpg', paragraphs: ['P0', 'P1'] }],
+      manifestByFile,
+      comparisonPairIds: new Set(),
+      storyInlinePhotos: {
+        'story-1': [
+          {
+            file: 'p1.jpg',
+            paragraphIndex: 0,
+            whatItShows: 'First photo for paragraph 0.',
+            whyItMatters: 'First unique caption.',
+          },
+          {
+            file: 'p2.jpg',
+            paragraphIndex: 0,
+            whatItShows: 'Second photo stacked on paragraph 0.',
+            whyItMatters: 'Second unique caption.',
+          },
+        ],
+      },
+    });
+    expect(
+      errs.some((e) => e.includes('paragraphIndex 0 has 2 inline photo cues (maximum 1)'))
+    ).toBe(true);
+  });
+
+  it('validatePublicIsolationAndWalkCopy checks public story audio segments and all nested publicLandmark string fields', () => {
+    const errs = validatePublicIsolationAndWalkCopy({
+      publicStories: [{ id: 'bucknall-canal', title: 'Caldon Canal', paragraphs: ['Clean copy.'] }],
+      publicLandmarks: [
+        {
+          id: 'bucknall-station',
+          title: 'Bucknall Station',
+          shortTitle: 'Bucknall Station',
+          summary: 'Clean summary.',
+          extraNotes: 'Walk south toward 962 Leek Road.',
+          nested: { details: ['Opposite Trent Terrace frontage.'] },
+        },
+      ],
+      audioNarrationScripts: {
+        tracks: {
+          'story:bucknall-canal': {
+            slug: 'story-bucknall-canal',
+            segments: ['Caldon Canal.', 'Walk past Trent Terrace to reach the lock.'],
+          },
+          'story:962-leek-road-trent-terrace': {
+            slug: 'story-962-leek-road-trent-terrace',
+            segments: ['962 Leek Road and Trent Terrace private story is allowed.'],
+          },
+        },
+      },
+    });
+    expect(
+      errs.some((e) => e.includes('audioNarrationScripts:story:bucknall-canal.segments[1]'))
+    ).toBe(true);
+    expect(errs.some((e) => e.includes('962-leek-road-trent-terrace'))).toBe(false);
+    expect(errs.some((e) => e.includes('landmark:bucknall-station extraNotes'))).toBe(true);
+    expect(errs.some((e) => e.includes('landmark:bucknall-station nested.details[0]'))).toBe(true);
   });
 });
