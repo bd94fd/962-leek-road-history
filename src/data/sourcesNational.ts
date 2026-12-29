@@ -19410,6 +19410,18 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified primary official Parliamentary colliery return (printed p. 136 / PDF p. 136, North Staffordshire District, Hanley postal-address list) recording three distinct colliery entries separately: Hanley and Bucknall (New Hanley and Bucknall Co., Limited; manager J. MacGowan; Coal), Bucknall (Elijah Lingard; Standing), and Bucknall Church (Whitehead & Co.; Standing). Does not establish physical pit coordinates, legal continuity from Henry Whitehead’s 1875–1876 bankruptcy, or any reason beyond the printed Standing status; strictly zero link to 962 Leek Road or Trent Terrace.',
   },
+  ia_economist_1875_10_02_p1183_bucknall_church_colliery_whitehead: {
+    id: 'ia_economist_1875_10_02_p1183_bucknall_church_colliery_whitehead',
+    label:
+      'The Economist — Vol. XXXIII, No. 1,675, p. 1183 (2 October 1875): "THE GAZETTE OF LAST NIGHT. / BANKRUPTS." — Henry Whitehead, Bucknall Church Colliery',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Economist, Vol. XXXIII, No. 1,675 (2 October 1875), printed p. 1183 (IA leaf 24)',
+    url: 'https://archive.org/details/sim_economist_1875-10-02_33_1675/page/1183/mode/1up',
+    accessNote:
+      'Visually verified contemporary periodical corroboration under "THE GAZETTE OF LAST NIGHT. / BANKRUPTS." (verbatim entry: "Henry Whitehead, Bucknall Church Colliery, near Hanley, and Winton terrace, Stoke-upon-Trent."), summarizing London Gazette Issue 24250 p. 4717 (1 October 1875). Wider Bucknall parish / colliery context only; strictly zero link to 962 Leek Road or Trent Terrace, and does not establish physical pit coordinates (unverified Mindat loc-375822 coordinates remain unadopted while MRA and NSMG replies on grouped abandonment plan 9307 remain pending).',
+  },
   london_gazette_29060_botteslow_mill_1915: {
     id: 'london_gazette_29060_botteslow_mill_1915',
     label:
