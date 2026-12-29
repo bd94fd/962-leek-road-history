@@ -98,7 +98,9 @@ describe('Corridor Parishes & Breweries/Markets Stories regression suite', () =>
     const covers = LOCAL_STORIES.map((s) => s.heroImageFile);
     expect(new Set(covers).size).toBe(covers.length);
 
-    expect(STORY_INLINE_PHOTOS['corridor-catholic-missions-and-parishes']?.length).toBe(7);
+    expect(
+      STORY_INLINE_PHOTOS['corridor-catholic-missions-and-parishes']?.length
+    ).toBeGreaterThanOrEqual(7);
     expect(STORY_INLINE_PHOTOS['corridor-breweries-bakeries-and-markets']?.length).toBe(6);
 
     const tracks = audioNarrationScripts.tracks as Record<

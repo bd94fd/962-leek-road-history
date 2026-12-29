@@ -1084,6 +1084,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Contrasts today’s calm canal water with the bustling nineteenth-century paper mill wharf that once lined these banks.',
     },
+    {
+      file: 'pasttrack_1980_50029_brittains_paper_mill_cheddleton.jpg',
+      paragraphIndex: 5,
+      whatItShows: "Brittain's Paper Mill beside the Caldon Canal at Cheddleton in the 1980s.",
+      whyItMatters:
+        'Like Ivy House Paper Mill downstream in Hanley, Brittain’s relied on Caldon Canal water and wharves to make specialist tissue paper for Staffordshire potters.',
+    },
   ],
   'when-bombs-fell-1942': [
     {
@@ -1185,6 +1192,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Abbey Lane looking north from Heath House Lane in October 1964, with the old Fellbrook colliery ground on the right.',
       whyItMatters:
         'Records the scarred pit land off Abbey Lane just before modern housing and grass covered the last surface traces.',
+    },
+    {
+      file: 'pasttrack_1900_46693_blacksmiths_at_norton_colliery_norto.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Colliery blacksmiths working at Norton Colliery around 1900 to 1910.',
+      whyItMatters:
+        'Skilled surface smiths forged and repaired the iron cage guides, chains, and haulage gear that kept deep valley shafts running safely.',
+    },
+    {
+      file: 'pasttrack_1900_46694_norton_colliery_norton_in_the_moors.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Norton Colliery in Norton-in-the-Moors photographed around 1900 to 1910.',
+      whyItMatters:
+        'Just up the valley from Bucknall, deep pits like Norton worked the same North Staffordshire coal measures that landowners had leased since the seventeenth century.',
+    },
+    {
+      file: 'pasttrack_1950_17612_norton_colliery_ford_green_1860_1977.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Norton Colliery at Ford Green photographed in the 1950s.',
+      whyItMatters:
+        'Its winding gear and pithead buildings show the industrial scale that local hillside collieries reached as they supplied coal to Hanley’s bottle ovens and ironworks.',
     },
   ],
   'waterwheel-flint-mill': [
@@ -2203,6 +2231,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the quiet moorland reach shortly before dereliction and the landmark 1974 volunteer restoration.',
     },
+    {
+      file: 'pasttrack_1910_30444_lime_kilns_and_canal_wharf_froghall.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The lime kilns and Caldon Canal wharf at Froghall around 1910 to 1912.',
+      whyItMatters:
+        'Froghall limestone was the exact cargo that justified carving the Caldon Canal into the Moorlands under the Georgian Acts of 1776, 1783, and 1802.',
+    },
   ],
   '962-leek-road-trent-terrace': [
     {
@@ -2435,6 +2470,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Demonstrates how Bethesda’s surviving stone frontage on Albion Street still honours generations of working-class Potteries worshippers.',
     },
+    {
+      file: 'pasttrack_1963_32690_st_marks_mission_church_clough_stree.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        "St Mark's Mission Church on Clough Street in Hanley, photographed in September 1963.",
+      whyItMatters:
+        'Captured during the 1960s urban clearance wave, it records one of the smaller neighbourhood places of worship that vanished as inner Hanley was rebuilt.',
+    },
+    {
+      file: 'pasttrack_1963_38442_hanley_salvation_army_citadel_glass.jpg',
+      paragraphIndex: 7,
+      whatItShows: 'Hanley Salvation Army Citadel on Glass Street in October 1963.',
+      whyItMatters:
+        'Alongside Methodists and Independents, mission halls like the Glass Street Citadel reflected how varied and crowded nonconformist worship was in Hanley.',
+    },
+    {
+      file: 'potteries_undated_walks_etruria_chapel_front.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'The brick frontage of Etruria Wesleyan Methodist Chapel.',
+      whyItMatters:
+        'Working-class chapels like this across Hanley and Etruria were built from small weekly subscriptions pooled by potbank and colliery families.',
+    },
   ],
   'corridor-home-front-civil-defence': [
     {
@@ -2516,6 +2573,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Anchors the long-running postal hub on Leek Road that sorted and delivered letters directly across Bucknall and the surrounding valley.',
     },
+    {
+      file: 'potteries_1900_postcards_hanley_x_miles_bank.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'An Edwardian postcard view of Miles Bank in central Hanley.',
+      whyItMatters:
+        'Miles Bank sat at the heart of Hanley’s civic and commercial core, steps from the busy post counters and banking halls serving town families.',
+    },
+    {
+      file: 'pasttrack_1963_35904_victoria_square_hanley.jpg',
+      paragraphIndex: 7,
+      whatItShows: 'Victoria Square in Hanley photographed in September 1963.',
+      whyItMatters:
+        'This central square was the everyday backdrop for working-class banking, savings campaigns, and town-centre errands.',
+    },
+    {
+      file: 'pasttrack_1964_32500_the_new_post_office_station_road_sto.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'The New Post Office on Station Road in Stoke-upon-Trent in February 1964.',
+      whyItMatters:
+        'It reflects the twentieth-century successor to the Victorian postal network that linked Hanley, Stoke, Milton, and Northwood.',
+    },
   ],
   'shelton-bar-ironworks-and-corridor-industry': [
     {
@@ -2594,6 +2672,20 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Etruria Staircase Lock on the Caldon Canal directly below the former Shelton Bar valley in August 2004.',
       whyItMatters:
         'Shows the quiet green slopes and lock flights that replaced a century of blast furnaces and glowing skies.',
+    },
+    {
+      file: 'pasttrack_1939_31659_shelton_iron_and_steel_works_etruria.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Shelton Iron and Steel Works at Etruria in 1939.',
+      whyItMatters:
+        'The dense skyline of furnaces and chimneys shows the sheer weight of heavy metallurgy running alongside the Six Towns’ pottery trades.',
+    },
+    {
+      file: 'potteries_2000_shelton_pics_april2000_works.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'Shelton Steel Works photographed on its final working day, 27 April 2000.',
+      whyItMatters:
+        'Nearly three decades after workers and MPs fought British Steel’s 1972 closure plans, this last-day view marks the final chapter of steelmaking in the valley.',
     },
   ],
   'corridor-policing-courts-and-elections': [
@@ -2803,6 +2895,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Contrasts today’s quiet hilltop walks with the busy colliery shafts and rescue station that once stood here.',
     },
+    {
+      file: 'pasttrack_1941_21395_national_fire_service_hanley_stoke_o.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'Wartime National Fire Service personnel in Hanley during the 1940s.',
+      whyItMatters:
+        'These were the crews of Fire Force Area No. 25 who stood watch through Second World War air raids across Hanley and Bucknall.',
+    },
   ],
   'corridor-sporting-grounds-and-clubs': [
     {
@@ -2849,6 +2948,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Eastwood Hanley Football Club playing Accrington Stanley at Trentmill Road in May 1989.',
       whyItMatters:
         'Preserves live matchday action at the non-league corridor ground off Leek Road eight years before the club folded.',
+    },
+    {
+      file: 'pasttrack_1964_35335_port_vale_football_club_burslem.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'Port Vale Football Club at Vale Park in Burslem, photographed in June 1964.',
+      whyItMatters:
+        'After more than thirty years at Hanley’s Old Recreation Ground, Port Vale carried its loyal Six Towns following north to Burslem.',
     },
   ],
   'hanley-markets-halls-and-theatres': [
@@ -2938,6 +3044,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Hanley’s busy indoor market continues the civic trading tradition shaped by market trustees after the 1857 Borough Charter.',
     },
+    {
+      file: 'potteries_1900_postcards_hanley_x_fountain_sq.jpg',
+      paragraphIndex: 3,
+      whatItShows: 'An Edwardian postcard of Fountain Square in Hanley.',
+      whyItMatters:
+        'Fountain Square sat right beside the market stalls, town hall, and political clubs where Hanley’s public life unfolded.',
+    },
   ],
   'corridor-secondary-nursery-catholic-schools': [
     {
@@ -2962,6 +3075,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         "Bert Bentley's October 1964 photograph of Carmountside Junior High School on Leek Road, Abbey Hulton.",
       whyItMatters:
         'Shows the interwar council school on Leek Road whose foundations required costly coal-subsidence protection debated in Parliament in 1937.',
+    },
+    {
+      file: 'pasttrack_1925_15796_reginald_mitchell.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A late-1920s portrait of Spitfire designer Reginald Mitchell, a former pupil of Hanley High School.',
+      whyItMatters:
+        'Mitchell’s career illustrates the real-world ladder that Hanley’s municipal secondary school opened for North Staffordshire students after the 1903 Education Act.',
     },
   ],
   'corridor-sanitary-ware-and-china-works': [
@@ -3091,6 +3212,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Represents the workingmen’s club tradition that anchored evening concerts and games nights in Abbey Hulton and Bucknall.',
     },
+    {
+      file: 'pasttrack_1963_38727_stafford_street_lewiss_store_from_mi.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        "Stafford Street and Lewis's department store seen from Miles Bank in Hanley in October 1963.",
+      whyItMatters:
+        'Seeing a major twentieth-century department store highlights the contrast with the Victorian era when working families built their own Co-op shops for a half-yearly dividend.',
+    },
   ],
   'hanley-cemetery-and-victorian-parishes': [
     {
@@ -3155,6 +3284,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The stone entrance to St Luke’s Church in Wellington, Hanley, whose parish was carved out of Stoke-upon-Trent in August 1845.',
       whyItMatters:
         'New Victorian churches like St Luke’s were built specifically to serve the fast-growing terraced streets pressing across Hanley and Shelton.',
+    },
+    {
+      file: 'potteries_undated_tour_etruria_059.jpg',
+      paragraphIndex: 1,
+      whatItShows: "St Matthew's Church of England in Etruria, Hanley.",
+      whyItMatters:
+        'Built as Victorian ecclesiastical districts were carved out of Shelton and Hanley, churches like St Matthew’s served the fast-growing industrial terraces around the valley.',
     },
   ],
   'staffordshire-potteries-waterworks': [
@@ -3251,6 +3387,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Preserved brick pottery bottle kilns standing in Hanley in October 2007.',
       whyItMatters:
         'Stands as a lasting monument to the Hanley potters who fought for raw-lead bans and clean workshop air.',
+    },
+    {
+      file: 'pasttrack_1897_10823_john_thomas_arlidge.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'An 1897 portrait of Dr John Thomas Arlidge, senior physician at the North Staffordshire Infirmary.',
+      whyItMatters:
+        'Arlidge turned decades of ward observations in Hanley and Hartshill into the statistical proof that forced Parliament to confront potters’ lung disease.',
     },
   ],
   'berry-hill-colliery-and-brickworks': [
@@ -3560,6 +3704,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows Hanley’s Victorian Catholic landmark still anchoring its neighbourhood more than a century after opening.',
     },
+    {
+      file: 'pasttrack_1963_38620_roman_catholic_church_lower_foundry.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The Roman Catholic Church on Lower Foundry Street in Hanley in October 1963.',
+      whyItMatters:
+        'It stands on the historic Foundry Lane mission site where Hanley’s Catholic congregation first worshipped and licensed weddings in 1861.',
+    },
   ],
   'corridor-breweries-bakeries-and-markets': [
     {
@@ -3650,6 +3801,51 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows how the voluntary infirmary and former workhouse hospital grew together into one modern NHS acute campus.',
     },
+    {
+      file: 'pasttrack_1895_21871_north_staffordshire_royal_infirmary.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The North Staffordshire Royal Infirmary at Hartshill around the turn of the twentieth century.',
+      whyItMatters:
+        'Its bright, airy stone pavilion blocks were designed to support the modern ward nursing reforms that local governors sought from Florence Nightingale.',
+    },
+    {
+      file: 'pasttrack_1900_52345_north_staffordshire_infirmary_stoke.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'An early 1900s view of the North Staffordshire Infirmary buildings on the Hartshill ridge.',
+      whyItMatters:
+        'By this period the infirmary had grown into a major regional surgical and medical teaching centre for the Six Towns.',
+    },
+    {
+      file: 'pasttrack_1960_6658_north_staffordshire_royal_infirmary.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'The North Staffordshire Royal Infirmary at Hartshill photographed around 1960.',
+      whyItMatters:
+        'These are the hospital grounds where Dr John Thomas Arlidge spent thirty-seven years documenting how flint dust and lead glazes harmed local workers.',
+    },
+    {
+      file: 'pasttrack_1964_32678_the_limes_maternity_hospital_hartshi.jpg',
+      paragraphIndex: 8,
+      whatItShows: 'The Limes Maternity Hospital on Hartshill Road in June 1964.',
+      whyItMatters:
+        'Alongside the council maternity block on London Road, specialist local wards like The Limes transformed childbirth care across the Potteries.',
+    },
+    {
+      file: 'pasttrack_1964_36236_princes_road_hartshill_and_the_royal.jpg',
+      paragraphIndex: 5,
+      whatItShows: "Prince's Road in Hartshill looking toward the Royal Infirmary in August 1964.",
+      whyItMatters:
+        'For generations, working families who funded the wards through weekly pennies walked this approach road to visit relatives and attend outpatients.',
+    },
+    {
+      file: 'pasttrack_1794_16529_potteries_gentlemen_pledge_support_f.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'A 1 February 1794 public notice recording Potteries gentlemen pledging support for a local House of Industry.',
+      whyItMatters:
+        'This Georgian document marks the very beginning of the local Poor Law workhouse system that Parliament finally abolished when the NHS launched in 1948.',
+    },
   ],
   'corridor-brickworks-and-marl-holes': [
     {
@@ -3739,6 +3935,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Contrasts today's restored blue-green canal towpath with the long municipal struggle to keep North Staffordshire's rivers and streams clean.",
     },
+    {
+      file: 'pasttrack_1964_33015_stoke_on_trent_city_electricity_and.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Stoke-on-Trent City Electricity and Destructor Works on Yeaman Street in June 1964.',
+      whyItMatters:
+        'Refuse destructors like this burned town waste to generate power, forming one half of the city’s long sanitary fight alongside clean drains and sewage filter beds.',
+    },
   ],
   'corridor-cinemas-dance-halls': [
     {
@@ -3804,6 +4008,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The former Odeon Cinema on Foundry Street in Hanley, photographed in September 2026 on the site where it replaced the Grand Theatre in 1935.',
       whyItMatters:
         'Standing directly on the Grand Theatre’s old footprint, the Odeon building links Hanley’s early cinema boom to its Edwardian stage bands.',
+    },
+    {
+      file: 'pasttrack_1959_10675_the_odeon_cinema_trinity_street_hanl.jpg',
+      paragraphIndex: 6,
+      whatItShows: 'The Odeon Cinema on Trinity Street in Hanley in 1959.',
+      whyItMatters:
+        'It shows a bustling post-war Hanley picture palace during the golden era of Saturday and Sunday cinema nights.',
     },
   ],
   'botteslow-manor-brook-house': [
@@ -3925,6 +4136,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Connects the modern ridge road directly to the surviving wooded edge of Job Meigh's parkland.",
     },
+    {
+      file: 'potteries_undated_walks_ash_hall_ash_hall.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Ash Hall in Werrington, the country estate later developed by the Meigh family.',
+      whyItMatters:
+        'The wealth Job Meigh built through his early Hanley land deals and pottery partnerships funded the family’s eventual rise to this grand estate east of Bucknall.',
+    },
   ],
   'milton-village-parish-and-cruck-house': [
     {
@@ -4039,6 +4258,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Careful water engineering across the moorland ridge survived long after nineteenth-century mapmakers settled Norton’s parish boundaries and name.',
     },
+    {
+      file: 'pasttrack_1844_9208_norton_in_the_moors_church_sepia_was.jpg',
+      paragraphIndex: 5,
+      whatItShows: "An 1844 sepia wash drawing of St Bartholomew's Church in Norton-in-the-Moors.",
+      whyItMatters:
+        'Drawn just seven years before the 1851 religious census, it captures the pre-1800 parish church as Victorian worshippers knew it.',
+    },
+    {
+      file: 'pasttrack_1857_28162_st_bartholomews_church_norton_in_the.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        "An 1857 view of St Bartholomew's Church and the surrounding village ridge at Norton-in-the-Moors.",
+      whyItMatters:
+        'It pictures the rural colliery parish where the Norton School Board later worked to bring pit-cottage children into the classroom.',
+    },
+    {
+      file: 'pasttrack_1896_46696_st_bartholomews_church_norton_in_the.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        "An 1896 photograph of St Bartholomew's Church in Norton-in-the-Moors before its wartime alterations.",
+      whyItMatters:
+        'This view preserves the older east end and nave silhouette shortly before architect J. H. Beckett rebuilt the chancel and side chapels in 1914 and 1916.',
+    },
   ],
   'hanley-libraries-museum-art-school': [
     {
@@ -4097,6 +4339,27 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows Hanley’s public art collection still shining today, carrying on a tradition begun on Pall Mall in 1847.',
     },
+    {
+      file: 'potteries_1900_postcards_hanley_x_pall_mall_art.jpg',
+      paragraphIndex: 0,
+      whatItShows: 'An Edwardian postcard of Pall Mall in Hanley looking toward the School of Art.',
+      whyItMatters:
+        'It captures the street where hundreds of young pottery workers climbed the steps after clay-bench shifts to study drawing and design.',
+    },
+    {
+      file: 'potteries_1915_postcards_hanley_x_pall_mall.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'A 1915 postcard view along Pall Mall in Hanley.',
+      whyItMatters:
+        'By 1915 this single street housed Hanley’s free public library, art school, and civic reading rooms won through the 1883 ratepayers’ campaign.',
+    },
+    {
+      file: 'pasttrack_1920_11344_hanley_museum_and_art_gallery_pall_m.jpg',
+      paragraphIndex: 4,
+      whatItShows: 'Hanley Museum and Art Gallery on Pall Mall photographed in the 1920s.',
+      whyItMatters:
+        'Opened next door to the library in 1890, this Pall Mall building brought national loan paintings and historic ceramics directly to local families.',
+    },
   ],
   'abbey-hulton-interwar-estates-sutton-dwellings': [
     {
@@ -4153,6 +4416,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A First Potteries bus in Cherry Routes livery operating along the Abbey Hulton corridor.',
       whyItMatters:
         'Dedicated bus links eventually tied the huge interwar brick suburb at Abbey Hulton directly into Hanley, replacing the quiet lanes of 1922 farmland.',
+    },
+    {
+      file: 'pasttrack_1964_38165_sutton_dwellings_trust_estate_office.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'The Sutton Dwellings Trust Estate Office on Sutton Drive in August 1964.',
+      whyItMatters:
+        'Charitable trusts like the Sutton Dwellings worked alongside the Wheatley and Greenwood council housing acts to replace cramped Victorian terraces with modern homes.',
     },
   ],
   'corridor-colour-glaze-chemical-works': [
@@ -4268,6 +4538,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'An August 2004 view of the cast-iron footbridge spanning the restored canal junction at Etruria.',
       whyItMatters:
         "Shows the clean green waterway of Festival Park today, directly below Josiah Wedgwood's listed Etruria Hall ridge.",
+    },
+    {
+      file: 'potteries_1794_forster_wedgwood.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        "An early 1794 view of Josiah Wedgwood's Etruria factory complex beside the Trent and Mersey Canal.",
+      whyItMatters:
+        'It shows the canalside works at the very moment the surrounding village of Etruria was taking shape with its own chapels and church.',
+    },
+    {
+      file: 'potteries_undated_shelton_pics_april2000_wedg_house.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'An early nineteenth-century engraving of Etruria Hall standing on the rise above the valley.',
+      whyItMatters:
+        'Before ironworks and colliery offices took over the building, this hilltop mansion anchored the Wedgwood estate overlooking the canal.',
+    },
+    {
+      file: 'potteries_undated_walks_etruria_round_house.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        "The surviving Round House and site of Wedgwood's former factory at Etruria after late-twentieth-century reclamation.",
+      whyItMatters:
+        'Standing beside the redeveloped valley floor, the brick Round House connects the post-Garden Festival landscape back to its eighteenth-century pottery roots.',
     },
   ],
   'foxley-lift-bridge-british-aluminium-milton': [

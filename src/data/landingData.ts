@@ -6,9 +6,9 @@ import type { VideoLink } from './types';
  * OVERVIEW_CONTEXT_ITEMS, heroManifest.json, heroVariant.json, or all 20 films.
  * Exact parity with overviewData.ts is verified in unit tests.
  */
-export const GALLERY_COUNT = 3408;
+export const GALLERY_COUNT = 3526;
 
-export const SOURCES_COUNT = 5872;
+export const SOURCES_COUNT = 5990;
 
 export const VIDEOS_COUNT = 28;
 

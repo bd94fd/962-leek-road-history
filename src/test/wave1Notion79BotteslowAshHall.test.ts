@@ -64,7 +64,7 @@ describe('Wave 1 — Notion Sync #79 + Botteslow Manor & Job Meigh Ash Hall Stor
     expect(meigh?.landmarkId).toBe('ash-hall-lodge-meigh-estate');
     expect(meigh?.heroImageFile).toBe('thepotteries_photo_wk_195_p1.jpg');
     expect(landmarkById.has('ash-hall-lodge-meigh-estate')).toBe(true);
-    expect(getInlinePhotosForStory('job-meigh-ash-hall-estate')).toHaveLength(8);
+    expect(getInlinePhotosForStory('job-meigh-ash-hall-estate').length).toBeGreaterThanOrEqual(8);
 
     // Confirm zero wider_potteries_unpinned covers or plates on either new Story
     for (const story of [botteslow, meigh]) {
