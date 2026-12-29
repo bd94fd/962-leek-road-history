@@ -1025,10 +1025,10 @@
       "id": "res-no38-cooper-1921-1925",
       "recordType": "resident_attestation",
       "repositoryCode": "IA",
-      "archiveReference": "Transactions of the Ceramic Society Vols. 21–24 (1921–1925, incl. Vol. 24 p. xii; absent Vols. 17, 19, 20)",
+      "archiveReference": "Transactions of the Ceramic Society Vols. 21–24 (1921–1925: Vol. XXII p. lxxvi leaf n81, Vol. XXIII p. xii leaf n17, Vol. XXIV p. xii leaf n17; absent Vols. 17, 19, 20)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Transactions of the Ceramic Society Vols. 21 (1921–22), 22 (1922–23), 23 (1923–24), and 24 (1925, p. xii), Internet Archive; confirmed absent from Vols. 17, 19, and 20.",
+      "sourceCitation": "Transactions of the Ceramic Society Vols. 21 (1921–22), XXII (Session 1922–23, p. lxxvi, leaf n81), XXIII (Session 1923–24, p. xii, leaf n17), and XXIV (Session 1924–25, p. xii, leaf n17), Internet Archive; confirmed absent from Vols. 17, 19, and 20.",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
         "ia_ceramic_soc_v21",
@@ -1051,18 +1051,19 @@
         "earliestAttested": "1921",
         "latestAttested": "1925",
         "tradeOrRole": "Member of the Ceramic Society (commenced Vol. 21, 1921–22)",
-        "biography": "Listed continuously at 38 Trent Terrace, Hanley across Transactions of the Ceramic Society Vols. 21–24 (1921–1925, including Vol. 21, Vol. 22, Vol. 23, and Vol. 24 p. xii). Confirmed absent from Vols. 17, 19, and 20 on Internet Archive, proving his membership commenced in Vol. 21 (1921–22)."
+        "biography": "Listed with the identical membership entry at 38 Trent Terrace, Hanley across visually verified printed membership lists in Transactions of the Ceramic Society Vols. XXII–XXIV (Vol. XXII Session 1922–23 p. lxxvi leaf n81; Vol. XXIII Session 1923–24 p. xii leaf n17; Vol. XXIV Session 1924–25 p. xii leaf n17), with (1921-22) marking the session of election (also Vol. 21; confirmed absent from Vols. 17, 19, and 20). Volumes 22–24 give initials only, with no forenames, employer, or occupation."
       },
-      "transcriptionText": "Cooper, H. F., 38, Trent Terrace, Hanley (1921–22)."
+      "transcriptionText": "COOPER, H. F., 38, Trent Terrace, Hanley .. (1921-22)",
+      "notes": "Notion Sync #109 page-verified citations across Vols. XXII (p. lxxvi, leaf n81), XXIII (p. xii, leaf n17), and XXIV (p. xii, leaf n17); (1921-22) marks the session of election. Gives initials only (no forenames, employer, or occupation)."
     },
     {
       "id": "res-no41-brereton-1914",
       "recordType": "resident_attestation",
       "repositoryCode": "IA",
-      "archiveReference": "John Bull #440, Vol. 17 (7 Nov 1914), p. n30",
+      "archiveReference": "John Bull #440, Vol. 17 (7 Nov 1914), p. 11 (leaf n30)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 November 1914), Internet Archive (BNA scan).",
+      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 November 1914), printed p. 11 (leaf n30), Result of 107th Bullets Competition (Ten Prizes of £2 10s. Each), Internet Archive (BNA scan).",
       "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
         "ia_john_bull_1914"
@@ -1082,9 +1083,10 @@
         "earliestAttested": "1914-11-07",
         "latestAttested": "1914-11-07",
         "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
-        "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation."
+        "biography": "Won one of ten £2 10s. prizes in John Bull’s 107th Bullets wordplay competition (#440, Vol. 17, 7 Nov 1914, printed p. 11 / leaf n30) with the winning caption \"NOT FAST ENOUGH—SAVINGS-BOX LID USUALLY.\" Printed with the full early address \"41, Trent Terrace, Abbey Rd., Hanley\", confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation."
       },
-      "transcriptionText": "Sam Brereton, 41, Trent Terrace, Abbey Rd., Hanley."
+      "transcriptionText": "RESULT OF 107TH BULLETS COMPETITION — TEN PRIZES OF £2 10s. EACH: Mr. SAM BRERETON, 41, Trent Terrace, Abbey Rd., Hanley : NOT FAST ENOUGH—SAVINGS-BOX LID USUALLY.",
+      "notes": "Notion Sync #109 visually verified primary scan (John Bull Vol. 17 #440, 7 Nov 1914, printed p. 11 / Internet Archive leaf n30, left column). Humorous newspaper wordplay competition prize list only — provides no age, occupation, household, or military service details."
     },
     {
       "id": "res-no57-matthews-1911-1919",
@@ -8878,32 +8880,34 @@
       "relatedOldNo": "No. 41",
       "subject": "Sam Brereton — 1911/1921 Census and civil BMD vital-record lookups",
       "repositoryCode": "IA",
-      "archiveReference": "John Bull #440 Vol. 17 (7 Nov 1914) -> TNA RG 14 / RG 15 & Staffs BMD",
+      "archiveReference": "John Bull #440 Vol. 17 (7 Nov 1914), p. 11 (leaf n30) -> TNA RG 14 / RG 15 & Staffs BMD",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 Nov 1914), Internet Archive; follow-up against 1911/1921 Censuses and Staffordshire BMD.",
+      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 Nov 1914), printed p. 11 (leaf n30), Internet Archive; follow-up against 1911/1921 Censuses and Staffordshire BMD.",
       "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
         "ia_john_bull_1914",
         "staffs_bmd"
       ],
-      "notes": "Verify Sam Brereton's household composition, occupation, and birth/death registrations at 41 Trent Terrace, Abbey Road, Hanley."
+      "notes": "Context correction (Notion Sync #109): the 7 November 1914 John Bull entry (printed p. 11 / leaf n30) is a humorous £2 10s. prize win in the 107th Bullets wordplay competition rather than a military or casualty record, so it provides no age, occupation, household, or service detail. Keep the unconfirmed North Staffordshire Railway Study Group remembrance lead uncorroborated and verify Sam Brereton's household composition, occupation, and birth/death registrations at 41 Trent Terrace, Abbey Road, Hanley."
     },
     {
       "id": "followup-cooper-vital-records",
       "relatedOldNo": "No. 38",
       "subject": "H. F. Cooper — full forenames, occupation, and vital-record lookups",
       "repositoryCode": "IA",
-      "archiveReference": "Transactions of the Ceramic Society Vol. 24 p. xii -> 1921 Census & Staffs BMD",
+      "archiveReference": "Transactions of the Ceramic Society Vols. XXII–XXIV (Vol. XXII p. lxxvi leaf n81; Vol. XXIII p. xii leaf n17; Vol. XXIV p. xii leaf n17) -> 1921 Census & Staffs BMD",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "Transactions of the Ceramic Society Vol. 24 (1925, p. xii), Internet Archive; follow-up against 1921 Census and Staffordshire BMD.",
+      "sourceCitation": "Transactions of the Ceramic Society Vols. XXII (1922–23, p. lxxvi, leaf n81), XXIII (1923–24, p. xii, leaf n17), and XXIV (1924–25, p. xii, leaf n17), Internet Archive; follow-up against 1921 Census and Staffordshire BMD.",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
+        "ia_ceramic_soc_v22",
+        "ia_ceramic_soc_v23",
         "ia_ceramic_soc_v24",
         "staffs_bmd"
       ],
-      "notes": "Confirm H. F. Cooper's full forenames, employer, and civil BMD dates at 38 Trent Terrace, Hanley without conflating unconfirmed industrial leads."
+      "notes": "Negative result (Notion Sync #109): visually verified printed membership lists in Transactions of the Ceramic Society Vols. XXII (p. lxxvi, leaf n81), XXIII (p. xii, leaf n17), and XXIV (p. xii, leaf n17) give initials only (\"COOPER, H. F., 38, Trent Terrace, Hanley .. (1921-22)\"), with no forenames, employer, or occupation. Confirm H. F. Cooper's full forenames, employer, and civil BMD dates at 38 Trent Terrace, Hanley via 1921 Census and Staffordshire BMD without conflating unconfirmed industrial leads."
     },
     {
       "id": "followup-leslie-timmis",
