@@ -518,10 +518,10 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
           role="status"
           aria-live="polite"
           data-testid="historic-map-plate-extent-banner"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-card-surface border border-[#3E5C45]/50 text-xs text-ink-primary"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-card-surface border border-potteries-brick/45 text-xs text-ink-primary"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <MapPin className="w-4 h-4 text-[#2B593F] shrink-0" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
             <span className="truncate">
               Viewing local archival plate <strong>{offViewportPlate.label}</strong>
             </span>
@@ -639,7 +639,9 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       copiedContext={`OS Grid reference ${grid8}`}
                       failedContext="OS Grid reference"
                       idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
-                      copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+                      copiedIcon={
+                        <Check className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                      }
                       onClick={() => {
                         void copyCoordValue('grid', grid8, {
                           onSuccess: () => setCoordCopyAnnouncement(`Copied OS Grid ${grid8}.`),
@@ -657,7 +659,9 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       copiedContext={`OSGB36 Easting and Northing ${eastNorth}`}
                       failedContext="OSGB36 Easting and Northing"
                       idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
-                      copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+                      copiedIcon={
+                        <Check className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                      }
                       onClick={() => {
                         void copyCoordValue('eastnorth', eastNorth, {
                           onSuccess: () =>
@@ -675,7 +679,9 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     copiedContext={`WGS84 coordinates ${latLonText}`}
                     failedContext="WGS84 coordinates"
                     idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
-                    copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+                    copiedIcon={
+                      <Check className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                    }
                     onClick={() => {
                       void copyCoordValue('latlon', latLonText, {
                         onSuccess: () => setCoordCopyAnnouncement(`Copied Lat/Lon ${latLonText}.`),
@@ -693,7 +699,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                   >
                     {copiedPinLink ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#2B593F]" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                         <span>Copied Link</span>
                       </>
                     ) : copyPinLinkFailed ? (
@@ -848,7 +854,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
               role="status"
               aria-live="polite"
               data-testid="gps-arrival-banner"
-              className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-card-surface border border-[#3E5C45]/55 text-xs text-ink-primary shadow-card"
+              className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-card-surface border border-potteries-brick/55 text-xs text-ink-primary shadow-card"
             >
               <div className="flex items-center gap-2 min-w-0">
                 <LocateFixed className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
@@ -869,7 +875,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       </span>
                     )}
                     {nextArrivalStop?.isFinalStop && (
-                      <span className="text-[#2B593F] font-semibold">
+                      <span className="text-potteries-brick font-semibold">
                         {' '}
                         · Final stop of {nextArrivalStop.trailTitle} reached
                       </span>
@@ -916,7 +922,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg font-semibold border transition-colors cursor-pointer ${
                       stamped
                         ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                        : 'bg-card-surface text-[#2B593F] border-[#3E5C45] hover:bg-paper-bg'
+                        : 'bg-card-surface text-potteries-brick border-potteries-brick/55 hover:bg-paper-bg'
                     }`}
                   >
                     <Stamp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -979,13 +985,13 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
           return (
             <section
               aria-label="Live location controls"
-              className="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-[#1F5E5B]/10 border border-[#1F5E5B]/30 text-xs"
+              className="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-surface-muted border border-blue-brick/30 text-xs"
             >
               {nearestStop && (
                 <button
                   type="button"
                   onClick={() => onSelectLandmark(nearestStop.stop, { scrollAndFocus: false })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-card-surface text-[#1F5E5B] border border-[#1F5E5B] hover:bg-paper-bg font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-card-surface text-blue-brick border border-blue-brick/55 hover:bg-paper-bg font-semibold cursor-pointer"
                 >
                   <Footprints className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
@@ -996,7 +1002,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     <span
                       data-testid="nearest-stop-bearing"
                       data-compass-live={liveHeading !== null ? 'true' : 'false'}
-                      className="inline-flex items-center gap-0.5 pl-1 border-l border-[#1F5E5B]/30 font-mono-ref text-xs"
+                      className="inline-flex items-center gap-0.5 pl-1 border-l border-blue-brick/30 font-mono-ref text-xs"
                       title={
                         liveHeading !== null
                           ? `Live compass: bearing ${Math.round(bearingDeg)}° (${cardinalDir}), heading ${Math.round(liveHeading)}°`

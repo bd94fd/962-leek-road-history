@@ -1413,8 +1413,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'hanley-park-caldon-canal',
     shortTitle: 'Hanley Park & Botteslow Caldon Canal',
-    lat: 53.01437,
-    lon: -2.1758,
+    lat: 53.0136,
+    lon: -2.176,
     imageFile: 'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
     secondaryImageFiles: [
       'bfa_1933_epw041801_hanley_park.jpg',
@@ -1502,8 +1502,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'hanley-deep-pit-central-forest-park',
     shortTitle: 'Hanley Deep Pit (Central Forest Park)',
-    lat: 53.0305,
-    lon: -2.1755,
+    lat: 53.0332,
+    lon: -2.1748,
     imageFile: 'commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg',
     secondaryImageFiles: [
       'commons_2024_arches_at_entrance_to_central_forest_park_7928064.jpg',
@@ -1836,8 +1836,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'trent-sanitary-works-caldon-canal',
     shortTitle: 'Trent Sanitary Works & Caldon Canal',
-    lat: 53.02063,
-    lon: -2.16618,
+    lat: 53.0204,
+    lon: -2.1674,
     imageFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
     secondaryImageFiles: [
       'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
@@ -2308,8 +2308,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'dividy-road-bucknall',
     shortTitle: 'Dividy Road (A5272), Bucknall',
-    lat: 53.0202,
-    lon: -2.1446,
+    lat: 53.0179,
+    lon: -2.1412,
     imageFile: 'commons_2014_dividy_road_a5272_geograph_4068653.jpg',
     secondaryImageFiles: [
       'commons_2014_dividy_road_bucknall_4068649.jpg',
@@ -2481,6 +2481,30 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1963_hanley_town_hall_38270.jpg',
       'potteries_2000_streets_hanley_albion_st_index_hanley_th.jpg',
     ],
+  },
+  {
+    id: 'eastwood-hanley-fc-ground',
+    shortTitle: 'Eastwood Hanley F.C. Ground (Trentmill Rd)',
+    lat: 53.01578,
+    lon: -2.16288,
+    imageFile: 'commons_1989_eastwood_hanley_vs_accrington_stanley.jpg',
+    secondaryImageFiles: ['geograph_2012_eastwood_football_ground_3236172.jpg'],
+  },
+  {
+    id: 'lawn-farm-berry-hill-moat',
+    shortTitle: 'Lawn Farm Moated Site (Berry Hill)',
+    lat: 53.00818,
+    lon: -2.13111,
+    imageFile: 'pasttrack_lawn_farm_berry_hill_stoke_on_trent_39175.jpg',
+    secondaryImageFiles: ['commons_2018_lawn_farm_moated_site.jpg'],
+  },
+  {
+    id: 'sacred-heart-church-hanley',
+    shortTitle: 'Sacred Heart Catholic Church, Jasper St',
+    lat: 53.02197,
+    lon: -2.17349,
+    imageFile: 'pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg',
+    secondaryImageFiles: ['commons_2022_sacred_heart_church_hanley_7515043.jpg'],
   },
 ];
 

@@ -44,6 +44,10 @@ const HISTORIC_OVERLAY_IDS = [
   'tithe-botteslow-1849',
   'os-milton-caldon-1890',
   'os-natgrid-abbey-hulton-1967',
+  'os-1883-staffordshire-012sw',
+  'northwood-park-1898',
+  'potteries-loop-1902',
+  'crt-caldon-subsidence-1941-1949',
 ] as const;
 export type HistoricOverlayId = (typeof HISTORIC_OVERLAY_IDS)[number];
 

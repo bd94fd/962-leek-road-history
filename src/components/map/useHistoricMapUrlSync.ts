@@ -64,6 +64,7 @@ interface UseHistoricMapUrlSyncOptions {
   measurePoints: [number, number][];
   setMeasurePoints: (points: [number, number][]) => void;
   defaultShowTerraceOutline?: boolean;
+  includePrivate962?: boolean;
 }
 
 function serializeMapParamsKey(params?: MapUrlParams, defaultOutline = false): string {
@@ -153,6 +154,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     measurePoints,
     setMeasurePoints,
     defaultShowTerraceOutline = false,
+    includePrivate962 = false,
   } = opts;
 
   const buildCurrentMapUrlParams = useCallback(
@@ -167,11 +169,11 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       showStatutoryHeritage,
       tileMode,
       wms: activeWmsIds,
-      outline: showTerraceOutline,
+      outline: includePrivate962 ? showTerraceOutline : false,
       pinFilter,
       trail: selectedTrailId,
-      tour: tourActive ? activeTourId : null,
-      tourStep: tourActive ? tourStepIndex + 1 : null,
+      tour: includePrivate962 && tourActive ? activeTourId : null,
+      tourStep: includePrivate962 && tourActive ? tourStepIndex + 1 : null,
       lat: mapViewport.lat,
       lon: mapViewport.lon,
       zoom: mapViewport.zoom,
@@ -213,6 +215,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       spyglassLens.radius,
       measureMode,
       measurePoints,
+      includePrivate962,
     ]
   );
 
@@ -245,12 +248,12 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     lastEmittedMapKeyRef.current = incomingKey;
     lastEmittedDiscreteMapKeyRef.current = serializeDiscreteMapParamsKey(initialMapParams);
 
-    const incomingTourId = initialMapParams?.tour;
+    const incomingTourId = includePrivate962 ? initialMapParams?.tour : undefined;
     const matchedTour = incomingTourId
       ? GUIDED_TOURS.find((t) => t.id === incomingTourId)
       : undefined;
 
-    if (matchedTour) {
+    if (matchedTour && includePrivate962) {
       const requestedStep = initialMapParams?.tourStep ?? 1;
       const clampedIndex = Math.max(0, Math.min(matchedTour.stops.length - 1, requestedStep - 1));
       setTourActive(true);
@@ -276,7 +279,9 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       }
       if (initialMapParams?.tileMode !== undefined) setTileMode(initialMapParams.tileMode);
       if (initialMapParams?.wms !== undefined) setActiveWmsIds([...initialMapParams.wms]);
-      if (initialMapParams?.outline !== undefined) setShowTerraceOutline(initialMapParams.outline);
+      if (initialMapParams?.outline !== undefined) {
+        setShowTerraceOutline(includePrivate962 ? initialMapParams.outline : false);
+      }
       if (initialMapParams?.pinFilter !== undefined) setPinFilter(initialMapParams.pinFilter);
       if (initialMapParams?.trail !== undefined) setSelectedTrailId(initialMapParams.trail);
     } else {
@@ -292,7 +297,9 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
       setShowStatutoryHeritage(initialMapParams?.showStatutoryHeritage ?? false);
       setTileMode(initialMapParams?.tileMode ?? 'live');
       setActiveWmsIds(initialMapParams?.wms ? [...initialMapParams.wms] : []);
-      setShowTerraceOutline(initialMapParams?.outline ?? defaultShowTerraceOutline);
+      setShowTerraceOutline(
+        includePrivate962 ? (initialMapParams?.outline ?? defaultShowTerraceOutline) : false
+      );
       setPinFilter(initialMapParams?.pinFilter ?? 'All');
       setSelectedTrailId(initialMapParams?.trail ?? null);
     }
@@ -366,6 +373,7 @@ export function useHistoricMapUrlSync(opts: UseHistoricMapUrlSyncOptions) {
     setTileMode,
     setTourActive,
     defaultShowTerraceOutline,
+    includePrivate962,
   ]);
 
   useEffect(() => {

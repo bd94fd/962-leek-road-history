@@ -164,7 +164,7 @@
     "file": "os_plan_964_962.png",
     "caption": "OS plan from the 964 listing — plots back onto the former \"Mineral Railway\" (Biddulph Valley line)",
     "alt": "Black-and-white Ordnance Survey location plan marking the terraced plots at 964 and 962 Leek Road backing directly onto the labelled Mineral Railway corridor",
-    "category": "Architecture & 962",
+    "category": "Maps & Aerials",
     "source": "OnTheMarket property listing (964 Leek Road)",
     "archiveRef": "OnTheMarket 12615548 (OS plan)",
     "sourceId": "property_964_listing",
@@ -439,7 +439,7 @@
     "file": "tna_ir132_6_bucknall.png",
     "caption": "TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14 SE (Bucknall)",
     "alt": "Catalogue record screenshot from The National Archives Discovery describing Valuation Office record plan IR 132/6 for Staffordshire Sheet XII.14 SE Bucknall",
-    "category": "Archive Records",
+    "category": "Maps & Aerials",
     "source": "The National Archives Discovery",
     "archiveRef": "TNA IR 132/6/128",
     "sourceId": "tna_ir132_plan",
@@ -453,7 +453,7 @@
     "file": "bgs_geology_st1_6at.png",
     "caption": "BGS 1:50,000 bedrock and superficial geology at ST1 6AT",
     "alt": "Colour British Geological Survey 1:50,000 geological map centred on ST1 6AT shading Pennine Middle Coal Measures bedrock and superficial sand, gravel and alluvium deposits",
-    "category": "Geology & Mining",
+    "category": "Maps & Aerials",
     "source": "British Geological Survey (BGS)",
     "archiveRef": "BGS 1:50,000 ST1 6AT",
     "sourceId": "bgs_geology",
@@ -19537,7 +19537,7 @@
     "file": "wellcome_1902_bucknall_hospital_plan_hcb634vq.jpg",
     "caption": "Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Staffordshire: floor plan. Photoprint, 1902. — primary Wellcome Collection catalogue plate (hcb634vq / V0047600)",
     "alt": "1902 architectural floor plan photoprint from the Wellcome Collection (hcb634vq) of the Hanley, Stoke and Fenton Joint Infectious Diseases Hospital at Bucknall",
-    "category": "Archive Records",
+    "category": "Maps & Aerials",
     "source": "Wellcome Collection",
     "archiveRef": "Wellcome hcb634vq (V0047600)",
     "sourceId": "wellcome_hcb634vq",
@@ -20987,7 +20987,7 @@
     "creator": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10922",
-    "linkageScope": "wider_potteries_unpinned"
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "pasttrack_undated_resource_details_370.jpg",
@@ -28616,8 +28616,7 @@
     "date": "May 1989",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastwood_Hanley_vs_Accrington_Stanley_-_geograph.org.uk_-_2305472.jpg",
-    "linkageScope": "story_only_corridor"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastwood_Hanley_vs_Accrington_Stanley_-_geograph.org.uk_-_2305472.jpg"
   },
   {
     "file": "commons_1999_bottle_kiln_at_dudson_pottery_hanley_g.jpg",
@@ -29231,8 +29230,7 @@
     "date": "24 November 2012",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://www.geograph.org.uk/photo/3236172",
-    "linkageScope": "story_only_corridor"
+    "sourceUrl": "https://www.geograph.org.uk/photo/3236172"
   },
   {
     "file": "geograph_2023_mile_marker_caldon_canal_hanle_7522324.jpg",
@@ -31522,8 +31520,7 @@
     "creator": "Bert Bentley",
     "date": "October 1963",
     "license": "Private archive copy (attributed)",
-    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38331",
-    "linkageScope": "story_only_corridor"
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38331"
   },
   {
     "file": "pasttrack_1970_ford_green_hall_smallthorne_stoke_on_46012.jpg",
@@ -35676,7 +35673,7 @@
     "date": "August 1965",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33142",
-    "linkageScope": "wider_potteries_unpinned"
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "pasttrack_1965_caldon_canal_and_waterworks_at_stockton_33134.jpg",
@@ -43713,7 +43710,7 @@
     "date": "March 2026",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.flickr.com/photos/jgatward/55166798797/",
-    "linkageScope": "wider_potteries_unpinned"
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "flickr_2005_5934164263_hanley_fire_station.jpg",
@@ -45888,5 +45885,61 @@
     "creator": "County Archaeology Department",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.search.staffspasttrack.org.uk/details.aspx?ExhibitionID=13138&PageIndex=7&ResourceID=13138&SearchType=2&ThemeID=235"
+  },
+  {
+    "file": "nls_1888_1913_os_six_inch_2nd_ed_regional.png",
+    "caption": "1888–1913 Ordnance Survey Six-Inch 2nd Edition regional mosaic spanning Hartshill, Hanley, Bucknall, Milton, Berry Hill, and Norton-in-the-Moors",
+    "alt": "Stitched 1888–1913 Ordnance Survey Six-Inch Second Edition regional map covering Hartshill, Hanley, Bucknall, Milton, Berry Hill, and Norton-in-the-Moors",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS Six-Inch 2nd Ed. Staffordshire Regional Mosaic (z14)",
+    "sourceId": "nls_os_maps",
+    "date": "1888–1913",
+    "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "linkageScope": "wider_potteries_unpinned"
+  },
+  {
+    "file": "nls_1919_1926_os_popular_regional.png",
+    "caption": "1919–1926 Ordnance Survey One-Inch Popular Edition regional mosaic covering Sneyd, Etruria, Hanley, Bucknall, and Berry Hill",
+    "alt": "Stitched 1919–1926 Ordnance Survey One-Inch Popular Edition regional map covering Sneyd, Etruria, Hanley, Bucknall, and Berry Hill",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS One-Inch Popular Edition Regional Mosaic (z14)",
+    "sourceId": "nls_os_maps",
+    "date": "1919–1926",
+    "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "linkageScope": "wider_potteries_unpinned"
+  },
+  {
+    "file": "nls_1930s_land_use_regional.png",
+    "caption": "1930s Land Utilisation Survey regional mosaic covering Shelton, Etruria, Hanley, and the Leek Road valley",
+    "alt": "Stitched 1930s Land Utilisation Survey regional map covering Shelton, Etruria, Hanley, and the Leek Road valley",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Land Utilisation Survey of Britain",
+    "archiveRef": "Land Utilisation Survey Regional Mosaic (SJ 898 477, z14)",
+    "sourceId": "nls_os_maps",
+    "date": "c.1930s",
+    "creator": "L. Dudley Stamp / Land Utilisation Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "linkageScope": "wider_potteries_unpinned"
+  },
+  {
+    "file": "nls_1874_1890_os_six_inch_hazelhurst_upper_caldon.png",
+    "caption": "1874–1890 Ordnance Survey Six-Inch 1st Edition regional plate covering Hazelhurst Aqueduct, Cheddleton, and the upper Caldon Canal",
+    "alt": "Stitched 1874–1890 Ordnance Survey Six-Inch First Edition map covering Hazelhurst Aqueduct and the upper Caldon Canal",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS Six-Inch 1st Ed. Upper Caldon & Hazelhurst Mosaic (z14)",
+    "sourceId": "nls_os_maps",
+    "date": "1874–1890",
+    "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "linkageScope": "wider_potteries_unpinned"
   }
 ]

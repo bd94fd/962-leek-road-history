@@ -589,7 +589,7 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
   ],
   'corridor-sanitary-ware-and-china-works': [
     {
-      pairId: 'trent-sanitary-works-1931-1951-aerials',
+      pairId: 'trent-sanitary-works-1963-2005',
       whatYouAreLookingAt:
         'Johnson Brothers’ Trent Sanitary Works along the Hanley canal corridor—photographed in August 1963 and revisited at the surviving Johnson Brothers bottle kilns in July 2005.',
       whyItChanged:
@@ -610,6 +610,78 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'The single-track Adderley Green to Bucknall mineral railway in September 1964 compared against the surviving disused railway bridge at Eaton Park in May 2020.',
       whyItChanged:
         'After British Railways closed the mineral branch between 1964 and 1965, the tracks were lifted and the old cutting became a wooded corridor beneath the surviving stone bridge.',
+    },
+  ],
+  'botteslow-manor-brook-house': [
+    {
+      pairId: 'brookhouse-lane-farmhouse-bucknall-pair',
+      whatYouAreLookingAt:
+        'William Blake’s early twentieth-century view of c.1636 Brook House in Bucknall compared with the tree-lined Brookhouse Lane approach a century later.',
+      whyItChanged:
+        'Even as surrounding fields gave way to twentieth-century housing along Werrington Road and Bentilee, the old lane and stone farmstead boundary survived on the edge of the village.',
+    },
+  ],
+  'job-meigh-ash-hall-estate': [
+    {
+      pairId: 'ash-hall-bucknall-cassel-hospital',
+      whatYouAreLookingAt:
+        'Ash Hall on the hillside above Bucknall around 1900 compared with the Grade II listed stone mansion photographed in February 2007.',
+      whyItChanged:
+        'Built for pottery magnate Job Meigh in the 1840s and later requisitioned as the wartime Cassel Hospital, the country house was converted into a hotel and golf club while keeping its dressed-stone frontage.',
+    },
+  ],
+  'milton-village-parish-and-cruck-house': [
+    {
+      pairId: 'st-philip-st-james-milton',
+      whatYouAreLookingAt:
+        'An Edwardian postcard of St Philip & St James Church at Milton Crossroads compared with the same 1848 stone parish church along Leek Road in 2015.',
+      whyItChanged:
+        'While Milton’s timber cruck cottage and village shops changed around the crossroads, the Victorian stone church and churchyard wall remained the visual anchor of the village.',
+    },
+  ],
+  'abbey-hulton-interwar-estates-sutton-dwellings': [
+    {
+      pairId: 'greasley-road-eaves-lane',
+      whatYouAreLookingAt:
+        'Bert Bentley’s October 1964 photograph of Little Eaves Lane beside the Sutton Dwellings Trust estate compared with Eaves Lane and Greasley Road in July 2013.',
+      whyItChanged:
+        'The interwar council and Sutton Trust estates transformed open Abbey Hulton farmland into tree-lined residential avenues whose brick terraces still define the neighbourhood today.',
+    },
+  ],
+  'foxley-lift-bridge-british-aluminium-milton': [
+    {
+      pairId: 'foxley-lift-bridge-caldon-canal',
+      whatYouAreLookingAt:
+        'A June 1962 Canal & River Trust view of the timber Foxley Lift Bridge No. 17 over the Caldon Canal compared with the restored Milton canal reach beside The Foxley in 2009.',
+      whyItChanged:
+        'Following the 1960s–1970s Caldon Canal restoration, the overgrown towpath and aging lift bridge were rebuilt for leisure narrowboats while industrial traffic shifted to road.',
+    },
+  ],
+  'hanley-cemetery-and-victorian-parishes': [
+    {
+      pairId: 'hanley-municipal-cemetery-chapels',
+      whatYouAreLookingAt:
+        'A c.1982 survey photograph of the 1860 Shelton Cemetery chapel on Cemetery Road compared with the surviving Victorian Gothic stone chapels in January 2020.',
+      whyItChanged:
+        'While neighbouring potbanks and soot-blackened works have vanished, the 1860 municipal cemetery chapels and mature avenues survive as a quiet green pocket beside the canal.',
+    },
+  ],
+  'corridor-sewage-destructor-baths': [
+    {
+      pairId: 'caldon-canal-cromer-road-northwood',
+      whatYouAreLookingAt:
+        'Bert Bentley’s October 1964 photograph of the Cromer Road Refuse Destructor Works beside the Caldon Canal compared with the leafy Cromer Road canal bridge in May 2011.',
+      whyItChanged:
+        'Once Stoke-on-Trent retired its Victorian coal-fired refuse destructor furnaces and chimneys, the canal bank was cleared and softened into a green towpath corridor.',
+    },
+  ],
+  'staffordshire-potteries-waterworks': [
+    {
+      pairId: 'stockton-brook-waterworks-pumping-station',
+      whatYouAreLookingAt:
+        'Stockton Brook Waterworks beside the Caldon Canal in August 1965 compared with the surviving red-brick Victorian pumping station photographed in March 2026.',
+      whyItChanged:
+        'Although modern electric pumps and reservoirs took over from steam-driven beam engines, the ornate Victorian pumping house still stands beside the canal as a monument to the 1847 waterworks.',
     },
   ],
 };

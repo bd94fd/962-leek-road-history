@@ -164,6 +164,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
           tour: GUIDED_TOURS[1].id,
           opacity: 42,
         }}
+        includePrivate962
       />
     );
 

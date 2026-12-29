@@ -147,6 +147,7 @@ interface UsePrimaryMapOverlaysOptions {
   recordTileError: (key: string, label: string) => void;
   clearTileError: (key: string) => void;
   showTerraceOutline: boolean;
+  includePrivate962?: boolean;
   filteredLandmarks: readonly MapLandmark[];
   selectedLandmarkId: string;
   selectedTrailId: WalkingAdventureId | null;
@@ -216,6 +217,7 @@ export function usePrimaryMapOverlays({
   recordTileError,
   clearTileError,
   showTerraceOutline,
+  includePrivate962 = false,
   filteredLandmarks,
   selectedLandmarkId,
   selectedTrailId,
@@ -719,12 +721,12 @@ export function usePrimaryMapOverlays({
     };
   }, [mapInstanceRef]);
 
-  // Sync Trent Terrace corridor footprint lines
+  // Sync Trent Terrace corridor footprint lines (private #private/962 mode only)
   useEffect(() => {
     const group = outlineLayerRef.current;
     if (!group) return;
     group.clearLayers();
-    if (!showTerraceOutline) return;
+    if (!showTerraceOutline || !includePrivate962) return;
 
     for (const outline of CORRIDOR_HIGHLIGHTS) {
       L.polyline(outline.coordinates, {
@@ -735,7 +737,7 @@ export function usePrimaryMapOverlays({
         .bindTooltip(outline.label, { sticky: true })
         .addTo(group);
     }
-  }, [showTerraceOutline, outlineLayerRef]);
+  }, [showTerraceOutline, includePrivate962, outlineLayerRef]);
 
   // Reconcile landmark & photo markers (with native screen-space clustering & radial spiderfying)
   useEffect(() => {
@@ -1641,15 +1643,15 @@ export function usePrimaryMapOverlays({
     if (!group) return;
     group.clearLayers();
 
-    // Restore opacity and tooltips on all landmark markers, then hide the spotlighted pin
-    // and any neighboring pins within the 48px hollow ring radius so historic building
-    // footprints and map lettering inside the 96x96px ring stay 100% unobstructed.
+    // Restore opacity and tooltips on all landmark & cluster markers, then hide the
+    // spotlighted pin and any neighboring pins or cluster badges within 64px so historic
+    // building footprints and map lettering inside the 96x96px ring stay 100% unobstructed.
     const spotlightLandmark = spotlightLandmarkId ? LANDMARK_BY_ID.get(spotlightLandmarkId) : null;
     const spotlightPt =
       spotlightLandmark && typeof map.latLngToLayerPoint === 'function'
         ? map.latLngToLayerPoint([spotlightLandmark.lat, spotlightLandmark.lon])
         : null;
-    const SPOTLIGHT_CLEAR_RADIUS_PX = 48;
+    const SPOTLIGHT_CLEAR_RADIUS_PX = 64;
 
     for (const [id, entry] of markerByIdRef.current.entries()) {
       const isTarget = Boolean(spotlightLandmarkId && id === spotlightLandmarkId);
@@ -1677,6 +1679,32 @@ export function usePrimaryMapOverlays({
         entry.marker.bindTooltip?.(entry.tooltipLabel, {
           direction: 'top',
           offset: [0, -24],
+        });
+      }
+    }
+
+    for (const entry of clusterMarkerByIdRef.current.values()) {
+      let isClusterWithinSpotlight = false;
+      if (spotlightPt && typeof map.latLngToLayerPoint === 'function') {
+        const markerLatLng = entry.marker.getLatLng?.();
+        const pt = markerLatLng
+          ? map.latLngToLayerPoint(markerLatLng)
+          : map.latLngToLayerPoint([entry.lat, entry.lon]);
+        if (
+          pt &&
+          Math.hypot(pt.x - spotlightPt.x, pt.y - spotlightPt.y) < SPOTLIGHT_CLEAR_RADIUS_PX
+        ) {
+          isClusterWithinSpotlight = true;
+        }
+      }
+      entry.marker.setOpacity?.(isClusterWithinSpotlight ? 0 : 1);
+      if (isClusterWithinSpotlight) {
+        entry.marker.closeTooltip?.();
+        entry.marker.unbindTooltip?.();
+      } else if (!entry.marker.getTooltip?.()) {
+        entry.marker.bindTooltip?.(entry.tooltipLabel, {
+          direction: 'top',
+          offset: [0, -22],
         });
       }
     }
@@ -1710,12 +1738,22 @@ export function usePrimaryMapOverlays({
           });
         }
       }
+      for (const entry of clusterMarkerByIdRef.current.values()) {
+        entry.marker.setOpacity?.(1);
+        if (!entry.marker.getTooltip?.()) {
+          entry.marker.bindTooltip?.(entry.tooltipLabel, {
+            direction: 'top',
+            offset: [0, -22],
+          });
+        }
+      }
     };
   }, [
     spotlightLandmarkId,
     isPrinting,
     mapInstanceRef,
     markerByIdRef,
+    clusterMarkerByIdRef,
     spotlightLayerRef,
     mapZoom,
     filteredLandmarks,

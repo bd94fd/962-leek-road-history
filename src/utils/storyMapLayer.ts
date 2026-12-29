@@ -101,6 +101,16 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     ],
   },
   {
+    layerId: 'ash-hall-os-1899',
+    focalYear: 1899,
+    yearLabel: '1899',
+    eraTitle: '1899 OS Ash Hall Estate Map',
+    plateBounds: [
+      [53.0195, -2.113458],
+      [53.0275, -2.103942],
+    ],
+  },
+  {
     layerId: 'nls-6inch',
     focalYear: 1900,
     yearLabel: '1900',
@@ -138,6 +148,16 @@ const STORY_HISTORIC_LAYERS: readonly StoryHistoricLayerCandidate[] = [
     focalYear: 1935,
     yearLabel: '1930s',
     eraTitle: '1930s Land Utilisation Survey',
+  },
+  {
+    layerId: 'ash-hall-os-1937',
+    focalYear: 1937,
+    yearLabel: '1937',
+    eraTitle: '1937 OS Ash Hall Estate Map',
+    plateBounds: [
+      [53.0203, -2.116288],
+      [53.0267, -2.101112],
+    ],
   },
   {
     layerId: 'nls-newpopular-1945',
@@ -203,9 +223,10 @@ export function extractStoryFocalYear(era: string): number {
   if (first >= 1950) {
     return Math.max(1955, first);
   }
-  // Victorian and 20th-century spans starting after 1850 (e.g. 1854–1962, 1860s–1935)
+  // Victorian and 20th-century spans starting after 1850 (e.g. 1854–1962, 1860s–1935),
+  // as well as mid-19th-century Victorian spans running to the 1890s+ (e.g. 1843–1904),
   // use a representative midpoint so Stories do not snap back to pre-railway 1836–1849 maps.
-  if (first > 1850) {
+  if (first > 1850 || (first >= 1840 && last >= 1890)) {
     return Math.round((first + last) / 2);
   }
   // Multi-century spans that begin in the early-modern or pre-1850 industrial era

@@ -428,6 +428,7 @@ describe('Hugging Face open dataset export (offline)', () => {
         'statutory_heritage.jsonl',
         'timeline.jsonl',
         'timeline_spatial_layers.jsonl',
+        'comparison_pairs.jsonl',
       ]);
       for (const splitFile of HF_EXPORT_SPLIT_FILES) {
         if (splitFile === 'excluded_homonyms.jsonl') continue;

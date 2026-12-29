@@ -7,7 +7,6 @@ import {
   Compass,
   ExternalLink,
   Eye,
-  Footprints,
   Image as ImageIcon,
   Landmark,
   LinkHorizontal,
@@ -78,7 +77,6 @@ interface HistoricMapRightRailProps {
   activeTourStop: GuidedTourStop;
   tourStepIndex: number;
   applyTourStop: (index: number, tourOverrideId?: string) => void;
-  activeTourLandmarkWalk: WalkingDistanceInfo;
   activeTourStopStory: LocalStorySummary | undefined;
   activeTourGalleryItems: GalleryItem[];
   isOnline: boolean;
@@ -147,7 +145,6 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   activeTourStop,
   tourStepIndex,
   applyTourStop,
-  activeTourLandmarkWalk,
   activeTourStopStory,
   activeTourGalleryItems,
   isOnline,
@@ -201,7 +198,7 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
   secondaryPlatesLoading,
   galleryDataMod,
   secondaryGalleryItems,
-  includePrivate962 = false,
+  includePrivate962: _includePrivate962 = false,
 }: HistoricMapRightRailProps) {
   const [activePinStoryId, setActivePinStoryId] = useState<string | null>(
     selectedLandmarkStory?.id ?? null
@@ -322,17 +319,6 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               </span>
               <span className="px-2 py-0.5 rounded-md bg-surface-muted text-blue-brick font-semibold">
                 {activeTourStop.era}
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-bg border border-border-hairline text-blue-brick">
-                <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
-                <span>
-                  {activeTourLandmarkWalk.label}{' '}
-                  {userLocation
-                    ? 'from you'
-                    : includePrivate962
-                      ? 'from 962'
-                      : 'from Leek Rd corridor'}
-                </span>
               </span>
             </div>
 

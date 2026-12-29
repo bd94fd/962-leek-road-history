@@ -315,7 +315,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-xs text-[#1F4E5F] font-semibold">
+                      <span className="inline-flex items-center gap-1 text-xs text-blue-brick font-semibold">
                         <Footprints
                           className="w-3 h-3 shrink-0 text-potteries-brick"
                           aria-hidden="true"
@@ -434,7 +434,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                           <button
                             type="button"
                             onClick={() => onFocusStatutoryHeritage(rec)}
-                            className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                            className="text-xs font-semibold text-blue-brick hover:underline cursor-pointer"
                           >
                             Focus on Map
                             {targetLandmark ? ` (${targetLandmark.shortTitle})` : ''}
@@ -486,8 +486,8 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                           <span
                             className={`text-xs font-semibold px-2 py-0.5 rounded ${
                               bh.depthRecorded
-                                ? 'bg-[#2B593F]/12 text-[#2B593F]'
-                                : 'bg-brass-gold/15 text-[#7A5714]'
+                                ? 'bg-blue-brick/15 text-blue-brick'
+                                : 'bg-brass-gold/15 text-brass-gold'
                             }`}
                           >
                             {bh.depthLabel}
@@ -522,7 +522,7 @@ export const HistoricMapDirectories = memo(function HistoricMapDirectories({
                           <button
                             type="button"
                             onClick={() => onFocusBorehole(bh)}
-                            className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                            className="text-xs font-semibold text-blue-brick hover:underline cursor-pointer"
                           >
                             Focus on Map
                             {targetLandmark ? ` (${targetLandmark.shortTitle})` : ''}

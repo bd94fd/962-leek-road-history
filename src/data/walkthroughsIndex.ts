@@ -334,8 +334,8 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
   },
   'trent-sanitary-works-caldon-canal': {
     shortTitle: 'Trent Sanitary Works & Caldon Canal',
-    lat: 53.02063,
-    lon: -2.16618,
+    lat: 53.0204,
+    lon: -2.1674,
   },
   'victoria-hall-hanley-cinemas': {
     shortTitle: 'Victoria Hall & Hanley Cinemas',

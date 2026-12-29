@@ -541,6 +541,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare 1964 views of Little Eaves Lane and the Sutton Dwellings Trust estate against modern streetscapes along Eaves Lane and Greasley Road.',
     landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
     storyId: 'bucknall-hospital-and-ash-hall',
+    storyIds: ['bucknall-hospital-and-ash-hall', 'abbey-hulton-interwar-estates-sutton-dwellings'],
     timelineEventId: '1933-sutton-dwellings-abbey-hulton',
     sourceIds: ['pasttrack_38856', 'tla_acc2983_219'],
     alternates: {
@@ -627,6 +628,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the Edwardian postcard of Milton’s 1848 stone parish church along Leek Road against the surviving Victorian elevation photographed over a century later.',
     landmarkId: 'travellers-rest-milton',
     storyId: 'hardmans-tar-works-milton-works',
+    storyIds: ['hardmans-tar-works-milton-works', 'milton-village-parish-and-cruck-house'],
     timelineEventId: '1853-milton-chapelry-building-society-schools',
     sourceIds: [
       'pasttrack_48513',
@@ -934,7 +936,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     },
   },
   {
-    id: 'trent-sanitary-works-1931-1951-aerials',
+    id: 'trent-sanitary-works-1963-2005',
     title: 'Johnson Brothers Trent Sanitary Works (1963 vs 2005)',
     shortLabel: 'Trent Sanitary Works (1963 vs 2005)',
     location: 'Joiners Square / Caldon Canal / Eastwood Works, Hanley (SJ889470)',
@@ -1116,6 +1118,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Whitsun 1962 and June 1971 Canal & River Trust archival views of the pre-restoration wooden Foxley Lift Bridge No. 17 against the modern Foxley canal corridor and Milton reach.',
     landmarkId: 'the-foxley-milton',
     storyId: 'hardmans-tar-works-milton-works',
+    storyIds: ['hardmans-tar-works-milton-works', 'foxley-lift-bridge-british-aluminium-milton'],
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: [
       'crt_bw200_1_18_10',
@@ -1283,6 +1286,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the c.1900 heritage photograph of Ash Hall—wartime home of the evacuated Cassel Hospital (wartime postal address: "Ash Hall, Bucknall, Stoke-on-Trent")—against the surviving Grade II listed country house in Werrington parish overlooking Bucknall in 2007 (NHLE 1204508, circa 1841), with the 1941–1945 Wellcome annual report covers preserved as alternates.',
     landmarkId: 'ash-hall-bucknall',
     storyId: 'bucknall-hospital-and-ash-hall',
+    storyIds: ['bucknall-hospital-and-ash-hall', 'job-meigh-ash-hall-estate'],
     timelineEventId: '1941-cassel-hospital-ash-hall',
     sourceIds: [
       'wellcome_cassel_ash_hall',
@@ -1940,19 +1944,19 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
   {
     id: 'hanley-municipal-cemetery-chapels',
-    title: 'Hanley Municipal Cemetery & Chapels (1928 vs 2020)',
-    shortLabel: 'Hanley Cemetery (1928 vs 2020)',
+    title: 'Hanley Municipal Cemetery & Chapels (c.1982 vs 2020)',
+    shortLabel: 'Hanley Cemetery (c.1982 vs 2020)',
     location: 'Hanley Cemetery, Shelton & Cliffe Vale',
-    beforeFile: 'bfa_epw023582.jpg',
+    beforeFile: 'pasttrack_1982_resource_details_10922.jpg',
     afterFile: 'commons_2020_hanley_cemetery_chapels_6371060.jpg',
-    beforeLabel: '1928 (Aerofilms EPW023582, Hanley Cemetery)',
+    beforeLabel: 'c.1982 (Shelton Cemetery Chapel, Past Track 10922)',
     afterLabel: '19 Jan 2020 (Hanley Cemetery Chapels)',
     notes:
-      'Compare the 1928 Aerofilms oblique aerial of Hanley Municipal Cemetery and surrounding potteries against the surviving Gothic cemetery chapels ninety-two years later.',
+      'Compare the c.1982 MSC survey photograph of the 1860 Shelton / Hanley Municipal Cemetery chapel on Cemetery Road against the surviving Gothic stone chapels nearly four decades later.',
     landmarkId: 'hanley-municipal-cemetery',
     storyId: 'hanley-park-and-joiners-square',
     storyIds: ['hanley-park-and-joiners-square', 'hanley-cemetery-and-victorian-parishes'],
-    sourceIds: ['bfa_epw023582', 'commons_2020_hanley_cemetery_chapels_6371060'],
+    sourceIds: ['pasttrack_10922', 'commons_2020_hanley_cemetery_chapels_6371060'],
   },
   {
     id: 'caldon-canal-cromer-road-northwood',
@@ -1967,6 +1971,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare Bert Bentley’s October 1964 view of the Cromer Road Refuse Destructor Works beside the Caldon Canal against the leafy Cromer Road canal bridge forty-seven years later.',
     landmarkId: 'caldon-canal-cromer-road-bridge',
     storyId: 'narrowboats-caldon-canal',
+    storyIds: ['narrowboats-caldon-canal', 'corridor-sewage-destructor-baths'],
     timelineEventId: '1961-caldon-canal-restoration-transport-act',
     sourceIds: ['pasttrack_38983', 'commons_2011_cromer_road_bridge_northwood_2483507'],
   },
@@ -2063,6 +2068,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare William Blake’s early twentieth-century view of c.1636 Brook House in Bucknall against the tree-lined approach along Brookhouse Lane a century later.',
     landmarkId: 'brookhouse-lane-farmhouse-bucknall',
     storyId: 'village-school-and-st-marys',
+    storyIds: ['village-school-and-st-marys', 'botteslow-manor-brook-house'],
     sourceIds: ['pasttrack_11571', 'commons_2014_brookhouse_lane_bucknall_4189097'],
   },
   {
@@ -2262,7 +2268,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '24 Nov 2012 (Former Ground off Trentmill Road)',
     notes:
       'Compare Eastwood Hanley F.C.’s May 1989 matchday pitch off Trentmill Road against the cleared former football ground site twenty-three years later.',
-    landmarkId: 'all-saints-church-joiners-square',
+    landmarkId: 'eastwood-hanley-fc-ground',
     storyId: 'corridor-sporting-grounds-and-clubs',
     sourceIds: [
       'nls_os_natgrid_10k',
@@ -2341,7 +2347,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '25 Apr 2018 (Lawn Farm Moated Site, Geograph 5770179)',
     notes:
       'Compare Bert Bentley’s September 1964 photograph of Lawn Farm at Berry Hill against the reclaimed Berryhill Fields moated site fifty-four years later.',
-    landmarkId: 'adderley-green-bucknall-mineral-railway',
+    landmarkId: 'lawn-farm-berry-hill-moat',
     storyId: 'bucknall-farms-allotments-charities',
     storyIds: ['bucknall-farms-allotments-charities', 'berry-hill-colliery-and-brickworks'],
     sourceIds: ['pasttrack_39175', 'commons_2018_lawn_farm_moated_site'],
@@ -2357,7 +2363,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '31 Jul 2022 (Sacred Heart Church, Geograph 7515043)',
     notes:
       'Compare Bert Bentley’s October 1963 photograph of Sacred Heart Catholic Church on Jasper Street against the listed church exterior nearly sixty years later.',
-    landmarkId: 'bethesda-methodist-chapel-hanley',
+    landmarkId: 'sacred-heart-church-hanley',
     storyId: 'bagnall-and-corridor-churches',
     storyIds: ['bagnall-and-corridor-churches', 'corridor-catholic-missions-and-parishes'],
     sourceIds: ['pasttrack_p6a3_38331', 'commons_geograph_7515043'],
@@ -2479,6 +2485,28 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'thepotteries_sync57_1998_the_bridge_inn_next_to_the_can_bridge',
       'tna_c16_1065_s14a_shelton_bar_iron_1875',
     ],
+  },
+  {
+    id: 'stockton-brook-waterworks-pumping-station',
+    title: 'Stockton Brook Waterworks & Pumping Station (1965 vs 2026)',
+    shortLabel: 'Stockton Brook Waterworks (1965 vs 2026)',
+    location: 'Stockton Brook Pumping Station & Caldon Canal',
+    beforeFile: 'pasttrack_1965_stockton_brook_waterworks_and_caldon_can_33142.jpg',
+    afterFile: 'flickr_2026_55166798797_stockton_brook_waterworks_and_pump.jpg',
+    beforeLabel: 'Aug 1965 (Stockton Brook Waterworks, Past Track 33142)',
+    afterLabel: 'Mar 2026 (Stockton Brook Pumping Station, Flickr 55166798797)',
+    notes:
+      'Compare the August 1965 Staffordshire Potteries Water Board pumping station beside the Caldon Canal at Stockton Brook against the surviving red-brick Victorian pumping house in March 2026.',
+    landmarkId: 'stockton-brook-top-lock-group',
+    storyId: 'staffordshire-potteries-waterworks',
+    sourceIds: ['pasttrack_tracka_33142', 'flickr_b4b_55166798797', 'flickr_b4b_8609335505'],
+    alternates: {
+      before: ['pasttrack_1965_stockton_brook_waterworks_and_caldon_can_33142.jpg'],
+      after: [
+        'flickr_2026_55166798797_stockton_brook_waterworks_and_pump.jpg',
+        'flickr_2013_8609335505_stockton_brook_pumping_station.jpg',
+      ],
+    },
   },
 ];
 

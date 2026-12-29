@@ -64,7 +64,7 @@ describe('Wave 48 — Historical Research Quality Guardrails', () => {
       const rec = STATUTORY_HERITAGE_RECORDS.find((r) => r.id === id);
       expect(rec).toBeDefined();
       expect(rec?.landmarkId).toBeUndefined();
-      expect(rec?.distanceNote).toBe('Within 1.5 km of ST1 6AT');
+      expect(rec?.distanceNote).toBe('Within 1.5 km of Leek Road, Bucknall');
     }
     const allSaints = STATUTORY_HERITAGE_RECORDS.find((r) => r.id === 'nhle-1245925');
     expect(allSaints?.landmarkId).toBe('all-saints-church-joiners-square');

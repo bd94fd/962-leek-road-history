@@ -53,6 +53,10 @@ export function getStoryMapSpotlightContext(
     'bgs-1975-sj84ne': `The ${storyMapLayer.eraTitle} documents the 1975 geological survey of bedrock, coal outcrops, and drift cover across Hanley and Bucknall.`,
     'bgs-1979-sj94nw': `The ${storyMapLayer.eraTitle} maps the eastern Bucknall, Werrington, and Ash Bank geology in 1979.`,
     'bgs-1991-sj84ne': `The ${storyMapLayer.eraTitle} updates the geological record of worked coal seams, made ground, and bedrock across Hanley and Bucknall in 1991.`,
+    'os-1883-staffordshire-012sw': `The ${storyMapLayer.eraTitle} records Bucknall village, St Mary the Virgin, Hanley, Milton, and the early North Staffordshire Railway lines in crisp six-inch detail.`,
+    'northwood-park-1898': `The ${storyMapLayer.eraTitle} shows Northwood Park just after opening alongside Keelings Road, the Potteries Loop Line, and surrounding Victorian terraces.`,
+    'potteries-loop-1902': `The ${storyMapLayer.eraTitle} traces the North Staffordshire Railway Potteries Loop Line through Etruria, Hanley, and Bucknall Road in 1902.`,
+    'crt-caldon-subsidence-1941-1949': `The ${storyMapLayer.eraTitle} tracks wartime and post-war coal-mining subsidence year by year along the Caldon Canal and Etruria corridor.`,
   };
 
   const eraDescriptions: Record<string, string> = {

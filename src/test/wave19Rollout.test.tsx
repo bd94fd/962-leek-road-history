@@ -218,8 +218,9 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
   it('Workstream 6: stitched NLS corridor plates and Timeline spatial layers are wired', () => {
     const sixInch = LOCAL_MAP_PLATES['nls-6inch'];
     expect(sixInch.imageFile).toBe('nls_1888_1913_os_six_inch_2nd_ed_corridor.png');
-    expect(sixInch.sheets).toBeUndefined();
-    expect(sixInch.bounds[1][0]).toBe(53.034607);
+    expect(sixInch.sheetMode).toBe('mosaic');
+    expect(sixInch.sheets).toHaveLength(2);
+    expect(sixInch.sheets?.[1].bounds[1][0]).toBe(53.034607);
 
     expect(LOCAL_MAP_PLATES['nls-6inch-1st'].imageFile).toBe(
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png'

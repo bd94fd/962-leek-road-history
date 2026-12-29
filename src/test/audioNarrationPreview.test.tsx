@@ -235,8 +235,12 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & M
         expect(screen.queryByTestId('audio-tour-mini-player')).toBeNull();
       });
 
-      // Map guided tour Listen button is visible
-      window.history.replaceState(null, '', '/#tab=map&tour=chronological-era&tourStep=1');
+      // Map guided tour Listen button is visible in private-962 session
+      window.history.replaceState(
+        null,
+        '',
+        '/?view=private-962#tab=map&tour=chronological-era&tourStep=1'
+      );
       window.dispatchEvent(new HashChangeEvent('hashchange'));
       const mapListenBtn = await screen.findByTestId(
         'guided-tour-listen-btn',

@@ -209,10 +209,19 @@ export function useHistoricMapFilters({
     q,
   ]);
 
+  const visibleBoreholes = useMemo(
+    () =>
+      includePrivate962
+        ? BGS_BOREHOLES
+        : BGS_BOREHOLES.filter((bh) => bh.landmarkId !== '962-leek-road'),
+    [includePrivate962]
+  );
   const filteredBoreholes = useMemo(
     () =>
-      isPrinting || !q ? BGS_BOREHOLES : BGS_BOREHOLES.filter((bh) => matchesBoreholeQuery(bh, q)),
-    [isPrinting, q]
+      isPrinting || !q
+        ? visibleBoreholes
+        : visibleBoreholes.filter((bh) => matchesBoreholeQuery(bh, q)),
+    [isPrinting, q, visibleBoreholes]
   );
   const filteredStatutoryHeritage = useMemo(
     () =>

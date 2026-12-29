@@ -85,7 +85,7 @@ describe('Wave 4 — Caldon Canal Colour/Chemical Works & Etruria Hall/Wedgwood/
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
     expect(STORIES_COUNT).toBe(66);
     expect(LOCAL_STORIES).toHaveLength(66);
-    expect(MAP_LANDMARKS).toHaveLength(138);
+    expect(MAP_LANDMARKS).toHaveLength(141);
     expect(TIMELINE).toHaveLength(214);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(83);
 

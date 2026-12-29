@@ -21558,6 +21558,17 @@
       "t": "f5047a84"
     }
   },
+  "nls_1874_1890_os_six_inch_hazelhurst_upper_caldon.png": {
+    "480": "3cc50831",
+    "w": 768,
+    "h": 768,
+    "p": "p",
+    "f": "0e95ac50",
+    "a": {
+      "480": "a8793a91",
+      "f": "f96a04e9"
+    }
+  },
   "nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png": {
     "480": "f3bed633",
     "800": "710b1768",
@@ -21582,6 +21593,19 @@
       "480": "5b00e6a6",
       "800": "ea55e193",
       "f": "d2533c40"
+    }
+  },
+  "nls_1888_1913_os_six_inch_2nd_ed_regional.png": {
+    "480": "3b9d391b",
+    "800": "47015609",
+    "w": 1280,
+    "h": 1536,
+    "p": "p",
+    "f": "edb13e9e",
+    "a": {
+      "480": "bd9ed8a0",
+      "800": "1ea149db",
+      "f": "a182ddd0"
     }
   },
   "nls_1897_1907_bartholomew_halfinch_corridor.png": {
@@ -21647,6 +21671,32 @@
       "480": "8c10de08",
       "800": "99dc3fc6",
       "f": "5853e0ca"
+    }
+  },
+  "nls_1919_1926_os_popular_regional.png": {
+    "480": "e72a1a4c",
+    "800": "1000ac73",
+    "w": 1024,
+    "h": 1024,
+    "p": "p",
+    "f": "cb3fb718",
+    "a": {
+      "480": "e3d93337",
+      "800": "b528cfcf",
+      "f": "ca438597"
+    }
+  },
+  "nls_1930s_land_use_regional.png": {
+    "480": "6fc1cd3e",
+    "800": "f24bc55f",
+    "w": 1024,
+    "h": 768,
+    "p": "p",
+    "f": "92e6508b",
+    "a": {
+      "480": "b20bb985",
+      "800": "3517f2b7",
+      "f": "3efb21b9"
     }
   },
   "nls_1930s_land_utilisation_survey_corridor.png": {

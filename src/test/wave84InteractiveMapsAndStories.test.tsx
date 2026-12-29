@@ -373,4 +373,17 @@ describe('Wave 84 — Area 7: Audio tour restored session scrubbing & story owne
     fireEvent.click(nextBtn);
     expect(onNavigateId).toHaveBeenCalledWith('turnpike-road-and-buses');
   });
+
+  it('keeps LookAroundYouPanel free of legacy light-theme low-contrast hex classes on dark surfaces', () => {
+    const { container } = render(
+      <LookAroundYouPanel onOpenStory={vi.fn()} onShowOnMap={vi.fn()} />
+    );
+    const html = container.innerHTML;
+    expect(html).not.toContain('#1F4E5F');
+    expect(html).not.toContain('#1F5E5B');
+    expect(html).not.toContain('#2B593F');
+    expect(html).not.toContain('#EEF4F0');
+    expect(html).not.toContain('#1F3A26');
+    expect(html).not.toContain('#3E5C45');
+  });
 });

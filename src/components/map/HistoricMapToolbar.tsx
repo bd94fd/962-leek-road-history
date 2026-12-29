@@ -284,11 +284,6 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
 
             <button
               type="button"
-              aria-label={
-                activeLayerFilterCount > 0
-                  ? `Eras and fade controls (${activeLayerFilterCount} active)`
-                  : 'Eras and fade controls'
-              }
               aria-expanded={moreToolsOpen}
               aria-controls="historic-map-mobile-tools-drawer"
               onClick={onToggleMoreTools}
@@ -299,7 +294,9 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Eras</span>
+              <span>
+                Eras<span className="sr-only"> and fade controls</span>
+              </span>
               {activeLayerFilterCount > 0 && (
                 <>
                   {' '}
@@ -308,6 +305,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                     className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-mono-ref"
                   >
                     {activeLayerFilterCount}
+                    <span className="sr-only"> active</span>
                   </span>
                 </>
               )}
@@ -452,11 +450,6 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
 
             <button
               type="button"
-              aria-label={
-                activeLayerFilterCount > 0
-                  ? `Era & Fade (${activeLayerFilterCount} active)`
-                  : 'Era & Fade'
-              }
               aria-expanded={moreToolsOpen}
               aria-controls="historic-map-advanced-tools"
               onClick={onToggleMoreTools}
@@ -476,6 +469,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                     className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-scrim-espresso text-xs font-mono-ref"
                   >
                     {activeLayerFilterCount}
+                    <span className="sr-only"> active</span>
                   </span>
                 </>
               )}

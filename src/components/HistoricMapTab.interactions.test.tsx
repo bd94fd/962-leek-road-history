@@ -338,7 +338,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     // #time-travel-slider inside Era & Fade
     await user.click(screen.getByRole('button', { name: /Era & Fade/i }));
     const timeSlider = document.getElementById('time-travel-slider');
-    expect(timeSlider?.className).toContain('min-h-[36px]');
+    expect(timeSlider?.className).toContain('min-h-[44px]');
 
     // Tile-error banner buttons (requires >=3 consecutive tile errors)
     act(() => {
