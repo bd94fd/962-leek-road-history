@@ -8,7 +8,7 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
  * hoist all 1,761 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
-export const GALLERY_COUNT = 3320;
+export const GALLERY_COUNT = 3359;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
@@ -194,6 +194,54 @@ export const VIDEOS: VideoLink[] = [
     url: 'https://www.macearchive.org/films/midlands-news-02021959-amalgamation-north-south-staffs-regiments',
     description:
       '1959 Midlands News archival film recording the formal amalgamation of the North and South Staffordshire Regiments.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'The Coronation Celebrations in Leek (1953)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/coronation-celebrations-leek',
+    description:
+      '1953 archival film capturing Coronation Day celebrations in Leek at the upper terminus of the Caldon Canal’s Leek Branch.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'Midlands News: 01.05.1961: Amateur radio enthusiasts rally (1961)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/midlands-news-01051961-amateur-radio-enthusiasts-rally',
+    description:
+      '1961 Midlands News archival report filming an amateur radio enthusiasts rally at Trentham Gardens in Stoke-on-Trent.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'Midlands News: 18.08.1966: George Eastham transferred to Stoke City (1966)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/midlands-news-18081966-george-eastham-transferred-stoke-city',
+    description:
+      '1966 Midlands News archival report covering England international George Eastham’s transfer to Stoke City.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'ATV Today: 30.11.1972: Gordon Banks Interview (1972)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/atv-today-30111972-gordon-banks-interview',
+    description:
+      '1972 ATV Today archival interview with Stoke City and England goalkeeper Gordon Banks.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'Shouts For City! (1975)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/shouts-city',
+    description:
+      '1975 archival film held by MACE celebrating Stoke City Football Club and its Potteries supporters.',
+    sourceIds: ['mace_archive'],
+  },
+  {
+    title: 'Central News East: 10.01.1985: Gordon Banks (1985)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/central-news-east-10011985-gordon-banks',
+    description:
+      '1985 Central News East archival feature profiling former Stoke City goalkeeper Gordon Banks.',
     sourceIds: ['mace_archive'],
   },
   {

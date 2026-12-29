@@ -1057,6 +1057,12 @@
       "location": "Etruria, Stoke-on-Trent",
       "postcode": "ST1 4PE",
       "reason": "Wave 4 deduplication guardrail: NHLE 1195818 (Etruscan Bone Mill) is already registered in STATUTORY_HERITAGE_RECORDS and must not be duplicated alongside Wave 4 listings NHLE 1195817, 1291071, and 1297934."
+    },
+    {
+      "name": "Walter Baker (1922) — 100 Leek-road, Norton Green / 7 High-street, Norton-in-the-Moors (London Gazette Issue 32774, p. 8674)",
+      "location": "Norton Green / Norton-in-the-Moors, Stoke-on-Trent (out-of-corridor)",
+      "postcode": "ST6 8PE",
+      "reason": "Notion Sync #108 visually verified London Gazette Issue 32774 p. 8674 (5 December 1922, https://www.thegazette.co.uk/London/issue/32774/page/8674) for Walter Baker, Motor Proprietor and Engineer, residing at 100 Leek-road, Norton Green with business at 7 High-street, Norton-in-the-Moors; logged strictly under excludedHomonyms because Norton Green and Norton-in-the-Moors former Leek Road are distinct from Bucknall / Trent Terrace (938–1018 Leek Road, ST1 6AT)."
     }
   ]
 }

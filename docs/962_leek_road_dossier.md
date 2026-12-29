@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3320 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **564 entries** in `src/data/commonsSources.json`, **917 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **234 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3359 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **564 entries** in `src/data/commonsSources.json`, **917 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **234 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5158,6 +5158,12 @@ Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 coveri
 - **`There's Diamonds Under the Dirt` (1972, MACE)** — Archival Stoke film reference: [MACE page](https://www.macearchive.org/films/theres-diamonds-under-dirt)
 - **`Midlands News: 03.09.1957: North Staffordshire Regiment in Lichfield` (1957, MACE `work2133`)** — 1957 Midlands News film showing the North Staffordshire Regiment parading in Lichfield: [MACE page](https://www.macearchive.org/films/midlands-news-03091957-north-staffordshire-regiment-lichfield)
 - **`Midlands News: 02.02.1959: Amalgamation of the North & South Staffs Regiments` (1959, MACE `work2905`)** — 1959 Midlands News film recording the amalgamation of the North and South Staffordshire Regiments: [MACE page](https://www.macearchive.org/films/midlands-news-02021959-amalgamation-north-south-staffs-regiments)
+- **`The Coronation Celebrations in Leek` (1953, MACE)** — Archival film capturing Coronation Day celebrations in Leek at the upper terminus of the Caldon Canal's Leek Branch: [MACE page](https://www.macearchive.org/films/coronation-celebrations-leek)
+- **`Midlands News: 01.05.1961: Amateur radio enthusiasts rally` (1961, MACE)** — Midlands News report filming an amateur radio enthusiasts rally at Trentham Gardens: [MACE page](https://www.macearchive.org/films/midlands-news-01051961-amateur-radio-enthusiasts-rally)
+- **`Midlands News: 18.08.1966: George Eastham transferred to Stoke City` (1966, MACE)** — Midlands News report covering George Eastham's transfer to Stoke City: [MACE page](https://www.macearchive.org/films/midlands-news-18081966-george-eastham-transferred-stoke-city)
+- **`ATV Today: 30.11.1972: Gordon Banks Interview` (1972, MACE)** — ATV Today archival interview with Stoke City and England goalkeeper Gordon Banks: [MACE page](https://www.macearchive.org/films/atv-today-30111972-gordon-banks-interview)
+- **`Shouts For City!` (1975, MACE)** — Archival film celebrating Stoke City Football Club and its Potteries supporters: [MACE page](https://www.macearchive.org/films/shouts-city)
+- **`Central News East: 10.01.1985: Gordon Banks` (1985, MACE)** — Central News East archival feature profiling Gordon Banks: [MACE page](https://www.macearchive.org/films/central-news-east-10011985-gordon-banks)
 
 ### B. YouTube Railway, Drone, Archive & Local Walkthrough Footage
 | Category | Title / Channel | Coverage & Direct URL |
@@ -5565,7 +5571,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Wave 76 Notion Sync #23 — 25 February 1293 Buckenhale Final Concord & Quarantined Shropshire/Flintshire Lead Enrichment (+1 verified primary source, +1 chronological timeline milestone; 2,834 total verified sources across `src/data/sources.ts`):** Adds the independently verified 25 February 1293 (21 Edw. I) Staffordshire Final Concord for Buckenhale (*Collections for a History of Staffordshire*, Third Series, 1911, pp. 48–49 — cited honestly as the 1911 printed calendar of PRO transcripts without inventing an unverified `CP 25/1` piece/item number) between Cecil (Cecily) daughter of David de Newenham and Robert de Buckenhale for 1 messuage, 50 acres of land, and 18 acres of wood (life grant back to Robert at one rose yearly rent, remainders to Thomas and Henry, reversion to Cecily; neither styling Robert "clerk" nor calling Cecily his wife), cross-linking it directly in `src/data/timelineData.ts` (`1293-1331-buckenhale-final-concord-newenham-estate`) and `src/data/archivalRecords.json` with the 1330–1331 De Banco plea roll (`m. 276d`, *WSAS Vol. 11*, pp. 26–27) where Hugh son of Cicely recovered the exact same estate; and enriches quarantined lead `lead_bham_cadbury_xms489_7a_1293_buckenhale` in `src/data/secondaryLeads.json` ONLY with four 1291–1310 Shropshire & Flintshire cross-references (`CPR 1281–1292` p. 412; `CP 25/1/193/6, no. 67B`; `CFR Vol. 2` pp. 10, 21; `TNA C 143/79/7` & `CP 25/1/194/8, no. 18`) under strict out-of-county and unproved-identity caveats.
 - **Wave 83 — Paired Landmark & Story Photos, 5 Geograph Rail Station Views & Pottery Corridor Local Stories (+5 verified Wikimedia Commons Geograph sources; 2,839 total verified sources across `src/data/sources.ts`; 1,697 verified images; 26 Local Stories):** Adds two dedicated pottery corridor Local Stories (`eastwood-emma-bridgewater-pottery` and `hanley-pottery-bucknall-new-road`) with British neural Oliver & Hollie audio tracks; pairs walking-trail stops, manifest-ready modern-only landmarks, and all 5 formerly historic-only map pins (including 5 newly ingested CC BY-SA 2.0 Geograph views for Cobridge, Burslem, and Fenton Manor stations); removes the accidental Milton pub link from `travellers-rest-inn-bucknall`; links 53 exact-site corridor photos into Local Stories and matching map pins; and restores 100% (26/26) pre-2000 + 2000+ paired Local Story coverage with an automated regression guard.
 - **Wave 86 — Research Quality Hardening & 155 Verified Primary Leads (+155 net-new primary/archive sources; 2,993 total verified sources across `src/data/sources.ts`; 1,725 verified images; 28 Local Stories; 122 map landmarks; 65 statutory heritage records):** Adds 51 TNA Discovery records, 35 Planning Data UK NHLE/SM designations (11 Bagnall Grade II + 24 Upper Caldon including 6 Grade II* Cheddleton Flint Mill & Scheduled Monument `1021002` Consall Lime Kilns), 29 Wikimedia Commons / Geograph CC BY-SA 2.0 photos, 8 new landmarks, 2 new Local Stories (`bagnall-and-corridor-churches` and `hazelhurst-aqueduct-and-upper-caldon`), 7 enriched Local Stories, removes the Bristol homonym (`bfa_eaw015070`), and hardens automated proximity, citation, tier, and parity guards.
-- **Live Archive Scale, Deduplicated Source Ledger & Interactive Guides (5,776 total verified sources across `src/data/sources.ts`; 3,320 verified images; 214 timeline entries; 11 verified resident records — 6 historic & 5 modern):** Consolidates duplicate Hansard references, links all Wave 77–92 plates and archival transcriptions, and documents the three primary interactive guides in the web app:
+- **Live Archive Scale, Deduplicated Source Ledger & Interactive Guides (5,823 total verified sources across `src/data/sources.ts`; 3,359 verified images; 214 timeline entries; 11 verified resident records — 6 historic & 5 modern):** Consolidates duplicate Hansard references, links all Wave 77–92 plates and archival transcriptions, and documents the three primary interactive guides in the web app:
   - **66 Local Stories (`src/data/localStories.ts`):** Walking-distance illustrated narratives across Bucknall, Hanley, Abbey Hulton, Milton, Bagnall, and the upper Caldon Canal, paired with per-story static JSON manifests (`public/data/stories/*.json`).
   - **78 Audio Tour Tracks (156 MP3 narrations in `public/audio/` & `src/data/audioManifest.json` v5):** Full British Midlands neural narration (Chatterbox-Turbo free open-source TTS, male & female voices at 64 kbps 24 kHz mono) covering all 66 Local Stories and 12 Guided Map Tour stops with paragraph-synchronised highlighting.
   - **Historic Map (141 landmarks & 37 historic overlays in `src/data/mapData.ts`):** Interactive Leaflet corridor map with 6 core + 135 geo-tagged landmarks, 37 historic OS/geology/plan overlays, 14 live WMS & GeoJSON geology/mining/heritage/environmental overlays, 69 BGS onshore boreholes, 83 statutory heritage records, and 2 Guided Tours.
@@ -8607,6 +8613,126 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Newcastle-under-Lyme Octocentenary Grand Tourney (1973) — archival television broadcast still from MACE Archive (MACE Archive: newcastle-under-lyme-octocentenary-grand-tourney (work52375))](../public/images/mace_b4c_82_newcastle_under_lyme_octocentenary_g.jpg)
 *Newcastle-under-Lyme Octocentenary Grand Tourney (1973) — archival television broadcast still from MACE Archive (MACE Archive: newcastle-under-lyme-octocentenary-grand-tourney (work52375))*
+
+
+### Sync #108 — Verified V&A, Europeana & MACE Visuals (39 Plates)
+
+![A Chinese Honeymoon theatrical poster (1901, opened Theatre Royal Hanley October 1899) — David Allen & Sons Ltd. — Victoria and Albert Museum (V&A O1425179)](../public/images/va_w108_o1425179_chinese_honeymoon_theatre_royal_hanley.jpg)
+*A Chinese Honeymoon theatrical poster (1901, opened Theatre Royal Hanley October 1899) — David Allen & Sons Ltd. — Victoria and Albert Museum (V&A O1425179)*
+
+![Hanley theatrical caricature album frontispiece drawing by George Cooke (c.1905) — Victoria and Albert Museum (V&A O86496)](../public/images/va_w108_o86496_cooke_hanley_caricature_album_frontispiece.jpg)
+*Hanley theatrical caricature album frontispiece drawing by George Cooke (c.1905) — Victoria and Albert Museum (V&A O86496)*
+
+![William Mackintosh as Fagin in Oliver Twist at Theatre Royal, Hanley (February 1906) — George Cooke — Victoria and Albert Museum (V&A O86786)](../public/images/va_w108_o86786_cooke_william_mackintosh_fagin_hanley.jpg)
+*William Mackintosh as Fagin in Oliver Twist at Theatre Royal, Hanley (February 1906) — George Cooke — Victoria and Albert Museum (V&A O86786)*
+
+![Morney Cash in Cinderella at Theatre Royal, Hanley (December 1904) — George Cooke — Victoria and Albert Museum (V&A O85180)](../public/images/va_w108_o85180_cooke_morney_cash_cinderella_hanley.jpg)
+*Morney Cash in Cinderella at Theatre Royal, Hanley (December 1904) — George Cooke — Victoria and Albert Museum (V&A O85180)*
+
+![Macnally & Macnally as Broker’s Men in Cinderella at Theatre Royal, Hanley (December 1904) — George Cooke — Victoria and Albert Museum (V&A O86458)](../public/images/va_w108_o86458_cooke_macnally_brokers_men_cinderella_hanley.jpg)
+*Macnally & Macnally as Broker’s Men in Cinderella at Theatre Royal, Hanley (December 1904) — George Cooke — Victoria and Albert Museum (V&A O86458)*
+
+![William F. Grant as Sylvaine in Leah Kleshna at Theatre Royal, Hanley (November 1906) — George Cooke — Victoria and Albert Museum (V&A O86930)](../public/images/va_w108_o86930_cooke_william_grant_sylvaine_hanley.jpg)
+*William F. Grant as Sylvaine in Leah Kleshna at Theatre Royal, Hanley (November 1906) — George Cooke — Victoria and Albert Museum (V&A O86930)*
+
+![William Stephens at Theatre Royal, Hanley (September 1904) — George Cooke — Victoria and Albert Museum (V&A O86311)](../public/images/va_w108_o86311_cooke_william_stephens_theatre_royal_hanley.jpg)
+*William Stephens at Theatre Royal, Hanley (September 1904) — George Cooke — Victoria and Albert Museum (V&A O86311)*
+
+![Charles T. Aldrich at the Grand Theatre of Varieties, Hanley (October 1904) — George Cooke — Victoria and Albert Museum (V&A O85177)](../public/images/va_w108_o85177_cooke_charles_aldrich_grand_theatre_hanley.jpg)
+*Charles T. Aldrich at the Grand Theatre of Varieties, Hanley (October 1904) — George Cooke — Victoria and Albert Museum (V&A O85177)*
+
+![Eugene Stratton at the Grand Theatre of Varieties, Hanley (October 1905) — George Cooke — Victoria and Albert Museum (V&A O85104)](../public/images/va_w108_o85104_cooke_eugene_stratton_grand_theatre_hanley.jpg)
+*Eugene Stratton at the Grand Theatre of Varieties, Hanley (October 1905) — George Cooke — Victoria and Albert Museum (V&A O85104)*
+
+![Jack Pleasants at the Grand Theatre of Varieties, Hanley (September 1906) — George Cooke — Victoria and Albert Museum (V&A O85398)](../public/images/va_w108_o85398_cooke_jack_pleasants_grand_theatre_hanley.jpg)
+*Jack Pleasants at the Grand Theatre of Varieties, Hanley (September 1906) — George Cooke — Victoria and Albert Museum (V&A O85398)*
+
+![Malcolm Scott at the Grand Theatre of Varieties, Hanley (March 1905) — George Cooke — Victoria and Albert Museum (V&A O85088)](../public/images/va_w108_o85088_cooke_malcolm_scott_grand_theatre_hanley.jpg)
+*Malcolm Scott at the Grand Theatre of Varieties, Hanley (March 1905) — George Cooke — Victoria and Albert Museum (V&A O85088)*
+
+![The Great Carlton at the Grand Theatre of Varieties, Hanley (July 1905) — George Cooke — Victoria and Albert Museum (V&A O84872)](../public/images/va_w108_o84872_cooke_great_carlton_grand_theatre_hanley.jpg)
+*The Great Carlton at the Grand Theatre of Varieties, Hanley (July 1905) — George Cooke — Victoria and Albert Museum (V&A O84872)*
+
+![George Gray as the pugilistic parson at the Grand Theatre, Hanley (February 1906) — George Cooke — Victoria and Albert Museum (V&A O84827)](../public/images/va_w108_o84827_cooke_george_gray_grand_theatre_hanley.jpg)
+*George Gray as the pugilistic parson at the Grand Theatre, Hanley (February 1906) — George Cooke — Victoria and Albert Museum (V&A O84827)*
+
+![Neil Kenyon at the Grand Theatre of Varieties, Hanley (September 1906) — George Cooke — Victoria and Albert Museum (V&A O84948)](../public/images/va_w108_o84948_cooke_neil_kenyon_grand_theatre_hanley.jpg)
+*Neil Kenyon at the Grand Theatre of Varieties, Hanley (September 1906) — George Cooke — Victoria and Albert Museum (V&A O84948)*
+
+![Vesta Victoria caricature from George Cooke’s Hanley performance album (10 November 1904) — Victoria and Albert Museum (V&A O85152)](../public/images/va_w108_o85152_cooke_vesta_victoria_hanley_album.jpg)
+*Vesta Victoria caricature from George Cooke’s Hanley performance album (10 November 1904) — Victoria and Albert Museum (V&A O85152)*
+
+![Phil Ray caricature from George Cooke’s Hanley performance album (April 1905) — Victoria and Albert Museum (V&A O84848)](../public/images/va_w108_o84848_cooke_phil_ray_hanley_album.jpg)
+*Phil Ray caricature from George Cooke’s Hanley performance album (April 1905) — Victoria and Albert Museum (V&A O84848)*
+
+![Catalogue of cameos, intaglios, medals, bas-reliefs, busts and small statues, Etruria (1787) — Josiah Wedgwood — Victoria and Albert Museum (V&A O1410485)](../public/images/va_w108_o1410485_wedgwood_1787_etruria_catalogue.jpg)
+*Catalogue of cameos, intaglios, medals, bas-reliefs, busts and small statues, Etruria (1787) — Josiah Wedgwood — Victoria and Albert Museum (V&A O1410485)*
+
+![Josiah Wedgwood II oil portrait by William Owen (c.1800) — Victoria and Albert Museum (V&A O1770233)](../public/images/va_w108_o1770233_josiah_wedgwood_ii_portrait.jpg)
+*Josiah Wedgwood II oil portrait by William Owen (c.1800) — Victoria and Albert Museum (V&A O1770233)*
+
+![The Potteries print by Alma-Tadema (c.1870–1900) — Victoria and Albert Museum (V&A O862817)](../public/images/va_w108_o862817_alma_tadema_the_potteries_print.jpg)
+*The Potteries print by Alma-Tadema (c.1870–1900) — Victoria and Albert Museum (V&A O862817)*
+
+![Visit of Hadrian to the British Potteries satirical print by Alma-Tadema (c.1870–1900) — Victoria and Albert Museum (V&A O862816)](../public/images/va_w108_o862816_alma_tadema_hadrian_british_potteries.jpg)
+*Visit of Hadrian to the British Potteries satirical print by Alma-Tadema (c.1870–1900) — Victoria and Albert Museum (V&A O862816)*
+
+![Powerhouse and Workshop, Wedgwood, Barlaston painting (c.1970) — Victoria and Albert Museum (V&A O1732239)](../public/images/va_w108_o1732239_powerhouse_workshop_wedgwood_barlaston.jpg)
+*Powerhouse and Workshop, Wedgwood, Barlaston painting (c.1970) — Victoria and Albert Museum (V&A O1732239)*
+
+![Stoke-on-Trent ceramic floor tile design album sheet by George Edmund Street (1881) — Victoria and Albert Museum (V&A O1817890)](../public/images/va_w108_o1817890_street_stoke_ceramic_floor_tile_sheet.jpg)
+*Stoke-on-Trent ceramic floor tile design album sheet by George Edmund Street (1881) — Victoria and Albert Museum (V&A O1817890)*
+
+![Stoke-on-Trent geometric floor tile design sheet by George Edmund Street (1881) — Victoria and Albert Museum (V&A O1817889)](../public/images/va_w108_o1817889_street_stoke_geometric_floor_tile_sheet.jpg)
+*Stoke-on-Trent geometric floor tile design sheet by George Edmund Street (1881) — Victoria and Albert Museum (V&A O1817889)*
+
+![Stoke-on-Trent pattern book sheet of plate designs by H. & R. Daniel (1840–1846) — Victoria and Albert Museum (V&A O1682132)](../public/images/va_w108_o1682132_daniel_stoke_plate_designs_pattern_book.jpg)
+*Stoke-on-Trent pattern book sheet of plate designs by H. & R. Daniel (1840–1846) — Victoria and Albert Museum (V&A O1682132)*
+
+![Stoke-on-Trent pattern book sheet of border designs by H. & R. Daniel (1840–1846) — Victoria and Albert Museum (V&A O1682131)](../public/images/va_w108_o1682131_daniel_stoke_border_designs_pattern_book.jpg)
+*Stoke-on-Trent pattern book sheet of border designs by H. & R. Daniel (1840–1846) — Victoria and Albert Museum (V&A O1682131)*
+
+![Burslem transfer-printed pottery design volume sheet (1820–1880) — Victoria and Albert Museum (V&A O560874)](../public/images/va_w108_o560874_burslem_transfer_printed_pottery_volume.jpg)
+*Burslem transfer-printed pottery design volume sheet (1820–1880) — Victoria and Albert Museum (V&A O560874)*
+
+![Burslem transfer-printed pottery design sheet (1820–1880) — Victoria and Albert Museum (V&A O560696)](../public/images/va_w108_o560696_burslem_transfer_printed_pottery_sheet.jpg)
+*Burslem transfer-printed pottery design sheet (1820–1880) — Victoria and Albert Museum (V&A O560696)*
+
+![Design for a ewer, Stoke-on-Trent by Léon-Victor Solon (c.1895) — Victoria and Albert Museum (V&A O74506)](../public/images/va_w108_o74506_solon_ewer_design_stoke_on_trent.jpg)
+*Design for a ewer, Stoke-on-Trent by Léon-Victor Solon (c.1895) — Victoria and Albert Museum (V&A O74506)*
+
+![Page 78 illustration from Staffordshire Knots: The Book of the Bazaar (1895) — The British Library via Europeana](../public/images/europeana_w108_1895_staffordshire_knots_bazaar_p78.jpg)
+*Page 78 illustration from Staffordshire Knots: The Book of the Bazaar (1895) — The British Library via Europeana*
+
+![Page 76 illustration from Staffordshire Knots: The Book of the Bazaar (1895) — The British Library via Europeana](../public/images/europeana_w108_1895_staffordshire_knots_bazaar_p76.jpg)
+*Page 76 illustration from Staffordshire Knots: The Book of the Bazaar (1895) — The British Library via Europeana*
+
+![Illustrated poem from Staffordshire Knots: The Book of the Bazaar (1895) — The British Library via Europeana](../public/images/europeana_w108_1895_staffordshire_knots_bazaar_poem.jpg)
+*Illustrated poem from Staffordshire Knots: The Book of the Bazaar (1895) — The British Library via Europeana*
+
+![Silver-topped drumstick with North Staffordshire Regiment emblem (1890–1920) — Staffordshire Regiment Museum via Europeana](../public/images/europeana_w108_north_staffs_regiment_drumstick_4674.jpg)
+*Silver-topped drumstick with North Staffordshire Regiment emblem (1890–1920) — Staffordshire Regiment Museum via Europeana*
+
+![Silver-topped drumstick pair with North Staffordshire Regiment emblem (1890–1920) — Staffordshire Regiment Museum via Europeana](../public/images/europeana_w108_north_staffs_regiment_drumstick_4675.jpg)
+*Silver-topped drumstick pair with North Staffordshire Regiment emblem (1890–1920) — Staffordshire Regiment Museum via Europeana*
+
+![The Coronation Celebrations in Leek (1953) — archival film poster still from MACE Archive (coronation-celebrations-leek)](../public/images/mace_w108_1953_coronation_celebrations_leek.jpg)
+*The Coronation Celebrations in Leek (1953) — archival film poster still from MACE Archive (coronation-celebrations-leek)*
+
+![Midlands News: 01.05.1961: Amateur radio enthusiasts rally at Trentham Gardens (1961) — archival film still from MACE Archive](../public/images/mace_w108_1961_amateur_radio_enthusiasts_rally_trentham.jpg)
+*Midlands News: 01.05.1961: Amateur radio enthusiasts rally at Trentham Gardens (1961) — archival film still from MACE Archive*
+
+![Midlands News: 18.08.1966: George Eastham transferred to Stoke City (1966) — archival film still from MACE Archive](../public/images/mace_w108_1966_george_eastham_stoke_city.jpg)
+*Midlands News: 18.08.1966: George Eastham transferred to Stoke City (1966) — archival film still from MACE Archive*
+
+![ATV Today: 30.11.1972: Gordon Banks Interview (1972) — archival film still from MACE Archive](../public/images/mace_w108_1972_gordon_banks_interview.jpg)
+*ATV Today: 30.11.1972: Gordon Banks Interview (1972) — archival film still from MACE Archive*
+
+![Shouts For City! Stoke City FC archival film (1975) — poster still from MACE Archive](../public/images/mace_w108_1975_shouts_for_city_stoke.jpg)
+*Shouts For City! Stoke City FC archival film (1975) — poster still from MACE Archive*
+
+![Central News East: 10.01.1985: Gordon Banks (1985) — archival film still from MACE Archive](../public/images/mace_w108_1985_central_news_gordon_banks.jpg)
+*Central News East: 10.01.1985: Gordon Banks (1985) — archival film still from MACE Archive*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 

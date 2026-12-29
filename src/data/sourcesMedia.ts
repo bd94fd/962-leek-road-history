@@ -21699,4 +21699,355 @@ export const MEDIA_SOURCES = {
     accessNote:
       'County Archaeology Department photograph (c.1960–1970) showing the entrance and porch of Ash Hall, Werrington; its archive caption cites an 1837 build date, kept distinct from Historic England NHLE 1204508 ("Circa 1841").',
   },
+  va_w108_o1425179: {
+    id: 'va_w108_o1425179',
+    label:
+      'Victoria and Albert Museum (V&A O1425179 / S.645-2017): A Chinese Honeymoon poster (1901, David Allen & Sons Ltd.; opened Theatre Royal Hanley Oct 1899)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1425179 (S.645-2017)',
+    url: 'https://collections.vam.ac.uk/item/O1425179/',
+  },
+  va_w108_o86496: {
+    id: 'va_w108_o86496',
+    label:
+      'Victoria and Albert Museum (V&A O86496 / S.392:55-2002): George Cooke Hanley caricature album frontispiece drawing (c.1905)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O86496 (S.392:55-2002)',
+    url: 'https://collections.vam.ac.uk/item/O86496/',
+  },
+  va_w108_o86786: {
+    id: 'va_w108_o86786',
+    label:
+      'Victoria and Albert Museum (V&A O86786 / S.393:23-2002): George Cooke drawing of William Mackintosh as Fagin in Oliver Twist, Theatre Royal Hanley (February 1906)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O86786 (S.393:23-2002)',
+    url: 'https://collections.vam.ac.uk/item/O86786/',
+  },
+  va_w108_o85180: {
+    id: 'va_w108_o85180',
+    label:
+      'Victoria and Albert Museum (V&A O85180 / S.392:41-2002): George Cooke drawing of Morney Cash in Cinderella, Theatre Royal Hanley (December 1904)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O85180 (S.392:41-2002)',
+    url: 'https://collections.vam.ac.uk/item/O85180/',
+  },
+  va_w108_o86458: {
+    id: 'va_w108_o86458',
+    label:
+      'Victoria and Albert Museum (V&A O86458 / S.392:43-2002): George Cooke drawing of Macnally & Macnally as Broker’s Men in Cinderella, Theatre Royal Hanley (December 1904)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O86458 (S.392:43-2002)',
+    url: 'https://collections.vam.ac.uk/item/O86458/',
+  },
+  va_w108_o86930: {
+    id: 'va_w108_o86930',
+    label:
+      'Victoria and Albert Museum (V&A O86930 / S.393:40-2002): George Cooke drawing of William F. Grant as Sylvaine in Leah Kleshna, Theatre Royal Hanley (November 1906)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O86930 (S.393:40-2002)',
+    url: 'https://collections.vam.ac.uk/item/O86930/',
+  },
+  va_w108_o86311: {
+    id: 'va_w108_o86311',
+    label:
+      'Victoria and Albert Museum (V&A O86311 / S.392:16-2002): George Cooke drawing of William Stephens at Theatre Royal Hanley (September 1904)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O86311 (S.392:16-2002)',
+    url: 'https://collections.vam.ac.uk/item/O86311/',
+  },
+  va_w108_o85177: {
+    id: 'va_w108_o85177',
+    label:
+      'Victoria and Albert Museum (V&A O85177 / S.392:22-2002): George Cooke drawing of Charles T. Aldrich at Grand Theatre of Varieties, Hanley (October 1904)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O85177 (S.392:22-2002)',
+    url: 'https://collections.vam.ac.uk/item/O85177/',
+  },
+  va_w108_o85104: {
+    id: 'va_w108_o85104',
+    label:
+      'Victoria and Albert Museum (V&A O85104 / S.393:30-2002): George Cooke drawing of Eugene Stratton at Grand Theatre of Varieties, Hanley (October 1905)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O85104 (S.393:30-2002)',
+    url: 'https://collections.vam.ac.uk/item/O85104/',
+  },
+  va_w108_o85398: {
+    id: 'va_w108_o85398',
+    label:
+      'Victoria and Albert Museum (V&A O85398 / S.393:28-2002): George Cooke drawing of Jack Pleasants at Grand Theatre of Varieties, Hanley (September 1906)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O85398 (S.393:28-2002)',
+    url: 'https://collections.vam.ac.uk/item/O85398/',
+  },
+  va_w108_o85088: {
+    id: 'va_w108_o85088',
+    label:
+      'Victoria and Albert Museum (V&A O85088 / S.392:42-2002): George Cooke drawing of Malcolm Scott at Grand Theatre of Varieties, Hanley (March 1905)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O85088 (S.392:42-2002)',
+    url: 'https://collections.vam.ac.uk/item/O85088/',
+  },
+  va_w108_o84872: {
+    id: 'va_w108_o84872',
+    label:
+      'Victoria and Albert Museum (V&A O84872 / S.393:10-2002): George Cooke drawing of The Great Carlton at Grand Theatre of Varieties, Hanley (July 1905)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O84872 (S.393:10-2002)',
+    url: 'https://collections.vam.ac.uk/item/O84872/',
+  },
+  va_w108_o84827: {
+    id: 'va_w108_o84827',
+    label:
+      'Victoria and Albert Museum (V&A O84827 / S.393:4-2002): George Cooke drawing of George Gray as pugilistic parson at Grand Theatre, Hanley (February 1906)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O84827 (S.393:4-2002)',
+    url: 'https://collections.vam.ac.uk/item/O84827/',
+  },
+  va_w108_o84948: {
+    id: 'va_w108_o84948',
+    label:
+      'Victoria and Albert Museum (V&A O84948 / S.393:31-2002): George Cooke drawing of Neil Kenyon at Grand Theatre of Varieties, Hanley (September 1906)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O84948 (S.393:31-2002)',
+    url: 'https://collections.vam.ac.uk/item/O84948/',
+  },
+  va_w108_o85152: {
+    id: 'va_w108_o85152',
+    label:
+      'Victoria and Albert Museum (V&A O85152 / S.392:33-2002): George Cooke caricature of Vesta Victoria from Hanley performance album (10 November 1904)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O85152 (S.392:33-2002)',
+    url: 'https://collections.vam.ac.uk/item/O85152/',
+  },
+  va_w108_o84848: {
+    id: 'va_w108_o84848',
+    label:
+      'Victoria and Albert Museum (V&A O84848 / S.393:7-2002): George Cooke caricature of Phil Ray from Hanley performance album (April 1905)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O84848 (S.393:7-2002)',
+    url: 'https://collections.vam.ac.uk/item/O84848/',
+  },
+  va_w108_o1410485: {
+    id: 'va_w108_o1410485',
+    label:
+      'Victoria and Albert Museum (V&A O1410485 / 38041800153355): Josiah Wedgwood, Catalogue of cameos, intaglios, medals, bas-reliefs, busts and small statues, Etruria (1787)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1410485 (38041800153355)',
+    url: 'https://collections.vam.ac.uk/item/O1410485/',
+  },
+  va_w108_o1770233: {
+    id: 'va_w108_o1770233',
+    label:
+      'Victoria and Albert Museum (V&A O1770233 / WE.4169-2014): William Owen, oil portrait of Josiah Wedgwood II (c.1800)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1770233 (WE.4169-2014)',
+    url: 'https://collections.vam.ac.uk/item/O1770233/',
+  },
+  va_w108_o862817: {
+    id: 'va_w108_o862817',
+    label:
+      'Victoria and Albert Museum (V&A O862817 / E.5145-1904): Alma-Tadema, The Potteries print (c.1870–1900)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O862817 (E.5145-1904)',
+    url: 'https://collections.vam.ac.uk/item/O862817/',
+  },
+  va_w108_o862816: {
+    id: 'va_w108_o862816',
+    label:
+      'Victoria and Albert Museum (V&A O862816 / E.5146-1904): Alma-Tadema, Visit of Hadrian to the British Potteries satirical print (c.1870–1900)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O862816 (E.5146-1904)',
+    url: 'https://collections.vam.ac.uk/item/O862816/',
+  },
+  va_w108_o1732239: {
+    id: 'va_w108_o1732239',
+    label:
+      'Victoria and Albert Museum (V&A O1732239 / WE.4127-2014): Powerhouse and Workshop, Wedgwood, Barlaston painting (c.1970)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1732239 (WE.4127-2014)',
+    url: 'https://collections.vam.ac.uk/item/O1732239/',
+  },
+  va_w108_o1817890: {
+    id: 'va_w108_o1817890',
+    label:
+      'Victoria and Albert Museum (V&A O1817890 / E.265:45-2026): George Edmund Street, Stoke-on-Trent ceramic floor tile design album sheet (1881)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1817890 (E.265:45-2026)',
+    url: 'https://collections.vam.ac.uk/item/O1817890/',
+  },
+  va_w108_o1817889: {
+    id: 'va_w108_o1817889',
+    label:
+      'Victoria and Albert Museum (V&A O1817889 / E.265:44-2026): George Edmund Street, Stoke-on-Trent geometric floor tile design sheet (1881)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1817889 (E.265:44-2026)',
+    url: 'https://collections.vam.ac.uk/item/O1817889/',
+  },
+  va_w108_o1682132: {
+    id: 'va_w108_o1682132',
+    label:
+      'Victoria and Albert Museum (V&A O1682132 / E.287-2022): H. & R. Daniel, Stoke-on-Trent pattern book sheet of plate designs (1840–1846)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1682132 (E.287-2022)',
+    url: 'https://collections.vam.ac.uk/item/O1682132/',
+  },
+  va_w108_o1682131: {
+    id: 'va_w108_o1682131',
+    label:
+      'Victoria and Albert Museum (V&A O1682131 / E.286-2022): H. & R. Daniel, Stoke-on-Trent pattern book sheet of border designs (1840–1846)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O1682131 (E.286-2022)',
+    url: 'https://collections.vam.ac.uk/item/O1682131/',
+  },
+  va_w108_o560874: {
+    id: 'va_w108_o560874',
+    label:
+      'Victoria and Albert Museum (V&A O560874 / E.1068-1973): Burslem transfer-printed pottery design volume sheet (1820–1880)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O560874 (E.1068-1973)',
+    url: 'https://collections.vam.ac.uk/item/O560874/',
+  },
+  va_w108_o560696: {
+    id: 'va_w108_o560696',
+    label:
+      'Victoria and Albert Museum (V&A O560696 / E.1246-1973): Burslem transfer-printed pottery design sheet (1820–1880)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O560696 (E.1246-1973)',
+    url: 'https://collections.vam.ac.uk/item/O560696/',
+  },
+  va_w108_o74506: {
+    id: 'va_w108_o74506',
+    label:
+      'Victoria and Albert Museum (V&A O74506 / E.777-1978): Léon-Victor Solon, Design for a ewer, Stoke-on-Trent (c.1895)',
+    repository: 'Victoria and Albert Museum',
+    sourceTier: 'primary',
+    archiveRef: 'V&A O74506 (E.777-1978)',
+    url: 'https://collections.vam.ac.uk/item/O74506/',
+  },
+  europeana_w108_11232733963: {
+    id: 'europeana_w108_11232733963',
+    label:
+      'Europeana / The British Library (2059209/data_sounds_11232733963): Page 78 illustration from Staffordshire Knots: The Book of the Bazaar (1895)',
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/data_sounds_11232733963',
+    url: 'https://www.europeana.eu/item/2059209/data_sounds_11232733963',
+  },
+  europeana_w108_11231405534: {
+    id: 'europeana_w108_11231405534',
+    label:
+      'Europeana / The British Library (2059209/data_sounds_11231405534): Page 76 illustration from Staffordshire Knots: The Book of the Bazaar (1895)',
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/data_sounds_11231405534',
+    url: 'https://www.europeana.eu/item/2059209/data_sounds_11231405534',
+  },
+  europeana_w108_11230742444: {
+    id: 'europeana_w108_11230742444',
+    label:
+      'Europeana / The British Library (2059209/5516_11230742444_f81d75a540_o_jpg): Illustrated poem from Staffordshire Knots: The Book of the Bazaar (1895)',
+    repository: 'Europeana / The British Library',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 2059209/5516_11230742444_f81d75a540_o_jpg',
+    url: 'https://www.europeana.eu/item/2059209/5516_11230742444_f81d75a540_o_jpg',
+  },
+  europeana_w108_minim_uk_4674: {
+    id: 'europeana_w108_minim_uk_4674',
+    label:
+      'Europeana / Staffordshire Regiment Museum (09102/_MINIM_UK_4674): Silver-topped drumstick with North Staffordshire Regiment emblem (c.1890–1920)',
+    repository: 'Europeana / Staffordshire Regiment Museum',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 09102/_MINIM_UK_4674',
+    url: 'https://www.europeana.eu/item/09102/_MINIM_UK_4674',
+  },
+  europeana_w108_minim_uk_4675: {
+    id: 'europeana_w108_minim_uk_4675',
+    label:
+      'Europeana / Staffordshire Regiment Museum (09102/_MINIM_UK_4675): Silver-topped drumstick pair with North Staffordshire Regiment emblem (c.1890–1920)',
+    repository: 'Europeana / Staffordshire Regiment Museum',
+    sourceTier: 'primary',
+    archiveRef: 'Europeana 09102/_MINIM_UK_4675',
+    url: 'https://www.europeana.eu/item/09102/_MINIM_UK_4675',
+  },
+  mace_w108_coronation_celebrations_leek: {
+    id: 'mace_w108_coronation_celebrations_leek',
+    label:
+      'Media Archive for Central England (MACE): The Coronation Celebrations in Leek (1953, playable archival film)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: coronation-celebrations-leek',
+    url: 'https://www.macearchive.org/films/coronation-celebrations-leek',
+  },
+  mace_w108_midlands_news_01051961_radio_rally: {
+    id: 'mace_w108_midlands_news_01051961_radio_rally',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 01.05.1961: Amateur radio enthusiasts rally at Trentham Gardens (1961, playable film)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-01051961-amateur-radio-enthusiasts-rally',
+    url: 'https://www.macearchive.org/films/midlands-news-01051961-amateur-radio-enthusiasts-rally',
+  },
+  mace_w108_midlands_news_18081966_george_eastham: {
+    id: 'mace_w108_midlands_news_18081966_george_eastham',
+    label:
+      'Media Archive for Central England (MACE): Midlands News: 18.08.1966: George Eastham transferred to Stoke City (1966, playable film)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: midlands-news-18081966-george-eastham-transferred-stoke-city',
+    url: 'https://www.macearchive.org/films/midlands-news-18081966-george-eastham-transferred-stoke-city',
+  },
+  mace_w108_atv_today_30111972_gordon_banks: {
+    id: 'mace_w108_atv_today_30111972_gordon_banks',
+    label:
+      'Media Archive for Central England (MACE): ATV Today: 30.11.1972: Gordon Banks Interview (1972, playable film)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: atv-today-30111972-gordon-banks-interview',
+    url: 'https://www.macearchive.org/films/atv-today-30111972-gordon-banks-interview',
+  },
+  mace_w108_shouts_city_1975: {
+    id: 'mace_w108_shouts_city_1975',
+    label:
+      'Media Archive for Central England (MACE): Shouts For City! (1975, Stoke City FC playable film)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: shouts-city',
+    url: 'https://www.macearchive.org/films/shouts-city',
+  },
+  mace_w108_central_news_east_10011985_gordon_banks: {
+    id: 'mace_w108_central_news_east_10011985_gordon_banks',
+    label:
+      'Media Archive for Central England (MACE): Central News East: 10.01.1985: Gordon Banks (1985, playable film)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE Archive: central-news-east-10011985-gordon-banks',
+    url: 'https://www.macearchive.org/films/central-news-east-10011985-gordon-banks',
+  },
 } as const satisfies Record<string, SourceRecord>;
