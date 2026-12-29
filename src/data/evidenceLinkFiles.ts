@@ -1864,6 +1864,29 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1963_webberleys_from_parliament_square_38508.jpg',
     'pasttrack_1963_webberleys_shop_percy_street_hanle_38730.jpg',
   ],
+  '1902-bucknall-hanley-infant-mortality-voluntary-nursing': [
+    'pasttrack_1928_st_johns_ambulance_brigade_brittains_c_49491.jpg',
+  ],
+  '1907-hanley-department-stores-and-telephone-hub': [
+    'potteries_2009_front_telephone_buildings_corner_m_pot022.jpg',
+    'pasttrack_1963_fountain_square_from_stafford_street_han_38613.jpg',
+  ],
+  '1948-stoke-bucknall-nhs-district-nursing-handover': [
+    'pasttrack_1945_american_red_cross_hanley_39710.jpg',
+    'pasttrack_1950s_midwife_rhoda_hordern_bucknall_21428.jpg',
+  ],
+  '1964-hanley-lamb-street-precinct-and-std-exchange': [
+    'pasttrack_1963_lewis_department_store_fountain_sq_38503.jpg',
+    'pasttrack_1963_piccadilly_hanley_38612.jpg',
+    'pasttrack_1963_lamb_street_hanley_38592.jpg',
+  ],
+  '1964-bucknall-nursing-hq-welfare-clinics-clean-air': [
+    'pasttrack_1964_nursing_headquarters_marychurch_38930.jpg',
+    'commons_2017_st_marys_church_bucknall_2.jpg',
+  ],
+  '1986-hanley-pedestrianisation-and-department-store-closures': [
+    'pasttrack_1974_lamb_street_precinct_hanley_17666.jpg',
+  ],
 };
 
 /**

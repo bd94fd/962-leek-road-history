@@ -20270,4 +20270,734 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Digitised 1915 fingerprinting publication by Dr Henry Faulds, printed in Hanley by Wood, Mitchell & Co. Ltd.',
   },
+
+  // --- Track A: Hanley High Street, Department Stores, Pedestrianisation & Telephone Exchange (34 net-new verified primary/official records, 1815–2001) ---
+  lg_28005_bratt_dyke_dissolution_1907: {
+    id: 'lg_28005_bratt_dyke_dissolution_1907',
+    label:
+      'The London Gazette (Issue 28005, p. 1953, 19 March 1907): Dissolution of partnership between Henry Bratt and Oliver Dyke, drapers and furnishers, Stafford Street, Hanley',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28005, p. 1953 (19 March 1907)',
+    url: 'https://www.thegazette.co.uk/London/issue/28005/page/1953',
+    accessNote:
+      'Statutory partnership notice recording the retirement of Henry Bratt and continuation of the Stafford Street, Hanley department store by Oliver Dyke trading as Bratt & Dyke.',
+  },
+  lg_34270_mcilroys_hanley_mvl_1936: {
+    id: 'lg_34270_mcilroys_hanley_mvl_1936',
+    label:
+      'The London Gazette (Issue 34270, p. 2186, 3 April 1936): McIlroys Stores (Hanley) Ltd members’ voluntary liquidation creditors notice',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34270, p. 2186 (3 April 1936)',
+    url: 'https://www.thegazette.co.uk/London/issue/34270/page/2186',
+    accessNote:
+      'Solvent members’ voluntary liquidation notice issued by liquidator R. E. Clark of 17 Albion Street, Hanley, noting all creditors paid in full following acquisition by Lewis’s.',
+  },
+  lg_34284_mcilroys_bon_marche_1936: {
+    id: 'lg_34284_mcilroys_bon_marche_1936',
+    label:
+      'The London Gazette (Issue 34284, p. 3175, 15 May 1936): McIlroys Stores (Hanley) Ltd final general meeting at the Bon Marche Ballroom, Hanley',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34284, p. 3175 (15 May 1936)',
+    url: 'https://www.thegazette.co.uk/London/issue/34284/page/3175',
+    accessNote:
+      'Statutory notice convening the final winding-up meeting of McIlroys Stores (Hanley) Ltd on 22 June 1936 at the Bon Marche Ballroom, Hanley.',
+  },
+  sro_d1798_684_24_14_bratt_dyke_stafford_1964: {
+    id: 'sro_d1798_684_24_14_bratt_dyke_stafford_1964',
+    label:
+      'Staffordshire Record Office (D1798/684/24/14, 1964): Sale agreement for Greengate Street and St Mary’s Gate, Stafford between Smith and Bratt & Dyke',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1798/684/24/14 (1964)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/93c2d5e5-e2b1-4c8e-a762-8422ecee80c3/',
+    accessNote:
+      'Primary property sale agreement documenting Hanley department store Bratt & Dyke’s regional branch expansion into Stafford.',
+  },
+  lg_46196_bratt_dyke_stafford_street_1974: {
+    id: 'lg_46196_bratt_dyke_stafford_street_1974',
+    label:
+      'The London Gazette (Issue 46196, p. 1311, 31 January 1974): HM Land Registry freehold title registration for 49 and 51 Stafford Street, Hanley by Bratt & Dyke Ltd',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46196, p. 1311 (31 January 1974)',
+    url: 'https://www.thegazette.co.uk/London/issue/46196/page/1311',
+    accessNote:
+      'Statutory HM Land Registry notice recording freehold registration of 49 and 51 Stafford Street, Hanley in the name of Bratt & Dyke Ltd.',
+  },
+  lg_48277_huntbach_liquidation_1980: {
+    id: 'lg_48277_huntbach_liquidation_1980',
+    label:
+      'The London Gazette (Issue 48277, p. 11508, 13 August 1980): Appointment of liquidator for M. Huntbach & Co Ltd (registered at Littlewoods J.M. Centre, Liverpool)',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48277, p. 11508 (13 August 1980)',
+    url: 'https://www.thegazette.co.uk/London/issue/48277/page/11508',
+    accessNote:
+      'Corporate liquidation notice closing the dormant entity of historic Hanley department store M. Huntbach & Co Ltd under Littlewoods ownership.',
+  },
+  lg_48569_bratt_dyke_stafford_dissolution_1981: {
+    id: 'lg_48569_bratt_dyke_stafford_dissolution_1981',
+    label:
+      'The London Gazette (Issue 48569, p. 4641, 31 March 1981): Strike-off and dissolution of Bratt & Dyke (Stafford) Ltd',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48569, p. 4641 (31 March 1981)',
+    url: 'https://www.thegazette.co.uk/London/issue/48569/page/4641',
+    accessNote:
+      'Companies Registry notice recording the strike-off and dissolution of Bratt & Dyke (Stafford) Ltd.',
+  },
+  lg_53025_bratt_dyke_receivership_1992: {
+    id: 'lg_53025_bratt_dyke_receivership_1992',
+    label:
+      'The London Gazette (Issue 53025, p. 14168, 20 August 1992): Joint Administrative Receivers appointed for Bratt & Dyke Ltd (Reg. 246753, Department Store)',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 53025, p. 14168 (20 August 1992)',
+    url: 'https://www.thegazette.co.uk/London/issue/53025/page/14168',
+    accessNote:
+      'Corporate receivership notice recording the appointment of Joint Administrative Receivers for Bratt & Dyke Ltd (Company No. 246753) by Hill Samuel Bank.',
+  },
+  hansard_1937_12_22_distributive_trades_hanley: {
+    id: 'hansard_1937_12_22_distributive_trades_hanley',
+    label:
+      'UK Parliament Hansard (HC Deb 22 December 1937, Vol. 330): Conditions of Employment in the Distributive Trades citing Hanley department store union agreements',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 December 1937, Vol. 330',
+    url: 'https://hansard.parliament.uk/Commons/1937-12-22/debates/0ed15d9b-13b4-452b-8d1e-90cedf372654/ConditionsOfEmploymentInTheDistributiveTrades',
+    accessNote:
+      'House of Commons debate documenting union collective agreements covering shopworkers at 17 major provincial department stores including Hanley.',
+  },
+  he_listed_1195851_tontine_shops_hanley: {
+    id: 'he_listed_1195851_tontine_shops_hanley',
+    label:
+      'Historic England National Heritage List (NHLE 1195851, listed 2 October 1951): The Tontine Shops, Hanley (Grade II Listed Building)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1195851 (Grade II, listed 2 October 1951)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195851',
+    accessNote:
+      'Statutory Grade II listing entry for The Tontine Shops in central Hanley, preserving early commercial frontage on Tontine Street and Tontine Square.',
+  },
+  tna_bt43_72_361927_bold_piccadilly_1881: {
+    id: 'tna_bt43_72_361927_bold_piccadilly_1881',
+    label:
+      'The National Archives (BT 43/72/361927, C13161726, 19 February 1881): Ornamental Design Registration 361927 by S. S. Bold, 45 Piccadilly, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 43/72/361927 (C13161726, 19 February 1881)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C13161726/',
+    accessNote:
+      'Board of Trade ornamental design register entry filed by S. S. Bold of 45 Piccadilly, Hanley, attesting to Victorian commercial trading on Piccadilly.',
+  },
+  sca_sd4842_34_13_lowndes_fountain_sq_1898: {
+    id: 'sca_sd4842_34_13_lowndes_fountain_sq_1898',
+    label:
+      'Stoke-on-Trent City Archives (SD4842/34/13, 19 April 1898): Probate of the will of Joseph Lowndes of Fountain Square, Hanley',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD4842/34/13 (19 April 1898)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/e519a9f5-4789-4dea-92a3-9ef7384b9c20/',
+    accessNote:
+      'Primary probate record documenting property and commercial residence at Fountain Square, Hanley at the close of the nineteenth century.',
+  },
+  sro_d3438_29_piccadilly_shop_offices_1931: {
+    id: 'sro_d3438_29_piccadilly_shop_offices_1931',
+    label:
+      'Staffordshire Record Office (D3438/29, 1931): Illustrated sale particulars for shop and office premises on Piccadilly, Hanley',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3438/29 (1931)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/df6916ed-9911-4cd5-b38d-dd56a9938bb3/',
+    accessNote:
+      'Illustrated interwar estate sale particulars documenting retail shop and upper-floor office accommodation along Piccadilly, Hanley.',
+  },
+  sro_d4452_4_12_4_48_piccadilly_deeds: {
+    id: 'sro_d4452_4_12_4_48_piccadilly_deeds',
+    label:
+      'Staffordshire Record Office (D4452/4/12/4, 1815–1973): Title deeds for No. 48 Piccadilly, Hanley (Browns Chemists to H. Wilson Properties)',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4452/4/12/4 (1815–1973)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/d7c2d823-31df-4fa1-94ac-e22bd16442b5/',
+    accessNote:
+      'Title deed bundle spanning 158 years of commercial ownership at 48 Piccadilly, Hanley, from Regency plots through Browns Chemists to H. Wilson Properties.',
+  },
+  sro_4531_6_6_fountain_square_plan: {
+    id: 'sro_4531_6_6_fountain_square_plan',
+    label:
+      'Staffordshire Record Office (4531/6, n.d.): Architectural tracing plan of ground to third floors of No. 6 Fountain Square, Hanley',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/6 (n.d.)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/7f554564-2d57-4544-94e8-b49402fb4fba/',
+    accessNote:
+      'Primary architectural floor-plan tracing detailing the four-storey commercial layout of No. 6 Fountain Square, Hanley.',
+  },
+  sro_d1502_21_29_huntbach_goodson_access: {
+    id: 'sro_d1502_21_29_huntbach_goodson_access',
+    label:
+      'Staffordshire Record Office (D1502/21/29, 1958 & 1961): Plan and correspondence on rear commercial access off Huntbach Street and Goodson Street, Hanley',
+    repository: 'Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1502/21/29 (1958 & 1961)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/bb402e91-904d-402f-9b7f-3eb373f68d4d/',
+    accessNote:
+      'Postwar commercial access plan and solicitors’ correspondence concerning service passages behind Huntbach Street and Goodson Street, Hanley.',
+  },
+  hansard_1958_05_07_harriet_slater_hanley_shopping: {
+    id: 'hansard_1958_05_07_harriet_slater_hanley_shopping',
+    label:
+      'UK Parliament Hansard (HC Deb 7 May 1958, Vol. 587): Harriet Slater MP on Hanley’s shopping centre and postwar town-centre redevelopment plan',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 7 May 1958, Vol. 587',
+    url: 'https://hansard.parliament.uk/Commons/1958-05-07/debates/d7db3d50-60a6-4bdd-9639-a25a7c4df0af/LocalGovernment(Re-Committed)Bill',
+    accessNote:
+      'Commons speech by Stoke-on-Trent North MP Harriet Slater describing Hanley as the principal shopping centre of the Potteries and outlining postwar redevelopment plans.',
+  },
+  lg_43270_lamb_street_draft_stopping_up_1964: {
+    id: 'lg_43270_lamb_street_draft_stopping_up_1964',
+    label:
+      'The London Gazette (Issue 43270, p. 2267, 13 March 1964): Ministry of Transport draft order stopping up Lamb Street, Hanley for Taylor Woodrow shops and pedestrian precinct',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43270, p. 2267 (13 March 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43270/page/2267',
+    accessNote:
+      'Statutory section 153 Town and Country Planning Act notice (Ref. HL 70/200/01) proposing to stop up Lamb Street, Hanley for Taylor Woodrow Industrial Estates Ltd shops and pedestrian precinct.',
+  },
+  tna_mt78_245_21_lamb_street_order_1964: {
+    id: 'tna_mt78_245_21_lamb_street_order_1964',
+    label:
+      'The National Archives (MT 78/245/21, C10548270, 19 June 1964): Sealed Ministry of Transport Order No. 1 1964 stopping up Lamb Street, Hanley (with map)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 78/245/21 (C10548270, 19 June 1964)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C10548270/',
+    accessNote:
+      'Sealed Ministry of Transport stopping-up order and accompanying street map permanently closing Lamb Street to through traffic for Hanley’s new shopping precinct.',
+  },
+  lg_43373_lamb_street_final_order_1964: {
+    id: 'lg_43373_lamb_street_final_order_1964',
+    label:
+      'The London Gazette (Issue 43373, p. 5732, 3 July 1964): Final statutory notice confirming the Lamb Street, Hanley stopping-up order',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43373, p. 5732 (3 July 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43373/page/5732',
+    accessNote:
+      'Confirmation notice publishing the sealed Ministry of Transport order stopping up Lamb Street, Hanley for pedestrianised retail redevelopment.',
+  },
+  lg_46525_fountain_square_traffic_order_1975: {
+    id: 'lg_46525_fountain_square_traffic_order_1975',
+    label:
+      'The London Gazette (Issue 46525, p. 3945, 24 March 1975): Traffic Regulation (No. 1) Order 1975 prohibiting waiting at any time in Fountain Square, Hanley',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46525, p. 3945 (24 March 1975)',
+    url: 'https://www.thegazette.co.uk/London/issue/46525/page/3945',
+    accessNote:
+      'City of Stoke-on-Trent traffic order banning all-hours waiting in Fountain Square, Hanley as central retail traffic management tightened.',
+  },
+  lg_46743_hanley_buses_only_loop_1975: {
+    id: 'lg_46743_hanley_buses_only_loop_1975',
+    label:
+      'The London Gazette (Issue 46743, p. 14703, 20 November 1975): Experimental Traffic Regulation (No. 3) Order 1975 creating buses-only lanes and one-way loop in central Hanley',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46743, p. 14703 (20 November 1975)',
+    url: 'https://www.thegazette.co.uk/London/issue/46743/page/14703',
+    accessNote:
+      'Experimental traffic order establishing buses-only priority lanes and a one-way circulation loop across Hanley’s shopping centre.',
+  },
+  lg_50482_hanley_pedestrianisation_order_1986: {
+    id: 'lg_50482_hanley_pedestrianisation_order_1986',
+    label:
+      'The London Gazette (Issue 50482, p. 4942, 10 April 1986): Landmark Hanley town-centre pedestrianisation order (Fountain Square, Piccadilly, Tontine Square, Upper Market Square, Parliament Row)',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 50482, p. 4942 (10 April 1986)',
+    url: 'https://www.thegazette.co.uk/London/issue/50482/page/4942',
+    accessNote:
+      'Statutory traffic order formally pedestrianising Fountain Square, Piccadilly, Tontine Square, Tontine Street, Upper Market Square, and Parliament Row in Hanley.',
+  },
+  lg_51797_potteries_shopping_centre_parking_1989: {
+    id: 'lg_51797_potteries_shopping_centre_parking_1989',
+    label:
+      'The London Gazette (Issue 51797, p. 7716, 30 June 1989): Off-street Parking Places Order 1989 setting tariffs for the Potteries Shopping Centre Multi-Storey Car Park, Meigh Street, and Birch Terrace',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 51797, p. 7716 (30 June 1989)',
+    url: 'https://www.thegazette.co.uk/London/issue/51797/page/7716',
+    accessNote:
+      'Municipal parking order published alongside the opening of the Potteries Shopping Centre in Hanley, setting car and coach park tariffs.',
+  },
+  lg_53107_hanley_pedestrian_zone_ban_1992: {
+    id: 'lg_53107_hanley_pedestrian_zone_ban_1992',
+    label:
+      'The London Gazette (Issue 53107, p. 19152, 13 November 1992): 1992 Amendment Order imposing 10am–4pm Monday–Saturday vehicle ban across Hanley’s pedestrianised retail core',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 53107, p. 19152 (13 November 1992)',
+    url: 'https://www.thegazette.co.uk/London/issue/53107/page/19152',
+    accessNote:
+      'Statutory amendment order enforcing strict daytime vehicle exclusions across Hanley’s pedestrianised shopping streets.',
+  },
+  he_listed_1195853_telephone_buildings_hanley: {
+    id: 'he_listed_1195853_telephone_buildings_hanley',
+    label:
+      'Historic England National Heritage List (NHLE 1195853, listed 15 March 1993): Telephone Buildings, corner of Marsh Street and Trinity Street, Hanley (Grade II Listed Building)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1195853 (Grade II, listed 15 March 1993)',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195853',
+    accessNote:
+      'Statutory Grade II listing entry for the Edwardian National Telephone Company / GPO Telephone Buildings at Marsh Street and Trinity Street, Hanley.',
+  },
+  hansard_1913_04_16_twyford_hanley_telephone: {
+    id: 'hansard_1913_04_16_twyford_hanley_telephone',
+    label:
+      'UK Parliament Hansard (HC Deb 16 April 1913, Vol. 51): Question on GPO telephone installation delays at Twyford Ltd, Cliffe Vale Potteries, Hanley',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 16 April 1913, Vol. 51',
+    url: 'https://hansard.parliament.uk/Commons/1913-04-16/debates/89fb61ef-9662-482c-96bb-18f2143681c4/TelephoneService',
+    accessNote:
+      'Parliamentary question highlighting Post Office telephone connection delays for Hanley sanitaryware manufacturer Twyford Ltd after the 1912 GPO takeover.',
+  },
+  hansard_1914_05_18_hanley_telephone_area: {
+    id: 'hansard_1914_05_18_hanley_telephone_area',
+    label:
+      'UK Parliament Hansard (HC Deb 18 May 1914, Vol. 62): Postmaster-General confirming the regional hub reach of the Hanley telephone area',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 18 May 1914, Vol. 62',
+    url: 'https://hansard.parliament.uk/Commons/1914-05-18/debates/16daa1de-c55b-4c6d-a468-00c77703223c/TelephoneService',
+    accessNote:
+      'House of Commons reply by the Postmaster-General confirming Hanley’s status as the North Staffordshire telephone hub.',
+  },
+  hansard_1924_07_01_hanley_automatic_exchange: {
+    id: 'hansard_1924_07_01_hanley_automatic_exchange',
+    label:
+      'UK Parliament Hansard (HC Deb 1 July 1924, Vol. 175): Postmaster-General naming Hanley among the first provincial centres converting to automatic telephone switching',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1 July 1924, Vol. 175',
+    url: 'https://hansard.parliament.uk/Commons/1924-07-01/debates/82356114-da7f-4350-95aa-d8c84ff713d1/TelegraphMoney',
+    accessNote:
+      'Telegraph Money Bill debate in which the Postmaster-General placed Hanley in the first wave of provincial automatic telephone exchanges.',
+  },
+  lg_39801_james_hetchells_ism_1953: {
+    id: 'lg_39801_james_hetchells_ism_1953',
+    label:
+      'The London Gazette (Supplement 39801, p. 1524, 17 March 1953): Imperial Service Medal awarded to James Hetchells, Technician Class I, Stoke-on-Trent Telephone Area',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 39801, p. 1524 (17 March 1953)',
+    url: 'https://www.thegazette.co.uk/London/issue/39801/supplement/1524',
+    accessNote:
+      'Honours supplement gazetting the Imperial Service Medal for long GPO engineering service by Technician Class I James Hetchells in the Stoke-on-Trent Telephone Area.',
+  },
+  lg_40171_william_bishop_ism_1954: {
+    id: 'lg_40171_william_bishop_ism_1954',
+    label:
+      'The London Gazette (Supplement 40171, p. 2823, 14 May 1954): Imperial Service Medal awarded to William Thomas Bishop, Technical Officer, Stoke-on-Trent Telephone Area',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 40171, p. 2823 (14 May 1954)',
+    url: 'https://www.thegazette.co.uk/London/issue/40171/supplement/2823',
+    accessNote:
+      'Honours supplement gazetting the Imperial Service Medal for Technical Officer William Thomas Bishop of the Stoke-on-Trent Telephone Area.',
+  },
+  hansard_1959_07_01_stoke_std_exchange: {
+    id: 'hansard_1959_07_01_stoke_std_exchange',
+    label:
+      'UK Parliament Hansard (HC Deb 1 July 1959, Vol. 608): Harriet Slater MP and Postmaster-General Ernest Marples on the new Stoke-on-Trent STD automatic telephone exchange',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 1 July 1959, Vol. 608',
+    url: 'https://hansard.parliament.uk/Commons/1959-07-01/debates/3ae9475c-6f68-414c-a85b-83628b363e85/AutomaticExchangeStoke-On-Trent',
+    accessNote:
+      'Commons exchange confirming plans for a new Subscriber Trunk Dialling (STD) automatic telephone exchange for Stoke-on-Trent projected for 1964–1965.',
+  },
+  hansard_1959_07_08_stross_hanley_exchange: {
+    id: 'hansard_1959_07_08_stross_hanley_exchange',
+    label:
+      'UK Parliament Hansard (HC Deb 8 July 1959, Vol. 608): Dr Barnett Stross MP describing Hanley’s existing telephone exchange as "very old" and "quite unsatisfactory"',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 8 July 1959, Vol. 608',
+    url: 'https://hansard.parliament.uk/Commons/1959-07-08/debates/5804a024-cabf-417d-b389-81a1159d1f6a/NorthStaffordshire',
+    accessNote:
+      'Commons debate in which Stoke-on-Trent Central MP Dr Barnett Stross pressed for modernisation of Hanley’s ageing telephone exchange.',
+  },
+  tna_cabe5_1260_unity_house_hanley_2001: {
+    id: 'tna_cabe5_1260_unity_house_hanley_2001',
+    label:
+      'The National Archives (CABE 5/1260, C17390946, 2001): Commission for Architecture and the Built Environment Design Review file for Unity House Site, Cannon Street, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA CABE 5/1260 (C17390946, 2001)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C17390946/',
+    accessNote:
+      'CABE National Design Review Panel file evaluating twenty-first-century civic redevelopment on the Unity House site off Cannon Street in central Hanley.',
+  },
+
+  // --- Track B: Bucknall & Hanley District Nursing, Domiciliary Midwifery, and Maternal & Infant Welfare (32 net-new verified primary/official records, 1902–1983) ---
+  wellcome_moh_1902_stoke_b30139247: {
+    id: 'wellcome_moh_1902_stoke_b30139247',
+    label:
+      'Wellcome Collection (b30139247 / Work b92hx3rj, 1902): Annual Report of the Medical Officer of Health for Stoke-upon-Trent (infant mortality 162/1,000; Health Visitors urged)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139247 (1902 Stoke-upon-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/b92hx3rj',
+    accessNote:
+      'Digitised 1902 Medical Officer of Health annual report recording 166 infant deaths (162 per 1,000 births) and urging the appointment of trained Health Visitors.',
+  },
+  wellcome_moh_1908_stoke_b30139296: {
+    id: 'wellcome_moh_1908_stoke_b30139296',
+    label:
+      'Wellcome Collection (b30139296 / Work y93herxk, 1908): Annual Report of the Medical Officer of Health for Stoke-upon-Trent (infant mortality 133/1,000; feeding leaflets)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139296 (1908 Stoke-upon-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/y93herxk',
+    accessNote:
+      'Digitised 1908 MOH annual report documenting 145 infant deaths (133 per 1,000 births) and municipal distribution of infant-feeding guidance leaflets.',
+  },
+  wellcome_lgb_1910_infant_mortality_b29006399: {
+    id: 'wellcome_lgb_1910_infant_mortality_b29006399',
+    label:
+      'Wellcome Collection (b29006399 / Work eb3vcu8p, 1910): Local Government Board 39th Annual Report Supplement on Infant and Child Mortality by Dr Arthur Newsholme',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b29006399 (LGB 39th Annual Report Supplement, 1909–1910)',
+    url: 'https://wellcomecollection.org/works/eb3vcu8p',
+    accessNote:
+      'National public-health survey citing Staffordshire County MOH Dr George Reid and recording Hanley’s 1898–1907 ten-year infant mortality average of 195 per 1,000 births (158 in 1908), among the worst in England.',
+  },
+  wellcome_moh_1920_stoke_b30139375: {
+    id: 'wellcome_moh_1920_stoke_b30139375',
+    label:
+      'Wellcome Collection (b30139375 / Work jepjtgka, 1920): Annual Report of the Medical Officer of Health for Stoke-on-Trent (90 midwives notified; IMR 98/1,000)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139375 (1920 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/jepjtgka',
+    accessNote:
+      'Digitised 1920 MOH report recording 90 notified midwives (58% untrained bona fide practitioners), 579 routine and 91 special inspections, Ante-Natal Clinic work, and infant mortality dropping to 98 per 1,000 births.',
+  },
+  wellcome_moh_1921_stoke_b30139387: {
+    id: 'wellcome_moh_1921_stoke_b30139387',
+    label:
+      'Wellcome Collection (b30139387 / Work knnh6gj5, 1921): Annual Report of the Medical Officer of Health for Stoke-on-Trent (six voluntary district nursing associations)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139387 (1921 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/knnh6gj5',
+    accessNote:
+      'Digitised 1921 MOH report listing all six voluntary district nursing associations including the Hanley Nursing Association (2 Nurses), 86 midwives (31 CMB-certified), and an infant mortality rate of 134 per 1,000.',
+  },
+  wellcome_moh_1945_stoke_b30139569: {
+    id: 'wellcome_moh_1945_stoke_b30139569',
+    label:
+      'Wellcome Collection (b30139569 / Work ht6ug8p6, 1945): Annual Report of the Medical Officer of Health for Stoke-on-Trent (IMR 50/1,000; wartime Day Nurseries)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139569 (1945 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/ht6ug8p6',
+    accessNote:
+      'Digitised 1945 MOH report recording infant mortality down to 50 per 1,000 (250 deaths), council home nursing for neonatal and puerperal cases, and wartime Day Nurseries including Hanley.',
+  },
+  wellcome_moh_1948_stoke_b30139594: {
+    id: 'wellcome_moh_1948_stoke_b30139594',
+    label:
+      'Wellcome Collection (b30139594 / Work h7jgfjr2, 1948): Annual Report of the Medical Officer of Health for Stoke-on-Trent (5 July 1948 NHS handover of district nurses & midwives)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139594 (1948 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/h7jgfjr2',
+    accessNote:
+      'Digitised 1948 MOH report detailing the 5 July 1948 NHS Act section 25 handover of voluntary district nurses under Superintendent G. M. Ironside (22 Home Nurses), 37 Municipal Midwives under E. S. Chainey, 22 Ante-Natal Clinics (19,144 attendances), and 21,379 infant visits.',
+  },
+  wellcome_moh_1950_stoke_b30139612: {
+    id: 'wellcome_moh_1950_stoke_b30139612',
+    label:
+      'Wellcome Collection (b30139612 / Work xc7fntyw, 1950): Annual Report of the Medical Officer of Health for Stoke-on-Trent (12 District Nursing Centres; 75,405 visits)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139612 (1950 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/xc7fntyw',
+    accessNote:
+      'Digitised 1950 MOH report recording 12 District Nursing Centres (with Hanley open all day and every nurse supplied with a telephone), 23 Home Nurses making 75,405 visits to 2,492 patients, and 36 Municipal Midwives.',
+  },
+  wellcome_moh_1955_stoke_b30139661: {
+    id: 'wellcome_moh_1955_stoke_b30139661',
+    label:
+      'Wellcome Collection (b30139661 / Work tcuxuz4y, 1955): Annual Report of the Medical Officer of Health for Stoke-on-Trent (Ruxley Road, Bucknall Infant Welfare Centre; IMR 31/1,000)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139661 (1955 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/tcuxuz4y',
+    accessNote:
+      'Digitised 1955 MOH report listing the Infant Welfare Centre on Ruxley Road, Bucknall, recording 1,815 home confinements, 2,965 district-nursing patients, St John Ambulance and Red Cross cooperation, and infant mortality falling to 31 per 1,000.',
+  },
+  wellcome_moh_1964_stoke_b30139752: {
+    id: 'wellcome_moh_1964_stoke_b30139752',
+    label:
+      'Wellcome Collection (b30139752 / Work hj4mfy6x, 1964): Annual Report of the Medical Officer of Health for Stoke-on-Trent (IMR 16.5/1,000; 88,078 nursing visits)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139752 (1964 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/hj4mfy6x',
+    accessNote:
+      'Digitised 1964 MOH report (the exact year of Bert Bentley’s 2 Marychurch Road Bucknall Nursing Headquarters photograph) showing infant mortality falling to 16.5 per 1,000 live births (below the England & Wales rate of 20), Ruxley Road Bucknall clinic active, 88,078 district-nursing visits to 2,727 patients, and 1,552 home confinements.',
+  },
+  wellcome_moh_1972_stoke_b30139831: {
+    id: 'wellcome_moh_1972_stoke_b30139831',
+    label:
+      'Wellcome Collection (b30139831 / Work phjbtfcn, 1972): Annual Report of the Medical Officer of Health for Stoke-on-Trent (Werrington Road Church Hall clinic; 114,556 visits; 0 maternal deaths)',
+    repository: 'Wellcome Collection (UK Medical Heritage Library)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139831 (1972 Stoke-on-Trent MOH Report)',
+    url: 'https://wellcomecollection.org/works/phjbtfcn',
+    accessNote:
+      'Digitised 1972 MOH report listing the Infant Welfare Centre at the Church Hall, Werrington Road, Bucknall (and Brotherhood Hall, Leek Road, Milton), 114,556 district-nursing visits to 4,604 patients, home confinements down to 237, zero maternal deaths, and IMR 19.7 per 1,000.',
+  },
+  tna_mh52_723_stoke_midwives_welfare_1936: {
+    id: 'tna_mh52_723_stoke_midwives_welfare_1936',
+    label:
+      'The National Archives (MH 52/723, C1883668, 1936–1946): Ministry of Health file on Stoke-on-Trent County Borough Midwives and Child Welfare Scheme',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/723 (C1883668, 1936–1946)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883668',
+    accessNote:
+      'Ministry of Health administrative file governing Stoke-on-Trent County Borough’s interwar and wartime midwives and child-welfare scheme.',
+  },
+  tna_mh52_724_stoke_midwives_act_1936: {
+    id: 'tna_mh52_724_stoke_midwives_act_1936',
+    label:
+      'The National Archives (MH 52/724, C1883669, 1936–1943): Stoke-on-Trent County Borough Local Supervising Authority salaried domiciliary midwifery scheme under the Midwives Act 1936',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/724 (C1883669, 1936–1943)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883669',
+    accessNote:
+      'Ministry of Health approval file documenting the establishment of Stoke-on-Trent’s salaried municipal domiciliary midwifery service under the Midwives Act 1936.',
+  },
+  tna_mh52_732_stoke_nhs_charges_1948: {
+    id: 'tna_mh52_732_stoke_nhs_charges_1948',
+    label:
+      'The National Archives (MH 52/732, C1883677, 1948–1952): Stoke-on-Trent County Borough NHS Act 1946 sections 22(2) and 29(2) maternal and domestic help charges',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/732 (C1883677, 1948–1952)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883677',
+    accessNote:
+      'Ministry of Health file on Stoke-on-Trent’s early NHS local health authority tariffs for maternity supplies and domestic help under the National Health Service Act 1946.',
+  },
+  tna_mh52_734_stoke_nhs_aftercare_1947: {
+    id: 'tna_mh52_734_stoke_nhs_aftercare_1947',
+    label:
+      'The National Archives (MH 52/734, C1883679, 1947–1959): Stoke-on-Trent County Borough NHS Act 1946 section 28 care, aftercare, and illness prevention scheme',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 52/734 (C1883679, 1947–1959)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1883679',
+    accessNote:
+      'Ministry of Health approval file governing Stoke-on-Trent’s postwar community care, aftercare, and preventive health nursing schemes.',
+  },
+  tna_mh57_290_penkhull_nursery_nurses_1948: {
+    id: 'tna_mh57_290_penkhull_nursery_nurses_1948',
+    label:
+      'The National Archives (MH 57/290, C3242755, 1948–1949): Training of Nursery Nurses at Penkhull (Children’s Home) Nursery, Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 57/290 (C3242755, 1948–1949)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3242755',
+    accessNote:
+      'Ministry of Health file documenting postwar nursery-nurse training standards at Penkhull Nursery in Stoke-on-Trent.',
+  },
+  tna_dv13_40_cmb_north_staffs_maternity: {
+    id: 'tna_dv13_40_cmb_north_staffs_maternity',
+    label:
+      'The National Archives (DV 13/40, C290013, 1949–1983): Central Midwives Board file for North Staffordshire Maternity Hospital, Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA DV 13/40 (C290013, 1949–1983)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C290013',
+    accessNote:
+      'Central Midwives Board inspection and training approval file for North Staffordshire Maternity Hospital, tracing the shift from home confinements to hospital maternity care.',
+  },
+  tna_dt35_507_gnc_north_staffs_nursing_school: {
+    id: 'tna_dt35_507_gnc_north_staffs_nursing_school',
+    label:
+      'The National Archives (DT 35/507, C463001, 1973–1977): General Nursing Council file for North Staffordshire District School of Nursing, Stoke-on-Trent',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA DT 35/507 (C463001, 1973–1977)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C463001',
+    accessNote:
+      'General Nursing Council inspection file documenting professional nurse education in the North Staffordshire health district.',
+  },
+  hansard_1908_07_29_dilke_potteries_infant_mortality: {
+    id: 'hansard_1908_07_29_dilke_potteries_infant_mortality',
+    label:
+      'UK Parliament Hansard (HC Deb 29 July 1908, Vol. 193): Sir Charles Dilke citing Factory Inspector Miss Vines on the Potteries’ "enormously high infant mortality"',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 29 July 1908, Vol. 193',
+    url: 'https://hansard.parliament.uk/Commons/1908-07-29/debates/388c7665-4f48-4f17-875c-af4528b2d7ad/RevenueDepartmentsEstimates1908%E2%80%939',
+    accessNote:
+      'Commons debate raising Factory Inspector Miss Vines’s urgent warning over high infant mortality in the Staffordshire Potteries.',
+  },
+  hansard_1944_03_30_willink_limes_maternity: {
+    id: 'hansard_1944_03_30_willink_limes_maternity',
+    label:
+      'UK Parliament Hansard (HC Deb 30 March 1944, Vol. 398): Health Minister Henry Willink on wartime North Staffordshire maternity beds and The Limes Maternity Hospital extension',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 30 March 1944, Vol. 398',
+    url: 'https://hansard.parliament.uk/Commons/1944-03-30/debates/9e63aa2d-e68e-4c56-a014-b595497340f7/MaternityCases(AccommodationNewcastle-Underlyme)',
+    accessNote:
+      'Ministerial reply confirming wartime maternity-bed pressure in North Staffordshire and the 16-bed hutted extension at The Limes Maternity Hospital.',
+  },
+  hansard_1957_04_15_slater_welfare_foods: {
+    id: 'hansard_1957_04_15_slater_welfare_foods',
+    label:
+      'UK Parliament Hansard (HC Deb 15 April 1957, Vol. 568): Harriet Slater MP recalling 144/1,000 infant mortality in Stoke’s poorest wards before welfare centres and subsidised milk',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 April 1957, Vol. 568',
+    url: 'https://hansard.parliament.uk/Commons/1957-04-15/debates/90e9029f-5bc6-4ec7-8efa-ab003f79f1a0/WelfareFoods',
+    accessNote:
+      'Commons speech by Stoke-on-Trent North MP Harriet Slater defending welfare milk and infant clinics by recalling pre-welfare infant mortality of 144 per 1,000 in Stoke’s poorest wards.',
+  },
+  hansard_1959_03_02_stross_stoke_midwives_analgesia: {
+    id: 'hansard_1959_03_02_stross_stoke_midwives_analgesia',
+    label:
+      'UK Parliament Hansard (HC Deb 2 March 1959, Vol. 601): Dr Barnett Stross MP and R. Thompson confirming 33 of Stoke-on-Trent’s 37 domiciliary midwives trained in gas-and-air analgesia',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 2 March 1959, Vol. 601',
+    url: 'https://hansard.parliament.uk/Commons/1959-03-02/debates/5dcf0b6e-8230-44ec-80e2-0330738e0a97/Midwives',
+    accessNote:
+      'Parliamentary reply to Stoke-on-Trent Central MP Dr Barnett Stross confirming that 33 of the city’s 37 domiciliary midwives were trained in inhalation analgesia and all used gas-and-air apparatus.',
+  },
+  lg_31114_charles_reid_red_cross_obe_1919: {
+    id: 'lg_31114_charles_reid_red_cross_obe_1919',
+    label:
+      'The London Gazette (Supplement 31114, p. 458, 8 January 1919): OBE awarded to Charles Reid, Deputy County Director, Staffordshire Branch, British Red Cross Society',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 31114, p. 458 (8 January 1919)',
+    url: 'https://www.thegazette.co.uk/London/issue/31114/supplement/458',
+    accessNote:
+      'Honours notice recognising First World War voluntary medical leadership in the Staffordshire Branch of the British Red Cross Society.',
+  },
+  lg_41089_william_williamson_red_cross_bem_1957: {
+    id: 'lg_41089_william_williamson_red_cross_bem_1957',
+    label:
+      'The London Gazette (Supplement 41089, p. 3401, 13 June 1957): BEM awarded to William Williamson, Commandant, Staffordshire Branch, British Red Cross Society (Stoke-on-Trent)',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 41089, p. 3401 (13 June 1957)',
+    url: 'https://www.thegazette.co.uk/London/issue/41089/supplement/3401',
+    accessNote:
+      'Birthday Honours notice awarding the British Empire Medal to Stoke-on-Trent British Red Cross Commandant William Williamson.',
+  },
+  lg_46415_bucknall_smoke_control_order_30_1974: {
+    id: 'lg_46415_bucknall_smoke_control_order_30_1974',
+    label:
+      'The London Gazette (Issue 46415, p. 11899, 28 November 1974): City of Stoke-on-Trent (Order No. 30) Smoke Control Order 1974 covering 233.6 acres of Bucknall',
+    repository: 'The London Gazette (HMSO)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46415, p. 11899 (28 November 1974)',
+    url: 'https://www.thegazette.co.uk/London/issue/46415/page/11899',
+    accessNote:
+      'Clean Air Act statutory notice scheduling 233.6 acres of Bucknall—explicitly naming Marychurch Road, Ruxley Road, and Werrington Road—as a smoke-controlled public-health zone.',
+  },
+  ukpga_1902_midwives_act: {
+    id: 'ukpga_1902_midwives_act',
+    label:
+      'UK Public General Acts (2 Edw. 7 c. 17, 1902): Midwives Act 1902 establishing the Central Midwives Board and Local Supervising Authorities',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '2 Edw. 7 c. 17 (Midwives Act 1902)',
+    url: 'https://www.legislation.gov.uk/ukpga/Edw7/2/17/enacted',
+    accessNote:
+      'Primary statute requiring midwifery certification and creating Local Supervising Authorities to inspect practising midwives.',
+  },
+  ukpga_1907_notification_of_births_act: {
+    id: 'ukpga_1907_notification_of_births_act',
+    label:
+      'UK Public General Acts (7 Edw. 7 c. 40, 1907): Notification of Births Act 1907 enabling rapid Health Visitor home visits',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '7 Edw. 7 c. 40 (Notification of Births Act 1907)',
+    url: 'https://www.legislation.gov.uk/ukpga/Edw7/7/40/enacted',
+    accessNote:
+      'Primary public-health statute requiring notification of births within 36 hours so municipal Health Visitors could reach mothers early.',
+  },
+  ukpga_1918_maternity_child_welfare_act: {
+    id: 'ukpga_1918_maternity_child_welfare_act',
+    label:
+      'UK Public General Acts (8 & 9 Geo. 5 c. 29, 1918): Maternity and Child Welfare Act 1918 empowering council infant welfare centres and ante-natal clinics',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '8 & 9 Geo. 5 c. 29 (Maternity and Child Welfare Act 1918)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5/8-9/29/enacted',
+    accessNote:
+      'Primary statute empowering local authorities such as Stoke-on-Trent to run maternity clinics, infant welfare centres, and subsidised milk schemes.',
+  },
+  ukpga_1936_midwives_act: {
+    id: 'ukpga_1936_midwives_act',
+    label:
+      'UK Public General Acts (26 Geo. 5 & 1 Edw. 8 c. 40, 1936): Midwives Act 1936 mandating salaried whole-time municipal domiciliary midwifery services',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '26 Geo. 5 & 1 Edw. 8 c. 40 (Midwives Act 1936)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo5and1Edw8/26/40/enacted',
+    accessNote:
+      'Primary statute requiring county boroughs to maintain a salaried municipal domiciliary midwifery service accessible to every family.',
+  },
+  ukpga_1946_nhs_act: {
+    id: 'ukpga_1946_nhs_act',
+    label:
+      'UK Public General Acts (9 & 10 Geo. 6 c. 81, 1946): National Health Service Act 1946 (Part III local health authority home nursing, midwifery, and clinic duties)',
+    repository: 'legislation.gov.uk (The National Archives)',
+    sourceTier: 'official',
+    archiveRef: '9 & 10 Geo. 6 c. 81 (National Health Service Act 1946)',
+    url: 'https://www.legislation.gov.uk/ukpga/Geo6/9-10/81/enacted',
+    accessNote:
+      'Primary statute transferring voluntary district nursing associations into free local-authority NHS home nursing services from 5 July 1948.',
+  },
+  ia_cmb_rules_1907_b28088773: {
+    id: 'ia_cmb_rules_1907_b28088773',
+    label:
+      'Internet Archive (b28088773, 1907): Rules of the Central Midwives Board (hygiene, bag equipment, and medical-help summoning standards)',
+    repository: 'Internet Archive / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b28088773 (Central Midwives Board Rules, 1907)',
+    url: 'https://archive.org/details/b28088773',
+    accessNote:
+      'Digitised 1907 Central Midwives Board rulebook setting statutory antiseptic, casebook, and medical-aid duties for practising domiciliary midwives.',
+  },
+  ia_cmb_rules_1939_b32174044: {
+    id: 'ia_cmb_rules_1939_b32174044',
+    label:
+      'Internet Archive (b32174044, 1939): Rules of the Central Midwives Board (revised interwar training, analgesia, and domiciliary practice code)',
+    repository: 'Internet Archive / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b32174044 (Central Midwives Board Rules, 1939)',
+    url: 'https://archive.org/details/b32174044',
+    accessNote:
+      'Digitised 1939 Central Midwives Board rulebook governing salaried municipal midwives on the eve of the Second World War.',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -469,6 +469,8 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'bethesda-chapel-albion-street-1963-2017',
     'hanley-town-hall-albion-street',
   ],
+  'hanley-department-stores-shopping-streets-and-exchange': ['hanley-railway-station-site'],
+  'bucknall-district-nursing-midwifery-and-infant-welfare': ['werrington-road-methodist-church'],
 };
 
 /**

@@ -83,10 +83,10 @@ describe('Wave 4 — Caldon Canal Colour/Chemical Works & Etruria Hall/Wedgwood/
   it('registers all 67 net-new primary records and 3 statutory NHLE listings with synced counts', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
-    expect(STORIES_COUNT).toBe(68);
-    expect(LOCAL_STORIES).toHaveLength(68);
+    expect(STORIES_COUNT).toBe(70);
+    expect(LOCAL_STORIES).toHaveLength(70);
     expect(MAP_LANDMARKS).toHaveLength(141);
-    expect(TIMELINE).toHaveLength(224);
+    expect(TIMELINE).toHaveLength(230);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(83);
 
     expect(CHEMICAL_WORKS_WAVE4_SOURCE_IDS).toHaveLength(33);

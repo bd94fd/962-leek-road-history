@@ -1077,6 +1077,18 @@
       "location": "Warwickshire / Kent / Worcestershire (out-of-county)",
       "postcode": "N/A",
       "reason": "Excluded from Track B Hanley commercial printers research: the Meriden, Warwickshire Allbut partnership (London Gazette 20014, 1841), Hawken Webberley & Co. of Longfield, Kent (London Gazette 47403, 1977), non-Staffordshire Sentinel titles, and Worcestershire Hanley entries are out-of-county homonyms distinct from Hanley, Stoke-on-Trent."
+    },
+    {
+      "name": "London Lamb Street (LG 53753), Tooting/Reading False Matches & Lewis’s (Midland) Ltd Liverpool",
+      "location": "London E.1 / Tooting / Reading / Widnes / Liverpool (out-of-county)",
+      "postcode": "N/A",
+      "reason": "Excluded from Track A Hanley High Street, department stores, and telephone exchange research: London Gazette Issue 53753 p. 11119 (4 Aug 1994, Lamb Street, London E.1 / Jeremy Hanley MP), LG Supp 40188 p. 3289 (10 Jun 1954, Tooting Cabinet Office false match), LG Supp 37977 p. 2588 (12 Jun 1947, Reading & Widnes false match), and TNA BT 31/37544/310429 / LG 41149 p. 4791 (13 Aug 1957, Lewis’s (Midland) Ltd Liverpool without explicit Hanley text) are false matches distinct from Hanley, Stoke-on-Trent."
+    },
+    {
+      "name": "Out-of-County Bucknall, Stoke & Hanley Medical Homonyms",
+      "location": "Lincolnshire / London / Devon / Worcestershire / ST6 8PE (out-of-county or outside corridor)",
+      "postcode": "N/A",
+      "reason": "Excluded from Track B Bucknall and Hanley district nursing, domiciliary midwifery, and infant welfare research: Bucknall (Lincolnshire), Stoke Newington, Stoke Damerel, Hanley (Worcestershire), Norton Green (ST6 8PE), and living-person residential or medical PII are excluded from primary archive registries."
     }
   ]
 }
