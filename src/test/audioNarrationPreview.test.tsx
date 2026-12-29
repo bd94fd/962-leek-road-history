@@ -192,15 +192,12 @@ describe('British Midlands Audio Narration Rollout — Live Controls, Voices & M
       .mockImplementation(() => Promise.resolve());
 
     try {
+      window.history.replaceState(null, '', '/#tab=explore&story=turnpike-road-and-buses');
       const user = userEvent.setup();
       render(<App />);
 
-      // Stories Listen controls are visible
-      const readBtns = await screen.findAllByRole('button', { name: /Read story/i });
-      expect(readBtns.length).toBeGreaterThan(0);
-
-      await user.click(readBtns[0]);
-      const dialog = await screen.findByRole('dialog');
+      // StoryReaderModal opens directly via hash with Listen controls
+      const dialog = await screen.findByRole('dialog', {}, { timeout: 10000 });
       const playBtn = within(dialog).getByRole('button', { name: /Play read-aloud/i });
       await user.click(playBtn);
 

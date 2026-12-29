@@ -1,6 +1,37 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 /**
  * Pure parity validators shared by scripts/validate-archive.mjs and unit tests.
  */
+
+/**
+ * Recursively collect all non-test .ts/.tsx files under `dir`, returning `[relPosixPath, content]` pairs
+ * sorted deterministically. Excludes `*.test.ts`, `*.test.tsx`, `test/`, and `__tests__/`.
+ */
+export function collectNonTestSourceFiles(dir, rootDir) {
+  if (!dir || !fs.existsSync(dir)) return [];
+  const results = [];
+  const walk = (currentDir) => {
+    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
+      const fullPath = path.join(currentDir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'test' || entry.name === '__tests__') continue;
+        walk(fullPath);
+      } else if (
+        (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) &&
+        !entry.name.endsWith('.test.ts') &&
+        !entry.name.endsWith('.test.tsx')
+      ) {
+        const rel = path.relative(rootDir, fullPath).replaceAll('\\', '/');
+        results.push([rel, fs.readFileSync(fullPath, 'utf8')]);
+      }
+    }
+  };
+  walk(dir);
+  results.sort(([a], [b]) => a.localeCompare(b));
+  return results;
+}
 
 export function validateLandingCounts(
   landingDataContent,
@@ -696,9 +727,9 @@ export function validateStoryNarrativePolish({
     }
 
     for (const [paragraphIndex, count] of cueCountByParagraph.entries()) {
-      if (count > 3) {
+      if (count > 1) {
         errors.push(
-          `src/data/storyNarrativePolish.ts (${story.id}): paragraphIndex ${paragraphIndex} has ${count} inline photo cues (maximum 3)`
+          `src/data/storyNarrativePolish.ts (${story.id}): paragraphIndex ${paragraphIndex} has ${count} inline photo cues (maximum 1)`
         );
       }
     }
@@ -820,6 +851,7 @@ export function validatePublicIsolationAndWalkCopy({
   publicLandmarks = [],
   storyInlinePhotos = {},
   storySamePlaceComparisons = {},
+  audioNarrationScripts = null,
   getInlinePhotosForStory,
   getStoryMapSpotlightContext,
   uiFilesMap = {},
@@ -925,14 +957,46 @@ export function validatePublicIsolationAndWalkCopy({
     }
   }
 
-  for (const landmark of publicLandmarks) {
-    for (const field of ['title', 'shortTitle', 'summary']) {
-      if (typeof landmark?.[field] === 'string' && PUBLIC_PRIVATE_LEAK_RE.test(landmark[field])) {
+  const scriptTracks = audioNarrationScripts?.tracks || {};
+  for (const storyId of publicStoryIds) {
+    const track = scriptTracks[`story:${storyId}`];
+    if (track && Array.isArray(track.segments)) {
+      track.segments.forEach((seg, idx) => {
+        if (typeof seg === 'string' && PUBLIC_PRIVATE_LEAK_RE.test(seg)) {
+          errors.push(
+            `Public isolation guard (audioNarrationScripts:story:${storyId}.segments[${idx}]): must not mention "Trent Terrace" or "962 Leek Road"`
+          );
+        }
+      });
+    }
+  }
+
+  const scanLandmarkStrings = (landmarkId, value, fieldPath) => {
+    if (typeof value === 'string') {
+      if (PUBLIC_PRIVATE_LEAK_RE.test(value)) {
         errors.push(
-          `Public isolation guard (landmark:${landmark.id} ${field}): must not mention "Trent Terrace" or "962 Leek Road"`
+          `Public isolation guard (landmark:${landmarkId} ${fieldPath}): must not mention "Trent Terrace" or "962 Leek Road"`
         );
       }
+      return;
     }
+    if (Array.isArray(value)) {
+      value.forEach((item, idx) => {
+        scanLandmarkStrings(landmarkId, item, `${fieldPath}[${idx}]`);
+      });
+      return;
+    }
+    if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) {
+        const nextPath = fieldPath ? `${fieldPath}.${k}` : k;
+        scanLandmarkStrings(landmarkId, v, nextPath);
+      }
+    }
+  };
+
+  for (const landmark of publicLandmarks) {
+    if (!landmark || typeof landmark !== 'object') continue;
+    scanLandmarkStrings(landmark.id, landmark, '');
   }
 
   for (const rule of PUBLIC_UI_WALK_FORBIDDEN_RULES) {

@@ -178,9 +178,9 @@ export default function GalleryMapView({
                 key={landmark.id}
                 type="button"
                 onClick={() => handleOpenMap(landmark.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:border-[#1F4E5F] hover:text-[#1F4E5F] text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:border-blue-brick hover:text-blue-brick text-xs font-semibold transition-colors cursor-pointer"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#1F4E5F] shrink-0" aria-hidden="true" />
+                <MapPin className="w-3.5 h-3.5 text-blue-brick shrink-0" aria-hidden="true" />
                 <span>{landmark.shortTitle}</span>
                 <span className="text-ink-secondary font-normal tabular-nums">
                   ({plates.length})

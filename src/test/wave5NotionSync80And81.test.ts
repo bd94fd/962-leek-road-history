@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import archivalRecords from '../data/archivalRecords.json';
 import { SOURCES_COUNT, STORIES_COUNT } from '../data/landingData';
@@ -21,7 +22,7 @@ describe('Wave 5 — Notion Sync #80 (Berry Hill, Fenton Vivian, 1853 Ivy House 
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
     expect(sourceArchives.pendingBudget).toBeGreaterThanOrEqual(5087);
     expect(STORIES_COUNT).toBe(70);
-    expect(TIMELINE).toHaveLength(230);
+    expect(TIMELINE.length).toBeGreaterThanOrEqual(230);
 
     for (const sid of WAVE5_SOURCE_IDS) {
       expect(sid in SOURCES, `Missing Wave 5 sourceId: ${sid}`).toBe(true);

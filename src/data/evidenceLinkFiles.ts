@@ -738,6 +738,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1964_abbey_lane_38824.png',
   ],
   '1922-bucknall-incorporation-lockett': ['potteries_1940_os_abbey_hulton.png'],
+  '1923-abbey-road-werrington-road-relief-works': ['potteries_1940_os_abbey_hulton.png'],
   '1923-interwar-transport-omnibus-regulation': ['potteries_1940_os_abbey_hulton.png'],
   '1923-george-henry-dutton-81': [
     'ia_1925_ceramic_society_38_trent_terrace.png',

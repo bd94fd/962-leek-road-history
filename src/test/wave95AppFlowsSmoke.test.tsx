@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LeafletMockState } from '../components/HistoricMapTab.testUtils';
 
 const { leafletStateRef } = vi.hoisted(() => ({
@@ -18,8 +18,10 @@ vi.mock('leaflet', async () => {
 
 import App from '../App';
 
+const originalMatchMediaDescriptor = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+
 function mockMatchMediaForViewport(isMobile: boolean) {
-  const original = window.matchMedia;
+  const prevDescriptor = Object.getOwnPropertyDescriptor(window, 'matchMedia');
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
@@ -43,11 +45,11 @@ function mockMatchMediaForViewport(isMobile: boolean) {
     },
   });
   return () => {
-    Object.defineProperty(window, 'matchMedia', {
-      configurable: true,
-      writable: true,
-      value: original,
-    });
+    if (prevDescriptor) {
+      Object.defineProperty(window, 'matchMedia', prevDescriptor);
+    } else {
+      delete (window as { matchMedia?: unknown }).matchMedia;
+    }
   };
 }
 
@@ -55,6 +57,14 @@ describe('Wave 95 — PR #155–#164 end-to-end <App /> smoke flows', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    if (originalMatchMediaDescriptor) {
+      Object.defineProperty(window, 'matchMedia', originalMatchMediaDescriptor);
+    } else {
+      delete (window as { matchMedia?: unknown }).matchMedia;
+    }
   });
 
   it('renders Wayback Archived copy pills on #tab=sources pointing to web.archive.org', async () => {

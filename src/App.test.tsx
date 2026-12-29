@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('leaflet', async () => {
   const { createLeafletMockState, createLeafletModuleMock } = await import(
@@ -53,10 +53,20 @@ function must<T>(value: T | null | undefined, label = 'value'): T {
   return value;
 }
 
+const originalPrintDescriptor = Object.getOwnPropertyDescriptor(window, 'print');
+
 describe('962 Leek Road House History Archive — core shell, navigation & Explore tests', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    if (originalPrintDescriptor) {
+      Object.defineProperty(window, 'print', originalPrintDescriptor);
+    } else {
+      delete (window as { print?: unknown }).print;
+    }
   });
 
   it('renders skip link, semantic landmarks, Overview key facts, citations, films with new-tab notices, and distinct hero alt text under Our House (#tab=overview)', async () => {

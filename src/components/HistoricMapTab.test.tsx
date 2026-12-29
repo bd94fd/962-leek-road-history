@@ -405,7 +405,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(within(inspector).queryByRole('tab', { name: /^Plates/ })).toBeNull();
   });
 
-  it('renders a clean static landmark summary table in PrintModeContext', () => {
+  it('renders a clean static landmark summary table in PrintModeContext', async () => {
     render(
       <PrintModeContext value={true}>
         <HistoricMapTab onSelectImage={vi.fn()} includePrivate962 />
@@ -413,7 +413,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     );
 
     expect(screen.queryByTestId('historic-map-canvas')).toBeNull();
-    const table = screen.getByRole('table');
+    const table = await screen.findByRole('table');
     expect(table).toBeTruthy();
     expect(within(table).getByText(/962 Leek Road \/ Trent Terrace/i)).toBeTruthy();
   });

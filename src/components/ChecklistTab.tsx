@@ -483,7 +483,7 @@ const UnconfirmedLeadCard = memo(function UnconfirmedLeadCard({
       </div>
       <h3 className="text-base font-medium text-ink-primary">{lead.title}</h3>
       {lead.archiveReference.trim().toLowerCase() !== lead.title.trim().toLowerCase() && (
-        <p className="max-w-prose break-words text-copy-meta font-mono-ref text-[#7A5714]">
+        <p className="max-w-prose break-words text-copy-meta font-mono-ref text-brass-gold">
           {lead.archiveReference}
         </p>
       )}
@@ -530,7 +530,7 @@ const FollowUpTaskCard = memo(function FollowUpTaskCard({
         </span>
       </div>
       <h3 className="text-base font-medium text-ink-primary">{task.subject}</h3>
-      <p className="max-w-prose break-words text-copy-meta font-mono-ref text-[#7A5714]">
+      <p className="max-w-prose break-words text-copy-meta font-mono-ref text-brass-gold">
         {task.archiveReference}
       </p>
       <p className="prose-measure text-sm text-ink-secondary">{task.notes}</p>
@@ -628,7 +628,7 @@ const SecondaryLeadCard = memo(function SecondaryLeadCard({
               <dt className="font-mono-ref uppercase text-ink-secondary">
                 Cited primary references
               </dt>
-              <dd className="font-mono-ref text-[#7A5714]">
+              <dd className="font-mono-ref text-brass-gold">
                 {lead.citedPrimaryReferences
                   .map((ref) => `${ref.repository}: ${ref.reference}`)
                   .join('; ')}
@@ -1888,7 +1888,7 @@ export default function ChecklistTab({
         >
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-brass-gold border border-control-border">
                 <ShieldExclamationPoint className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Research in progress</span>
               </div>

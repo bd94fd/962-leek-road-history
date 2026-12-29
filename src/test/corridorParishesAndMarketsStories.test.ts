@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import audioNarrationScripts from '../data/audioNarrationScripts.json';
 import { SOURCES_COUNT, STORIES_COUNT } from '../data/landingData';

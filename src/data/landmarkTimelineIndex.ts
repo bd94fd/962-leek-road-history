@@ -485,6 +485,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Stoke-on-Trent Corporation Act 1923, Omnibus Regulation & 1937 Transport Bill"
     },
     {
+      "id": "1923-abbey-road-werrington-road-relief-works",
+      "year": "1923",
+      "title": "1923 Abbey Road (Locketts Smithy) & Werrington Road Relief Works"
+    },
+    {
       "id": "1939-strongford-meaford-power-stations",
       "year": "1939–1952",
       "title": "Strongford Power Station Refusal & Meaford A/B Generating Stations"

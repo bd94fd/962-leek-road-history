@@ -463,7 +463,7 @@ export const MobileMapPinCard = memo(function MobileMapPinCard({
             className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer shrink-0"
           >
             {shareFeedback ? (
-              <Check className="w-4 h-4 text-[#3E5C45] shrink-0" aria-hidden="true" />
+              <Check className="w-4 h-4 text-[#C8E6C9] shrink-0" aria-hidden="true" />
             ) : (
               <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             )}

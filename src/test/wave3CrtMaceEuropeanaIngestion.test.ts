@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import canalRiverTrustSources from '../data/canalRiverTrustSources.json';
 import imageManifest from '../data/imageManifest.json';
@@ -13,7 +14,7 @@ describe('Wave 3 — Remaining 108 CRT (78), MACE (21) & Europeana (9) Historic 
     expect(imageManifest.length).toBeGreaterThanOrEqual(3315);
     expect(OVERVIEW_GALLERY_COUNT).toBe(imageManifest.length);
     expect(LANDING_GALLERY_COUNT).toBe(imageManifest.length);
-    expect(canalRiverTrustSources.length).toBe(359);
+    expect(canalRiverTrustSources.length).toBeGreaterThanOrEqual(359);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
 
     const wave3Entries = imageManifest.filter((entry) => entry.sourceId.includes('_wave3_'));

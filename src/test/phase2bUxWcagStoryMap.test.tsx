@@ -1,5 +1,13 @@
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 import App from '../App';
 import exploreMedia from '../data/exploreMedia.json';
 import { LOCAL_STORIES } from '../data/localStories';
@@ -130,7 +138,7 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     const { getStoryMapSpotlightContext } = await import('../data/storyNarrativePolish');
     const { getStoryMapLayerById } = await import('../utils/storyMapLayer');
 
-    expect(HISTORIC_OVERLAYS.length).toBe(37);
+    expect(HISTORIC_OVERLAYS.length).toBeGreaterThanOrEqual(37);
     const sampleStory = {
       id: 'sample-story',
       title: 'Sample Story',

@@ -53,7 +53,7 @@ describe('ChecklistTab — high-contrast sub-tabs (WCAG 2.2 SC 1.4.11)', () => {
     await user.click(researchTab);
 
     const refParagraphs = Array.from(container.querySelectorAll('p.font-mono-ref')).filter((el) =>
-      el.className.includes('text-[#7A5714]')
+      el.className.includes('text-brass-gold')
     );
     expect(refParagraphs.length).toBeGreaterThan(0);
 

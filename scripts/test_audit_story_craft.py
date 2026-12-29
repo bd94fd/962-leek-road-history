@@ -406,6 +406,51 @@ class AuditStoryCraftTests(unittest.TestCase):
         self.assertTrue(any("paragraphIndex 0 has 2 inline photo cues (> 1)" in f for f in failures), failures)
         self.assertTrue(any("out-of-range paragraphIndex=9" in f for f in failures), failures)
 
+    def test_single_open_hashes_parity_threaded_dedup_and_corrupt_file_failure(self) -> None:
+        import tempfile
+        from unittest import mock
+
+        try:
+            from PIL import Image  # type: ignore
+        except ImportError:
+            self.skipTest("Pillow not installed")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            img_a = tmp / "a.png"
+            img_b = tmp / "b.png"
+            img_corrupt = tmp / "corrupt.png"
+
+            # Create two distinct synthetic images (horizontal gradient vs vertical gradient)
+            im_a = Image.new("RGB", (64, 64))
+            im_b = Image.new("RGB", (64, 64))
+            for y in range(64):
+                for x in range(64):
+                    im_a.putpixel((x, y), (x * 4, y * 2, 80))
+                    im_b.putpixel((x, y), (255 - y * 4, x * 2, 200))
+            im_a.save(img_a)
+            im_b.save(img_b)
+            img_corrupt.write_bytes(b"not-a-valid-image-bytes")
+
+            pair_a = audit.compute_hashes_pil(img_a)
+            self.assertIsNotNone(pair_a)
+            self.assertEqual(pair_a, (audit.compute_dhash_pil(img_a), audit.compute_ahash_pil(img_a)))
+            self.assertIsNone(audit.compute_hashes_pil(img_corrupt))
+
+            s1 = _sample_story(id="s1", heroImageFile="a.png", inlinePhotos=[])
+            s2 = _sample_story(id="s2", heroImageFile="b.png", inlinePhotos=[{"file": "corrupt.png", "paragraphIndex": 0}])
+
+            with mock.patch.object(audit, "IMAGES_DIR", tmp):
+                dedup1 = audit.run_perceptual_dedup([s1, s2], threshold=6, has_imagehash=False, has_pil=True)
+                dedup2 = audit.run_perceptual_dedup([s1, s2], threshold=6, has_imagehash=False, has_pil=True)
+
+            self.assertEqual(dedup1, dedup2)
+            self.assertEqual(dedup1["corruptFiles"], ["corrupt.png"])
+            self.assertEqual(dedup1["uniqueFilesChecked"], 2)
+
+            reasons = audit.collect_hard_failures([s1], 0, 0, dedup1, {"issues": []})
+            self.assertTrue(any("corruptFiles=1" in r for r in reasons), reasons)
+
 
 if __name__ == "__main__":
     unittest.main()

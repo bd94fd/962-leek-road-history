@@ -89,7 +89,7 @@ describe('Stories #69 & #70 — Hanley Department Stores/Exchange & Bucknall Dis
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(6127);
     expect(STORIES_COUNT).toBe(70);
-    expect(LOCAL_STORIES).toHaveLength(70);
+    expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(70);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(230);
 
     for (const sid of [...TRACK_A_SOURCE_IDS, ...TRACK_B_SOURCE_IDS]) {

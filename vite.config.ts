@@ -286,6 +286,7 @@ const ENTRY_LUCIDE_ICON_NAMES = new Set([
   'footprints',
   'house',
   'map',
+  'map-pin',
   'refresh-cw',
   'search',
   'triangle-exclamation-point',

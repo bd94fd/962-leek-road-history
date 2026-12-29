@@ -1426,7 +1426,7 @@ export default function SavedCollectionDrawer({
                     }`}
                   >
                     {copiedLinkNotice ? (
-                      <Check className="w-3.5 h-3.5 text-[#2B593F] shrink-0" aria-hidden="true" />
+                      <Check className="w-3.5 h-3.5 text-[#C8E6C9] shrink-0" aria-hidden="true" />
                     ) : (
                       <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     )}
@@ -1507,7 +1507,7 @@ export default function SavedCollectionDrawer({
                 </div>
 
                 {copiedLinkNotice && (
-                  <p className="text-xs font-mono-ref text-[#2B593F]">{copiedLinkNotice}</p>
+                  <p className="text-xs font-mono-ref text-[#C8E6C9]">{copiedLinkNotice}</p>
                 )}
                 {copyLinkFailed && (
                   <p role="alert" className="text-xs font-medium text-potteries-brick">

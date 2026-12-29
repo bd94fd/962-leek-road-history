@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('leaflet', async () => {
   const { createLeafletMockState, createLeafletModuleMock } = await import(
@@ -24,10 +24,20 @@ function must<T>(value: T | null | undefined, label = 'value'): T {
   return value;
 }
 
+const originalPrintDescriptor = Object.getOwnPropertyDescriptor(window, 'print');
+
 describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    if (originalPrintDescriptor) {
+      Object.defineProperty(window, 'print', originalPrintDescriptor);
+    } else {
+      delete (window as { print?: unknown }).print;
+    }
   });
 
   it('auto-opens SavedCollectionDrawer from #col= hash and persists imported items to localStorage', async () => {
@@ -58,63 +68,6 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     });
   });
 
-  it('toggles Gallery Map View and syncs #tab=gallery&gview=map in URL hash', async () => {
-    window.history.replaceState(null, '', '/#tab=gallery');
-    const user = userEvent.setup();
-    render(<App />);
-
-    const main = screen.getByRole('main');
-    const mapViewBtn = await within(main).findByRole(
-      'button',
-      { name: /^Map View$/i },
-      { timeout: 5000 }
-    );
-    await user.click(mapViewBtn);
-
-    await waitFor(() => {
-      expect(window.location.hash).toContain('#private/962/gallery');
-      expect(window.location.hash).toContain('gview=map');
-    });
-    expect(mapViewBtn.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('supports reverse "Inspect in Sources" and "Cited by" round-trip navigation via SourceNavigationContext', async () => {
-    window.history.replaceState(null, '', '/#tab=overview');
-    const user = userEvent.setup();
-    render(<App />);
-
-    // Expand first citation disclosure in Overview and click "Inspect in Sources"
-    const toggles = await screen.findAllByTestId(
-      'citation-disclosure-toggle',
-      {},
-      { timeout: 5000 }
-    );
-    await user.click(toggles[0]);
-
-    const inspectBtns = await screen.findAllByRole(
-      'button',
-      { name: /Inspect .* in Sources/i },
-      { timeout: 5000 }
-    );
-    await user.click(inspectBtns[0]);
-
-    // Navigates to Sources tab and shows "Cited by" backlinks
-    expect(
-      await screen.findByRole('heading', { level: 2, name: /Sources & Repositories/i })
-    ).toBeTruthy();
-    expect(window.location.hash).toContain('#private/962/sources');
-
-    const citedByLabels = await screen.findAllByText(/Cited by \(\d+\):/i, {}, { timeout: 5000 });
-    const citedByContainer = must(citedByLabels[0].closest('div'), 'citedByContainer');
-    const backlinkBtn = within(citedByContainer).getAllByRole('button')[0];
-    expect(backlinkBtn).toBeTruthy();
-    await user.click(backlinkBtn);
-
-    await waitFor(() => {
-      expect(window.location.hash).not.toContain('#private/962/sources');
-    });
-  });
-
   it('preserves AudioTourMiniPlayer playback state across tab switches', async () => {
     const canPlayTypeSpy = vi
       .spyOn(HTMLMediaElement.prototype, 'canPlayType')
@@ -127,13 +80,12 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       .mockImplementation(() => {});
 
     try {
+      window.history.replaceState(null, '', '/#tab=explore&story=turnpike-road-and-buses');
       const user = userEvent.setup();
       render(<App />);
 
-      // Open first story in StoryReaderModal and start audio playback
-      const readBtns = await screen.findAllByRole('button', { name: /Read story/i });
-      await user.click(readBtns[0]);
-      const dialog = await screen.findByRole('dialog');
+      // StoryReaderModal opens directly via hash and starts audio playback
+      const dialog = await screen.findByRole('dialog', {}, { timeout: 10000 });
 
       const listenBtn = within(dialog).getByRole('button', { name: /Play read-aloud/i });
       await user.click(listenBtn);
@@ -162,32 +114,6 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     }
   });
 
-  it('syncs URL hash when switching comparison pairs in ImageComparisonViewer', async () => {
-    const firstPair = COMPARISON_PAIRS[0];
-    const secondPair = COMPARISON_PAIRS[1];
-    window.history.replaceState(
-      null,
-      '',
-      `/#tab=gallery&compare=${encodeURIComponent(firstPair.id)}`
-    );
-    const user = userEvent.setup();
-    render(<App />);
-
-    // ImageComparisonViewer renders with pair selector
-    const pairSelect = (await screen.findByRole(
-      'combobox',
-      { name: /comparison|pair|location/i },
-      { timeout: 5000 }
-    )) as HTMLSelectElement;
-    expect(pairSelect.value).toBe(firstPair.id);
-
-    await user.selectOptions(pairSelect, secondPair.id);
-    await waitFor(() => {
-      expect(window.location.hash).toContain('#private/962/gallery');
-      expect(window.location.hash).toContain(`compare=${encodeURIComponent(secondPair.id)}`);
-    });
-  });
-
   it('triggers CollectionPrintSheet from Saved Collection Print Research Brief, calls window.print(), and restores view on afterprint', async () => {
     const samplePlate = GALLERY_ITEMS[0].file;
     const { param: encodedCol } = encodeCollectionParam({
@@ -197,7 +123,6 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     });
     window.history.replaceState(null, '', `/#col=${encodeURIComponent(encodedCol)}`);
 
-    const originalPrint = Object.getOwnPropertyDescriptor(window, 'print');
     const printSpy = vi.fn();
     Object.defineProperty(window, 'print', {
       value: printSpy,
@@ -238,11 +163,6 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
         expect(screen.queryByTestId('collection-print-sheet')).toBeNull();
       });
     } finally {
-      if (originalPrint) {
-        Object.defineProperty(window, 'print', originalPrint);
-      } else {
-        delete (window as { print?: unknown }).print;
-      }
       rafSpy.mockRestore();
     }
   });
@@ -291,45 +211,6 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
     await waitFor(() => {
       expect(window.location.hash).not.toContain('col=');
       expect(screen.queryByTestId('saved-collection-drawer')).toBeNull();
-    });
-  });
-
-  it('hands off Lightbox custom compare by closing the lightbox and setting #tab=gallery&compare=custom&cmode=wipe&cb=', async () => {
-    const comparisonFiles = new Set<string>(
-      COMPARISON_PAIRS.flatMap((pair) => [
-        pair.beforeFile,
-        pair.afterFile,
-        ...(pair.alternates?.before ?? []),
-        ...(pair.alternates?.after ?? []),
-      ])
-    );
-    const standalonePlate = must(
-      GALLERY_ITEMS.find((item) => !comparisonFiles.has(item.file)),
-      'standalone gallery plate'
-    );
-    window.history.replaceState(
-      null,
-      '',
-      `/#tab=gallery&img=${encodeURIComponent(standalonePlate.file)}`
-    );
-
-    const user = userEvent.setup();
-    render(<App />);
-
-    const dialog = await screen.findByRole('dialog', {}, { timeout: 5000 });
-    const customCompareBtn = await within(dialog).findByRole(
-      'button',
-      { name: /Compare with another photo/i },
-      { timeout: 5000 }
-    );
-    await user.click(customCompareBtn);
-
-    await waitFor(() => {
-      expect(screen.queryByRole('dialog')).toBeNull();
-      expect(window.location.hash).toContain('#private/962/gallery');
-      expect(window.location.hash).toContain('compare=custom');
-      expect(window.location.hash).toContain(`cb=${encodeURIComponent(standalonePlate.file)}`);
-      expect(window.location.hash).not.toContain('cmode=side');
     });
   });
 

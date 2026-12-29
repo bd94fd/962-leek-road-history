@@ -283,7 +283,7 @@ export const LiveOsgbReadout = memo(function LiveOsgbReadout({
         copiedContext="National Grid reference and coordinates"
         failedContext="National Grid reference and coordinates"
         idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
-        copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
+        copiedIcon={<Check className="w-3 h-3 text-[#C8E6C9]" aria-hidden="true" />}
         onClick={() => {
           const latest = coordsRef.current;
           const grid = wgs84ToOsgb36GridRef(latest.lat, latest.lon, 8) ?? CORRIDOR_CENTER.gridRef;

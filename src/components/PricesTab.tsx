@@ -391,9 +391,9 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
             <span className="w-2.5 h-2.5 rounded-full bg-blue-brick/70" aria-hidden="true" />
             <span>Terrace latest sales</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-paper-bg border border-border-hairline text-[#6F4E37]">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-paper-bg border border-border-hairline text-potteries-brick">
             <span
-              className="w-4 h-0 border-t-2 border-dashed border-[#6F4E37]"
+              className="w-4 h-0 border-t-2 border-dashed border-potteries-brick"
               aria-hidden="true"
             />
             <span>2026 avg £92,833</span>

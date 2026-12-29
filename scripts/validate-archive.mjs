@@ -4,6 +4,7 @@ import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
 import {
   collectActiveSourceIds,
+  collectNonTestSourceFiles,
   validateArchiveHomonymScreening,
   validateCrossStoryUniqueCovers,
   validateDossierLiveSummaryParity,
@@ -117,29 +118,10 @@ const readmeContent = fs.readFileSync(README_PATH, 'utf8');
 const designContent = fs.readFileSync(DESIGN_PATH, 'utf8');
 const agentsContent = fs.existsSync(AGENTS_PATH) ? fs.readFileSync(AGENTS_PATH, 'utf8') : '';
 
-const dataModules = [
-  ['src/data/overviewData.ts', overviewContent],
-  ['src/data/landingData.ts', landingDataContent],
-  ['src/data/timelineData.ts', timelineContent],
-  ['src/data/residentsData.ts', residentsContent],
-  ['src/data/pricesData.ts', pricesContent],
-  ['src/data/checklistData.ts', checklistContent],
-  ['src/data/mapData.ts', mapDataContent],
-  ['src/data/localStories.ts', localStoriesContent],
-  ['src/data/localStoriesIndex.ts', localStoriesIndexContent],
-  ['src/data/comparisonPairs.ts', comparisonPairsContent],
-  ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
-];
+const DATA_DIR = path.join(ROOT, 'src', 'data');
+const dataModules = collectNonTestSourceFiles(DATA_DIR, ROOT);
 
-const componentFiles = fs.existsSync(COMPONENTS_DIR)
-  ? fs
-      .readdirSync(COMPONENTS_DIR)
-      .filter((name) => name.endsWith('.tsx') || name.endsWith('.ts'))
-      .map((name) => [
-        `src/components/${name}`,
-        fs.readFileSync(path.join(COMPONENTS_DIR, name), 'utf8'),
-      ])
-  : [];
+const componentFiles = collectNonTestSourceFiles(COMPONENTS_DIR, ROOT);
 
 // 1. Parse all defined SourceId keys across src/data/overviewSources.ts and src/data/sources.ts
 const parsedOverviewSources = parseSourcesContent(
@@ -4241,11 +4223,16 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   const publicVisibilityMod = await loadTsModule(
     path.join(ROOT, 'src', 'utils', 'publicVisibility.ts')
   );
+  const isolationAudioScriptsPath = path.join(ROOT, 'src', 'data', 'audioNarrationScripts.json');
+  const isolationAudioScripts = fs.existsSync(isolationAudioScriptsPath)
+    ? JSON.parse(fs.readFileSync(isolationAudioScriptsPath, 'utf8'))
+    : null;
   for (const err of validatePublicIsolationAndWalkCopy({
     publicStories: publicVisibilityMod.filterPublicStories(localStoriesMod.LOCAL_STORIES || []),
     publicLandmarks: publicVisibilityMod.filterPublicLandmarks(mapDataMod.MAP_LANDMARKS || []),
     storyInlinePhotos: storyNarrativePolishMod.STORY_INLINE_PHOTOS,
     storySamePlaceComparisons: storyNarrativePolishMod.STORY_SAME_PLACE_COMPARISONS,
+    audioNarrationScripts: isolationAudioScripts,
     getInlinePhotosForStory: storyNarrativePolishMod.getInlinePhotosForStory,
     getStoryMapSpotlightContext: storyNarrativePolishMod.getStoryMapSpotlightContext,
     uiFilesMap: pr176FilesMap,

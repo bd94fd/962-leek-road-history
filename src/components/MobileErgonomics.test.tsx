@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { Profiler } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import { LOCAL_STORY_SUMMARIES } from '../data/localStoriesIndex';
 import { VIDEOS } from '../data/overviewData';
 import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
 import { getOverviewVideoId } from '../utils/recordIds';
@@ -41,8 +42,10 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(el).toBeTruthy();
       return el;
     });
+    const expectedExploreGridCount = LOCAL_STORY_SUMMARIES.length - 1;
     const allCards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(allCards.length).toBe(69);
+    expect(allCards.length).toBe(expectedExploreGridCount);
+    expect(allCards.length).toBeGreaterThanOrEqual(69);
 
     for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
@@ -893,8 +896,11 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
           onOpenStory={vi.fn()}
         />
       );
+      const expectedExploreGridCount = LOCAL_STORY_SUMMARIES.length - 1;
       await waitFor(() => {
-        expect(desktopExplore.container.querySelectorAll('article').length).toBe(69);
+        expect(desktopExplore.container.querySelectorAll('article').length).toBe(
+          expectedExploreGridCount
+        );
       });
       const desktopHazelhurst = desktopExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')
@@ -918,7 +924,9 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
         />
       );
       await waitFor(() => {
-        expect(mobileExplore.container.querySelectorAll('article').length).toBe(69);
+        expect(mobileExplore.container.querySelectorAll('article').length).toBe(
+          expectedExploreGridCount
+        );
       });
       const mobileHazelhurst = mobileExplore.container
         .querySelector('[data-explore-media-mode] img[src*="commons_2024_hazelhurst_aqueduct"]')

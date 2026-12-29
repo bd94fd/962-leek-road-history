@@ -2,6 +2,13 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 vi.mock('../data/sources', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../data/sources')>();
   const { OVERVIEW_SOURCES } = await import('../data/overviewSources');
@@ -26,6 +33,7 @@ import ArchiveSearchPopover from '../components/ArchiveSearchPopover';
 import { CHECKLIST } from '../data/checklistData';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { MAP_LANDMARKS } from '../data/mapData';
+import { VIDEOS } from '../data/overviewData';
 import { TERRACE_EPC_ONLY } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { TIMELINE } from '../data/timelineData';
@@ -351,11 +359,12 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(screen.getAllByText('Official').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Secondary').length).toBeGreaterThan(0);
 
-    // All 28 VIDEOS cards share one deduplicated portal footer listing MACE (Primary) and YouTube (Secondary)
+    // All VIDEOS cards share one deduplicated portal footer listing MACE (Primary) and YouTube (Secondary)
     const filmsHeading = screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' });
     const filmsSection = must(filmsHeading.closest('section'), 'filmsSection');
     const filmItems = within(filmsSection).getAllByRole('listitem');
-    expect(filmItems).toHaveLength(28);
+    expect(filmItems).toHaveLength(VIDEOS.length);
+    expect(filmItems.length).toBeGreaterThanOrEqual(28);
     const maceCitations = within(filmsSection).getAllByRole('link', {
       name: /Media Archive for Central England \(MACE\) \/ BFI/i,
     });

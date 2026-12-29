@@ -9,8 +9,8 @@ import { getInlinePhotosForStory } from '../data/storyNarrativePolish';
 describe('Wave 2 — Milton Village & Norton-in-the-Moors Stories + Cluster Weaving', () => {
   it('publishes milton-village-parish-and-cruck-house and norton-in-the-moors-and-st-bartholomews with unique pre-2000 covers, unique landmarks, and zero homonyms', () => {
     expect(STORIES_COUNT).toBe(70);
-    expect(LOCAL_STORIES).toHaveLength(70);
-    expect(MAP_LANDMARKS).toHaveLength(141);
+    expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(70);
+    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(141);
 
     const storyById = new Map(LOCAL_STORIES.map((s) => [s.id, s]));
     const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));

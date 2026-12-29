@@ -81,9 +81,7 @@ import {
   getWalkingDistanceFromOrigin,
 } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
-import HistoricMapPrintSummary, {
-  type HistoricMapPrintSummaryProps,
-} from './HistoricMapPrintSummary';
+import type { HistoricMapPrintSummaryProps } from './HistoricMapPrintSummary';
 import {
   HistoricMapBanners,
   type NextArrivalStopInfo,
@@ -132,6 +130,7 @@ import { TabErrorBoundary } from './TabErrorBoundary';
 import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const lookAroundYouLazy = createRetryableLazy(() => import('./LookAroundYouPanel'));
+const historicMapPrintSummaryLazy = createRetryableLazy(() => import('./HistoricMapPrintSummary'));
 
 interface HistoricMapTabProps extends TabFocusQueryProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -1815,7 +1814,12 @@ function HistoricMapTab({
   }, []);
 
   if (isPrinting) {
-    return <HistoricMapPrintSummary {...currentPrintSnapshot} />;
+    const HistoricMapPrintSummary = historicMapPrintSummaryLazy.getComponent();
+    return (
+      <Suspense fallback={null}>
+        <HistoricMapPrintSummary {...currentPrintSnapshot} />
+      </Suspense>
+    );
   }
 
   return (

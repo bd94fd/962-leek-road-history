@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import commonsSources from '../data/commonsSources.json';
 import imageManifest from '../data/imageManifest.json';

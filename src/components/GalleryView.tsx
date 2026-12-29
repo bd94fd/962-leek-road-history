@@ -448,7 +448,7 @@ const GalleryPlateCard = memo(function GalleryPlateCard({
                   e.stopPropagation();
                   onJumpToCardMap(landmarkIds[0]);
                 }}
-                className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-blue-brick/10 text-blue-brick border border-blue-brick/60 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
               >
                 <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                 <span>Map</span>
@@ -470,7 +470,7 @@ const GalleryPlateCard = memo(function GalleryPlateCard({
                       onCloseMapPicker();
                     }
                   }}
-                  className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-blue-brick/10 text-blue-brick border border-blue-brick/60 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>Map</span>{' '}
@@ -511,7 +511,7 @@ const GalleryPlateCard = memo(function GalleryPlateCard({
                     onCloseMapPicker();
                     onJumpToCardMap(lmId);
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-blue-brick/10 text-blue-brick border border-blue-brick/60 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
                   <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{shortTitle}</span>
@@ -1244,7 +1244,7 @@ const GalleryView = memo(function GalleryView({
                       className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
                         geoOnly
                           ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                          : 'bg-paper-bg text-[#1F4E5F] border-control-border hover:bg-surface-muted'
+                          : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       <MapPin className="w-3.5 h-3.5" aria-hidden="true" />

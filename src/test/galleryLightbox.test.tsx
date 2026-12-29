@@ -1,7 +1,15 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StrictMode, useState } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
+  );
+  return createLeafletModuleMock(createLeafletMockState());
+});
+
 import App from '../App';
 import LightboxModal from '../components/LightboxModal';
 import {
@@ -13,6 +21,9 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import { HERO_GALLERY_ITEM } from '../data/overviewData';
 import type { GalleryItem, ImageVariant } from '../data/types';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+
+const originalInnerWidthDescriptor = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+const originalConnectionDescriptor = Object.getOwnPropertyDescriptor(navigator, 'connection');
 
 function must<T>(value: T | null | undefined, label = 'value'): T {
   if (value === null || value === undefined) {
@@ -42,6 +53,17 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    if (originalInnerWidthDescriptor) {
+      Object.defineProperty(window, 'innerWidth', originalInnerWidthDescriptor);
+    }
+    if (originalConnectionDescriptor) {
+      Object.defineProperty(navigator, 'connection', originalConnectionDescriptor);
+    } else {
+      delete (navigator as { connection?: unknown }).connection;
+    }
   });
 
   it('filters the Archive Gallery across all 6 categories with exact counts, distinct alt text, no line-clamp-2, and keyword search', async () => {

@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  contrastRatio,
   findCssLiteralHexViolations,
+  findDarkThemeContrastViolations,
   findPureBlackAndArbitraryShadowViolations,
   findSub12PxFontViolations,
   runTokenChecks,
@@ -149,5 +151,73 @@ describe('check-tokens CSS literal hex guard outside @theme', () => {
     expect(flagged).toContain('#E6B8AF');
     expect(flagged).not.toContain('#1C1917');
     expect(flagged).not.toContain('#FFFFFF');
+  });
+});
+
+describe('check-tokens dark-theme WCAG AA contrast guard', () => {
+  it('computes WCAG 2.1 contrast ratios accurately and rejects dark-on-dark text-[#...] and pale alert banners', () => {
+    expect(contrastRatio('#FFFFFF', '#171614')).toBeGreaterThan(15);
+    expect(contrastRatio('#1F4E5F', '#22201D')).toBeLessThan(2.5);
+
+    const badDarkText = findDarkThemeContrastViolations(
+      '<span className="text-[#1F4E5F]">Map link</span>',
+      'src/components/GalleryView.tsx',
+      451
+    );
+    expect(badDarkText.some((v) => v.kind === 'dark-theme-text-contrast')).toBe(true);
+
+    const badPaleAlert = findDarkThemeContrastViolations(
+      '<div role="alert" className="bg-[#FDF3E7] text-ink-primary">Alert</div>',
+      'src/components/OverviewTab.tsx',
+      216
+    );
+    expect(badPaleAlert.some((v) => v.kind === 'dark-theme-surface-contrast')).toBe(true);
+
+    const badPaleGreen = findDarkThemeContrastViolations(
+      '<div className="bg-[#EEF4F0] text-potteries-brick">Notice</div>',
+      'src/components/ExportMenu.tsx',
+      206
+    );
+    expect(badPaleGreen.some((v) => v.kind === 'dark-theme-surface-contrast')).toBe(true);
+  });
+
+  it('allows intentional light-on-dark filled badges, dark-safe light accents, print sheets, and explicit light banners', () => {
+    const validCases = [
+      {
+        line: '<span className="bg-[#1F4E5F] text-white">Filled teal badge</span>',
+        file: 'src/components/TimelineTab.tsx',
+      },
+      {
+        line: '<span className="bg-[#2B593F] text-white">Filled green badge</span>',
+        file: 'src/components/ChecklistTab.tsx',
+      },
+      {
+        line: '<Check className="w-4 h-4 text-[#C8E6C9]" />',
+        file: 'src/components/StoryReaderModal.tsx',
+      },
+      {
+        line: '<span className="text-[#F4D39E]">Warm amber accent</span>',
+        file: 'src/components/ExploreBelowFold.tsx',
+      },
+      {
+        line: '<div className="bg-[#EEF4F0] text-[#1F3A26]">Print sheet</div>',
+        file: 'src/components/TrailPrintSheet.tsx',
+      },
+      {
+        line: '<div className="bg-[#FDF3E7] text-[#5C3A14]">Offline banner</div>',
+        file: 'src/components/OfflineStatusBanner.tsx',
+      },
+      {
+        line: '<div className="bg-[#EEF4F0] text-[#1F3A26]">Map status banner</div>',
+        file: 'src/components/MapStatusBanner.tsx',
+      },
+    ];
+
+    for (const { line, file } of validCases) {
+      expect(
+        findDarkThemeContrastViolations(line, file, 1),
+        `expected zero contrast violations for: ${line}`
+      ).toEqual([]);
+    }
   });
 });

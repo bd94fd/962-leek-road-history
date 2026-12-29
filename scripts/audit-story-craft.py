@@ -719,39 +719,45 @@ def find_cross_story_inline_cue_duplicates(stories: list[dict[str, Any]]) -> dic
     return failures_by_story
 
 
-def compute_dhash_pil(img_path: Path) -> int | None:
-    """Zero-dependency 64-bit difference hash (dHash) using Pillow."""
+def compute_hashes_pil(img_path: Path) -> tuple[int, int] | None:
+    """Single-open 64-bit dHash and aHash from one grayscale decode using Pillow."""
     try:
         from PIL import Image  # type: ignore
 
         with Image.open(img_path) as im:
-            gray = im.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
-            pixels = list(gray.get_flattened_data() if hasattr(gray, "get_flattened_data") else gray.getdata())
-        bits = 0
+            gray = im.convert("L")
+            d_gray = gray.resize((9, 8), Image.Resampling.LANCZOS)
+            a_gray = gray.resize((8, 8), Image.Resampling.LANCZOS)
+            d_pixels = list(
+                d_gray.get_flattened_data() if hasattr(d_gray, "get_flattened_data") else d_gray.getdata()
+            )
+            a_pixels = list(
+                a_gray.get_flattened_data() if hasattr(a_gray, "get_flattened_data") else a_gray.getdata()
+            )
+        d_bits = 0
         for row in range(8):
             offset = row * 9
             for col in range(8):
-                bits = (bits << 1) | (1 if pixels[offset + col] > pixels[offset + col + 1] else 0)
-        return bits
+                d_bits = (d_bits << 1) | (1 if d_pixels[offset + col] > d_pixels[offset + col + 1] else 0)
+        avg = sum(a_pixels) / len(a_pixels)
+        a_bits = 0
+        for px in a_pixels:
+            a_bits = (a_bits << 1) | (1 if px >= avg else 0)
+        return (d_bits, a_bits)
     except Exception:
         return None
+
+
+def compute_dhash_pil(img_path: Path) -> int | None:
+    """Zero-dependency 64-bit difference hash (dHash) using Pillow."""
+    res = compute_hashes_pil(img_path)
+    return res[0] if res is not None else None
 
 
 def compute_ahash_pil(img_path: Path) -> int | None:
     """Zero-dependency 64-bit average hash (aHash) using Pillow."""
-    try:
-        from PIL import Image  # type: ignore
-
-        with Image.open(img_path) as im:
-            gray = im.convert("L").resize((8, 8), Image.Resampling.LANCZOS)
-            pixels = list(gray.get_flattened_data() if hasattr(gray, "get_flattened_data") else gray.getdata())
-        avg = sum(pixels) / len(pixels)
-        bits = 0
-        for px in pixels:
-            bits = (bits << 1) | (1 if px >= avg else 0)
-        return bits
-    except Exception:
-        return None
+    res = compute_hashes_pil(img_path)
+    return res[1] if res is not None else None
 
 
 def hamming_distance(a: int, b: int) -> int:
@@ -782,6 +788,7 @@ def run_perceptual_dedup(
     }
 
     missing_files: list[str] = []
+    corrupt_files: list[str] = []
     if not has_pil and not has_imagehash:
         for fname in sorted(file_usages):
             if not (IMAGES_DIR / fname).exists():
@@ -791,38 +798,61 @@ def run_perceptual_dedup(
             "threshold": threshold,
             "uniqueFilesChecked": len(file_usages),
             "missingFiles": missing_files,
+            "corruptFiles": corrupt_files,
             "duplicateCovers": duplicate_covers,
             "sharedAcrossStories": shared_across_stories,
             "nearDuplicates": [],
         }
 
     hashes: dict[str, tuple[int, int]] = {}
+    existing_files: list[tuple[str, Path]] = []
+    for fname in sorted(file_usages):
+        p = IMAGES_DIR / fname
+        if not p.exists():
+            missing_files.append(fname)
+        else:
+            existing_files.append((fname, p))
 
     if has_imagehash:
+        from concurrent.futures import ThreadPoolExecutor
         import imagehash  # type: ignore
         from PIL import Image  # type: ignore
 
         backend = "imagehash (dHash+aHash)"
-        for fname in sorted(file_usages):
-            p = IMAGES_DIR / fname
-            if not p.exists():
-                missing_files.append(fname)
-                continue
-            with Image.open(p) as im:
-                dh = int(str(imagehash.dhash(im)), 16)
-                ah = int(str(imagehash.average_hash(im)), 16)
-            hashes[fname] = (dh, ah)
+
+        def _hash_imagehash(item: tuple[str, Path]) -> tuple[str, tuple[int, int] | None]:
+            fname, p = item
+            try:
+                with Image.open(p) as im:
+                    dh = int(str(imagehash.dhash(im)), 16)
+                    ah = int(str(imagehash.average_hash(im)), 16)
+                return (fname, (dh, ah))
+            except Exception:
+                return (fname, None)
+
+        with ThreadPoolExecutor() as pool:
+            for fname, pair in pool.map(_hash_imagehash, existing_files):
+                if pair is None:
+                    corrupt_files.append(fname)
+                else:
+                    hashes[fname] = pair
     else:
+        from concurrent.futures import ThreadPoolExecutor
+
         backend = "PIL-fallback (64-bit dHash+aHash)"
-        for fname in sorted(file_usages):
-            p = IMAGES_DIR / fname
-            if not p.exists():
-                missing_files.append(fname)
-                continue
-            dh = compute_dhash_pil(p)
-            ah = compute_ahash_pil(p)
-            if dh is not None and ah is not None:
-                hashes[fname] = (dh, ah)
+
+        def _hash_pil(item: tuple[str, Path]) -> tuple[str, tuple[int, int] | None]:
+            fname, p = item
+            return (fname, compute_hashes_pil(p))
+
+        with ThreadPoolExecutor() as pool:
+            for fname, pair in pool.map(_hash_pil, existing_files):
+                if pair is None:
+                    corrupt_files.append(fname)
+                else:
+                    hashes[fname] = pair
+
+    corrupt_files.sort()
 
     files = sorted(hashes)
     near_dups: list[dict[str, Any]] = []
@@ -851,6 +881,7 @@ def run_perceptual_dedup(
         "threshold": threshold,
         "uniqueFilesChecked": len(hashes),
         "missingFiles": missing_files,
+        "corruptFiles": corrupt_files,
         "duplicateCovers": duplicate_covers,
         "sharedAcrossStories": shared_across_stories,
         "nearDuplicates": near_dups,
@@ -1000,6 +1031,8 @@ def collect_hard_failures(
         reasons.append(f"sharedAcrossStories={len(dedup['sharedAcrossStories'])}")
     if dedup.get("missingFiles"):
         reasons.append(f"missingFiles={len(dedup['missingFiles'])}")
+    if dedup.get("corruptFiles"):
+        reasons.append(f"corruptFiles={len(dedup['corruptFiles'])}")
     if dedup.get("nearDuplicates"):
         reasons.append(f"nearDuplicates={len(dedup['nearDuplicates'])}")
 
@@ -1204,8 +1237,11 @@ def main() -> int:
         f"{dedup['uniqueFilesChecked']} unique plates | "
         f"duplicate covers={len(dedup['duplicateCovers'])} | "
         f"shared across stories={len(dedup['sharedAcrossStories'])} | "
+        f"corrupt={len(dedup.get('corruptFiles', []))} | "
         f"near-duplicates={len(dedup['nearDuplicates'])}"
     )
+    for cf in dedup.get("corruptFiles", []):
+        print(f"  [corrupt-plate] {cf}")
     for nd in dedup["nearDuplicates"]:
         print(
             f"  [near-dup dHash={nd['dHashDist']} aHash={nd['aHashDist']}] "
