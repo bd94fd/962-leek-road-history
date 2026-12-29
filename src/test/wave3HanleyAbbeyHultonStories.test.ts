@@ -88,7 +88,7 @@ describe('Wave 3 — Hanley Library/Museum/Art School & Interwar Abbey Hulton Es
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
     expect(STORIES_COUNT).toBe(66);
     expect(LOCAL_STORIES).toHaveLength(66);
-    expect(MAP_LANDMARKS).toHaveLength(138);
+    expect(MAP_LANDMARKS).toHaveLength(141);
     expect(TIMELINE).toHaveLength(214);
 
     expect(HANLEY_WAVE3_SOURCE_IDS).toHaveLength(35);

@@ -34,6 +34,7 @@ export interface LocalStorySummaryBase {
   era: string;
   landmarkId: string;
   heroImageFile: string;
+  spotToday: string;
   preferredHistoricLayerId?: HistoricOverlayId;
   focalMapYear?: number;
   galleryQuery: string;
@@ -59,6 +60,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1854–1962',
     landmarkId: 'bucknall-northwood-station',
     heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
+    spotToday:
+      'Look east from Leek Road just south of the River Trent bridge. The overgrown trackbed and stone bridge walls of Bucknall and Northwood Station still thread past Bucknall Park.',
     galleryQuery: 'railway',
     plateCount: 10,
     lat: 53.0227,
@@ -75,6 +78,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1771–1979',
     landmarkId: 'ivy-house-bridge-1979-bus',
     heroImageFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
+    spotToday:
+      "Watch traffic crest Ivy House Bridge or cross Joiners Square. Turnpike wagons, electric trams, and Stonier's buses all followed this exact route out of Hanley.",
     focalMapYear: 1900,
     galleryQuery: 'Leek Road',
     plateCount: 7,
@@ -92,6 +97,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1779–Today',
     landmarkId: 'ivy-house-lift-bridge',
     heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+    spotToday:
+      'Stand beside Ivy House Lift Bridge (Bridge No. 11) on Ivy House Road. Then follow the towpath north toward Birches Head to spot the old boat-turning winding hole.',
     focalMapYear: 1895,
     galleryQuery: 'Caldon Canal',
     plateCount: 10,
@@ -109,6 +116,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1873–1977',
     landmarkId: 'potteries-loop-line',
     heroImageFile: 'pasttrack_1963_hanley_station_38312.jpg',
+    spotToday:
+      'Follow National Cycle Network Route 5 along the former Potteries Loop Line greenway between Etruria, Cobridge, and Burslem to see the surviving brick bridges and deep cuttings.',
     galleryQuery: 'Loop Line',
     plateCount: 11,
     lat: 53.0308,
@@ -125,6 +134,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1961–1996',
     landmarkId: 'caldon-canal-cromer-road-bridge',
     heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+    spotToday:
+      'Stand on Cromer Road Bridge in Northwood and look down along the leafy Caldon Canal towpath. Every boat gliding past owes its journey to the volunteers who dug the cut back open between 1963 and 1974.',
     galleryQuery: 'Caldon Canal',
     plateCount: 4,
     lat: 53.028031,
@@ -141,6 +152,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1807–1966',
     landmarkId: 'joiners-square-caldon-gateway',
     heroImageFile: 'thepotteries_photo_wk_213_p1.jpg',
+    spotToday:
+      'Stand on the Caldon Canal towpath near Joiners Square and Commercial Road. Look across the water where Ivy House Paper Mill once drew clear stream water and canal coal.',
     focalMapYear: 1895,
     galleryQuery: 'paper mill',
     plateCount: 5,
@@ -158,6 +171,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1939–1945',
     landmarkId: 'heath-house-1942-bomb',
     heroImageFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
+    spotToday:
+      'Look east off Leek Road along Heath House Lane toward the open ground and Abbey Lane. The 23 August 1942 bomb fell in the field directly behind these houses.',
     galleryQuery: 'wartime',
     plateCount: 5,
     lat: 53.0274,
@@ -174,6 +189,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1916–1920',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     heroImageFile: 'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+    spotToday:
+      'Head along Leek Road near the old Bucknall Saw Mills frontage and the line of the former railway siding. Look how close the depot sat to ordinary terraced homes along Leek Road.',
     focalMapYear: 1918,
     galleryQuery: 'Abbey Hulton',
     plateCount: 3,
@@ -191,6 +208,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1649–1939',
     landmarkId: 'hanley-bucknall-colliery',
     heroImageFile: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+    spotToday:
+      'Follow Abbey Lane just east of Leek Road and look across the open slope toward Blakelow. You are standing right beside the former Hanley and Bucknall Colliery ground.',
     focalMapYear: 1900,
     galleryQuery: 'colliery',
     plateCount: 7,
@@ -208,6 +227,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1556–1966',
     landmarkId: 'bucknall-flint-mill',
     heroImageFile: 'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
+    spotToday:
+      'Pause beside the River Trent bridge on Ruxley Road near Finney Gardens and look down at the narrow channel. The old mill race and stone pans stood just beside this bend.',
     galleryQuery: 'flint mill',
     plateCount: 6,
     lat: 53.0241,
@@ -224,6 +245,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1938–1968',
     landmarkId: 'a5009-a52-bucknall-junction',
     heroImageFile: 'commons_2014_a5009_junction_a52_4074863.jpg',
+    spotToday:
+      'Look across the wide A5009 and A52 junction at Bucknall just south of the River Trent bridge. Imagine that same stream of buses and heavy lorries squeezing through a narrow pre-war turnpike lane.',
     galleryQuery: 'Leek Road',
     plateCount: 5,
     lat: 53.02397,
@@ -240,6 +263,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1883–Today',
     landmarkId: 'goodwin-ivy-house-foundry',
     heroImageFile: 'commons_2007_goodwin_transferring_molten_metal.jpg',
+    spotToday:
+      'Pause by Ivy House Lift Bridge on the Caldon Canal and look up at the long brick bays of Ivy House Foundry. Molten steel is still cast inside the same working site.',
     galleryQuery: 'foundry',
     plateCount: 6,
     lat: 53.0226,
@@ -256,6 +281,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1842–1843',
     landmarkId: 'hanley-pottery-bucknall-new-road',
     heroImageFile: 'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
+    spotToday:
+      'Head up to Crown Bank in Hanley and look out across the valley toward Shelton and Stoke. It is hard to picture those quiet streets packed with angry strikers and glowing with fire in August 1842.',
     galleryQuery: 'Pottery',
     plateCount: 6,
     lat: 53.0228,
@@ -272,6 +299,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1859–Today',
     landmarkId: 'eastwood-emma-bridgewater-pottery',
     heroImageFile: 'pasttrack_1963_eastwood_pottery_lichfield_street_hanley_32696.jpg',
+    spotToday:
+      'Visit Lichfield Street beside the Caldon Canal to see the restored Victorian brick courtyard of Eastwood Works, now the Emma Bridgewater factory, with surviving bottle kilns nearby.',
     galleryQuery: 'pottery',
     plateCount: 7,
     lat: 53.0209,
@@ -288,6 +317,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1856–1884',
     landmarkId: 'lillydale-colliery',
     heroImageFile: 'pasttrack_1964_ruxley_road_east_bucknall_38932.jpg',
+    spotToday:
+      "Stand near the old Red Lion corner on Ruxley Road and look east toward the open slope. Lillydale's shaft lay roughly two hundred metres away, beneath quiet ground that gives no hint of the coal seams below.",
     galleryQuery: 'Ruxley Road',
     plateCount: 4,
     lat: 53.0212,
@@ -304,6 +335,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1857–Today',
     landmarkId: 'hanley-park-registered-garden',
     heroImageFile: 'commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg',
+    spotToday:
+      "Step into Hanley Park off Cleveland Road to see Thomas Mawson's restored Pavilion, Bandstand, and canal bridges. Northwood Park also awaits up off Keelings Road.",
     preferredHistoricLayerId: 'hanley-park-plans-1897',
     focalMapYear: 1897,
     galleryQuery: 'Hanley Park',
@@ -322,6 +355,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1901–1945',
     landmarkId: 'sneyd-colliery-sneyd-hill',
     heroImageFile: 'commons_2026_1942_sneyd_colliery_disaster_memoriall.jpg',
+    spotToday:
+      'Visit the Sneyd Colliery Disaster Memorial in Burslem or look north from Sneyd Hill Park. Quiet green slopes now cover the deep pit ground that once shook on New Year’s Day 1942.',
     galleryQuery: 'Sneyd',
     plateCount: 13,
     lat: 53.0428,
@@ -338,6 +373,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1086–Today',
     landmarkId: 'river-trent-bucknall-park',
     heroImageFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
+    spotToday:
+      'Follow the paved path through Bucknall Park to the bridge over the River Trent. Notice how flat the valley meadow sits beside the banks, shaped by centuries of floodwater and the 1972 channel works.',
     galleryQuery: 'River Trent',
     plateCount: 7,
     lat: 53.02429,
@@ -354,6 +391,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1860s–1935',
     landmarkId: 'finney-gardens',
     heroImageFile: 'pasttrack_1964_bowling_greens_terrace.png',
+    spotToday:
+      'Pass the New Finney Gardens pub on Bucknall Road and look across toward Bucknall Park. You are standing right on the edge of the old sixteen-acre Victorian pleasure ground.',
     galleryQuery: 'Bucknall Park',
     plateCount: 3,
     lat: 53.0249,
@@ -370,6 +409,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1914–1973',
     landmarkId: 'bucknall-war-memorial',
     heroImageFile: 'commons_2006_bucknall_war_memorial_120594.jpg',
+    spotToday:
+      'Pause at Bucknall War Memorial on the corner of Marychurch Road and Werrington Road, or visit the Commonwealth War Graves screen wall inside Carmountside Cemetery off Leek Road.',
     galleryQuery: 'memorial',
     plateCount: 10,
     lat: 53.024879,
@@ -386,6 +427,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1086–1938',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     heroImageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
+    spotToday:
+      "Pause beside St Mary the Virgin on Werrington Road in Bucknall. Up on Bagnall green, St Chad's stone tower, the medieval cross, and the Stafford Arms cluster together.",
     galleryQuery: 'St Mary',
     plateCount: 5,
     lat: 53.024517,
@@ -402,6 +445,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1618–2017',
     landmarkId: 'travellers-rest-inn-bucknall',
     heroImageFile: 'commons_2015_the_travellers_rest_4535448.jpg',
+    spotToday:
+      'Pass the Travellers Rest on Werrington Road or the Trent Tavern near Bucknall crossroads to see two historic valley inns that anchored neighbourhood life for generations.',
     galleryQuery: 'public house',
     plateCount: 10,
     lat: 53.0258,
@@ -418,6 +463,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1902–1998',
     landmarkId: 'bucknall-hospital',
     heroImageFile: 'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
+    spotToday:
+      'Turn up Eaves Lane from Bucknall crossroads toward the modern housing overlooking the valley. For more than a century, red-brick fever pavilions stood across this windy hillside.',
     preferredHistoricLayerId: 'bucknall-hospital-1902',
     focalMapYear: 1902,
     galleryQuery: 'Bucknall Hospital',
@@ -436,6 +483,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1066–1365',
     landmarkId: 'simfields-moated-site-bucknall',
     heroImageFile: 'commons_2015_track_to_simfields_bucknall_4578296.jpg',
+    spotToday:
+      'Follow the eastern edge of Bucknall toward Simfields off Eaves Lane. Look across the quiet pasture fields where the protected medieval moated earthwork still sits beneath the turf.',
     galleryQuery: 'Farm',
     plateCount: 4,
     lat: 53.019329,
@@ -452,6 +501,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1086–1951',
     landmarkId: 'hulton-abbey-scheduled-monument',
     heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
+    spotToday:
+      'Step into the open green behind Carmountside Primary Academy in Abbey Hulton. You can trace the low sandstone outlines of the abbey church, transepts, and cloister right in the turf.',
     galleryQuery: 'Hulton Abbey',
     plateCount: 6,
     lat: 53.039,
@@ -468,6 +519,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1891–1980',
     landmarkId: 'birches-head-st-matthew-corridor',
     heroImageFile: 'commons_2013_st_maria_goretti_bentilee_geograph_3562832.jpg',
+    spotToday:
+      "Pass St Matthew's on Birches Head Road or St Andrew's in Sneyd Green. In Bentilee, St Stephen's and St Maria Goretti still anchor the post-war estate.",
     galleryQuery: 'Church',
     plateCount: 7,
     lat: 53.0328,
@@ -484,6 +537,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1726–Today',
     landmarkId: 'hazelhurst-aqueduct-and-locks',
     heroImageFile: 'commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg',
+    spotToday:
+      'Follow the towpath at Hazelhurst Junction to see the Leek Branch cross overhead on Hazelhurst Aqueduct, then continue down to Cheddleton Flint Mill or Froghall Basin.',
     galleryQuery: 'Caldon Canal',
     plateCount: 12,
     lat: 53.0802,
@@ -500,6 +555,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1900–Today',
     landmarkId: '962-leek-road',
     heroImageFile: 'facade_966_964_962_leek_road.png',
+    spotToday:
+      'Count thirteen bays north from the River Trent bridge along Leek Road to spot 962 beside the central passage of the 41-bay Edwardian terrace.',
     preferredHistoricLayerId: 'nls-natgrid-1250',
     focalMapYear: 1955,
     galleryQuery: 'Trent Terrace',
@@ -518,6 +575,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1873–1969',
     landmarkId: 'hardmans-tar-works-milton-leek-line',
     heroImageFile: 'crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg',
+    spotToday:
+      'Cross Factory Bridge over the Caldon Canal at Milton or pause at Milton crossroads. Notice how the canal, road, and old railway embankment still squeeze together in one tight industrial pinch-point.',
     preferredHistoricLayerId: 'os-milton-caldon-1890',
     focalMapYear: 1890,
     galleryQuery: 'Milton',
@@ -536,6 +595,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1925–1972',
     landmarkId: 'bentilee-ubberley-postwar-estate',
     heroImageFile: 'pasttrack_beverley_drive_willfield_bentilee_28417.jpg',
+    spotToday:
+      'Pass Beverley Drive and Dawlish Drive in Bentilee to see the post-war crescents and community centre. On Greasley Road in Abbey Hulton, spot the 1930s Sutton Dwellings Trust plaque.',
     preferredHistoricLayerId: 'nls-natgrid-10k',
     focalMapYear: 1959,
     galleryQuery: 'Bentilee',
@@ -554,6 +615,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1864–1975',
     landmarkId: 'hanley-etruria-gasworks-utilities',
     heroImageFile: 'pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg',
+    spotToday:
+      'Look beside Hanley Park along Ridgway Road and the Caldon Canal, or across the A53 at Etruria where huge Victorian gasworks and generating stations once dominated the skyline.',
     galleryQuery: 'gasworks',
     plateCount: 7,
     lat: 53.0182,
@@ -570,6 +633,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1772–1971',
     landmarkId: 'bucknall-methodist-pentecostal-chapels',
     heroImageFile: 'pasttrack_1963_bethesda_new_connexion_methodist_cha_38280.jpg',
+    spotToday:
+      'Stand outside Bethesda Methodist Chapel on Albion Street in Hanley to admire its restored portico. Along Werrington Road and Ruxley Road in Bucknall, local chapels anchored Sunday life.',
     focalMapYear: 1900,
     galleryQuery: 'Chapel',
     plateCount: 8,
@@ -587,6 +652,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1841–1947',
     landmarkId: 'ash-hall-bucknall',
     heroImageFile: 'commons_2007_ash_hall_bucknall_335671.jpg',
+    spotToday:
+      'Head up Ash Bank Road into Werrington parish to see the stone lodge and approach to Ash Hall overlooking the Trent valley. Keep it distinct from the former Bucknall Hospital fever wards down on Eaves Lane.',
     preferredHistoricLayerId: 'nls-newpopular-1945',
     focalMapYear: 1945,
     galleryQuery: 'Ash Hall',
@@ -605,6 +672,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1841–1992',
     landmarkId: 'holdcroft-road-1964',
     heroImageFile: 'potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg',
+    spotToday:
+      'Notice the ornate Edwardian Telephone Buildings in central Hanley or pass Holdcroft Road in Bucknall, where twentieth-century corner shops and sub-post counters kept neighbourhood finances ticking.',
     preferredHistoricLayerId: 'os-natgrid-abbey-hulton-1967',
     focalMapYear: 1967,
     galleryQuery: 'Telephone',
@@ -623,6 +692,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1873–2000',
     landmarkId: 'etruria-staircase-lock-caldon-junction',
     heroImageFile: 'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+    spotToday:
+      'Stand beside Etruria Staircase Lock where the Caldon Canal meets the Trent and Mersey. Or climb to the Shelton Bar trig point overlooking the green valley where blast furnaces stood.',
     galleryQuery: 'Shelton Bar',
     plateCount: 11,
     lat: 53.0191,
@@ -639,6 +710,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1837–1959',
     landmarkId: 'fenton-town-hall-court-house',
     heroImageFile: 'commons_2012_fenton_court_house_geograph_3194105.jpg',
+    spotToday:
+      "See the classical stone front of Fenton Town Hall and Magistrates' Court on Albert Square. In Hanley, the old Town Hall on Albion Street still recalls borough justice.",
     galleryQuery: 'Hanley',
     plateCount: 10,
     lat: 52.998067,
@@ -655,6 +728,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1834–1934',
     landmarkId: 'northwood-parish-hall-hanley',
     heroImageFile: 'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
+    spotToday:
+      'Visit Northwood Parish Hall off Keelings Road, where community meetings have echoed for generations. Up in Leek, the old union workhouse still stands in stone on Ashbourne Road as Staffordshire Moorlands Hospital.',
     focalMapYear: 1900,
     galleryQuery: 'Hanley',
     plateCount: 8,
@@ -672,6 +747,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1634–1967',
     landmarkId: 'jack-hayes-farmhouse-milton',
     heroImageFile: 'pasttrack_1964_pool_house_farm_bucknall_38852.jpg',
+    spotToday:
+      'Head out along Jack Hayes Lane near Milton or Eaves Lane above Bucknall. Between the modern rooftops, you can still spot old stone farm walls and narrow hedged fields that escaped the builders.',
     galleryQuery: 'Farm',
     plateCount: 4,
     lat: 53.046141,
@@ -688,6 +765,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1808–1996',
     landmarkId: 'berry-hill-colliery',
     heroImageFile: 'commons_1999_hanley_fire_station_geograph_344875.jpg',
+    spotToday:
+      'Head up onto Berryhill Fields overlooking Bucknall and Hanley, or pass the former Hanley Fire Station site on Lower Bethesda Street. Both places anchor two centuries of local emergency response.',
     preferredHistoricLayerId: 'nls-6inch',
     focalMapYear: 1911,
     galleryQuery: 'Fire',
@@ -707,6 +786,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1885–2025',
     landmarkId: 'meakin-cricket-club',
     heroImageFile: 'bfa_1937_epw053355_port_vale_ground_hanley.jpg',
+    spotToday:
+      'Spot the green pitch of J and G Meakin Cricket Club near Ivy House and Leek Road. On Saturdays, Abbey Hulton United still plays on Birches Head Road.',
     galleryQuery: 'Greyhound',
     plateCount: 7,
     lat: 53.023336,
@@ -723,6 +804,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1813–1996',
     landmarkId: 'bucknall-new-road-corridor',
     heroImageFile: 'bfa_1929_epw027585_market_square_fountain_square_hanley.jpg',
+    spotToday:
+      "Head up Bucknall New Road into Hanley's Cultural Quarter around Pall Mall and Bagnall Street. The Theatre Royal, Victoria Hall, and the old Town Hall still stand proud.",
     focalMapYear: 1900,
     galleryQuery: 'Market',
     plateCount: 11,
@@ -740,6 +823,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1719–1969',
     landmarkId: 'northwood-school-hanley',
     heroImageFile: 'pasttrack_1964_hanley_high_school_causley_brook_38980.jpg',
+    spotToday:
+      'Look across Causley Brook from Corneville Road toward the old Hanley High campus, or pass the red-brick school fronts on Malthouse Road and Keelings Road in Northwood.',
     focalMapYear: 1900,
     galleryQuery: 'School',
     plateCount: 4,
@@ -757,11 +842,13 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1840–1985',
     landmarkId: 'trent-sanitary-works-caldon-canal',
     heroImageFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
+    spotToday:
+      'Look along the Caldon Canal near Joiners Square where Trent Sanitary Works once filled the bank with huge firing sheds and clay basins.',
     focalMapYear: 1900,
     galleryQuery: 'sanitary',
     plateCount: 11,
-    lat: 53.02063,
-    lon: -2.16618,
+    lat: 53.0204,
+    lon: -2.1674,
   },
   {
     id: 'corridor-coops-workingmens-clubs-and-retail',
@@ -774,6 +861,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1852–1983',
     landmarkId: 'ruxley-road-bucknall-village',
     heroImageFile: 'pasttrack_1964_bucknall_workingmens_club_38929.jpg',
+    spotToday:
+      'Visit Ruxley Road and Marychurch Road in Bucknall village or Blakelow Road in Abbey Hulton, where local shops and social clubs still anchor everyday errands and evening gatherings.',
     galleryQuery: 'Club',
     plateCount: 7,
     lat: 53.0217,
@@ -790,6 +879,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1843–1904',
     landmarkId: 'hanley-municipal-cemetery',
     heroImageFile: 'commons_2011_hanley_cemetery_and_chapels_2629398.jpg',
+    spotToday:
+      'Enter Hanley Municipal Cemetery off Cemetery Road in Shelton. The twin 1860 Gothic chapels and stone gate lodges still frame the cypress-lined hillside above the Trent and Mersey Canal.',
     galleryQuery: 'Cemetery',
     plateCount: 8,
     lat: 53.0143,
@@ -806,6 +897,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1846–1960',
     landmarkId: 'birches-head-water-reservoir',
     heroImageFile: 'commons_2007_severn_trent_reservoir_at_birches_head_sneyd_gre.jpg',
+    spotToday:
+      'Head up the Birches Head ridge near Sneyd Green to spot the grass-banked Severn Trent service reservoir overlooking Bucknall and the Caldon Canal valley.',
     preferredHistoricLayerId: 'nls-6inch',
     focalMapYear: 1898,
     galleryQuery: 'Reservoir',
@@ -824,6 +917,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1842–1959',
     landmarkId: 'bucknall-china-works',
     heroImageFile: 'pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.jpg',
+    spotToday:
+      'Look along Werrington Road and Bucknall village near the old Bucknall China Works and Ruxley Road flint mills, where local families worked daily with clay, flint, and glaze.',
     focalMapYear: 1898,
     galleryQuery: 'pottery',
     plateCount: 9,
@@ -841,6 +936,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1748–1977',
     landmarkId: 'berry-hill-brickworks',
     heroImageFile: 'pasttrack_berry_hill_colliery_fenton_7089.jpg',
+    spotToday:
+      'Look south from the Bucknall valley toward Berry Hill Fields and Fenton, where green reclaimed slopes now cover the vanished spoil tips, pit yards, and brickworks.',
     focalMapYear: 1924,
     galleryQuery: 'Berry Hill',
     plateCount: 6,
@@ -858,6 +955,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1863–1972',
     landmarkId: 'milton-railway-station',
     heroImageFile: 'pasttrack_1964_milton_station_platform_33141.jpg',
+    spotToday:
+      'Follow the Biddulph Valley Way past Milton’s surviving stone station building, or trace the greenway cut where the Potteries Loop Line once curved out of Hanley.',
     focalMapYear: 1898,
     galleryQuery: 'Milton',
     plateCount: 10,
@@ -875,6 +974,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1878–1960',
     landmarkId: 'cauldon-canal',
     heroImageFile: 'flickr_2987898748.jpg',
+    spotToday:
+      'Stand at Cauldon Bridge where Bucknall New Road crosses the Caldon Canal, and picture the raised 1905 road deck built to carry electric tram rails out of Hanley.',
     focalMapYear: 1900,
     galleryQuery: 'Tram',
     plateCount: 9,
@@ -892,6 +993,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1657–2024',
     landmarkId: 'st-benedict-rc-church-abbey-hulton',
     heroImageFile: 'pasttrack_1963_our_lady_st_benedict_roman_catholic_church_33110.jpg',
+    spotToday:
+      'Pause by Our Lady and St Benedict on Abbey Lane in Abbey Hulton, then glance down toward Bucknall Old Road where brick church walls still anchor the hillside.',
     focalMapYear: 1900,
     galleryQuery: 'Church',
     plateCount: 8,
@@ -909,6 +1012,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1825–2020',
     landmarkId: 'werrington-road-a52-finney',
     heroImageFile: 'pasttrack_1964_malthouse_road_bucknall_38989.jpg',
+    spotToday:
+      'Look along Malthouse Road in Bucknall and Maunders Road in Milton to picture the small bakeries, corner shops, and brewhouses that fed nearby terraces.',
     focalMapYear: 1900,
     galleryQuery: 'Bakery',
     plateCount: 7,
@@ -926,6 +1031,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1815–1959',
     landmarkId: 'hartshill-royal-infirmary-and-workhouse',
     heroImageFile: 'bfa_1927_epw020009_the_north_staffordshir.jpg',
+    spotToday:
+      'Head along the ridge between Etruria, Hartshill, and London Road to see where the voluntary infirmary and the former workhouse hospital grew side by side.',
     focalMapYear: 1900,
     galleryQuery: 'Infirmary',
     plateCount: 6,
@@ -943,6 +1050,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1802–1986',
     landmarkId: 'fenton-manor-station',
     heroImageFile: 'pasttrack_marl_hole_and_coal_mine_berry_hill_s_11787.jpg',
+    spotToday:
+      'Pause near Berry Hill, Fenton Manor, and Cobridge to spot the sudden dips, greened embankments, and parkland hollows left where deep red clay quarries once dropped away.',
     focalMapYear: 1900,
     galleryQuery: 'Marl',
     plateCount: 8,
@@ -960,6 +1069,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1853–2024',
     landmarkId: 'cromer-road-destructor',
     heroImageFile: 'pasttrack_1964_cromer_road_destructor_38983.jpg',
+    spotToday:
+      'Pause beside the Caldon Canal towpath near Cromer Road Bridge in Northwood. The old destructor yard stood right beside the cut, while the green valley south along Leek Road marks where Hanley’s pioneering filter beds once ran.',
     preferredHistoricLayerId: 'nls-25inch',
     focalMapYear: 1905,
     galleryQuery: 'Cromer Road',
@@ -978,6 +1089,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1910–1985',
     landmarkId: 'victoria-hall-hanley-cinemas',
     heroImageFile: 'pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.jpg',
+    spotToday:
+      'Visit Victoria Hall on Bagnall Street and the neighbouring streets around Albion Street and Goodson Street in Hanley. While the old picture palaces have mostly vanished, Victoria Hall still hosts live music and crowds.',
     focalMapYear: 1938,
     galleryQuery: 'Cinema',
     plateCount: 8,
@@ -995,6 +1108,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1564–1977',
     landmarkId: 'botteslow-manor-brook-house',
     heroImageFile: 'pasttrack_1930_1940_brook_house_bucknall_12310.jpg',
+    spotToday:
+      'Pause near Botteslow Street and the lower slopes east of Leek Road toward Bucknall. The old tithe fields and timber-framed Brook House are gone, replaced by roads, garages, and post-war estates.',
     preferredHistoricLayerId: 'tithe-botteslow-1849',
     focalMapYear: 1849,
     galleryQuery: 'Botteslow',
@@ -1013,6 +1128,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1750–1939',
     landmarkId: 'ash-hall-lodge-meigh-estate',
     heroImageFile: 'thepotteries_photo_wk_195_p1.jpg',
+    spotToday:
+      'Look along Ash Bank Road and Werrington Road above Bucknall for the listed stone Entrance Lodge with its carved crest. The Victorian mansion sits back from the road beyond the old parkland drive.',
     focalMapYear: 1899,
     galleryQuery: 'Ash Hall',
     plateCount: 9,
@@ -1030,6 +1147,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1848–1968',
     landmarkId: 'milton-parish-cruck-house',
     heroImageFile: 'pasttrack_1960_cruck_house_easters_road_milton_10682.jpg',
+    spotToday:
+      'Stand beside St Philip and St James Church on Leek Road in Milton, then look toward Easters Road where the medieval cruck house survived until 1960.',
     preferredHistoricLayerId: 'os-milton-caldon-1890',
     focalMapYear: 1890,
     galleryQuery: 'Milton',
@@ -1048,8 +1167,10 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1576–1916',
     landmarkId: 'norton-in-the-moors-parish-ridge',
     heroImageFile: 'pasttrack_1964_view_from_norton_lane_towards_bagnal_33183.jpg',
-    preferredHistoricLayerId: 'nls-newpopular-1945',
-    focalMapYear: 1945,
+    spotToday:
+      'Look up to the Grade II stone tower of St Bartholomew’s on Norton Lane, where moorland views stretch back south toward Milton and Bagnall.',
+    preferredHistoricLayerId: 'nls-6inch',
+    focalMapYear: 1900,
     galleryQuery: 'Norton',
     plateCount: 5,
     lat: 53.0609,
@@ -1066,8 +1187,10 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1847–2023',
     landmarkId: 'hanley-pall-mall-library-museum',
     heroImageFile: 'pasttrack_1963_pall_mall_and_the_old_central_libr_38212.jpg',
-    preferredHistoricLayerId: 'nls-newpopular-1945',
-    focalMapYear: 1945,
+    spotToday:
+      'Pause along Bethesda Street and Pall Mall in Hanley to compare the modern Potteries Museum facade with the Victorian streets where art students once sketched.',
+    preferredHistoricLayerId: 'nls-natgrid-10k',
+    focalMapYear: 1955,
     galleryQuery: 'Museum',
     plateCount: 8,
     lat: 53.0235,
@@ -1084,6 +1207,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1922–1939',
     landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
     heroImageFile: 'pasttrack_1964_greasley_road_abbey_hulton_33111.jpg',
+    spotToday:
+      'Look along Greasley Road, Whitehouse Road, and Eaves Lane in Abbey Hulton to spot the broad interwar gardens and inscribed Sutton Dwellings Trust stonework.',
     preferredHistoricLayerId: 'nls-newpopular-1945',
     focalMapYear: 1945,
     galleryQuery: 'Abbey Hulton',
@@ -1102,8 +1227,10 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1878–1972',
     landmarkId: 'phoenix-chemical-works-hanley',
     heroImageFile: 'bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg',
-    preferredHistoricLayerId: 'nls-newpopular-1945',
-    focalMapYear: 1945,
+    spotToday:
+      'Look along the Caldon Canal towpath between Etruria Junction and Hanley to trace where wharves, flint mills, and Phoenix Chemical Works once lined the water.',
+    preferredHistoricLayerId: 'nls-6inch',
+    focalMapYear: 1900,
     galleryQuery: 'Chemical',
     plateCount: 7,
     lat: 53.0218,
@@ -1120,8 +1247,10 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1769–1991',
     landmarkId: 'etruria-hall-wedgwood-works',
     heroImageFile: 'pasttrack_1930_stoke_on_trent_historical_pageant_wedgwood_22176.jpg',
-    preferredHistoricLayerId: 'nls-popular-1919',
-    focalMapYear: 1930,
+    spotToday:
+      'Look up from the Caldon Canal at Etruria to see Grade II Etruria Hall on the ridge above the Grade II* Round House and modern Festival Park.',
+    preferredHistoricLayerId: 'nls-6inch',
+    focalMapYear: 1900,
     galleryQuery: 'Etruria',
     plateCount: 7,
     lat: 53.02614,
@@ -1138,6 +1267,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1801–2024',
     landmarkId: 'the-foxley-milton',
     heroImageFile: 'crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg',
+    spotToday:
+      'Visit the Caldon Canal towpath north of Milton Bridge (Bridge 18). Spot the stone abutments of Foxley Lift Bridge and Factory Bridge, then look up to The Foxley.',
     preferredHistoricLayerId: 'os-milton-caldon-1890',
     focalMapYear: 1890,
     galleryQuery: 'Foxley',
@@ -1156,6 +1287,8 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1772–1965',
     landmarkId: 'adderley-green-bucknall-mineral-railway',
     heroImageFile: 'potteries_1925_adderley_green_colliery.jpg',
+    spotToday:
+      'Visit the greenway path off Anchor Road in Adderley Green and the surviving stone railway bridge at Eaton Park. Look along the tree-lined cutting where coal wagons once ran toward Bucknall.',
     focalMapYear: 1894,
     galleryQuery: 'Adderley Green',
     plateCount: 8,

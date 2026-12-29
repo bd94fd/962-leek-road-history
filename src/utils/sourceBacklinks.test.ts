@@ -124,7 +124,7 @@ describe('Wave 65 Archive backlinks, source tiers, secondary leads, and borehole
     for (const id of ['SJ84NE2118', 'SJ84NE2119', 'SJ84NE2120']) {
       const bh = BGS_BOREHOLES.find((b) => b.id === id);
       expect(bh).toBeDefined();
-      expect(bh?.location).toBe('Ivy House Drawbridge (~460 m SW of 962 Leek Road)');
+      expect(bh?.location).toBe('Ivy House Drawbridge (Caldon Canal, Bucknall corridor)');
     }
 
     for (const bh of BGS_BOREHOLES) {

@@ -57,6 +57,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         onSelectImage={vi.fn()}
         initialMapParams={{ tour: 'chronological-era', tourStep: 2 }}
         onMapStateChange={onMapStateChange}
+        includePrivate962
       />
     );
 
@@ -74,6 +75,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         onSelectImage={vi.fn()}
         initialMapParams={{ tour: 'chronological-era', tourStep: 5 }}
         onMapStateChange={onMapStateChange}
+        includePrivate962
       />
     );
 
@@ -87,6 +89,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         onSelectImage={vi.fn()}
         initialMapParams={{ opacity: 35 }}
         onMapStateChange={onMapStateChange}
+        includePrivate962
       />
     );
 
@@ -107,6 +110,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         onSelectImage={vi.fn()}
         initialMapParams={{ tour: 'chronological-era', tourStep: 2 }}
         onMapStateChange={onMapStateChange}
+        includePrivate962
       />
     );
 
@@ -133,6 +137,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         onSelectImage={vi.fn()}
         initialMapParams={emittedParams}
         onMapStateChange={onMapStateChange}
+        includePrivate962
       />
     );
     expect(tourSelect.value).toBe('industrial-mining-railway');
@@ -144,6 +149,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         onSelectImage={vi.fn()}
         initialMapParams={{ tour: 'chronological-era', tourStep: 2 }}
         onMapStateChange={onMapStateChange}
+        includePrivate962
       />
     );
 

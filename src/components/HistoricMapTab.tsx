@@ -206,9 +206,10 @@ function HistoricMapTab({
   spottedIdsRef.current = spottedIds;
   const referenceSectionRef = useRef<HTMLElement | null>(null);
 
-  const initialMatchedTour = initialMapParams?.tour
-    ? GUIDED_TOURS.find((t) => t.id === initialMapParams.tour)
-    : undefined;
+  const initialMatchedTour =
+    includePrivate962 && initialMapParams?.tour
+      ? GUIDED_TOURS.find((t) => t.id === initialMapParams.tour)
+      : undefined;
   const initialValidTour = initialMatchedTour?.id ?? GUIDED_TOURS[0].id;
   const initialTourStepIndex = (() => {
     const tour = initialMatchedTour ?? GUIDED_TOURS[0];
@@ -334,7 +335,9 @@ function HistoricMapTab({
     initialMapParams?.wms ?? (initialActiveTourStop ? [...initialActiveTourStop.activeWmsIds] : [])
   );
   const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(
-    initialMapParams?.outline ?? initialActiveTourStop?.showTerraceOutline ?? includePrivate962
+    includePrivate962
+      ? (initialMapParams?.outline ?? initialActiveTourStop?.showTerraceOutline ?? true)
+      : false
   );
   const [pinFilter, setPinFilter] = useState<PinFilter>(initialMapParams?.pinFilter ?? 'All');
   const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
@@ -647,6 +650,7 @@ function HistoricMapTab({
   } = useHistoricMapTour({
     isActive,
     isPrinting,
+    includePrivate962,
     autoStartTour,
     activeTourId,
     setActiveTourId,
@@ -801,6 +805,7 @@ function HistoricMapTab({
     measurePoints,
     setMeasurePoints,
     defaultShowTerraceOutline: includePrivate962,
+    includePrivate962,
   });
 
   const gps = useHistoricMapGps({
@@ -835,12 +840,6 @@ function HistoricMapTab({
       filters.selectedLandmark.lon,
     ]
   );
-  const activeTourLandmarkWalk = useMemo(() => {
-    const lm = LANDMARK_BY_ID.get(activeTourStop.landmarkId) ?? MAP_LANDMARKS[0];
-    return gps.userLocation
-      ? getWalkingDistanceFromOrigin(gps.userLocation, lm.lat, lm.lon)
-      : getWalkingDistanceFromHome(lm.lat, lm.lon);
-  }, [activeTourStop.landmarkId, gps.userLocation]);
 
   const handleJumpToCoordinate = useCallback(
     (parsed: ParsedCoordinateQuery) => {
@@ -1388,6 +1387,7 @@ function HistoricMapTab({
     openPlateByFilename,
     setLiveStatus,
     showTerraceOutline,
+    includePrivate962,
     measureMode,
     measurePoints,
     coordinatePin,
@@ -1599,6 +1599,7 @@ function HistoricMapTab({
     recordTileError,
     clearTileError,
     showTerraceOutline,
+    includePrivate962,
     filteredLandmarks: filters.filteredLandmarks,
     selectedLandmarkId: filters.selectedLandmark.id,
     selectedTrailId,
@@ -2153,7 +2154,6 @@ function HistoricMapTab({
             activeTourStop={activeTourStop}
             tourStepIndex={tourStepIndex}
             applyTourStop={applyTourStop}
-            activeTourLandmarkWalk={activeTourLandmarkWalk}
             activeTourStopStory={activeTourStopStory}
             activeTourGalleryItems={activeTourGalleryItems}
             isOnline={isOnline}

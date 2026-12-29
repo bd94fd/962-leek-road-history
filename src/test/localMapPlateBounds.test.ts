@@ -51,7 +51,10 @@ describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
   ];
 
   const wideMosaicLayerIds = new Set<keyof typeof LOCAL_MAP_PLATES>([
+    'nls-6inch',
     'nls-6inch-1st',
+    'nls-popular-1919',
+    'nls-land-use-1930s',
     'nls-newpopular-1945',
     'nls-natgrid-10k',
   ]);

@@ -125,12 +125,12 @@ describe('Phase 2B — UX, WCAG AA/AAA, and Story-Year Map Fixes', () => {
     }
   });
 
-  it('provides tailored non-generic eraDescriptions for all 33 HISTORIC_OVERLAYS', async () => {
+  it('provides tailored non-generic eraDescriptions for all 37 HISTORIC_OVERLAYS', async () => {
     const { HISTORIC_OVERLAYS } = await import('../data/mapData');
     const { getStoryMapSpotlightContext } = await import('../data/storyNarrativePolish');
     const { getStoryMapLayerById } = await import('../utils/storyMapLayer');
 
-    expect(HISTORIC_OVERLAYS.length).toBe(33);
+    expect(HISTORIC_OVERLAYS.length).toBe(37);
     const sampleStory = {
       id: 'sample-story',
       title: 'Sample Story',

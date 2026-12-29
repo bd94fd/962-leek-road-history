@@ -94,6 +94,7 @@ interface UseSideBySideRightMapOptions {
   openPlateByFilename: (filename: string) => void;
   setLiveStatus: (status: string) => void;
   showTerraceOutline: boolean;
+  includePrivate962?: boolean;
   measureMode: MeasureMode;
   measurePoints: readonly [number, number][];
   coordinatePin: ParsedCoordinateQuery | null;
@@ -146,6 +147,7 @@ export function useSideBySideRightMap({
   openPlateByFilename,
   setLiveStatus,
   showTerraceOutline,
+  includePrivate962 = false,
   measureMode,
   measurePoints,
   coordinatePin,
@@ -1044,12 +1046,12 @@ export function useSideBySideRightMap({
     }
   }, [isSideBySide, rightMapReady, showAerialViews, openPlateByFilename, setLiveStatus]);
 
-  // 5. Trent Terrace Corridor Outlines on rightMap
+  // 5. Trent Terrace Corridor Outlines on rightMap (private #private/962 mode only)
   useEffect(() => {
     const group = rightOutlineGroupRef.current;
     if (!isSideBySide || !rightMapReady || !group) return;
     group.clearLayers();
-    if (!showTerraceOutline) return;
+    if (!showTerraceOutline || !includePrivate962) return;
     for (const hl of CORRIDOR_HIGHLIGHTS) {
       const line = L.polyline(hl.coordinates, {
         color: hl.color,
@@ -1059,7 +1061,7 @@ export function useSideBySideRightMap({
       line.bindTooltip?.(hl.label, { sticky: true });
       line.addTo(group);
     }
-  }, [isSideBySide, rightMapReady, showTerraceOutline]);
+  }, [isSideBySide, rightMapReady, showTerraceOutline, includePrivate962]);
 
   // 6. Measure Tool Geometry on rightMap
   useEffect(() => {

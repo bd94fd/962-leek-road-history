@@ -188,11 +188,30 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'ivy-house-bucknall-1848': {
     layerId: 'ivy-house-bucknall-1848',
-    label: '1848 Ivy House, Hanley & Bucknall Corridor Plan',
+    label: '1848 & 1890 Ivy House, Hanley & Bucknall Corridor Plans (2 Sheets)',
     imageFile: 'potteries_maps_ivy_house_1848.jpg',
     bounds: [
-      [53.0195, -2.17055],
-      [53.0335, -2.14845],
+      [53.0195, -2.17363],
+      [53.0335, -2.14537],
+    ],
+    sheetMode: 'exclusive',
+    sheets: [
+      {
+        imageFile: 'potteries_maps_ivy_house_1848.jpg',
+        label: '1848 Ivy House, Hanley & Bucknall Corridor Plan',
+        bounds: [
+          [53.0195, -2.17055],
+          [53.0335, -2.14845],
+        ],
+      },
+      {
+        imageFile: 'potteries_maps_ivy_house_1890.jpg',
+        label: '1890 OS Map Extract — Ivy House, Hanley & Caldon Canal',
+        bounds: [
+          [53.0195, -2.17363],
+          [53.0335, -2.14537],
+        ],
+      },
     ],
   },
   'esri-aerial': {
@@ -206,11 +225,31 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-6inch': {
     layerId: 'nls-6inch',
-    label: 'Local 1888–1913 OS Six-Inch 2nd Ed. Stitched Corridor Plate (Staffs XII.SW)',
+    label: 'Local 1888–1913 OS Six-Inch 2nd Ed. Regional Mosaic & Corridor Plate',
     imageFile: 'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
     bounds: [
-      [53.021392, -2.164307],
-      [53.034607, -2.136841],
+      [52.988337, -2.219238],
+      [53.067627, -2.109375],
+    ],
+    sheetMode: 'mosaic',
+    sheets: [
+      {
+        imageFile: 'nls_1888_1913_os_six_inch_2nd_ed_regional.png',
+        label:
+          '1888–1913 OS Six-Inch 2nd Ed. Regional Plate (Hartshill, Hanley, Bucknall, Milton & Norton)',
+        bounds: [
+          [52.988337, -2.219238],
+          [53.067627, -2.109375],
+        ],
+      },
+      {
+        imageFile: 'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
+        label: '1888–1913 OS Six-Inch 2nd Ed. Stitched Leek Road Corridor Detail',
+        bounds: [
+          [53.021392, -2.164307],
+          [53.034607, -2.136841],
+        ],
+      },
     ],
   },
   'nls-6inch-1st': {
@@ -219,7 +258,7 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     imageFile: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
     bounds: [
       [52.992, -2.2],
-      [53.05, -2.056],
+      [53.094024, -2.021484],
     ],
     sheetMode: 'mosaic',
     sheets: [
@@ -256,6 +295,14 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
         ],
       },
       {
+        imageFile: 'nls_1874_1890_os_six_inch_hazelhurst_upper_caldon.png',
+        label: '1874–1890 OS Six-Inch 1st Ed. Upper Caldon & Hazelhurst Aqueduct Plate',
+        bounds: [
+          [53.054422, -2.087402],
+          [53.094024, -2.021484],
+        ],
+      },
+      {
         imageFile: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
         label: '1874–1890 OS Six-Inch 1st Ed. Stitched Leek Road Corridor Detail',
         bounds: [
@@ -285,20 +332,59 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-popular-1919': {
     layerId: 'nls-popular-1919',
-    label: 'Local 1919–1926 OS One-Inch Popular Edition Stitched Corridor Plate',
+    label: 'Local 1919–1926 OS One-Inch Popular Edition Regional Mosaic & Corridor Plate',
     imageFile: 'nls_1919_1926_os_one_inch_popular_corridor.png',
     bounds: [
-      [53.014783, -2.175293],
-      [53.041213, -2.120361],
+      [53.001562, -2.197266],
+      [53.054422, -2.109375],
+    ],
+    sheetMode: 'mosaic',
+    sheets: [
+      {
+        imageFile: 'nls_1919_1926_os_popular_regional.png',
+        label:
+          '1919–1926 OS One-Inch Popular Regional Plate (Sneyd, Etruria, Hanley, Bucknall & Berry Hill)',
+        bounds: [
+          [53.001562, -2.197266],
+          [53.054422, -2.109375],
+        ],
+      },
+      {
+        imageFile: 'nls_1919_1926_os_one_inch_popular_corridor.png',
+        label: '1919–1926 OS One-Inch Popular Stitched Leek Road Corridor Detail',
+        bounds: [
+          [53.014783, -2.175293],
+          [53.041213, -2.120361],
+        ],
+      },
     ],
   },
   'nls-land-use-1930s': {
     layerId: 'nls-land-use-1930s',
-    label: 'Local 1930s Land Utilisation Survey Stitched Corridor Plate',
+    label: 'Local 1930s Land Utilisation Survey Regional Mosaic & Corridor Plate',
     imageFile: 'nls_1930s_land_utilisation_survey_corridor.png',
     bounds: [
-      [53.021392, -2.164307],
-      [53.034607, -2.136841],
+      [53.001562, -2.197266],
+      [53.041213, -2.109375],
+    ],
+    sheetMode: 'mosaic',
+    sheets: [
+      {
+        imageFile: 'nls_1930s_land_use_regional.png',
+        label: '1930s Land Utilisation Survey Regional Plate (Shelton, Etruria, Hanley & Bucknall)',
+        bounds: [
+          [53.001562, -2.197266],
+          [53.041213, -2.109375],
+        ],
+      },
+      {
+        imageFile: 'nls_1930s_land_utilisation_survey_corridor.png',
+        label: '1930s Land Utilisation Survey Stitched Leek Road Corridor Detail',
+        bounds: [
+          [53.021392, -2.164307],
+          [53.034607, -2.136841],
+        ],
+      },
     ],
   },
   'nls-25k': {
@@ -614,11 +700,30 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'os-milton-caldon-1890': {
     layerId: 'os-milton-caldon-1890',
-    label: '1890 OS Map Overview — Milton & Caldon Canal',
+    label: '1890 OS Maps — Milton, Caldon Canal & River Trent (2 Sheets)',
     imageFile: 'potteries_1890_os_milton_overview.jpg',
     bounds: [
-      [53.0395, -2.154259],
-      [53.0555, -2.122741],
+      [53.0395, -2.160735],
+      [53.0555, -2.116265],
+    ],
+    sheetMode: 'exclusive',
+    sheets: [
+      {
+        imageFile: 'potteries_1890_os_milton_overview.jpg',
+        label: '1890 OS Map Overview — Milton & Caldon Canal',
+        bounds: [
+          [53.0395, -2.154259],
+          [53.0555, -2.122741],
+        ],
+      },
+      {
+        imageFile: 'potteries_1890_os_milton_caldon_trent.jpg',
+        label: '1890 OS Map Strip — Milton, Caldon Canal & River Trent',
+        bounds: [
+          [53.042, -2.160735],
+          [53.053, -2.116265],
+        ],
+      },
     ],
   },
   'os-natgrid-abbey-hulton-1967': {
@@ -654,6 +759,189 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
         bounds: [
           [53.0141, -2.181793],
           [53.0209, -2.168207],
+        ],
+      },
+    ],
+  },
+  'os-1883-staffordshire-012sw': {
+    layerId: 'os-1883-staffordshire-012sw',
+    label: '1883 OS Six-Inch Staffordshire Sheet XII.SW (Bucknall, Hanley & Milton)',
+    imageFile: 'commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg',
+    bounds: [
+      [53.013, -2.215207],
+      [53.057, -2.104793],
+    ],
+  },
+  'northwood-park-1898': {
+    layerId: 'northwood-park-1898',
+    label: '1898 OS Map Extract — Northwood Park & Keelings Road',
+    imageFile: 'potteries_1898_parks_northwood_1_1898.jpg',
+    bounds: [
+      [53.0247, -2.172827],
+      [53.0337, -2.154173],
+    ],
+  },
+  'potteries-loop-1902': {
+    layerId: 'potteries-loop-1902',
+    label: '1902 Map of the Potteries Loop Line — Hanley, Etruria & Bucknall',
+    imageFile: 'potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg',
+    bounds: [
+      [53.0175, -2.193427],
+      [53.0355, -2.142573],
+    ],
+  },
+  'crt-caldon-subsidence-1941-1949': {
+    layerId: 'crt-caldon-subsidence-1941-1949',
+    label: '1941–1949 CRT Annual Mining Subsidence Plans (18 Sheets — D0901.01–18)',
+    imageFile: 'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
+    bounds: [
+      [53.017, -2.222002],
+      [53.04, -2.121945],
+    ],
+    sheetMode: 'exclusive',
+    sheets: [
+      {
+        imageFile: 'crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg',
+        label: '1941 Caldon Canal Plan No. 2 (CRT D0901.18)',
+        bounds: [
+          [53.024, -2.185549],
+          [53.04, -2.122451],
+        ],
+      },
+      {
+        imageFile: 'crt_1941_d0901_17_mapsplansone980.jpg',
+        label: '1941 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.17)',
+        bounds: [
+          [53.017, -2.221448],
+          [53.033, -2.162552],
+        ],
+      },
+      {
+        imageFile: 'crt_1942_d0901_16_mapsplansone979.jpg',
+        label: '1942 Caldon Canal Plan No. 2 (CRT D0901.16)',
+        bounds: [
+          [53.024, -2.186055],
+          [53.04, -2.121945],
+        ],
+      },
+      {
+        imageFile: 'crt_1942_d0901_15_mapsplansone978.jpg',
+        label: '1942 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.15)',
+        bounds: [
+          [53.017, -2.222002],
+          [53.033, -2.161998],
+        ],
+      },
+      {
+        imageFile: 'crt_1943_d0901_14_mapsplansone977.jpg',
+        label: '1943 Caldon Canal Plan No. 2 (CRT D0901.14)',
+        bounds: [
+          [53.024, -2.185549],
+          [53.04, -2.122451],
+        ],
+      },
+      {
+        imageFile: 'crt_1943_d0901_13_mapsplansone976.jpg',
+        label: '1943 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.13)',
+        bounds: [
+          [53.017, -2.221667],
+          [53.033, -2.162333],
+        ],
+      },
+      {
+        imageFile: 'crt_1944_d0901_12_mapsplansone975.jpg',
+        label: '1944 Caldon Canal Plan No. 2 (CRT D0901.12)',
+        bounds: [
+          [53.024, -2.185179],
+          [53.04, -2.122821],
+        ],
+      },
+      {
+        imageFile: 'crt_1944_d0901_11_mapsplansone974.jpg',
+        label: '1944 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.11)',
+        bounds: [
+          [53.017, -2.221448],
+          [53.033, -2.162552],
+        ],
+      },
+      {
+        imageFile: 'crt_1945_d0901_10_mapsplansone973.jpg',
+        label: '1945 Caldon Canal Plan No. 2 (CRT D0901.10)',
+        bounds: [
+          [53.024, -2.185674],
+          [53.04, -2.122326],
+        ],
+      },
+      {
+        imageFile: 'crt_1945_d0901_09_mapsplansone972.jpg',
+        label: '1945 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.09)',
+        bounds: [
+          [53.017, -2.221233],
+          [53.033, -2.162767],
+        ],
+      },
+      {
+        imageFile: 'crt_1946_d0901_08_mapsplansone971.jpg',
+        label: '1946 Caldon Canal Plan No. 2 (CRT D0901.08)',
+        bounds: [
+          [53.024, -2.185927],
+          [53.04, -2.122073],
+        ],
+      },
+      {
+        imageFile: 'crt_1946_d0901_07_mapsplansone970.jpg',
+        label: '1946 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.07)',
+        bounds: [
+          [53.017, -2.221233],
+          [53.033, -2.162767],
+        ],
+      },
+      {
+        imageFile: 'crt_1947_d0901_06_mapsplansone969.jpg',
+        label: '1947 Caldon Canal Plan No. 2 (CRT D0901.06)',
+        bounds: [
+          [53.024, -2.1858],
+          [53.04, -2.1222],
+        ],
+      },
+      {
+        imageFile: 'crt_1947_d0901_05_mapsplansone968.jpg',
+        label: '1947 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.05)',
+        bounds: [
+          [53.017, -2.221126],
+          [53.033, -2.162874],
+        ],
+      },
+      {
+        imageFile: 'crt_1948_d0901_04_mapsplansone967.jpg',
+        label: '1948 Caldon Canal Plan No. 2 (CRT D0901.04)',
+        bounds: [
+          [53.024, -2.185674],
+          [53.04, -2.122326],
+        ],
+      },
+      {
+        imageFile: 'crt_1948_d0901_03_mapsplansone966.jpg',
+        label: '1948 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.03)',
+        bounds: [
+          [53.017, -2.22134],
+          [53.033, -2.16266],
+        ],
+      },
+      {
+        imageFile: 'crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg',
+        label: '1949 Caldon Canal Plan No. 2 (CRT D0901.02)',
+        bounds: [
+          [53.024, -2.185301],
+          [53.04, -2.122699],
+        ],
+      },
+      {
+        imageFile: 'crt_1949_d0901_01_mapsplansone964.jpg',
+        label: '1949 Main Canal Grange & Etruria Plan No. 1 (CRT D0901.01)',
+        bounds: [
+          [53.017, -2.221448],
+          [53.033, -2.162552],
         ],
       },
     ],
@@ -1096,6 +1384,54 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       '1967 Ordnance Survey National Grid plan showing the post-war Abbey Hulton estate, Leek Road, and Hulton Abbey site after interwar municipal expansion.',
     attribution:
       'Map Extract: <a href="https://www.thepotteries.org/" target="_blank" rel="noopener noreferrer">Ordnance Survey / ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1967)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'os-1883-staffordshire-012sw',
+    label: '1883 OS Six-Inch Sheet XII.SW — Bucknall, Hanley & Milton',
+    shortLabel: '1883 OS Staffs XII.SW',
+    era: '1883',
+    description:
+      'High-resolution 1883 Ordnance Survey six-inch Staffordshire Sheet XII.SW showing Bucknall village, St Mary the Virgin, Hanley, Milton, and the North Staffordshire Railway lines.',
+    attribution:
+      'Ordnance Survey / <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="sr-only"> (opens in new tab)</span></a> (1883)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'northwood-park-1898',
+    label: '1898 OS Map Extract — Northwood Park & Keelings Road',
+    shortLabel: '1898 Northwood Park',
+    era: '1898',
+    description:
+      '1898 Ordnance Survey extract showing Northwood Park soon after opening, alongside Keelings Road, the Potteries Loop Line, and surrounding Victorian terraces.',
+    attribution:
+      'Map Extract: <a href="https://www.thepotteries.org/" target="_blank" rel="noopener noreferrer">Ordnance Survey / ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1898)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'potteries-loop-1902',
+    label: '1902 Map of the Potteries Loop Line — Hanley & Etruria',
+    shortLabel: '1902 Potteries Loop',
+    era: '1902',
+    description:
+      '1902 railway corridor map tracing the North Staffordshire Railway Potteries Loop Line through Etruria, Hanley, and Bucknall Road.',
+    attribution:
+      'Map Extract: <a href="https://www.thepotteries.org/" target="_blank" rel="noopener noreferrer">ThePotteries.org<span class="sr-only"> (opens in new tab)</span></a> (1902)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'crt-caldon-subsidence-1941-1949',
+    label: '1941–1949 CRT Caldon & Main Canal Subsidence Plans (18 Sheets)',
+    shortLabel: '1941–49 CRT Subsidence',
+    era: '1941–1949',
+    description:
+      'Eighteen annual Canal & River Trust coal-mining subsidence engineering plans (D0901.01–18, 1941–1949) tracking deep-seam ground movement along the Caldon Canal and Etruria corridor.',
+    attribution:
+      'Canal & River Trust Archive <a href="https://collections.canalrivertrust.org.uk/" target="_blank" rel="noopener noreferrer">D0901.01–18<span class="sr-only"> (opens in new tab)</span></a> (1941–1949)',
     maxZoom: 18,
     maxNativeZoom: 17,
   },
@@ -4210,6 +4546,40 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'sca_n15660922_north_staffs_cinema_memories_1984',
     ],
   },
+  {
+    id: 'eastwood-hanley-fc-ground',
+    title: 'Eastwood Hanley F.C. Ground, Trentmill Road',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1946–1997 / 2012',
+    summary:
+      'Former home ground of Eastwood Hanley Football Club off Trentmill Road (SJ 891 464), hosting North West Counties League and FA Cup ties until the club folded in 1997.',
+    sourceIds: [
+      'nls_os_natgrid_10k',
+      'commons_1989_eastwood_hanley_vs_accrington_st',
+      'geograph_p6a2_3236172',
+    ],
+  },
+  {
+    id: 'lawn-farm-berry-hill-moat',
+    title: 'Lawn Farm Moated Site, Berry Hill (Scheduled Monument)',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: 'Medieval–1964 / 2018',
+    summary:
+      'Scheduled medieval moated farmstead site (NHLE 1011060) on Berryhill Fields south of Bucknall, photographed as working Lawn Farm by Bert Bentley in September 1964 before reclamation.',
+    sourceIds: ['pasttrack_39175', 'commons_2018_lawn_farm_moated_site'],
+  },
+  {
+    id: 'sacred-heart-church-hanley',
+    title: 'Sacred Heart Catholic Church, Jasper Street, Hanley (Grade II)',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1891–2022',
+    summary:
+      'Grade II listed Victorian Roman Catholic church (NHLE 1399864) on Jasper Street in Hanley, registered for marriages in October 1891 and recorded by Bert Bentley in October 1963.',
+    sourceIds: ['pasttrack_p6a3_38331', 'commons_geograph_7515043'],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
@@ -4718,7 +5088,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       id,
       series: 'Proposed City Works, Cromer Road',
       year: 1971,
-      location: 'Cromer Road / Northwood (within 300 m west of 962 Leek Road)',
+      location: 'Cromer Road / Northwood (Bucknall corridor)',
       lat: coords.lat,
       lon: coords.lon,
       depthLabel: 'Open PDF scan log',
@@ -4736,7 +5106,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       id,
       series: 'Leek Road Site Investigation',
       year: 1973,
-      location: 'Leek Road corridor (within 300 m of 962 Leek Road)',
+      location: 'Leek Road, Bucknall corridor',
       lat: coords.lat,
       lon: coords.lon,
       depthLabel: 'Depth not listed',
@@ -4770,7 +5140,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       id,
       series: '1044 Leek Road Investigation',
       year: 1981,
-      location: '1044 Leek Road, immediately north of Trent Terrace (within 300 m)',
+      location: '1044 Leek Road, Bucknall (within 300 m of River Trent bridge)',
       lat: coords.lat,
       lon: coords.lon,
       depthLabel: 'Depth not listed',
@@ -4784,7 +5154,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
     id: 'SJ84NE13',
     series: 'Northwood Colliery No. 1 Pit',
     year: 'Undated',
-    location: 'Northwood Colliery (OSGB 389300,347610 · ~558 m W of 962 Leek Road)',
+    location: 'Northwood Colliery (OSGB 389300,347610 · Bucknall / Northwood corridor)',
     lat: BGS_BOREHOLE_COORDS.SJ84NE13.lat,
     lon: BGS_BOREHOLE_COORDS.SJ84NE13.lon,
     depthLabel: '705.92 m · Open PDF scan log',
@@ -4798,7 +5168,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
     id: 'SJ94NW1',
     series: 'New Ubberley Colliery, Bucknall',
     year: 'Undated',
-    location: 'New Ubberley Colliery (OSGB 390500,346790 · ~1,122 m SE of 962 Leek Road)',
+    location: 'New Ubberley Colliery (OSGB 390500,346790 · Ubberley / Bucknall corridor)',
     lat: BGS_BOREHOLE_COORDS.SJ94NW1.lat,
     lon: BGS_BOREHOLE_COORDS.SJ94NW1.lon,
     depthLabel: '389.15 m · Open PDF scan log',
@@ -4857,7 +5227,7 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       id,
       series: `Ivy House Drawbridge BH${i + 1}`,
       year: 1984,
-      location: 'Ivy House Drawbridge (~460 m SW of 962 Leek Road)',
+      location: 'Ivy House Drawbridge (Caldon Canal, Bucknall corridor)',
       lat: coords.lat,
       lon: coords.lon,
       depthLabel: '30.0 m · Open PDF scan log',
@@ -5049,7 +5419,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: "Hanley St Luke's Church of England Aided Primary School Infant Building",
     lat: 53.024368,
     lon: -2.167258,
-    distanceNote: 'Within 1.5 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of Leek Road, Bucknall',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1119707',
     sourceId: 'he_listed_1119707',
@@ -5061,7 +5431,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Church of All Saints',
     lat: 53.01737,
     lon: -2.166566,
-    distanceNote: 'Within 1.5 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of Leek Road, Bucknall',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1245925',
     sourceId: 'he_listed_1245925',
@@ -5074,7 +5444,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Pot Bank in Occupation of Allied Insulators Limited',
     lat: 53.018358,
     lon: -2.170193,
-    distanceNote: 'Within 1.5 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of Leek Road, Bucknall',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1290918',
     sourceId: 'he_listed_1290918',
@@ -5086,7 +5456,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: "Pair of Bottle Ovens at Johnson's Pottery",
     lat: 53.021067,
     lon: -2.16822,
-    distanceNote: 'Within 1.5 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of Leek Road, Bucknall',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1291067',
     sourceId: 'he_listed_1291067',
@@ -5098,7 +5468,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Ford Hayes Farmhouse, Hayes Lane, Bucknall / Ubberley',
     lat: 53.012789,
     lon: -2.113666,
-    distanceNote: '3.0 km SE of ST1 6AT (SJ9247146169; listed 27 Nov 1989)',
+    distanceNote: '3.0 km SE of Leek Road, Bucknall (SJ9247146169; listed 27 Nov 1989)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195801',
     sourceId: 'he_listed_1195801',
@@ -5110,7 +5480,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Church of the Holy Trinity',
     lat: 53.029904,
     lon: -2.16754,
-    distanceNote: 'Within 1.5 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of Leek Road, Bucknall',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1297963',
     sourceId: 'he_listed_1297963',
@@ -5439,7 +5809,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'K6 TELEPHONE KIOSK',
     lat: 53.05534,
     lon: -2.107945,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1037997',
     landmarkId: 'bagnall-st-chads-church',
@@ -5452,7 +5822,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'BANK FARMHOUSE',
     lat: 53.054479,
     lon: -2.106525,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038119',
     landmarkId: 'bagnall-st-chads-church',
@@ -5465,7 +5835,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'BAGNALL HALL',
     lat: 53.055008,
     lon: -2.107974,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038120',
     landmarkId: 'bagnall-st-chads-church',
@@ -5478,7 +5848,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'BARN APPROXIMATELY 25 METRES SOUTH OF BAGNALL HALL',
     lat: 53.054765,
     lon: -2.107585,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038121',
     landmarkId: 'bagnall-st-chads-church',
@@ -5491,7 +5861,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Perimeter wall and entrance gate to Bagnall Hall',
     lat: 53.055107,
     lon: -2.107929,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038122',
     landmarkId: 'bagnall-st-chads-church',
@@ -5504,7 +5874,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Church of St Chad',
     lat: 53.055852,
     lon: -2.108319,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038123',
     landmarkId: 'bagnall-st-chads-church',
@@ -5517,7 +5887,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'CHURCHYARD CROSS APPROXIMATELY 4 METRES SOUTH OF TOWER OF CHURCH OF ST CHAD',
     lat: 53.055816,
     lon: -2.108588,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038124',
     landmarkId: 'bagnall-st-chads-church',
@@ -5530,7 +5900,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'CHEST TOMB APPROXIMATELY 2 METRES SOUTH OF NAVE OF CHURCH OF ST CHAD',
     lat: 53.05578,
     lon: -2.108274,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038125',
     landmarkId: 'bagnall-st-chads-church',
@@ -5543,7 +5913,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'VILLAGE CROSS APPROXIMATELY 30 METRES NORTH OF BAGNALL HALL',
     lat: 53.05525,
     lon: -2.108004,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038126',
     landmarkId: 'bagnall-st-chads-church',
@@ -5556,7 +5926,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'WELL HOUSE TO BAGNALL SPRINGS',
     lat: 53.053348,
     lon: -2.104031,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188566',
     landmarkId: 'bagnall-st-chads-church',
@@ -5569,7 +5939,7 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: "STAFFORD ARMS PUBLIC HOUSE AND ST CHAD'S HOUSE",
     lat: 53.055474,
     lon: -2.108766,
-    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of ST1 6AT)',
+    distanceNote: 'Bagnall village heritage corridor (approx. 4.4 km north-east of Bucknall)',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374600',
     landmarkId: 'bagnall-st-chads-church',
@@ -6136,6 +6506,10 @@ const NLS_LAYER_CODE: Record<MapComparisonLayerId, string> = {
   'tithe-botteslow-1849': '6',
   'os-milton-caldon-1890': '6',
   'os-natgrid-abbey-hulton-1967': '193',
+  'os-1883-staffordshire-012sw': '6',
+  'northwood-park-1898': '168',
+  'potteries-loop-1902': '168',
+  'crt-caldon-subsidence-1941-1949': '170',
   osm: 'OSM',
   'esri-aerial': 'ESRIWorld',
 };

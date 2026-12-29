@@ -361,7 +361,7 @@ describe('Wave 62 — Lightweight <App /> shell smoke tests for end-to-end flows
       window.history.replaceState(
         null,
         '',
-        `/#tab=map&tour=${encodeURIComponent(targetTourId)}&tourStep=${targetStepNumber}`
+        `/?view=private-962#tab=map&tour=${encodeURIComponent(targetTourId)}&tourStep=${targetStepNumber}`
       );
       const user = userEvent.setup();
       render(<App />);

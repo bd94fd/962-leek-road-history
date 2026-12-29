@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import commonsSources from '../data/commonsSources.json';
+import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import imageManifest from '../data/imageManifest.json';
 import { GALLERY_COUNT as LANDING_GALLERY_COUNT, SOURCES_COUNT } from '../data/landingData';
 import { LANDMARK_INDEX } from '../data/landmarkIndex';
@@ -93,7 +94,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'wider_potteries_unpinned'
     );
-    expect(unpinned.length).toBe(88);
+    expect(unpinned.length).toBe(87);
     expect(unpinned.some((e) => e.sourceId === 'flickr_b4b_49958628388')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_6088781')).toBe(true);
     expect(unpinned.some((e) => e.sourceId === 'geograph_b4b_8007773')).toBe(true);
@@ -125,9 +126,10 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
       expect(cues.some((c) => c.file === entry?.file)).toBe(true);
     }
 
-    const inlineFiles = new Set(
-      Object.values(STORY_INLINE_PHOTOS).flatMap((cues) => cues.map((c) => c.file))
-    );
+    const inlineOrComparisonFiles = new Set([
+      ...Object.values(STORY_INLINE_PHOTOS).flatMap((cues) => cues.map((c) => c.file)),
+      ...COMPARISON_PAIRS.flatMap((pair) => [pair.beforeFile, pair.afterFile]),
+    ]);
     const storyMatched = imageManifest.filter(
       (entry) =>
         (entry.sourceId.startsWith('flickr_b4b_') ||
@@ -135,9 +137,12 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
           entry.sourceId.startsWith('commons_b4b_')) &&
         entry.linkageScope === 'story_only_corridor'
     );
-    expect(storyMatched.length).toBe(28);
+    expect(storyMatched.length).toBe(29);
     for (const entry of storyMatched) {
-      expect(inlineFiles.has(entry.file), `missing inline cue for ${entry.file}`).toBe(true);
+      expect(
+        inlineOrComparisonFiles.has(entry.file),
+        `missing inline or comparison cue for ${entry.file}`
+      ).toBe(true);
     }
 
     for (const [storyId, cues] of Object.entries(STORY_INLINE_PHOTOS)) {

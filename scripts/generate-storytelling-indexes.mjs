@@ -94,7 +94,11 @@ const EXTRA_WALKTHROUGH_LANDMARK_IDS = ['heath-house-1942-bomb'];
 export { loadTsModule };
 
 function quoteStr(value) {
-  return `'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+  const s = String(value);
+  if (s.includes("'") && !s.includes('"')) {
+    return `"${s.replace(/\\/g, '\\\\')}"`;
+  }
+  return `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
 function formatKey(key) {
@@ -107,7 +111,7 @@ function formatStringProperty(indent, key, value, maxLineWidth = 100) {
     return singleLine;
   }
   const wrappedValueLine = `${indent}  ${quoteStr(value)},`;
-  if (wrappedValueLine.length <= maxLineWidth) {
+  if (wrappedValueLine.length <= maxLineWidth || key.length >= 6) {
     return `${indent}${formatKey(key)}:\n${wrappedValueLine}`;
   }
   return singleLine;
@@ -481,6 +485,7 @@ export function syncLocalStoriesIndexContent(
       `    era: ${quoteStr(story.era)},`,
       `    landmarkId: ${quoteStr(story.landmarkId)},`,
       `    heroImageFile: ${quoteStr(story.heroImageFile)},`,
+      formatStringProperty('    ', 'spotToday', story.spotToday ?? ''),
       ...(story.preferredHistoricLayerId
         ? [`    preferredHistoricLayerId: ${quoteStr(story.preferredHistoricLayerId)},`]
         : []),

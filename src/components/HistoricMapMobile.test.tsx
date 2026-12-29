@@ -245,8 +245,13 @@ describe('Simplified Mobile Map experience (< 768px)', () => {
     expect(within(drawer).getByRole('list')).toBeTruthy();
 
     // Closing the drawer returns cleanly to the map
-    await user.click(within(drawer).getByRole('button', { name: 'Close map tools' }));
+    await user.click(within(drawer).getByRole('button', { name: 'Done' }));
     expect(screen.queryByTestId('mobile-map-tools-drawer')).toBeNull();
+
+    // Mobile Eras button preserves accessible name without active filters and includes count when Spyglass is active
+    expect(screen.getByRole('button', { name: 'Eras and fade controls' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Spyglass lens' }));
+    expect(screen.getByRole('button', { name: /Eras and fade controls\s+1 active/i })).toBeTruthy();
   });
 
   it('closes the mobile Tools drawer when Spyglass is activated, exposes on-map S/M/L + Swap + Exit controls, and re-projects Spyglass clip-path on Leaflet move/zoom', async () => {

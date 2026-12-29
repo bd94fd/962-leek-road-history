@@ -190,7 +190,6 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close map tools"
               className="inline-flex items-center gap-1 px-3 py-1 min-h-[44px] rounded-lg text-xs font-semibold text-ink-primary bg-surface-muted hover:bg-border-hairline cursor-pointer"
             >
               <span>Done</span>
@@ -226,7 +225,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                     onClose();
                   }
                 }}
-                className={`px-2 py-1.5 min-h-[40px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-2 py-1.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === item.id
                     ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                     : 'text-ink-primary hover:bg-card-surface/70'
@@ -265,7 +264,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                     aria-pressed={active}
                     aria-label={`${preset.label} spyglass lens (${preset.radius}px radius)`}
                     onClick={() => onSelectSpyglassPreset(preset.radius)}
-                    className={`px-3 py-1 min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-3 py-1 min-h-[44px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       active
                         ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                         : 'text-ink-primary hover:bg-card-surface/70'
@@ -290,7 +289,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                 id="mobile-historic-os-select"
                 value={historicLayerId}
                 onChange={(e) => setHistoricLayerId(e.target.value as MapComparisonLayerId)}
-                className="w-full min-w-0 px-2 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border cursor-pointer truncate"
+                className="w-full min-w-0 px-2 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border cursor-pointer truncate"
               >
                 <ComparisonLayerOptions />
               </select>
@@ -314,7 +313,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                 id="mobile-historic-base-select"
                 value={baseLayerId}
                 onChange={(e) => setBaseLayerId(e.target.value as MapComparisonLayerId)}
-                className="w-full min-w-0 px-2 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border cursor-pointer truncate"
+                className="w-full min-w-0 px-2 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border cursor-pointer truncate"
               >
                 <ComparisonLayerOptions />
               </select>
@@ -330,7 +329,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                   type="button"
                   aria-pressed={index === activePlateSheetIndex}
                   onClick={() => onSelectPlateSheetIndex(index)}
-                  className={`px-2.5 py-1 min-h-[40px] rounded-lg border text-xs font-semibold cursor-pointer ${
+                  className={`px-2.5 py-1 min-h-[44px] rounded-lg border text-xs font-semibold cursor-pointer ${
                     index === activePlateSheetIndex
                       ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                       : 'bg-paper-bg text-ink-primary border-control-border'
@@ -367,7 +366,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                     setPinFilter(theme.id);
                     setLiveStatus(`Map filter: ${theme.label}.`);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     active
                       ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'
                       : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
@@ -402,7 +401,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               type="button"
               aria-pressed={tileMode === 'live'}
               onClick={() => setTileMode('live')}
-              className={`px-2.5 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer ${
+              className={`px-2.5 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border cursor-pointer ${
                 tileMode === 'live'
                   ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-secondary border-control-border'
@@ -414,7 +413,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
               type="button"
               aria-pressed={tileMode === 'local'}
               onClick={() => setTileMode('local')}
-              className={`px-2.5 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer ${
+              className={`px-2.5 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border cursor-pointer ${
                 tileMode === 'local'
                   ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick'
                   : 'bg-paper-bg text-ink-secondary border-control-border'
@@ -431,7 +430,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
                 onRecenter();
                 onClose();
               }}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Recenter</span>
@@ -439,7 +438,7 @@ export const MobileMapToolsDrawer = memo(function MobileMapToolsDrawer({
             <button
               type="button"
               onClick={() => void onCopyMapLink()}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border cursor-pointer ${
                 copiedMapLink
                   ? 'bg-[#2B593F] text-white border-[#2B593F]'
                   : copyMapLinkFailed

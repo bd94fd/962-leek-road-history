@@ -19,6 +19,7 @@ import { LANDMARK_BY_ID, type MeasureMode, type PinFilter } from './mapLeafletIc
 interface UseHistoricMapTourParams {
   isActive: boolean;
   isPrinting: boolean;
+  includePrivate962?: boolean;
   autoStartTour: boolean;
   activeTourId: string;
   setActiveTourId: (id: string) => void;
@@ -49,6 +50,7 @@ interface UseHistoricMapTourParams {
 export function useHistoricMapTour({
   isActive,
   isPrinting,
+  includePrivate962 = false,
   autoStartTour,
   activeTourId,
   setActiveTourId,
@@ -92,6 +94,7 @@ export function useHistoricMapTour({
 
   const applyTourStop = useCallback(
     (index: number, tourOverrideId?: string, syncAudio = true) => {
+      if (!includePrivate962) return;
       const tour =
         (tourOverrideId ? GUIDED_TOURS.find((t) => t.id === tourOverrideId) : activeTour) ??
         GUIDED_TOURS[0];
@@ -149,6 +152,7 @@ export function useHistoricMapTour({
       activeTourId,
       audioPlaybackRef,
       audioTour,
+      includePrivate962,
       mapInstanceRef,
       onPrepareForGuidedTour,
       onSelectTrail,
@@ -171,7 +175,7 @@ export function useHistoricMapTour({
   applyTourStopRef.current = applyTourStop;
 
   useEffect(() => {
-    if (!audioTour?.registerGuidedStopAdvanceListener) return undefined;
+    if (!includePrivate962 || !audioTour?.registerGuidedStopAdvanceListener) return undefined;
     audioTour.registerGuidedStopAdvanceListener((tourId, stopId) => {
       const tour = GUIDED_TOURS.find((t) => t.id === tourId);
       const stopIndex = tour ? tour.stops.findIndex((s) => s.id === stopId) : -1;
@@ -182,9 +186,10 @@ export function useHistoricMapTour({
       }
     });
     return () => audioTour.registerGuidedStopAdvanceListener?.(null);
-  }, [audioTour, setRailMode, setTourActive]);
+  }, [audioTour, includePrivate962, setRailMode, setTourActive]);
 
   const handleToggleTour = useCallback(() => {
+    if (!includePrivate962) return;
     if (tourActive) {
       setTourActive(false);
       setMobileTourNarrativeOpen(false);
@@ -200,6 +205,7 @@ export function useHistoricMapTour({
     }
   }, [
     tourActive,
+    includePrivate962,
     applyTourStop,
     onSelectTrail,
     setMeasureMode,
@@ -223,7 +229,7 @@ export function useHistoricMapTour({
 
   const autoStartHandledRef = useRef(false);
   useEffect(() => {
-    if (!autoStartTour) {
+    if (!autoStartTour || !includePrivate962) {
       autoStartHandledRef.current = false;
       return;
     }
@@ -237,6 +243,7 @@ export function useHistoricMapTour({
     }
   }, [
     autoStartTour,
+    includePrivate962,
     isActive,
     isPrinting,
     applyTourStop,

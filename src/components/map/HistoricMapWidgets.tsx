@@ -442,7 +442,7 @@ export const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
         onKeyUp={flushCommit}
         onBlur={flushCommit}
         aria-valuetext={`${displayOpacity}% ${activeHistoricOverlayShortLabel}, ${100 - displayOpacity}% ${activeBaseBadgeLabel}`}
-        className="w-full min-w-[72px] min-h-[36px] sm:min-h-[32px] py-1 accent-potteries-brick cursor-pointer"
+        className="w-full min-w-[72px] min-h-[44px] sm:min-h-[32px] py-1 accent-potteries-brick cursor-pointer"
       />
       <span className="text-xs font-semibold text-ink-secondary whitespace-nowrap shrink-0 max-w-[92px] truncate">
         {activeHistoricOverlayEra}
@@ -618,7 +618,7 @@ export const LiveMapOverlaysDisclosure = memo(function LiveMapOverlaysDisclosure
                           );
                         }}
                         className={`inline-flex items-center gap-1.5 px-2.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                          isMobile ? 'py-1.5 min-h-[40px]' : 'py-1 min-h-[32px]'
+                          isMobile ? 'py-1.5 min-h-[44px]' : 'py-1 min-h-[32px]'
                         } ${
                           active
                             ? 'bg-potteries-brick text-scrim-espresso border-potteries-brick shadow-card'

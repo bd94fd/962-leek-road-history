@@ -451,7 +451,7 @@
     "file": "bgs_geology_st1_6at.png",
     "caption": "BGS 1:50,000 bedrock and superficial geology at ST1 6AT",
     "alt": "Colour British Geological Survey 1:50,000 geological map centred on ST1 6AT shading Pennine Middle Coal Measures bedrock and superficial sand, gravel and alluvium deposits",
-    "category": "Geology & Mining",
+    "category": "Maps & Aerials",
     "source": "British Geological Survey (BGS)",
     "archiveRef": "BGS 1:50,000 ST1 6AT",
     "sourceId": "bgs_geology",
@@ -697,6 +697,32 @@
     }
   },
   {
+    "file": "commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg",
+    "caption": "Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) (1883–1894) — Ordnance Survey (Wikimedia Commons)",
+    "alt": "Archival map (1883–1894) from Wikimedia Commons by Ordnance Survey: Ordnance Survey six-inch Map of Staffordshire Sheet 012-SW (Bucknall, Abbey Hulton, Hanley, Etruria, Northwood, Cobridge, and Burslem) in Stoke-on-Trent and Staffordshire",
+    "category": "Maps & Aerials",
+    "source": "Wikimedia Commons",
+    "archiveRef": "Commons: File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg",
+    "sourceId": "commons_trackb_001",
+    "creator": "Ordnance Survey",
+    "date": "1883–1894",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.jpg",
+    "v": {
+      "480": "0ef7ff84",
+      "800": "27dcd4c3",
+      "w": 2800,
+      "h": 1856,
+      "p": "p",
+      "f": "aa6bcb84",
+      "a": {
+        "480": "3ed8515a",
+        "800": "b243b2bc",
+        "f": "9ed61d19"
+      }
+    }
+  },
+  {
     "file": "commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg",
     "caption": "1902 Architectural block plan of Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Bucknall (Wellcome V0047600)",
     "alt": "High-resolution 1902 architectural site and ward block plan of the Hanley, Stoke and Fenton Joint Infectious Diseases Hospital at Bucknall showing pavilions and layout",
@@ -925,6 +951,33 @@
         "1200": "fca37f09",
         "1600": "e453d8b8",
         "f": "ab060d5d"
+      }
+    }
+  },
+  {
+    "file": "commons_1989_eastwood_hanley_vs_accrington_stanley.jpg",
+    "caption": "Eastwood Hanley F.C. vs Accrington Stanley at Trentmill Road (May 1989) (May 1989) — Peter Moore (Wikimedia Commons)",
+    "alt": "Archival photograph (May 1989) from Wikimedia Commons by Peter Moore: Eastwood Hanley F.C. vs Accrington Stanley at Trentmill Road (May 1989) in Stoke-on-Trent, Staffordshire",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 2305472 (Wikimedia Commons)",
+    "sourceId": "commons_1989_eastwood_hanley_vs_accrington_st",
+    "creator": "Peter Moore",
+    "date": "May 1989",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastwood_Hanley_vs_Accrington_Stanley_-_geograph.org.uk_-_2305472.jpg",
+    "v": {
+      "480": "a8a897ad",
+      "800": "367c80d8",
+      "w": 1000,
+      "h": 628,
+      "p": "p",
+      "f": "99ddd993",
+      "a": {
+        "480": "edbd9577",
+        "800": "7330fdb6",
+        "f": "474135b8"
       }
     }
   },
@@ -3136,6 +3189,438 @@
     }
   },
   {
+    "file": "crt_1941_d0901_17_mapsplansone980.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1941) — Canal & River Trust archive plan D0901.17 (MAPSPLANSONE980)",
+    "alt": "Archival 1941 British Waterways mining subsidence engineering plan D0901.17 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.17 (MAPSPLANSONE980)",
+    "sourceId": "crt_d0901_17",
+    "date": "1941",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE980",
+    "v": {
+      "480": "264522e5",
+      "w": 600,
+      "h": 271,
+      "p": "p",
+      "f": "796278bf",
+      "a": {
+        "480": "53aad054",
+        "f": "823fa137"
+      }
+    }
+  },
+  {
+    "file": "crt_1941_d0901_18_caldon_canal_subsidence_plan.jpg",
+    "caption": "1941 wartime coal-mining subsidence survey plan for the Caldon Canal corridor (CRT D0901.18 / MAPSPLANSONE981)",
+    "alt": "1941 archival engineering survey plan illustrating colliery subsidence contours and embankment profiles along the Caldon Canal in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.18",
+    "sourceId": "crt_d0901_18",
+    "date": "1941",
+    "creator": "LMS Railway / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE981",
+    "v": {
+      "480": "c8027cfa",
+      "w": 600,
+      "h": 253,
+      "p": "p",
+      "f": "9ca6920a",
+      "a": {
+        "480": "0b76f5dc",
+        "f": "c354dd96"
+      }
+    }
+  },
+  {
+    "file": "crt_1942_d0901_15_mapsplansone978.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1942) — Canal & River Trust archive plan D0901.15 (MAPSPLANSONE978)",
+    "alt": "Archival 1942 British Waterways mining subsidence engineering plan D0901.15 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.15 (MAPSPLANSONE978)",
+    "sourceId": "crt_d0901_15",
+    "date": "1942",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE978",
+    "v": {
+      "480": "919e853a",
+      "w": 600,
+      "h": 266,
+      "p": "p",
+      "f": "cc62dcce",
+      "a": {
+        "480": "6ae863f0",
+        "f": "89cd6e63"
+      }
+    }
+  },
+  {
+    "file": "crt_1942_d0901_16_mapsplansone979.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1942) — Canal & River Trust archive plan D0901.16 (MAPSPLANSONE979)",
+    "alt": "Archival 1942 British Waterways mining subsidence engineering plan D0901.16 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.16 (MAPSPLANSONE979)",
+    "sourceId": "crt_d0901_16",
+    "date": "1942",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE979",
+    "v": {
+      "480": "527f5b45",
+      "w": 600,
+      "h": 249,
+      "p": "p",
+      "f": "cdd2a428",
+      "a": {
+        "480": "0e21bf24",
+        "f": "6c102368"
+      }
+    }
+  },
+  {
+    "file": "crt_1943_d0901_13_mapsplansone976.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1943) — Canal & River Trust archive plan D0901.13 (MAPSPLANSONE976)",
+    "alt": "Archival 1943 British Waterways mining subsidence engineering plan D0901.13 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.13 (MAPSPLANSONE976)",
+    "sourceId": "crt_d0901_13",
+    "date": "1943",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE976",
+    "v": {
+      "480": "cf9893d1",
+      "w": 600,
+      "h": 269,
+      "p": "p",
+      "f": "600f4d28",
+      "a": {
+        "480": "33fb0fb6",
+        "f": "43fdbc07"
+      }
+    }
+  },
+  {
+    "file": "crt_1943_d0901_14_mapsplansone977.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1943) — Canal & River Trust archive plan D0901.14 (MAPSPLANSONE977)",
+    "alt": "Archival 1943 British Waterways mining subsidence engineering plan D0901.14 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.14 (MAPSPLANSONE977)",
+    "sourceId": "crt_d0901_14",
+    "date": "1943",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE977",
+    "v": {
+      "480": "4b7e593f",
+      "w": 600,
+      "h": 253,
+      "p": "p",
+      "f": "34be4b74",
+      "a": {
+        "480": "4ff6b27a",
+        "f": "1e75793a"
+      }
+    }
+  },
+  {
+    "file": "crt_1944_d0901_11_mapsplansone974.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1944) — Canal & River Trust archive plan D0901.11 (MAPSPLANSONE974)",
+    "alt": "Archival 1944 British Waterways mining subsidence engineering plan D0901.11 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.11 (MAPSPLANSONE974)",
+    "sourceId": "crt_d0901_11",
+    "date": "1944",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE974",
+    "v": {
+      "480": "67ae1b95",
+      "w": 600,
+      "h": 271,
+      "p": "p",
+      "f": "6259e2ca",
+      "a": {
+        "480": "f6e7bed5",
+        "f": "8331a0f2"
+      }
+    }
+  },
+  {
+    "file": "crt_1944_d0901_12_mapsplansone975.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1944) — Canal & River Trust archive plan D0901.12 (MAPSPLANSONE975)",
+    "alt": "Archival 1944 British Waterways mining subsidence engineering plan D0901.12 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.12 (MAPSPLANSONE975)",
+    "sourceId": "crt_d0901_12",
+    "date": "1944",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE975",
+    "v": {
+      "480": "3b61b76c",
+      "w": 600,
+      "h": 256,
+      "p": "p",
+      "f": "53c15686",
+      "a": {
+        "480": "301215ba",
+        "f": "845f1592"
+      }
+    }
+  },
+  {
+    "file": "crt_1945_d0901_09_mapsplansone972.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1945) — Canal & River Trust archive plan D0901.09 (MAPSPLANSONE972)",
+    "alt": "Archival 1945 British Waterways mining subsidence engineering plan D0901.09 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.09 (MAPSPLANSONE972)",
+    "sourceId": "crt_d0901_09",
+    "date": "1945",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE972",
+    "v": {
+      "480": "584376a3",
+      "w": 600,
+      "h": 273,
+      "p": "p",
+      "f": "b52e6b29",
+      "a": {
+        "480": "d7a211ea",
+        "f": "90d87a3a"
+      }
+    }
+  },
+  {
+    "file": "crt_1945_d0901_10_mapsplansone973.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1945) — Canal & River Trust archive plan D0901.10 (MAPSPLANSONE973)",
+    "alt": "Archival 1945 British Waterways mining subsidence engineering plan D0901.10 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.10 (MAPSPLANSONE973)",
+    "sourceId": "crt_d0901_10",
+    "date": "1945",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE973",
+    "v": {
+      "480": "f1e9b987",
+      "w": 600,
+      "h": 252,
+      "p": "p",
+      "f": "56ec976c",
+      "a": {
+        "480": "f04c7055",
+        "f": "b980b2e2"
+      }
+    }
+  },
+  {
+    "file": "crt_1946_d0901_07_mapsplansone970.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1946) — Canal & River Trust archive plan D0901.07 (MAPSPLANSONE970)",
+    "alt": "Archival 1946 British Waterways mining subsidence engineering plan D0901.07 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.07 (MAPSPLANSONE970)",
+    "sourceId": "crt_d0901_07",
+    "date": "1946",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE970",
+    "v": {
+      "480": "c99a669b",
+      "w": 600,
+      "h": 273,
+      "p": "p",
+      "f": "6b764786",
+      "a": {
+        "480": "8a627817",
+        "f": "d4df4966"
+      }
+    }
+  },
+  {
+    "file": "crt_1946_d0901_08_mapsplansone971.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1946) — Canal & River Trust archive plan D0901.08 (MAPSPLANSONE971)",
+    "alt": "Archival 1946 British Waterways mining subsidence engineering plan D0901.08 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.08 (MAPSPLANSONE971)",
+    "sourceId": "crt_d0901_08",
+    "date": "1946",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE971",
+    "v": {
+      "480": "0ee82ba8",
+      "w": 600,
+      "h": 250,
+      "p": "p",
+      "f": "19323aa7",
+      "a": {
+        "480": "ff1054a1",
+        "f": "d109abc0"
+      }
+    }
+  },
+  {
+    "file": "crt_1947_d0901_05_mapsplansone968.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1947) — Canal & River Trust archive plan D0901.05 (MAPSPLANSONE968)",
+    "alt": "Archival 1947 British Waterways mining subsidence engineering plan D0901.05 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.05 (MAPSPLANSONE968)",
+    "sourceId": "crt_d0901_05",
+    "date": "1947",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE968",
+    "v": {
+      "480": "4c3b1d40",
+      "w": 600,
+      "h": 274,
+      "p": "p",
+      "f": "3ab7f857",
+      "a": {
+        "480": "34b1c177",
+        "f": "60261601"
+      }
+    }
+  },
+  {
+    "file": "crt_1947_d0901_06_mapsplansone969.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1947) — Canal & River Trust archive plan D0901.06 (MAPSPLANSONE969)",
+    "alt": "Archival 1947 British Waterways mining subsidence engineering plan D0901.06 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.06 (MAPSPLANSONE969)",
+    "sourceId": "crt_d0901_06",
+    "date": "1947",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE969",
+    "v": {
+      "480": "52e51ca5",
+      "w": 600,
+      "h": 251,
+      "p": "p",
+      "f": "4c74a83e",
+      "a": {
+        "480": "67ae58bb",
+        "f": "81595770"
+      }
+    }
+  },
+  {
+    "file": "crt_1948_d0901_03_mapsplansone966.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1948) — Canal & River Trust archive plan D0901.03 (MAPSPLANSONE966)",
+    "alt": "Archival 1948 British Waterways mining subsidence engineering plan D0901.03 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.03 (MAPSPLANSONE966)",
+    "sourceId": "crt_d0901_03",
+    "date": "1948",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE966",
+    "v": {
+      "480": "248aa7ba",
+      "w": 600,
+      "h": 272,
+      "p": "p",
+      "f": "9ff183e0",
+      "a": {
+        "480": "479da688",
+        "f": "cb114e88"
+      }
+    }
+  },
+  {
+    "file": "crt_1948_d0901_04_mapsplansone967.jpg",
+    "caption": "Caldon Canal Plan No. 2 mining subsidence survey (1948) — Canal & River Trust archive plan D0901.04 (MAPSPLANSONE967)",
+    "alt": "Archival 1948 British Waterways mining subsidence engineering plan D0901.04 charting the Caldon Canal corridor in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.04 (MAPSPLANSONE967)",
+    "sourceId": "crt_d0901_04",
+    "date": "1948",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE967",
+    "v": {
+      "480": "b3660ec8",
+      "w": 600,
+      "h": 252,
+      "p": "p",
+      "f": "e41e25e5",
+      "a": {
+        "480": "6c3259c8",
+        "f": "d76011fe"
+      }
+    }
+  },
+  {
+    "file": "crt_1949_d0901_01_mapsplansone964.jpg",
+    "caption": "Main Canal Grange & Etruria Plan No. 1 mining subsidence survey (1949) — Canal & River Trust archive plan D0901.01 (MAPSPLANSONE964)",
+    "alt": "Archival 1949 British Waterways mining subsidence engineering plan D0901.01 charting the Main Canal at Grange and Etruria in Stoke-on-Trent",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.01 (MAPSPLANSONE964)",
+    "sourceId": "crt_d0901_01",
+    "date": "1949",
+    "creator": "British Waterways Archive / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE964",
+    "v": {
+      "480": "9bc42b26",
+      "w": 600,
+      "h": 271,
+      "p": "p",
+      "f": "043ce529",
+      "a": {
+        "480": "e0454df5",
+        "f": "c4ca23b3"
+      }
+    }
+  },
+  {
+    "file": "crt_1949_d0901_02_caldon_canal_subsidence_plan.jpg",
+    "caption": "1949 mining subsidence engineering plan along the Caldon Canal corridor in Stoke-on-Trent (CRT D0901.02 / MAPSPLANSONE965)",
+    "alt": "1949 archival canal engineering plan plotting coal-mining subsidence levels and protective works along the Caldon Canal through Hanley and Bucknall",
+    "category": "Maps & Aerials",
+    "source": "Canal & River Trust Collections",
+    "archiveRef": "D0901.02",
+    "sourceId": "crt_d0901_02",
+    "date": "1949",
+    "creator": "British Transport Commission / Canal & River Trust Collections",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://collections.canalrivertrust.org.uk/MAPSPLANSONE965",
+    "v": {
+      "480": "701a886a",
+      "w": 600,
+      "h": 255,
+      "p": "p",
+      "f": "4628fa65",
+      "a": {
+        "480": "8ceaef0e",
+        "f": "ffc6ab52"
+      }
+    }
+  },
+  {
     "file": "crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg",
     "caption": "River Trent valley viewed from the Caldon Canal towpath at Bucknall on 19 September 1954, showing houses and industrial works across the valley (catalogued under the original typo 'Buckland', BW192/3/2/1/5/24)",
     "alt": "Monochrome 1954 towpath panorama looking down from the elevated Caldon Canal embankment at Bucknall across the meandering River Trent floodplain toward distant houses and industrial buildings",
@@ -3411,6 +3896,30 @@
     }
   },
   {
+    "file": "nls_1874_1890_os_six_inch_hazelhurst_upper_caldon.png",
+    "caption": "1874–1890 Ordnance Survey Six-Inch 1st Edition regional plate covering Hazelhurst Aqueduct, Cheddleton, and the upper Caldon Canal",
+    "alt": "Stitched 1874–1890 Ordnance Survey Six-Inch First Edition map covering Hazelhurst Aqueduct and the upper Caldon Canal",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS Six-Inch 1st Ed. Upper Caldon & Hazelhurst Mosaic (z14)",
+    "sourceId": "nls_os_maps",
+    "date": "1874–1890",
+    "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "v": {
+      "480": "3cc50831",
+      "w": 768,
+      "h": 768,
+      "p": "p",
+      "f": "0e95ac50",
+      "a": {
+        "480": "a8793a91",
+        "f": "f96a04e9"
+      }
+    }
+  },
+  {
     "file": "nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png",
     "caption": "1874–1890 Ordnance Survey Six-Inch Staffordshire Sheet XII.SW (1st Edition) centred on SJ 898 477 showing Hanley, Bucknall, Caldon Canal & early mineral railway spur",
     "alt": "Stitched 1874–1890 Ordnance Survey Six-Inch First Edition Staffordshire Sheet XII.SW map centred on SJ 898 477 showing rural Bucknall, Abbey Villas, Hanley & Bucknall Colliery, the early mineral railway spur, and the Caldon Canal",
@@ -3459,6 +3968,32 @@
         "480": "5b00e6a6",
         "800": "ea55e193",
         "f": "d2533c40"
+      }
+    }
+  },
+  {
+    "file": "nls_1888_1913_os_six_inch_2nd_ed_regional.png",
+    "caption": "1888–1913 Ordnance Survey Six-Inch 2nd Edition regional mosaic spanning Hartshill, Hanley, Bucknall, Milton, Berry Hill, and Norton-in-the-Moors",
+    "alt": "Stitched 1888–1913 Ordnance Survey Six-Inch Second Edition regional map covering Hartshill, Hanley, Bucknall, Milton, Berry Hill, and Norton-in-the-Moors",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS Six-Inch 2nd Ed. Staffordshire Regional Mosaic (z14)",
+    "sourceId": "nls_os_maps",
+    "date": "1888–1913",
+    "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "v": {
+      "480": "3b9d391b",
+      "800": "47015609",
+      "w": 1280,
+      "h": 1536,
+      "p": "p",
+      "f": "edb13e9e",
+      "a": {
+        "480": "bd9ed8a0",
+        "800": "1ea149db",
+        "f": "a182ddd0"
       }
     }
   },
@@ -3589,6 +4124,58 @@
         "480": "8c10de08",
         "800": "99dc3fc6",
         "f": "5853e0ca"
+      }
+    }
+  },
+  {
+    "file": "nls_1919_1926_os_popular_regional.png",
+    "caption": "1919–1926 Ordnance Survey One-Inch Popular Edition regional mosaic covering Sneyd, Etruria, Hanley, Bucknall, and Berry Hill",
+    "alt": "Stitched 1919–1926 Ordnance Survey One-Inch Popular Edition regional map covering Sneyd, Etruria, Hanley, Bucknall, and Berry Hill",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS One-Inch Popular Edition Regional Mosaic (z14)",
+    "sourceId": "nls_os_maps",
+    "date": "1919–1926",
+    "creator": "Ordnance Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "v": {
+      "480": "e72a1a4c",
+      "800": "1000ac73",
+      "w": 1024,
+      "h": 1024,
+      "p": "p",
+      "f": "cb3fb718",
+      "a": {
+        "480": "e3d93337",
+        "800": "b528cfcf",
+        "f": "ca438597"
+      }
+    }
+  },
+  {
+    "file": "nls_1930s_land_use_regional.png",
+    "caption": "1930s Land Utilisation Survey regional mosaic covering Shelton, Etruria, Hanley, and the Leek Road valley",
+    "alt": "Stitched 1930s Land Utilisation Survey regional map covering Shelton, Etruria, Hanley, and the Leek Road valley",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Land Utilisation Survey of Britain",
+    "archiveRef": "Land Utilisation Survey Regional Mosaic (SJ 898 477, z14)",
+    "sourceId": "nls_os_maps",
+    "date": "c.1930s",
+    "creator": "L. Dudley Stamp / Land Utilisation Survey (National Library of Scotland S3 tile mosaic)",
+    "license": "Public domain",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "v": {
+      "480": "6fc1cd3e",
+      "800": "f24bc55f",
+      "w": 1024,
+      "h": 768,
+      "p": "p",
+      "f": "92e6508b",
+      "a": {
+        "480": "b20bb985",
+        "800": "3517f2b7",
+        "f": "3efb21b9"
       }
     }
   },
@@ -3754,7 +4341,7 @@
     "file": "os_plan_964_962.png",
     "caption": "OS plan from the 964 listing — plots back onto the former \"Mineral Railway\" (Biddulph Valley line)",
     "alt": "Black-and-white Ordnance Survey location plan marking the terraced plots at 964 and 962 Leek Road backing directly onto the labelled Mineral Railway corridor",
-    "category": "Architecture & 962",
+    "category": "Maps & Aerials",
     "source": "OnTheMarket property listing (964 Leek Road)",
     "archiveRef": "OnTheMarket 12615548 (OS plan)",
     "sourceId": "property_964_listing",
@@ -4303,6 +4890,30 @@
       "a": {
         "480": "7cc44596",
         "f": "074b7d24"
+      }
+    }
+  },
+  {
+    "file": "pasttrack_1963_sacred_heart_church_jasper_street_ha_38331.jpg",
+    "caption": "Sacred Heart Church, Jasper Street, Hanley (October 1963) — Staffordshire Past Track (38331)",
+    "alt": "Archival photograph (October 1963) from Staffordshire Past Track record 38331 showing Sacred Heart Church, Jasper Street, Hanley, Stoke-on-Trent corridor.",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38331 (SD1480/174-14 (204/38331))",
+    "sourceId": "pasttrack_p6a3_38331",
+    "creator": "Bert Bentley",
+    "date": "October 1963",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38331",
+    "v": {
+      "480": "8abaacd6",
+      "w": 720,
+      "h": 480,
+      "p": "p",
+      "f": "2551db95",
+      "a": {
+        "480": "cf0bb41e",
+        "f": "ee79cfd9"
       }
     }
   },
@@ -5003,6 +5614,30 @@
     }
   },
   {
+    "file": "pasttrack_lawn_farm_berry_hill_stoke_on_trent_39175.jpg",
+    "caption": "September 1964 — Lawn Farm, Berry Hill, Stoke-on-Trent (Past Track 39175)",
+    "alt": "The farmhouse at Lawn Farm with Mossfields Colliery spoil tip in the background. This farm is close to the medieval (13th or 14th Century) moated farm or manor house, a short distance to the east.",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 39175 (SD1480/199-14)",
+    "sourceId": "pasttrack_39175",
+    "date": "September 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39175",
+    "v": {
+      "480": "1605a244",
+      "w": 720,
+      "h": 480,
+      "p": "p",
+      "f": "08a31f79",
+      "a": {
+        "480": "3142261f",
+        "f": "f51c09c0"
+      }
+    }
+  },
+  {
     "file": "pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg",
     "caption": "1849 — Stoke upon Trent, Staffordshire: Botteslow, Fenton Vivian and Fenton Culvert township tithe map (Past Track 42602)",
     "alt": "1849 Tithe Map of Botteslow in the parish of Stoke-upon-Trent, Staffordshire (Staffordshire Past Track 42602).",
@@ -5081,6 +5716,32 @@
     }
   },
   {
+    "file": "potteries_1890_os_milton_caldon_trent.jpg",
+    "caption": "1890 Ordnance Survey close-up map extract of Milton showing the Caldon Canal, River Trent, and early mills",
+    "alt": "Detailed 1890 Ordnance Survey map extract showing the Caldon Canal, River Trent, Milton bridge, and historic mill sites in Milton",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / ThePotteries.org",
+    "archiveRef": "ThePotteries.org District 005 (1890 OS Map Close-up: Caldon Canal & River Trent)",
+    "sourceId": "potteries_milton_district_005",
+    "date": "1890",
+    "creator": "Ordnance Survey",
+    "license": "Public domain",
+    "sourceUrl": "https://www.thepotteries.org/districts/005.htm",
+    "v": {
+      "480": "5df19723",
+      "800": "f5cefa37",
+      "w": 977,
+      "h": 402,
+      "p": "p",
+      "f": "cd49a3cc",
+      "a": {
+        "480": "3dcb5ce9",
+        "800": "46c8846d",
+        "f": "fad1fab9"
+      }
+    }
+  },
+  {
     "file": "potteries_1890_os_milton_overview.jpg",
     "caption": "1890 Ordnance Survey map extract of Milton showing the village, Caldon Canal, and surrounding farmland",
     "alt": "1890 Ordnance Survey map extract depicting Milton village, Foxley, the Caldon Canal, and surrounding fields north-east of Abbey Hulton",
@@ -5127,6 +5788,54 @@
       "a": {
         "480": "342dc0db",
         "f": "723e554b"
+      }
+    }
+  },
+  {
+    "file": "potteries_1898_parks_northwood_1_1898.jpg",
+    "caption": "Northwood Park — 1898 OS map showing the area where the park was to be laid out (1898) — ThePotteries.org",
+    "alt": "1898 Ordnance Survey map from ThePotteries.org showing the area where Northwood Park, Hanley was to be laid out.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org parks/northwood/1.htm (1898.jpg)",
+    "sourceId": "thepotteries_parks_northwood_1",
+    "creator": "Steven Birks / ThePotteries.org",
+    "date": "1898",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/parks/northwood/1.htm",
+    "v": {
+      "480": "9a4216e9",
+      "w": 627,
+      "h": 503,
+      "p": "p",
+      "f": "b226e328",
+      "a": {
+        "480": "327a9a48",
+        "f": "11e36552"
+      }
+    }
+  },
+  {
+    "file": "potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg",
+    "caption": "1902 map of the Potteries Loop Line through Etruria and Hanley (1902) — ThePotteries.org",
+    "alt": "Archival map (1902) from ThePotteries.org showing 1902 map of the Potteries Loop Line through Etruria and Hanley.",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org loop_line/hanley_1.htm (hanley_1902.jpg)",
+    "sourceId": "thepotteries_sync57_1902_1902_map_of_the_potteries_loop_hanley_1902",
+    "creator": "ThePotteries.org / Local Archive",
+    "date": "1902",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/loop_line/hanley_1.htm",
+    "v": {
+      "480": "7cdfa0fa",
+      "w": 627,
+      "h": 369,
+      "p": "p",
+      "f": "8bdc9c52",
+      "a": {
+        "480": "e56e70c9",
+        "f": "40f98072"
       }
     }
   },
@@ -5355,6 +6064,30 @@
     }
   },
   {
+    "file": "potteries_maps_ivy_house_1890.jpg",
+    "caption": "Historic 1890 map extract — Ivy House and Caldon Canal, Hanley",
+    "alt": "Archival local-history map or plan of maps ivy house 1890 from ThePotteries.org documenting the Bucknall, Abbey Hulton and Hanley corridor",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "OS 6-inch Staffs XII.SW (c.1890) — ThePotteries.org",
+    "sourceId": "potteries_maps_ivy_house_1890",
+    "creator": "ThePotteries.org / Steven Birks",
+    "date": "1890",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/maps/ivy_house.htm",
+    "v": {
+      "480": "90a7f4f9",
+      "w": 692,
+      "h": 570,
+      "p": "p",
+      "f": "bc96b008",
+      "a": {
+        "480": "ad5a849b",
+        "f": "4a3c40ec"
+      }
+    }
+  },
+  {
     "file": "thepotteries_maps_1899_ash_p1.jpg",
     "caption": "1899 Ordnance Survey map of Ash Hall and Bucknall corridor — local heritage plate curated from ThePotteries.org (1899 Ash OS Map)",
     "alt": "Curated archival Ordnance Survey map extract showing 1899 Ordnance Survey map of Ash Hall and Bucknall corridor along the Hanley, Bucknall and Caldon Canal corridor",
@@ -5465,7 +6198,7 @@
     "file": "tna_ir132_6_bucknall.png",
     "caption": "TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14 SE (Bucknall)",
     "alt": "Catalogue record screenshot from The National Archives Discovery describing Valuation Office record plan IR 132/6 for Staffordshire Sheet XII.14 SE Bucknall",
-    "category": "Archive Records",
+    "category": "Maps & Aerials",
     "source": "The National Archives Discovery",
     "archiveRef": "TNA IR 132/6/128",
     "sourceId": "tna_ir132_plan",

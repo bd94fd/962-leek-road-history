@@ -349,4 +349,116 @@ describe('Public #private/962 isolation & retired walk-copy regression guard', (
     });
     expect(exceptionErrors).toEqual([]);
   });
+
+  it('seals public Map datasets (STATUTORY_HERITAGE_RECORDS, BGS_BOREHOLES), removes Footprints/walk label from HistoricMapRightRail, and gates ?tour= and ?outline=1 behind includePrivate962', async () => {
+    const { STATUTORY_HERITAGE_RECORDS, BGS_BOREHOLES, LOCAL_MAP_PLATES } = await import(
+      '../data/mapData'
+    );
+    const violations: string[] = [];
+
+    for (const rec of STATUTORY_HERITAGE_RECORDS) {
+      for (const [k, v] of Object.entries(rec)) {
+        if (typeof v === 'string' && PRIVATE_LEAK_RE.test(v)) {
+          violations.push(`STATUTORY_HERITAGE_RECORDS:${rec.id}.${k}: ${v}`);
+        }
+      }
+    }
+
+    for (const bh of BGS_BOREHOLES) {
+      for (const [k, v] of Object.entries(bh)) {
+        if (typeof v === 'string' && PRIVATE_LEAK_RE.test(v)) {
+          violations.push(`BGS_BOREHOLES:${bh.id}.${k}: ${v}`);
+        }
+      }
+    }
+
+    const root = process.cwd();
+    const railSource = fs.readFileSync(
+      path.join(root, 'src/components/map/HistoricMapRightRail.tsx'),
+      'utf8'
+    );
+    if (/\bFootprints\b/.test(railSource) || /activeTourLandmarkWalk/.test(railSource)) {
+      violations.push(
+        'HistoricMapRightRail.tsx still references Footprints icon or activeTourLandmarkWalk'
+      );
+    }
+
+    const filtersSource = fs.readFileSync(
+      path.join(root, 'src/components/map/useHistoricMapFilters.ts'),
+      'utf8'
+    );
+    if (!/includePrivate962/.test(filtersSource) || !/962-leek-road/.test(filtersSource)) {
+      violations.push(
+        'useHistoricMapFilters.ts must gate private-landmark boreholes behind includePrivate962'
+      );
+    }
+
+    const urlSyncSource = fs.readFileSync(
+      path.join(root, 'src/components/map/useHistoricMapUrlSync.ts'),
+      'utf8'
+    );
+    if (!/includePrivate962/.test(urlSyncSource)) {
+      violations.push(
+        'useHistoricMapUrlSync.ts must gate ?tour= and ?outline=1 behind includePrivate962'
+      );
+    }
+
+    const tourSource = fs.readFileSync(
+      path.join(root, 'src/components/map/useHistoricMapTour.ts'),
+      'utf8'
+    );
+    if (!/includePrivate962/.test(tourSource)) {
+      violations.push('useHistoricMapTour.ts must gate GUIDED_TOURS behind includePrivate962');
+    }
+
+    const overlaysSource = fs.readFileSync(
+      path.join(root, 'src/components/map/usePrimaryMapOverlays.ts'),
+      'utf8'
+    );
+    if (!/!showTerraceOutline \|\| !includePrivate962/.test(overlaysSource)) {
+      violations.push(
+        'usePrimaryMapOverlays.ts must gate CORRIDOR_HIGHLIGHTS outline behind includePrivate962'
+      );
+    }
+
+    // Verify 4 recategorized historic maps in imageManifest.json
+    const manifest: Array<{ file: string; category: string }> = JSON.parse(
+      fs.readFileSync(path.join(root, 'src/data/imageManifest.json'), 'utf8')
+    );
+    for (const mapFile of [
+      'wellcome_1902_bucknall_hospital_plan_hcb634vq.jpg',
+      'bgs_geology_st1_6at.png',
+      'os_plan_964_962.png',
+      'tna_ir132_6_bucknall.png',
+    ]) {
+      const entry = manifest.find((m) => m.file === mapFile);
+      if (entry?.category !== 'Maps & Aerials') {
+        violations.push(`imageManifest:${mapFile} expected category 'Maps & Aerials'`);
+      }
+    }
+
+    // Verify 5 corridor maps and 18 CRT D0901 plans are wired in LOCAL_MAP_PLATES
+    const plateFiles = new Set<string>();
+    for (const plate of Object.values(LOCAL_MAP_PLATES)) {
+      plateFiles.add(plate.imageFile);
+      for (const sheet of plate.sheets ?? []) {
+        plateFiles.add(sheet.imageFile);
+      }
+    }
+    for (const reqFile of [
+      'commons_1883_map_of_staffordshire_os_map_name_012_s_001.jpg',
+      'potteries_1890_os_milton_caldon_trent.jpg',
+      'potteries_maps_ivy_house_1890.jpg',
+      'potteries_1898_parks_northwood_1_1898.jpg',
+      'potteries_1902_1902_map_of_the_potteries_loop_hanley_1902.jpg',
+    ]) {
+      if (!plateFiles.has(reqFile)) {
+        violations.push(`LOCAL_MAP_PLATES missing corridor map ${reqFile}`);
+      }
+    }
+    const crtPlate = LOCAL_MAP_PLATES['crt-caldon-subsidence-1941-1949'];
+    expect(crtPlate?.sheets?.length).toBe(18);
+
+    expect(violations).toEqual([]);
+  });
 });

@@ -469,7 +469,11 @@ export default function App() {
       : null
   );
   const [lazyRetryTick, setLazyRetryTick] = useState(0);
-  const [privateMapSession, setPrivateMapSession] = useState(false);
+  const [privateMapSession, setPrivateMapSession] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('view') === 'private-962'
+  );
 
   const handleRetryLazy = useCallback((handle: { retry: () => void }) => {
     handle.retry();
@@ -950,11 +954,13 @@ export default function App() {
       cancelPendingQueryHashUpdate();
       setMobileSearchOpen(false);
       const result = parseHashStateWithDiagnostics(incomingHash);
-      if (
-        !incomingHash &&
-        new URLSearchParams(window.location.search).get('view') === 'private-962'
-      ) {
-        result.state.tab = 'overview';
+      const isPrivateQuery =
+        new URLSearchParams(window.location.search).get('view') === 'private-962';
+      if (isPrivateQuery) {
+        setPrivateMapSession(true);
+        if (!incomingHash) {
+          result.state.tab = 'overview';
+        }
       }
       const parsed = normalizeUrlState(result.state);
       setCollectionDrawerOpen(Boolean(parsed.col));
@@ -2935,6 +2941,7 @@ export default function App() {
                 onOpenStory={openStoryReader}
                 onOpenGuidedStop={(tourId, _stopId, stepNumber) => {
                   setHasNavigatedTab(true);
+                  setPrivateMapSession(true);
                   setAutoStartMapTour(false);
                   storyReaderIdRef.current = null;
                   setStoryReaderState(null);
