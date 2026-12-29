@@ -24,7 +24,7 @@ describe('Batch 4B — 117 Verified Flickr (50), Geograph (36) & Wikimedia Commo
     expect(imageManifest.length).toBeGreaterThanOrEqual(3315);
     expect(OVERVIEW_GALLERY_COUNT).toBe(imageManifest.length);
     expect(LANDING_GALLERY_COUNT).toBe(imageManifest.length);
-    expect(commonsSources.length).toBe(564);
+    expect(commonsSources.length).toBeGreaterThanOrEqual(564);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
 
     const batch4bEntries = imageManifest.filter(

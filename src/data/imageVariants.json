@@ -3835,6 +3835,19 @@
       "f": "a56578d6"
     }
   },
+  "commons_1866_north_staffordshire_new_infirmary_ha_w109_1.jpg": {
+    "480": "6869c283",
+    "800": "0b463386",
+    "w": 2400,
+    "h": 1544,
+    "p": "p",
+    "f": "3af433b4",
+    "a": {
+      "480": "c8a23dd0",
+      "800": "d6f60f8b",
+      "f": "02938606"
+    }
+  },
   "commons_1868_national_gazetteer_staffordshire.jpg": {
     "480": "1ff4e3f8",
     "800": "38fe393d",
@@ -4382,6 +4395,19 @@
       "1200": "98df3a95",
       "1600": "18b90a00",
       "f": "60a6c4b1"
+    }
+  },
+  "commons_1978_foden_nc_w109_16.jpg": {
+    "480": "d48c2850",
+    "800": "ac375fd0",
+    "w": 1430,
+    "h": 1023,
+    "p": "p",
+    "f": "b4a7008c",
+    "a": {
+      "480": "4a8f0b49",
+      "800": "bc4b7d0e",
+      "f": "013dd646"
     }
   },
   "commons_1978_locks_1_and_2_caldon_canal_2464313.jpg": {
@@ -9196,6 +9222,19 @@
       "f": "29bb8133"
     }
   },
+  "commons_2018_looking_down_at_the_line_near_fenton_w109_46.jpg": {
+    "480": "013404dd",
+    "800": "0138b511",
+    "w": 960,
+    "h": 720,
+    "p": "p",
+    "f": "0d78f8a9",
+    "a": {
+      "480": "171ae0d5",
+      "800": "a7d2cf7d",
+      "f": "7dde7f1e"
+    }
+  },
   "commons_2018_mill_farm_railway_bridge_14a_5748234.jpg": {
     "480": "cc9d9d2b",
     "800": "4542da75",
@@ -10740,6 +10779,23 @@
       "1200": "6aeecf32",
       "1600": "f86ecceb",
       "f": "61ae96cd"
+    }
+  },
+  "commons_2024_hanley_market_w109_47.jpg": {
+    "480": "3f976e01",
+    "800": "addd6725",
+    "1200": "c2af055a",
+    "1600": "acdaefea",
+    "w": 2400,
+    "h": 1108,
+    "p": "p",
+    "f": "c53a54e3",
+    "a": {
+      "480": "040f7481",
+      "800": "08fa15c2",
+      "1200": "72e096db",
+      "1600": "4de08fb6",
+      "f": "6dc596d1"
     }
   },
   "commons_2024_hazelhurst_aqueduct_geograph_7935040.jpg": {
@@ -16013,6 +16069,19 @@
       "f": "574edd94"
     }
   },
+  "flickr_1928_55277711553_city_of_stoke_on_trent_inauguratio.jpg": {
+    "480": "14807a03",
+    "800": "c654cd09",
+    "w": 1024,
+    "h": 805,
+    "p": "p",
+    "f": "a3cdc795",
+    "a": {
+      "480": "c089ff32",
+      "800": "90475fc0",
+      "f": "6a57732e"
+    }
+  },
   "flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg": {
     "480": "9a2fc281",
     "w": 500,
@@ -16022,6 +16091,19 @@
     "a": {
       "480": "6e7083b1",
       "f": "9b17a0f2"
+    }
+  },
+  "flickr_1937_52034274662_pre_wwii_berry_hill_marl_hole_bric.jpg": {
+    "480": "d2183be1",
+    "800": "ff84013e",
+    "w": 1024,
+    "h": 668,
+    "p": "p",
+    "f": "1c8a2e5c",
+    "a": {
+      "480": "6932db6b",
+      "800": "f147a9d1",
+      "f": "511d00a8"
     }
   },
   "flickr_1955_55176585871_fanfare.jpg": {
@@ -16061,6 +16143,19 @@
       "480": "46e89d61",
       "800": "076a7026",
       "f": "5462fec8"
+    }
+  },
+  "flickr_1957_8076512054_milton_junction_1957.jpg": {
+    "480": "89945846",
+    "800": "f4af61e1",
+    "w": 1023,
+    "h": 606,
+    "p": "p",
+    "f": "f8df9ea7",
+    "a": {
+      "480": "b41ea00d",
+      "800": "0bf742f3",
+      "f": "699e81d5"
     }
   },
   "flickr_1958_30203869274_beckett_of_bucknall.jpg": {
@@ -16183,6 +16278,19 @@
       "f": "bfc8ede3"
     }
   },
+  "flickr_1968_52128671401_grey_day_modernism_richards_tiles.jpg": {
+    "480": "0817bac6",
+    "800": "40abce63",
+    "w": 1023,
+    "h": 429,
+    "p": "p",
+    "f": "b423de40",
+    "a": {
+      "480": "095e79f4",
+      "800": "52b41f55",
+      "f": "41fd84c5"
+    }
+  },
   "flickr_1968_5352359518_etruria_c_1968.jpg": {
     "480": "2f360002",
     "800": "e2de082f",
@@ -16235,6 +16343,32 @@
       "f": "f599c688"
     }
   },
+  "flickr_1968_8671497093_adderley_green_richards_tiles_1968.jpg": {
+    "480": "2893d32b",
+    "800": "8e803401",
+    "w": 1024,
+    "h": 440,
+    "p": "p",
+    "f": "261866c4",
+    "a": {
+      "480": "a1a055f1",
+      "800": "da0f4259",
+      "f": "7f4e971b"
+    }
+  },
+  "flickr_1969_49120501143_potteries_motor_traction_136_weh13.jpg": {
+    "480": "eb175f79",
+    "800": "0ca8f864",
+    "w": 1024,
+    "h": 682,
+    "p": "p",
+    "f": "e83ab00d",
+    "a": {
+      "480": "37dbf8cd",
+      "800": "f07e4885",
+      "f": "0b0130db"
+    }
+  },
   "flickr_1969_49120998671_potteries_motor_traction_s5626_wjo.jpg": {
     "480": "2037c4c0",
     "800": "7a77a43f",
@@ -16283,6 +16417,32 @@
       "480": "46f0b272",
       "800": "da7379de",
       "f": "033c073a"
+    }
+  },
+  "flickr_1970_49941061626_potteries_motor_traction_h_711_711.jpg": {
+    "480": "4991b1d7",
+    "800": "78dcfa14",
+    "w": 1023,
+    "h": 786,
+    "p": "p",
+    "f": "8ef26a90",
+    "a": {
+      "480": "7a45d909",
+      "800": "6b61e053",
+      "f": "1721258b"
+    }
+  },
+  "flickr_1970_49941061861_potteries_motor_traction_s_677_yvt.jpg": {
+    "480": "bdb9bc87",
+    "800": "e49c6498",
+    "w": 1024,
+    "h": 682,
+    "p": "p",
+    "f": "444cd78d",
+    "a": {
+      "480": "8f8371b9",
+      "800": "b8a72e81",
+      "f": "6158cda6"
     }
   },
   "flickr_1970_49958628388_potteries_motor_traction_pmt_l1032.jpg": {
@@ -16426,6 +16586,19 @@
       "f": "99e0d5b7"
     }
   },
+  "flickr_1975_26592978456_british_rail_24063_biddulph_valley.jpg": {
+    "480": "8ff8bfbe",
+    "800": "37460a81",
+    "w": 1024,
+    "h": 576,
+    "p": "p",
+    "f": "acda01dc",
+    "a": {
+      "480": "f327f420",
+      "800": "2e829ece",
+      "f": "94256c01"
+    }
+  },
   "flickr_1975_26748919679_hanley.jpg": {
     "480": "21cdb738",
     "800": "3efaa2ba",
@@ -16437,6 +16610,28 @@
       "480": "1ad9e9af",
       "800": "f4cf6da8",
       "f": "a23603a5"
+    }
+  },
+  "flickr_1975_29159342355_north_staffordshire_railway_milton.jpg": {
+    "480": "9afc5e61",
+    "w": 689,
+    "h": 1024,
+    "p": "p",
+    "f": "dabe98d1",
+    "a": {
+      "480": "e790361a",
+      "f": "d00d6e04"
+    }
+  },
+  "flickr_1975_30129986444_north_staffordshire_railway_ford_g.jpg": {
+    "480": "c980b02d",
+    "w": 708,
+    "h": 1024,
+    "p": "p",
+    "f": "2d5cfe39",
+    "a": {
+      "480": "b10633f0",
+      "f": "c907eafc"
     }
   },
   "flickr_1975_38492975082_hanley.jpg": {
@@ -16478,6 +16673,19 @@
       "f": "7550a4da"
     }
   },
+  "flickr_1975_51274694430_br_24057.jpg": {
+    "480": "1cd2a230",
+    "800": "c5ab1de5",
+    "w": 1024,
+    "h": 630,
+    "p": "p",
+    "f": "17a2a968",
+    "a": {
+      "480": "957af1c5",
+      "800": "eec71437",
+      "f": "c7c7b679"
+    }
+  },
   "flickr_1975_52976988873_hanley_stoke_on_trent_summer_1975.jpg": {
     "480": "155ee1a6",
     "800": "0ce48854",
@@ -16489,6 +16697,19 @@
       "480": "d3356b0d",
       "800": "1a098a0b",
       "f": "36816038"
+    }
+  },
+  "flickr_1975_54249210082_british_rail_24063_biddulph_valley.jpg": {
+    "480": "566dc109",
+    "800": "240920de",
+    "w": 1024,
+    "h": 692,
+    "p": "p",
+    "f": "5c755b30",
+    "a": {
+      "480": "5bc3875b",
+      "800": "25639570",
+      "f": "b51e89f1"
     }
   },
   "flickr_1976_16254018078_ford_green.jpg": {
@@ -16591,6 +16812,19 @@
       "480": "1d9def28",
       "800": "41bea57c",
       "f": "8eedd63e"
+    }
+  },
+  "flickr_1977_54431746719_british_rail_25141_at_norton_colli.jpg": {
+    "480": "e85a364f",
+    "800": "329c5082",
+    "w": 1024,
+    "h": 694,
+    "p": "p",
+    "f": "8a447c22",
+    "a": {
+      "480": "02778df3",
+      "800": "66e1e107",
+      "f": "fd7aa6e9"
     }
   },
   "flickr_1978_2579014356_pulling_hard.jpg": {
@@ -16860,6 +17094,19 @@
       "f": "62a8e67d"
     }
   },
+  "flickr_1987_6255347362_b112utm_scania_k112.jpg": {
+    "480": "9106ad2a",
+    "800": "e4963b0d",
+    "w": 1024,
+    "h": 697,
+    "p": "p",
+    "f": "4db7535a",
+    "a": {
+      "480": "de7b6e65",
+      "800": "40a90951",
+      "f": "aa1c7e31"
+    }
+  },
   "flickr_1989_2670352621_89_hanley_theatre_royal_34.jpg": {
     "480": "5d95a885",
     "800": "4af32efb",
@@ -16910,6 +17157,19 @@
       "480": "d6feb71e",
       "800": "a30824d4",
       "f": "82ca7120"
+    }
+  },
+  "flickr_1989_6924233911_pmt_53.jpg": {
+    "480": "4f9e7778",
+    "800": "6df2c0af",
+    "w": 1024,
+    "h": 701,
+    "p": "p",
+    "f": "c40a5616",
+    "a": {
+      "480": "4c94b2fa",
+      "800": "22ce6ccd",
+      "f": "bd0521f6"
     }
   },
   "flickr_1990_45883151465_47600_stoke_30_03_1990.jpg": {
@@ -17138,6 +17398,17 @@
       "480": "34c954de",
       "800": "105053f0",
       "f": "23e7a37f"
+    }
+  },
+  "flickr_2007_2800158281_bottle_kiln_hanley_st1.jpg": {
+    "480": "5c22e2cb",
+    "w": 800,
+    "h": 600,
+    "p": "p",
+    "f": "d8d5f83b",
+    "a": {
+      "480": "919c52a1",
+      "f": "74a1ca5c"
     }
   },
   "flickr_2008_2318069179_hulton_abbey_stoke_on_trent.jpg": {
@@ -18691,6 +18962,171 @@
       "f": "b889c4b6"
     }
   },
+  "flickr_undated_11861108904_berry_hill_brickworks_ltd.jpg": {
+    "480": "a391d837",
+    "w": 600,
+    "h": 799,
+    "p": "p",
+    "f": "a4598d77",
+    "a": {
+      "480": "d19e81c5",
+      "f": "1a0c9a2d"
+    }
+  },
+  "flickr_undated_18120756985_new_versus_old.jpg": {
+    "480": "5ebdab30",
+    "800": "0b8a5c58",
+    "w": 1024,
+    "h": 611,
+    "p": "p",
+    "f": "6e698112",
+    "a": {
+      "480": "41aa4334",
+      "800": "7655655d",
+      "f": "25383c00"
+    }
+  },
+  "flickr_undated_2301106526_caldon_canal.jpg": {
+    "480": "0ddeeb9d",
+    "800": "ffd08365",
+    "w": 1024,
+    "h": 768,
+    "p": "p",
+    "f": "0fda8ee6",
+    "a": {
+      "480": "36d7fa9b",
+      "800": "931b1363",
+      "f": "cf413cd5"
+    }
+  },
+  "flickr_undated_29646460230_bucknall_hospital_stoke_on_trent_s.jpg": {
+    "480": "04f64a1a",
+    "800": "d3ccc582",
+    "w": 1024,
+    "h": 682,
+    "p": "p",
+    "f": "fc451a5e",
+    "a": {
+      "480": "1c460082",
+      "800": "e16dca1d",
+      "f": "f50d1438"
+    }
+  },
+  "flickr_undated_3184752218_berry_hill_brick_works_stoke_on_tr.jpg": {
+    "480": "83296a32",
+    "800": "cb5e7110",
+    "w": 1024,
+    "h": 620,
+    "p": "p",
+    "f": "6043c784",
+    "a": {
+      "480": "21641999",
+      "800": "76eb9640",
+      "f": "dfd75142"
+    }
+  },
+  "flickr_undated_33252492575_parts_of_a_old_building_potteries.jpg": {
+    "480": "8525cd30",
+    "w": 768,
+    "h": 1024,
+    "p": "p",
+    "f": "31a2d8d5",
+    "a": {
+      "480": "9c139f81",
+      "f": "8ce15d7d"
+    }
+  },
+  "flickr_undated_52134627236_bidding_farewell_to_the_cherry_rou.jpg": {
+    "480": "d9dd04f7",
+    "800": "93e2a7ac",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "d6af4109",
+    "a": {
+      "480": "86b2fa59",
+      "800": "48a7aabb",
+      "f": "35f0ab0b"
+    }
+  },
+  "flickr_undated_52443428713_parkview.jpg": {
+    "480": "91bacc98",
+    "800": "5a3d2234",
+    "w": 1024,
+    "h": 684,
+    "p": "p",
+    "f": "0e837bdb",
+    "a": {
+      "480": "44e246be",
+      "800": "5af6260b",
+      "f": "0aeb2581"
+    }
+  },
+  "flickr_undated_52844683794_smithfield_pottery_works_mollart_s.jpg": {
+    "480": "b8e2976b",
+    "800": "79e77fa0",
+    "w": 849,
+    "h": 1024,
+    "p": "p",
+    "f": "a93386ce",
+    "a": {
+      "480": "8b92caa6",
+      "800": "2b6cc024",
+      "f": "b37aa8a2"
+    }
+  },
+  "flickr_undated_53364906323_caught_before_converted.jpg": {
+    "480": "848dc9b4",
+    "800": "4c9b349e",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "c9182cdd",
+    "a": {
+      "480": "306b347a",
+      "800": "17029711",
+      "f": "037e3e70"
+    }
+  },
+  "flickr_undated_55258393021_bridge_50_caldon_canal_staffordshi.jpg": {
+    "480": "6f676e64",
+    "800": "98c60731",
+    "w": 1024,
+    "h": 681,
+    "p": "p",
+    "f": "cd91e1fa",
+    "a": {
+      "480": "fe69fd28",
+      "800": "4f1158ca",
+      "f": "c6ccb499"
+    }
+  },
+  "flickr_undated_8176530584_new_housing_beside_an_old_trunk_ro.jpg": {
+    "480": "0b2d7a02",
+    "800": "a6a70b84",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "dd69d2d9",
+    "a": {
+      "480": "8ed3eb6e",
+      "800": "f60176c6",
+      "f": "08a27a08"
+    }
+  },
+  "flickr_undated_8894483065_hanley_53_caldon_canal.jpg": {
+    "480": "43f0146c",
+    "800": "82e94cb0",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "32e65b33",
+    "a": {
+      "480": "ec96c331",
+      "800": "62e0003c",
+      "f": "1e334aa1"
+    }
+  },
   "floorplan_1018.png": {
     "480": "4a239890",
     "800": "dfd5a6f0",
@@ -19247,6 +19683,19 @@
       "f": "b41c4161"
     }
   },
+  "geograph_2007_engine_lock_near_norton_in_the_moors_600386.jpg": {
+    "480": "ef415981",
+    "800": "9feec236",
+    "w": 1024,
+    "h": 738,
+    "p": "p",
+    "f": "0a877e94",
+    "a": {
+      "480": "400db9fd",
+      "800": "88f20242",
+      "f": "47196c74"
+    }
+  },
   "geograph_2007_hazelhurst_junction_590299.jpg": {
     "480": "157498aa",
     "w": 640,
@@ -19269,6 +19718,30 @@
       "f": "8ced00f6"
     }
   },
+  "geograph_2009_caldon_canal_and_college_near_shelto_1579194.jpg": {
+    "480": "39cb62b2",
+    "w": 640,
+    "h": 485,
+    "p": "p",
+    "f": "f665b01f",
+    "a": {
+      "480": "edd38edd",
+      "f": "f4ba3cb4"
+    }
+  },
+  "geograph_2009_caldon_canal_near_hanley_park_stoke_6110380.jpg": {
+    "480": "9097582b",
+    "800": "08a691ec",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "7e5e6733",
+    "a": {
+      "480": "70274df7",
+      "800": "b0cd497c",
+      "f": "ba80bc75"
+    }
+  },
   "geograph_2009_caldon_canal_south_east_of_hanley_6108721.jpg": {
     "480": "b6db598d",
     "w": 640,
@@ -19278,6 +19751,19 @@
     "a": {
       "480": "3b2b595d",
       "f": "b85490c5"
+    }
+  },
+  "geograph_2009_caldon_canal_south_east_of_hanley_in_6108717.jpg": {
+    "480": "4aa5656e",
+    "800": "5809ceb5",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "8547a621",
+    "a": {
+      "480": "20a4af33",
+      "800": "dbf9d69e",
+      "f": "73997266"
     }
   },
   "geograph_2009_derelict_factory_by_the_caldon_can_6108723.jpg": {
@@ -19335,6 +19821,45 @@
       "f": "60020ab8"
     }
   },
+  "geograph_2009_new_housing_by_the_caldon_canal_near_6108915.jpg": {
+    "480": "aae4597f",
+    "800": "031267e5",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "9059140c",
+    "a": {
+      "480": "a9027a49",
+      "800": "1416083f",
+      "f": "d85e4690"
+    }
+  },
+  "geograph_2009_norton_saint_johns_methodist_church_2447357.jpg": {
+    "480": "bfd1f6b7",
+    "800": "300b12dc",
+    "w": 1024,
+    "h": 768,
+    "p": "p",
+    "f": "9a2f5fa5",
+    "a": {
+      "480": "935abf08",
+      "800": "46185990",
+      "f": "b274845b"
+    }
+  },
+  "geograph_2009_planet_lock_north_of_shelton_in_stok_6110619.jpg": {
+    "480": "06161017",
+    "800": "7ba7877c",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "8840cd69",
+    "a": {
+      "480": "a5728de5",
+      "800": "22a30eb0",
+      "f": "d4da482b"
+    }
+  },
   "geograph_2009_river_trent_downstream_of_the_a50_1501783.jpg": {
     "w": 480,
     "h": 640,
@@ -19342,6 +19867,19 @@
     "f": "206d0c08",
     "a": {
       "f": "5298a4de"
+    }
+  },
+  "geograph_2009_stoke_road_bridge_near_shelton_in_st_6110817.jpg": {
+    "480": "0f1239c3",
+    "800": "a1475fb6",
+    "w": 1024,
+    "h": 683,
+    "p": "p",
+    "f": "3b6fbe95",
+    "a": {
+      "480": "7efbe48b",
+      "800": "f2b46831",
+      "f": "70c65dbc"
     }
   },
   "geograph_2009_zion_methodist_church_2449065.jpg": {
@@ -19366,6 +19904,17 @@
       "f": "3a65a2b2"
     }
   },
+  "geograph_2011_caldon_canal_south_of_milton_stoke_o_2486132.jpg": {
+    "480": "8bedccc9",
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "028d50fa",
+    "a": {
+      "480": "b7d7fe59",
+      "f": "f46ad2fe"
+    }
+  },
   "geograph_2011_canal_and_housing_near_northwood_s_2483457.jpg": {
     "480": "0ec45fae",
     "w": 640,
@@ -19388,6 +19937,17 @@
       "f": "fe7b745e"
     }
   },
+  "geograph_2011_canal_lock_overflow_channel_near_nor_5644664.jpg": {
+    "480": "d5525b2f",
+    "w": 768,
+    "h": 1024,
+    "p": "p",
+    "f": "41b9aeee",
+    "a": {
+      "480": "552121d2",
+      "f": "b5ae7a14"
+    }
+  },
   "geograph_2011_disused_canalside_land_north_of_et_7143689.jpg": {
     "480": "018a6445",
     "w": 640,
@@ -19408,6 +19968,17 @@
     "a": {
       "480": "5e2444b4",
       "f": "53d5201e"
+    }
+  },
+  "geograph_2011_the_foxley_at_milton_stoke_on_trent_2486741.jpg": {
+    "480": "3ddf6fc9",
+    "w": 640,
+    "h": 489,
+    "p": "p",
+    "f": "7172b1d7",
+    "a": {
+      "480": "53494442",
+      "f": "3f82c678"
     }
   },
   "geograph_2012_eastwood_football_ground_3236172.jpg": {
@@ -19847,6 +20418,19 @@
       "f": "324fb680"
     }
   },
+  "geograph_2024_st_john_the_evangelist_hanley_7745120.jpg": {
+    "480": "0db1acc7",
+    "800": "993efb5b",
+    "w": 1024,
+    "h": 795,
+    "p": "p",
+    "f": "71ce7f50",
+    "a": {
+      "480": "64422a45",
+      "800": "92f82e3a",
+      "f": "cb789ccb"
+    }
+  },
   "geograph_2024_the_albion_hotel_hanley_7737599.jpg": {
     "480": "d516649e",
     "w": 640,
@@ -19889,6 +20473,19 @@
       "f": "521d33dc"
     }
   },
+  "geograph_2024_window_of_st_john_the_evangelist_han_7745119.jpg": {
+    "480": "0e081276",
+    "800": "cf72bdee",
+    "w": 1024,
+    "h": 889,
+    "p": "p",
+    "f": "4de6303c",
+    "a": {
+      "480": "cddbb3d6",
+      "800": "3d620584",
+      "f": "b73b4283"
+    }
+  },
   "geograph_2025_view_of_st_luke_s_church_endon_fro_8007773.jpg": {
     "480": "30485e03",
     "w": 640,
@@ -19898,6 +20495,19 @@
     "a": {
       "480": "64d0de74",
       "f": "14121cf4"
+    }
+  },
+  "geograph_2026_former_odeon_cinema_foundry_street_h_8453758.jpg": {
+    "480": "7c4d85b6",
+    "800": "b777441d",
+    "w": 1024,
+    "h": 747,
+    "p": "p",
+    "f": "a9e1e5b1",
+    "a": {
+      "480": "08f235d6",
+      "800": "3833272d",
+      "f": "15128559"
     }
   },
   "geograph_2026_hanley_war_memorial_8455784.jpg": {
@@ -20156,6 +20766,17 @@
     "a": {
       "480": "0ab564d9",
       "f": "a43903d9"
+    }
+  },
+  "geograph_undated_entrance_to_st_lukes_wellington_hanl_338040.jpg": {
+    "480": "f5d9c4ba",
+    "w": 502,
+    "h": 407,
+    "p": "p",
+    "f": "7bb6f080",
+    "a": {
+      "480": "24bb48a9",
+      "f": "49f8c848"
     }
   },
   "ia_1913_john_bull_16_trent_terrace.png": {

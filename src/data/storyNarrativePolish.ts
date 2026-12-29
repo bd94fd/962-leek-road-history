@@ -765,6 +765,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Preserves a solid masonry survival along the greenway where mineral trains once crossed above the canal.',
     },
+    {
+      file: 'flickr_1975_51274694430_br_24057.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'British Rail Class 24 diesel 24057 shunting empty coal wagons at Norton Colliery Exchange Sidings on the Biddulph Valley line in 1975.',
+      whyItMatters:
+        'Even after steam gave way to diesel, heavy colliery shunting along the branch kept neighbours living to the steady rhythm of the railway.',
+    },
+    {
+      file: 'flickr_1975_26592978456_british_rail_24063_biddulph_valley.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'British Rail locomotive 24063 hauling a loaded coal train from Victoria Colliery along the Biddulph Valley branch toward Ford Green Signal Box in 1975.',
+      whyItMatters:
+        'Long, heavy mineral trains descending through level crossings and junctions demanded constant vigilance from crews working the branch.',
+    },
+    {
+      file: 'flickr_1975_54249210082_british_rail_24063_biddulph_valley.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'British Rail 24063 pulling empty coal wagons past Ford Green Level Crossing toward Chatterley Whitfield Colliery in 1975.',
+      whyItMatters:
+        'Within years of this 1975 working, the last pit trains ceased and the northern Biddulph Valley trackbed quietened under brambles.',
+    },
   ],
   'turnpike-road-and-buses': [
     {
@@ -884,6 +908,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Contrasts today’s peaceful moorings beside the former Goodwin Foundry with two centuries of heavy stone barges.',
     },
+    {
+      file: 'flickr_undated_2301106526_caldon_canal.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A calm stretch of the Caldon Canal winding between stone walls and trees along the Stoke-on-Trent corridor.',
+      whyItMatters:
+        'Protected by late eighteenth-century Acts of Parliament, this narrow waterway remained a vital commercial artery for Potteries manufacturers.',
+    },
+    {
+      file: 'flickr_undated_55258393021_bridge_50_caldon_canal_staffordshi.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'A narrowboat gliding beneath stone Bridge 50 along the Caldon Canal in Staffordshire.',
+      whyItMatters:
+        'Seeing a full-length narrowboat thread a tight stone arch shows why canal builders had to add winding holes and milemarkers along the cut.',
+    },
   ],
   'northwood-park-schools-and-loop-line': [
     {
@@ -986,6 +1026,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The restored Caldon Canal gliding beneath an abandoned mineral railway bridge around 1998.',
       whyItMatters:
         'Highlights the historic reversal: the coal railway above had closed, while the rescued canal below thrived as a protected greenway.',
+    },
+    {
+      file: 'geograph_2009_planet_lock_north_of_shelton_in_stok_6110619.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Planet Lock No. 3 on the Caldon Canal north of Shelton in September 2009, restored to full working order with clean water and timber gates.',
+      whyItMatters:
+        'Seeing Planet Lock clear and navigable today contrasts sharply with the silted, rotting locks that nearly doomed the canal in the 1960s.',
+    },
+    {
+      file: 'geograph_2009_stoke_road_bridge_near_shelton_in_st_6110817.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Stoke Road Bridge No. 4 spanning the Caldon Canal beside Planet Lock near Shelton in September 2009.',
+      whyItMatters:
+        'Under the 1968 Transport Act downgrade, bridges and locks along this Shelton stretch risked losing their legal right to remain open to boats.',
+    },
+    {
+      file: 'geograph_2009_caldon_canal_and_college_near_shelto_1579194.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The restored Caldon Canal curving past Cauldon Campus of Stoke-on-Trent College near Shelton in September 2009.',
+      whyItMatters:
+        'Every navigable mile past Shelton today owes its survival to Caldon Canal Society volunteers who dug the choked channel out by hand.',
     },
   ],
   'canal-milemarker-winding-hole': [
@@ -1239,6 +1303,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the Victorian street frontage and workshop roofs eighty years after the foundry’s first 1883 casting.',
     },
+    {
+      file: 'flickr_undated_8176530584_new_housing_beside_an_old_trunk_ro.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Ivy House Road’s motorised lift bridge and overhead industrial pipe crossing the Caldon Canal right beside Goodwins Foundry.',
+      whyItMatters:
+        'This canal crossing sits at the doorstep of the Ivy House site where R. Goodwin and Sons began casting colliery ironwork in 1883.',
+    },
   ],
   'hanley-pottery-bucknall-new-road': [
     {
@@ -1329,6 +1401,29 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the classic pairing of bottle ovens and canal water that defined the Eastwood ceramic corridor.',
     },
+    {
+      file: 'flickr_2007_2800158281_bottle_kiln_hanley_st1.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Grade II listed bottle oven and brick ranges of the former Smithfield Pottery on Warren Street, Hanley, photographed in September 2007.',
+      whyItMatters:
+        'Surviving brick potbank courtyards in Hanley show the industrial world Emma Bridgewater later rescued and brought back to life at Eastwood.',
+    },
+    {
+      file: 'flickr_undated_18120756985_new_versus_old.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Modern waterside housing along the Caldon Canal in Hanley occupying the cleared footprint of J & G Meakin’s old Eagle potbank near Ivy House.',
+      whyItMatters:
+        'Where coal-fired bottle ovens once darkened the canal skyline, clean post-1960s air rules and later redevelopment transformed the towpath completely.',
+    },
+    {
+      file: 'flickr_undated_52844683794_smithfield_pottery_works_mollart_s.jpg',
+      paragraphIndex: 5,
+      whatItShows: 'The 1880 brick facade of Smithfield Pottery Works on Mollart Street, Hanley.',
+      whyItMatters:
+        'While Meakin’s Eagle Pottery fell to bulldozers in 2004, neighbouring Victorian works like Smithfield preserve the scale of Hanley’s vanished potbanks.',
+    },
   ],
   'botteslow-eastwood-industrial-corridor': [
     {
@@ -1354,6 +1449,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Looking west down Ruxley Road toward Bucknall village and the green valley slopes.',
       whyItMatters:
         'Shows how close Bucknall’s quiet lanes sit to the grassed-over Lillydale workings and St Mary’s churchyard where Samuel Biddulph was buried.',
+    },
+    {
+      file: 'geograph_2009_new_housing_by_the_caldon_canal_near_6108915.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Modern waterside housing beside the Caldon Canal south-west of Botteslow Road Bridge No. 10 near Hanley in September 2009.',
+      whyItMatters:
+        'Quiet canal banks and new homes now cover the industrial fringe near Botteslow where small Bucknall pits once worked the Bullhurst seam.',
+    },
+    {
+      file: 'geograph_2009_caldon_canal_south_east_of_hanley_in_6108717.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Caldon Canal south-east of Hanley in September 2009 where older industrial yards along the Botteslow corridor were cleared for redevelopment.',
+      whyItMatters:
+        'This cleared corridor marks the same working fringe where local mining families like the Biddulphs walked between their Leek Road homes and the pits.',
     },
   ],
   'hanley-park-and-joiners-square': [
@@ -1426,6 +1537,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A 1930 Hanley Park postcard commemorating the Potteries Chartist speeches along the old Cauldon Grounds.',
       whyItMatters:
         'Connects Hanley’s beloved civic park with the proud working-class history of the Six Towns.',
+    },
+    {
+      file: 'flickr_undated_52443428713_parkview.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Caldon Canal cutting cleanly through the landscaped lawns and trees of Hanley Park in Stoke-on-Trent.',
+      whyItMatters:
+        'The same canal that served John Ridgway’s Cauldon Place potbank became the scenic centrepiece of the valley floor.',
+    },
+    {
+      file: 'flickr_undated_8894483065_hanley_53_caldon_canal.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A towpath view along the Caldon Canal running through the heart of Hanley Park, Stoke-on-Trent.',
+      whyItMatters:
+        'Thomas Mawson’s 1890s design wove the working canal directly into sixty acres of green parkland for surrounding pottery families.',
+    },
+    {
+      file: 'geograph_2009_caldon_canal_near_hanley_park_stoke_6110380.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'The Caldon Canal passing Bethesda Road housing near Hanley Park in September 2009.',
+      whyItMatters:
+        'Tidy rows of brick terraces framing the parks and canal reflect the same civic pride that brought Northwood Park to life in 1907.',
     },
   ],
   'deep-pit-sneyd-and-mossfield-disasters': [
@@ -1758,6 +1893,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows how older brick corner locals in Northwood adapted into new community uses long after calling last orders.',
     },
+    {
+      file: 'flickr_undated_53364906323_caught_before_converted.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The former Miners Arms public house on Millrise Road in Milton, photographed shortly before conversion.',
+      whyItMatters:
+        'Traditional roadside pubs like the Miners Arms carried on the centuries-old role of corridor taprooms where neighbours gathered after shifts.',
+    },
+    {
+      file: 'geograph_2011_the_foxley_at_milton_stoke_on_trent_2486741.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'The Foxley public house at Foxley Lane and Milton Road beside the Caldon Canal winding hole in May 2011.',
+      whyItMatters:
+        'Like the 1834 directory inns of Bucknall, canalside pubs at Milton anchored daily trade for boatmen, miners, and road travellers alike.',
+    },
   ],
   'bucknall-hospital-and-ash-hall': [
     {
@@ -1815,6 +1966,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The old Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
       whyItMatters:
         'Preserves a final glimpse of the hillside pavilion design just before clearance made way for modern housing.',
+    },
+    {
+      file: 'flickr_undated_29646460230_bucknall_hospital_stoke_on_trent_s.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The red-brick pavilion buildings of Bucknall Hospital off Eaves Lane, opened in 1886 for infectious diseases across Hanley, Stoke, and Longton.',
+      whyItMatters:
+        'Set on high ground away from crowded terraces, these isolation wards answered the 1880 push to halt scarlet fever, typhoid, and diphtheria.',
     },
   ],
   'medieval-buckenhale-manor-and-subsidies': [
@@ -1884,6 +2043,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the medieval church footings emerging from the turf as post-war Abbey Hulton estates grew around them.',
     },
+    {
+      file: 'flickr_undated_33252492575_parts_of_a_old_building_potteries.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Carved medieval stonework fragments recovered from Hulton Abbey on display at the Potteries Museum and Art Gallery.',
+      whyItMatters:
+        'These weathered stone carvings are physical survivors of the wealthy Cistercian house whose abbots fought so fiercely over moorland estates.',
+    },
   ],
   'bagnall-and-corridor-churches': [
     {
@@ -1930,6 +2097,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'St Stephen’s Parish Church in Bentilee, photographed in July 2019.',
       whyItMatters:
         'Captures the bold post-war modernist Anglican church built for Bentilee’s new estate, contrasting with Victorian stone towers down in Hanley.',
+    },
+    {
+      file: 'geograph_2024_st_john_the_evangelist_hanley_7745120.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'The Grade II* listed Church of St John the Evangelist in Hanley in March 2024, built in 1737 and closed in 1985.',
+      whyItMatters:
+        'Standing close to Hanley’s Victorian Catholic and Anglican parishes, St John’s reflects the centuries of layered church building across the town.',
+    },
+    {
+      file: 'geograph_2024_window_of_st_john_the_evangelist_han_7745119.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Close-up detail of an arched window on Grade II* listed St John the Evangelist in Hanley, photographed in March 2024.',
+      whyItMatters:
+        'Fine stonework and Georgian glazing in central Hanley endured even as growing suburbs like Birches Head and Abbey Hulton built newer churches.',
     },
   ],
   'hazelhurst-aqueduct-and-upper-caldon': [
@@ -2072,6 +2255,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         "Preserves a visible metal trace of the busy factory sidings that once served Hardman's, British Aluminium, and Bullers.",
     },
+    {
+      file: 'geograph_2011_caldon_canal_south_of_milton_stoke_o_2486132.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The Caldon Canal south of Milton in May 2011 running past the industrial works along Redhills Road.',
+      whyItMatters:
+        'This tight squeeze between canal, road, and factory yards shows why Milton became an ideal hub for tar distilling, metalworking, and ceramics.',
+    },
   ],
   'bentilee-ubberley-postwar-renewal': [
     {
@@ -2181,6 +2372,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A September 2024 aerial view over Hanley Park and the Caldon Canal beside the former Ridgway Road power station.',
       whyItMatters:
         'Reveals clean modern skies over the valley decades after Smoke Control Orders cleared the winter smog.',
+    },
+    {
+      file: 'flickr_1928_55277711553_city_of_stoke_on_trent_inauguratio.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'A commemorative 1928 booklet cover marking Prime Minister Stanley Baldwin’s inauguration of centralised gas manufacture at Etruria Gas Works.',
+      whyItMatters:
+        'Centralising gas production at Etruria was the direct next step after the six towns pooled their municipal power and utility ledgers.',
     },
   ],
   'corridor-nonconformist-chapels': [
@@ -2732,6 +2931,13 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Stands alongside Hanley Town Hall and Victoria Hall inside the Albion Street Conservation Area designated in 1993.',
     },
+    {
+      file: 'commons_2024_hanley_market_w109_47.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'Hanley Market in central Stoke-on-Trent, photographed on 14 September 2024.',
+      whyItMatters:
+        'Hanley’s busy indoor market continues the civic trading tradition shaped by market trustees after the 1857 Borough Charter.',
+    },
   ],
   'corridor-secondary-nursery-catholic-schools': [
     {
@@ -2942,6 +3148,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Captures the stark Potteries pairing of quiet Victorian graves and industrial skyline.',
     },
+    {
+      file: 'geograph_undated_entrance_to_st_lukes_wellington_hanl_338040.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The stone entrance to St Luke’s Church in Wellington, Hanley, whose parish was carved out of Stoke-upon-Trent in August 1845.',
+      whyItMatters:
+        'New Victorian churches like St Luke’s were built specifically to serve the fast-growing terraced streets pressing across Hanley and Shelton.',
+    },
   ],
   'staffordshire-potteries-waterworks': [
     {
@@ -3079,6 +3293,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows the reclaimed parkland that now rolls across ground once scarred by Berry Hill’s spoil heaps and marl craters.',
     },
+    {
+      file: 'flickr_1937_52034274662_pre_wwii_berry_hill_marl_hole_bric.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A 1937 pre-war panorama across Berry Hill showing the brickworks and open marl hole in the foreground with the colliery headgear and spoil heap behind.',
+      whyItMatters:
+        'Seeing the marl pit and coal shaft side by side captures the twin geology of fireclay and coal that powered Berry Hill for two centuries.',
+    },
+    {
+      file: 'flickr_undated_3184752218_berry_hill_brick_works_stoke_on_tr.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Berry Hill Brick Works in Stoke-on-Trent, the long-running clayworks developed from William Bowers’s 1870s yards and later Henry Warrington and Son.',
+      whyItMatters:
+        'The brickworks grew directly out of the same marl and coal valley floor that pottery masters like William Taylor Copeland exploited from the 1840s.',
+    },
+    {
+      file: 'flickr_undated_11861108904_berry_hill_brickworks_ltd.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'A collector’s stamped clay brick moulded by Berry Hill Brickworks Ltd between Fenton and Hanley.',
+      whyItMatters:
+        'Every stamped brick carried the Berry Hill name across the Potteries, produced from the deep marl beside the colliery and its pumping station.',
+    },
   ],
   'milton-fenton-manor-branch-railways': [
     {
@@ -3152,6 +3390,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Preserves the Victorian station house still standing beside the old trackbed decades after the last train left.',
     },
+    {
+      file: 'flickr_1957_8076512054_milton_junction_1957.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'A 1957 train crossing Milton Junction, where the Biddulph and Congleton branch splits left and the Leekbrook line curves ahead.',
+      whyItMatters:
+        'This exact junction brought Charles Cheffins’s 1864 Leek and Biddulph railway plans to life right beside the valley floor.',
+    },
+    {
+      file: 'flickr_1975_29159342355_north_staffordshire_railway_milton.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The former North Staffordshire Railway signal box standing in the V between the Leekbrook and Biddulph Valley lines at Milton Junction in 1975.',
+      whyItMatters:
+        'Signal boxes along these coalfield junctions were the nerve centres keeping heavy trains safe above mined ground and busy branch splits.',
+    },
+    {
+      file: 'commons_2018_looking_down_at_the_line_near_fenton_w109_46.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'A June 2018 view looking down along the surviving railway corridor near Fenton Manor station.',
+      whyItMatters:
+        'This quiet stretch near Fenton Manor is part of the line that lost its Stoke-to-Leek passenger trains overnight in 1956.',
+    },
   ],
   'street-rails-to-motor-buses-pet-pmt': [
     {
@@ -3215,6 +3477,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'Looking along Leek Road toward Joiners Square and Hanley in June 2015.',
       whyItMatters:
         'Traces the modern tarmac corridor where steel electric tram rails once ran beneath overhead wires.',
+    },
+    {
+      file: 'flickr_1969_49120501143_potteries_motor_traction_136_weh13.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Potteries Motor Traction single-decker 136 (WEH136G) waiting at Hanley Bus Station on Saturday 30 August 1969.',
+      whyItMatters:
+        'By 1969, quiet motor buses at Hanley’s central station had completely replaced the smoky steam trams that once rattled up the same steep hills.',
+    },
+    {
+      file: 'flickr_1970_49941061626_potteries_motor_traction_h_711_711.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Potteries Motor Traction double-decker H 711 (711AEH), a Leyland Titan PD3/4, working through Hanley at lunchtime on 23 June 1970.',
+      whyItMatters:
+        'High-capacity PMT double-deckers like this one proved why motor buses won the post-1922 battle over rigid streetcar rails across the Six Towns.',
+    },
+    {
+      file: 'flickr_1970_49941061861_potteries_motor_traction_s_677_yvt.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Potteries Motor Traction single-decker S 677 (YVT572), an AEC Reliance, in Hanley at lunchtime on 23 June 1970.',
+      whyItMatters:
+        'Once PMT held a near-monopoly on routes out of Hanley, every fare rise on everyday buses like this sparked fierce public pushback.',
     },
   ],
   'corridor-catholic-missions-and-parishes': [
@@ -3511,6 +3797,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Shows how the surviving civic quarter around Victoria Hall still brings live crowds back to Hanley today.',
     },
+    {
+      file: 'geograph_2026_former_odeon_cinema_foundry_street_h_8453758.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'The former Odeon Cinema on Foundry Street in Hanley, photographed in September 2026 on the site where it replaced the Grand Theatre in 1935.',
+      whyItMatters:
+        'Standing directly on the Grand Theatre’s old footprint, the Odeon building links Hanley’s early cinema boom to its Edwardian stage bands.',
+    },
   ],
   'botteslow-manor-brook-house': [
     {
@@ -3721,6 +4015,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Frames the Grade II church tower housing John Taylor’s full ring of eight bells above Norton-in-the-Moors today.',
     },
+    {
+      file: 'geograph_2007_engine_lock_near_norton_in_the_moors_600386.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Engine Lock on the Caldon Canal near Norton-in-the-Moors in October 2007, showing the deep twelve-foot drop carved into the moorland edge.',
+      whyItMatters:
+        'Waterways and hillside lanes linked Norton’s old moorland parish to the coal and stone trades of the valley below.',
+    },
+    {
+      file: 'geograph_2009_norton_saint_johns_methodist_church_2447357.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Norton Saint John’s Methodist Church on Knypersley Road near the Endon Road crossroads, photographed in April 2009.',
+      whyItMatters:
+        'As Norton-in-the-Moors grew into an independent nineteenth-century parish, nonconformist chapels rose alongside St Bartholomew’s to serve local families.',
+    },
+    {
+      file: 'geograph_2011_canal_lock_overflow_channel_near_nor_5644664.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'The stone-lined overflow channel bypassing Engine Lock No. 4 on the Caldon Canal near Norton-in-the-Moors in May 2011.',
+      whyItMatters:
+        'Careful water engineering across the moorland ridge survived long after nineteenth-century mapmakers settled Norton’s parish boundaries and name.',
+    },
   ],
   'hanley-libraries-museum-art-school': [
     {
@@ -3827,6 +4145,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A February 2007 modern comparison view of interwar municipal housing along Eaves Lane in Abbey Hulton.',
       whyItMatters:
         'Shows how the interwar brick semis and front gardens still define Abbey Hulton nearly a century after the 1938 building milestone.',
+    },
+    {
+      file: 'flickr_undated_52134627236_bidding_farewell_to_the_cherry_rou.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A First Potteries bus in Cherry Routes livery operating along the Abbey Hulton corridor.',
+      whyItMatters:
+        'Dedicated bus links eventually tied the huge interwar brick suburb at Abbey Hulton directly into Hanley, replacing the quiet lanes of 1922 farmland.',
     },
   ],
   'corridor-colour-glaze-chemical-works': [

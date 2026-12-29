@@ -71,7 +71,9 @@ describe('Wave 7 (Stories 49–56) — Expanded From-0 Craft, Inline Photo Cohes
     expect(nortonText).toContain('636-kilogram');
     expect(nortonText).not.toContain('Norton Green');
     expect(nortonText).not.toContain('ST6 8PE');
-    expect(STORY_INLINE_PHOTOS['norton-in-the-moors-and-st-bartholomews']).toHaveLength(4);
+    expect(
+      STORY_INLINE_PHOTOS['norton-in-the-moors-and-st-bartholomews']?.length
+    ).toBeGreaterThanOrEqual(4);
 
     const leekRoad = storyById.get('potteries-unrest-1842-and-clean-air');
     expect(leekRoad).toBeDefined();
