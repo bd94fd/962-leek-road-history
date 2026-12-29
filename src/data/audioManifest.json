@@ -7852,6 +7852,214 @@
         ],
         "revision": 2
       }
+    },
+    "story:bullers-milton-electrical-porcelain-and-foundries": {
+      "male": {
+        "src": "/audio/male/story-bullers-milton-electrical-porcelain-and-foundries.mp3",
+        "durationSec": 225.56,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.26
+          },
+          {
+            "startSec": 3.86,
+            "endSec": 23.87
+          },
+          {
+            "startSec": 24.29,
+            "endSec": 48.24
+          },
+          {
+            "startSec": 48.66,
+            "endSec": 71.64
+          },
+          {
+            "startSec": 72.06,
+            "endSec": 94.1
+          },
+          {
+            "startSec": 94.52,
+            "endSec": 116.96
+          },
+          {
+            "startSec": 117.38,
+            "endSec": 135.11
+          },
+          {
+            "startSec": 135.53,
+            "endSec": 156.41
+          },
+          {
+            "startSec": 156.83,
+            "endSec": 177.87
+          },
+          {
+            "startSec": 178.29,
+            "endSec": 196.53
+          },
+          {
+            "startSec": 196.95,
+            "endSec": 225.56
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-bullers-milton-electrical-porcelain-and-foundries.mp3",
+        "durationSec": 213.5,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.28
+          },
+          {
+            "startSec": 3.88,
+            "endSec": 22.27
+          },
+          {
+            "startSec": 22.69,
+            "endSec": 44.98
+          },
+          {
+            "startSec": 45.4,
+            "endSec": 66.58
+          },
+          {
+            "startSec": 67.0,
+            "endSec": 87.61
+          },
+          {
+            "startSec": 88.03,
+            "endSec": 108.51
+          },
+          {
+            "startSec": 108.93,
+            "endSec": 126.66
+          },
+          {
+            "startSec": 127.08,
+            "endSec": 147.98
+          },
+          {
+            "startSec": 148.4,
+            "endSec": 169.27
+          },
+          {
+            "startSec": 169.69,
+            "endSec": 185.86
+          },
+          {
+            "startSec": 186.28,
+            "endSec": 213.5
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:staffordshire-sentinel-and-hanley-printers": {
+      "male": {
+        "src": "/audio/male/story-staffordshire-sentinel-and-hanley-printers.mp3",
+        "durationSec": 218.95,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.09
+          },
+          {
+            "startSec": 3.69,
+            "endSec": 22.46
+          },
+          {
+            "startSec": 22.88,
+            "endSec": 45.58
+          },
+          {
+            "startSec": 46.0,
+            "endSec": 69.12
+          },
+          {
+            "startSec": 69.54,
+            "endSec": 89.53
+          },
+          {
+            "startSec": 89.95,
+            "endSec": 109.54
+          },
+          {
+            "startSec": 109.96,
+            "endSec": 134.03
+          },
+          {
+            "startSec": 134.45,
+            "endSec": 156.23
+          },
+          {
+            "startSec": 156.65,
+            "endSec": 174.48
+          },
+          {
+            "startSec": 174.9,
+            "endSec": 197.98
+          },
+          {
+            "startSec": 198.4,
+            "endSec": 218.95
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-staffordshire-sentinel-and-hanley-printers.mp3",
+        "durationSec": 210.39,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.02
+          },
+          {
+            "startSec": 3.62,
+            "endSec": 21.37
+          },
+          {
+            "startSec": 21.79,
+            "endSec": 43.06
+          },
+          {
+            "startSec": 43.48,
+            "endSec": 65.54
+          },
+          {
+            "startSec": 65.96,
+            "endSec": 85.65
+          },
+          {
+            "startSec": 86.07,
+            "endSec": 104.91
+          },
+          {
+            "startSec": 105.33,
+            "endSec": 129.73
+          },
+          {
+            "startSec": 130.15,
+            "endSec": 150.25
+          },
+          {
+            "startSec": 150.67,
+            "endSec": 167.07
+          },
+          {
+            "startSec": 167.49,
+            "endSec": 189.25
+          },
+          {
+            "startSec": 189.67,
+            "endSec": 210.39
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }

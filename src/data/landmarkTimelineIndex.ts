@@ -389,14 +389,12 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "£1 Million Annual Marl-Hole Reclamation & Berry Hill Brickworks Winding-Up"
     }
   ],
-  "ivy-house-lift-bridge": [
-    {
-      "id": "1807-ivy-house-paper-mill-fourdrinier",
-      "year": "1807–1966",
-      "title": "Ivy House Paper Mill (Fourdrinier & Brittains Ltd) & Hallfield Marl Strata"
-    }
-  ],
   "bethesda-methodist-chapel-hanley": [
+    {
+      "id": "1805-thomas-allbut-hanley-printing-house",
+      "year": "1805–1852",
+      "title": "Thomas Allbut’s Hanley Printing House & Insurance Agency"
+    },
     {
       "id": "1808-hanley-simpson-factory-fire-and-1842-arson",
       "year": "1808–1842",
@@ -418,6 +416,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Burslem Markets, Lighting and Police Act (6 Geo. 4 c. cxxxi)"
     },
     {
+      "id": "1854-staffordshire-sentinel-founded-hanley",
+      "year": "1854–1863",
+      "title": "Launch of the Staffordshire Sentinel in Hanley"
+    },
+    {
       "id": "1861-foundry-lane-to-sacred-heart-hanley",
       "year": "1861–1891",
       "title": "St Mary’s & St Patrick’s Foundry Lane Chapel School to Sacred Heart, Hanley"
@@ -431,6 +434,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1895-hanley-burslem-bakehouse-abattoir-inspections",
       "year": "1895–1919",
       "title": "Hanley, Burslem & Stoke-on-Trent Bakehouse, Food & Abattoir Inspections"
+    },
+    {
+      "id": "1905-wood-mitchell-oriel-works-faulds",
+      "year": "1905–1915",
+      "title": "Allbut & Daniel, Wood Mitchell Oriel Works & Dr Henry Faulds’s Fingerprinting Guides"
     },
     {
       "id": "1910-corridor-cinemas-and-dance-bands",
@@ -451,6 +459,13 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "2020-burslem-brewing-and-bucknall-old-road-closure",
       "year": "2020–2024",
       "title": "Small Breweries Relief (2020) & Bucknall Old Road Mission Cancellation (2024)"
+    }
+  ],
+  "ivy-house-lift-bridge": [
+    {
+      "id": "1807-ivy-house-paper-mill-fourdrinier",
+      "year": "1807–1966",
+      "title": "Ivy House Paper Mill (Fourdrinier & Brittains Ltd) & Hallfield Marl Strata"
     }
   ],
   "river-trent-bridge-railway": [
@@ -755,9 +770,19 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Pall Mall Free Library (1887) & North Staffordshire Museum (1890)"
     },
     {
+      "id": "1947-sentinel-royal-commission-newsprint",
+      "year": "1947–1950",
+      "title": "Minnie Pit Reporting, Northcliffe Ownership & Royal Commission on the Press"
+    },
+    {
       "id": "1956-broad-street-museum-and-1968-bethesda-central-library",
       "year": "1956–1968",
       "title": "Broad Street City Museum (1956) & Bethesda Street Central Library (1968)"
+    },
+    {
+      "id": "1976-wood-mitchell-tribunal-webberley-2016",
+      "year": "1976–2016",
+      "title": "Wood Mitchell Tax Precedent, Sentinel Civic Debates & Webberley’s Closure"
     },
     {
       "id": "1988-1997-stoke-central-library-place-of-deposit",
@@ -835,9 +860,24 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "NSR Biddulph Branch Inspections (1863) & Leek / Tunstall Branch Acts (1864)"
     },
     {
+      "id": "1955-jackson-bros-milton-foundry-chancery",
+      "year": "1953–1956",
+      "title": "Electrical Porcelain in Parliament & Jackson Bros (Milton) Ltd Foundry Record"
+    },
+    {
       "id": "1959-leek-stoke-branch-closure-commons-debates",
       "year": "1956–1964",
       "title": "Leek–Stoke Branch Closure & Commons Debates (1956–1964)"
+    },
+    {
+      "id": "1959-allied-insulators-merger-milton-plans",
+      "year": "1959–1969",
+      "title": "Allied Insulators Merger & Bullers Works Milton Plans and Traffic Order"
+    },
+    {
+      "id": "1974-allied-insulators-dividends-bullers-closure",
+      "year": "1974–1985",
+      "title": "Allied Insulators 1970s Dividends & 1985 Bullers Engineering Closure Debate"
     }
   ],
   "falcon-pot-works-northwood": [
@@ -862,6 +902,43 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1969-hanley-loop-line-closure-and-city-sale",
       "year": "1969–1972",
       "title": "Hanley York Street Closure (1969) & Potteries Loop Line Sale to Stoke-on-Trent (1970–1972)"
+    }
+  ],
+  "hanley-park-caldon-canal": [
+    {
+      "id": "1866-buller-divett-joiners-square-origins",
+      "year": "1866–1875",
+      "title": "Buller & Divett at Joiner’s Square & Early Porcelain Patents"
+    },
+    {
+      "id": "1885-port-vale-hanley-bowling-and-meakin-cricket",
+      "year": "1885–1924",
+      "title": "Hanley Bowling Club (1885), Port Vale FC Companies & Meakin Cricket"
+    },
+    {
+      "id": "1885-buller-jobson-to-bullers-ltd",
+      "year": "1885–1912",
+      "title": "Buller, Jobson & Co Telegraph Contracts & Reconstruction into Bullers Ltd"
+    },
+    {
+      "id": "1927-sun-street-greyhound-stadium-hanley",
+      "year": "1927–1965",
+      "title": "Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move"
+    },
+    {
+      "id": "1935-spittals-workhouse-to-city-general-hospital",
+      "year": "1935–1942",
+      "title": "From Spittals Workhouse to City General Hospital on London Road"
+    },
+    {
+      "id": "1947-nhs-vesting-national-assistance-and-pottery-health",
+      "year": "1947–1959",
+      "title": "Abolition of the Poor Law, 1948 NHS Vesting & Pottery Health Surveys"
+    },
+    {
+      "id": "1969-mellor-mineral-mills-water-abstraction",
+      "year": "25 Mar 1969",
+      "title": "Mellor Mineral Mills Ltd Canal Water Abstraction Licence at Etruria Vale"
     }
   ],
   "bucknall-saw-mills-gas-depot": [
@@ -940,33 +1017,6 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "id": "1959-water-board-tenders-bucknall-chest-ward",
       "year": "1959–1963",
       "title": "Water Board Pipe Tenders & Bucknall Hospital Pneumoconiosis Chest Ward"
-    }
-  ],
-  "hanley-park-caldon-canal": [
-    {
-      "id": "1885-port-vale-hanley-bowling-and-meakin-cricket",
-      "year": "1885–1924",
-      "title": "Hanley Bowling Club (1885), Port Vale FC Companies & Meakin Cricket"
-    },
-    {
-      "id": "1927-sun-street-greyhound-stadium-hanley",
-      "year": "1927–1965",
-      "title": "Sun Street Greyhound Stadium (1927–1965) & Port Vale’s 1950 Move"
-    },
-    {
-      "id": "1935-spittals-workhouse-to-city-general-hospital",
-      "year": "1935–1942",
-      "title": "From Spittals Workhouse to City General Hospital on London Road"
-    },
-    {
-      "id": "1947-nhs-vesting-national-assistance-and-pottery-health",
-      "year": "1947–1959",
-      "title": "Abolition of the Poor Law, 1948 NHS Vesting & Pottery Health Surveys"
-    },
-    {
-      "id": "1969-mellor-mineral-mills-water-abstraction",
-      "year": "25 Mar 1969",
-      "title": "Mellor Mineral Mills Ltd Canal Water Abstraction Licence at Etruria Vale"
     }
   ],
   "hanley-etruria-gasworks-utilities": [

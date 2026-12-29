@@ -886,6 +886,21 @@
       }
     }
   },
+  "pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.jpg": {
+    "file": "pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.jpg",
+    "alt": "June 1964 archival monochrome Bert Bentley photograph depicting The view east over Buller's Electrical Porcelain works, Norton Lane, Stoke-on-Trent in the Milton area along the Leek Road corridor, Stoke-on-Trent",
+    "variant": {
+      "width": 720,
+      "height": 480,
+      "profile": "photo",
+      "full": "/images/optimized/pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.full.f0892441.webp",
+      "w480": "/images/optimized/pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.480w.4f180773.webp",
+      "avif": {
+        "full": "/images/optimized/pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.full.83a26967.avif",
+        "w480": "/images/optimized/pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.480w.64e3bcff.avif"
+      }
+    }
+  },
   "pasttrack_1964_view_east_abbey_lane_38825.jpg": {
     "file": "pasttrack_1964_view_east_abbey_lane_38825.jpg",
     "alt": "Black-and-white October 1964 Bert Bentley panoramic view looking south-east from Abbey Lane in Abbey Hulton across the former Hanley and Bucknall Colliery ground",
@@ -988,6 +1003,19 @@
       "avif": {
         "full": "/images/optimized/pasttrack_marl_hole_and_coal_mine_berry_hill_s_11787.full.6cf74442.avif",
         "w480": "/images/optimized/pasttrack_marl_hole_and_coal_mine_berry_hill_s_11787.480w.468dd5dc.avif"
+      }
+    }
+  },
+  "potteries_1895_sentinel_newspaper_building_trinity_stre_image.jpg": {
+    "file": "potteries_1895_sentinel_newspaper_building_trinity_stre_image.jpg",
+    "alt": "Archival photograph (c.1895) from ThePotteries.org showing Sentinel newspaper building - Trinity Street, Hanley c.1895.",
+    "variant": {
+      "width": 402,
+      "height": 404,
+      "profile": "photo",
+      "full": "/images/optimized/potteries_1895_sentinel_newspaper_building_trinity_stre_image.full.4b664d19.webp",
+      "avif": {
+        "full": "/images/optimized/potteries_1895_sentinel_newspaper_building_trinity_stre_image.full.24ccc998.avif"
       }
     }
   },

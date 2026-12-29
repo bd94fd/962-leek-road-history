@@ -458,6 +458,17 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'eaton-park-mineral-railway',
     'adderley-green-colliery-greenway',
   ],
+  'bullers-milton-electrical-porcelain-and-foundries': [
+    'caldon-canal-milton-narrowboats',
+    'millrise-road-milton',
+    'miners-arms-millrise-road-milton',
+  ],
+  'staffordshire-sentinel-and-hanley-printers': [
+    'bethesda-methodist-chapel-hanley',
+    'bethesda-chapel-albion-street-1964',
+    'bethesda-chapel-albion-street-1963-2017',
+    'hanley-town-hall-albion-street',
+  ],
 };
 
 /**

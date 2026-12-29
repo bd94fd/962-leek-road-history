@@ -1833,6 +1833,37 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'flickr_50157675748.jpg',
     'pasttrack_1964_cromer_road_destructor_38983.jpg',
   ],
+  '1805-thomas-allbut-hanley-printing-house': [
+    'potteries_1895_sentinel_newspaper_building_trinity_stre_image.jpg',
+  ],
+  '1854-staffordshire-sentinel-founded-hanley': [
+    'potteries_1895_sentinel_newspaper_building_trinity_stre_image.jpg',
+  ],
+  '1866-buller-divett-joiners-square-origins': [
+    'commons_2010_former_bullers_works_hanley_4435765.jpg',
+  ],
+  '1885-buller-jobson-to-bullers-ltd': [
+    'commons_2010_former_bullers_works_lichfield_road_1992601.jpg',
+  ],
+  '1905-wood-mitchell-oriel-works-faulds': [
+    'pasttrack_1960_wood_mitchell_co_printers_lindop_street_ha_38615.jpg',
+    'potteries_1907_james_moss_milton_advert.jpg',
+  ],
+  '1947-sentinel-royal-commission-newsprint': [
+    'potteries_1895_sentinel_newspaper_building_trinity_stre_image.jpg',
+  ],
+  '1955-jackson-bros-milton-foundry-chancery': ['potteries_1958_jackson_bros_milton_foundry.jpg'],
+  '1959-allied-insulators-merger-milton-plans': [
+    'pasttrack_1964_the_view_east_over_bullers_electrical_porc_33182.jpg',
+    'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
+  ],
+  '1974-allied-insulators-dividends-bullers-closure': [
+    'commons_2018_allied_insulators_bottle_kiln_5747512.jpg',
+  ],
+  '1976-wood-mitchell-tribunal-webberley-2016': [
+    'pasttrack_1963_webberleys_from_parliament_square_38508.jpg',
+    'pasttrack_1963_webberleys_shop_percy_street_hanle_38730.jpg',
+  ],
 };
 
 /**
