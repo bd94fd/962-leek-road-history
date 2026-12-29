@@ -112,6 +112,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0291,
     lon: -2.1489,
   },
+  'bucknall-village-werrington-road-methodist': {
+    shortTitle: 'Bucknall Village & Methodist Church',
+    lat: 53.0256,
+    lon: -2.1374,
+  },
   'bucknall-war-memorial': {
     shortTitle: 'Bucknall War Memorial (WMO 110138)',
     lat: 53.024879,
@@ -201,6 +206,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Hanley Pottery & Bucknall New Road',
     lat: 53.0228,
     lon: -2.1675,
+  },
+  'hanley-railway-station': {
+    shortTitle: 'Hanley Railway Station (Loop Line)',
+    lat: 53.0257,
+    lon: -2.1805,
   },
   'hardmans-tar-works-milton-leek-line': {
     shortTitle: 'Hardman’s & Milton Works',

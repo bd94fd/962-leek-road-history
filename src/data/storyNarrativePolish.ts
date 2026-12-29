@@ -4770,6 +4770,82 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Preserves the Percy Street premises that served Potteries readers for generations until Webberley Limited closed in November 2016.',
     },
   ],
+  'hanley-department-stores-shopping-streets-and-exchange': [
+    {
+      file: 'pasttrack_1963_fountain_square_from_stafford_street_han_38613.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'October 1963 street view looking across Fountain Square from Stafford Street in central Hanley.',
+      whyItMatters:
+        'Shows the bustling town-centre crossroads surrounded by multi-storey shops and Bratt and Dyke’s long-standing Stafford Street frontage.',
+    },
+    {
+      file: 'pasttrack_1963_piccadilly_hanley_38612.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'October 1963 photograph of shops, upper-floor offices, and shoppers along Piccadilly in Hanley.',
+      whyItMatters:
+        'Captures the historic shopping street traced in property deeds from 1815 to 1973 before pedestrianisation cleared its traffic.',
+    },
+    {
+      file: 'pasttrack_1963_lamb_street_hanley_38592.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'October 1963 Bert Bentley photograph of Lamb Street in Hanley carrying everyday town-centre traffic.',
+      whyItMatters:
+        'Records the street just months before the 1964 stopping-up order permanently closed it to motors for a new shopping precinct.',
+    },
+    {
+      file: 'pasttrack_1974_lamb_street_precinct_hanley_17666.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        '1974 photograph of shoppers strolling through the car-free Lamb Street Precinct in Hanley.',
+      whyItMatters:
+        'Shows the completed Taylor Woodrow pedestrian precinct that pioneered car-free shopping in the heart of the Potteries.',
+    },
+    {
+      file: 'potteries_2009_front_telephone_buildings_corner_m_pot022.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Front elevation of the Grade II listed Telephone Buildings at the corner of Marsh Street and Trinity Street, Hanley, photographed around 2009.',
+      whyItMatters:
+        'Preserves the architectural landmark of Hanley’s early telephone hub and Post Office exchange.',
+    },
+  ],
+  'bucknall-district-nursing-midwifery-and-infant-welfare': [
+    {
+      file: 'pasttrack_1928_st_johns_ambulance_brigade_brittains_c_49491.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        '1928 group photograph of uniformed St John Ambulance Brigade volunteers serving North Staffordshire.',
+      whyItMatters:
+        'Illustrates the voluntary first-aid corps that worked alongside district nurses and medical officers across the Potteries.',
+    },
+    {
+      file: 'pasttrack_1945_american_red_cross_hanley_39710.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        '1945 wartime photograph of Red Cross personnel and premises in Hanley at the close of the Second World War.',
+      whyItMatters:
+        'Captures the voluntary wartime medical and welfare network that supported local families alongside municipal clinics.',
+    },
+    {
+      file: 'pasttrack_1950s_midwife_rhoda_hordern_bucknall_21428.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        '1950s photograph of uniformed Bucknall district midwife Nurse Rhoda Hordern tending a local mother and newborn baby at home.',
+      whyItMatters:
+        'Brings to life the skilled domiciliary midwives who delivered thousands of Bucknall and Stoke-on-Trent babies safely at home.',
+    },
+    {
+      file: 'commons_2017_st_marys_church_bucknall_2.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'June 2017 photograph of St Mary’s Church on Werrington Road in Bucknall under clear skies.',
+      whyItMatters:
+        'Marks the Werrington Road neighbourhood where Bucknall’s 1972 Church Hall baby clinic ran and the 1974 Smoke Control Order cleared coal smoke.',
+    },
+  ],
 };
 
 /**

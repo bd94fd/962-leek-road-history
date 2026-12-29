@@ -441,6 +441,11 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Allbut & Daniel, Wood Mitchell Oriel Works & Dr Henry Faulds’s Fingerprinting Guides"
     },
     {
+      "id": "1907-hanley-department-stores-and-telephone-hub",
+      "year": "1907–1937",
+      "title": "Hanley Department Stores, Piccadilly & Automatic Telephone Exchange"
+    },
+    {
       "id": "1910-corridor-cinemas-and-dance-bands",
       "year": "1910–1938",
       "title": "Early Hanley & Corridor Picture Houses, Grand Theatre Alterations & Dance Bands"
@@ -775,9 +780,19 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Minnie Pit Reporting, Northcliffe Ownership & Royal Commission on the Press"
     },
     {
+      "id": "1964-hanley-lamb-street-precinct-and-std-exchange",
+      "year": "1953–1964",
+      "title": "Hanley STD Telephone Exchange Plans & 1964 Lamb Street Pedestrian Precinct"
+    },
+    {
       "id": "1956-broad-street-museum-and-1968-bethesda-central-library",
       "year": "1956–1968",
       "title": "Broad Street City Museum (1956) & Bethesda Street Central Library (1968)"
+    },
+    {
+      "id": "1986-hanley-pedestrianisation-and-department-store-closures",
+      "year": "1974–2001",
+      "title": "Hanley Pedestrianisation Orders, Shopping Centre & Department Store Closures"
     },
     {
       "id": "1976-wood-mitchell-tribunal-webberley-2016",
@@ -1009,9 +1024,24 @@ export const TIMELINE_EVENTS_BY_LANDMARK_ID: Readonly<
       "title": "Bucknall Isolation Hospital, MOH Mortality Series & Hanley Sewage Plant"
     },
     {
+      "id": "1902-bucknall-hanley-infant-mortality-voluntary-nursing",
+      "year": "1902–1921",
+      "title": "Edwardian Infant Mortality Crisis, Midwives Act & Voluntary District Nursing"
+    },
+    {
       "id": "1926-bucknall-moh-sanitation-sandholes",
       "year": "1926",
       "title": "Bucknall Sandholes Refuse Tip, Sanitation & Infant Welfare Centre (1926 MOH)"
+    },
+    {
+      "id": "1948-stoke-bucknall-nhs-district-nursing-handover",
+      "year": "1936–1950",
+      "title": "Salaried Municipal Midwives & 5 July 1948 NHS District Nursing Handover"
+    },
+    {
+      "id": "1964-bucknall-nursing-hq-welfare-clinics-clean-air",
+      "year": "1955–1983",
+      "title": "Bucknall Nursing HQ, Ruxley & Werrington Road Clinics & 1974 Clean Air Order"
     },
     {
       "id": "1959-water-board-tenders-bucknall-chest-ward",

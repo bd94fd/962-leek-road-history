@@ -8060,6 +8060,214 @@
         ],
         "revision": 2
       }
+    },
+    "story:hanley-department-stores-shopping-streets-and-exchange": {
+      "male": {
+        "src": "/audio/male/story-hanley-department-stores-shopping-streets-and-exchange.mp3",
+        "durationSec": 258.85,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.9
+          },
+          {
+            "startSec": 4.5,
+            "endSec": 22.57
+          },
+          {
+            "startSec": 22.99,
+            "endSec": 50.64
+          },
+          {
+            "startSec": 51.06,
+            "endSec": 77.17
+          },
+          {
+            "startSec": 77.59,
+            "endSec": 103.9
+          },
+          {
+            "startSec": 104.32,
+            "endSec": 126.86
+          },
+          {
+            "startSec": 127.28,
+            "endSec": 146.29
+          },
+          {
+            "startSec": 146.71,
+            "endSec": 175.96
+          },
+          {
+            "startSec": 176.38,
+            "endSec": 203.11
+          },
+          {
+            "startSec": 203.53,
+            "endSec": 229.73
+          },
+          {
+            "startSec": 230.15,
+            "endSec": 258.85
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-hanley-department-stores-shopping-streets-and-exchange.mp3",
+        "durationSec": 240.45,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.88
+          },
+          {
+            "startSec": 4.48,
+            "endSec": 20.09
+          },
+          {
+            "startSec": 20.51,
+            "endSec": 46.11
+          },
+          {
+            "startSec": 46.53,
+            "endSec": 70.21
+          },
+          {
+            "startSec": 70.63,
+            "endSec": 95.87
+          },
+          {
+            "startSec": 96.29,
+            "endSec": 115.06
+          },
+          {
+            "startSec": 115.48,
+            "endSec": 134.28
+          },
+          {
+            "startSec": 134.7,
+            "endSec": 161.81
+          },
+          {
+            "startSec": 162.23,
+            "endSec": 185.68
+          },
+          {
+            "startSec": 186.1,
+            "endSec": 212.17
+          },
+          {
+            "startSec": 212.59,
+            "endSec": 240.45
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "story:bucknall-district-nursing-midwifery-and-infant-welfare": {
+      "male": {
+        "src": "/audio/male/story-bucknall-district-nursing-midwifery-and-infant-welfare.mp3",
+        "durationSec": 260.95,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.77
+          },
+          {
+            "startSec": 4.37,
+            "endSec": 25.23
+          },
+          {
+            "startSec": 25.65,
+            "endSec": 55.82
+          },
+          {
+            "startSec": 56.24,
+            "endSec": 80.83
+          },
+          {
+            "startSec": 81.25,
+            "endSec": 103.82
+          },
+          {
+            "startSec": 104.24,
+            "endSec": 128.12
+          },
+          {
+            "startSec": 128.54,
+            "endSec": 154.67
+          },
+          {
+            "startSec": 155.09,
+            "endSec": 175.79
+          },
+          {
+            "startSec": 176.21,
+            "endSec": 200.48
+          },
+          {
+            "startSec": 200.9,
+            "endSec": 231.01
+          },
+          {
+            "startSec": 231.43,
+            "endSec": 260.95
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-bucknall-district-nursing-midwifery-and-infant-welfare.mp3",
+        "durationSec": 247.36,
+        "segments": [
+          {
+            "startSec": 0.0,
+            "endSec": 3.83
+          },
+          {
+            "startSec": 4.43,
+            "endSec": 24.36
+          },
+          {
+            "startSec": 24.78,
+            "endSec": 54.64
+          },
+          {
+            "startSec": 55.06,
+            "endSec": 79.06
+          },
+          {
+            "startSec": 79.48,
+            "endSec": 100.56
+          },
+          {
+            "startSec": 100.98,
+            "endSec": 123.76
+          },
+          {
+            "startSec": 124.18,
+            "endSec": 148.55
+          },
+          {
+            "startSec": 148.97,
+            "endSec": 170.19
+          },
+          {
+            "startSec": 170.61,
+            "endSec": 192.91
+          },
+          {
+            "startSec": 193.33,
+            "endSec": 220.1
+          },
+          {
+            "startSec": 220.52,
+            "endSec": 247.36
+          }
+        ],
+        "revision": 2
+      }
     }
   }
 }
