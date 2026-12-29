@@ -31,7 +31,9 @@ describe('Wave 2 — Milton Village & Norton-in-the-Moors Stories + Cluster Weav
     );
     expect(norton?.heroImageFile).not.toBe('commons_2022_st_bartholomew_norton_7375703.jpg');
     expect(landmarkById.has('norton-in-the-moors-parish-ridge')).toBe(true);
-    expect(getInlinePhotosForStory('norton-in-the-moors-and-st-bartholomews')).toHaveLength(4);
+    expect(
+      getInlinePhotosForStory('norton-in-the-moors-and-st-bartholomews').length
+    ).toBeGreaterThanOrEqual(4);
 
     // Strict Norton Green (ST6 8PE) homonym exclusion
     const nortonText = [

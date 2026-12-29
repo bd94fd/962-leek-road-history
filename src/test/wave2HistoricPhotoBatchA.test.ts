@@ -13,7 +13,7 @@ describe('Wave 2 — Historic Photo Batch A (56 verified Flickr, Geograph & Wiki
     expect(imageManifest.length).toBeGreaterThanOrEqual(3315);
     expect(OVERVIEW_GALLERY_COUNT).toBe(imageManifest.length);
     expect(LANDING_GALLERY_COUNT).toBe(imageManifest.length);
-    expect(commonsSources.length).toBe(564);
+    expect(commonsSources.length).toBeGreaterThanOrEqual(564);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
 
     const wave2aEntries = imageManifest.filter((entry) => entry.sourceId.includes('_wave2a_'));

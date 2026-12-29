@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3359 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **564 entries** in `src/data/commonsSources.json`, **917 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **234 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3408 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **568 entries** in `src/data/commonsSources.json`, **917 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **234 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5571,7 +5571,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Wave 76 Notion Sync #23 — 25 February 1293 Buckenhale Final Concord & Quarantined Shropshire/Flintshire Lead Enrichment (+1 verified primary source, +1 chronological timeline milestone; 2,834 total verified sources across `src/data/sources.ts`):** Adds the independently verified 25 February 1293 (21 Edw. I) Staffordshire Final Concord for Buckenhale (*Collections for a History of Staffordshire*, Third Series, 1911, pp. 48–49 — cited honestly as the 1911 printed calendar of PRO transcripts without inventing an unverified `CP 25/1` piece/item number) between Cecil (Cecily) daughter of David de Newenham and Robert de Buckenhale for 1 messuage, 50 acres of land, and 18 acres of wood (life grant back to Robert at one rose yearly rent, remainders to Thomas and Henry, reversion to Cecily; neither styling Robert "clerk" nor calling Cecily his wife), cross-linking it directly in `src/data/timelineData.ts` (`1293-1331-buckenhale-final-concord-newenham-estate`) and `src/data/archivalRecords.json` with the 1330–1331 De Banco plea roll (`m. 276d`, *WSAS Vol. 11*, pp. 26–27) where Hugh son of Cicely recovered the exact same estate; and enriches quarantined lead `lead_bham_cadbury_xms489_7a_1293_buckenhale` in `src/data/secondaryLeads.json` ONLY with four 1291–1310 Shropshire & Flintshire cross-references (`CPR 1281–1292` p. 412; `CP 25/1/193/6, no. 67B`; `CFR Vol. 2` pp. 10, 21; `TNA C 143/79/7` & `CP 25/1/194/8, no. 18`) under strict out-of-county and unproved-identity caveats.
 - **Wave 83 — Paired Landmark & Story Photos, 5 Geograph Rail Station Views & Pottery Corridor Local Stories (+5 verified Wikimedia Commons Geograph sources; 2,839 total verified sources across `src/data/sources.ts`; 1,697 verified images; 26 Local Stories):** Adds two dedicated pottery corridor Local Stories (`eastwood-emma-bridgewater-pottery` and `hanley-pottery-bucknall-new-road`) with British neural Oliver & Hollie audio tracks; pairs walking-trail stops, manifest-ready modern-only landmarks, and all 5 formerly historic-only map pins (including 5 newly ingested CC BY-SA 2.0 Geograph views for Cobridge, Burslem, and Fenton Manor stations); removes the accidental Milton pub link from `travellers-rest-inn-bucknall`; links 53 exact-site corridor photos into Local Stories and matching map pins; and restores 100% (26/26) pre-2000 + 2000+ paired Local Story coverage with an automated regression guard.
 - **Wave 86 — Research Quality Hardening & 155 Verified Primary Leads (+155 net-new primary/archive sources; 2,993 total verified sources across `src/data/sources.ts`; 1,725 verified images; 28 Local Stories; 122 map landmarks; 65 statutory heritage records):** Adds 51 TNA Discovery records, 35 Planning Data UK NHLE/SM designations (11 Bagnall Grade II + 24 Upper Caldon including 6 Grade II* Cheddleton Flint Mill & Scheduled Monument `1021002` Consall Lime Kilns), 29 Wikimedia Commons / Geograph CC BY-SA 2.0 photos, 8 new landmarks, 2 new Local Stories (`bagnall-and-corridor-churches` and `hazelhurst-aqueduct-and-upper-caldon`), 7 enriched Local Stories, removes the Bristol homonym (`bfa_eaw015070`), and hardens automated proximity, citation, tier, and parity guards.
-- **Live Archive Scale, Deduplicated Source Ledger & Interactive Guides (5,823 total verified sources across `src/data/sources.ts`; 3,359 verified images; 214 timeline entries; 11 verified resident records — 6 historic & 5 modern):** Consolidates duplicate Hansard references, links all Wave 77–92 plates and archival transcriptions, and documents the three primary interactive guides in the web app:
+- **Live Archive Scale, Deduplicated Source Ledger & Interactive Guides (5,872 total verified sources across `src/data/sources.ts`; 3,408 verified images; 214 timeline entries; 11 verified resident records — 6 historic & 5 modern):** Consolidates duplicate Hansard references, links all Wave 77–92 plates and archival transcriptions, and documents the three primary interactive guides in the web app:
   - **66 Local Stories (`src/data/localStories.ts`):** Walking-distance illustrated narratives across Bucknall, Hanley, Abbey Hulton, Milton, Bagnall, and the upper Caldon Canal, paired with per-story static JSON manifests (`public/data/stories/*.json`).
   - **78 Audio Tour Tracks (156 MP3 narrations in `public/audio/` & `src/data/audioManifest.json` v5):** Full British Midlands neural narration (Chatterbox-Turbo free open-source TTS, male & female voices at 64 kbps 24 kHz mono) covering all 66 Local Stories and 12 Guided Map Tour stops with paragraph-synchronised highlighting.
   - **Historic Map (141 landmarks & 37 historic overlays in `src/data/mapData.ts`):** Interactive Leaflet corridor map with 6 core + 135 geo-tagged landmarks, 37 historic OS/geology/plan overlays, 14 live WMS & GeoJSON geology/mining/heritage/environmental overlays, 69 BGS onshore boreholes, 83 statutory heritage records, and 2 Guided Tours.
@@ -8733,6 +8733,153 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Central News East: 10.01.1985: Gordon Banks (1985) — archival film still from MACE Archive](../public/images/mace_w108_1985_central_news_gordon_banks.jpg)
 *Central News East: 10.01.1985: Gordon Banks (1985) — archival film still from MACE Archive*
+
+![North Staffordshire New Infirmary, Hartshill, Stoke-upon-Tre (1866) — Wellcome Collection (Wikimedia Commons)](../public/images/commons_1866_north_staffordshire_new_infirmary_ha_w109_1.jpg)
+*North Staffordshire New Infirmary, Hartshill, Stoke-upon-Tre (1866) — Wellcome Collection (Wikimedia Commons)*
+
+![City of Stoke-on-Trent : Inauguration of the Centralisation of Gas Manufacture at Etruria Gas Works : Rt. Hon. Stanley Baldwin M.P. : 27 April 1928 : Stoke-on-Trent Gas Department : 1928 (27 April 1928, mikeyashworth) — Flickr archival photograph (Flickr 55277711553)](../public/images/flickr_1928_55277711553_city_of_stoke_on_trent_inauguratio.jpg)
+*City of Stoke-on-Trent : Inauguration of the Centralisation of Gas Manufacture at Etruria Gas Works : Rt. Hon. Stanley Baldwin M.P. : 27 April 1928 : Stoke-on-Trent Gas Department : 1928 (27 April 1928, mikeyashworth) — Flickr archival photograph (Flickr 55277711553)*
+
+![Pre WWII Berry Hill marl hole brickworks and colliery (1937, Nigel Dale) — Flickr archival photograph (Flickr 52034274662)](../public/images/flickr_1937_52034274662_pre_wwii_berry_hill_marl_hole_bric.jpg)
+*Pre WWII Berry Hill marl hole brickworks and colliery (1937, Nigel Dale) — Flickr archival photograph (Flickr 52034274662)*
+
+![Milton Junction 1957 (1957, Simon Barnes) — Flickr archival photograph (Flickr 8076512054)](../public/images/flickr_1957_8076512054_milton_junction_1957.jpg)
+*Milton Junction 1957 (1957, Simon Barnes) — Flickr archival photograph (Flickr 8076512054)*
+
+![Adderley Green Richards Tiles 1968 (1968, Ken Davis) — Flickr archival photograph (Flickr 8671497093)](../public/images/flickr_1968_8671497093_adderley_green_richards_tiles_1968.jpg)
+*Adderley Green Richards Tiles 1968 (1968, Ken Davis) — Flickr archival photograph (Flickr 8671497093)*
+
+![Grey Day Modernism - Richards Tiles Adderley Green Longton Stoke-on-Trent photo 1968 courtesy The Potteries Org (1968, Nigel Dale) — Flickr archival photograph (Flickr 52128671401)](../public/images/flickr_1968_52128671401_grey_day_modernism_richards_tiles.jpg)
+*Grey Day Modernism - Richards Tiles Adderley Green Longton Stoke-on-Trent photo 1968 courtesy The Potteries Org (1968, Nigel Dale) — Flickr archival photograph (Flickr 52128671401)*
+
+![Potteries Motor Traction . 136 WEH136G . Hanley Bus Station , Staffordshire . Saturday 30th-August-1969 . (30 August 1969, AndrewHAs) — Flickr archival photograph (Flickr 49120501143)](../public/images/flickr_1969_49120501143_potteries_motor_traction_136_weh13.jpg)
+*Potteries Motor Traction . 136 WEH136G . Hanley Bus Station , Staffordshire . Saturday 30th-August-1969 . (30 August 1969, AndrewHAs) — Flickr archival photograph (Flickr 49120501143)*
+
+![Potteries Motor Traction . H 711 711AEH . Hanley , Stoke-on-Trent , Staffordshire . Tuesday lunchtime 23rd-June-1970 . (23 June 1970, AndrewHAs) — Flickr archival photograph (Flickr 49941061626)](../public/images/flickr_1970_49941061626_potteries_motor_traction_h_711_711.jpg)
+*Potteries Motor Traction . H 711 711AEH . Hanley , Stoke-on-Trent , Staffordshire . Tuesday lunchtime 23rd-June-1970 . (23 June 1970, AndrewHAs) — Flickr archival photograph (Flickr 49941061626)*
+
+![Potteries Motor Traction . S 677 YVT572 . Hanley , Stoke on Trent , Staffordshire . Tuesday lunchtime 23rd-June-1970 . (23 June 1970, AndrewHAs) — Flickr archival photograph (Flickr 49941061861)](../public/images/flickr_1970_49941061861_potteries_motor_traction_s_677_yvt.jpg)
+*Potteries Motor Traction . S 677 YVT572 . Hanley , Stoke on Trent , Staffordshire . Tuesday lunchtime 23rd-June-1970 . (23 June 1970, AndrewHAs) — Flickr archival photograph (Flickr 49941061861)*
+
+![BR - 24057 (1975, David Hancox) — Flickr archival photograph (Flickr 51274694430)](../public/images/flickr_1975_51274694430_br_24057.jpg)
+*BR - 24057 (1975, David Hancox) — Flickr archival photograph (Flickr 51274694430)*
+
+![British Rail 24063 Biddulph Valley Line Stoke On Trent (1975, David Hancox) — Flickr archival photograph (Flickr 26592978456)](../public/images/flickr_1975_26592978456_british_rail_24063_biddulph_valley.jpg)
+*British Rail 24063 Biddulph Valley Line Stoke On Trent (1975, David Hancox) — Flickr archival photograph (Flickr 26592978456)*
+
+![British Rail 24063 Biddulph Valley Line (1975, David Hancox) — Flickr archival photograph (Flickr 54249210082)](../public/images/flickr_1975_54249210082_british_rail_24063_biddulph_valley.jpg)
+*British Rail 24063 Biddulph Valley Line (1975, David Hancox) — Flickr archival photograph (Flickr 54249210082)*
+
+![British Rail - 25141 at Norton Colliery Stoke - On - Trent (April 1977, David Hancox) — Flickr archival photograph (Flickr 54431746719)](../public/images/flickr_1977_54431746719_british_rail_25141_at_norton_colli.jpg)
+*British Rail - 25141 at Norton Colliery Stoke - On - Trent (April 1977, David Hancox) — Flickr archival photograph (Flickr 54431746719)*
+
+![B112UTM Scania K112 (June 1987, Martin Colclough) — Flickr archival photograph (Flickr 6255347362)](../public/images/flickr_1987_6255347362_b112utm_scania_k112.jpg)
+*B112UTM Scania K112 (June 1987, Martin Colclough) — Flickr archival photograph (Flickr 6255347362)*
+
+![PMT 53 (4 June 1989, Anthony Poole) — Flickr archival photograph (Flickr 6924233911)](../public/images/flickr_1989_6924233911_pmt_53.jpg)
+*PMT 53 (4 June 1989, Anthony Poole) — Flickr archival photograph (Flickr 6924233911)*
+
+![Foden-NC (1978) — JFL2422 at English Wikipedia (Wikimedia Commons)](../public/images/commons_1978_foden_nc_w109_16.jpg)
+*Foden-NC (1978) — JFL2422 at English Wikipedia (Wikimedia Commons)*
+
+![North Staffordshire Railway Ford Green Signal Box (1975, David Hancox) — Flickr archival photograph (Flickr 30129986444)](../public/images/flickr_1975_30129986444_north_staffordshire_railway_ford_g.jpg)
+*North Staffordshire Railway Ford Green Signal Box (1975, David Hancox) — Flickr archival photograph (Flickr 30129986444)*
+
+![North Staffordshire Railway Milton Junction Signal Box (1975, David Hancox) — Flickr archival photograph (Flickr 29159342355)](../public/images/flickr_1975_29159342355_north_staffordshire_railway_milton.jpg)
+*North Staffordshire Railway Milton Junction Signal Box (1975, David Hancox) — Flickr archival photograph (Flickr 29159342355)*
+
+![Engine Lock near Norton-in-the-Moors, Stoke-on-Trent (13 October 2007, Roger D Kidd, Geograph 600386 (SJ9051)) — Geograph Britain and Ireland](../public/images/geograph_2007_engine_lock_near_norton_in_the_moors_600386.jpg)
+*Engine Lock near Norton-in-the-Moors, Stoke-on-Trent (13 October 2007, Roger D Kidd, Geograph 600386 (SJ9051)) — Geograph Britain and Ireland*
+
+![New housing by the Caldon Canal near Hanley (4 September 2009, Roger D Kidd, Geograph 6108915 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2009_new_housing_by_the_caldon_canal_near_6108915.jpg)
+*New housing by the Caldon Canal near Hanley (4 September 2009, Roger D Kidd, Geograph 6108915 (SJ8847)) — Geograph Britain and Ireland*
+
+![Planet Lock north of Shelton in Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6110619 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2009_planet_lock_north_of_shelton_in_stok_6110619.jpg)
+*Planet Lock north of Shelton in Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6110619 (SJ8746)) — Geograph Britain and Ireland*
+
+![Stoke Road Bridge near Shelton in Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6110817 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2009_stoke_road_bridge_near_shelton_in_st_6110817.jpg)
+*Stoke Road Bridge near Shelton in Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6110817 (SJ8746)) — Geograph Britain and Ireland*
+
+![Caldon Canal and college near Shelton, Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 1579194 (SJ8746)) — Geograph Britain and Ireland](../public/images/geograph_2009_caldon_canal_and_college_near_shelto_1579194.jpg)
+*Caldon Canal and college near Shelton, Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 1579194 (SJ8746)) — Geograph Britain and Ireland*
+
+![Norton Saint John's Methodist Church (18 April 2009, Carl Farnell, Geograph 2447357 (SJ8951)) — Geograph Britain and Ireland](../public/images/geograph_2009_norton_saint_johns_methodist_church_2447357.jpg)
+*Norton Saint John's Methodist Church (18 April 2009, Carl Farnell, Geograph 2447357 (SJ8951)) — Geograph Britain and Ireland*
+
+![Caldon Canal south-east of Hanley in Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6108717 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2009_caldon_canal_south_east_of_hanley_in_6108717.jpg)
+*Caldon Canal south-east of Hanley in Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6108717 (SJ8847)) — Geograph Britain and Ireland*
+
+![Caldon Canal south of Milton, Stoke-on-Trent (27 May 2011, Roger D Kidd, Geograph 2486132 (SJ8949)) — Geograph Britain and Ireland](../public/images/geograph_2011_caldon_canal_south_of_milton_stoke_o_2486132.jpg)
+*Caldon Canal south of Milton, Stoke-on-Trent (27 May 2011, Roger D Kidd, Geograph 2486132 (SJ8949)) — Geograph Britain and Ireland*
+
+![Canal lock overflow channel near Norton-in-The-Moors (29 May 2011, Roger D Kidd, Geograph 5644664 (SJ9051)) — Geograph Britain and Ireland](../public/images/geograph_2011_canal_lock_overflow_channel_near_nor_5644664.jpg)
+*Canal lock overflow channel near Norton-in-The-Moors (29 May 2011, Roger D Kidd, Geograph 5644664 (SJ9051)) — Geograph Britain and Ireland*
+
+![Entrance to St. Luke's - Wellington, Hanley (Undated, Steven Birks, Geograph 338040 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_undated_entrance_to_st_lukes_wellington_hanl_338040.jpg)
+*Entrance to St. Luke's - Wellington, Hanley (Undated, Steven Birks, Geograph 338040 (SJ8847)) — Geograph Britain and Ireland*
+
+![Bottle Kiln (Hanley) ST1 (September 2007, ST Photos) — Flickr archival photograph (Flickr 2800158281)](../public/images/flickr_2007_2800158281_bottle_kiln_hanley_st1.jpg)
+*Bottle Kiln (Hanley) ST1 (September 2007, ST Photos) — Flickr archival photograph (Flickr 2800158281)*
+
+![Bidding farewell to the Cherry Routes (Undated, deaks760) — Flickr archival photograph (Flickr 52134627236)](../public/images/flickr_undated_52134627236_bidding_farewell_to_the_cherry_rou.jpg)
+*Bidding farewell to the Cherry Routes (Undated, deaks760) — Flickr archival photograph (Flickr 52134627236)*
+
+![New housing beside an old trunk route. (Undated, Gary Sheldon) — Flickr archival photograph (Flickr 8176530584)](../public/images/flickr_undated_8176530584_new_housing_beside_an_old_trunk_ro.jpg)
+*New housing beside an old trunk route. (Undated, Gary Sheldon) — Flickr archival photograph (Flickr 8176530584)*
+
+![New versus old. (Undated, Gary Sheldon) — Flickr archival photograph (Flickr 18120756985)](../public/images/flickr_undated_18120756985_new_versus_old.jpg)
+*New versus old. (Undated, Gary Sheldon) — Flickr archival photograph (Flickr 18120756985)*
+
+![Berry Hill Brick Works, Stoke On Trent (Undated, tarboat) — Flickr archival photograph (Flickr 3184752218)](../public/images/flickr_undated_3184752218_berry_hill_brick_works_stoke_on_tr.jpg)
+*Berry Hill Brick Works, Stoke On Trent (Undated, tarboat) — Flickr archival photograph (Flickr 3184752218)*
+
+![Smithfield Pottery Works, Mollart St, Hanley (Undated, Nigel S) — Flickr archival photograph (Flickr 52844683794)](../public/images/flickr_undated_52844683794_smithfield_pottery_works_mollart_s.jpg)
+*Smithfield Pottery Works, Mollart St, Hanley (Undated, Nigel S) — Flickr archival photograph (Flickr 52844683794)*
+
+![St John the Evangelist, Hanley (29 March 2024, Jonathan Hutchins, Geograph 7745120 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_st_john_the_evangelist_hanley_7745120.jpg)
+*St John the Evangelist, Hanley (29 March 2024, Jonathan Hutchins, Geograph 7745120 (SJ8847)) — Geograph Britain and Ireland*
+
+![Window of St John the Evangelist, Hanley (29 March 2024, Jonathan Hutchins, Geograph 7745119 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2024_window_of_st_john_the_evangelist_han_7745119.jpg)
+*Window of St John the Evangelist, Hanley (29 March 2024, Jonathan Hutchins, Geograph 7745119 (SJ8847)) — Geograph Britain and Ireland*
+
+![Parts of a old building potteries museum and art gallery (abbey Hulton abbey) (Undated, christian gittings) — Flickr archival photograph (Flickr 33252492575)](../public/images/flickr_undated_33252492575_parts_of_a_old_building_potteries.jpg)
+*Parts of a old building potteries museum and art gallery (abbey Hulton abbey) (Undated, christian gittings) — Flickr archival photograph (Flickr 33252492575)*
+
+![Berry Hill Brickworks Ltd (Undated, old frechevillian's brick collection) — Flickr archival photograph (Flickr 11861108904)](../public/images/flickr_undated_11861108904_berry_hill_brickworks_ltd.jpg)
+*Berry Hill Brickworks Ltd (Undated, old frechevillian's brick collection) — Flickr archival photograph (Flickr 11861108904)*
+
+![Bucknall Hospital, Stoke on Trent, Staffordshire (Undated, Jenna Goodwin) — Flickr archival photograph (Flickr 29646460230)](../public/images/flickr_undated_29646460230_bucknall_hospital_stoke_on_trent_s.jpg)
+*Bucknall Hospital, Stoke on Trent, Staffordshire (Undated, Jenna Goodwin) — Flickr archival photograph (Flickr 29646460230)*
+
+![Caldon Canal (Undated, Tom Pine) — Flickr archival photograph (Flickr 2301106526)](../public/images/flickr_undated_2301106526_caldon_canal.jpg)
+*Caldon Canal (Undated, Tom Pine) — Flickr archival photograph (Flickr 2301106526)*
+
+![Bridge 50, Caldon Canal, Staffordshire (Undated, Alan E Taylor) — Flickr archival photograph (Flickr 55258393021)](../public/images/flickr_undated_55258393021_bridge_50_caldon_canal_staffordshi.jpg)
+*Bridge 50, Caldon Canal, Staffordshire (Undated, Alan E Taylor) — Flickr archival photograph (Flickr 55258393021)*
+
+![ParkView (Undated, Tony Tooth) — Flickr archival photograph (Flickr 52443428713)](../public/images/flickr_undated_52443428713_parkview.jpg)
+*ParkView (Undated, Tony Tooth) — Flickr archival photograph (Flickr 52443428713)*
+
+![Hanley - 53: Caldon Canal (Undated, Dave Collier) — Flickr archival photograph (Flickr 8894483065)](../public/images/flickr_undated_8894483065_hanley_53_caldon_canal.jpg)
+*Hanley - 53: Caldon Canal (Undated, Dave Collier) — Flickr archival photograph (Flickr 8894483065)*
+
+![Caught before converted. (Undated, Gary Sheldon) — Flickr archival photograph (Flickr 53364906323)](../public/images/flickr_undated_53364906323_caught_before_converted.jpg)
+*Caught before converted. (Undated, Gary Sheldon) — Flickr archival photograph (Flickr 53364906323)*
+
+![Looking down at the line near Fenton Manor station (26 June 2018) — JoshuaIsTheFalco (Wikimedia Commons)](../public/images/commons_2018_looking_down_at_the_line_near_fenton_w109_46.jpg)
+*Looking down at the line near Fenton Manor station (26 June 2018) — JoshuaIsTheFalco (Wikimedia Commons)*
+
+![Hanley Market (14 September 2024) — Rathfelder (Wikimedia Commons)](../public/images/commons_2024_hanley_market_w109_47.jpg)
+*Hanley Market (14 September 2024) — Rathfelder (Wikimedia Commons)*
+
+![Caldon Canal near Hanley Park, Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6110380 (SJ8846)) — Geograph Britain and Ireland](../public/images/geograph_2009_caldon_canal_near_hanley_park_stoke_6110380.jpg)
+*Caldon Canal near Hanley Park, Stoke-on-Trent (4 September 2009, Roger D Kidd, Geograph 6110380 (SJ8846)) — Geograph Britain and Ireland*
+
+![The Foxley at Milton, Stoke-on-Trent (27 May 2011, Roger D Kidd, Geograph 2486741 (SJ9050)) — Geograph Britain and Ireland](../public/images/geograph_2011_the_foxley_at_milton_stoke_on_trent_2486741.jpg)
+*The Foxley at Milton, Stoke-on-Trent (27 May 2011, Roger D Kidd, Geograph 2486741 (SJ9050)) — Geograph Britain and Ireland*
+
+![Former Odeon Cinema, Foundry Street, Hanley (19 September 2026, Alan Murray-Rust, Geograph 8453758 (SJ8847)) — Geograph Britain and Ireland](../public/images/geograph_2026_former_odeon_cinema_foundry_street_h_8453758.jpg)
+*Former Odeon Cinema, Foundry Street, Hanley (19 September 2026, Alan Murray-Rust, Geograph 8453758 (SJ8847)) — Geograph Britain and Ireland*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 
