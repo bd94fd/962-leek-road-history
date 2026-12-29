@@ -991,6 +991,21 @@
       }
     }
   },
+  "potteries_1925_adderley_green_colliery.jpg": {
+    "file": "potteries_1925_adderley_green_colliery.jpg",
+    "alt": "Interwar 1925 monochrome industrial photograph showing the winding headgear, brick engine houses, and coal wagons at Adderley Green Colliery near Bucknall",
+    "variant": {
+      "width": 502,
+      "height": 470,
+      "profile": "photo",
+      "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.48bae0a4.webp",
+      "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.6cdd9aac.webp",
+      "avif": {
+        "full": "/images/optimized/potteries_1925_adderley_green_colliery.full.2a0b64de.avif",
+        "w480": "/images/optimized/potteries_1925_adderley_green_colliery.480w.d6162db4.avif"
+      }
+    }
+  },
   "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg": {
     "file": "potteries_2009_view_telephone_buildings_corner_ma_pot021.jpg",
     "alt": "ThePotteries.org local heritage photograph (c.2009): Telephone Buildings, Corner Marsh Street & Trinity Street, Hanley in Stoke-on-Trent and the Bucknall–Hanley corridor",

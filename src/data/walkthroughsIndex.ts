@@ -27,6 +27,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.02397,
     lon: -2.1559,
   },
+  'adderley-green-bucknall-mineral-railway': {
+    shortTitle: 'Adderley Green–Bucknall Mineral Railway',
+    lat: 53.00775,
+    lon: -2.12677,
+  },
   'ash-hall-bucknall': {
     shortTitle: 'Ash Hall, Werrington (overlooking Bucknall)',
     lat: 53.02344,

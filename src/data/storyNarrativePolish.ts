@@ -596,6 +596,22 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Coal-fired bottle-oven ranges gave way to modernised brick factory blocks and later site clearance, leaving only preserved bottle kilns as landmarks of the sanitary-ware era.',
     },
   ],
+  'ubberley-adderley-green-mineral-railway': [
+    {
+      pairId: 'adderley-green-colliery-greenway',
+      whatYouAreLookingAt:
+        'Adderley Green Colliery’s winding headgear and sidings in 1925 compared against the reclaimed greenway footpath beside Anchor Road in July 2014.',
+      whyItChanged:
+        'Once deep coal mining ended, the pithead towers, engine houses, and railway sidings were cleared and replaced by quiet tree-lined walking paths.',
+    },
+    {
+      pairId: 'eaton-park-mineral-railway',
+      whatYouAreLookingAt:
+        'The single-track Adderley Green to Bucknall mineral railway in September 1964 compared against the surviving disused railway bridge at Eaton Park in May 2020.',
+      whyItChanged:
+        'After British Railways closed the mineral branch between 1964 and 1965, the tracks were lifted and the old cutting became a wooded corridor beneath the surviving stone bridge.',
+    },
+  ],
 };
 
 /**
@@ -3903,6 +3919,64 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The Foxley hotel and public house beside Milton Road, photographed in May 2011.',
       whyItMatters:
         'Links the quiet modern canal towpath back to the landmark local pub that still carries the Foxley name.',
+    },
+  ],
+  'ubberley-adderley-green-mineral-railway': [
+    {
+      file: 'pasttrack_1900_anchor_road_adderley_green_photograp_12246.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'An early twentieth-century view along Anchor Road in Adderley Green photographed by William Blake.',
+      whyItMatters:
+        'Grounds the opening scene in the working mining village that grew up right beside the Adderley Green pits.',
+    },
+    {
+      file: 'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'The 1883–1894 Ordnance Survey six-inch map sheet covering Ubberley, Adderley Green, and the eastern Bucknall collieries.',
+      whyItMatters:
+        'Maps the exact web of Victorian coal shafts, leases, and colliery sidings shared between Ubberley and Adderley Green.',
+    },
+    {
+      file: 'commons_2014_anchor_road_adderley_green_4068718.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Anchor Road in Adderley Green photographed in July 2014 beside the historic colliery community.',
+      whyItMatters:
+        'Connects the Victorian cottage leases and colliery mortgages directly to the modern streetscape above the seams.',
+    },
+    {
+      file: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Bert Bentley’s September 1964 photograph of the single-track mineral railway curving past open slopes at Bentilee.',
+      whyItMatters:
+        'Shows the dedicated coal branch authorised in 1866 and 1872 to haul wagons out of Adderley Green.',
+    },
+    {
+      file: 'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'Bert Bentley’s September 1964 view looking north along the Adderley Green to Bucknall mineral railway near Brookhouse Green.',
+      whyItMatters:
+        'Captures the active coal route folded into the wider Potteries network under the 1894 Transfer Act.',
+    },
+    {
+      file: 'pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'The mineral railway cutting approaching the concrete road bridge at Hall Hill Drive, Adderley Green, in September 1964.',
+      whyItMatters:
+        'Records the quiet trackbed just months before British Railways closed the Botteslow Junction to Adderley Green branch.',
+    },
+    {
+      file: 'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'A tree-shaded greenway footpath off Anchor Road in Adderley Green following the former colliery corridor in July 2014.',
+      whyItMatters:
+        'Shows how reclaimed woodland now covers the former pit yards and coal sidings along Anchor Road.',
     },
   ],
 };
