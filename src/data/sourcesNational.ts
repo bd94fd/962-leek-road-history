@@ -19510,4 +19510,764 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Visually verified primary PDF scan recording Insolvency Order (7 September 1932) for Jack Hulme of 38 Church Street and 61 Leek Road, Smallthorne (trading as Smallthorne Wireless and Gramophone Depot and Imperial Window Cleaning Company). Strictly wider corridor context with zero link to 962 Leek Road or Trent Terrace.',
   },
+
+  // --- Track A: Bullers Ltd (Milton & Joiners Square), Allied Insulators Ltd & Jackson Bros (Milton) Ltd (35 net-new verified primary/official records, 1866–1985) ---
+  tna_rail797_304_buller_jobson_1887: {
+    id: 'tna_rail797_304_buller_jobson_1887',
+    label:
+      'The National Archives (RAIL 797/304, C6079256, May 1887): Buller, Jobson & Co Ltd telegraph-pole insulator supply agreement with London, Brighton and South Coast Railway',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 797/304 (C6079256, May 1887)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C6079256/',
+    accessNote:
+      'Primary railway contract file recording correspondence from Buller, Jobson & Co Ltd agreeing to supply porcelain insulators for telegraph poles along the London, Brighton and South Coast Railway.',
+  },
+  tna_bt31_3495_21246_buller_jobson_1885: {
+    id: 'tna_bt31_3495_21246_buller_jobson_1885',
+    label:
+      'The National Archives (BT 31/3495/21246, C4815886, 1885–[1916]): Company No. 21246 Buller, Jobson & Co Ltd registration file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/3495/21246 (C4815886, 1885–[1916])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4815886/',
+    accessNote:
+      'Board of Trade dissolved company registration file for Buller, Jobson & Co Ltd (Company No. 21246), documenting the early electrical-porcelain and telegraph-insulator manufacturer.',
+  },
+  tna_bt34_389_21246_buller_jobson_liquidator: {
+    id: 'tna_bt34_389_21246_buller_jobson_liquidator',
+    label:
+      'The National Archives (BT 34/389/21246, C7070416, [1890–1932]): Company No. 21246 Buller, Jobson & Co Ltd Liquidator’s Accounts',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 34/389/21246 (C7070416, [1890–1932])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C7070416/',
+    accessNote:
+      'Board of Trade liquidator’s accounts for Company No. 21246 (Buller, Jobson & Co Ltd) following its 1890 reconstruction into Bullers Limited.',
+  },
+  tna_copy1_150_67_bullers_china_plate_1899: {
+    id: 'tna_copy1_150_67_bullers_china_plate_1899',
+    label:
+      'The National Archives (COPY 1/150/67, C21797679, 10 May 1899): Copyright registration for China Finger Plate No. 330 & Mortice Furniture No. 850 (Bullers Ltd)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/150/67 (C21797679, 10 May 1899)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C21797679/',
+    accessNote:
+      'Stationers’ Hall copyright registration by Bullers Ltd for China Finger Plate No. 330 and Mortice Furniture No. 850, illustrating the firm’s domestic ceramic fittings alongside telegraph porcelain.',
+  },
+  tna_copy1_540_308_bullers_lacre_van_1909: {
+    id: 'tna_copy1_540_308_bullers_lacre_van_1909',
+    label:
+      'The National Archives (COPY 1/540/308, C14234717, 31 Dec 1909): Copyright photograph of Messrs Bullers Limited Lacre Motor Van',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COPY 1/540/308 (C14234717, 31 Dec 1909)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C14234717/',
+    accessNote:
+      'Stationers’ Hall copyright entry for a photograph of Messrs Bullers Limited’s Lacre Motor Van, documenting early motorised factory haulage.',
+  },
+  tna_j137_25_4_jackson_bros_milton_1955: {
+    id: 'tna_j137_25_4_jackson_bros_milton_1955',
+    label:
+      'The National Archives (J 137/25/4, C6154542, [1955–1956]): High Court Chancery Companies Court file for Jackson Bros (Milton) Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA J 137/25/4 (C6154542, [1955–1956])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C6154542/',
+    accessNote:
+      'High Court Companies Court Chancery file (Companies Act 1948 Section 101) documenting Jackson Bros (Milton) Ltd, aluminium and bronze founders at Milton, Stoke-on-Trent.',
+  },
+  tna_bt31_6873_48341_taylor_tunnicliff_1896: {
+    id: 'tna_bt31_6873_48341_taylor_tunnicliff_1896',
+    label:
+      'The National Archives (BT 31/6873/48341, C4836757, 1896–[1916]): Company No. 48341 Taylor, Tunnicliff & Co Ltd registration file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/6873/48341 (C4836757, 1896–[1916])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4836757/',
+    accessNote:
+      'Board of Trade company registration file for Taylor, Tunnicliff & Co Ltd (Company No. 48341), the Hanley electrical porcelain maker that merged with Bullers Ltd into Allied Insulators Ltd in 1959.',
+  },
+  lancs_ddx1219_1_29_bullers_hanley_machinery_1912: {
+    id: 'lancs_ddx1219_1_29_bullers_hanley_machinery_1912',
+    label:
+      'Lancashire Archives (DDX 1219/1/29, 1888–1913): Bullers Ltd Hanley machinery drawing (1912)',
+    repository: 'Lancashire Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lancashire Archives DDX 1219/1/29 (1912)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/6ed3cc13-0185-40be-abe1-3059e3c14959/',
+    accessNote:
+      'Engineering drawing (1912) for machinery supplied to Bullers Ltd at Hanley, held in Lancashire Archives and indexed via TNA Discovery.',
+  },
+  sro_4531_2_6ab_bullers_milton_insurance_plans: {
+    id: 'sro_4531_2_6ab_bullers_milton_insurance_plans',
+    label: 'Staffordshire Record Office (4531/2/6A–B, n.d.): Bullers Works, Milton insurance plans',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/2/6A–B',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/7b8429f0-c496-4a29-827f-d2ac413a4d48/',
+    accessNote:
+      'Fire-insurance layout plans of Bullers Works at Milton, detailing factory workshops, kilns, and site boundaries along the Milton corridor.',
+  },
+  sro_4531_2_7_bullers_milton_insurance_1966: {
+    id: 'sro_4531_2_7_bullers_milton_insurance_1966',
+    label:
+      'Staffordshire Record Office (4531/2/7, 1966): Part of Bullers Works, Milton insurance plan',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/2/7 (1966)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/037e788f-ab5a-4872-a8d0-92e3e5d71494/',
+    accessNote:
+      '1966 insurance plan covering part of Bullers Works at Milton during the Allied Insulators era.',
+  },
+  sro_4531_2_8_bullers_milton_layout_1966: {
+    id: 'sro_4531_2_8_bullers_milton_layout_1966',
+    label: 'Staffordshire Record Office (4531/2/8, 1966): Layout plan of Bullers Works, Milton',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/2/8 (1966)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/830b172b-826e-416d-bc53-8ac8b3959543/',
+    accessNote: '1966 general layout plan of Bullers Works at Milton, Stoke-on-Trent.',
+  },
+  sro_4531_2_10_bullers_milton_site_plans_1965: {
+    id: 'sro_4531_2_10_bullers_milton_site_plans_1965',
+    label: 'Staffordshire Record Office (4531/2/10, c.1965): Site plans of Bullers Works, Milton',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/2/10 (c.1965)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/d3de955e-63ac-4751-85bf-70df577d7c75/',
+    accessNote:
+      'Site plans (c.1965) of Bullers Works at Milton showing factory buildings and access roads off Leek New Road.',
+  },
+  sro_4531_2_12ab_bullers_milton_os_copies: {
+    id: 'sro_4531_2_12ab_bullers_milton_os_copies',
+    label:
+      'Staffordshire Record Office (4531/2/12A & B, n.d.): Ordnance Survey plan copies of Bullers Works, Milton',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/2/12A & B',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/aedaa118-da9c-46c0-8a18-06b42bbbee35/',
+    accessNote:
+      'Ordnance Survey plan copies mapping Bullers Works at Milton beside the Stoke-to-Leek railway line.',
+  },
+  sro_4531_2_13_bullers_milton_os_1968: {
+    id: 'sro_4531_2_13_bullers_milton_os_1968',
+    label:
+      'Staffordshire Record Office (4531/2/13, 1968): Ordnance Survey map First Review of Town for Bullers Works, Milton',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/2/13 (1968)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/fa15d0ce-69ee-4022-99ea-c9ceb34d9d57/',
+    accessNote: '1968 Ordnance Survey town-review map plotting Bullers Works at Milton.',
+  },
+  sro_4531_5_1_eoa_hanley_os_1964: {
+    id: 'sro_4531_5_1_eoa_hanley_os_1964',
+    label:
+      'Staffordshire Record Office (4531/5/1, 1964): OS 1:1250 SJ8746NE Electric & Ordnance Accessories Ltd, Hanley',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO 4531/5/1 (1964, OS SJ8746NE)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/ed488f73-b38d-4557-8894-7b9e7c182c9c/',
+    accessNote:
+      '1964 Ordnance Survey 1:1250 sheet SJ8746NE recording Electric & Ordnance Accessories Ltd in Hanley, part of the Allied Insulators industrial group.',
+  },
+  lg_23191_buller_divett_joiners_square_1866: {
+    id: 'lg_23191_buller_divett_joiners_square_1866',
+    label:
+      'The London Gazette — Issue 23191, p. 6606 (27 November 1866): Partnership dissolution of Wentworth William Buller & John Divett at Joiner’s Square, Hanley',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23191, p. 6606 (27 Nov 1866)',
+    url: 'https://www.thegazette.co.uk/London/issue/23191/page/6606',
+    accessNote:
+      'Primary statutory partnership notice recording Wentworth William Buller and John Divett at Joiner’s Square, Hanley, manufacturing patent cockspurs, stilts, and pins for earthenware.',
+  },
+  lg_23466_buller_and_co_1869: {
+    id: 'lg_23466_buller_and_co_1869',
+    label:
+      'The London Gazette — Issue 23466, p. 682 (9 February 1869): Buller & Co partnership notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23466, p. 682 (9 Feb 1869)',
+    url: 'https://www.thegazette.co.uk/London/issue/23466/page/682',
+    accessNote:
+      'Statutory notice documenting Buller & Co’s early Hanley porcelain and fittings business in February 1869.',
+  },
+  lg_23615_buller_patent_1232_1870: {
+    id: 'lg_23615_buller_patent_1232_1870',
+    label:
+      'The London Gazette — Issue 23615, p. 2551 (13 May 1870): Patent No. 1232 for porcelain and insulator manufacture',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23615, p. 2551 (13 May 1870)',
+    url: 'https://www.thegazette.co.uk/London/issue/23615/page/2551',
+    accessNote:
+      'Official patent notice recording Patent 1232 relating to porcelain and electrical insulator manufacture.',
+  },
+  lg_24063_buller_patent_211_1874: {
+    id: 'lg_24063_buller_patent_211_1874',
+    label: 'The London Gazette — Issue 24063, p. 557 (6 February 1874): Patent No. 211 notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24063, p. 557 (6 Feb 1874)',
+    url: 'https://www.thegazette.co.uk/London/issue/24063/page/557',
+    accessNote:
+      'Official patent notice recording Patent 211 linked to Buller porcelain manufacturing improvements.',
+  },
+  lg_24193_buller_hughes_harris_1875: {
+    id: 'lg_24193_buller_hughes_harris_1875',
+    label:
+      'The London Gazette — Issue 24193, p. 1802 (23 March 1875): Buller, Hughes & Harris partnership notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24193, p. 1802 (23 Mar 1875)',
+    url: 'https://www.thegazette.co.uk/London/issue/24193/page/1802',
+    accessNote:
+      'Statutory partnership notice recording the Buller, Hughes, and Harris restructuring in Hanley.',
+  },
+  lg_26095_buller_jobson_reconstruction_1890: {
+    id: 'lg_26095_buller_jobson_reconstruction_1890',
+    label:
+      'The London Gazette — Issue 26095, p. 5360 (7 October 1890): Buller, Jobson & Co Ltd reconstruction into Bullers Ltd',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26095, p. 5360 (7 Oct 1890)',
+    url: 'https://www.thegazette.co.uk/London/issue/26095/page/5360',
+    accessNote:
+      'Statutory resolution reconstructing Buller, Jobson & Co Ltd into Bullers Limited in October 1890.',
+  },
+  lg_26102_buller_jobson_confirmation_1890: {
+    id: 'lg_26102_buller_jobson_confirmation_1890',
+    label:
+      'The London Gazette — Issue 26102, p. 5761 (31 October 1890): Buller, Jobson & Co Ltd confirmation notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26102, p. 5761 (31 Oct 1890)',
+    url: 'https://www.thegazette.co.uk/London/issue/26102/page/5761',
+    accessNote:
+      'Confirmation notice completing the October 1890 reconstruction of Buller, Jobson & Co Ltd into Bullers Ltd.',
+  },
+  lg_26720_bullers_ltd_1896: {
+    id: 'lg_26720_bullers_ltd_1896',
+    label:
+      'The London Gazette — Issue 26720, p. 1631 (10 March 1896): Bullers Ltd corporate notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26720, p. 1631 (10 Mar 1896)',
+    url: 'https://www.thegazette.co.uk/London/issue/26720/page/1631',
+    accessNote: 'Statutory corporate notice for Bullers Ltd in March 1896.',
+  },
+  lg_26840_bullers_ltd_1897: {
+    id: 'lg_26840_bullers_ltd_1897',
+    label: 'The London Gazette — Issue 26840, p. 2035 (9 April 1897): Bullers Ltd corporate notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26840, p. 2035 (9 Apr 1897)',
+    url: 'https://www.thegazette.co.uk/London/issue/26840/page/2035',
+    accessNote: 'Statutory corporate notice for Bullers Ltd in April 1897.',
+  },
+  lg_26872_ew_buller_estate_1897: {
+    id: 'lg_26872_ew_buller_estate_1897',
+    label:
+      'The London Gazette — Issue 26872, p. 3928 (13 July 1897): Ernest Wentworth Buller estate notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26872, p. 3928 (13 Jul 1897)',
+    url: 'https://www.thegazette.co.uk/London/issue/26872/page/3928',
+    accessNote: 'Statutory estate notice for E. W. Buller following his death in 1897.',
+  },
+  lg_27088_bullers_telegraph_construction_1899: {
+    id: 'lg_27088_bullers_telegraph_construction_1899',
+    label:
+      'The London Gazette — Issue 27088, p. 3676 (9 June 1899): Bullers Telegraph Construction Co notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27088, p. 3676 (9 Jun 1899)',
+    url: 'https://www.thegazette.co.uk/London/issue/27088/page/3676',
+    accessNote: 'Statutory notice documenting Bullers Telegraph Construction Co in June 1899.',
+  },
+  lg_41748_allied_insulators_merger_1959: {
+    id: 'lg_41748_allied_insulators_merger_1959',
+    label:
+      'The London Gazette — Issue 41748, p. 4116 (23 June 1959): Special Resolution merging Taylor Tunnicliff and Bullers Ltd into Allied Insulators Ltd',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 41748, p. 4116 (23 Jun 1959)',
+    url: 'https://www.thegazette.co.uk/London/issue/41748/page/4116',
+    accessNote:
+      'Verified statutory Special Resolution approving the 1959 merger of Taylor Tunnicliff (Electrical Industries) Ltd and Bullers Limited into Allied Insulators Limited.',
+  },
+  lg_41748_taylor_tunnicliff_creditors_1959: {
+    id: 'lg_41748_taylor_tunnicliff_creditors_1959',
+    label:
+      'The London Gazette — Issue 41748, p. 4118 (23 June 1959): Taylor Tunnicliff creditors notice accompanying Allied Insulators merger',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 41748, p. 4118 (23 Jun 1959)',
+    url: 'https://www.thegazette.co.uk/London/issue/41748/page/4118',
+    accessNote:
+      'Companion creditors notice in the 23 June 1959 Gazette formalising the Taylor Tunnicliff consolidation into Allied Insulators Ltd.',
+  },
+  lg_44624_milton_bullers_traffic_order_1968: {
+    id: 'lg_44624_milton_bullers_traffic_order_1968',
+    label:
+      'The London Gazette — Issue 44624, p. 7271 (28 June 1968): City of Stoke-on-Trent traffic order naming the entrance to Bullers Ltd on Leek New Road, Milton',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44624, p. 7271 (28 Jun 1968)',
+    url: 'https://www.thegazette.co.uk/London/issue/44624/page/7271',
+    accessNote:
+      'Verified Traffic Regulation Order specifying Leek New Road, Milton from 70 yards east of Bellerton Lane to 50 yards east of the entrance to Bullers Limited, alongside Westmill Street and Lichfield Street, Hanley.',
+  },
+  lg_44847_taylor_tunnicliff_eastwood_water_1969: {
+    id: 'lg_44847_taylor_tunnicliff_eastwood_water_1969',
+    label:
+      'The London Gazette — Issue 44847, p. 5012 (3 May 1969): Taylor Tunnicliff Eastwood water abstraction notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44847, p. 5012 (3 May 1969)',
+    url: 'https://www.thegazette.co.uk/London/issue/44847/page/5012',
+    accessNote:
+      'Statutory water-abstraction notice for Taylor Tunnicliff at Eastwood, Hanley, documenting industrial water supply in the Allied Insulators group.',
+  },
+  lg_46229_allied_insulators_dividend_1974: {
+    id: 'lg_46229_allied_insulators_dividend_1974',
+    label:
+      'The London Gazette — Issue 46229, p. 2994 (7 March 1974): Allied Insulators Ltd £135,000 dividend notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46229, p. 2994 (7 Mar 1974)',
+    url: 'https://www.thegazette.co.uk/London/issue/46229/page/2994',
+    accessNote:
+      'Official dividend notice recording £135,000 distributed by Allied Insulators Ltd in March 1974.',
+  },
+  lg_46858_allied_insulators_dividend_1976: {
+    id: 'lg_46858_allied_insulators_dividend_1976',
+    label:
+      'The London Gazette — Issue 46858, p. 4440 (25 March 1976): Allied Insulators Ltd £256,154 dividend notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 46858, p. 4440 (25 Mar 1976)',
+    url: 'https://www.thegazette.co.uk/London/issue/46858/page/4440',
+    accessNote:
+      'Official dividend notice recording £256,154 distributed by Allied Insulators Ltd in March 1976.',
+  },
+  lg_47192_allied_insulators_dividend_1977: {
+    id: 'lg_47192_allied_insulators_dividend_1977',
+    label:
+      'The London Gazette — Issue 47192, p. 4770 (7 April 1977): Allied Insulators Ltd £484,615 dividend notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47192, p. 4770 (7 Apr 1977)',
+    url: 'https://www.thegazette.co.uk/London/issue/47192/page/4770',
+    accessNote:
+      'Official dividend notice recording £484,615 distributed by Allied Insulators Ltd in April 1977.',
+  },
+  hansard_1953_06_26_ellis_smith_merchandise_marks: {
+    id: 'hansard_1953_06_26_ellis_smith_merchandise_marks',
+    label:
+      'UK Parliament Hansard — HC Deb 26 June 1953 (Merchandise Marks Bill [Lords]): Stoke-on-Trent South MP Ellis Smith on Potteries electrical porcelain craftsmanship',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 26 June 1953, Merchandise Marks Bill (Lords)',
+    url: 'https://hansard.parliament.uk/Commons/1953-06-26/debates/8f8cd0d0-e577-4fed-a736-8aa6c44b4131/MerchandiseMarksBillLords',
+    accessNote:
+      'House of Commons debate recording Stoke-on-Trent South MP Ellis Smith highlighting North Staffordshire electrical porcelain manufacturing and trade standards.',
+  },
+  hansard_1985_03_15_winnick_bullers_engineering: {
+    id: 'hansard_1985_03_15_winnick_bullers_engineering',
+    label:
+      'UK Parliament Hansard — HC Deb 15 March 1985 (West Midlands): David Winnick MP citing the closure of Bullers Engineering',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 March 1985, West Midlands',
+    url: 'https://hansard.parliament.uk/Commons/1985-03-15/debates/b9ac11ca-d7b6-4e8b-bbf0-afe366d1078b/WestMidlands',
+    accessNote:
+      'House of Commons West Midlands industrial debate recording David Winnick MP citing the closure of Bullers Engineering.',
+  },
+  // --- Track B: Staffordshire Sentinel & Hanley Commercial Printers (35 net-new verified primary/official records, 1805–2016) ---
+  tna_bt41_652_3567_staffs_sentinel_1844: {
+    id: 'tna_bt41_652_3567_staffs_sentinel_1844',
+    label:
+      'The National Archives (BT 41/652/3567, C3435114, [1844–c.1860]): Staffordshire Sentinel Printing & Publishing Co Ltd joint-stock file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 41/652/3567 (C3435114, [1844–c.1860])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C3435114/',
+    accessNote:
+      'Board of Trade joint-stock company registration file for the Staffordshire Sentinel Printing & Publishing Co Ltd.',
+  },
+  tna_bt31_385_1433_staffs_sentinel_1859: {
+    id: 'tna_bt31_385_1433_staffs_sentinel_1859',
+    label:
+      'The National Archives (BT 31/385/1433, C4796453, 1859–[1916]): Company No. 1433 Staffordshire Sentinel Printing & Publishing Co Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/385/1433 (C4796453, 1859–[1916])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4796453/',
+    accessNote:
+      'Board of Trade dissolved company file for Company No. 1433 (Staffordshire Sentinel Printing & Publishing Co Ltd), incorporated in 1859.',
+  },
+  tna_bt31_32904_228146_northcliffe_1928: {
+    id: 'tna_bt31_32904_228146_northcliffe_1928',
+    label:
+      'The National Archives (BT 31/32904/228146, C5016612, 1928–1948): Company No. 228146 Northcliffe Newspapers Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/32904/228146 (C5016612, 1928–1948)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C5016612/',
+    accessNote:
+      'Board of Trade company file for Northcliffe Newspapers Ltd (Company No. 228146), which acquired the Staffordshire Sentinel in the interwar newspaper consolidation.',
+  },
+  tna_ho251_361_royal_commission_sentinel_1947: {
+    id: 'tna_ho251_361_royal_commission_sentinel_1947',
+    label:
+      'The National Archives (HO 251/361, C1443998, [1947–1949]): Royal Commission on the Press — Staffordshire Sentinel Newspapers',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 251/361 (C1443998, [1947–1949])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1443998/',
+    accessNote:
+      'Primary returns and financial statements submitted by Staffordshire Sentinel Newspapers to the 1947–1949 Royal Commission on the Press.',
+  },
+  tna_ho251_3_royal_commission_northcliffe_1947: {
+    id: 'tna_ho251_3_royal_commission_northcliffe_1947',
+    label:
+      'The National Archives (HO 251/3, C1443640, [1947–1949]): Royal Commission on the Press — Northcliffe Newspapers Ltd',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 251/3 (C1443640, [1947–1949])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1443640/',
+    accessNote:
+      'Royal Commission on the Press evidence file for Northcliffe Newspapers Ltd, parent group of Staffordshire Sentinel Newspapers.',
+  },
+  tna_lt8_375_wood_mitchell_lands_tribunal_1976: {
+    id: 'tna_lt8_375_wood_mitchell_lands_tribunal_1976',
+    label:
+      'The National Archives (LT 8/375, C1422409, 1976–1977): Lands Tribunal — Wood, Mitchell & Co Ltd vs Stoke-on-Trent City Council',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA LT 8/375 (C1422409, 1976–1977)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1422409/',
+    accessNote:
+      'Lands Tribunal case file on the compulsory purchase compensation dispute between Hanley printers Wood, Mitchell & Co Ltd and Stoke-on-Trent City Council.',
+  },
+  tna_ir139_123_wood_mitchell_tax_precedent_1977: {
+    id: 'tna_ir139_123_wood_mitchell_tax_precedent_1977',
+    label:
+      'The National Archives (IR 139/123, C11801701, 1977–1982): Board of Inland Revenue policy file on Wood, Mitchell & Co Ltd compulsory purchase compensation',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA IR 139/123 (C11801701, 1977–1982)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C11801701/',
+    accessNote:
+      'Inland Revenue precedent file examining the tax treatment of disturbance compensation awarded to Hanley printers Wood, Mitchell & Co Ltd.',
+  },
+  tna_bt31_8302_60299_allbut_daniel_1899: {
+    id: 'tna_bt31_8302_60299_allbut_daniel_1899',
+    label:
+      'The National Archives (BT 31/8302/60299, C4859177, 1899–[1916]): Company No. 60299 Allbut and Daniel Ltd registration file',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 31/8302/60299 (C4859177, 1899–[1916])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C4859177/',
+    accessNote:
+      'Board of Trade company registration file for Hanley printers, booksellers, and stationers Allbut and Daniel Ltd (Company No. 60299).',
+  },
+  tna_bt34_1541_60299_allbut_daniel_liquidator: {
+    id: 'tna_bt34_1541_60299_allbut_daniel_liquidator',
+    label:
+      'The National Archives (BT 34/1541/60299, C7082941, [1899–1932]): Allbut and Daniel Ltd Liquidator’s Accounts',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 34/1541/60299 (C7082941, [1899–1932])',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C7082941/',
+    accessNote:
+      'Board of Trade liquidator’s accounts for Allbut and Daniel Ltd (Company No. 60299), Hanley.',
+  },
+  tna_rail532_80_nsr_posters_allbut_daniel: {
+    id: 'tna_rail532_80_nsr_posters_allbut_daniel',
+    label:
+      'The National Archives (RAIL 532/80, C1843477): North Staffordshire Railway posters printed by Allbut and Daniel, Hanley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/80 (C1843477)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C1843477/',
+    accessNote:
+      'North Staffordshire Railway archival collection of timetable and public notices printed in Hanley by Allbut and Daniel.',
+  },
+  tna_mh13_229_91_board_of_health_sentinel_1855: {
+    id: 'tna_mh13_229_91_board_of_health_sentinel_1855',
+    label:
+      'The National Archives (MH 13/229/91, C16919514, 24 January 1855): General Board of Health letter naming Staffordshire Advertiser & Staffordshire Sentinel',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/229/91 (C16919514, 24 Jan 1855)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C16919514/',
+    accessNote:
+      'General Board of Health correspondence (24 January 1855) naming both the Staffordshire Advertiser and the newly launched Staffordshire Sentinel for local statutory notices.',
+  },
+  tna_mh13_64_349_local_govt_sentinel_1863: {
+    id: 'tna_mh13_64_349_local_govt_sentinel_1863',
+    label:
+      'The National Archives (MH 13/64/349, C14899662, 2 May 1863): Local Government Act cuttings from the Staffordshire Sentinel',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/64/349 (C14899662, 2 May 1863)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C14899662/',
+    accessNote:
+      'General Board of Health / Local Government Act Office file containing Staffordshire Sentinel press cuttings from May 1863.',
+  },
+  tna_mh13_84_16_hanley_public_health_1851: {
+    id: 'tna_mh13_84_16_hanley_public_health_1851',
+    label:
+      'The National Archives (MH 13/84/16, C16291936, 5 April 1851): Staffordshire Advertiser report of the Hanley 1848 Public Health Act inquiry',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/84/16 (C16291936, 5 Apr 1851)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/C16291936/',
+    accessNote:
+      'General Board of Health file preserving the Staffordshire Advertiser report of the 1848 Public Health Act inquiry into Hanley sanitation and governance.',
+  },
+  wsl_323_43_80_sentinel_issue1_1854: {
+    id: 'wsl_323_43_80_sentinel_issue1_1854',
+    label:
+      'William Salt Library (323/43/80, 1854–1914): Staffordshire Sentinel Issue No. 1 (7 January 1854) & 1904–1914 run',
+    repository: 'William Salt Library, Stafford (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'William Salt Library 323/43/80 (1854–1914)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/2ecd3665-28de-4a53-9ecb-60d602f0da73/',
+    accessNote:
+      'Original surviving copy of Staffordshire Sentinel Issue No. 1 (7 January 1854) alongside 1904–1914 editions held at the William Salt Library.',
+  },
+  sro_d4023_3_1_sentinel_minnie_pit_1919: {
+    id: 'sro_d4023_3_1_sentinel_minnie_pit_1919',
+    label:
+      'Staffordshire Record Office (D4023/3/1, 1919): 119-page Staffordshire Sentinel Minnie Pit Disaster cuttings album with 4 photographs',
+    repository: 'Staffordshire County Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4023/3/1 (1919)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/f1144e8a-f92f-472b-a8e4-9a5e89655048/',
+    accessNote:
+      '119-page scrapbook of Staffordshire Sentinel reporting and four photographs documenting the 1918–1919 Minnie Pit Disaster and inquest.',
+  },
+  sca_sd1256_fh4_830_thomas_allbut_receipts_1830: {
+    id: 'sca_sd1256_fh4_830_thomas_allbut_receipts_1830',
+    label:
+      'Stoke-on-Trent City Archives (SD1256/FH4/830, 1830–1839): Thomas Allbut Norwich Union agent receipts, Hanley',
+    repository: 'Stoke-on-Trent City Archives',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD1256/FH4/830 (1830–1839)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/909f5710-7c70-472e-afca-bbafb564033e/',
+    accessNote:
+      'Manuscript fire-insurance agency receipts issued in Hanley between 1830 and 1839 by printer and bookseller Thomas Allbut as Norwich Union agent.',
+  },
+  lse_hca_che_5_67_evening_sentinel_1971: {
+    id: 'lse_hca_che_5_67_evening_sentinel_1971',
+    label:
+      'LSE Library Archives (HCA/CHE/5/67, 1971–1972): Evening Sentinel Campaign for Homosexual Equality (CHE) advert refusal correspondence',
+    repository: 'LSE Library Archives (Hall-Carpenter Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'LSE HCA/CHE/5/67 (1971–1972)',
+    url: 'https://beta.nationalarchives.gov.uk/catalogue/id/f4e4443f-eb57-40cc-87a1-38de7c010bd4/',
+    accessNote:
+      'Correspondence (1971–1972) in the Hall-Carpenter Archives documenting the Evening Sentinel’s refusal to publish a Campaign for Homosexual Equality (CHE) classified advertisement.',
+  },
+  lg_18330_thomas_allbut_hanley_1827: {
+    id: 'lg_18330_thomas_allbut_hanley_1827',
+    label:
+      'The London Gazette — Issue 18330, p. 214 (30 January 1827): Thomas Allbut, Hanley notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 18330, p. 214 (30 Jan 1827)',
+    url: 'https://www.thegazette.co.uk/London/issue/18330/page/214',
+    accessNote:
+      'Statutory Gazette notice documenting Hanley printer and bookseller Thomas Allbut in January 1827.',
+  },
+  lg_21116_allbut_son_hobson_1850: {
+    id: 'lg_21116_allbut_son_hobson_1850',
+    label:
+      'The London Gazette — Issue 21116, p. 1968 (12 July 1850): Allbut, Son & Hobson partnership notice, Hanley',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21116, p. 1968 (12 Jul 1850)',
+    url: 'https://www.thegazette.co.uk/London/issue/21116/page/1968',
+    accessNote:
+      'Statutory partnership notice for Hanley printers and stationers Allbut, Son & Hobson.',
+  },
+  lg_21397_thomas_edwin_allbut_1852: {
+    id: 'lg_21397_thomas_edwin_allbut_1852',
+    label:
+      'The London Gazette — Issue 21397, p. 3956 (31 December 1852): Thomas & Edwin Allbut partnership notice, Hanley',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21397, p. 3956 (31 Dec 1852)',
+    url: 'https://www.thegazette.co.uk/London/issue/21397/page/3956',
+    accessNote:
+      'Statutory partnership notice for Thomas and Edwin Allbut of Hanley at the end of 1852.',
+  },
+  lg_27540_allbut_daniel_windup_1903: {
+    id: 'lg_27540_allbut_daniel_windup_1903',
+    label:
+      'The London Gazette — Issue 27540, p. 2257 (3 April 1903): Allbut & Daniel Ltd voluntary winding-up notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27540, p. 2257 (3 Apr 1903)',
+    url: 'https://www.thegazette.co.uk/London/issue/27540/page/2257',
+    accessNote:
+      'Statutory notice recording the voluntary winding-up of Hanley printers and stationers Allbut & Daniel Ltd in April 1903.',
+  },
+  lg_27669_allbut_daniel_liquidation_1904: {
+    id: 'lg_27669_allbut_daniel_liquidation_1904',
+    label:
+      'The London Gazette — Issue 27669, p. 2605 (22 April 1904): Allbut & Daniel Ltd final liquidation meeting notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27669, p. 2605 (22 Apr 1904)',
+    url: 'https://www.thegazette.co.uk/London/issue/27669/page/2605',
+    accessNote: 'Statutory notice of the final winding-up meeting of Allbut & Daniel Ltd, Hanley.',
+  },
+  lg_27751_wood_mitchell_oriel_works_1905: {
+    id: 'lg_27751_wood_mitchell_oriel_works_1905',
+    label:
+      'The London Gazette — Issue 27751, p. 167 (6 January 1905): Wood, Mitchell & Co. at Oriel Works, Park Street, Hanley transfer to Limited Company',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27751, p. 167 (6 Jan 1905)',
+    url: 'https://www.thegazette.co.uk/London/issue/27751/page/167',
+    accessNote:
+      'PDF-verified notice recording the dissolution of the Wood, Mitchell & Co. letterpress and lithographic printing partnership at Oriel Works, Park Street, Hanley, and its transfer to Wood, Mitchell & Co. Limited.',
+  },
+  lg_28345_allbut_daniel_strikeoff_1910: {
+    id: 'lg_28345_allbut_daniel_strikeoff_1910',
+    label:
+      'The London Gazette — Issue 28345, p. 1606 (4 March 1910): Allbut & Daniel Ltd company strike-off notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 28345, p. 1606 (4 Mar 1910)',
+    url: 'https://www.thegazette.co.uk/London/issue/28345/page/1606',
+    accessNote:
+      'Statutory register strike-off notice concluding the corporate life of Allbut & Daniel Ltd.',
+  },
+  lg_48993_sentinel_carmelite_house_1982: {
+    id: 'lg_48993_sentinel_carmelite_house_1982',
+    label:
+      'The London Gazette — Issue 48993, p. 7067 (27 May 1982): Staffordshire Sentinel Newspapers Ltd Carmelite House notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48993, p. 7067 (27 May 1982)',
+    url: 'https://www.thegazette.co.uk/London/issue/48993/page/7067',
+    accessNote:
+      'Statutory corporate notice connecting Staffordshire Sentinel Newspapers Ltd to Associated Newspapers’ Carmelite House headquarters in May 1982.',
+  },
+  lg_61757_webberley_ltd_percy_street_2016: {
+    id: 'lg_61757_webberley_ltd_percy_street_2016',
+    label:
+      'The London Gazette — Issue 61757, Notice 2644527 (10 November 2016): Webberley Ltd, Percy Street, Hanley members’ voluntary liquidation',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 61757, Notice 2644527 (10 Nov 2016)',
+    url: 'https://www.thegazette.co.uk/notice/2644527',
+    accessNote:
+      'Verified statutory notice recording the solvent members’ voluntary liquidation of Webberley Ltd of Percy Street, Hanley, closing over a century of local bookshop and commercial printing heritage.',
+  },
+  hansard_1924_03_27_lead_poisoning_martha_porter: {
+    id: 'hansard_1924_03_27_lead_poisoning_martha_porter',
+    label:
+      'UK Parliament Hansard — HC Deb 27 March 1924 (Death from Lead Poisoning): Potteries press and inquest scrutiny of Martha Porter’s death',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 March 1924, Death from Lead Poisoning',
+    url: 'https://hansard.parliament.uk/Commons/1924-03-27/debates/1c7ce265-b5f2-45e2-bc5a-8fe44b5eb60a/DeathFromLeadPoisoning',
+    accessNote:
+      'House of Commons question citing Staffordshire Sentinel inquest reporting on the death of pottery worker Martha Porter from lead poisoning.',
+  },
+  hansard_1927_06_30_samuel_clowes_pottery_tariff: {
+    id: 'hansard_1927_06_30_samuel_clowes_pottery_tariff',
+    label:
+      'UK Parliament Hansard — HC Deb 30 June 1927 (Customs Duty on Translucent or Vitrified Pottery): Hanley MP Samuel Clowes quoting local press and trade evidence',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 30 June 1927, Clause 9 Pottery Duty',
+    url: 'https://hansard.parliament.uk/Commons/1927-06-30/debates/1cfa1b4b-b8d7-4f2a-8216-dbb5692a955c/Clause9%E2%80%94(CustomsDutyOnTranslucentOrVitrifiedPottery)',
+    accessNote:
+      'Commons debate in which Hanley MP Samuel Clowes cited Staffordshire Sentinel coverage during the 1927 pottery tariff debate.',
+  },
+  hansard_1941_09_11_ellis_smith_miners_buses: {
+    id: 'hansard_1941_09_11_ellis_smith_miners_buses',
+    label:
+      'UK Parliament Hansard — HC Deb 11 September 1941 (National War Effort — Transport): Ellis Smith MP quoting Evening Sentinel on North Staffordshire miners’ buses',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 11 September 1941, National War Effort (Transport)',
+    url: 'https://hansard.parliament.uk/Commons/1941-09-11/debates/00739db7-61a2-4fb5-b6f2-d17a03a9f205/NationalWarEffort(Transport)',
+    accessNote:
+      'Wartime Commons debate in which Ellis Smith MP cited Evening Sentinel reports of North Staffordshire pitmen struggling with bus queues.',
+  },
+  hansard_1950_11_24_newsprint_rationing_sentinel: {
+    id: 'hansard_1950_11_24_newsprint_rationing_sentinel',
+    label:
+      'UK Parliament Hansard — HC Deb 24 November 1950 (Paper and Boards Shortage): Dr Barnett Stross MP quoting Evening Sentinel union motion on newsprint rationing',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 24 November 1950, Paper and Boards (Shortage)',
+    url: 'https://hansard.parliament.uk/Commons/1950-11-24/debates/5266c1f2-b339-4550-a958-bc9c3fc1821e/PaperAndBoards(Shortage)',
+    accessNote:
+      'Commons debate quoting the Staffordshire Evening Sentinel (9 November 1950) newspaper union motion on newsprint rationing and Stoke MP Dr Barnett Stross describing the paper’s local readership.',
+  },
+  hansard_1985_05_07_mark_fisher_sentinel_vat: {
+    id: 'hansard_1985_05_07_mark_fisher_sentinel_vat',
+    label:
+      'UK Parliament Hansard — HC Deb 7 May 1985 (Newspaper Advertisements): Stoke Central MP Mark Fisher on VAT and Evening Sentinel family notices',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 7 May 1985, Newspaper Advertisements',
+    url: 'https://hansard.parliament.uk/Commons/1985-05-07/debates/1dc0c542-d2c1-48e0-b198-baae23d15cfa/NewspaperAdvertisements',
+    accessNote:
+      'Commons debate in which Stoke-on-Trent Central MP Mark Fisher argued against VAT on local classified and family notices in the Evening Sentinel.',
+  },
+  ia_1805_t_allbut_hanley_imprint_b30389975: {
+    id: 'ia_1805_t_allbut_hanley_imprint_b30389975',
+    label: 'Internet Archive (b30389975, 1805): Digitised Hanley imprint printed by Thomas Allbut',
+    repository: 'Internet Archive / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b30389975 (1805)',
+    url: 'https://archive.org/details/b30389975',
+    accessNote:
+      'Digitised 1805 book bearing Thomas Allbut’s Hanley imprint, demonstrating early Potteries commercial printing with national distribution.',
+  },
+  ia_1881_spanton_allbut_daniel_b2226842x: {
+    id: 'ia_1881_spanton_allbut_daniel_b2226842x',
+    label:
+      'Internet Archive (b2226842x, 1881): W. Dunnett Spanton medical work printed in Hanley by Allbut & Daniel',
+    repository: 'Internet Archive / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b2226842x (1881)',
+    url: 'https://archive.org/details/b2226842x',
+    accessNote:
+      'Digitised 1881 medical publication by North Staffordshire surgeon W. Dunnett Spanton, printed in Hanley by Allbut & Daniel.',
+  },
+  ia_1905_faulds_wood_mitchell_b28070021: {
+    id: 'ia_1905_faulds_wood_mitchell_b28070021',
+    label:
+      'Internet Archive (b28070021, 1905): Dr Henry Faulds, Guide to Finger-Print Identification, printed in Hanley by Wood, Mitchell & Co. Ltd',
+    repository: 'Internet Archive / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b28070021 (1905)',
+    url: 'https://archive.org/details/b28070021',
+    accessNote:
+      'Digitised primary 1905 forensic fingerprinting manual by Hanley resident Dr Henry Faulds, printed and published in Hanley by Wood, Mitchell & Co. Ltd.',
+  },
+  ia_1915_faulds_wood_mitchell_b30621239: {
+    id: 'ia_1915_faulds_wood_mitchell_b30621239',
+    label:
+      'Internet Archive (b30621239, 1915): Dr Henry Faulds fingerprinting treatise printed in Hanley by Wood, Mitchell & Co. Ltd',
+    repository: 'Internet Archive / Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Internet Archive b30621239 (1915)',
+    url: 'https://archive.org/details/b30621239',
+    accessNote:
+      'Digitised 1915 fingerprinting publication by Dr Henry Faulds, printed in Hanley by Wood, Mitchell & Co. Ltd.',
+  },
 } as const satisfies Record<string, SourceRecord>;

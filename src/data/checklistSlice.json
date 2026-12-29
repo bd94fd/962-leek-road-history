@@ -1065,6 +1065,18 @@
       "location": "Norton Green / Norton-in-the-Moors, Stoke-on-Trent (out-of-corridor)",
       "postcode": "ST6 8PE",
       "reason": "Notion Sync #108 visually verified London Gazette Issue 32774 p. 8674 (5 December 1922, https://www.thegazette.co.uk/London/issue/32774/page/8674) for Walter Baker, Motor Proprietor and Engineer, residing at 100 Leek-road, Norton Green with business at 7 High-street, Norton-in-the-Moors; logged strictly under excludedHomonyms because Norton Green and Norton-in-the-Moors former Leek Road are distinct from Bucknall / Trent Terrace (938–1018 Leek Road, ST1 6AT)."
+    },
+    {
+      "name": "Buller and Hutchinson (London Jewellers) & Unrelated Bullers Firms",
+      "location": "London / Devonshire / Cornwall (out-of-county)",
+      "postcode": "N/A",
+      "reason": "Excluded from Track A Bullers Ltd (Milton & Joiners Square, Hanley) research: London jewellers Buller and Hutchinson (BT 43/50/51), unrelated Bullers firms (Bullers of Devonshire Ltd, Bullers Giftware Ltd, Wheal Buller Limited, James Buller Limited, P. Buller Limited, Bullers Arms), General Sir Redvers Buller notices, and out-of-county Jackson Bros firms (Bolton, Knottingley, Liverpool) have zero connection to Staffordshire electrical porcelain or Milton foundries."
+    },
+    {
+      "name": "Meriden Allbut (LG 20014, 1841) & Hawken Webberley Kent (LG 47403, 1977)",
+      "location": "Warwickshire / Kent / Worcestershire (out-of-county)",
+      "postcode": "N/A",
+      "reason": "Excluded from Track B Hanley commercial printers research: the Meriden, Warwickshire Allbut partnership (London Gazette 20014, 1841), Hawken Webberley & Co. of Longfield, Kent (London Gazette 47403, 1977), non-Staffordshire Sentinel titles, and Worcestershire Hanley entries are out-of-county homonyms distinct from Hanley, Stoke-on-Trent."
     }
   ]
 }

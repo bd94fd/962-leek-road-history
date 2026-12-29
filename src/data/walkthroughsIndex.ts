@@ -57,6 +57,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0198,
     lon: -2.1558,
   },
+  'bethesda-methodist-chapel-hanley': {
+    shortTitle: 'Bethesda Methodist Chapel, Hanley',
+    lat: 53.0236,
+    lon: -2.1772,
+  },
   'birches-head-st-matthew-corridor': {
     shortTitle: 'Birches Head & St Matthew’s Parish Corridor',
     lat: 53.0328,
@@ -256,6 +261,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Meakin Cricket Club',
     lat: 53.023336,
     lon: -2.159926,
+  },
+  'milton-crossroads-caldon-canal': {
+    shortTitle: 'Milton Crossroads & Canal',
+    lat: 53.04863,
+    lon: -2.14479,
   },
   'milton-parish-cruck-house': {
     shortTitle: 'Milton Parish & Easters Road Cruck House',

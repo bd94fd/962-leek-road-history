@@ -59,7 +59,7 @@ describe('Wave 8 (Stories 57–64) — Final Expanded From-0 Craft, Permanent Gl
   });
 
   it('permanently enforces Expanded From-0 craft and <= 1 inline photo per paragraph across all 64 public stories', () => {
-    expect(LOCAL_STORIES).toHaveLength(66);
+    expect(LOCAL_STORIES).toHaveLength(68);
 
     for (const story of LOCAL_STORIES) {
       expect(story.paragraphs.length, `${story.id} min paragraphs`).toBeGreaterThanOrEqual(8);

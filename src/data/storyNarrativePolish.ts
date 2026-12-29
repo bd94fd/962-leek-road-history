@@ -4687,6 +4687,89 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows how reclaimed woodland now covers the former pit yards and coal sidings along Anchor Road.',
     },
   ],
+  'bullers-milton-electrical-porcelain-and-foundries': [
+    {
+      file: 'commons_2010_former_bullers_works_hanley_4435765.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'Brick industrial buildings of the former Bullers Works at Joiner’s Square in Hanley photographed in August 2010.',
+      whyItMatters:
+        'Shows the surviving Hanley factory complex rooted in Wentworth William Buller and John Divett’s 1866 Joiner’s Square partnership.',
+    },
+    {
+      file: 'commons_2010_former_bullers_works_lichfield_road_1992601.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Street view along Lichfield Road in Hanley showing the brick frontage of the former Bullers ceramic insulator works in August 2010.',
+      whyItMatters:
+        'Illustrates the Hanley engineering and ceramic workshops documented in 1912 machinery drawings along Lichfield Road.',
+    },
+    {
+      file: 'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'Bert Bentley’s June 1964 view of the Stoke-to-Leek railway line running directly past Bullers electrical porcelain works at Milton.',
+      whyItMatters:
+        'Shows how rail sidings and Leek New Road connected Bullers’ Milton factory to national telegraph and power networks.',
+    },
+    {
+      file: 'potteries_1958_jackson_bros_milton_foundry.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'May 1958 photograph of Jackson Brothers of Milton aluminium and bronze foundry frontage and yard.',
+      whyItMatters:
+        'Captures the Milton metal foundry documented in 1955–1956 High Court company records right beside Bullers’ industrial landscape.',
+    },
+    {
+      file: 'commons_2018_allied_insulators_bottle_kiln_5747512.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'Surviving listed brick bottle kiln inside the former Allied Insulators works at Joiner’s Square photographed in April 2018.',
+      whyItMatters:
+        'Stands as the last physical landmark of the 1959 Allied Insulators merger and a century of Potteries electrical porcelain.',
+    },
+  ],
+  'staffordshire-sentinel-and-hanley-printers': [
+    {
+      file: 'potteries_1907_james_moss_milton_advert.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        '1907 printed trade advertisement from the Staffordshire Sentinel Business Reference for Milton merchant James Moss.',
+      whyItMatters:
+        'Shows how Sentinel advertising pages linked commercial printers in Hanley with tradesmen in outlying villages like Milton.',
+    },
+    {
+      file: 'pasttrack_1960_wood_mitchell_co_printers_lindop_street_ha_38615.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'September 1960 photograph of Wood, Mitchell and Company printers on Lindop Street in Hanley.',
+      whyItMatters:
+        'Records the commercial print house that incorporated Oriel Works in 1905 and printed Doctor Henry Faulds’s fingerprinting guides.',
+    },
+    {
+      file: 'pasttrack_1963_webberleys_from_parliament_square_38508.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Bert Bentley’s October 1963 view of Webberley’s bookshop and stationers seen from Parliament Square in Hanley.',
+      whyItMatters:
+        'Captures the landmark corner bookshop at the centre of Hanley’s everyday reading and stationery trade.',
+    },
+    {
+      file: 'commons_2025_hanley_railway_station_site.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Modern June 2025 view of the former Hanley railway station site near Trinity Street and central Hanley’s redeveloped print quarter.',
+      whyItMatters:
+        'Shows how modern town redevelopment reshaped the Hanley streets where commercial printers and railway poster houses once operated.',
+    },
+    {
+      file: 'pasttrack_1963_webberleys_shop_percy_street_hanle_38730.jpg',
+      paragraphIndex: 9,
+      whatItShows: 'October 1963 photograph of Webberley’s shopfront along Percy Street in Hanley.',
+      whyItMatters:
+        'Preserves the Percy Street premises that served Potteries readers for generations until Webberley Limited closed in November 2016.',
+    },
+  ],
 };
 
 /**

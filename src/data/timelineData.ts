@@ -694,6 +694,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1805-thomas-allbut-hanley-printing-house',
+    year: '1805–1852',
+    era: 'Georgian',
+    title: 'Thomas Allbut’s Hanley Printing House & Insurance Agency',
+    detail:
+      'Hanley printer and bookseller Thomas Allbut issued nationally distributed imprints by 1805 (Internet Archive b30389975), acted as Norwich Union fire-insurance agent during 1830–1839 (SCA SD1256/FH4/830), and restructured the family business through 1827, 1850, and 1852 London Gazette partnership notices.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'ia_1805_t_allbut_hanley_imprint_b30389975',
+      'sca_sd1256_fh4_830_thomas_allbut_receipts_1830',
+      'lg_18330_thomas_allbut_hanley_1827',
+      'lg_21116_allbut_son_hobson_1850',
+      'lg_21397_thomas_edwin_allbut_1852',
+    ],
+  },
+  {
     id: '1807-stoke-parish-division-bucknall',
     year: '1807–1832',
     era: 'Georgian',
@@ -1430,6 +1446,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1854-staffordshire-sentinel-founded-hanley',
+    year: '1854–1863',
+    era: 'Victorian',
+    title: 'Launch of the Staffordshire Sentinel in Hanley',
+    detail:
+      'Following the 1848–1851 Hanley Public Health Act inquiry press coverage, Issue No. 1 of the Staffordshire Sentinel appeared on 7 January 1854 (William Salt Library 323/43/80), registered under the Staffordshire Sentinel Printing & Publishing Co Ltd (TNA BT 41/652/3567, BT 31/385/1433) and cited by the General Board of Health in 1855 and 1863.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'tna_mh13_84_16_hanley_public_health_1851',
+      'wsl_323_43_80_sentinel_issue1_1854',
+      'tna_bt41_652_3567_staffs_sentinel_1844',
+      'tna_bt31_385_1433_staffs_sentinel_1859',
+      'tna_mh13_229_91_board_of_health_sentinel_1855',
+      'tna_mh13_64_349_local_govt_sentinel_1863',
+    ],
+  },
+  {
     id: '1857-northwood-schools-chronology',
     year: '1857–1971',
     era: 'Victorian',
@@ -1673,6 +1706,22 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_mt6_109_21_nsr_potteries_loop_line_ext_1873',
       'tna_rail532_188_pinnox_coal_workings_1873',
       'ia_bot_railway_returns_1874',
+    ],
+  },
+  {
+    id: '1866-buller-divett-joiners-square-origins',
+    year: '1866–1875',
+    era: 'Victorian',
+    title: 'Buller & Divett at Joiner’s Square & Early Porcelain Patents',
+    detail:
+      'Wentworth William Buller and John Divett dissolved their Joiner’s Square, Hanley partnership making patent cockspurs, stilts, and pins on 27 November 1866 (Gazette 23191), followed by Buller & Co (1869), porcelain and insulator patents in 1870 and 1874, and the 1875 Buller, Hughes & Harris notice.',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'lg_23191_buller_divett_joiners_square_1866',
+      'lg_23466_buller_and_co_1869',
+      'lg_23615_buller_patent_1232_1870',
+      'lg_24063_buller_patent_211_1874',
+      'lg_24193_buller_hughes_harris_1875',
     ],
   },
   {
@@ -2042,6 +2091,30 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_28090_port_vale_cobridge_1907',
       'sro_d4245_5_1_meakin_cricket_scrapbook_1907',
       'tna_rail532_73_nsr_bowls_medallions_1922',
+    ],
+  },
+  {
+    id: '1885-buller-jobson-to-bullers-ltd',
+    year: '1885–1912',
+    era: 'Victorian',
+    title: 'Buller, Jobson & Co Telegraph Contracts & Reconstruction into Bullers Ltd',
+    detail:
+      'Buller, Jobson & Co Ltd (incorporated 1885) contracted in May 1887 to supply telegraph-pole insulators to the London, Brighton and South Coast Railway (TNA RAIL 797/304), reconstructed into Bullers Limited in October 1890, copyrighted China Finger Plate No. 330 (1899) and a Lacre Motor Van photo (1909), and commissioned Hanley machinery drawings (1912).',
+    landmarkId: 'hanley-park-caldon-canal',
+    sourceIds: [
+      'tna_bt31_3495_21246_buller_jobson_1885',
+      'tna_rail797_304_buller_jobson_1887',
+      'lg_26095_buller_jobson_reconstruction_1890',
+      'lg_26102_buller_jobson_confirmation_1890',
+      'tna_bt34_389_21246_buller_jobson_liquidator',
+      'tna_bt31_6873_48341_taylor_tunnicliff_1896',
+      'lg_26720_bullers_ltd_1896',
+      'lg_26840_bullers_ltd_1897',
+      'lg_26872_ew_buller_estate_1897',
+      'tna_copy1_150_67_bullers_china_plate_1899',
+      'lg_27088_bullers_telegraph_construction_1899',
+      'tna_copy1_540_308_bullers_lacre_van_1909',
+      'lancs_ddx1219_1_29_bullers_hanley_machinery_1912',
     ],
   },
   {
@@ -2473,6 +2546,27 @@ export const TIMELINE: TimelineEvent[] = [
       'hansard_1914_05_18_girl_probation_class_hanley',
       'tna_ndo20_46_newcastle_savings_bank_1917_1918',
       'hansard_1928_03_20_hanley_telephone_operators',
+    ],
+  },
+  {
+    id: '1905-wood-mitchell-oriel-works-faulds',
+    year: '1905–1915',
+    era: 'Edwardian & WWI',
+    title: 'Allbut & Daniel, Wood Mitchell Oriel Works & Dr Henry Faulds’s Fingerprinting Guides',
+    detail:
+      'Hanley printers Allbut & Daniel printed W. Dunnett Spanton’s 1881 medical work and North Staffordshire Railway posters (TNA RAIL 532/80) before winding up in 1903–1910, while Wood, Mitchell & Co. incorporated Oriel Works in January 1905 and printed Dr Henry Faulds’s pioneering 1905 and 1915 forensic fingerprinting manuals.',
+    landmarkId: 'bethesda-methodist-chapel-hanley',
+    sourceIds: [
+      'ia_1881_spanton_allbut_daniel_b2226842x',
+      'tna_rail532_80_nsr_posters_allbut_daniel',
+      'tna_bt31_8302_60299_allbut_daniel_1899',
+      'tna_bt34_1541_60299_allbut_daniel_liquidator',
+      'lg_27540_allbut_daniel_windup_1903',
+      'lg_27669_allbut_daniel_liquidation_1904',
+      'lg_27751_wood_mitchell_oriel_works_1905',
+      'lg_28345_allbut_daniel_strikeoff_1910',
+      'ia_1905_faulds_wood_mitchell_b28070021',
+      'ia_1915_faulds_wood_mitchell_b30621239',
     ],
   },
   {
@@ -3613,6 +3707,25 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1947-sentinel-royal-commission-newsprint',
+    year: '1947–1950',
+    era: 'Post-War',
+    title: 'Minnie Pit Reporting, Northcliffe Ownership & Royal Commission on the Press',
+    detail:
+      'Staffordshire Sentinel journalism filled a 119-page Minnie Pit cuttings album (1919) and was quoted in Commons debates on lead poisoning (1924), pottery tariffs (1927), miners’ buses (1941), and newsprint rationing (1950), while Northcliffe Newspapers Ltd (1928) and Staffordshire Sentinel Newspapers submitted financial returns to the 1947–1949 Royal Commission on the Press.',
+    landmarkId: 'hanley-pall-mall-library-museum',
+    sourceIds: [
+      'sro_d4023_3_1_sentinel_minnie_pit_1919',
+      'hansard_1924_03_27_lead_poisoning_martha_porter',
+      'hansard_1927_06_30_samuel_clowes_pottery_tariff',
+      'tna_bt31_32904_228146_northcliffe_1928',
+      'hansard_1941_09_11_ellis_smith_miners_buses',
+      'tna_ho251_361_royal_commission_sentinel_1947',
+      'tna_ho251_3_royal_commission_northcliffe_1947',
+      'hansard_1950_11_24_newsprint_rationing_sentinel',
+    ],
+  },
+  {
     id: '1948-a52-bridge-sawmills-sidings',
     year: '1948–1956',
     era: 'Post-War',
@@ -3808,6 +3921,19 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1955-jackson-bros-milton-foundry-chancery',
+    year: '1953–1956',
+    era: 'Post-War',
+    title: 'Electrical Porcelain in Parliament & Jackson Bros (Milton) Ltd Foundry Record',
+    detail:
+      'Stoke-on-Trent South MP Ellis Smith praised North Staffordshire electrical porcelain makers in the June 1953 Merchandise Marks debate, while High Court Companies Court Chancery file TNA J 137/25/4 (1955–1956) documented Milton aluminium and bronze founders Jackson Bros (Milton) Ltd.',
+    landmarkId: 'milton-railway-station',
+    sourceIds: [
+      'hansard_1953_06_26_ellis_smith_merchandise_marks',
+      'tna_j137_25_4_jackson_bros_milton_1955',
+    ],
+  },
+  {
     id: '1954-1979-carmountside-methodist-registration',
     year: '1954–1979',
     era: 'Post-War',
@@ -3978,6 +4104,28 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1959-allied-insulators-merger-milton-plans',
+    year: '1959–1969',
+    era: 'Post-War',
+    title: 'Allied Insulators Merger & Bullers Works Milton Plans and Traffic Order',
+    detail:
+      'Special Resolutions gazetted on 23 June 1959 merged Taylor Tunnicliff and Bullers Ltd into Allied Insulators Ltd; 1964–1968 Staffordshire Record Office plans mapped Bullers Works at Milton and Electric & Ordnance Accessories in Hanley, and a June 1968 traffic order named Bullers’ entrance on Leek New Road, Milton.',
+    landmarkId: 'milton-railway-station',
+    sourceIds: [
+      'lg_41748_allied_insulators_merger_1959',
+      'lg_41748_taylor_tunnicliff_creditors_1959',
+      'sro_4531_5_1_eoa_hanley_os_1964',
+      'sro_4531_2_6ab_bullers_milton_insurance_plans',
+      'sro_4531_2_10_bullers_milton_site_plans_1965',
+      'sro_4531_2_7_bullers_milton_insurance_1966',
+      'sro_4531_2_8_bullers_milton_layout_1966',
+      'sro_4531_2_12ab_bullers_milton_os_copies',
+      'sro_4531_2_13_bullers_milton_os_1968',
+      'lg_44624_milton_bullers_traffic_order_1968',
+      'lg_44847_taylor_tunnicliff_eastwood_water_1969',
+    ],
+  },
+  {
     id: '1961-caldon-canal-restoration-transport-act',
     year: '1961–1980',
     era: 'Post-War',
@@ -4126,6 +4274,38 @@ export const TIMELINE: TimelineEvent[] = [
       'lg_1976_47054_s14626_hanley_team_ministry',
       'hansard_1978_07_13_stoke_schools_pre1914',
       'hansard_1989_12_20_st_peter_cobridge_capital',
+    ],
+  },
+  {
+    id: '1974-allied-insulators-dividends-bullers-closure',
+    year: '1974–1985',
+    era: 'Post-War',
+    title: 'Allied Insulators 1970s Dividends & 1985 Bullers Engineering Closure Debate',
+    detail:
+      'Allied Insulators Ltd declared rising dividends of £135,000 (1974), £256,154 (1976), and £484,615 (1977) in the London Gazette, before David Winnick MP cited the closure of Bullers Engineering in the 15 March 1985 Commons West Midlands industrial debate.',
+    landmarkId: 'milton-railway-station',
+    sourceIds: [
+      'lg_46229_allied_insulators_dividend_1974',
+      'lg_46858_allied_insulators_dividend_1976',
+      'lg_47192_allied_insulators_dividend_1977',
+      'hansard_1985_03_15_winnick_bullers_engineering',
+    ],
+  },
+  {
+    id: '1976-wood-mitchell-tribunal-webberley-2016',
+    year: '1976–2016',
+    era: 'Post-War',
+    title: 'Wood Mitchell Tax Precedent, Sentinel Civic Debates & Webberley’s Closure',
+    detail:
+      'LSE archives preserve 1971–1972 Evening Sentinel advert refusal letters, while Wood, Mitchell & Co. Ltd’s 1976–1977 Lands Tribunal dispute against Stoke-on-Trent City Council set an Inland Revenue tax precedent (1977–1982); Mark Fisher MP defended Sentinel family notices against VAT in 1985, and Webberley Ltd of Percy Street entered solvent liquidation in November 2016.',
+    landmarkId: 'hanley-pall-mall-library-museum',
+    sourceIds: [
+      'lse_hca_che_5_67_evening_sentinel_1971',
+      'tna_lt8_375_wood_mitchell_lands_tribunal_1976',
+      'tna_ir139_123_wood_mitchell_tax_precedent_1977',
+      'lg_48993_sentinel_carmelite_house_1982',
+      'hansard_1985_05_07_mark_fisher_sentinel_vat',
+      'lg_61757_webberley_ltd_percy_street_2016',
     ],
   },
   {
