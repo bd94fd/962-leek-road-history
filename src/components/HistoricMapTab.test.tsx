@@ -91,6 +91,64 @@ describe('mapData integrity', () => {
     }
   });
 
+  it('rejects unpinned linkageScope images, duplicate pin images, and unbounded secondary galleries', () => {
+    const galleryByFile = new Map(GALLERY_ITEMS.map((item) => [item.file, item]));
+    const FORBIDDEN_SCOPES = new Set(['wider_potteries_unpinned', 'story_only_corridor']);
+    const MAX_PUBLIC_SECONDARY_IMAGES = 30;
+    const HIGH_VOLUME_ANCHOR_ALLOWLIST = new Map<string, number>([
+      ['eastwood-emma-bridgewater-pottery', 68],
+      ['cauldon-canal', 64],
+      ['hanley-park-registered-garden', 64],
+      ['962-leek-road', 53],
+      ['milton-crossroads-caldon-canal', 38],
+      ['werrington-road-a52-finney', 36],
+      ['sneyd-colliery-sneyd-hill', 35],
+      ['ash-hall-bucknall', 31],
+    ]);
+    const CURATED_PINS_MAX_15 = [
+      'lichfield-street-bridge-caldon-canal',
+      'factory-bridge-british-aluminium-milton',
+      'caldon-canal-northwood-towpath',
+      'berry-hill-colliery',
+      'bucknall-northwood-station',
+      'hanley-pottery-bucknall-new-road',
+    ];
+
+    for (const landmark of MAP_LANDMARKS) {
+      const secondary = landmark.secondaryImageFiles ?? [];
+      const allFiles = [landmark.imageFile, ...secondary];
+
+      // No duplicate filenames within a pin
+      expect(
+        new Set(allFiles).size,
+        `Duplicate image file found on landmark "${landmark.id}"`
+      ).toBe(allFiles.length);
+
+      // No unpinned or story-only corridor plates on any map pin
+      for (const file of allFiles) {
+        const meta = galleryByFile.get(file);
+        expect(meta, `Missing gallery metadata for "${file}" on "${landmark.id}"`).toBeDefined();
+        expect(
+          FORBIDDEN_SCOPES.has(meta?.linkageScope ?? ''),
+          `Landmark "${landmark.id}" links forbidden linkageScope "${meta?.linkageScope}" (${file})`
+        ).toBe(false);
+      }
+
+      // Bounded secondary gallery cap (with explicit allowlist for documented high-volume anchor pins)
+      const cap = HIGH_VOLUME_ANCHOR_ALLOWLIST.get(landmark.id) ?? MAX_PUBLIC_SECONDARY_IMAGES;
+      expect(
+        secondary.length,
+        `Landmark "${landmark.id}" exceeds secondary gallery cap (${secondary.length} > ${cap})`
+      ).toBeLessThanOrEqual(cap);
+    }
+
+    for (const curatedId of CURATED_PINS_MAX_15) {
+      const pin = MAP_LANDMARKS.find((l) => l.id === curatedId);
+      expect(pin, `Missing curated pin "${curatedId}"`).toBeDefined();
+      expect((pin?.secondaryImageFiles ?? []).length).toBeLessThanOrEqual(15);
+    }
+  });
+
   it('builds valid HTTPS deep links for Panoramax, Mapillary, Geograph, and NLS Side-by-Side', () => {
     const urls = [
       buildPanoramaxUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon),

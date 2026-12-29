@@ -951,7 +951,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const coalPlate = GALLERY_BY_FILE.get('coal_mine_entries_2026.png');
     expect(coalPlate).toBeDefined();
     const coalLandmarks = LANDMARKS_BY_GALLERY_FILE.get('coal_mine_entries_2026.png') ?? [];
-    expect(coalLandmarks.length).toBe(4);
+    expect(coalLandmarks.length).toBe(3);
 
     // GalleryView exposes multi-landmark picker for coal_mine_entries_2026.png
     const onJumpToMap = vi.fn();
@@ -963,12 +963,12 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       />
     );
     const pickerTrigger = screen.getByRole('button', {
-      name: /^Map 4, choose a linked landmark$/i,
+      name: /^Map 3, choose a linked landmark$/i,
     });
     await user.click(pickerTrigger);
     const picker = screen.getByTestId('gallery-multi-landmark-picker');
     const lmButtons = within(picker).getAllByRole('button');
-    expect(lmButtons).toHaveLength(4);
+    expect(lmButtons).toHaveLength(3);
     await user.click(lmButtons[1]);
     expect(onJumpToMap).toHaveBeenCalledWith(coalLandmarks[1]);
     cleanup();

@@ -3499,6 +3499,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   for (const entry of manifestEntries) {
     if (
       entry.category === 'Maps & Aerials' &&
+      entry.linkageScope !== 'wider_potteries_unpinned' &&
       !timelineLinkedMapFiles.has(entry.file) &&
       !localPlateFiles.has(entry.file) &&
       !aerialFiles.has(entry.file) &&

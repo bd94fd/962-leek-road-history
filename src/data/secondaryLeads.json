@@ -9403,6 +9403,48 @@
         }
       ],
       "notes": "Notion Sync #101 quarantined national Geograph place-name sweep negative ('Bucknall', 'Abbey Hulton', 'Trent Terrace'): complete corridor coverage confirmed with 0 corridor-square matches for 'Trent Terrace'. Out-of-corridor SJ9052 homonym-control IDs 555378 (2007-09-14) and 1501877 (2009-09-20) are excluded in archivalRecords.json. No images added."
+    },
+    {
+      "id": "lead_nsmg_moulds_pits_plan_9307",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "North Staffordshire Mining Group (Mould's Pits Index) — Grouped Abandonment Plan 9307 (Hanley & Bucknall, Blakelow & Greasleyside, Bucknall Church, Moss)",
+      "sourceUrl": "https://nsmg.apedale.co.uk/Mouldspits/hpits.htm",
+      "retrievedDate": "2026-12-28",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Directly verified HTTP 200 on 28 Dec 2026: verbatim grouped entry citing Cat Ab Mine Plans 1929 reads \"Hanley and Bucknall Blakelow and Greasleyside ; Bucknall Church ; Moss. ---9307 / Banbury 1877, Cockshead 1888.\"",
+        "OS 6-inch Staffordshire Sheet grid index on the same page reads \"Hanley and Bucknall; Blakelow and Greasleyside, Bucknall church, Moss. 12SW 1926. D 11.12. E 11.12. F 10.11.12. G 10.11.12. H 10.11.\"",
+        "Do NOT assume Plan 9307 depicts Bucknall Church Colliery alone; awaiting Mining Remediation Authority free catalogue metadata confirmation (AgentMail thread 7bb80504-6316-4430-b85b-099a5da74da4, 28 Dec 2026) before any promotion to archivalRecords.json."
+      ],
+      "dates": [
+        "1877",
+        "1888",
+        "1926",
+        "1929"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hanley",
+        "Bucknall",
+        "Blakelow",
+        "Greasleyside",
+        "Bucknall Church",
+        "Moss"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Mining Remediation Authority / Catalogue of Plans of Abandoned Mines (1929)",
+          "reference": "Abandonment Plan 9307 (Cat Ab Mine Plans 1929; OS 6-inch Staffs Sheet 12SW 1926, grid squares D 11.12, E 11.12, F 10.11.12, G 10.11.12, H 10.11)",
+          "notes": "Secondary specialist-index lead awaiting Mining Remediation Authority free catalogue metadata confirmation (AgentMail thread 7bb80504-6316-4430-b85b-099a5da74da4, 28 Dec 2026). Do not promote to archivalRecords.json until confirmed."
+        }
+      ],
+      "notes": "Notion Sync #105 strictly quarantined NSMG Mould's Pits specialist-index lead for grouped Abandonment Plan 9307 (Banbury 1877, Cockshead 1888; OS Staffs 12SW 1926). Retains main's existing 'visually verified' wording on the four 1875–1876 London Gazette notices (Issues 24235, 24250, 24299, 24349) and does not create a duplicate Bucknall Church Colliery Story."
     }
   ]
 }

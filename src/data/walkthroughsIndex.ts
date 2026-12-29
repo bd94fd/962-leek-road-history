@@ -52,11 +52,6 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0198,
     lon: -2.1558,
   },
-  'bethesda-methodist-chapel-hanley': {
-    shortTitle: 'Bethesda Methodist Chapel, Hanley',
-    lat: 53.0236,
-    lon: -2.1772,
-  },
   'birches-head-st-matthew-corridor': {
     shortTitle: 'Birches Head & St Matthew’s Parish Corridor',
     lat: 53.0328,
@@ -322,6 +317,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.024517,
     lon: -2.142219,
   },
+  'the-foxley-milton': {
+    shortTitle: 'The Foxley & Foxley Canal Corridor',
+    lat: 53.04775,
+    lon: -2.1496,
+  },
   'travellers-rest-inn-bucknall': {
     shortTitle: 'Travellers Rest & Corridor Inns',
     lat: 53.0258,
@@ -331,6 +331,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     shortTitle: 'Trent Sanitary Works & Caldon Canal',
     lat: 53.02063,
     lon: -2.16618,
+  },
+  'victoria-hall-hanley-cinemas': {
+    shortTitle: 'Victoria Hall & Hanley Cinemas',
+    lat: 53.0241,
+    lon: -2.1763,
   },
   'werrington-road-a52-finney': {
     shortTitle: 'Werrington Road (A52)',

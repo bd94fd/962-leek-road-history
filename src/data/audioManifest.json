@@ -875,7 +875,7 @@
         "durationSec": 307.46,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.71
           },
           {
@@ -938,7 +938,7 @@
         "durationSec": 281.97,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 3.45
           },
           {
@@ -3483,7 +3483,7 @@
         "durationSec": 281.54,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 5.54
           },
           {
@@ -3538,7 +3538,7 @@
         "durationSec": 263.3,
         "segments": [
           {
-            "startSec": 0.0,
+            "startSec": 0,
             "endSec": 4.97
           },
           {
@@ -7643,6 +7643,110 @@
           }
         ],
         "revision": 3
+      }
+    },
+    "story:foxley-lift-bridge-british-aluminium-milton": {
+      "male": {
+        "src": "/audio/male/story-foxley-lift-bridge-british-aluminium-milton.mp3",
+        "durationSec": 191.06,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.94
+          },
+          {
+            "startSec": 4.54,
+            "endSec": 21.89
+          },
+          {
+            "startSec": 22.31,
+            "endSec": 43.51
+          },
+          {
+            "startSec": 43.93,
+            "endSec": 60.68
+          },
+          {
+            "startSec": 61.1,
+            "endSec": 78.91
+          },
+          {
+            "startSec": 79.33,
+            "endSec": 97.57
+          },
+          {
+            "startSec": 97.99,
+            "endSec": 115.91
+          },
+          {
+            "startSec": 116.33,
+            "endSec": 135.36
+          },
+          {
+            "startSec": 135.78,
+            "endSec": 153.72
+          },
+          {
+            "startSec": 154.14,
+            "endSec": 171.87
+          },
+          {
+            "startSec": 172.29,
+            "endSec": 191.06
+          }
+        ],
+        "revision": 2
+      },
+      "female": {
+        "src": "/audio/female/story-foxley-lift-bridge-british-aluminium-milton.mp3",
+        "durationSec": 182.91,
+        "segments": [
+          {
+            "startSec": 0,
+            "endSec": 3.49
+          },
+          {
+            "startSec": 4.09,
+            "endSec": 21.73
+          },
+          {
+            "startSec": 22.15,
+            "endSec": 42.51
+          },
+          {
+            "startSec": 42.93,
+            "endSec": 57.29
+          },
+          {
+            "startSec": 57.71,
+            "endSec": 76.99
+          },
+          {
+            "startSec": 77.41,
+            "endSec": 94.56
+          },
+          {
+            "startSec": 94.98,
+            "endSec": 111.28
+          },
+          {
+            "startSec": 111.7,
+            "endSec": 129.98
+          },
+          {
+            "startSec": 130.4,
+            "endSec": 147.28
+          },
+          {
+            "startSec": 147.7,
+            "endSec": 165.1
+          },
+          {
+            "startSec": 165.52,
+            "endSec": 182.91
+          }
+        ],
+        "revision": 2
       }
     }
   }

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import audioNarrationScripts from '../data/audioNarrationScripts.json';
+import { GALLERY_ITEMS } from '../data/galleryData';
 import { SOURCES_COUNT, STORIES_COUNT } from '../data/landingData';
 import { LOCAL_STORIES } from '../data/localStories';
+import { MAP_LANDMARKS } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import { STORY_INLINE_PHOTOS } from '../data/storyNarrativePolish';
 
@@ -88,7 +90,7 @@ describe('Corridor Sewage/Destructor/Baths & Cinemas/Dance Halls Stories regress
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5261);
     expect(LOCAL_STORIES.length).toBe(STORIES_COUNT);
-    expect(STORIES_COUNT).toBe(64);
+    expect(STORIES_COUNT).toBe(65);
 
     for (const sid of [...SEWAGE_DESTRUCTOR_SOURCE_IDS, ...CINEMAS_DANCE_HALLS_SOURCE_IDS]) {
       expect(sid in SOURCES, `Missing sourceId: ${sid}`).toBe(true);
@@ -103,6 +105,7 @@ describe('Corridor Sewage/Destructor/Baths & Cinemas/Dance Halls Stories regress
 
     expect(sewageStory?.landmarkId).toBe('cromer-road-destructor');
     expect(sewageStory?.heroImageFile).toBe('pasttrack_1964_cromer_road_destructor_38983.jpg');
+    expect(cinemaStory?.landmarkId).toBe('victoria-hall-hanley-cinemas');
     expect(cinemaStory?.heroImageFile).toBe(
       'pasttrack_1963_capitol_cinema_goodson_street_hanley_38471.jpg'
     );
@@ -123,5 +126,38 @@ describe('Corridor Sewage/Destructor/Baths & Cinemas/Dance Halls Stories regress
     expect(tracks['story:corridor-cinemas-dance-halls']?.segments.length).toBe(
       (cinemaStory?.paragraphs.length ?? 0) + 1
     );
+  });
+
+  it('pairs historic (pre-2000) and modern (2000+) photos across all 65 Story-linked map pins and publishes Foxley Story', () => {
+    const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));
+    const galleryByFile = new Map(GALLERY_ITEMS.map((g) => [g.file, g]));
+
+    const extractYears = (dateStr: string | undefined): number[] => {
+      if (!dateStr) return [];
+      return [...dateStr.matchAll(/(1[5-9]\d{2}|20\d{2})/g)].map((m) => Number(m[1]));
+    };
+
+    for (const story of LOCAL_STORIES) {
+      const pin = landmarkById.get(story.landmarkId);
+      expect(pin, `Missing landmark "${story.landmarkId}" for story "${story.id}"`).toBeDefined();
+      const files = [pin?.imageFile ?? '', ...(pin?.secondaryImageFiles ?? [])];
+      const years = files.flatMap((f) => extractYears(galleryByFile.get(f)?.date));
+      const hasHistoric = years.some((y) => y < 2000);
+      const hasModern = years.some((y) => y >= 2000);
+      expect(
+        hasHistoric && hasModern,
+        `Story "${story.id}" -> pin "${story.landmarkId}" must pair pre-2000 and 2000+ photos (years=${JSON.stringify(years)})`
+      ).toBe(true);
+    }
+
+    const foxleyStory = LOCAL_STORIES.find(
+      (s) => s.id === 'foxley-lift-bridge-british-aluminium-milton'
+    );
+    expect(foxleyStory).toBeDefined();
+    expect(foxleyStory?.landmarkId).toBe('the-foxley-milton');
+    expect(foxleyStory?.preferredHistoricLayerId).toBe('os-milton-caldon-1890');
+    expect(foxleyStory?.focalMapYear).toBe(1890);
+    expect(foxleyStory?.heroImageFile).toBe('crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg');
+    expect(STORY_INLINE_PHOTOS['foxley-lift-bridge-british-aluminium-milton']?.length).toBe(8);
   });
 });

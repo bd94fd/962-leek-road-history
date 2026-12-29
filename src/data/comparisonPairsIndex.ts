@@ -443,14 +443,9 @@ const COMPARISON_PAIR_IDS_BY_STORY: Readonly<Record<string, readonly string[]>> 
     'sacred-heart-church-jasper-street-hanley',
   ],
   'corridor-brickworks-and-marl-holes': ['fenton-manor-station-victoria-road'],
-  'corridor-cinemas-dance-halls': [
-    'bethesda-methodist-chapel-hanley',
-    'bethesda-chapel-albion-street-1964',
-    'bethesda-chapel-albion-street-1963-2017',
-    'sacred-heart-church-jasper-street-hanley',
-    'hanley-town-hall-albion-street',
-  ],
+  'corridor-cinemas-dance-halls': ['hanley-town-hall-albion-street'],
   'abbey-hulton-interwar-estates-sutton-dwellings': ['greasley-road-eaves-lane'],
+  'foxley-lift-bridge-british-aluminium-milton': ['foxley-lift-bridge-caldon-canal'],
 };
 
 /**
