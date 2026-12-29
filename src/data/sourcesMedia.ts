@@ -22467,4 +22467,1065 @@ export const MEDIA_SOURCES = {
     archiveRef: 'Geograph 8453758 (SJ8847) (Geograph Britain and Ireland)',
     url: 'https://www.geograph.org.uk/photo/8453758',
   },
+  potteries_w110_2: {
+    id: 'potteries_w110_2',
+    label: "ThePotteries.org (walks/etruria/3a.htm): Wedgwood's factory (1794)",
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/3a.htm (forster/wedgwood.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/3a.htm',
+  },
+  pasttrack_w110_9191: {
+    id: 'pasttrack_w110_9191',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 9191): Norton-in-the-Moors Church: sepia wash drawing (1817–1845)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 9191',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=9191&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  potteries_w110_4: {
+    id: 'potteries_w110_4',
+    label:
+      'ThePotteries.org (walks/etruria/e.htm): Etruria Hall in the first half of the nineteenth century (1800–1850)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/e.htm (shelton/pics_april2000/wedg_house.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/e.htm',
+  },
+  pasttrack_w110_9192: {
+    id: 'pasttrack_w110_9192',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 9192): Norton-in-the-Moors Rectory: sepia wash drawing (1841)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 9192',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=9192&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_42597: {
+    id: 'pasttrack_w110_42597',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 42597): Stoke upon Trent, Staffordshire: Norton in the Moors township tithe map (1843)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 42597',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=42597&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_9208: {
+    id: 'pasttrack_w110_9208',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 9208): Norton-in-the-Moors Church: sepia wash drawing (1844)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 9208',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=9208&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_39964: {
+    id: 'pasttrack_w110_39964',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 39964): Wedgwood's Manufactory, Etruria (1850)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 39964',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=39964&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_28162: {
+    id: 'pasttrack_w110_28162',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 28162): St. Bartholomew's Church, Norton in the Moors (1857)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 28162',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=28162&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_21871: {
+    id: 'pasttrack_w110_21871',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 21871): North Staffordshire Royal Infirmary (1895–1905)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 21871',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=21871&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46695: {
+    id: 'pasttrack_w110_46695',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 46695): St. Bartholomew's Church, Norton in the Moors (1896)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46695',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46695&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46696: {
+    id: 'pasttrack_w110_46696',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 46696): St. Bartholomew's Church, Norton in the Moors (1896)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46696',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46696&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_10823: {
+    id: 'pasttrack_w110_10823',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 10823): John Thomas Arlidge (1897)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 10823',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=10823&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_10577: {
+    id: 'pasttrack_w110_10577',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 10577): Consall. Photographed by William Blake (1900–1940)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 10577',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=10577&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_11560: {
+    id: 'pasttrack_w110_11560',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 11560): Consall Mill. Photographed by William Blake (1900–1940)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 11560',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=11560&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_30467: {
+    id: 'pasttrack_w110_30467',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 30467): The Caldon Canal at Froghall Basin, Kingsley (1900–1930)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 30467',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=30467&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46693: {
+    id: 'pasttrack_w110_46693',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46693): Blacksmiths at Norton Colliery, Norton in the Moors (1900–1910)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46693',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46693&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46694: {
+    id: 'pasttrack_w110_46694',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46694): Norton Colliery, Norton in the Moors (1900–1910)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46694',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46694&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_52345: {
+    id: 'pasttrack_w110_52345',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 52345): North Staffordshire Infirmary, Stoke-on-Trent (1900–1905)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 52345',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=52345&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_7046: {
+    id: 'pasttrack_w110_7046',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 7046): Biddulph Valley Iron works (1900–1920)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 7046',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=7046&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46697: {
+    id: 'pasttrack_w110_46697',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 46697): St. Bartholomew's Church, Norton in the Moors (1903)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46697',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46697&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_49681: {
+    id: 'pasttrack_w110_49681',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 49681): Canal locks, Cheddleton (1905–1910)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 49681',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=49681&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46706: {
+    id: 'pasttrack_w110_46706',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46706): Recreation Ground opening, Norton in the Moors (9 August 1909)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46706',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46706&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_30444: {
+    id: 'pasttrack_w110_30444',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 30444): Lime Kilns and Canal Wharf, Froghall (1910–1912)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 30444',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=30444&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46704: {
+    id: 'pasttrack_w110_46704',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46704): King Edward VII Memorial Service, Norton in the Moors (May 1910)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46704',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46704&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  potteries_w110_26: {
+    id: 'potteries_w110_26',
+    label:
+      'ThePotteries.org (postcards/hanley/10.htm): Postcards of Hanley - Miles Bank (1900–1920)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: postcards/hanley/10.htm (postcards/hanley/x_miles_bank.jpg)',
+    url: 'https://www.thepotteries.org/postcards/hanley/10.htm',
+  },
+  potteries_w110_27: {
+    id: 'potteries_w110_27',
+    label:
+      'ThePotteries.org (postcards/hanley/12.htm): Postcards of Hanley - Pall Mall, Hanley (1900–1920)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: postcards/hanley/12.htm (postcards/hanley/x_pall_mall_art.jpg)',
+    url: 'https://www.thepotteries.org/postcards/hanley/12.htm',
+  },
+  potteries_w110_28: {
+    id: 'potteries_w110_28',
+    label: 'ThePotteries.org (postcards/hanley/1a.htm): arrived in Hanley (1900–1920)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: postcards/hanley/1a.htm (postcards/hanley/x_arrived.jpg)',
+    url: 'https://www.thepotteries.org/postcards/hanley/1a.htm',
+  },
+  potteries_w110_29: {
+    id: 'potteries_w110_29',
+    label:
+      'ThePotteries.org (postcards/hanley/2a.htm): Postcards of Hanley - Piccadilly, Hanley (1900–1920)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: postcards/hanley/2a.htm (postcards/hanley/x_piccadilly.jpg)',
+    url: 'https://www.thepotteries.org/postcards/hanley/2a.htm',
+  },
+  potteries_w110_30: {
+    id: 'potteries_w110_30',
+    label:
+      'ThePotteries.org (postcards/hanley/9.htm): Postcards of Hanley - Fountain Square (1900–1920)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: postcards/hanley/9.htm (postcards/hanley/x_fountain_sq.jpg)',
+    url: 'https://www.thepotteries.org/postcards/hanley/9.htm',
+  },
+  pasttrack_w110_46699: {
+    id: 'pasttrack_w110_46699',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46699): Coronation Day, Norton in the Moors (22 June 1911)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46699',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46699&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46700: {
+    id: 'pasttrack_w110_46700',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46700): Coronation Day, Norton in the Moors (22 June 1911)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46700',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46700&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46701: {
+    id: 'pasttrack_w110_46701',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46701): Coronation Day, Norton in the Moors (1911)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46701',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46701&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_46705: {
+    id: 'pasttrack_w110_46705',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 46705): Coronation fete, Norton in the Moors (22 June 1911)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 46705',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=46705&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  potteries_w110_35: {
+    id: 'potteries_w110_35',
+    label:
+      'ThePotteries.org (postcards/hanley/11.htm): Postcards of Hanley - Pall Mall, Hanley (1915)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: postcards/hanley/11.htm (postcards/hanley/x_pall_mall.jpg)',
+    url: 'https://www.thepotteries.org/postcards/hanley/11.htm',
+  },
+  pasttrack_w110_10575: {
+    id: 'pasttrack_w110_10575',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 10575): The Bridge, Consall Mill. Photographed by William Blake (1920–1925)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 10575',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=10575&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_11344: {
+    id: 'pasttrack_w110_11344',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 11344): Hanley Museum and Art Gallery, Pall Mall, Hanley (1920–1930)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 11344',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=11344&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_30458: {
+    id: 'pasttrack_w110_30458',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 30458): Canal Scene, Cheddleton (1920–1930)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 30458',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=30458&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_15796: {
+    id: 'pasttrack_w110_15796',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 15796): Reginald Mitchell (1925–1930)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 15796',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=15796&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6891: {
+    id: 'pasttrack_w110_6891',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6891): Borough Hotel, Trinity Street, Hanley (1935)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6891',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6891&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_31659: {
+    id: 'pasttrack_w110_31659',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 31659): Shelton Iron and Steel Works, Etruria (1939)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 31659',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=31659&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_21395: {
+    id: 'pasttrack_w110_21395',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 21395): National Fire Service, Hanley, Stoke on Trent (1941–1949)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 21395',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=21395&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_17612: {
+    id: 'pasttrack_w110_17612',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 17612): Norton Colliery, Ford Green (1860-1977) (1950–1960)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 17612',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=17612&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_30457: {
+    id: 'pasttrack_w110_30457',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 30457): Canal scene, Froghall, Kingsley (1950–1960)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 30457',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=30457&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6595: {
+    id: 'pasttrack_w110_6595',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6595): Parliament Row, Hanley (1958–1961)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6595',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6595&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_10675: {
+    id: 'pasttrack_w110_10675',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 10675): The Odeon Cinema, Trinity Street, Hanley (1959)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 10675',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=10675&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_24178: {
+    id: 'pasttrack_w110_24178',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 24178): William Woodall (15 October 1896)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 24178',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=24178&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6660: {
+    id: 'pasttrack_w110_6660',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6660): Ford Green Hall, Stoke-on-Trent (1946–1947)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6660',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6660&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6859: {
+    id: 'pasttrack_w110_6859',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6859): Chatterley Whitfield Valley, Stoke-on-Trent (1949–1951)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6859',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6859&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6873: {
+    id: 'pasttrack_w110_6873',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6873): Crate Makers. Brocksford Street, Fenton (1949)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6873',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6873&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_13334: {
+    id: 'pasttrack_w110_13334',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 13334): Canal wharf buildings, Cheddleton (1960–1970)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 13334',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=13334&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_13503: {
+    id: 'pasttrack_w110_13503',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 13503): Hazlehurst Canal Junction, near Endon (1960–1970)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 13503',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=13503&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_13521: {
+    id: 'pasttrack_w110_13521',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 13521): Hazlehurst Canal Junction, near Endon (1960–1970)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 13521',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=13521&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6658: {
+    id: 'pasttrack_w110_6658',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6658): North Staffordshire Royal Infirmary, Hartshill (1960–1961)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6658',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6658&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38504: {
+    id: 'pasttrack_w110_38504',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38504): Mitchell Memorial Theatre and Youth Centre, Broad Street, Hanley (1962–1965)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38504',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38504&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_32690: {
+    id: 'pasttrack_w110_32690',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 32690): St. Mark's Mission Church, Clough Street, Hanley (September 1963)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 32690',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=32690&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35904: {
+    id: 'pasttrack_w110_35904',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35904): Victoria Square, Hanley (September 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35904',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35904&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35946: {
+    id: 'pasttrack_w110_35946',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 35946): Wedgwood's Etruria works, Stoke-on-Trent (June 1963)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35946',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35946&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38313: {
+    id: 'pasttrack_w110_38313',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38313): Mitchell Memorial Theatre, Broad Street, Hanley (September 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38313',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38313&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38442: {
+    id: 'pasttrack_w110_38442',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38442): Hanley Salvation Army Citadel, Glass Street, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38442',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38442&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38620: {
+    id: 'pasttrack_w110_38620',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38620): Roman Catholic Church, Lower Foundry Street, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38620',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38620&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38625: {
+    id: 'pasttrack_w110_38625',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38625): Odeon Cinema, Trinity Street, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38625',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38625&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38719: {
+    id: 'pasttrack_w110_38719',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38719): Old Theatre Royal in Pall Mall, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38719',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38719&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38727: {
+    id: 'pasttrack_w110_38727',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 38727): Stafford Street, Lewis's store from Miles Bank, Hanley (October 1963)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38727',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38727&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_32500: {
+    id: 'pasttrack_w110_32500',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 32500): The New Post Office, Station Road, Stoke upon Trent (February 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 32500',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=32500&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_32678: {
+    id: 'pasttrack_w110_32678',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 32678): The Limes Maternity Hospital, Hartshill Road, Stoke-on-Trent (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 32678',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=32678&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33015: {
+    id: 'pasttrack_w110_33015',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33015): Stoke on Trent City Electricity and Destructor Works, Yeaman Street, Stoke-on-Trent (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33015',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33015&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33385: {
+    id: 'pasttrack_w110_33385',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33385): Ford Green station house, Stoke-on-Trent (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33385',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33385&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33451: {
+    id: 'pasttrack_w110_33451',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33451): Ford Green Road, Norton-in-the-Moors (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33451',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33451&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33452: {
+    id: 'pasttrack_w110_33452',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33452): The Potteries Die Company, Knypersley Road, Norton-in-the-Moors (May 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33452',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33452&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33453: {
+    id: 'pasttrack_w110_33453',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33453): Knypersley Road, Norton-in-the-Moors (1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33453',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33453&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33454: {
+    id: 'pasttrack_w110_33454',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33454): Flatts Road, Norton-in-the-Moors (May 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33454',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33454&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33502: {
+    id: 'pasttrack_w110_33502',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 33502): St. Bartholomew's Church, Norton in the Moors (June 1964)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33502',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33502&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33506: {
+    id: 'pasttrack_w110_33506',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33506): Norton in the Moors from Chell Heath Road (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33506',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33506&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35335: {
+    id: 'pasttrack_w110_35335',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35335): Port Vale Football Club, Burslem (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35335',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35335&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35782: {
+    id: 'pasttrack_w110_35782',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35782): Shelton Iron and Steel Works slag heaps, Stoke-on-Trent (May 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35782',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35782&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_36236: {
+    id: 'pasttrack_w110_36236',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 36236): Prince's Road, Hartshill and the Royal Infirmary, Stoke-on-Trent (August 1964)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 36236',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=36236&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38165: {
+    id: 'pasttrack_w110_38165',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38165): Sutton Dwellings Trust Estate Office, Sutton Drive, Stoke-on-Trent (August 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38165',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38165&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_50028: {
+    id: 'pasttrack_w110_50028',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 50028): Datestone, Brittain's Paper Mill, Cheddleton (1970–1979)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 50028',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=50028&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  potteries_w110_80: {
+    id: 'potteries_w110_80',
+    label: 'ThePotteries.org (walks/etruria/n.htm): Shelton Bar, Shelton Iron & Steel (1900–1999)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/n.htm (walks/etruria/iron.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/n.htm',
+  },
+  pasttrack_w110_50029: {
+    id: 'pasttrack_w110_50029',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 50029): Brittain's Paper Mill, Cheddleton (1980–1989)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 50029',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=50029&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_6624: {
+    id: 'pasttrack_w110_6624',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 6624): Prince Charles, City Museum & art Gallery, Hanley (3 June 1981)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 6624',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=6624&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_17395: {
+    id: 'pasttrack_w110_17395',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 17395): Mark XVI Spitfire at The Potteries Museum & Art Gallery (1986–2004)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 17395',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=17395&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  potteries_w110_84: {
+    id: 'potteries_w110_84',
+    label:
+      'ThePotteries.org (church/etruria/st_matthew.htm): St. Matthew C of E -Etruria, Hanley (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: church/etruria/st_matthew.htm (tour/etruria/059.jpg)',
+    url: 'https://www.thepotteries.org/church/etruria/st_matthew.htm',
+  },
+  potteries_w110_85: {
+    id: 'potteries_w110_85',
+    label:
+      'ThePotteries.org (church/etruria/wesleyan_etruria.htm): Wesleyan Chapel -Etruria, Hanley (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef:
+      'ThePotteries.org: church/etruria/wesleyan_etruria.htm (tour/etruria/061_chapel.jpg)',
+    url: 'https://www.thepotteries.org/church/etruria/wesleyan_etruria.htm',
+  },
+  potteries_w110_86: {
+    id: 'potteries_w110_86',
+    label:
+      'ThePotteries.org (shelton/lastday10.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: shelton/lastday10.htm (shelton/pics_april2000/lab.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday10.htm',
+  },
+  potteries_w110_87: {
+    id: 'potteries_w110_87',
+    label:
+      'ThePotteries.org (shelton/lastday12.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef:
+      'ThePotteries.org: shelton/lastday12.htm (shelton/pics_april2000/etruria_valley.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday12.htm',
+  },
+  potteries_w110_88: {
+    id: 'potteries_w110_88',
+    label:
+      'ThePotteries.org (shelton/lastday13.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: shelton/lastday13.htm (shelton/pics_april2000/st_augustine.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday13.htm',
+  },
+  potteries_w110_89: {
+    id: 'potteries_w110_89',
+    label:
+      'ThePotteries.org (shelton/lastday5.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef:
+      'ThePotteries.org: shelton/lastday5.htm (shelton/pics_april2000/new_old_bridge.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday5.htm',
+  },
+  potteries_w110_90: {
+    id: 'potteries_w110_90',
+    label:
+      'ThePotteries.org (shelton/lastday7.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: shelton/lastday7.htm (shelton/pics_april2000/track_rolls.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday7.htm',
+  },
+  potteries_w110_91: {
+    id: 'potteries_w110_91',
+    label:
+      'ThePotteries.org (shelton/lastday8.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: shelton/lastday8.htm (shelton/pics_april2000/rolls_section.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday8.htm',
+  },
+  potteries_w110_92: {
+    id: 'potteries_w110_92',
+    label:
+      'ThePotteries.org (shelton/lastday9.htm): Photographs of the Shelton Steel Works - taken on last day 27th April 2000 (27 April 2000)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: shelton/lastday9.htm (shelton/pics_april2000/works.jpg)',
+    url: 'https://www.thepotteries.org/shelton/lastday9.htm',
+  },
+  potteries_w110_93: {
+    id: 'potteries_w110_93',
+    label: 'ThePotteries.org (walks/ash_hall/3.htm): Job Meigh & the Ash Hall Estate (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/ash_hall/3.htm (walks/ash_hall/ash_hall.jpg)',
+    url: 'https://www.thepotteries.org/walks/ash_hall/3.htm',
+  },
+  potteries_w110_94: {
+    id: 'potteries_w110_94',
+    label:
+      'ThePotteries.org (walks/etruria/1.htm): Etruria Hall - home of Josiah Wedgwood (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/1.htm (walks/etruria/etruria_hall_front.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/1.htm',
+  },
+  potteries_w110_95: {
+    id: 'potteries_w110_95',
+    label:
+      "ThePotteries.org (walks/etruria/3.htm): The Round House and Wedgwood's factory (c.2000s)",
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/3.htm (walks/etruria/round_house.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/3.htm',
+  },
+  potteries_w110_96: {
+    id: 'potteries_w110_96',
+    label: 'ThePotteries.org (walks/etruria/4a.htm): Etruria Wesleyan Methodist Chapel (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/4a.htm (walks/etruria/chapel_front.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/4a.htm',
+  },
+  potteries_w110_97: {
+    id: 'potteries_w110_97',
+    label: 'ThePotteries.org (walks/etruria/7.htm): Shelton Bar Public House (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org: walks/etruria/7.htm (walks/etruria/shelton_bar_pub.jpg)',
+    url: 'https://www.thepotteries.org/walks/etruria/7.htm',
+  },
+  pasttrack_w110_16529: {
+    id: 'pasttrack_w110_16529',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 16529): Potteries Gentlemen pledge support for House of Industry scheme (1 February 1794)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 16529',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=16529&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35447: {
+    id: 'pasttrack_w110_35447',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 35447): Midwinter's Stylecraft Pottery, Navigation Road, Burslem (December 1963)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35447',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35447&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35483: {
+    id: 'pasttrack_w110_35483',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35483): The George Hotel, Burslem (November 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35483',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35483&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35743: {
+    id: 'pasttrack_w110_35743',
+    label:
+      "Staffordshire Past Track (Staffordshire Past Track ResourceID 35743): A G Richardson's Britannia Pottery, Cobridge (November 1963)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35743',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35743&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35744: {
+    id: 'pasttrack_w110_35744',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35744): Moorcroft Pottery, Sandbach Road, Cobridge (November 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35744',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35744&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35895: {
+    id: 'pasttrack_w110_35895',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35895): Robson Street, Hanley (September 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35895',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35895&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_36219: {
+    id: 'pasttrack_w110_36219',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 36219): Looking over Shelton from Harsthill Bank, Stoke-on-Trent (November 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 36219',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=36219&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38434: {
+    id: 'pasttrack_w110_38434',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38434): Clough Street, Hanley (September 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38434',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38434&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38510: {
+    id: 'pasttrack_w110_38510',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38510): Stafford Street, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38510',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38510&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38822: {
+    id: 'pasttrack_w110_38822',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38822): Trinity Street, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38822',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38822&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38823: {
+    id: 'pasttrack_w110_38823',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38823): Warner Street, Hanley (October 1963)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38823',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38823&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33380: {
+    id: 'pasttrack_w110_33380',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33380): Ford Green Road, Stoke-on-Trent (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33380',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33380&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33386: {
+    id: 'pasttrack_w110_33386',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33386): Ford Green Road, Stoke-on-Trent (May 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33386',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33386&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35137: {
+    id: 'pasttrack_w110_35137',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35137): Pittshill Station, Tunstall (May 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35137',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35137&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35338: {
+    id: 'pasttrack_w110_35338',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35338): Burslem Park (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35338',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35338&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_37958: {
+    id: 'pasttrack_w110_37958',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 37958): Hanley and Shelton from Hartshill Park, Stoke-on-Trent (June 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 37958',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=37958&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_38427: {
+    id: 'pasttrack_w110_38427',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 38427): Excavation for Charles Street shopping centre, Hanley (February 1964)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 38427',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=38427&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_35657: {
+    id: 'pasttrack_w110_35657',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 35657): Wolstanton Colliery from Middleport, Stoke-on-Trent (1966–1968)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 35657',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=35657&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  pasttrack_w110_33637: {
+    id: 'pasttrack_w110_33637',
+    label:
+      'Staffordshire Past Track (Staffordshire Past Track ResourceID 33637): Broad Sreet, Hanley (1982)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire Past Track ResourceID 33637',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?ResourceID=33637&PageIndex=1&SearchType=2&ThemeID=0',
+  },
+  potteries_w110_118: {
+    id: 'potteries_w110_118',
+    label: 'ThePotteries.org (walks/2_old_town_rd.htm): Old Town Road, Hanley (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef:
+      'ThePotteries.org: walks/2_old_town_rd.htm (walks/lost_roads/old_town__rd/1898.jpg)',
+    url: 'https://www.thepotteries.org/walks/2_old_town_rd.htm',
+  },
+  potteries_w110_119: {
+    id: 'potteries_w110_119',
+    label:
+      'ThePotteries.org (walks/lost_roads/34_cobridge.htm): Cobridge on the Potteries Loop Line (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef:
+      'ThePotteries.org: walks/lost_roads/34_cobridge.htm (loop_line/burslem/cobridge_1.jpg)',
+    url: 'https://www.thepotteries.org/walks/lost_roads/34_cobridge.htm',
+  },
+  potteries_w110_121: {
+    id: 'potteries_w110_121',
+    label:
+      'ThePotteries.org (walks/lost_roads/36_etruria.htm): Etruria on the Potteries Loop Line (c.2000s)',
+    repository: 'ThePotteries.org',
+    sourceTier: 'secondary',
+    archiveRef:
+      'ThePotteries.org: walks/lost_roads/36_etruria.htm (loop_line/hanley/tinkersclough_1947.jpg)',
+    url: 'https://www.thepotteries.org/walks/lost_roads/36_etruria.htm',
+  },
 } as const satisfies Record<string, SourceRecord>;
