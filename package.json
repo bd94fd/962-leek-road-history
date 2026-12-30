@@ -81,7 +81,7 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^4.1.4",
     "typescript": "^7.1.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
