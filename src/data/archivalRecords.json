@@ -9145,6 +9145,103 @@
       ],
       "transcriptionText": "Twenty-one verified statutory, parliamentary, and archival records underpinning Bucknall and Stoke-on-Trent’s community nursing and midwifery transformation: five foundational UK Acts (1902 Midwives, 1907 Notification of Births, 1918 Maternity and Child Welfare, 1936 Midwives, 1946 NHS), 1907 and 1939 Central Midwives Board rulebooks, seven TNA files covering Stoke-on-Trent’s salaried midwifery scheme, NHS aftercare, Penkhull nursery-nurse training, North Staffordshire Maternity Hospital, and District School of Nursing, four Commons debates (1908 infant mortality, 1944 Limes Maternity extension, 1957 welfare milk, 1959 gas-and-air analgesia for 33 of 37 Stoke midwives), Red Cross honours (1919, 1957), and the 1974 Bucknall Smoke Control Order scheduling Marychurch Road, Ruxley Road, and Werrington Road.",
       "notes": "Complements existing TNA MH 52/728, MH 52/733, and DT 33/1538 without duplication."
+    },
+    {
+      "id": "rec-abbey-cinema-leek-road-mace-carnival-1936-1964",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Electrical Review Vol. 118 No. 3050 (8 May 1936) p. 696 / IA leaf 35; Past Track 33151 (Oct 1964); MACE work52468 & work52470 (1937)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Electrical Review (8 May 1936, p. 696), Staffordshire Past Track (33151, Oct 1964), and Media Archive for Central England (MACE work52468 cross-referenced with work52470).",
+      "sourceUrl": "https://archive.org/details/sim_electrical-review_1936-05-08_118_3050/page/696/mode/1up",
+      "sourceIds": [
+        "ia_electrical_review_1936_05_08_abbey_cinema",
+        "pasttrack_33151",
+        "mace_work52468_stage_presentation_carnival_queens_1937",
+        "mace_archive"
+      ],
+      "transcriptionText": "The Electrical Review (8 May 1936, Vol. 118, No. 3050, p. 696 / IA leaf 35, 'New Work for Contractors') lists 'Abbey Hulton (STAFFORDSHIRE).—Cinema, Leek Road; Frederick G. Yorath.' (a building-scheme notice rather than proof of completed electrical installation). The Abbey Cinema operated on Leek Road, Abbey Hulton (1936–1961) before becoming Starland Bingo Hall, photographed by Bert Bentley in October 1964 (Past Track 33151). MACE work52468 (Stage Presentation of Carnival Queens at Hanley Park, 1937) is cross-referenced alongside work52470 (Carnival of the Queens, 1937) with the archive stock-change caveat across the 1937 carnival reels.",
+      "notes": "Notion Syncs #115 & #130 corridor leisure records. Companion Cinema Treasures, 1936 programme listing, Talke carnival transcriptions, and unviewed Young family MACE cluster remain strictly quarantined in src/data/secondaryLeads.json."
+    },
+    {
+      "id": "rec-hanley-sewage-works-trent-hay-engineering-1881-1999",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "VCH Staffs Vol. 8 pp. 157–173; The Engineer 20 May 1881 p. 366; Moore & Silcock (1909) Vol. II pp. 658–660, 722–726; The Narrow Gauge Illustrated No. 67 (Spring 1974) pp. 8–12; London Gazette L-55588-856 (20 Aug 1999)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Victoria County History of Staffordshire Vol. 8 (1963) pp. 157–173; The Engineer (20 May 1881, p. 366); Moore & Silcock, Sanitary Engineering 3rd ed. Vol. II (1909); Sydney A. Leleux, The Narrow Gauge Illustrated No. 67 (Spring 1974); The London Gazette Notice L-55588-856 (20 Aug 1999).",
+      "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.108819",
+      "sourceIds": [
+        "vch_staffs_vol8_hanley_charter",
+        "engineer_1881_05_20_hanley_trent_hay_sewage",
+        "ia_moore_silcock_1909_sanitary_engineering_vol2",
+        "ngrs_1974_leleux_hanley_sewage_narrow_gauge",
+        "lg_1999_55588_mill_farm_tank_sewer"
+      ],
+      "transcriptionText": "VCH Staffordshire Vol. 8 (pp. 157–173) records Hanley's late-1870s sewage-disposal works in Leek Road on the site of Trent Hay farm, conversion of the farmhouse into two workmen's dwellings, and 1907 extensions (kept distinct from the 1797 Abbey Mill Estate 'Trent Hay' meadow parcel). The Engineer (20 May 1881, p. 366) reports the 13 May 1881 Midland Counties district meeting where borough engineer Mr Lobley showed visiting engineers the recently opened Trent Hay sewage works (sewage tanks, pumping engines, filtration areas, intercepting-sewer system, and storm leap weirs at Etruria Vale) before his Hanley Town Hall paper. Moore & Silcock (1909, Vol. II, pp. 658–660, 722–726) publish Dr George Reid's July–Dec 1905 Hanley fine-grade saggar filter analyses (Table 111 & Fig. 481: suspended solids falling from 63.5 parts/100,000 in raw sewage and 7.6 in septic effluent to 0.25 at 1 ft depth, clarity rising from 0.5 in to over 24 in) and Willcox & Raikes / resident engineer Mr Makepeace's engineering profile (1.5M gpd dry-weather, 9M gpd storm via 4-foot barrel sewer, 9 acres of two-level bacteria beds [3¾ high-level, 5¼ low-level] 5 ft deep with broken blue brick and pottery saggars, and power-driven rail-mounted distributors built by Hartley & Co. of Stoke-upon-Trent with wire-rope wind counterbalancing). Sydney A. Leleux (Spring 1974, pp. 8–12 & Sheet No. 9) documents Hanley Works at SJ 887460 with 1 ft 11 in and 2 ft narrow-gauge railways, 1905 hand-trammed wagons, R. A. Lister 'R' type loco No. 11410 (1939, 'Leek Road Works', converted to 6 HP diesel c. 1970), 28 1948 steel wagons by Insull & Pointon of Tunstall (Nos. 1–6) and R. Evans of Hanley (Nos. 7–28), dirty-white pottery-waste sludge coating, and 1974 closure connecting to Strongford. London Gazette Notice L-55588-856 (20 Aug 1999, Ref. WA/UT/71334) records Severn Trent Water and Stoke City Council's proposed 4,250 m³ storage tank sewer closing three storm sewage overflows at Mill Farm, off Leek Road, and School Road, Abbey Hulton (separate from the 2004 B&Q scheme).",
+      "notes": "Notion Syncs #120, #121, #122 & #125 verified Hanley Sewage Works engineering records. Does not assert an exact 1870s construction year or 1797 meadow parcel continuity, and claims no link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-abbey-hulton-interwar-plans-gazette-clubs-1932-2026",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "Architects' Journal Vols. 76 & 78 (Aug 1932, Aug & Dec 1933); London Gazette Issues 35370, 40818, 44251, 47372, 47999, 54658 & Notices L-60105-1563110, 3398870, 4393683, 5149981",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Architects' Journal (3 Aug 1932 p. 147; 17 Aug 1933 p. 219; 7 Dec 1933 p. 743) and The London Gazette (1941–2026 Abbey Hulton / Leek Road corridor notices).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/44251/page/1965",
+      "sourceIds": [
+        "ia_architects_journal_1932_08_03_abbey_hulton",
+        "ia_architects_journal_1933_08_17_abbey_hulton",
+        "ia_architects_journal_1933_12_07_abbey_hulton",
+        "lg_1967_44251_procter_mill_farm",
+        "lg_1979_47999_leek_road_pelican_crossing",
+        "lg_1977_47372_cyril_walker_1383_leek_road",
+        "lg_2012_60105_abbey_hulton_fruit_flowers",
+        "lg_1997_54658_reginald_goodman_1339_leek_road",
+        "lg_1956_40818_john_reeves_abbey_bungalow",
+        "lg_1941_35370_arnold_bates_62_leek_road",
+        "lg_2019_3398870_abbey_hulton_suburban_club",
+        "lg_2023_4393683_abbey_hulton_sports_social_club",
+        "lg_2026_5149981_trent_country_club"
+      ],
+      "transcriptionText": "Building-plan notices in The Architects' Journal extend Abbey Hulton corridor coverage back to August 1932: 3 Aug 1932 (p. 147) — 4 houses on Abbey Road, Bucknall (W. Withington) and 2 houses on Leek Road, Abbey Hulton (Ball and Robinson); 17 Aug 1933 (p. 219) — 6 houses on Abbey Road (W. Withington), shops/house on Leek Road (N. Price, M. Price), 2 houses on Central Avenue (F. J. Williams), shop on Abbots Road (A. E. Goodwin), and 2 houses on Greasley Road (Gosling and Mayer); 7 Dec 1933 (p. 743) — 2 houses on Abbey Lane (W. Withington) and house and shop on Abbots Road (H. Twigg). Post-war London Gazette notices document Mrs. Kathleen May Procter (d. 28 Jan 1967), Scrap Metal Merchant at Mill Farm, Leek Road (Issue 44251, 17 Feb 1967); a 1979 Pelican crossing ~20m north of Whitehouse Road (Issue 47999, 9 Nov 1979); 35-year fruit-and-flower shop continuity at 1383 Leek Road from Cyril Walker (d. 7 Feb 1977, Issue 47372) to the 2012–2013 winding-up of Abbey Hulton Fruit and Flowers Limited / Spoilt for Choice (Co. 04914967, Notice L-60105-1563110); retired newsagent Reginald Arthur Goodman at 1339 Leek Road (d. 1 Sept 1996, Issue 54658); John Reeves at Abbey Bungalow, Leek Road (d. 27 Apr 1956, Issue 40818); Arnold Grosvenor Bates at '62, Leek Road, Abbey Hulton' (5 Dec 1941, Issue 35370 — corridor address record only, zero 962/Trent Terrace link); and three Abbey Hulton clubs: Suburban Club, Greasley Road (11141 R, cancelled Oct 2019, Notice 3398870), Sports and Social Club, Abbots Road (13771 R, cancelled June 2023, Notice 4393683), and Trent Country Club Limited (Co. 01544904, Abbey Farm, Birches Head Road, ST2 8DD, voluntary winding-up June 2026, Notice 5149981 — kept distinct from Grade II listed Abbey Farmhouse NHLE 1195823).",
+      "notes": "Notion Syncs #121, #123 & #127 corridor records. Strictly excludes unrelated modern personal bankruptcy notices (living individual DOB PII) and makes zero claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-abbey-hulton-tna-catalogue-records-1680-1943",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 6/386/11 (C5279511, 1680–1681); TNA MH 113/11/36 (C18047660, Aug 1872); TNA MAF 73/37/12 (C19975858, 1941–1943)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives Discovery catalogue entries C5279511, C18047660, and C19975858 (catalogue-only records awaiting Kew reading-room inspection).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C19975858",
+      "sourceIds": [
+        "tna_c6_386_11_brodhurst_v_mellor_1680",
+        "tna_mh113_11_36_ballard_burslem_abbey_hulton_1872",
+        "tna_maf73_37_12_staffs_xii_farm_survey"
+      ],
+      "transcriptionText": "Three verified catalogue-only TNA Discovery records for Abbey Hulton corridor context: (1) C 6/386/11 (C5279511, 1680–1681, Brodhurst v Mellor) naming Chancery defendants Richard Mellor and Thomas Mellor, gent, of Abbey Hulton, Staffordshire, over a Bradnop messuage contract (named Abbey Hulton gentry household record only, not a corridor property); (2) MH 113/11/36 (C18047660, August 1872), Dr Edward Ballard's Local Government Board sanitary report on the Burslem and Abbey Hulton Sub-District (p. 109), companion to MH 113/10/35 & 38; and (3) MAF 73/37/12 (C19975858, 1941–1943), Staffordshire XII OS map sheets annotated for the National Farm Survey, companion to MAF 32/606/117 (without claiming sheet XII.14 coverage or any 962 house link).",
+      "notes": "Notion Syncs #123 & #130 catalogue-only TNA entries. No sheet XII.14 coverage or 962 Leek Road / Trent Terrace claim is asserted."
+    },
+    {
+      "id": "rec-all-saints-leek-road-vch-1870-1913",
+      "recordType": "archive_slot",
+      "repositoryCode": "BHO",
+      "archiveReference": "VCH Staffordshire Vol. 8 (1963) pp. 154–157; Historic England NHLE 1245925",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Victoria County History of Staffordshire Vol. 8 (1963), pp. 154–157 (Hanley: Churches) and Historic England Grade II Listing 1245925.",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp154-157",
+      "sourceIds": [
+        "vch_staffs_vol8_hanley_churches",
+        "he_listed_1245925"
+      ],
+      "transcriptionText": "VCH Staffordshire Vol. 8 (pp. 154–157) traces All Saints, Leek Road at Joiners Square from the c. 1870 Joiner's Square Mission Room (known as East Vale or Eastwood Vale Mission in 1881–82) and the 1890 All Saints Mission Chapel through its 1911–1913 Gothic brick-and-stone rebuilding to the design of architect Gerald Horsley.",
+      "notes": "Notion Sync #120 corridor church record; makes no claim of any link to 962 Leek Road or Trent Terrace."
     }
   ],
   "followUpTasks": [

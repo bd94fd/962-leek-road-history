@@ -1093,7 +1093,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
       'Visit Victoria Hall on Bagnall Street and the neighbouring streets around Albion Street and Goodson Street in Hanley. While the old picture palaces have mostly vanished, Victoria Hall still hosts live music and crowds.',
     focalMapYear: 1938,
     galleryQuery: 'Cinema',
-    plateCount: 10,
+    plateCount: 11,
     lat: 53.0241,
     lon: -2.1763,
   },

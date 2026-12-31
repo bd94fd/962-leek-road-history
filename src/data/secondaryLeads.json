@@ -9516,6 +9516,112 @@
         }
       ],
       "notes": "Notion Sync #108 strictly quarantined unproven identity lead for John Frederick Matthews (1904, 17 Leek-road, Milton). Never merge into Trent Terrace / private 962 Leek Road house dossier resident records without corroborating age, family, and address continuity."
+    },
+    {
+      "id": "lead_sync115_cinema_treasures_abbey_cinema",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Cinema Treasures — Abbey Cinema, Leek Road, Abbey Hulton (1936–1961) & 1936 Programme Listing",
+      "sourceUrl": "https://cinematreasures.org/theaters/38547",
+      "retrievedDate": "2026-12-30",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Secondary cinema directory entry and 1936 programme listing describing the Abbey Cinema on Leek Road, Abbey Hulton (1936–1961, later Starland Bingo Hall).",
+        "Kept quarantined as secondary/catalogue-only context; primary corroboration in this archive relies on Bert Bentley's October 1964 photograph of Starland Bingo Hall (Past Track 33151) and The Electrical Review (8 May 1936, p. 696) building-scheme notice."
+      ],
+      "dates": [
+        "1936",
+        "1961"
+      ],
+      "personalNames": [
+        "Frederick G. Yorath"
+      ],
+      "placeNames": [
+        "Abbey Cinema, Leek Road, Abbey Hulton",
+        "Starland Bingo Hall, Leek Road, Abbey Hulton"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Past Track / The Electrical Review",
+          "reference": "Past Track 33151 (Oct 1964); The Electrical Review Vol. 118 No. 3050 (8 May 1936), p. 696",
+          "notes": "Community directory seating/programme details remain unverified against primary cinema licensing registers."
+        }
+      ],
+      "notes": "Notion Sync #115 quarantined secondary/catalogue-only lead (Cinema Treasures & 1936 programme listing)."
+    },
+    {
+      "id": "lead_sync115_talke_carnival_young_family_mace",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "MACE Catalogue — Talke Carnival Transcriptions & Unviewed Young Family Film Cluster (1937)",
+      "sourceUrl": "https://www.macearchive.org/search?keys=Talke+carnival+Young+family",
+      "retrievedDate": "2026-12-30",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Companion Sync #115 catalogue-only notes referencing Talke carnival transcriptions and an unviewed Young family MACE amateur-film cluster adjacent to the 1937 Hanley Park Carnival Queens reels (work52468 / work52470).",
+        "Strictly quarantined pending direct viewing of the Young family reels and primary provenance checks."
+      ],
+      "dates": [
+        "1937"
+      ],
+      "personalNames": [
+        "Young family"
+      ],
+      "placeNames": [
+        "Hanley Park",
+        "Talke",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Media Archive for Central England (MACE)",
+          "reference": "MACE work52468 & work52470 companion catalogue cluster",
+          "notes": "Unviewed footage and secondary Talke carnival transcriptions remain strictly quarantined."
+        }
+      ],
+      "notes": "Notion Sync #115 quarantined companion lead for Talke carnival transcriptions and unviewed Young family MACE cluster."
+    },
+    {
+      "id": "lead_sync130_abbey_hulton_roman_silver_coins",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "Numismatic Chronicle (1997) / Minerva Vol. 9.5 — Snippet-Only Abbey Hulton Roman Silver Coin Find Lead (40 Silver Coins / Glass Bottle / 1943–1996)",
+      "sourceUrl": "https://archive.org/details/sim_minerva_1998_9_5",
+      "retrievedDate": "2026-12-30",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Snippet-only references in lending-restricted Internet Archive volumes (Numismatic Chronicle 1997 / Minerva Vol. 9.5) mention an Abbey Hulton find of 40 Roman silver coins associated with a glass bottle and dates 1943–1996.",
+        "Strictly quarantined until full article pages and Portable Antiquities Scheme / Potteries Museum & Art Gallery accession records are inspected directly."
+      ],
+      "dates": [
+        "1943",
+        "1996",
+        "1997"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Numismatic Chronicle (1997) / Minerva Vol. 9.5",
+          "reference": "Lending-restricted Internet Archive snippet only",
+          "notes": "Requires full-text journal inspection or Potteries Museum & Art Gallery / PAS verification before any promotion."
+        }
+      ],
+      "notes": "Notion Sync #130 strictly quarantined snippet-only Roman silver coin find lead at Abbey Hulton."
     }
   ]
 }

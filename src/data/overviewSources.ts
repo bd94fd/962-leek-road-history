@@ -295,4 +295,15 @@ export const OVERVIEW_SOURCES = {
     accessNote:
       'Confirms Stoke-on-Trent Central 1950s electoral-register holdings (Ward 28, S.I. 1955/172), Stoke-on-Trent City Archives move to Potteries Museum & Art Gallery (ST1 3DW), and copying restrictions.',
   },
+  mace_work52468_stage_presentation_carnival_queens_1937: {
+    id: 'mace_work52468_stage_presentation_carnival_queens_1937',
+    label:
+      'MACE Archive (work52468, 1937): Stage Presentation of Carnival Queens at Hanley Park — companion reel to Carnival of the Queens (work52470)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'MACE work52468 (cross-referenced with work52470)',
+    url: 'https://www.macearchive.org/films/stage-presentation-carnival-queens-hanley-park-1937',
+    accessNote:
+      'Cross-referenced with MACE work52470 (Carnival of the Queens, 1937); note the catalogue stock-change caveat (mixed colour/monochrome stock across the 1937 carnival reels) and inspect footage directly before asserting frame-level Abbey Hulton attributions.',
+  },
 } satisfies Record<string, SourceRecord>;
