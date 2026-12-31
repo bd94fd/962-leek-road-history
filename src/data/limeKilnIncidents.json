@@ -9641,8 +9641,8 @@
       "lightCondition": "daylight",
       "roadSurface": "unknown",
       "reliabilityTier": "unverified_lead",
-      "summary": "Reader-reported collision involving a car and an ambulance at Lime Kiln lights (13:45 live blog update); official Staffordshire Police and West Midlands Ambulance Service statements remain pending.",
-      "statusNote": "USER-REPORTED / UNRESOLVED: Official police and ambulance confirmation pending. A reader-reported two-event sequence on 31 December 2026 has not been independently verified and is strictly recorded as a single unverified lead (never counted as two events).",
+      "summary": "Reader-reported collision involving an ambulance responding to a 999 call and a car at Lime Kiln lights (Beloud local-news aggregator snippet citing 12:07 p.m. and noting a woman in the car was taken to Royal Stoke University Hospital as a precaution; StokeonTrentLive 13:45 live blog update); direct Staffordshire Police and West Midlands Ambulance Service confirmation remains pending.",
+      "statusNote": "USER-REPORTED / UNRESOLVED: Direct Staffordshire Police and West Midlands Ambulance Service confirmation pending. Both the 13:45 StokeonTrentLive reader-reported live blog update and the Beloud local-news aggregator snippet (12:07 p.m. 999-response ambulance and car collision; woman taken to Royal Stoke University Hospital as a precaution) remain unverified and are strictly recorded as a single unverified lead (never counted as two events or promoted to confirmed counts).",
       "evidence": [
         {
           "type": "press",
@@ -9651,6 +9651,14 @@
           "publishedDate": "2026-12-31",
           "reliabilityTier": "unverified_lead",
           "notes": "Initial live update citing reader report; official emergency-service confirmation awaited."
+        },
+        {
+          "type": "press",
+          "title": "Beloud local-news aggregator snippet — Ambulance on 999 call and car collision at Lime Kiln lights (12:07 p.m.)",
+          "url": "https://www.beloud.com/city/350751",
+          "publishedDate": "2026-12-31",
+          "reliabilityTier": "unverified_lead",
+          "notes": "Secondary aggregator snippet reporting that an ambulance responding to a 999 call collided with a car at Lime Kiln lights at 12:07 p.m. on 31 December 2026 and that a woman in the car was taken to Royal Stoke University Hospital as a precaution; direct Staffordshire Police and West Midlands Ambulance Service confirmation remains pending."
         }
       ]
     }

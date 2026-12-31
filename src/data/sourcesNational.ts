@@ -21034,6 +21034,29 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Documents quarter-inch broken pottery saggars purifying in the top foot of bed depth, 1.5M gpd dry-weather / 9M gpd storm design via 4-foot barrel sewer, 9 acres of two-level bacteria beds (3¾ high-level, 5¼ low-level, 5 ft deep), and Hartley & Co. of Stoke-upon-Trent rail-mounted wire-rope counterbalanced distributors.',
   },
+  ia_b21358278_raikes_1908_hanley_sewage_works: {
+    id: 'ia_b21358278_raikes_1908_hanley_sewage_works',
+    label:
+      'Hugh Percival Raikes, The Design, Construction and Maintenance of Sewage Disposal Works (Archibald Constable & Co., 1908, pp. 294–301 & 383–388) — Hanley Sewage Works ¼-acre rectangular & Hartley & Son circular distributors (Figs. 60–63), General Plan (Fig. 70), four-weekly manager record forms (Fig. 71), and proposed central Laboratory & Recorder House (Fig. 72)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'IA b21358278 (Raikes 1908, pp. 294–301, 383–388; leaves n315–n321, n404–n409; Figs. 60–63, 70–72)',
+    url: 'https://archive.org/details/b21358278/page/n404/mode/1up',
+    accessNote:
+      'Wellcome-digitised 1908 engineering treatise reproduced "by permission of Messrs. Willcox & Raikes, Westminster and Birmingham" and "by permission of Messrs. Hartley & Co., Stoke-on-Trent". Visually verified: p. 294 (leaf n315, Fig. 60) photograph of "Hanley Distributor in Operation on ¼-Acre Rectangular Filter, Showing Sewage being Discharged in a Thin Film over the Whole Surface" with a worker beside the travelling sprayer; pp. 296–297 (leaves n317–n318, Figs. 61–62) ¼-acre Hanley distributor nozzles & splash plates and Motor House plan showing one electric motor driving two winding drums with wire ropes for four ¼-acre rectangular-bed distributors (Hartley & Co., Stoke-on-Trent); pp. 300–301 (leaf n321, Fig. 63) experimental Scott-Moncrieff circular distributor proved "somewhat cumbersome and costly to maintain" and was replaced by a power-driven circular distributor by Messrs. Hartley & Son, of Stoke-on-Trent with motor mounted directly on the arm (no driving ropes) and nozzles set in échelon with individual plug valves; p. 383 (leaf n404, Fig. 70) General Plan of Hanley Sewage Works (500-ft scale) mapping the meandering River Trent, Outfall Sewer, Detritus Tanks (1–3), Storage Tanks (A–B), Sludge Ejectors, High-Level & Low-Level Tanks (1–4) and Filter Beds (1–7), Main Supply/Effluent Carriers, and proposed Recorder House and Venturi meters at A and B; p. 385 (leaf n406, Fig. 71) printed headings of the four-weekly record forms kept by the Hanley Sewage Works Manager (gallons treated, sludge pressing, bacteria-bed flows, effluent analyses, maintenance expenses); pp. 386–388 (leaves n407–n409, Fig. 72 on p. 387) section and floor plans of the proposed three-level Laboratory and Recorder House for central control (30-inch and 15-inch Venturi meters, dial stop-cock, electrically pumped glass cylinder in office for instant visual effluent-colour checks). Important distinction: Figs. 70 and 72 depict a proposed central-control scheme, not proven as-built drawings.',
+  },
+  gutenberg_56735_easdale_1910_hanley_sewage_works: {
+    id: 'gutenberg_56735_easdale_1910_hanley_sewage_works',
+    label:
+      'W. C. Easdale, Sewage Disposal Works: Their Design and Construction (E. & F. N. Spon, 1910, pp. 135 & 140–143) — 1902 Hartley, Causton & Richmond circular distributor (Fig. 99a) and "Hanley" power-driven travelling distributor manufactured by Blakeborough & Sons (Fig. 105)',
+    repository: 'Project Gutenberg',
+    sourceTier: 'primary',
+    archiveRef: 'Project Gutenberg #56735 (Easdale 1910, pp. 135, 140–143; Figs. 99a & 105)',
+    url: 'https://www.gutenberg.org/cache/epub/56735/pg56735-images.html',
+    accessNote:
+      'Visually verified contemporary technical treatise (not original municipal plant drawings): p. 135 (Fig. 99a) records the Hartley, Causton & Richmond power-driven revolving distributor first erected at Hanley Sewage Works in 1902 on a large circular filter previously using a Scott-Moncrieff distributor; pp. 140–143 (Fig. 105) detail the "Hanley" Power-driven Travelling Distributor designed by Willcox & Raikes for Hanley, Fenton, and Ilkeston, manufactured by Messrs. Blakeborough & Sons, and in regular use at Hanley since 1902 — 200-foot filter beds, ~7 minutes per journey, 1,000,000 gallons per acre per day (1 gallon per square yard per dose, 200 doses/day, 1/5-inch film, 40 inches daily depth), ~1½ B.H.P. per acre electric drive, tapered pipe with ⅝-inch plug-cleaned nozzles ~3 inches apart, automatic one-way syphon reversal, and float-controlled low-flow cutout.',
+  },
   ngrs_1974_leleux_hanley_sewage_narrow_gauge: {
     id: 'ngrs_1974_leleux_hanley_sewage_narrow_gauge',
     label:
