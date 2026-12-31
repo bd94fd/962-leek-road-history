@@ -5,10 +5,17 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseSourceFiles, parseSourcesContent } from './lib/provenance.mjs';
 import {
+  extractStats19FromStream,
+  mergeStats19IntoDataset,
+  runCli as runStats19SyncCli,
+} from './research/sync-lime-kiln-stats19.mjs';
+import {
   DEFAULT_COMPARISON_PAIRS_PATH,
   DEFAULT_DATA_PATH,
   DEFAULT_IMAGE_MANIFEST_PATH,
   DEFAULT_IMAGE_VARIANTS_PATH,
+  DEFAULT_LIME_KILN_PATH,
+  DEFAULT_LIME_KILN_SCHEMA_PATH,
   DEFAULT_OVERVIEW_SOURCES_PATH,
   DEFAULT_SCHEMA_PATH,
   DEFAULT_SOURCES_PATH,
@@ -17,6 +24,7 @@ import {
   parseComparisonPairsFromSource,
   parseStorySamePlacePairIdsFromSource,
   validateArchivalDataset,
+  validateLimeKilnIncidentsDataset,
   validateStorySamePlaceSliders,
 } from './validate-records.mjs';
 
@@ -339,5 +347,98 @@ describe('validateStorySamePlaceSliders CI guard', () => {
           e.includes('wider_potteries_unpinned')
       )
     ).toBe(true);
+  });
+});
+
+describe('validateLimeKilnIncidentsDataset & STATS19 sync determinism', () => {
+  const schema = JSON.parse(fs.readFileSync(DEFAULT_LIME_KILN_SCHEMA_PATH, 'utf8'));
+  const liveDataset = JSON.parse(fs.readFileSync(DEFAULT_LIME_KILN_PATH, 'utf8'));
+  const definedSourceIds = loadDefinedSourceIds();
+
+  it('passes offline validation on the live src/data/limeKilnIncidents.json register', () => {
+    const errors = validateLimeKilnIncidentsDataset(liveDataset, schema, definedSourceIds);
+    expect(errors).toEqual([]);
+    expect(liveDataset.summary.stats19Baseline.collisions).toBe(268);
+    expect(liveDataset.summary.stats19Baseline.casualties).toBe(429);
+    expect(liveDataset.summary.stats19Baseline.vehicles).toBe(562);
+    expect(liveDataset.summary.stats19Baseline.fatal).toBe(0);
+    expect(liveDataset.summary.stats19Baseline.serious).toBe(30);
+    expect(liveDataset.summary.stats19Baseline.slight).toBe(238);
+    expect(liveDataset.summary.stats19Baseline.inDarkness).toBe(99);
+    expect(liveDataset.summary.stats19Baseline.wetDampIcy).toBe(116);
+  });
+
+  it('rejects duplicate stats19CollisionIndex and duplicate incident ids', () => {
+    const clone = structuredClone(liveDataset);
+    const dup = structuredClone(clone.incidents[0]);
+    clone.incidents.push(dup);
+    const errors = validateLimeKilnIncidentsDataset(clone, schema, definedSourceIds);
+    expect(errors.some((e) => e.includes('duplicate incident id'))).toBe(true);
+    expect(errors.some((e) => e.includes('duplicate STATS19 collision_index'))).toBe(true);
+  });
+
+  it('rejects drifted summary totals', () => {
+    const clone = structuredClone(liveDataset);
+    clone.summary.documentedIncidents += 1;
+    const errors = validateLimeKilnIncidentsDataset(clone, schema, definedSourceIds);
+    expect(errors.some((e) => e.includes('summary counts drifted'))).toBe(true);
+  });
+
+  it('rejects unknown sourceIds, #private/962 leaks, homonyms, and personal bankruptcy PII', () => {
+    const clone = structuredClone(liveDataset);
+    clone.incidents[0].evidence.push({
+      type: 'press',
+      title: 'Trent Terrace at 962 Leek Road (Bucknall, Lincolnshire)',
+      sourceId: 'nonexistent_source_id_xyz',
+      reliabilityTier: 'corroborated_press',
+      notes: 'Bankruptcy Order (2021) in personal insolvency for living resident.',
+    });
+    const errors = validateLimeKilnIncidentsDataset(clone, schema, definedSourceIds);
+    expect(errors.some((e) => e.includes('unknown sourceId'))).toBe(true);
+    expect(errors.some((e) => e.includes('#private/962 or Trent Terrace'))).toBe(true);
+    expect(errors.some((e) => e.includes('excluded homonym'))).toBe(true);
+    expect(errors.some((e) => e.includes('personal bankruptcy PII'))).toBe(true);
+  });
+
+  it('merges local STATS19 CSV idempotently across two consecutive runs while preserving manual evidence', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lkj-stats19-'));
+    const csvPath = path.join(tmpDir, 'sample-stats19.csv');
+    const outPath = path.join(tmpDir, 'limeKilnIncidents.json');
+
+    const csvContent = [
+      'collision_index,collision_year,collision_ref_no,location_easting_osgr,location_northing_osgr,longitude,latitude,police_force,collision_severity,number_of_vehicles,number_of_casualties,date,day_of_week,time,local_authority_district,local_authority_ons_district,local_authority_highway,local_authority_highway_current,first_road_class,first_road_number,road_type,speed_limit,junction_detail_historic,junction_detail,junction_control,second_road_class,second_road_number,pedestrian_crossing_human_control_historic,pedestrian_crossing_physical_facilities_historic,pedestrian_crossing,light_conditions,weather_conditions,road_surface_conditions',
+      '2025211643491,2025,211643491,389626,347373,-2.15612,53.02353,21,3,2,1,18/09/2025,5,18:29,-1,E06000021,E06000021,E06000021,3,52,6,30,-1,3,2,3,5009,-1,-1,5,1,1,1',
+      '1999219126026,1999,219126026,389580,347300,-2.1568,53.02287,21,1,1,1,29/11/1999,2,17:10,257,-1,-1,-1,3,5009,6,30,0,0,-1,6,0,0,0,0,4,1,2',
+    ].join('\n');
+    fs.writeFileSync(csvPath, csvContent, 'utf8');
+    fs.writeFileSync(outPath, fs.readFileSync(DEFAULT_LIME_KILN_PATH, 'utf8'), 'utf8');
+
+    await runStats19SyncCli(['--csv', csvPath, '--out', outPath]);
+    const afterFirst = fs.readFileSync(outPath, 'utf8');
+    await runStats19SyncCli(['--csv', csvPath, '--out', outPath]);
+    const afterSecond = fs.readFileSync(outPath, 'utf8');
+
+    expect(afterSecond).toBe(afterFirst);
+    const parsed = JSON.parse(afterSecond);
+    const matched = parsed.incidents.find((i) => i.stats19CollisionIndex === '2025211643491');
+    expect(matched?.evidence.some((e) => e.type === 'crashview')).toBe(true);
+    expect(matched?.evidence.some((e) => e.type === 'press')).toBe(true);
+
+    // Also verify extractStats19FromStream + mergeStats19IntoDataset directly
+    const { junctionRows, approachRows } = await extractStats19FromStream(
+      fs.createReadStream(csvPath, 'utf8'),
+      {
+        url: 'https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv',
+        sourceId: 'dft_stats19_collisions_1979_2025',
+        status: 'final',
+        title: 'DfT STATS19 Test',
+      }
+    );
+    expect(junctionRows).toHaveLength(1);
+    expect(approachRows).toHaveLength(1);
+    const merged = mergeStats19IntoDataset(parsed, junctionRows, approachRows);
+    expect(merged.summary.stats19Baseline.collisions).toBe(268);
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 });

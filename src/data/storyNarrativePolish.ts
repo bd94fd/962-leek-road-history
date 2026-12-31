@@ -4854,6 +4854,24 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Marks the Werrington Road neighbourhood where Bucknall’s 1972 Church Hall baby clinic ran and the 1974 Smoke Control Order cleared coal smoke.',
     },
   ],
+  'lime-kiln-junction-road-safety': [
+    {
+      file: 'pasttrack_1964_werrington_rd_finney_39146.png',
+      paragraphIndex: 2,
+      whatItShows:
+        'October 1964 Bert Bentley street view along Werrington Road beside Finney Gardens approaching Lime Kiln Junction.',
+      whyItMatters:
+        'Shows how narrow the post-war A52 approach remained five years after Parliament debated 432 casualties along the Stoke-to-Milton corridor.',
+    },
+    {
+      file: 'commons_2014_leek_road_a52_4068561.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'July 2014 photograph (Geograph 4068561) along the Leek Road and A52 approach feeding directly into Lime Kiln Junction.',
+      whyItMatters:
+        'Illustrates the busy arterial corridor studied in Stoke-on-Trent City Council road-safety assessments from 2005 to 2026.',
+    },
+  ],
 };
 
 /**

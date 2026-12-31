@@ -21628,4 +21628,77 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified TNA Discovery catalogue description only; original 1702 lease for possession and feoffment uninspected. Identifies Batehouse as Lower Brook-house and names Fords Field, Way Field, High Field, the Acres, the Salterley, the Barn, the Croft, Calf Croft, Little Meadow, and the Botham.',
   },
+  // Lime Kiln Junction Road-Safety Evidence Register (DfT STATS19, Stoke-on-Trent City Council, BBC News)
+  dft_stats19_collisions_1979_2025: {
+    id: 'dft_stats19_collisions_1979_2025',
+    label:
+      'Department for Transport (DfT) STATS19 — Road Casualty Statistics Collision Dataset (1979–2025 Final): 266 police-reported injury collisions within 75m of Lime Kiln Junction (OSGB36 389624, 347375)',
+    repository: 'Department for Transport (UK Open Data)',
+    sourceTier: 'official',
+    archiveRef: 'DfT STATS19 Collision CSV (1979–2025 Final)',
+    url: 'https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv',
+  },
+  dft_stats19_collisions_provisional_2026: {
+    id: 'dft_stats19_collisions_provisional_2026',
+    label:
+      'Department for Transport (DfT) STATS19 — Road Casualty Statistics Collision Dataset (Provisional 2026): 2 provisional mid-2026 police-reported injury collisions within 75m of Lime Kiln Junction',
+    repository: 'Department for Transport (UK Open Data)',
+    sourceTier: 'official',
+    archiveRef: 'DfT STATS19 Collision CSV (Provisional 2026)',
+    url: 'https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-provisional-2026.csv',
+  },
+  stoke_2007_junction_assessment_site10: {
+    id: 'stoke_2007_junction_assessment_site10',
+    label:
+      'Stoke-on-Trent City Council — North Staffordshire Road Network Junction Assessment Feasibility Study (20 July 2007), Site 10 (Lime Kiln Junction): 27 accidents in 50m radius during 2001–2005 (56 vehicles, 27 slight casualties, 2 pedestrian-involved), ranking among the 10 worst conurbation accident sites',
+    repository: 'Stoke-on-Trent City Council',
+    sourceTier: 'official',
+    archiveRef: 'North Staffs Road Network Junction Assessment (20 Jul 2007, Site 10)',
+    url: 'https://www.stoke.gov.uk/download/downloads/id/1673/north_staffs_road_network_junction_assessment_report_a.pdf',
+  },
+  stoke_2011_ltp3_p137: {
+    id: 'stoke_2011_ltp3_p137',
+    label:
+      'Stoke-on-Trent City Council — Local Transport Plan 3 (2011/12–2025/26), p. 137: Lime Kiln Junction corridor congestion, safety, and signal-management assessment',
+    repository: 'Stoke-on-Trent City Council',
+    sourceTier: 'official',
+    archiveRef: 'Stoke-on-Trent LTP3 (2011/12–2025/26), p. 137',
+    url: 'https://www.stoke.gov.uk/download/downloads/id/1656/stoke-on-trent_local_transport_plan_3_201112_-_202526.pdf#page=137',
+  },
+  stoke_2024_scoot7_signal_upgrade: {
+    id: 'stoke_2024_scoot7_signal_upgrade',
+    label:
+      'Stoke-on-Trent City Council — Green light for major signal upgrade to reduce congestion and minimise delays (1 August 2024): SCOOT 7 adaptive traffic-signal upgrade programme covering key junctions including Lime Kiln',
+    repository: 'Stoke-on-Trent City Council',
+    sourceTier: 'official',
+    archiveRef: 'Stoke-on-Trent News Release 1575 (1 Aug 2024)',
+    url: 'https://www.stoke.gov.uk/news/article/1575/green_light_for_major_signal_upgrade_to_reduce_congestion_and_minimise_delays',
+  },
+  stoke_2026_strategic_transport_assessment_p46: {
+    id: 'stoke_2026_strategic_transport_assessment_p46',
+    label:
+      'Stoke-on-Trent City Council — Strategic Transport Assessment (2026, EB-IT-03), p. 46: Lime Kiln Junction capacity, delay, and strategic highway network assessment',
+    repository: 'Stoke-on-Trent City Council',
+    sourceTier: 'official',
+    archiveRef: 'Stoke-on-Trent Strategic Transport Assessment (2026, EB-IT-03), p. 46',
+    url: 'https://www.stoke.gov.uk/download/downloads/id/3627/eb-it-03_stoke-on-trent_strategic_transport_assessment_2026_accessibility_version.pdf#page=46',
+  },
+  bbc_2023_leek_road_daniel_mclellan_death: {
+    id: 'bbc_2023_leek_road_daniel_mclellan_death',
+    label:
+      'BBC News — Fatal collision on Leek Road southwest of Lime Kiln Junction (9 December 2023, Daniel McLellan; STATS19 2023211385472, 351.5m SW approach context)',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News c7252kegl45o',
+    url: 'https://www.bbc.co.uk/news/articles/c7252kegl45o',
+  },
+  bbc_2023_leek_road_daniel_mclellan_court: {
+    id: 'bbc_2023_leek_road_daniel_mclellan_court',
+    label:
+      'BBC News — Court proceedings following the 9 December 2023 fatal Leek Road collision (Daniel McLellan; STATS19 2023211385472, 351.5m SW approach context)',
+    repository: 'BBC News',
+    sourceTier: 'secondary',
+    archiveRef: 'BBC News cj5g4dm179jo',
+    url: 'https://www.bbc.co.uk/news/articles/cj5g4dm179jo',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -21,7 +21,7 @@ describe('Wave 5 — Notion Sync #80 (Berry Hill, Fenton Vivian, 1853 Ivy House 
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
     expect(sourceArchives.pendingBudget).toBeGreaterThanOrEqual(5087);
-    expect(STORIES_COUNT).toBe(70);
+    expect(STORIES_COUNT).toBe(71);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(230);
 
     for (const sid of WAVE5_SOURCE_IDS) {

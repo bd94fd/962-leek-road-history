@@ -1375,6 +1375,26 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     lat: 53.0256,
     lon: -2.1374,
   },
+  {
+    id: 'lime-kiln-junction-road-safety',
+    title: 'Lime Kiln Junction: Seven Decades of Road Safety on Leek Road',
+    hook: 'Where the A52 meets Leek Road and Bucknall New Road, police logs record 268 injury crashes since 1979, yet the true lifetime total remains unknown.',
+    adventureId: 'coal-mills-secrets',
+    routeTier: 'extension',
+    themeIds: ['corridor'],
+    timelineEras: ['Post-War', 'Modern'],
+    era: '1934–2026',
+    landmarkId: 'limekiln-bank-1950s-aerial',
+    heroImageFile: 'potteries_1950s_aerial_limekiln_leek_road.png',
+    spotToday:
+      'Pause near the A52 and A5009 traffic lights at Lime Kiln Junction and watch four busy arterial streams meet beside the River Trent valley.',
+    preferredHistoricLayerId: 'nls-6inch',
+    focalMapYear: 1964,
+    galleryQuery: 'Bucknall',
+    plateCount: 3,
+    lat: 53.0218,
+    lon: -2.1592,
+  },
 ];
 // END GENERATED: STORY_SUMMARY_BASES
 

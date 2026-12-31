@@ -1,5 +1,7 @@
 import {
   ArrowRight,
+  BookOpen,
+  Calendar,
   Check,
   ExternalLink,
   Film,
@@ -8,15 +10,26 @@ import {
   Pause,
   Play,
   Share2,
+  ShieldAlert,
   SlidersHorizontal,
 } from 'lucide-react';
-import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  memo,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   formatAudioTime,
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
 } from '../contexts/audioTourTypes';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
+import { LIME_KILN_SUMMARY } from '../data/limeKilnSummary';
 import {
   LOCAL_STORY_SUMMARIES,
   type LocalStorySummary,
@@ -34,6 +47,7 @@ import { prefersReducedMotion } from '../utils/motion';
 import type { OfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
 import { filterPublicStories } from '../utils/publicVisibility';
+import { createRetryableLazy } from '../utils/retryableLazy';
 import {
   matchesTokenInHaystack,
   normalizeQuery,
@@ -48,6 +62,9 @@ import { EmptyFilterState } from './EmptyFilterState';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { TabErrorBoundary } from './TabErrorBoundary';
+
+const limeKilnSafetyDossierLazy = createRetryableLazy(() => import('./LimeKilnSafetyDossier'));
 
 type ProximityFilter = 'all' | WalkingProximityBand;
 
@@ -718,9 +735,131 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   const visibleFilms = showAllFilms && allFilms ? allFilms : FEATURED_VIDEOS;
   const showMobileSearchAndProximity =
     mobileFiltersOpen || Boolean(normalizedQuery) || proximityFilter !== 'all';
+  const [limeKilnDossierOpen, setLimeKilnDossierOpen] = useState(false);
+  const [limeKilnDossierRetryTick, setLimeKilnDossierRetryTick] = useState(0);
+
+  const handleOpenLimeKilnStory = useCallback(() => {
+    const publicIds = filterPublicStories(LOCAL_STORY_SUMMARIES).map((s) => s.id);
+    onOpenStory(LIME_KILN_SUMMARY.storyId, publicIds);
+  }, [onOpenStory]);
+
+  const handleJumpToLimeKilnMap = useCallback(() => {
+    onJumpToMapLandmark?.(LIME_KILN_SUMMARY.landmarkId, {
+      historic: 'nls-6inch',
+      opacity: 85,
+      comparisonMode: 'fade',
+    });
+  }, [onJumpToMapLandmark]);
 
   return (
     <>
+      {/* Prominent Lime Kiln Junction Road-Safety Research Feature Spotlight */}
+      <section
+        aria-labelledby="lime-kiln-spotlight-heading"
+        data-testid="lime-kiln-spotlight-card"
+        className="rounded-2xl bg-card-surface border border-potteries-brick/45 shadow-card p-4 sm:p-6 space-y-4"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso">
+                <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Road-Safety Research Feature</span>
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-muted text-ink-secondary border border-border-hairline">
+                <Calendar className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
+                <span>Last researched: {LIME_KILN_SUMMARY.lastResearchedLabel}</span>
+              </span>
+            </div>
+
+            <h2
+              id="lime-kiln-spotlight-heading"
+              className="font-serif text-xl sm:text-2xl font-semibold text-ink-primary leading-tight"
+            >
+              Lime Kiln Junction Road-Safety Dossier (A52 &times; A5009 &times; A5008)
+            </h2>
+
+            <p className="text-sm text-ink-secondary leading-relaxed">
+              <strong className="text-ink-primary">
+                {LIME_KILN_SUMMARY.documentedIncidents} documented incidents
+              </strong>{' '}
+              within {LIME_KILN_SUMMARY.radiusMetres}m ({LIME_KILN_SUMMARY.stats19Collisions}{' '}
+              official DfT STATS19 injury collisions, {LIME_KILN_SUMMARY.stats19Casualties}{' '}
+              casualties, 1979&ndash;mid-2026 provisional;{' '}
+              {LIME_KILN_SUMMARY.corroboratedPressIncidents} corroborated press;{' '}
+              {LIME_KILN_SUMMARY.unverifiedLeads} unverified lead).{' '}
+              <strong className="text-potteries-brick">True lifetime total: Unknown</strong> &mdash;
+              official figures omit damage-only shunts, unreported crashes, and individual pre-1979
+              incidents.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-expanded={limeKilnDossierOpen}
+            onClick={() => setLimeKilnDossierOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+          >
+            <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>
+              {limeKilnDossierOpen
+                ? 'Hide Interactive Road-Safety Dossier'
+                : 'Open Interactive Road-Safety Dossier'}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={handleOpenLimeKilnStory}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-surface-muted text-ink-primary border border-control-border hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <BookOpen className="w-4 h-4 shrink-0 text-potteries-brick" aria-hidden="true" />
+            <span>Read the Lime Kiln Story</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleJumpToLimeKilnMap}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <MapPin className="w-4 h-4 shrink-0 text-potteries-brick" aria-hidden="true" />
+            <span>View Junction on Map</span>
+          </button>
+        </div>
+      </section>
+
+      {limeKilnDossierOpen &&
+        (() => {
+          const LimeKilnSafetyDossier = limeKilnSafetyDossierLazy.getComponent();
+          return (
+            <TabErrorBoundary
+              variant="compact"
+              title="Could not load Lime Kiln Road-Safety Dossier"
+              description="Try again to open the interactive incident map, charts, and source register."
+              resetKey={`lime-kiln-dossier-${limeKilnDossierRetryTick}`}
+              onRetry={() => {
+                limeKilnSafetyDossierLazy.retry();
+                setLimeKilnDossierRetryTick((prev) => prev + 1);
+              }}
+            >
+              <Suspense
+                key={limeKilnDossierRetryTick}
+                fallback={
+                  <div className="rounded-2xl bg-surface-muted border border-border-hairline p-5 text-sm text-ink-secondary">
+                    Loading interactive Lime Kiln Junction Road-Safety Dossier…
+                  </div>
+                }
+              >
+                <LimeKilnSafetyDossier
+                  onClose={() => setLimeKilnDossierOpen(false)}
+                  onReadStory={handleOpenLimeKilnStory}
+                  onJumpToMainMap={handleJumpToLimeKilnMap}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          );
+        })()}
+
       {/* Photo-Forward Local Stories Feed (First below compact Hero) */}
       <section
         ref={storiesSectionRef}

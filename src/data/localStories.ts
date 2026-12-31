@@ -6002,6 +6002,73 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'ia_cmb_rules_1939_b32174044',
     ],
   },
+  'lime-kiln-junction-road-safety': {
+    routeTier: 'extension',
+    themeIds: ['corridor'],
+    timelineEras: ['Post-War', 'Modern'],
+    tone: 'investigative',
+    paragraphs: [
+      'Every commuter in eastern Stoke-on-Trent knows the pinch point at Lime Kiln lights. Four busy main arms meet here in a tight hollow above the River Trent. Traffic pours down from Hanley on Bucknall New Road, climbs from Stoke on Leek Road, and streams along the A52 between Bucknall and Werrington.',
+      'Long before modern computers logged collisions, local residents warned that this road corridor was dangerous. On 3 March 1954, a written reply in the House of Commons laid out the toll. Over twenty years, 314 people had been killed or injured between the lime kiln and Milton Cross Roads. That figure included ten deaths and seventy-three children.',
+      'Five years later, in July 1959, Parliament heard an even starker corridor total. Across the three-and-a-half-mile stretch from Stoke to Milton, 432 casualties had been counted since 1938. Fifteen people had died, and road widening had waited more than twenty years. Photographs taken in 1964 still show how narrow the approaches beside Werrington Road remained.',
+      'Modern digital crash records only begin in 1979, when national police returns became consistent. Within a strict 75-metre radius of the junction centre, official government logs record 268 personal-injury collisions up to mid-2026. Those crashes injured 429 people and involved 562 vehicles. Thirty collisions were classed as serious, while 238 were slight.',
+      'No single record tells the whole lifetime story of this crossroads. Official statistics only capture crashes where police recorded a human injury. Minor shunts, bent bumpers, near-misses, and unreported knocks never enter the tally. Individual pre-1979 crashes are also missing from digital tables, so the true lifetime total remains unknown.',
+      'Weather and light leave a clear pattern across the decades of data. Ninety-nine of the 268 official crashes happened after dark, when glare and signal reflections make turning traffic harder to judge. Another 116 took place on wet, damp, or icy tarmac, where braking distances stretch down the sloped approaches.',
+      'City transport engineers have studied the crossroads repeatedly over the past two decades. A May 2005 traffic survey measured peak delays of forty to ninety seconds on the approaches. In July 2007, a council feasibility report logged twenty-seven crashes inside fifty metres over five years. That placed Lime Kiln among the ten worst accident sites in North Staffordshire.',
+      'The crossroads also sits beside deadly stretches just beyond its seventy-five-metre ring. In November 1999, a fatal collision happened eighty-seven metres southwest on Leek Road. In December 2023, another fatal crash took place 351 metres further down the same approach. Researchers keep those approach tragedies separate so junction counts stay honest and clear.',
+      'Signals and road markings have evolved as traffic grew heavier. In August 2024, Stoke-on-Trent City Council announced an adaptive SCOOT 7 signal upgrade to cut delays across key city junctions, including Lime Kiln. Yet a 2026 strategic transport study still flagged the crossroads as a constrained pinch point. Meanwhile, local drivers still debate red-light running, right-turn phasing, and camera enforcement.',
+      'Even recent press reports show why careful checking matters. Between 2020 and 2026, local news covered several crossroads crashes not yet matched in police grids, plus a reader-reported collision on 31 December 2026 awaiting official confirmation. By separating verified police logs, corroborated press reports, and unverified leads, this archive lets every neighbour inspect the real evidence.',
+    ],
+    spotToday:
+      'Pause near the A52 and A5009 traffic lights at Lime Kiln Junction and watch four busy arterial streams meet beside the River Trent valley.',
+    didYouKnow:
+      'A 2007 city transport assessment listed this crossroads among North Staffordshire’s ten most collision-prone junctions. Back then, pedestrians still had no dedicated crossing stages.',
+    openQuestions: [
+      {
+        question:
+          'Which individual pre-1979 collisions made up the 314 casualties reported to Parliament between the lime kiln and Milton Cross Roads in 1954?',
+        clue: 'Staffordshire Sentinel microfilm (1934–1978) and Staffordshire Record Office coroner inquest registers should identify the individual crashes behind the 1954 and 1959 parliamentary totals.',
+      },
+      {
+        question:
+          'Has the August 2024 SCOOT 7 adaptive signal upgrade measurably reduced evening and right-turn collisions at Lime Kiln Junction?',
+        clue: 'Final 2026 and 2027 DfT STATS19 releases plus Stoke-on-Trent City Council signal-timing audits will show post-upgrade trends once published.',
+      },
+    ],
+    matchedFilms: [
+      {
+        kind: 'archive',
+        archive: 'MACE / BFI',
+        title: 'Look Around: 23.09.1964: The Potteries (1964)',
+        year: '1964',
+        url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+        matchNote:
+          'Captures Stoke-on-Trent street traffic in September 1964, the exact season Bert Bentley photographed the narrow Werrington Road approaches to Lime Kiln.',
+      },
+      {
+        kind: 'archive',
+        archive: 'MACE / BFI',
+        title: 'The Six Towns (1960)',
+        year: '1960',
+        url: 'https://www.macearchive.org/films/six-towns',
+        matchNote:
+          'Filmed just months after the July 1959 Commons debate over 432 casualties along the Stoke-to-Milton road corridor.',
+      },
+    ],
+    sourceIds: [
+      'dft_stats19_collisions_1979_2025',
+      'dft_stats19_collisions_provisional_2026',
+      'hansard_1954_03_03_vol524_leek_road',
+      'hansard_1959_07_22_vol609_stoke_milton_road',
+      'stoke_2007_junction_assessment_site10',
+      'stoke_2011_ltp3_p137',
+      'stoke_2024_scoot7_signal_upgrade',
+      'stoke_2026_strategic_transport_assessment_p46',
+      'bbc_2023_leek_road_daniel_mclellan_death',
+      'bbc_2023_leek_road_daniel_mclellan_court',
+      'commons_2014_a5009_junction_a52_4074863',
+    ],
+  },
 };
 
 export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {

@@ -88,7 +88,7 @@ describe('Stories #69 & #70 — Hanley Department Stores/Exchange & Bucknall Dis
   it('registers all 66 net-new primary/official sources and syncs live SOURCES_COUNT, STORIES_COUNT, and TIMELINE', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(6127);
-    expect(STORIES_COUNT).toBe(70);
+    expect(STORIES_COUNT).toBe(71);
     expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(70);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(230);
 
