@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "pendingBudget": 5455,
+  "pendingBudget": 5476,
   "captured": {
     "academic_hagger_1998_de_verdun_thesis": "20250123223908",
     "alan_godfrey_12_14": "20260215144210",
@@ -380,6 +380,9 @@
     "geograph_1486782": "20190901073708",
     "geograph_1498007": "20190831185701",
     "geograph_1500024": "20190831162654",
+    "geograph_2014_4068566": "20190318151259",
+    "geograph_2014_4068574": "20190318151244",
+    "geograph_2014_4068581": "20190318151230",
     "geograph_2482221": "20251017190353",
     "geograph_2483646": "20190529211748",
     "geograph_2485899": "20190529183628",
@@ -475,6 +478,7 @@
     "london_gazette_52622_birches_head_metric_1991": "20241103073521",
     "mace_1925_king_george_v_and_queen_mary_vis": "20240804112750",
     "mace_1978_left_right_and_centre_22051978_steel_industry": "20250217045305",
+    "ngrs_1974_leleux_hanley_sewage_narrow_gauge": "20260316124724",
     "nhle_1001328_hanley_park": "20241215015216",
     "nhle_1195844_hanley_cemetery_south_lodge": "20260108002908",
     "nhle_1220134_st_mark_shelton": "20260208080230",

@@ -21000,4 +21000,212 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Digitised 1939 Central Midwives Board rulebook governing salaried municipal midwives on the eve of the Second World War.',
   },
+  ia_electrical_review_1936_05_08_abbey_cinema: {
+    id: 'ia_electrical_review_1936_05_08_abbey_cinema',
+    label:
+      'The Electrical Review, Vol. 118, No. 3050 (8 May 1936, p. 696 / IA leaf 35, "New Work for Contractors") — Abbey Hulton (STAFFORDSHIRE): Cinema, Leek Road; Frederick G. Yorath',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Electrical Review Vol. 118 No. 3050 (8 May 1936) p. 696 / IA leaf 35 (sim_electrical-review_1936-05-08_118_3050)',
+    url: 'https://archive.org/details/sim_electrical-review_1936-05-08_118_3050/page/696/mode/1up',
+    accessNote:
+      'Respect the column caveat: listing under "New Work for Contractors" is a building-scheme notice rather than proof of completed electrical installation.',
+  },
+  engineer_1881_05_20_hanley_trent_hay_sewage: {
+    id: 'engineer_1881_05_20_hanley_trent_hay_sewage',
+    label:
+      'The Engineer (20 May 1881, p. 366) — 13 May 1881 Midland Counties district meeting of the Association of Municipal and Sanitary Engineers and Surveyors at Hanley; borough engineer Mr Lobley inspecting the recently opened Trent Hay sewage works',
+    repository: 'Cracow University of Technology Digital Repository (The Engineer)',
+    sourceTier: 'primary',
+    archiveRef: 'The Engineer, 20 May 1881, p. 366 (300000015952_A_v1)',
+    url: 'https://repozytorium.biblos.pk.edu.pl/redo/resources/35673/file/scans/OCR_rezultaty/300000015952_A_v1_200dpi_q60.pdf',
+    accessNote:
+      'Documents sewage tanks, pumping engines, filtration areas, intercepting-sewer system, and storm leap weirs at Etruria Vale shown by Mr Lobley before his Hanley Town Hall paper; does not assert an exact construction year or 1797 meadow parcel continuity.',
+  },
+  ia_moore_silcock_1909_sanitary_engineering_vol2: {
+    id: 'ia_moore_silcock_1909_sanitary_engineering_vol2',
+    label:
+      'Col. E. C. S. Moore & E. J. Silcock, Sanitary Engineering, 3rd ed., Vol. II (Batsford, 1909, pp. 658–660 & 722–726) — Dr George Reid July–Dec 1905 Hanley saggar filter analyses (Table 111, Fig. 481) and Willcox & Raikes / Mr Makepeace engineering profile',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Moore & Silcock (1909) Vol. II pp. 658–660, 722–726 (in.ernet.dli.2015.108819)',
+    url: 'https://archive.org/details/in.ernet.dli.2015.108819',
+    accessNote:
+      'Documents quarter-inch broken pottery saggars purifying in the top foot of bed depth, 1.5M gpd dry-weather / 9M gpd storm design via 4-foot barrel sewer, 9 acres of two-level bacteria beds (3¾ high-level, 5¼ low-level, 5 ft deep), and Hartley & Co. of Stoke-upon-Trent rail-mounted wire-rope counterbalanced distributors.',
+  },
+  ngrs_1974_leleux_hanley_sewage_narrow_gauge: {
+    id: 'ngrs_1974_leleux_hanley_sewage_narrow_gauge',
+    label:
+      'Sydney A. Leleux, The Narrow Gauge Illustrated No. 67 (Spring 1974, pp. 8–12 & Supplementary Drawing Sheet No. 9) — Hanley Sewage Works narrow-gauge railways (SJ 887460, 1 ft 11 in & 2 ft gauge, Lister No. 11410, 1948 Tunstall/Hanley wagons, 1974 Strongford trunk-sewer closure)',
+    repository: 'Narrow Gauge Railway Society (NGRS)',
+    sourceTier: 'primary',
+    archiveRef: 'The Narrow Gauge Illustrated No. 67 (Spring 1974), pp. 8–12 & Sheet No. 9',
+    url: 'https://www.ngrs.org/downloads/TNG.1-100/tng67-spring-1974.pdf',
+  },
+  lg_1999_55588_mill_farm_tank_sewer: {
+    id: 'lg_1999_55588_mill_farm_tank_sewer',
+    label:
+      'The London Gazette Notice L-55588-856 (20 August 1999, Ref. WA/UT/71334) — Severn Trent Water & Stoke City Council 4,250 m³ storage tank sewer closing three storm sewage overflows at Mill Farm, off Leek Road, and School Road, Abbey Hulton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice L-55588-856 (20 August 1999, Ref. WA/UT/71334)',
+    url: 'https://www.thegazette.co.uk/notice/L-55588-856',
+    accessNote: 'Separate from the 2004 B&Q Leek Road scheme.',
+  },
+  ia_architects_journal_1932_08_03_abbey_hulton: {
+    id: 'ia_architects_journal_1932_08_03_abbey_hulton',
+    label:
+      "The Architects' Journal, Vol. 76 (3 August 1932, p. 147) — 4 houses on Abbey Road, Bucknall for Mr. W. Withington and 2 houses on Leek Road, Abbey Hulton for Messrs. Ball and Robinson",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      "The Architects' Journal Vol. 76 (3 August 1932), p. 147 (sim_architects-journal_july-6-december-28-1932_76)",
+    url: 'https://archive.org/details/sim_architects-journal_july-6-december-28-1932_76/page/147/mode/1up',
+  },
+  ia_architects_journal_1933_08_17_abbey_hulton: {
+    id: 'ia_architects_journal_1933_08_17_abbey_hulton',
+    label:
+      "The Architects' Journal, Vol. 78 (17 August 1933, p. 219) — Abbey Road, Leek Road, Central Avenue, Abbots Road, and Greasley Road housing and shop plans (Withington, N. & M. Price, Williams, Goodwin, Gosling & Mayer)",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      "The Architects' Journal Vol. 78 (17 August 1933), p. 219 (sim_architects-journal_july-6-december-28-1933_78)",
+    url: 'https://archive.org/details/sim_architects-journal_july-6-december-28-1933_78/page/219/mode/1up',
+  },
+  ia_architects_journal_1933_12_07_abbey_hulton: {
+    id: 'ia_architects_journal_1933_12_07_abbey_hulton',
+    label:
+      "The Architects' Journal, Vol. 78 (7 December 1933, p. 743) — 2 houses on Abbey Lane, Abbey Hulton for Mr. W. Withington and a house and shop on Abbots Road for Mr. H. Twigg",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      "The Architects' Journal Vol. 78 (7 December 1933), p. 743 (sim_architects-journal_july-6-december-28-1933_78)",
+    url: 'https://archive.org/details/sim_architects-journal_july-6-december-28-1933_78/page/743/mode/1up',
+  },
+  lg_1967_44251_procter_mill_farm: {
+    id: 'lg_1967_44251_procter_mill_farm',
+    label:
+      'The London Gazette Issue 44251, p. 1965 (17 February 1967) — Estate notice for Mrs. Kathleen May Procter (d. 28 Jan 1967), Scrap Metal Merchant at Mill Farm, Leek Road, Abbey Hulton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44251, p. 1965 (17 February 1967)',
+    url: 'https://www.thegazette.co.uk/London/issue/44251/page/1965',
+  },
+  lg_1979_47999_leek_road_pelican_crossing: {
+    id: 'lg_1979_47999_leek_road_pelican_crossing',
+    label:
+      'The London Gazette Issue 47999, p. 14093 (9 November 1979) — Stoke-on-Trent City Council proposal for a Pelican crossing in Leek Road ~20m north of Whitehouse Road',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47999, p. 14093 (9 November 1979)',
+    url: 'https://www.thegazette.co.uk/London/issue/47999/page/14093',
+  },
+  lg_1977_47372_cyril_walker_1383_leek_road: {
+    id: 'lg_1977_47372_cyril_walker_1383_leek_road',
+    label:
+      'The London Gazette Issue 47372, p. 14096 (1977) — Estate notice for Cyril Walker (111 Leek Road, Hanley, late of 1383 Leek Road, Retail Fruit Merchant, d. 7 Feb 1977)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47372, p. 14096',
+    url: 'https://www.thegazette.co.uk/London/issue/47372/page/14096',
+  },
+  lg_2012_60105_abbey_hulton_fruit_flowers: {
+    id: 'lg_2012_60105_abbey_hulton_fruit_flowers',
+    label:
+      'The London Gazette Notice L-60105-1563110 (2012–2013) — Winding-up of Abbey Hulton Fruit and Flowers Limited / Spoilt for Choice (Co. 04914967, 1383 Leek Road)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice L-60105-1563110 (Co. 04914967)',
+    url: 'https://www.thegazette.co.uk/notice/L-60105-1563110',
+  },
+  lg_1997_54658_reginald_goodman_1339_leek_road: {
+    id: 'lg_1997_54658_reginald_goodman_1339_leek_road',
+    label:
+      'The London Gazette Issue 54658, p. 891 (22 January 1997) — Estate notice for Reginald Arthur Goodman (d. 1 Sept 1996), retired newsagent, 1339 Leek Road',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 54658, p. 891 (22 January 1997)',
+    url: 'https://www.thegazette.co.uk/London/issue/54658/page/891',
+  },
+  lg_1956_40818_john_reeves_abbey_bungalow: {
+    id: 'lg_1956_40818_john_reeves_abbey_bungalow',
+    label:
+      'The London Gazette Issue 40818, p. 3851 (1956) — Estate notice for John Reeves (d. 27 Apr 1956) of Abbey Bungalow, Leek Road',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 40818, p. 3851',
+    url: 'https://www.thegazette.co.uk/London/issue/40818/page/3851',
+  },
+  lg_1941_35370_arnold_bates_62_leek_road: {
+    id: 'lg_1941_35370_arnold_bates_62_leek_road',
+    label:
+      "The London Gazette Issue 35370, p. 6963 (5 December 1941) — Arnold Grosvenor Bates of '62, Leek Road, Abbey Hulton' (corridor address record only; no 962 Leek Road or Trent Terrace link)",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 35370, p. 6963 (5 December 1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35370/page/6963',
+    accessNote:
+      'Corridor address record only with zero claim of any link to 962 Leek Road or Trent Terrace.',
+  },
+  lg_2019_3398870_abbey_hulton_suburban_club: {
+    id: 'lg_2019_3398870_abbey_hulton_suburban_club',
+    label:
+      'The London Gazette Notice 3398870 (October 2019) — Cancellation of Abbey Hulton Suburban Club, Greasley Road (Register No. 11141 R)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice 3398870 (Register No. 11141 R)',
+    url: 'https://www.thegazette.co.uk/notice/3398870',
+  },
+  lg_2023_4393683_abbey_hulton_sports_social_club: {
+    id: 'lg_2023_4393683_abbey_hulton_sports_social_club',
+    label:
+      'The London Gazette Notice 4393683 (June 2023) — Cancellation of Abbey Hulton Sports and Social Club, Abbots Road (Register No. 13771 R)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice 4393683 (Register No. 13771 R)',
+    url: 'https://www.thegazette.co.uk/notice/4393683',
+  },
+  lg_2026_5149981_trent_country_club: {
+    id: 'lg_2026_5149981_trent_country_club',
+    label:
+      'The London Gazette Notice 5149981 (June 2026) — Voluntary winding-up of Trent Country Club Limited (Co. 01544904, Abbey Farm, Birches Head Road, ST2 8DD)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Notice 5149981 (Co. 01544904)',
+    url: 'https://www.thegazette.co.uk/notice/5149981',
+    accessNote: 'Keep strictly distinct from Grade II listed Abbey Farmhouse (NHLE 1195823).',
+  },
+  tna_maf73_37_12_staffs_xii_farm_survey: {
+    id: 'tna_maf73_37_12_staffs_xii_farm_survey',
+    label:
+      'The National Archives MAF 73/37/12 (1941–1943, catalogue-only) — Staffordshire XII OS map sheets annotated for the National Farm Survey (companion to MAF 32/606/117)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MAF 73/37/12 (Discovery C19975858)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19975858',
+    accessNote:
+      'Catalogue-only Kew portfolio record; companion to MAF 32/606/117 without claiming OS sheet XII.14 coverage or any link to 962 Leek Road.',
+  },
+  tna_mh113_11_36_ballard_burslem_abbey_hulton_1872: {
+    id: 'tna_mh113_11_36_ballard_burslem_abbey_hulton_1872',
+    label:
+      'The National Archives MH 113/11/36 (August 1872, catalogue-only) — Dr Edward Ballard Local Government Board sanitary report on the Burslem and Abbey Hulton Sub-District (p. 109)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 113/11/36 (Discovery C18047660)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18047660',
+    accessNote: 'Catalogue-only companion to Dr Edward Ballard 1872 reports MH 113/10/35 & 38.',
+  },
+  tna_c6_386_11_brodhurst_v_mellor_1680: {
+    id: 'tna_c6_386_11_brodhurst_v_mellor_1680',
+    label:
+      'The National Archives C 6/386/11 (1680–1681, catalogue-only) — Chancery suit Brodhurst v Mellor naming defendants Richard Mellor and Thomas Mellor, gent, of Abbey Hulton, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 6/386/11 (Discovery C5279511)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5279511',
+    accessNote:
+      'Catalogue-only Chancery suit over a Bradnop messuage contract; named Abbey Hulton gentry household record only, not a corridor property.',
+  },
 } as const satisfies Record<string, SourceRecord>;

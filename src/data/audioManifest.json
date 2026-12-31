@@ -1616,137 +1616,137 @@
     "story:hanley-park-and-joiners-square": {
       "male": {
         "src": "/audio/male/story-hanley-park-and-joiners-square.mp3",
-        "durationSec": 236.52,
+        "durationSec": 246.26,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.48
+            "startSec": 0.0,
+            "endSec": 5.16
           },
           {
-            "startSec": 6.08,
-            "endSec": 22.35
+            "startSec": 5.76,
+            "endSec": 21.16
           },
           {
-            "startSec": 22.77,
-            "endSec": 41.86
+            "startSec": 21.58,
+            "endSec": 41.89
           },
           {
-            "startSec": 42.28,
-            "endSec": 56.39
+            "startSec": 42.31,
+            "endSec": 58.5
           },
           {
-            "startSec": 56.81,
-            "endSec": 72.04
+            "startSec": 58.92,
+            "endSec": 74.75
           },
           {
-            "startSec": 72.46,
-            "endSec": 89.2
+            "startSec": 75.17,
+            "endSec": 91.47
           },
           {
-            "startSec": 89.62,
-            "endSec": 103.63
+            "startSec": 91.89,
+            "endSec": 104.96
           },
           {
-            "startSec": 104.05,
-            "endSec": 118.88
+            "startSec": 105.38,
+            "endSec": 119.33
           },
           {
-            "startSec": 119.3,
-            "endSec": 138.99
+            "startSec": 119.75,
+            "endSec": 138.08
           },
           {
-            "startSec": 139.41,
-            "endSec": 155.79
+            "startSec": 138.5,
+            "endSec": 165.89
           },
           {
-            "startSec": 156.21,
-            "endSec": 171.82
+            "startSec": 166.31,
+            "endSec": 182.63
           },
           {
-            "startSec": 172.24,
-            "endSec": 188.16
+            "startSec": 183.05,
+            "endSec": 198.43
           },
           {
-            "startSec": 188.58,
-            "endSec": 206.1
+            "startSec": 198.85,
+            "endSec": 215.3
           },
           {
-            "startSec": 206.52,
-            "endSec": 220.72
+            "startSec": 215.72,
+            "endSec": 231.08
           },
           {
-            "startSec": 221.14,
-            "endSec": 236.52
+            "startSec": 231.5,
+            "endSec": 246.26
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-hanley-park-and-joiners-square.mp3",
-        "durationSec": 220.87,
+        "durationSec": 232.39,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.77
+            "startSec": 0.0,
+            "endSec": 4.79
           },
           {
-            "startSec": 5.37,
-            "endSec": 20.05
+            "startSec": 5.39,
+            "endSec": 20.69
           },
           {
-            "startSec": 20.47,
-            "endSec": 40.67
+            "startSec": 21.11,
+            "endSec": 39.54
           },
           {
-            "startSec": 41.09,
-            "endSec": 55
+            "startSec": 39.96,
+            "endSec": 54.14
           },
           {
-            "startSec": 55.42,
-            "endSec": 70.2
+            "startSec": 54.56,
+            "endSec": 69.28
           },
           {
-            "startSec": 70.62,
-            "endSec": 86.49
+            "startSec": 69.7,
+            "endSec": 84.4
           },
           {
-            "startSec": 86.91,
-            "endSec": 98.72
+            "startSec": 84.82,
+            "endSec": 98.08
           },
           {
-            "startSec": 99.14,
-            "endSec": 112.52
+            "startSec": 98.5,
+            "endSec": 112.22
           },
           {
-            "startSec": 112.94,
-            "endSec": 130.66
+            "startSec": 112.64,
+            "endSec": 130.26
           },
           {
-            "startSec": 131.08,
-            "endSec": 145.41
+            "startSec": 130.68,
+            "endSec": 156.3
           },
           {
-            "startSec": 145.83,
-            "endSec": 160.4
+            "startSec": 156.72,
+            "endSec": 171.09
           },
           {
-            "startSec": 160.82,
-            "endSec": 174.92
+            "startSec": 171.51,
+            "endSec": 186.12
           },
           {
-            "startSec": 175.34,
-            "endSec": 191.56
+            "startSec": 186.54,
+            "endSec": 202.59
           },
           {
-            "startSec": 191.98,
-            "endSec": 205.88
+            "startSec": 203.01,
+            "endSec": 217.51
           },
           {
-            "startSec": 206.3,
-            "endSec": 220.87
+            "startSec": 217.93,
+            "endSec": 232.39
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:deep-pit-sneyd-and-mossfield-disasters": {
@@ -6536,225 +6536,257 @@
     "story:corridor-sewage-destructor-baths": {
       "male": {
         "src": "/audio/male/story-corridor-sewage-destructor-baths.mp3",
-        "durationSec": 252.88,
+        "durationSec": 341.75,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.82
+            "startSec": 0.0,
+            "endSec": 5.16
           },
           {
-            "startSec": 6.42,
-            "endSec": 28.67
+            "startSec": 5.76,
+            "endSec": 26.67
           },
           {
-            "startSec": 29.09,
-            "endSec": 50.32
+            "startSec": 27.09,
+            "endSec": 47.81
           },
           {
-            "startSec": 50.74,
-            "endSec": 71.6
+            "startSec": 48.23,
+            "endSec": 72.53
           },
           {
-            "startSec": 72.02,
-            "endSec": 91.32
+            "startSec": 72.95,
+            "endSec": 93.32
           },
           {
-            "startSec": 91.74,
-            "endSec": 112.71
+            "startSec": 93.74,
+            "endSec": 114.69
           },
           {
-            "startSec": 113.13,
-            "endSec": 132.01
+            "startSec": 115.11,
+            "endSec": 136.5
           },
           {
-            "startSec": 132.43,
-            "endSec": 153.19
+            "startSec": 136.92,
+            "endSec": 154.61
           },
           {
-            "startSec": 153.61,
-            "endSec": 175.84
+            "startSec": 155.03,
+            "endSec": 174.23
           },
           {
-            "startSec": 176.26,
-            "endSec": 197.55
+            "startSec": 174.65,
+            "endSec": 202.79
           },
           {
-            "startSec": 197.97,
-            "endSec": 224.21
+            "startSec": 203.21,
+            "endSec": 226.75
           },
           {
-            "startSec": 224.63,
-            "endSec": 252.88
+            "startSec": 227.17,
+            "endSec": 248.42
+          },
+          {
+            "startSec": 248.84,
+            "endSec": 273.18
+          },
+          {
+            "startSec": 273.6,
+            "endSec": 304.71
+          },
+          {
+            "startSec": 305.13,
+            "endSec": 341.75
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-sewage-destructor-baths.mp3",
-        "durationSec": 236.28,
+        "durationSec": 326.92,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.18
+            "startSec": 0.0,
+            "endSec": 5.24
           },
           {
-            "startSec": 5.78,
-            "endSec": 26.37
+            "startSec": 5.84,
+            "endSec": 26.81
           },
           {
-            "startSec": 26.79,
-            "endSec": 46.39
+            "startSec": 27.23,
+            "endSec": 48.14
           },
           {
-            "startSec": 46.81,
-            "endSec": 67.69
+            "startSec": 48.56,
+            "endSec": 72.9
           },
           {
-            "startSec": 68.11,
-            "endSec": 86.76
+            "startSec": 73.32,
+            "endSec": 92.75
           },
           {
-            "startSec": 87.18,
-            "endSec": 106.31
+            "startSec": 93.17,
+            "endSec": 112.2
           },
           {
-            "startSec": 106.73,
-            "endSec": 123.97
+            "startSec": 112.62,
+            "endSec": 132.2
           },
           {
-            "startSec": 124.39,
-            "endSec": 144.59
+            "startSec": 132.62,
+            "endSec": 148.7
           },
           {
-            "startSec": 145.01,
-            "endSec": 165.64
+            "startSec": 149.12,
+            "endSec": 168.45
           },
           {
-            "startSec": 166.06,
-            "endSec": 186.65
+            "startSec": 168.87,
+            "endSec": 196.24
           },
           {
-            "startSec": 187.07,
-            "endSec": 209.91
+            "startSec": 196.66,
+            "endSec": 216.71
           },
           {
-            "startSec": 210.33,
-            "endSec": 236.28
+            "startSec": 217.13,
+            "endSec": 238.57
+          },
+          {
+            "startSec": 238.99,
+            "endSec": 261.82
+          },
+          {
+            "startSec": 262.24,
+            "endSec": 291.77
+          },
+          {
+            "startSec": 292.19,
+            "endSec": 326.92
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:corridor-cinemas-dance-halls": {
       "male": {
         "src": "/audio/male/story-corridor-cinemas-dance-halls.mp3",
-        "durationSec": 210.38,
+        "durationSec": 228.68,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.77
+            "startSec": 0.0,
+            "endSec": 3.9
           },
           {
-            "startSec": 4.37,
-            "endSec": 21.97
+            "startSec": 4.5,
+            "endSec": 21.74
           },
           {
-            "startSec": 22.39,
-            "endSec": 41.84
+            "startSec": 22.16,
+            "endSec": 42.3
           },
           {
-            "startSec": 42.26,
-            "endSec": 55.93
+            "startSec": 42.72,
+            "endSec": 55.86
           },
           {
-            "startSec": 56.35,
-            "endSec": 73.35
+            "startSec": 56.28,
+            "endSec": 73.41
           },
           {
-            "startSec": 73.77,
-            "endSec": 92.93
+            "startSec": 73.83,
+            "endSec": 92.62
           },
           {
-            "startSec": 93.35,
-            "endSec": 118.41
+            "startSec": 93.04,
+            "endSec": 111.26
           },
           {
-            "startSec": 118.83,
-            "endSec": 132.16
+            "startSec": 111.68,
+            "endSec": 138.97
           },
           {
-            "startSec": 132.58,
-            "endSec": 146.83
+            "startSec": 139.39,
+            "endSec": 151.76
           },
           {
-            "startSec": 147.25,
-            "endSec": 169.66
+            "startSec": 152.18,
+            "endSec": 165.86
           },
           {
-            "startSec": 170.08,
-            "endSec": 191.19
+            "startSec": 166.28,
+            "endSec": 188.95
           },
           {
-            "startSec": 191.61,
-            "endSec": 210.38
+            "startSec": 189.37,
+            "endSec": 209.79
+          },
+          {
+            "startSec": 210.21,
+            "endSec": 228.68
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-cinemas-dance-halls.mp3",
-        "durationSec": 195.57,
+        "durationSec": 213.86,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.68
+            "startSec": 0.0,
+            "endSec": 3.62
           },
           {
-            "startSec": 4.28,
-            "endSec": 20.75
+            "startSec": 4.22,
+            "endSec": 20.77
           },
           {
-            "startSec": 21.17,
-            "endSec": 41.16
+            "startSec": 21.19,
+            "endSec": 40.5
           },
           {
-            "startSec": 41.58,
-            "endSec": 53.44
+            "startSec": 40.92,
+            "endSec": 53.54
           },
           {
-            "startSec": 53.86,
-            "endSec": 68.98
+            "startSec": 53.96,
+            "endSec": 69.83
           },
           {
-            "startSec": 69.4,
-            "endSec": 86.21
+            "startSec": 70.25,
+            "endSec": 87.95
           },
           {
-            "startSec": 86.63,
-            "endSec": 112.02
+            "startSec": 88.37,
+            "endSec": 104.95
           },
           {
-            "startSec": 112.44,
-            "endSec": 125.23
+            "startSec": 105.37,
+            "endSec": 128.62
           },
           {
-            "startSec": 125.65,
-            "endSec": 138.73
+            "startSec": 129.04,
+            "endSec": 141.71
           },
           {
-            "startSec": 139.15,
-            "endSec": 158.38
+            "startSec": 142.13,
+            "endSec": 154.99
           },
           {
-            "startSec": 158.8,
-            "endSec": 177.42
+            "startSec": 155.41,
+            "endSec": 175.54
           },
           {
-            "startSec": 177.84,
-            "endSec": 195.57
+            "startSec": 175.96,
+            "endSec": 195.1
+          },
+          {
+            "startSec": 195.52,
+            "endSec": 213.86
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:botteslow-manor-brook-house": {
@@ -7312,113 +7344,137 @@
     "story:abbey-hulton-interwar-estates-sutton-dwellings": {
       "male": {
         "src": "/audio/male/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
-        "durationSec": 264.81,
+        "durationSec": 366.19,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.75
+            "startSec": 0.0,
+            "endSec": 2.81
           },
           {
-            "startSec": 3.35,
-            "endSec": 21.67
+            "startSec": 3.41,
+            "endSec": 29.44
           },
           {
-            "startSec": 22.09,
-            "endSec": 53.13
+            "startSec": 29.86,
+            "endSec": 60.77
           },
           {
-            "startSec": 53.55,
-            "endSec": 78.28
+            "startSec": 61.19,
+            "endSec": 84.77
           },
           {
-            "startSec": 78.7,
-            "endSec": 101.01
+            "startSec": 85.19,
+            "endSec": 108.85
           },
           {
-            "startSec": 101.43,
-            "endSec": 123.09
+            "startSec": 109.27,
+            "endSec": 130.41
           },
           {
-            "startSec": 123.51,
-            "endSec": 149.17
+            "startSec": 130.83,
+            "endSec": 156.69
           },
           {
-            "startSec": 149.59,
-            "endSec": 171.93
+            "startSec": 157.11,
+            "endSec": 178.08
           },
           {
-            "startSec": 172.35,
-            "endSec": 201.88
+            "startSec": 178.5,
+            "endSec": 209.23
           },
           {
-            "startSec": 202.3,
-            "endSec": 218.7
+            "startSec": 209.65,
+            "endSec": 237.81
           },
           {
-            "startSec": 219.12,
-            "endSec": 242.67
+            "startSec": 238.23,
+            "endSec": 255.13
           },
           {
-            "startSec": 243.09,
-            "endSec": 264.81
+            "startSec": 255.55,
+            "endSec": 280.63
+          },
+          {
+            "startSec": 281.05,
+            "endSec": 303.29
+          },
+          {
+            "startSec": 303.71,
+            "endSec": 335.16
+          },
+          {
+            "startSec": 335.58,
+            "endSec": 366.19
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
-        "durationSec": 243.62,
+        "durationSec": 338.68,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 2.75
+            "startSec": 0.0,
+            "endSec": 2.83
           },
           {
-            "startSec": 3.35,
-            "endSec": 19.77
+            "startSec": 3.43,
+            "endSec": 27.17
           },
           {
-            "startSec": 20.19,
-            "endSec": 48.9
+            "startSec": 27.59,
+            "endSec": 55.15
           },
           {
-            "startSec": 49.32,
-            "endSec": 72.77
+            "startSec": 55.57,
+            "endSec": 79.53
           },
           {
-            "startSec": 73.19,
-            "endSec": 92.49
+            "startSec": 79.95,
+            "endSec": 101.73
           },
           {
-            "startSec": 92.91,
-            "endSec": 112.26
+            "startSec": 102.15,
+            "endSec": 122.12
           },
           {
-            "startSec": 112.68,
-            "endSec": 136.79
+            "startSec": 122.54,
+            "endSec": 146.6
           },
           {
-            "startSec": 137.21,
-            "endSec": 156.7
+            "startSec": 147.02,
+            "endSec": 167.16
           },
           {
-            "startSec": 157.12,
-            "endSec": 182.68
+            "startSec": 167.58,
+            "endSec": 193.24
           },
           {
-            "startSec": 183.1,
-            "endSec": 198.07
+            "startSec": 193.66,
+            "endSec": 220.35
           },
           {
-            "startSec": 198.49,
-            "endSec": 222.49
+            "startSec": 220.77,
+            "endSec": 235.66
           },
           {
-            "startSec": 222.91,
-            "endSec": 243.62
+            "startSec": 236.08,
+            "endSec": 258.09
+          },
+          {
+            "startSec": 258.51,
+            "endSec": 278.16
+          },
+          {
+            "startSec": 278.58,
+            "endSec": 308.48
+          },
+          {
+            "startSec": 308.9,
+            "endSec": 338.68
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:corridor-colour-glaze-chemical-works": {

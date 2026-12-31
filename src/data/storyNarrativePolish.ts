@@ -1549,7 +1549,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       paragraphIndex: 8,
       whatItShows: 'Grade II listed All Saints Church rising above Joiners Square in January 2002.',
       whyItMatters:
-        'Shows the Victorian stone spire that watched over potters, boatmen, and shoppers crossing the junction.',
+        'Shows the Gothic brick-and-stone church rebuilt by architect Gerald Horsley in 1911–1913 on the site of the c. 1870 mission room.',
     },
     {
       file: 'commons_2012_looking_towards_joiners_square_3236146.jpg',
@@ -3907,7 +3907,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-sewage-destructor-baths': [
     {
       file: 'commons_2024_caldon_canal_northwood_7769322.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
         'A May 2024 view of the Caldon Canal and towpath beside Cromer Road in Northwood.',
       whyItMatters:
@@ -3915,7 +3915,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'bfa_1935_epw047618_flint_mill_and_refuse.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'A 1935 aerial view of the municipal refuse destructor and flint mill off Federation Road in Burslem.',
       whyItMatters:
@@ -3923,21 +3923,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_50157675748.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows: 'Hanley Sewage Works along Leek Road photographed in the 1970s.',
       whyItMatters:
         'Shows the Leek Road treatment site where Dr George Reid and engineers Willcox and Raikes built their pioneering bacterial filter beds in 1905.',
     },
     {
       file: 'commons_2011_caldon_canal_northwood_2483503.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 13,
       whatItShows: 'The Caldon Canal at Northwood approaching Cromer Road Bridge in May 2011.',
       whyItMatters:
         "Contrasts today's restored blue-green canal towpath with the long municipal struggle to keep North Staffordshire's rivers and streams clean.",
     },
     {
       file: 'pasttrack_1964_33015_stoke_on_trent_city_electricity_and.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'Stoke-on-Trent City Electricity and Destructor Works on Yeaman Street in June 1964.',
       whyItMatters:
@@ -3970,8 +3970,16 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Documents a classic neighbourhood picture palace that packed in Fenton crowds alongside Hanley’s Capitol.',
     },
     {
+      file: 'pasttrack_1964_starland_bingo_hall_leek_road_abbey_hulton_33151.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'October 1964 Bert Bentley photograph of Starland Bingo Hall on Leek Road, Abbey Hulton.',
+      whyItMatters:
+        'Shows the former 1936 Abbey Cinema just three years after it closed as a picture house and reopened for bingo.',
+    },
+    {
       file: 'pasttrack_1952_dance_troops_at_victoria_hall_hanl_24871.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'Early 1950s photograph of dance troupes performing under the lights of Victoria Hall, Hanley.',
       whyItMatters:
@@ -3979,7 +3987,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1953_audience_at_the_victoria_hall_hanl_47732.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'October 1953 photograph of a full audience packed inside Victoria Hall, Hanley.',
       whyItMatters:
@@ -3987,7 +3995,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_queen_s_cinema_palace_jupiter_street_35409.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'May 1964 Bert Bentley photograph of Queen’s Cinema Palace on Jupiter Street, Smallthorne.',
       whyItMatters:
@@ -3995,7 +4003,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2024_aerial_view_of_hanley_town_hall.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'September 2024 aerial view of Hanley Town Hall beside Victoria Hall and the Hanley Cultural Quarter.',
       whyItMatters:
@@ -4011,7 +4019,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1959_10675_the_odeon_cinema_trinity_street_hanl.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows: 'The Odeon Cinema on Trinity Street in Hanley in 1959.',
       whyItMatters:
         'It shows a bustling post-war Hanley picture palace during the golden era of Saturday and Sunday cinema nights.',
@@ -4387,7 +4395,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_hamilton_infants_school_33014.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'A June 1964 Bert Bentley view of Hamilton Infants School near Birches Head and Abbey Hulton.',
       whyItMatters:
@@ -4395,7 +4403,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_carmountside_junior_high_school_beard_grov_33147.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'An October 1964 Bert Bentley photograph of Carmountside Junior High School on Beard Grove, Abbey Hulton.',
       whyItMatters:
@@ -4403,7 +4411,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'A February 2007 modern comparison view of interwar municipal housing along Eaves Lane in Abbey Hulton.',
       whyItMatters:

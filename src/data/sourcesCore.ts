@@ -1082,11 +1082,13 @@ export const CORE_SOURCES = {
   vch_staffs_vol8_hanley_charter: {
     id: 'vch_staffs_vol8_hanley_charter',
     label:
-      'VCH Staffordshire Vol. 8 pp. 157–173 (Hanley 1857 Charter of Incorporation & Local Government)',
+      "VCH Staffordshire Vol. 8 pp. 157–173 (Hanley 1857 Charter, Local Government & Public Services — late-1870s sewage-disposal works in Leek Road on Trent Hay farm, farmhouse converted into two workmen's dwellings, and 1907 extensions)",
     repository: 'British History Online',
     sourceTier: 'secondary',
-    archiveRef: 'VCH Staffs Vol. 8 pp. 157–173',
+    archiveRef: 'VCH Staffs Vol. 8 (1963) pp. 157–173',
     url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp157-173',
+    accessNote:
+      'Keep the late-1870s Trent Hay farm sewage-works site distinct from the 1797 Abbey Mill Estate "Trent Hay" meadow parcel unless proven identical.',
   },
   sro_bv6_b28: {
     id: 'sro_bv6_b28',
@@ -1206,7 +1208,7 @@ export const CORE_SOURCES = {
   vch_staffs_vol8_hanley_churches: {
     id: 'vch_staffs_vol8_hanley_churches',
     label:
-      'VCH Staffordshire Vol. 8 pp. 154–157 (Hanley: Churches — 1845 Northwood parish creation & 1848–1849 Holy Trinity construction)',
+      "VCH Staffordshire Vol. 8 pp. 154–157 (Hanley: Churches — 1845 Northwood parish creation, 1848–1849 Holy Trinity, and All Saints, Leek Road from c. 1870 Joiner's Square Mission Room / 1881–82 East Vale or Eastwood Vale Mission / 1890 Mission Chapel to Gerald Horsley's 1911–1913 Gothic rebuilding)",
     repository: 'British History Online',
     sourceTier: 'secondary',
     archiveRef: 'VCH Staffs Vol. 8 pp. 154–157',

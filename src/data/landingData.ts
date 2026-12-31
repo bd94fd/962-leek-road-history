@@ -6,11 +6,11 @@ import type { VideoLink } from './types';
  * OVERVIEW_CONTEXT_ITEMS, heroManifest.json, heroVariant.json, or all 20 films.
  * Exact parity with overviewData.ts is verified in unit tests.
  */
-export const GALLERY_COUNT = 3526;
+export const GALLERY_COUNT = 3529;
 
-export const SOURCES_COUNT = 6128;
+export const SOURCES_COUNT = 6153;
 
-export const VIDEOS_COUNT = 28;
+export const VIDEOS_COUNT = 29;
 
 export const STORIES_COUNT = 70;
 
@@ -27,8 +27,8 @@ export const FEATURED_VIDEOS: readonly VideoLink[] = [
     channel: 'MACE / BFI Replay',
     url: 'https://www.macearchive.org/films/carnival-queens-1937',
     description:
-      '4m 18s colour/silent archival newsreel (MACE work52470) featuring Abbey Hulton Queens processions.',
-    sourceIds: ['mace_archive'],
+      '4m 18s colour/silent archival newsreel (MACE work52470) featuring Abbey Hulton Queens processions; cross-referenced with companion reel work52468 (note mixed colour/monochrome stock-change caveat across the 1937 carnival reels).',
+    sourceIds: ['mace_archive', 'mace_work52468_stage_presentation_carnival_queens_1937'],
   },
   {
     title: 'The Six Towns (1960)',

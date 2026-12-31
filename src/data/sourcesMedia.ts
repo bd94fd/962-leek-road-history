@@ -23528,4 +23528,37 @@ export const MEDIA_SOURCES = {
       'ThePotteries.org: walks/lost_roads/36_etruria.htm (loop_line/hanley/tinkersclough_1947.jpg)',
     url: 'https://www.thepotteries.org/walks/lost_roads/36_etruria.htm',
   },
+  geograph_2014_4068581: {
+    id: 'geograph_2014_4068581',
+    label:
+      'Geograph 4068581 (12 July 2014, JThomas): New housing off Leek Road — Johnsons Wharf new-build development and show-home signage off the A52 Leek Road (SJ8946)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068581 (SJ8946, 53.019285, -2.163787)',
+    url: 'https://www.geograph.org.uk/photo/4068581',
+    accessNote:
+      'CC BY-SA 2.0 by JThomas (12 July 2014). Wider A52 Leek Road corridor context (~1.0–1.1 km SSW of Trent Terrace); no link to 962 Leek Road.',
+  },
+  geograph_2014_4068566: {
+    id: 'geograph_2014_4068566',
+    label:
+      'Geograph 4068566 (12 July 2014, JThomas): Car sales on Leek Road — Q Motors Car Sales & Repairs at the Leek Road / Trentmill Road corner (SJ8946)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068566 (SJ8946, 53.018655, -2.164232)',
+    url: 'https://www.geograph.org.uk/photo/4068566',
+    accessNote:
+      'CC BY-SA 2.0 by JThomas (12 July 2014). Wider A52 Leek Road corridor context (~1.0–1.1 km SSW of Trent Terrace); no link to 962 Leek Road.',
+  },
+  geograph_2014_4068574: {
+    id: 'geograph_2014_4068574',
+    label:
+      'Geograph 4068574 (12 July 2014, JThomas): Houses on Trentmill Road — interwar semi-detached red-brick houses just off the A52 Leek Road (SJ8946)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4068574 (SJ8946, 53.018745, -2.163934)',
+    url: 'https://www.geograph.org.uk/photo/4068574',
+    accessNote:
+      'CC BY-SA 2.0 by JThomas (12 July 2014). Wider A52 Leek Road corridor context (~1.0–1.1 km SSW of Trent Terrace); no link to 962 Leek Road.',
+  },
 } as const satisfies Record<string, SourceRecord>;

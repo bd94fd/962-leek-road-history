@@ -8,7 +8,7 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
  * hoist all 1,761 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
-export const GALLERY_COUNT = 3526;
+export const GALLERY_COUNT = 3529;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
@@ -146,8 +146,8 @@ export const VIDEOS: VideoLink[] = [
     channel: 'MACE / BFI Replay',
     url: 'https://www.macearchive.org/films/carnival-queens-1937',
     description:
-      '4m 18s colour/silent archival newsreel (MACE work52470) featuring Abbey Hulton Queens processions.',
-    sourceIds: ['mace_archive'],
+      '4m 18s colour/silent archival newsreel (MACE work52470) featuring Abbey Hulton Queens processions; cross-referenced with companion reel work52468 (note mixed colour/monochrome stock-change caveat across the 1937 carnival reels).',
+    sourceIds: ['mace_archive', 'mace_work52468_stage_presentation_carnival_queens_1937'],
   },
   {
     title: 'The Six Towns (1960)',
@@ -361,5 +361,13 @@ export const VIDEOS: VideoLink[] = [
     description:
       'Behind-the-scenes Hanley strongroom tour with City Archivist Rebecca Jackson showing the Bert Bentley collection, plans, and reading room.',
     sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Stage Presentation of Carnival Queens at Hanley Park (1937)',
+    channel: 'MACE Archive',
+    url: 'https://www.macearchive.org/films/stage-presentation-carnival-queens-hanley-park-1937',
+    description:
+      '1937 Hanley Park carnival stage-presentation reel (MACE work52468), cross-referenced alongside Carnival of the Queens (work52470) with the archive stock-change caveat.',
+    sourceIds: ['mace_work52468_stage_presentation_carnival_queens_1937'],
   },
 ];
