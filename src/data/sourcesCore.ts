@@ -54,6 +54,8 @@ export const CORE_SOURCES = {
     sourceTier: 'secondary',
     archiveRef: '3 & 4 Vict. c. 116 (VCH Staffs Vol. 8 pp. 142–154)',
     url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154',
+    accessNote:
+      'VCH Staffs Vol. 8 pp. 142–154 contain zero occurrences of "Trent Terrace" or "Abbey Road" and apply strictly to the wider Hanley–Bucknall corridor, never as direct evidence for the 41-bay terrace.',
   },
   vch_staffs_vol3_hulton_abbey: {
     id: 'vch_staffs_vol3_hulton_abbey',

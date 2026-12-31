@@ -136,10 +136,10 @@
     "story:turnpike-road-and-buses": {
       "male": {
         "src": "/audio/male/story-turnpike-road-and-buses.mp3",
-        "durationSec": 211.99,
+        "durationSec": 290.22,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.69
           },
           {
@@ -152,45 +152,57 @@
           },
           {
             "startSec": 47.7,
-            "endSec": 66.22
+            "endSec": 65.0
           },
           {
-            "startSec": 66.64,
-            "endSec": 85.33
+            "startSec": 65.42,
+            "endSec": 84.75
           },
           {
-            "startSec": 85.75,
-            "endSec": 106.02
+            "startSec": 85.17,
+            "endSec": 114.7
           },
           {
-            "startSec": 106.44,
-            "endSec": 128.64
+            "startSec": 115.12,
+            "endSec": 144.45
           },
           {
-            "startSec": 129.06,
-            "endSec": 146.64
+            "startSec": 144.87,
+            "endSec": 163.56
           },
           {
-            "startSec": 147.06,
-            "endSec": 176.57
+            "startSec": 163.98,
+            "endSec": 184.25
           },
           {
-            "startSec": 176.99,
-            "endSec": 195.81
+            "startSec": 184.67,
+            "endSec": 206.87
           },
           {
-            "startSec": 196.23,
-            "endSec": 211.99
+            "startSec": 207.29,
+            "endSec": 224.87
+          },
+          {
+            "startSec": 225.29,
+            "endSec": 254.8
+          },
+          {
+            "startSec": 255.22,
+            "endSec": 274.04
+          },
+          {
+            "startSec": 274.46,
+            "endSec": 290.22
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-turnpike-road-and-buses.mp3",
-        "durationSec": 201.4,
+        "durationSec": 273.86,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.73
           },
           {
@@ -203,38 +215,50 @@
           },
           {
             "startSec": 44.88,
-            "endSec": 61.09
+            "endSec": 61.18
           },
           {
-            "startSec": 61.51,
-            "endSec": 80.84
+            "startSec": 61.6,
+            "endSec": 78.71
           },
           {
-            "startSec": 81.26,
-            "endSec": 101.03
+            "startSec": 79.13,
+            "endSec": 105.46
           },
           {
-            "startSec": 101.45,
-            "endSec": 122.23
+            "startSec": 105.88,
+            "endSec": 133.55
           },
           {
-            "startSec": 122.65,
-            "endSec": 139.69
+            "startSec": 133.97,
+            "endSec": 153.3
           },
           {
-            "startSec": 140.11,
-            "endSec": 168.4
+            "startSec": 153.72,
+            "endSec": 173.49
           },
           {
-            "startSec": 168.82,
-            "endSec": 186.76
+            "startSec": 173.91,
+            "endSec": 194.69
           },
           {
-            "startSec": 187.18,
-            "endSec": 201.4
+            "startSec": 195.11,
+            "endSec": 212.15
+          },
+          {
+            "startSec": 212.57,
+            "endSec": 240.86
+          },
+          {
+            "startSec": 241.28,
+            "endSec": 259.22
+          },
+          {
+            "startSec": 259.64,
+            "endSec": 273.86
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:narrowboats-caldon-canal": {
@@ -872,10 +896,10 @@
     "story:coal-miners-under-bucknall": {
       "male": {
         "src": "/audio/male/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 307.46,
+        "durationSec": 340.5,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.71
           },
           {
@@ -888,57 +912,61 @@
           },
           {
             "startSec": 49.05,
-            "endSec": 70.87
+            "endSec": 81.68
           },
           {
-            "startSec": 71.29,
-            "endSec": 91.92
+            "startSec": 82.1,
+            "endSec": 103.92
           },
           {
-            "startSec": 92.34,
-            "endSec": 112.6
+            "startSec": 104.34,
+            "endSec": 124.97
           },
           {
-            "startSec": 113.02,
-            "endSec": 158.01
+            "startSec": 125.39,
+            "endSec": 145.65
           },
           {
-            "startSec": 158.43,
-            "endSec": 177.52
+            "startSec": 146.07,
+            "endSec": 191.05
           },
           {
-            "startSec": 177.94,
-            "endSec": 196.84
+            "startSec": 191.47,
+            "endSec": 210.56
           },
           {
-            "startSec": 197.26,
-            "endSec": 216.61
+            "startSec": 210.98,
+            "endSec": 229.88
           },
           {
-            "startSec": 217.03,
-            "endSec": 240.75
+            "startSec": 230.3,
+            "endSec": 249.65
           },
           {
-            "startSec": 241.17,
-            "endSec": 263.57
+            "startSec": 250.07,
+            "endSec": 273.79
           },
           {
-            "startSec": 263.99,
-            "endSec": 289.68
+            "startSec": 274.21,
+            "endSec": 296.61
           },
           {
-            "startSec": 290.1,
-            "endSec": 307.46
+            "startSec": 297.03,
+            "endSec": 322.72
+          },
+          {
+            "startSec": 323.14,
+            "endSec": 340.5
           }
         ],
-        "revision": 7
+        "revision": 8
       },
       "female": {
         "src": "/audio/female/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 281.97,
+        "durationSec": 312.39,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.45
           },
           {
@@ -951,50 +979,54 @@
           },
           {
             "startSec": 43.71,
-            "endSec": 63.78
+            "endSec": 73.71
           },
           {
-            "startSec": 64.2,
-            "endSec": 81.8
+            "startSec": 74.13,
+            "endSec": 94.2
           },
           {
-            "startSec": 82.22,
-            "endSec": 101.65
+            "startSec": 94.62,
+            "endSec": 112.22
           },
           {
-            "startSec": 102.07,
-            "endSec": 144.92
+            "startSec": 112.64,
+            "endSec": 132.07
           },
           {
-            "startSec": 145.34,
-            "endSec": 162.95
+            "startSec": 132.49,
+            "endSec": 175.34
           },
           {
-            "startSec": 163.37,
-            "endSec": 180.7
+            "startSec": 175.76,
+            "endSec": 193.37
           },
           {
-            "startSec": 181.12,
-            "endSec": 199.99
+            "startSec": 193.79,
+            "endSec": 211.12
           },
           {
-            "startSec": 200.41,
-            "endSec": 221.12
+            "startSec": 211.54,
+            "endSec": 230.41
           },
           {
-            "startSec": 221.54,
-            "endSec": 243.52
+            "startSec": 230.83,
+            "endSec": 251.54
           },
           {
-            "startSec": 243.94,
-            "endSec": 266.15
+            "startSec": 251.96,
+            "endSec": 273.94
           },
           {
-            "startSec": 266.57,
-            "endSec": 281.97
+            "startSec": 274.36,
+            "endSec": 296.57
+          },
+          {
+            "startSec": 296.99,
+            "endSec": 312.39
           }
         ],
-        "revision": 7
+        "revision": 8
       }
     },
     "story:waterwheel-flint-mill": {
@@ -2536,7 +2568,7 @@
     "story:medieval-buckenhale-manor-and-subsidies": {
       "male": {
         "src": "/audio/male/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 329.69,
+        "durationSec": 380.59,
         "segments": [
           {
             "startSec": 0.0,
@@ -2588,18 +2620,22 @@
           },
           {
             "startSec": 286.66,
-            "endSec": 309.34
+            "endSec": 337.14
           },
           {
-            "startSec": 309.76,
-            "endSec": 329.69
+            "startSec": 337.56,
+            "endSec": 360.24
+          },
+          {
+            "startSec": 360.66,
+            "endSec": 380.59
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 300.69,
+        "durationSec": 347.56,
         "segments": [
           {
             "startSec": 0.0,
@@ -2651,14 +2687,18 @@
           },
           {
             "startSec": 262.15,
-            "endSec": 283.05
+            "endSec": 308.6
           },
           {
-            "startSec": 283.47,
-            "endSec": 300.69
+            "startSec": 309.02,
+            "endSec": 329.92
+          },
+          {
+            "startSec": 330.34,
+            "endSec": 347.56
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:monks-of-hulton-abbey": {
@@ -4520,121 +4560,129 @@
     "story:corridor-friendly-societies-unions-whitley-council": {
       "male": {
         "src": "/audio/male/story-corridor-friendly-societies-unions-whitley-council.mp3",
-        "durationSec": 248.36,
+        "durationSec": 287.57,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.88
           },
           {
             "startSec": 5.48,
-            "endSec": 23.87
+            "endSec": 41.95
           },
           {
-            "startSec": 24.29,
-            "endSec": 49.5
+            "startSec": 42.37,
+            "endSec": 63.09
           },
           {
-            "startSec": 49.92,
-            "endSec": 67.48
+            "startSec": 63.51,
+            "endSec": 88.71
           },
           {
-            "startSec": 67.9,
-            "endSec": 87.93
+            "startSec": 89.13,
+            "endSec": 106.69
           },
           {
-            "startSec": 88.35,
-            "endSec": 108.56
+            "startSec": 107.11,
+            "endSec": 127.14
           },
           {
-            "startSec": 108.98,
-            "endSec": 128.84
+            "startSec": 127.56,
+            "endSec": 147.77
           },
           {
-            "startSec": 129.26,
-            "endSec": 149.87
+            "startSec": 148.19,
+            "endSec": 168.05
           },
           {
-            "startSec": 150.29,
-            "endSec": 167.51
+            "startSec": 168.47,
+            "endSec": 189.08
           },
           {
-            "startSec": 167.93,
-            "endSec": 186.53
+            "startSec": 189.5,
+            "endSec": 206.72
           },
           {
-            "startSec": 186.95,
-            "endSec": 209.16
+            "startSec": 207.14,
+            "endSec": 225.74
           },
           {
-            "startSec": 209.58,
-            "endSec": 228.87
+            "startSec": 226.16,
+            "endSec": 248.37
           },
           {
-            "startSec": 229.29,
-            "endSec": 248.36
+            "startSec": 248.79,
+            "endSec": 268.08
+          },
+          {
+            "startSec": 268.5,
+            "endSec": 287.57
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-friendly-societies-unions-whitley-council.mp3",
-        "durationSec": 231.28,
+        "durationSec": 265.66,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.9
           },
           {
             "startSec": 4.5,
-            "endSec": 21.91
+            "endSec": 37.02
           },
           {
-            "startSec": 22.33,
-            "endSec": 45.6
+            "startSec": 37.44,
+            "endSec": 56.3
           },
           {
-            "startSec": 46.02,
-            "endSec": 62.16
+            "startSec": 56.72,
+            "endSec": 79.99
           },
           {
-            "startSec": 62.58,
-            "endSec": 81.23
+            "startSec": 80.41,
+            "endSec": 96.55
           },
           {
-            "startSec": 81.65,
-            "endSec": 100.98
+            "startSec": 96.97,
+            "endSec": 115.61
           },
           {
-            "startSec": 101.4,
-            "endSec": 119.41
+            "startSec": 116.03,
+            "endSec": 135.36
           },
           {
-            "startSec": 119.83,
-            "endSec": 138.75
+            "startSec": 135.78,
+            "endSec": 153.79
           },
           {
-            "startSec": 139.17,
-            "endSec": 155.4
+            "startSec": 154.21,
+            "endSec": 173.13
           },
           {
-            "startSec": 155.82,
-            "endSec": 173.19
+            "startSec": 173.55,
+            "endSec": 189.78
           },
           {
-            "startSec": 173.61,
-            "endSec": 193.62
+            "startSec": 190.2,
+            "endSec": 207.57
           },
           {
-            "startSec": 194.04,
-            "endSec": 212.05
+            "startSec": 207.99,
+            "endSec": 228.0
           },
           {
-            "startSec": 212.47,
-            "endSec": 231.28
+            "startSec": 228.42,
+            "endSec": 246.43
+          },
+          {
+            "startSec": 246.85,
+            "endSec": 265.66
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:bucknall-farms-allotments-charities": {
@@ -5768,10 +5816,10 @@
     "story:berry-hill-colliery-and-brickworks": {
       "male": {
         "src": "/audio/male/story-berry-hill-colliery-and-brickworks.mp3",
-        "durationSec": 228.67,
+        "durationSec": 267.24,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.79
           },
           {
@@ -5784,49 +5832,53 @@
           },
           {
             "startSec": 52.68,
-            "endSec": 72.24
+            "endSec": 81.08
           },
           {
-            "startSec": 72.66,
-            "endSec": 92.42
+            "startSec": 81.5,
+            "endSec": 101.29
           },
           {
-            "startSec": 92.84,
-            "endSec": 115.43
+            "startSec": 101.71,
+            "endSec": 130.99
           },
           {
-            "startSec": 115.85,
-            "endSec": 132.62
+            "startSec": 131.41,
+            "endSec": 154.0
           },
           {
-            "startSec": 133.04,
-            "endSec": 153.32
+            "startSec": 154.42,
+            "endSec": 171.19
           },
           {
-            "startSec": 153.74,
-            "endSec": 177.94
+            "startSec": 171.61,
+            "endSec": 191.89
           },
           {
-            "startSec": 178.36,
-            "endSec": 198.03
+            "startSec": 192.31,
+            "endSec": 216.51
           },
           {
-            "startSec": 198.45,
-            "endSec": 213.34
+            "startSec": 216.93,
+            "endSec": 236.6
           },
           {
-            "startSec": 213.76,
-            "endSec": 228.67
+            "startSec": 237.02,
+            "endSec": 251.91
+          },
+          {
+            "startSec": 252.33,
+            "endSec": 267.24
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-berry-hill-colliery-and-brickworks.mp3",
-        "durationSec": 210.7,
+        "durationSec": 247.84,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.9
           },
           {
@@ -5839,42 +5891,46 @@
           },
           {
             "startSec": 46.62,
-            "endSec": 64.05
+            "endSec": 74.12
           },
           {
-            "startSec": 64.47,
-            "endSec": 81.26
+            "startSec": 74.54,
+            "endSec": 93.34
           },
           {
-            "startSec": 81.68,
-            "endSec": 101.2
+            "startSec": 93.76,
+            "endSec": 118.4
           },
           {
-            "startSec": 101.62,
-            "endSec": 118.04
+            "startSec": 118.82,
+            "endSec": 138.34
           },
           {
-            "startSec": 118.46,
-            "endSec": 136.83
+            "startSec": 138.76,
+            "endSec": 155.18
           },
           {
-            "startSec": 137.25,
-            "endSec": 160.1
+            "startSec": 155.6,
+            "endSec": 173.97
           },
           {
-            "startSec": 160.52,
-            "endSec": 179.68
+            "startSec": 174.39,
+            "endSec": 197.24
           },
           {
-            "startSec": 180.1,
-            "endSec": 194.82
+            "startSec": 197.66,
+            "endSec": 216.82
           },
           {
-            "startSec": 195.24,
-            "endSec": 210.7
+            "startSec": 217.24,
+            "endSec": 231.96
+          },
+          {
+            "startSec": 232.38,
+            "endSec": 247.84
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:milton-fenton-manor-branch-railways": {
@@ -6568,7 +6624,7 @@
     "story:corridor-sewage-destructor-baths": {
       "male": {
         "src": "/audio/male/story-corridor-sewage-destructor-baths.mp3",
-        "durationSec": 341.75,
+        "durationSec": 351.51,
         "segments": [
           {
             "startSec": 0.0,
@@ -6580,62 +6636,62 @@
           },
           {
             "startSec": 27.09,
-            "endSec": 47.81
+            "endSec": 57.58
           },
           {
-            "startSec": 48.23,
-            "endSec": 72.53
+            "startSec": 58.0,
+            "endSec": 82.3
           },
           {
-            "startSec": 72.95,
-            "endSec": 93.32
+            "startSec": 82.72,
+            "endSec": 103.09
           },
           {
-            "startSec": 93.74,
-            "endSec": 114.69
+            "startSec": 103.51,
+            "endSec": 124.46
           },
           {
-            "startSec": 115.11,
-            "endSec": 136.5
+            "startSec": 124.88,
+            "endSec": 146.26
           },
           {
-            "startSec": 136.92,
-            "endSec": 154.61
+            "startSec": 146.68,
+            "endSec": 164.37
           },
           {
-            "startSec": 155.03,
-            "endSec": 174.23
+            "startSec": 164.79,
+            "endSec": 183.99
           },
           {
-            "startSec": 174.65,
-            "endSec": 202.79
+            "startSec": 184.41,
+            "endSec": 212.55
           },
           {
-            "startSec": 203.21,
-            "endSec": 226.75
+            "startSec": 212.97,
+            "endSec": 236.51
           },
           {
-            "startSec": 227.17,
-            "endSec": 248.42
+            "startSec": 236.93,
+            "endSec": 258.18
           },
           {
-            "startSec": 248.84,
-            "endSec": 273.18
+            "startSec": 258.6,
+            "endSec": 282.94
           },
           {
-            "startSec": 273.6,
-            "endSec": 304.71
+            "startSec": 283.36,
+            "endSec": 314.47
           },
           {
-            "startSec": 305.13,
-            "endSec": 341.75
+            "startSec": 314.89,
+            "endSec": 351.51
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-sewage-destructor-baths.mp3",
-        "durationSec": 326.92,
+        "durationSec": 334.15,
         "segments": [
           {
             "startSec": 0.0,
@@ -6647,58 +6703,58 @@
           },
           {
             "startSec": 27.23,
-            "endSec": 48.14
+            "endSec": 55.37
           },
           {
-            "startSec": 48.56,
-            "endSec": 72.9
+            "startSec": 55.79,
+            "endSec": 80.13
           },
           {
-            "startSec": 73.32,
-            "endSec": 92.75
+            "startSec": 80.55,
+            "endSec": 99.98
           },
           {
-            "startSec": 93.17,
-            "endSec": 112.2
+            "startSec": 100.4,
+            "endSec": 119.43
           },
           {
-            "startSec": 112.62,
-            "endSec": 132.2
+            "startSec": 119.85,
+            "endSec": 139.43
           },
           {
-            "startSec": 132.62,
-            "endSec": 148.7
+            "startSec": 139.85,
+            "endSec": 155.93
           },
           {
-            "startSec": 149.12,
-            "endSec": 168.45
+            "startSec": 156.35,
+            "endSec": 175.68
           },
           {
-            "startSec": 168.87,
-            "endSec": 196.24
+            "startSec": 176.1,
+            "endSec": 203.47
           },
           {
-            "startSec": 196.66,
-            "endSec": 216.71
+            "startSec": 203.89,
+            "endSec": 223.94
           },
           {
-            "startSec": 217.13,
-            "endSec": 238.57
+            "startSec": 224.36,
+            "endSec": 245.8
           },
           {
-            "startSec": 238.99,
-            "endSec": 261.82
+            "startSec": 246.22,
+            "endSec": 269.05
           },
           {
-            "startSec": 262.24,
-            "endSec": 291.77
+            "startSec": 269.47,
+            "endSec": 299.0
           },
           {
-            "startSec": 292.19,
-            "endSec": 326.92
+            "startSec": 299.42,
+            "endSec": 334.15
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:corridor-cinemas-dance-halls": {
@@ -7856,7 +7912,7 @@
     "story:ubberley-adderley-green-mineral-railway": {
       "male": {
         "src": "/audio/male/story-ubberley-adderley-green-mineral-railway.mp3",
-        "durationSec": 212.47,
+        "durationSec": 258.56,
         "segments": [
           {
             "startSec": 0.0,
@@ -7880,34 +7936,38 @@
           },
           {
             "startSec": 87.35,
-            "endSec": 112.0
+            "endSec": 122.04
           },
           {
-            "startSec": 112.42,
-            "endSec": 132.96
+            "startSec": 122.46,
+            "endSec": 147.11
           },
           {
-            "startSec": 133.38,
-            "endSec": 154.1
+            "startSec": 147.53,
+            "endSec": 179.05
           },
           {
-            "startSec": 154.52,
-            "endSec": 173.19
+            "startSec": 179.47,
+            "endSec": 200.19
           },
           {
-            "startSec": 173.61,
-            "endSec": 192.89
+            "startSec": 200.61,
+            "endSec": 219.28
           },
           {
-            "startSec": 193.31,
-            "endSec": 212.47
+            "startSec": 219.7,
+            "endSec": 238.98
+          },
+          {
+            "startSec": 239.4,
+            "endSec": 258.56
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-ubberley-adderley-green-mineral-railway.mp3",
-        "durationSec": 202.88,
+        "durationSec": 243.65,
         "segments": [
           {
             "startSec": 0.0,
@@ -7931,30 +7991,34 @@
           },
           {
             "startSec": 84.9,
-            "endSec": 107.9
+            "endSec": 116.41
           },
           {
-            "startSec": 108.32,
-            "endSec": 127.47
+            "startSec": 116.83,
+            "endSec": 139.83
           },
           {
-            "startSec": 127.89,
-            "endSec": 147.41
+            "startSec": 140.25,
+            "endSec": 168.24
           },
           {
-            "startSec": 147.83,
-            "endSec": 165.67
+            "startSec": 168.66,
+            "endSec": 188.18
           },
           {
-            "startSec": 166.09,
-            "endSec": 184.73
+            "startSec": 188.6,
+            "endSec": 206.44
           },
           {
-            "startSec": 185.15,
-            "endSec": 202.88
+            "startSec": 206.86,
+            "endSec": 225.5
+          },
+          {
+            "startSec": 225.92,
+            "endSec": 243.65
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:bullers-milton-electrical-porcelain-and-foundries": {

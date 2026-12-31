@@ -801,7 +801,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2012_joiners_square_geograph_3234047.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 7,
       whatItShows:
         'Joiners Square crossroads in November 2012 along the former Potteries Electric Traction route out of Hanley.',
       whyItMatters:
@@ -809,7 +809,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1958_30203869274_beckett_of_bucknall.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 9,
       whatItShows:
         'Beckett of Bucknall independent bus fleet vehicles, including an ex-London Transport RT double-decker and Guy Arab, around 1958.',
       whyItMatters:
@@ -817,7 +817,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_1979_stoniers_bus_bentilee_7449819.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 10,
       whatItShows:
         'A maroon-and-cream Stonier’s bus serving the post-war Bentilee estate near Bucknall in July 1979.',
       whyItMatters:
@@ -825,7 +825,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2022_52018245804_last_week_of_first_potteries_at_abbey_hu.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 11,
       whatItShows:
         'First Potteries buses working through Abbey Hulton during their final week of operation in 2022.',
       whyItMatters:
@@ -833,7 +833,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 12,
       whatItShows: 'A Stonier’s bus climbing the Bucknall and Hanley corridor in the late 1950s.',
       whyItMatters:
         'Captures the everyday commuter lifeline that followed the exact Georgian turnpike line over Ivy House Bridge.',
@@ -1147,7 +1147,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'coal-miners-under-bucknall': [
     {
       file: 'potteries_1880_os_hanley_bucknall_colliery.png',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'An 1880 map extract showing the Hanley and Bucknall Colliery shafts and railway sidings at Fellbrook.',
       whyItMatters:
@@ -1155,7 +1155,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Bert Bentley’s October 1964 view west along Whitehouse Road from Blakelow in Abbey Hulton.',
       whyItMatters:
@@ -1163,7 +1163,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'geograph_2020_old_train_line_pathway_site_of_the_6371088.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'The reclaimed mineral railway pathway crossing the former Adderley Green Colliery site near Bucknall in January 2020.',
       whyItMatters:
@@ -1171,7 +1171,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'potteries_1903_man_engulfed_terrible_accident_in_hanley_image.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'A 1903 illustrated newspaper report depicting a sudden pitshaft collapse in St John Street, Hanley.',
       whyItMatters:
@@ -1179,7 +1179,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'mace_w3_atv_today_21011972_miners_welfare_club.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'An ATV Today broadcast still from 21 January 1972 filmed inside a North Staffordshire Miners Welfare Club during the winter coal strike.',
       whyItMatters:
@@ -1187,7 +1187,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_abbey_lane_38824.png',
-      paragraphIndex: 12,
+      paragraphIndex: 13,
       whatItShows:
         'Abbey Lane looking north from Heath House Lane in October 1964, with the old Fellbrook colliery ground on the right.',
       whyItMatters:
@@ -1195,7 +1195,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1900_46693_blacksmiths_at_norton_colliery_norto.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows: 'Colliery blacksmiths working at Norton Colliery around 1900 to 1910.',
       whyItMatters:
         'Skilled surface smiths forged and repaired the iron cage guides, chains, and haulage gear that kept deep valley shafts running safely.',
@@ -1209,7 +1209,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1950_17612_norton_colliery_ford_green_1860_1977.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows: 'Norton Colliery at Ford Green photographed in the 1950s.',
       whyItMatters:
         'Its winding gear and pithead buildings show the industrial scale that local hillside collieries reached as they supplied coal to Hanley’s bottle ovens and ironworks.',
@@ -2023,7 +2023,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
-      paragraphIndex: 12,
+      paragraphIndex: 13,
       whatItShows:
         'September 2014 view along Brookhouse Lane winding through the rural fringe of Bucknall.',
       whyItMatters:
@@ -2761,7 +2761,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-friendly-societies-unions-whitley-council': [
     {
       file: 'pasttrack_1802_earthenware_manufacturers_discuss_the_17147.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
         'A September 1802 printed notice of earthenware manufacturers debating journeymen cratemakers’ wage claims.',
       whyItMatters:
@@ -2769,21 +2769,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1831_libel_handbill_from_the_enoch_wood_scr_16470.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows: 'A sharp June 1831 Hanley handbill from the Enoch Wood Scrapbook.',
       whyItMatters:
         'Captures the heated union agitation sweeping Hanley and the Six Towns in the tense years before the 1842 coalfield slump.',
     },
     {
       file: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows: 'Bucknall New Road descending toward Hanley in June 2011.',
       whyItMatters:
         'Traces the exact corridor linking Bucknall and Northwood to 16 Bucknall Road, where the Oddfellows Juvenile Friendly Society met.',
     },
     {
       file: 'pasttrack_1825_rules_and_orders_of_the_potters_union_17058.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'The printed April 1825 Rules and Orders of the Potters’ Union Society from the Swan Inn, Burslem.',
       whyItMatters:
@@ -2791,7 +2791,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_pottery_workers_society_offices_hillcr_38499.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'The Hanley headquarters of the National Society of Pottery Workers on Hillcrest Street in September 1963.',
       whyItMatters:
@@ -2799,7 +2799,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'A May 1951 aerial view of Hanley’s dense pottery district and surrounding industrial streets.',
       whyItMatters:
@@ -2807,7 +2807,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1984_miners_strike_demonstration_in_han_4702.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'North Staffordshire miners and supporters marching through Hanley during the 1984 miners’ strike.',
       whyItMatters:
@@ -3400,7 +3400,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'berry-hill-colliery-and-brickworks': [
     {
       file: 'flickr_2009_6812749591_henry_warrington_and_son.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'A stamped Henry Warrington & Son fireclay brick from Berry Hill Brickworks, photographed in September 2009.',
       whyItMatters:
@@ -3408,7 +3408,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_bucknall_station_south_38374.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'A September 1963 view looking south from Bucknall and Northwood Station toward the Berry Hill spoil tip.',
       whyItMatters:
@@ -3416,7 +3416,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2018_44279319512_h_warrington_and_son_stoke_on_tren.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'A stamped H. Warrington & Son Stoke-on-Trent brick unearthed in Blackburn, Lancashire, photographed in August 2018.',
       whyItMatters:
@@ -3424,7 +3424,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2015_berryhill_pithead_wheels_4769094.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'The colliery pithead wheels monument standing on Berryhill Fields in Fenton Park, December 2015.',
       whyItMatters:
@@ -3432,7 +3432,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'geograph_2016_berry_hill_fields_5190902.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows: 'The wide green slopes of Berry Hill Fields photographed in November 2016.',
       whyItMatters:
         'Shows the reclaimed parkland that now rolls across ground once scarred by Berry Hill’s spoil heaps and marl craters.',
@@ -4656,7 +4656,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2014_anchor_road_adderley_green_4068718.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'Anchor Road in Adderley Green photographed in July 2014 beside the historic colliery community.',
       whyItMatters:
@@ -4664,7 +4664,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Bert Bentley’s September 1964 photograph of the single-track mineral railway curving past open slopes at Bentilee.',
       whyItMatters:
@@ -4672,7 +4672,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'Bert Bentley’s September 1964 view looking north along the Adderley Green to Bucknall mineral railway near Brookhouse Green.',
       whyItMatters:
@@ -4680,7 +4680,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'The mineral railway cutting approaching the concrete road bridge at Hall Hill Drive, Adderley Green, in September 1964.',
       whyItMatters:
@@ -4688,7 +4688,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'A tree-shaded greenway footpath off Anchor Road in Adderley Green following the former colliery corridor in July 2014.',
       whyItMatters:

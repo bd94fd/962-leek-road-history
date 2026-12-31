@@ -5926,7 +5926,8 @@
         "gazette_1909_28252_p3767_workhouse_stocktaker",
         "gazette_1912_28671_p9486_workhouse_nurses"
       ],
-      "transcriptionText": "Verified Stoke-upon-Trent 425 Poor Law Union and sanitary governance corpus: TNA MH 12 subseries (30+ vols., 1834–1900) including founding/operational volumes (MH 12/11458–11459) and Hanley sanitary papers (MH 12/11503–11504), Assistant Commissioner H. B. Farnall correspondence (MH 32/22), General Board of Health correspondence to Stoke, Hanley, and Shelton (MH 13/84/64 & 136, 1853–1854), and full-text London Gazette Local Government Board Orders constituting the Stoke-upon-Trent Union (26583 p. 7649, 1894) and regulating Workhouse Stocktaker (28252 p. 3767, 1909) and Workhouse Nurses (28671 p. 9486, 1912)."
+      "transcriptionText": "Verified Stoke-upon-Trent 425 Poor Law Union and sanitary governance corpus: TNA MH 12 subseries (30+ vols., 1834–1900) including founding/operational volumes (MH 12/11458–11459) and Hanley sanitary papers (MH 12/11503–11504), Assistant Commissioner H. B. Farnall correspondence (MH 32/22), General Board of Health correspondence to Stoke, Hanley, and Shelton (MH 13/84/64 & 136, 1853–1854), and full-text London Gazette Local Government Board Orders constituting the Stoke-upon-Trent Union (26583 p. 7649, 1894) and regulating Workhouse Stocktaker (28252 p. 3767, 1909) and Workhouse Nurses (28671 p. 9486, 1912).",
+      "notes": "Sync #135 scope clarification: Bucknall's Poor Law link is attributed strictly to these primary TNA MH 12 records (Workhouses.org.uk never mentions Bucknall by name); Guardians' minute books (1876–1922) and Penkhull Cottage Homes (1900–01) are held free to consult at Stoke-on-Trent City Archives, with no unverified link asserted between London Road Hospital and Trent Terrace probate entries."
     },
     {
       "id": "w69_track_c_cced_clergy_parish_boundaries_1540_1865",
@@ -6091,7 +6092,8 @@
         "potteries_northwood_park_terrace_1910",
         "tna_w86_mt54_70_pet_1896"
       ],
-      "transcriptionText": "Corroborated Victoria County History Vol. 8 entries covering Hanley manors, churches, the 1910/1922 County Borough federation, and Northwood Park terrace development alongside primary TNA and statutory records."
+      "transcriptionText": "Corroborated Victoria County History Vol. 8 entries covering Hanley manors, churches, the 1910/1922 County Borough federation, and Northwood Park terrace development alongside primary TNA and statutory records.",
+      "notes": "Sync #135 citation-scope fix: VCH Staffs Vol. 8 pp. 142–154 contain zero occurrences of 'Trent Terrace' or 'Abbey Road' and apply strictly to the wider Hanley–Bucknall corridor (Bucknall New Road 1832, Ivy House Gate 1831–1870s, Ivy House Hall 1716–1911, Joiner's Square subsidence 1829, Leek Road 1840–1842, Victoria Road/Leek Road toll-gate 1857, Austin/Simpson/Botteslow Streets infill), never as direct evidence for the 41-bay terrace."
     },
     {
       "id": "w86_crt_caldon_canal_overview",
@@ -9358,6 +9360,54 @@
       ],
       "transcriptionText": "Five verified catalogue-only Abbey Hulton records (1699–1849) plus a 1967 London Gazette trade notice: (1) SRO D3272/5/16/1-2 (1699 & 1724), release of a buttery, staircase, boarded barn bay, Sandy Butts, and two lowest day maths in Milton and the lordship of Abbey Hulton, with 1724 probate of Richard Adams; (2) Bucks Archives D-C/2/8a (1717, title-only entry), 'Rental of Abbey Hulton, Broadwall, and Chatterley and Tunstall, (Staffs.) with estate accounts' — first dated Abbey Hulton lordship rental found in free catalogues; (3) TNA MH 12/11196/17 (C10384146, 17 July 1837), Burslem surgeon Daniel Ball MRCS's application to become Registrar of Births, Marriages and Deaths for Burslem, Longport, Rushton Grange, and the lordship of Abbey Hulton (noting George Powell appointed from 23 June 1837); (4) TNA MH 13/40/75 (C14196244) and MH 13/40/76 (C14196245, Sept 1849), memorial from Cobridge incumbent William D Lamb on behalf of landowners and inhabitants of Rushton Grange and Abbey Hulton opposing union with Burslem under the Public Health Act 1848, paired with the General Board of Health's draft reply awaiting the Inspector's report; and (5) London Gazette Issue 44383, p. 8760 (August 1967, verified), County Court Insolvency Order naming cycle dealer John Kenneth Williams at 1070 and 1139 Leek Road, Abbey Hulton.",
       "notes": "Batch 2A (Notion Syncs #116 & #132) Abbey Hulton corridor records; the 1699–1849 archival items are catalogue-only (uninspected). Makes zero claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-bucknall-colliery-rescue-ridgway-leases-1846-1859",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "SRO D3272/1/15/2/6 (1846) & D3272/1/15/2/7 (1847, Not fit to be produced); Illustrated London News Vol. 35 No. 1003, p. 489 (19 Nov 1859)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Illustrated London News (19 Nov 1859, p. 489, page scan verified) paired with TNA Discovery catalogue entries for SRO D3272/1/15/2/6–7 (1846–1847, catalogue-only, original manuscripts uninspected).",
+      "sourceUrl": "https://archive.org/details/sim_illustrated-london-news_1859-11-19_35_1003/page/489/mode/1up",
+      "sourceIds": [
+        "ia_iln_1859_11_19_bucknall_colliery_rescue",
+        "sro_d3272_1_15_2_6_ridgway_coal_lease_1846",
+        "sro_d3272_1_15_2_7_ridgway_coal_lease_1847"
+      ],
+      "transcriptionText": "Verified 19 November 1859 Illustrated London News page scan (Vol. 35, No. 1003, p. 489) reporting the rescue alive of three miners feared lost in an inundation at Messrs. Smith and Forrester's colliery at Bucknall, Staffordshire, after 'three days and three nights in the pit, without food or light'. Paired with two catalogue-only Staffordshire Record Office coal-mining leases to John Ridgway of Cauldon Place — SRO D3272/1/15/2/6 (1846) and D3272/1/15/2/7 (1847, marked Not fit to be produced) — covering the Paddock or Millholme and Near/Far Yeld Meadow & Calf Croft in Bucknall (originals uninspected).",
+      "notes": "Batch 2B (Notion Syncs #131–#132) Bucknall coalfield records; SRO D3272/1/15/2/6–7 are catalogue-only (uninspected). Makes zero claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-ubberley-hall-colliery-auction-1859",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Mining Journal Vol. 29 No. 1256, p. 658 (17 September 1859)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Mining Journal (17 September 1859, Vol. 29, No. 1256, p. 658, page scan verified).",
+      "sourceUrl": "https://archive.org/details/sim_mining-journal_1859-09-17_29_1256/page/658/mode/1up",
+      "sourceIds": [
+        "ia_mining_journal_1859_09_17_ubberley_hall_colliery"
+      ],
+      "transcriptionText": "Verified 17 September 1859 Mining Journal page scan (Vol. 29, No. 1256, p. 658) advertising Mr. Rowley's two-day auction (20–21 September 1859) of full colliery plant at Ubberley Hall Colliery near Bucknall: 32 hp, 22 hp, and 12 hp condensing steam engines, boilers, brick/stone engine-house, six pit frames with 6 ft. pulleys, plunger pumps, 300 yards of pump rods, wagons, tubs, and workshops; catalogues from the auctioneer at Tunstall, W. S. Cope, Esq., Hall Field, Hanley, and Mr. Knight, Old Foley Works, Longton (omitting stray adjacent-column bleed).",
+      "notes": "Batch 2B (Notion Sync #131) Ubberley Hall Colliery auction record. Makes zero claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-dro-batehouse-lower-brookhouse-1684-1702",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "DRO D231M/F361 (8 October 1684); DRO D231M/T723-725 (25 & 26 September 1702)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Verified TNA Discovery catalogue descriptions for Derbyshire Record Office D231M/F361 and D231M/T723-725 (catalogue-only; original manuscripts uninspected).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/efe1dfdc-4019-4f0c-86ce-ee7c21facc6a",
+      "sourceIds": [
+        "dro_d231m_f361_john_lees_batehouse_will_1684",
+        "dro_d231m_t723_725_batehouse_lower_brookhouse_1702"
+      ],
+      "transcriptionText": "Two verified catalogue-only Derbyshire Record Office deeds extending the Bucknall Batehouse dossier alongside D231M/E5082 (1670): (1) D231M/F361 (8 October 1684), Will of John Lees of the Batehouse in the parish of Stoke-on-Trent, Staffordshire (catalogue descriptions alone cannot yet prove whether this is the same John Lees, mason, from 1670; DRO enquiry pending); and (2) D231M/T723-725 (25 & 26 September 1702), £260 lease for possession and feoffment by Edward & Deborah Sanderson (St Catherine, London, whipmaker), Joseph & Rachell Hunlocke (Hackney), and Thomas Lees, yeoman, to Joseph Allen of the Brookhouse of 'a messuage or tenement called the Batehouse (otherwise the Lower Brook-house)' and 'a messuage called the Lees of the Bate-house in the occupation of Henry Clarke' in the lordship of Bucknall and Eaves, naming 10 historic closes: Fords Field, Way Field, High Field, the Acres, the Salterley, the Barn, the Croft, Calf Croft, Little Meadow, and the Botham.",
+      "notes": "Batch 2B (Notion Sync #133) catalogue-only Derbyshire Record Office entries; original manuscripts uninspected. Makes zero claim of any link to 962 Leek Road or Trent Terrace."
     }
   ],
   "followUpTasks": [
