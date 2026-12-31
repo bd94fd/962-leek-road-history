@@ -9304,7 +9304,8 @@
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Internet Archive search-inside index snippet for Staffordshire Potters, 1781–1900 (staffordshirepot0000henr) references Darius Roberts (lending-restricted item; full page scan uninspected)."
+        "Internet Archive lending-restricted item Staffordshire Potters, 1781–1900 (staffordshirepot0000henr) returned HTTP 403 on fulltext/inside.php during independent verification, so OpenHands's reported search-inside digest (\"Roberts, Darius, Leek Road, Bucknall, Milton — 1896 Kelly EM, 1900 Kelly EM\") remains unverified at page level and strictly quarantined.",
+        "Homonym exclusion (visually verified on original London Gazette PDF): London Gazette issue 33300, p. 5152 (5 August 1927 — correcting OpenHands's typo \"25 Aug 1927\") names \"Mr. Edward Darius Roberts\" as an executor of Agnes Smith of 15 Cornice-road, Stoneycroft, Liverpool — an unrelated Merseyside homonym, not a Bucknall potter."
       ],
       "dates": [
         "1781–1900"
@@ -9323,10 +9324,15 @@
         {
           "repository": "Internet Archive",
           "reference": "staffordshirepot0000henr (Staffordshire Potters, 1781–1900)",
-          "notes": "Lending-restricted index-only lead for Darius Roberts; full page uninspected."
+          "notes": "Lending-restricted item returned HTTP 403 on fulltext/inside.php during independent verification; OpenHands search-inside digest remains unverified at page level."
+        },
+        {
+          "repository": "The London Gazette (homonym exclusion)",
+          "reference": "Issue 33300, p. 5152 (5 August 1927) — https://www.thegazette.co.uk/London/issue/33300/page/5152",
+          "notes": "Visually verified on original PDF (correcting OpenHands typo \"25 Aug 1927\"): names Mr. Edward Darius Roberts as executor of Agnes Smith of 15 Cornice-road, Stoneycroft, Liverpool — unrelated Merseyside homonym, not a Bucknall potter."
         }
       ],
-      "notes": "Notion Sync #98 strictly quarantined lending-restricted Internet Archive index-only lead (staffordshirepot0000henr, Darius Roberts); page image uninspected."
+      "notes": "Notion Sync #98 & #139 strictly quarantined lending-restricted Internet Archive lead (staffordshirepot0000henr, Darius Roberts): independent verification hit HTTP 403 on fulltext/inside.php, leaving OpenHands's search-inside digest (\"Roberts, Darius, Leek Road, Bucknall, Milton — 1896 Kelly EM, 1900 Kelly EM\") unverified at page level (do NOT promote to archivalRecords.json). Verified Gazette homonym exclusion: London Gazette issue 33300, p. 5152 (5 August 1927, correcting OpenHands typo \"25 Aug 1927\", https://www.thegazette.co.uk/London/issue/33300/page/5152) names \"Mr. Edward Darius Roberts\" as executor of Agnes Smith of 15 Cornice-road, Stoneycroft, Liverpool — an unrelated Merseyside homonym, not a Bucknall potter. Zero link to 962 Leek Road or Trent Terrace."
     },
     {
       "id": "lead_ia_river_trent_2005_flora_caption",
@@ -9665,9 +9671,9 @@
       "sourceTitle": "Internet Archive Index-Only Unopened Periodical Leads for Bucknall, Staffordshire (1828–1942, 6 Issues)",
       "sourceUrl": "https://archive.org/search?query=%22Bucknall%2C+Staffordshire%22&sin=TXT",
       "retrievedDate": "2026-12-31",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-sync139-bucknall-periodicals-1828-1942",
       "claims": [
         "Six unopened index-only periodical snippet leads from OpenHands research log bullet 518 awaiting full-page inspection:",
         "(1) The Spectator, 2 Aug 1828 — maltsters J. Locker and J. Taylor, Bucknall.",
@@ -9706,7 +9712,7 @@
           "notes": "Index-level hits only; none of these six periodical issues have been opened or verified at page level."
         }
       ],
-      "notes": "Batch 2A (Notion Sync #129 / OpenHands bullet 518) strictly quarantined six unopened index-only periodical leads."
+      "notes": "Promoted in Notion Sync #139 to src/data/sourcesNational.ts (6 verified primary sources) and rec-sync139-bucknall-periodicals-1828-1942 (plus thematic records) in src/data/archivalRecords.json: visually verified original page scans for The Builder 9 Jan 1892 p. 34 / leaf n13 (singular \"the bell\", 22¾ cwts., Charles Carr of Smethwick) and 30 Jan 1897 p. 111 / leaf n20 (Renshaw & Co., Phoenix Works, Stoke-on-Trent £279, correcting OCR \"[B]enshaw & Co.\"; Bartlem 1s. 6d./ton); verified IA _djvu.txt for The Gentleman's Magazine Nov 1863 p. 636 (Ashworth–Meigh marriage at Bucknall), The Spectator 2 Aug 1828 (dissolved malting partnership of J. Locker & J. Taylor gazetted 1 Aug 1828, not a trade directory), The Economist 4 May 1867 (bankruptcy of W. Jackson, Bucknall potter, gazetted 30 Apr 1867, not a trade directory), and The Nursing Times 11/18/25 Jul & 8 Aug 1942 nos. 1941–1943 & 1945 (Queen's Nurses Bucknall listings; explicitly excluding 4 Jul 1942 no. 1940 OCR column-bleed fragment \"BUCKNALL STOKE-ON-TREN\"). Zero link to 962 Leek Road or Trent Terrace."
     }
   ]
 }
