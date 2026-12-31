@@ -21724,4 +21724,71 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'BBC News cj5g4dm179jo',
     url: 'https://www.bbc.co.uk/news/articles/cj5g4dm179jo',
   },
+  ia_builder_1897_01_30_bucknall_sewerage_boilers: {
+    id: 'ia_builder_1897_01_30_bucknall_sewerage_boilers',
+    label:
+      'The Builder, 30 January 1897 (vol. 72, no. 2817, p. 111) — Tenders: Bucknall sewerage scheme (Stoke Rural District Council, surveyor Larner Sugden, Leek): Renshaw & Co., Phoenix Works, Stoke-on-Trent (£279 for two Cornish boilers) & Bartlem (Bucknall), carting sewage main pipes (1s. 6d. per ton)',
+    repository: 'Internet Archive (The Builder)',
+    sourceTier: 'primary',
+    archiveRef: 'The Builder, vol. 72, no. 2817 (30 Jan 1897), printed p. 111, leaf n20',
+    url: 'https://archive.org/details/sim_building-uk_1897-01-30_72_2817/page/n20/mode/1up',
+    accessNote:
+      'Visually verified on original page scan (leaf n20, printed p. 111, under Tenders): "BUCKNALL (Staffordshire). — Accepted for two Cornish boilers, &c., for Bucknall sewerage scheme, for the Stoke Rural District Council. Mr. Larner Sugden, surveyor, Leek:— Renshaw & Co., Phoenix Works, Stoke-on-Trent ...... £279. Bartlem (Bucknall), carting sewage main pipes, 1s. 6d. per ton." Visual OCR correction: contractor is clearly Renshaw & Co., Phoenix Works, Stoke-on-Trent (not "[B]enshaw & Co."). Wider Bucknall parish sewerage context; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_builder_1892_01_09_northwood_church_bell: {
+    id: 'ia_builder_1892_01_09_northwood_church_bell',
+    label:
+      'The Builder, 9 January 1892 (vol. 62, no. 2553, p. 34) — Bells, Northwood Church, Staffordshire: Messrs. Charles Carr of Smethwick contract to recast and rehang the bell (22¾ cwts.) at Northwood Church, near Bucknall',
+    repository: 'Internet Archive (The Builder)',
+    sourceTier: 'primary',
+    archiveRef: 'The Builder, vol. 62, no. 2553 (9 Jan 1892), printed p. 34, leaf n13',
+    url: 'https://archive.org/details/sim_building-uk_1892-01-09_62_2553/page/n13/mode/1up',
+    accessNote:
+      'Visually verified on original page scan (leaf n13, printed p. 34): "BELLS, NORTHWOOD CHURCH, STAFFORDSHIRE. — Messrs. Charles Carr, of Smethwick, have secured the contract to recast and rehang the bell (weight, 22¾ cwts.) at Northwood Church, near Bucknall, Staffordshire." Visual OCR correction: singular "the bell" and exact weight 22¾ cwts. on printed p. 34. Wider Northwood / Bucknall parish church context; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_gentlemans_mag_1863_11_ashworth_meigh_bucknall: {
+    id: 'ia_gentlemans_mag_1863_11_ashworth_meigh_bucknall',
+    label:
+      "The Gentleman's Magazine, November 1863 (vol. 215, p. 636, Marriages) — Marriage at Bucknall, Staffordshire of Taylor Ashworth (Cleveland-house, Shelton; youngest son of the late George Ashworth, J.P., Roche-house, Rochdale) to Annie, second daughter of Wm. Mellor Meigh of Ash Hall",
+    repository: "Internet Archive (The Gentleman's Magazine)",
+    sourceTier: 'primary',
+    archiveRef: "The Gentleman's Magazine, vol. 215 (Nov 1863), printed p. 636, Marriages",
+    url: 'https://archive.org/details/sim_gentlemans-magazine_1863-11_215',
+    accessNote:
+      'Verified from Internet Archive _djvu.txt (printed p. 636, Marriages): "At Bucknall, Staffordshire, Taylor Ashworth, esq., Cleveland-house, Shelton, youngest son of the late George Ashworth, esq., J.P., Roche-house, Rochdale, to Annie, second dau. of Wm. Mellor Meigh, esq., Ash-hall, Staffordshire." Dated Bucknall parish church marriage linking the Meigh family of Ash Hall to the Ashworths of Shelton and Rochdale; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_spectator_1828_08_02_bucknall_maltsters: {
+    id: 'ia_spectator_1828_08_02_bucknall_maltsters',
+    label:
+      'The Spectator, 2 August 1828 (vol. 1, no. 5) — From the London Gazettes (Friday, 1 August 1828, Partnerships Dissolved): J. Locker and J. Taylor, Bucknall, Staffordshire, maltsters',
+    repository: 'Internet Archive (The Spectator)',
+    sourceTier: 'primary',
+    archiveRef: 'The Spectator, vol. 1, no. 5 (2 Aug 1828), Partnerships Dissolved',
+    url: 'https://archive.org/details/sim_spectator-uk_1828-08-02_1_5',
+    accessNote:
+      'Verified from Internet Archive _djvu.txt under "FROM THE LONDON GAZETTES. Friday, August 1, PARTNERSHIPS DISSOLVED": "J. Locker and J. Taylor, Bucknall, Staffordshire, maltsters." Lead correction: this is a dissolved Bucknall malting partnership gazetted 1 August 1828, not a trade-directory listing. Wider Bucknall parish trade context; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_economist_1867_05_04_bucknall_potter_jackson: {
+    id: 'ia_economist_1867_05_04_bucknall_potter_jackson',
+    label:
+      'The Economist, 4 May 1867 (vol. 25, no. 1236) — The Gazette (Tuesday, 30 April 1867, Bankrupts): W. Jackson, Bucknall, Staffordshire, potter',
+    repository: 'Internet Archive (The Economist)',
+    sourceTier: 'primary',
+    archiveRef: 'The Economist, vol. 25, no. 1236 (4 May 1867), The Gazette — Bankrupts',
+    url: 'https://archive.org/details/sim_economist_1867-05-04_25_1236',
+    accessNote:
+      'Verified from Internet Archive _djvu.txt under "The Gazette. Tuesday, April 30. BANKRUPTS.": "W. Jackson, Bucknall, Staffordshire, potter." Lead correction: this is a bankruptcy adjudication gazetted 30 April 1867, not a trade-directory entry. Wider Bucknall parish trade context; zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_nursing_times_1942_07_08_bucknall_queens_nurses: {
+    id: 'ia_nursing_times_1942_07_08_bucknall_queens_nurses',
+    label:
+      "The Nursing Times, 11, 18, 25 July & 8 August 1942 (vol. 38, nos. 1941, 1942, 1943, 1945) — Queen's Nurses wartime vacancy and appointment lists naming Bucknall, Staffordshire (excluding 4 July 1942 no. 1940 OCR column-bleed fragment)",
+    repository: 'Internet Archive (The Nursing Times)',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Nursing Times, vol. 38, nos. 1941 (11 Jul), 1942 (18 Jul), 1943 (25 Jul) & 1945 (8 Aug 1942)',
+    url: 'https://archive.org/details/sim_nursing-times_1942-07-11_38_1941',
+    accessNote:
+      'Verified from Internet Archive _djvu.txt across four wartime issues (11, 18, 25 July and 8 August 1942; vol. 38, nos. 1941, 1942, 1943, and 1945), where "Bucknall, Staffordshire" appears in Queen\'s Nurses vacancy/appointment lists. Explicitly excludes 4 July 1942 (no. 1940), which is only an OCR column-bleed fragment ("BUCKNALL STOKE-ON-TREN") beside hospital advertisements. Wider Bucknall district nursing context; zero link to 962 Leek Road or Trent Terrace.',
+  },
 } as const satisfies Record<string, SourceRecord>;
