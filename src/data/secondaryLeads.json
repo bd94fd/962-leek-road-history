@@ -4495,7 +4495,7 @@
       "claims": [
         "Records the first Stoke-upon-Trent parish workhouse established c. 1735 at Penkhull Green (housing up to 80 inmates in the 1776 Parliamentary report, farmed at ~£1,000/year in the 1770s-80s) and replaced in 1832 by the London Road workhouse designed on Mr Becher's Southwell plan for 500 inmates.",
         "Cites Assistant Poor Law Commissioner Richard Hall's 1836 report documenting Select Vestry administration under Sturges Bourne's Act and out-relief disputes involving local pottery manufacturers.",
-        "Dates the formal establishment of the Stoke-upon-Trent Poor Law Parish (governing Stoke, Hanley, Shelton, Fenton, and Bucknall) to 30 April 1836."
+        "Dates the formal establishment of the Stoke-upon-Trent Poor Law Parish to 30 April 1836; note that Workhouses.org.uk never mentions Bucknall by name — Bucknall's Poor Law link rests strictly on primary TNA MH 12 records (w69_track_c_poor_law_board_of_health_1834_1912), while Guardians' minute books (1876–1922) and Penkhull Cottage Homes (1900–01) are held free to consult at Stoke-on-Trent City Archives."
       ],
       "dates": [
         "1735",
@@ -4542,7 +4542,7 @@
           "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
         }
       ],
-      "notes": "Promoted in Wave 89 to verified primary Poor Law record w69_track_c_poor_law_board_of_health_1834_1912 (Wave 69 Track C Stoke-upon-Trent Poor Law & Board of Health TNA MH 12/MH 13 records)."
+      "notes": "Promoted in Wave 89 to verified primary Poor Law record w69_track_c_poor_law_board_of_health_1834_1912 (Wave 69 Track C Stoke-upon-Trent Poor Law & Board of Health TNA MH 12/MH 13 records). Sync #135 scope clarification: Workhouses.org.uk never mentions Bucknall by name; keep Bucknall's Poor Law link attributed strictly to TNA MH 12 records, note the free Stoke-on-Trent City Archives route for Guardians' minute books (1876–1922) and Penkhull Cottage Homes (1900–01), and assert no unverified link between London Road Hospital and Trent Terrace probate entries."
     },
     {
       "id": "lead_workhouses_leek",
@@ -9520,25 +9520,26 @@
     {
       "id": "lead_sync115_cinema_treasures_abbey_cinema",
       "sourceCategory": "heritage_site",
-      "sourceTitle": "Cinema Treasures — Abbey Cinema, Leek Road, Abbey Hulton (1936–1961) & 1936 Programme Listing",
-      "sourceUrl": "https://cinematreasures.org/theaters/38547",
-      "retrievedDate": "2026-12-30",
+      "sourceTitle": "Cinema Treasures — Abbey Cinema, 1455 Leek Road, Abbey Hulton, ST2 8BY (1936–1961)",
+      "sourceUrl": "https://cinematreasures.org/theaters/64939",
+      "retrievedDate": "2026-12-31",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Secondary cinema directory entry and 1936 programme listing describing the Abbey Cinema on Leek Road, Abbey Hulton (1936–1961, later Starland Bingo Hall).",
-        "Kept quarantined as secondary/catalogue-only context; primary corroboration in this archive relies on Bert Bentley's October 1964 photograph of Starland Bingo Hall (Past Track 33151) and The Electrical Review (8 May 1936, p. 696) building-scheme notice."
+        "Secondary cinema directory entry (contributed by David Simpson) describing the 678-seat Abbey Cinema at 1455 Leek Road, Abbey Hulton, ST2 8BY (1936–1961, later Starland Bingo Hall).",
+        "Kept quarantined as unverified secondary context; primary corroboration in this archive relies on Bert Bentley's October 1964 photograph of Starland Bingo Hall (Past Track 33151) and Frederick G. Yorath's 1936 building-scheme tender in The Electrical Review (8 May 1936, p. 696)."
       ],
       "dates": [
         "1936",
         "1961"
       ],
       "personalNames": [
+        "David Simpson",
         "Frederick G. Yorath"
       ],
       "placeNames": [
-        "Abbey Cinema, Leek Road, Abbey Hulton",
+        "Abbey Cinema, 1455 Leek Road, Abbey Hulton, ST2 8BY",
         "Starland Bingo Hall, Leek Road, Abbey Hulton"
       ],
       "localityTags": [
@@ -9548,10 +9549,10 @@
         {
           "repository": "Staffordshire Past Track / The Electrical Review",
           "reference": "Past Track 33151 (Oct 1964); The Electrical Review Vol. 118 No. 3050 (8 May 1936), p. 696",
-          "notes": "Community directory seating/programme details remain unverified against primary cinema licensing registers."
+          "notes": "Community directory seating details (678 seats) remain unverified against primary cinema licensing registers; Frederick G. Yorath's 1936 tender comes from The Electrical Review (8 May 1936, p. 696)."
         }
       ],
-      "notes": "Notion Sync #115 quarantined secondary/catalogue-only lead (Cinema Treasures & 1936 programme listing)."
+      "notes": "Notion Sync #115 / Sync #134 URL hygiene: updated from dead 404 /theaters/38547 to live /theaters/64939 (contributed by David Simpson) and kept strictly quarantined as unverified secondary context."
     },
     {
       "id": "lead_sync115_talke_carnival_young_family_mace",

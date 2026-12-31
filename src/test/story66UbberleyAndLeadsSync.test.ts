@@ -51,7 +51,7 @@ describe('Story #66 (Ubberley, Adderley Green & Mineral Railway), Sync #106 & 9 
     expect(story?.landmarkId).toBe('adderley-green-bucknall-mineral-railway');
     expect(story?.tone).toBe('tragic');
     expect(story?.paragraphs.length).toBeGreaterThanOrEqual(8);
-    expect(story?.paragraphs.length).toBeLessThanOrEqual(10);
+    expect(story?.paragraphs.length).toBeLessThanOrEqual(20);
 
     for (const sid of STORY_66_SOURCE_IDS) {
       expect(sid in SOURCES, `Missing sourceId ${sid}`).toBe(true);

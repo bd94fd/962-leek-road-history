@@ -21560,4 +21560,72 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified TNA Discovery catalogue description only; original 1849 General Board of Health draft reply uninspected at Kew.',
   },
+  ia_iln_1859_11_19_bucknall_colliery_rescue: {
+    id: 'ia_iln_1859_11_19_bucknall_colliery_rescue',
+    label:
+      "The Illustrated London News (19 November 1859, Vol. 35, No. 1003, p. 489) — Rescue of three miners alive after an inundation at Messrs. Smith and Forrester's colliery at Bucknall, Staffordshire, following three days and three nights in the pit without food or light",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Illustrated London News, 19 Nov 1859, Vol. 35, No. 1003, p. 489 (sim_illustrated-london-news_1859-11-19_35_1003)',
+    url: 'https://archive.org/details/sim_illustrated-london-news_1859-11-19_35_1003/page/489/mode/1up',
+    accessNote:
+      "Verified against the page scan ('Forrester's' and 'three days' confirmed, correcting OCR garbles); corridor mining record only, no link to 962 Leek Road or Trent Terrace.",
+  },
+  ia_mining_journal_1859_09_17_ubberley_hall_colliery: {
+    id: 'ia_mining_journal_1859_09_17_ubberley_hall_colliery',
+    label:
+      "The Mining Journal (17 September 1859, Vol. 29, No. 1256, p. 658) — Mr. Rowley's two-day auction (20–21 Sep 1859) of full colliery plant at Ubberley Hall Colliery near Bucknall (32 hp, 22 hp, and 12 hp condensing steam engines, boilers, brick/stone engine-house, six pit frames with 6 ft. pulleys, plunger pumps, 300 yards of pump rods, wagons, tubs, and workshops; catalogues from Tunstall, W. S. Cope, Esq., Hall Field, Hanley, and Mr. Knight, Old Foley Works, Longton)",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Mining Journal, 17 Sep 1859, Vol. 29, No. 1256, p. 658 (sim_mining-journal_1859-09-17_29_1256)',
+    url: 'https://archive.org/details/sim_mining-journal_1859-09-17_29_1256/page/658/mode/1up',
+    accessNote:
+      "Verified against the page scan ('W. S. Cope, Esq., Hall Field' confirmed; stray adjacent-column 'jigging machines' and 'water-wheel' bleed omitted).",
+  },
+  sro_d3272_1_15_2_6_ridgway_coal_lease_1846: {
+    id: 'sro_d3272_1_15_2_6_ridgway_coal_lease_1846',
+    label:
+      'Staffordshire Record Office D3272/1/15/2/6 (1846, catalogue-only) — Coal-mining lease to John Ridgway of Cauldon Place covering the Paddock or Millholme and Near/Far Yeld Meadow & Calf Croft in Bucknall',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/1/15/2/6 (1846)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d48385f5-38df-4680-84e6-2f1a1559ec79',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1846 coal-mining lease uninspected at Staffordshire History Centre.',
+  },
+  sro_d3272_1_15_2_7_ridgway_coal_lease_1847: {
+    id: 'sro_d3272_1_15_2_7_ridgway_coal_lease_1847',
+    label:
+      'Staffordshire Record Office D3272/1/15/2/7 (1847, catalogue-only, Not fit to be produced) — Coal-mining lease to John Ridgway of Cauldon Place covering the Paddock or Millholme and Near/Far Yeld Meadow & Calf Croft in Bucknall',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/1/15/2/7 (1847, Not fit to be produced)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/cf002651-a58a-4f21-b487-921ee9c9a026',
+    accessNote:
+      'Verified TNA Discovery catalogue description only (marked Not fit to be produced); original 1847 coal-mining lease uninspected.',
+  },
+  dro_d231m_f361_john_lees_batehouse_will_1684: {
+    id: 'dro_d231m_f361_john_lees_batehouse_will_1684',
+    label:
+      'Derbyshire Record Office D231M/F361 (8 October 1684, catalogue-only) — Will of John Lees of the Batehouse in the parish of Stoke-on-Trent, Staffordshire',
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/F361 (8 October 1684)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/af233529-c2da-42f3-825f-c6d674eff375',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1684 will uninspected. While it may extend the 1670 Bucknall mason lease (D231M/E5082), catalogue descriptions alone cannot yet prove it is the same John Lees (DRO enquiry pending).',
+  },
+  dro_d231m_t723_725_batehouse_lower_brookhouse_1702: {
+    id: 'dro_d231m_t723_725_batehouse_lower_brookhouse_1702',
+    label:
+      'Derbyshire Record Office D231M/T723-725 (25 & 26 September 1702, catalogue-only) — £260 lease for possession and feoffment by Edward & Deborah Sanderson (St Catherine, London), Joseph & Rachell Hunlocke (Hackney), and Thomas Lees, yeoman, to Joseph Allen of the Brookhouse of the Batehouse (otherwise Lower Brook-house) and the Lees of the Bate-house in occupation of Henry Clarke, naming 10 historic closes in the lordship of Bucknall and Eaves',
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/T723-725 (25 & 26 September 1702)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/efe1dfdc-4019-4f0c-86ce-ee7c21facc6a',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1702 lease for possession and feoffment uninspected. Identifies Batehouse as Lower Brook-house and names Fords Field, Way Field, High Field, the Acres, the Salterley, the Barn, the Croft, Calf Croft, Little Meadow, and the Botham.',
+  },
 } as const satisfies Record<string, SourceRecord>;
