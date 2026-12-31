@@ -5285,17 +5285,18 @@
       "id": "rec-wwi-cylinder-depot-trade-journals-1919-1920",
       "recordType": "archive_slot",
       "repositoryCode": "IA",
-      "archiveReference": "The Builder Vol. 117 (1919) p. 1065; The Electrical Journal Vol. 83 (1919) p. 782; The Engineer Vol. 129 (1920) p. 2",
+      "archiveReference": "The Builder Vol. 117 (1919) p. 1065; The Builder Vol. 118, Issue 4014 (9 Jan 1920), printed p. 71 (leaf n32); The Electrical Journal Vol. 83 (1919) p. 782; The Engineer Vol. 129 (1920) p. 2",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Three digitized trade journals (1919–1920) advertising government surplus gas cylinders at Cylinder Depot, Abbey Road, Hanley, Staffs.",
-      "sourceUrl": "https://archive.org/details/the-builder-london-117/page/1065/mode/2up",
+      "sourceCitation": "Four digitized trade journal notices (1919–1920) advertising government surplus gas cylinders and tanks at Cylinder Depot, Abbey Road, Hanley, Staffs., including visually verified The Builder Vol. 118, Issue 4014 (9 January 1920, printed p. 71 / Internet Archive leaf n32) under Auction Sales, Tenders, &c.",
+      "sourceUrl": "https://archive.org/details/sim_building-uk_1920-01-09_118_4014/page/n32/mode/1up",
       "sourceIds": [
+        "ia_builder_1920_cylinder_depot",
         "ia_the_builder_1919_v117_cylinder_depot",
         "ia_electrical_journal_1919_v83_cylinder_depot",
         "ia_the_engineer_1920_v129_cylinder_depot"
       ],
-      "transcriptionText": "Post-Armistice trade press notices in The Builder (Vol. 117, 1919, p. 1065), The Electrical Journal (Vol. 83, 1919, p. 782), and The Engineer (Vol. 129, Jan–Jun 1920, p. 2) advertising government surplus gas cylinders for inspection at Cylinder Depot, Abbey Road, Hanley, Staffs."
+      "transcriptionText": "Post-Armistice trade press notices in The Builder (Vol. 117, 1919, p. 1065), The Builder (Vol. 118, Issue 4014, 9 January 1920, printed p. 71 / Internet Archive leaf n32, under Auction Sales, Tenders, &c.), The Electrical Journal (Vol. 83, 1919, p. 782), and The Engineer (Vol. 129, Jan–Jun 1920, p. 2). Visually verified verbatim text in The Builder (9 Jan 1920, printed p. 71 / leaf n32): \"NO DATE. — Hanley. — Sale by Private Tender by Order of the Disposal Board, Ministry of Munitions surplus chlorine gas cylinders, also welded steel gas tanks laying at Cylinder Depot, Abbey-road, Hanley, Staffs.\""
     },
     {
       "id": "rec-statutory-gazette-transport-canal-1905-1991",
@@ -9408,6 +9409,21 @@
       ],
       "transcriptionText": "Two verified catalogue-only Derbyshire Record Office deeds extending the Bucknall Batehouse dossier alongside D231M/E5082 (1670): (1) D231M/F361 (8 October 1684), Will of John Lees of the Batehouse in the parish of Stoke-on-Trent, Staffordshire (catalogue descriptions alone cannot yet prove whether this is the same John Lees, mason, from 1670; DRO enquiry pending); and (2) D231M/T723-725 (25 & 26 September 1702), £260 lease for possession and feoffment by Edward & Deborah Sanderson (St Catherine, London, whipmaker), Joseph & Rachell Hunlocke (Hackney), and Thomas Lees, yeoman, to Joseph Allen of the Brookhouse of 'a messuage or tenement called the Batehouse (otherwise the Lower Brook-house)' and 'a messuage called the Lees of the Bate-house in the occupation of Henry Clarke' in the lordship of Bucknall and Eaves, naming 10 historic closes: Fords Field, Way Field, High Field, the Acres, the Salterley, the Barn, the Croft, Calf Croft, Little Meadow, and the Botham.",
       "notes": "Batch 2B (Notion Sync #133) catalogue-only Derbyshire Record Office entries; original manuscripts uninspected. Makes zero claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-wellcome-1938-haywood-hospital-goodwin-80-abbey-road",
+      "recordType": "archive_slot",
+      "repositoryCode": "WELLCOME",
+      "archiveReference": "Internet Archive b31684981 (Wellcome UKMHL) — Burslem, Haywood and Tunstall War Memorial Hospital Annual Report 1938, printed p. 36 (leaf n43)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Burslem, Haywood and Tunstall War Memorial Hospital, Annual Report 1938, printed p. 36 (Internet Archive b31684981, leaf n43), under Personal Annual Subscriptions.",
+      "sourceUrl": "https://archive.org/details/b31684981/page/n43/mode/1up",
+      "sourceIds": [
+        "ia_wellcome_b31684981_haywood_hospital_1938_goodwin"
+      ],
+      "transcriptionText": "Visually verified entry in the Burslem, Haywood and Tunstall War Memorial Hospital Annual Report 1938, printed p. 36 (Internet Archive leaf n43), under Personal Annual Subscriptions: \"Goodwin, Miss, 80 Abbey Road, Hanley .. .. £2 2s 0d\" (listed between W. Emmett of Wolstanton and Mr. H. Gaskell of Burslem).",
+      "notes": "Notion Sync #137 wider Abbey Road corridor hospital donor record. Strict guardrail: 80 Abbey Road is not mapped to Trent Terrace bay 13 or any 938–1018 Leek Road number, and makes zero claim of any link to 962 Leek Road or Trent Terrace (Abbey Road and Trent Terrace used separate numbering schemes)."
     }
   ],
   "followUpTasks": [

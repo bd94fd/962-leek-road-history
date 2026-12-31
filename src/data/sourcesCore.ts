@@ -251,11 +251,15 @@ export const CORE_SOURCES = {
   },
   ia_builder_1920_cylinder_depot: {
     id: 'ia_builder_1920_cylinder_depot',
-    label: 'The Builder, Vol. 118 (9 Jan 1920, p. 32 — Abbey Road Cylinder Depot)',
+    label:
+      'The Builder, Vol. 118, Issue 4014 (9 Jan 1920, printed p. 71 / leaf n32 — Abbey Road Cylinder Depot)',
     repository: 'Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'The Builder, Vol. 118, Issue 4014 (9 Jan 1920), p. 32',
-    url: 'https://archive.org/details/sim_building-uk_1920-01-09_118_4014/page/32/mode/1up',
+    archiveRef:
+      'The Builder, Vol. 118, Issue 4014 (9 Jan 1920), printed p. 71 (Internet Archive leaf n32), under Auction Sales, Tenders, &c.',
+    url: 'https://archive.org/details/sim_building-uk_1920-01-09_118_4014/page/n32/mode/1up',
+    accessNote:
+      'Visually verified on Internet Archive (printed p. 71, leaf n32, under Auction Sales, Tenders, &c.): "NO DATE. — Hanley. — Sale by Private Tender by Order of the Disposal Board, Ministry of Munitions surplus chlorine gas cylinders, also welded steel gas tanks laying at Cylinder Depot, Abbey-road, Hanley, Staffs."',
   },
   ia_builder_1930_trent_terrace: {
     id: 'ia_builder_1930_trent_terrace',
@@ -9852,5 +9856,17 @@ export const CORE_SOURCES = {
     archiveRef:
       'Warrillow (1960) p. 42 (Internet Archive leaf n60; note p. 35 internally contradictory 1850 Leek Road date is treated as secondary-source caution only and does not supersede primary 1840 turnpike acts)',
     url: 'https://archive.org/details/sociological-history-of-stoke/page/n60/mode/1up',
+  },
+  ia_wellcome_b31684981_haywood_hospital_1938_goodwin: {
+    id: 'ia_wellcome_b31684981_haywood_hospital_1938_goodwin',
+    label:
+      'Wellcome UKMHL / Internet Archive (b31684981) — Burslem, Haywood and Tunstall War Memorial Hospital Annual Report 1938 (printed p. 36 / leaf n43 — Miss Goodwin, 80 Abbey Road, Hanley)',
+    repository: 'Internet Archive (Wellcome UKMHL)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Internet Archive b31684981 — Burslem, Haywood and Tunstall War Memorial Hospital Annual Report 1938, printed p. 36 (Internet Archive leaf n43), under Personal Annual Subscriptions',
+    url: 'https://archive.org/details/b31684981/page/n43/mode/1up',
+    accessNote:
+      'Visually verified on printed p. 36 (Internet Archive leaf n43) under Personal Annual Subscriptions: "Goodwin, Miss, 80 Abbey Road, Hanley .. .. £2 2s 0d" (listed between W. Emmett of Wolstanton and Mr. H. Gaskell of Burslem). Wider Abbey Road corridor record only: Abbey Road and Trent Terrace used separate numbering schemes; makes zero claim of any link to 962 Leek Road, Trent Terrace bay 13, or 938–1018 Leek Road.',
   },
 } as const satisfies Record<string, SourceRecord>;
