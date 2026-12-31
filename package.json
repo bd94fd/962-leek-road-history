@@ -38,6 +38,7 @@
     "research:geograph": "node scripts/research/query-geograph.mjs",
     "research:ia": "node scripts/research/query-internet-archive.mjs",
     "research:uk-gov": "node scripts/research/query-uk-open-data.mjs",
+    "research:lime-kiln-stats19": "node scripts/research/sync-lime-kiln-stats19.mjs",
     "research:ocr": "node scripts/research/ocr-archival-scan.mjs",
     "research:firecrawl": "node scripts/research/crawl-firecrawl.mjs",
     "research:secondary": "node scripts/research/discover-secondary-leads.mjs",

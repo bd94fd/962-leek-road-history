@@ -26,6 +26,13 @@ export const DEFAULT_SECONDARY_LEADS_SCHEMA_PATH = path.join(
   'secondaryLeads.schema.json'
 );
 export const DEFAULT_SECONDARY_LEADS_PATH = path.join(ROOT, 'src', 'data', 'secondaryLeads.json');
+export const DEFAULT_LIME_KILN_SCHEMA_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'limeKilnIncidents.schema.json'
+);
+export const DEFAULT_LIME_KILN_PATH = path.join(ROOT, 'src', 'data', 'limeKilnIncidents.json');
 export const DEFAULT_OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'overviewSources.ts');
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
@@ -974,6 +981,226 @@ export function validateStorySamePlaceSliders(
   return errors;
 }
 
+const LIME_KILN_PRIVATE_LEAK_REGEX =
+  /\b(?:Trent Terrace|962 Leek Road|No\.\s*962|ST1\s*6AT)\b|#private\/962|view=private-962/i;
+
+/**
+ * Compute expected summary totals directly from `incidents[]` for offline parity verification.
+ */
+function computeExpectedLimeKilnSummary(incidents) {
+  const bySeverity = { fatal: 0, serious: 0, slight: 0, damage_only: 0, unknown: 0 };
+  const byReliabilityTier = {
+    official: 0,
+    corroborated_press: 0,
+    eyewitness_social: 0,
+    unverified_lead: 0,
+  };
+  const stats19Baseline = {
+    collisions: 0,
+    casualties: 0,
+    vehicles: 0,
+    fatal: 0,
+    serious: 0,
+    slight: 0,
+    inDarkness: 0,
+    wetDampIcy: 0,
+  };
+  let stats19Incidents = 0;
+  let nonStats19Incidents = 0;
+  let unverifiedLeads = 0;
+  let totalCasualties = 0;
+  let totalVehicles = 0;
+  let inDarkness = 0;
+  let wetDampIcy = 0;
+
+  for (const inc of incidents) {
+    bySeverity[inc.severity] = (bySeverity[inc.severity] ?? 0) + 1;
+    byReliabilityTier[inc.reliabilityTier] = (byReliabilityTier[inc.reliabilityTier] ?? 0) + 1;
+    totalCasualties += inc.casualties ?? 0;
+    totalVehicles += inc.vehicles ?? 0;
+    const isDark = inc.lightCondition === 'darkness';
+    const isWet =
+      inc.roadSurface === 'wet_damp' ||
+      inc.roadSurface === 'frost_ice_snow' ||
+      inc.roadSurface === 'flood';
+    if (isDark) inDarkness += 1;
+    if (isWet) wetDampIcy += 1;
+    if (inc.stats19CollisionIndex) {
+      stats19Incidents += 1;
+      stats19Baseline.collisions += 1;
+      stats19Baseline.casualties += inc.casualties ?? 0;
+      stats19Baseline.vehicles += inc.vehicles ?? 0;
+      if (inc.severity === 'fatal') stats19Baseline.fatal += 1;
+      if (inc.severity === 'serious') stats19Baseline.serious += 1;
+      if (inc.severity === 'slight') stats19Baseline.slight += 1;
+      if (isDark) stats19Baseline.inDarkness += 1;
+      if (isWet) stats19Baseline.wetDampIcy += 1;
+    } else {
+      nonStats19Incidents += 1;
+    }
+    if (inc.reliabilityTier === 'unverified_lead') {
+      unverifiedLeads += 1;
+    }
+  }
+
+  return {
+    documentedIncidents: incidents.length,
+    stats19Incidents,
+    nonStats19Incidents,
+    unverifiedLeads,
+    totalCasualties,
+    totalVehicles,
+    bySeverity,
+    byReliabilityTier,
+    inDarkness,
+    wetDampIcy,
+    stats19Baseline,
+  };
+}
+
+/**
+ * Validates `src/data/limeKilnIncidents.json` offline against its schema,
+ * deduplication invariants, `sourceIds` parity, summary parity, homonym /
+ * modern personal bankruptcy guardrails, and strict `#private/962` isolation.
+ */
+export function validateLimeKilnIncidentsDataset(dataset, schema, definedSourceIds = new Set()) {
+  const errors = [];
+  if (!dataset || typeof dataset !== 'object' || Array.isArray(dataset)) {
+    return ['root payload must be a JSON object'];
+  }
+
+  errors.push(...validateAgainstSchema(dataset, schema, schema, '$'));
+
+  // Counting disclaimer must explicitly state that the true lifetime total is unknown
+  const disclaimer = String(dataset.countingDisclaimer ?? '');
+  if (!/unknown/i.test(disclaimer)) {
+    errors.push(
+      '$.countingDisclaimer: must explicitly state that the true lifetime accident total is unknown'
+    );
+  }
+
+  const checkTextGuardrails = (text, label) => {
+    const str = String(text ?? '');
+    if (!str) return;
+    if (LIME_KILN_PRIVATE_LEAK_REGEX.test(str)) {
+      errors.push(`${label}: contains forbidden #private/962 or Trent Terrace reference`);
+    }
+    if (isExcludedHomonym(str) || EXCLUDED_HOMONYM_REGEX.test(str)) {
+      errors.push(`${label}: contains excluded homonym reference`);
+    }
+    if (isModernPersonalBankruptcy(str)) {
+      errors.push(`${label}: contains disallowed modern personal bankruptcy PII`);
+    }
+  };
+
+  checkTextGuardrails(disclaimer, '$.countingDisclaimer');
+
+  const seenIds = new Set();
+  const seenStats19 = new Set();
+  const incidents = Array.isArray(dataset.incidents) ? dataset.incidents : [];
+
+  for (let i = 0; i < incidents.length; i += 1) {
+    const inc = incidents[i];
+    const p = `$.incidents[${i}]`;
+    if (inc?.id) {
+      if (seenIds.has(inc.id)) {
+        errors.push(`${p}.id: duplicate incident id "${inc.id}"`);
+      }
+      seenIds.add(inc.id);
+    }
+    if (inc?.stats19CollisionIndex) {
+      if (seenStats19.has(inc.stats19CollisionIndex)) {
+        errors.push(
+          `${p}.stats19CollisionIndex: duplicate STATS19 collision_index "${inc.stats19CollisionIndex}"`
+        );
+      }
+      seenStats19.add(inc.stats19CollisionIndex);
+    }
+    checkTextGuardrails(inc?.summary, `${p}.summary`);
+    checkTextGuardrails(inc?.statusNote, `${p}.statusNote`);
+    for (let j = 0; j < (inc?.evidence?.length ?? 0); j += 1) {
+      const ev = inc.evidence[j];
+      const ep = `${p}.evidence[${j}]`;
+      checkTextGuardrails(ev?.title, `${ep}.title`);
+      checkTextGuardrails(ev?.notes, `${ep}.notes`);
+      if (ev?.sourceId && definedSourceIds.size > 0 && !definedSourceIds.has(ev.sourceId)) {
+        errors.push(`${ep}.sourceId: unknown sourceId "${ev.sourceId}"`);
+      }
+    }
+  }
+
+  for (let i = 0; i < (dataset.historicalSummaries?.length ?? 0); i += 1) {
+    const item = dataset.historicalSummaries[i];
+    const p = `$.historicalSummaries[${i}]`;
+    checkTextGuardrails(item?.scope, `${p}.scope`);
+    checkTextGuardrails(item?.summary, `${p}.summary`);
+    checkTextGuardrails(
+      item?.exclusionFromPerEventCountReason,
+      `${p}.exclusionFromPerEventCountReason`
+    );
+    if (item?.sourceId && definedSourceIds.size > 0 && !definedSourceIds.has(item.sourceId)) {
+      errors.push(`${p}.sourceId: unknown sourceId "${item.sourceId}"`);
+    }
+  }
+
+  const seenApproachIds = new Set();
+  for (let i = 0; i < (dataset.nearbyApproachContext?.length ?? 0); i += 1) {
+    const item = dataset.nearbyApproachContext[i];
+    const p = `$.nearbyApproachContext[${i}]`;
+    if (item?.id) {
+      if (seenApproachIds.has(item.id)) {
+        errors.push(`${p}.id: duplicate nearbyApproachContext id "${item.id}"`);
+      }
+      seenApproachIds.add(item.id);
+    }
+    if (item?.stats19CollisionIndex && seenStats19.has(item.stats19CollisionIndex)) {
+      errors.push(
+        `${p}.stats19CollisionIndex: "${item.stats19CollisionIndex}" is already counted in incidents[]`
+      );
+    }
+    checkTextGuardrails(item?.summary, `${p}.summary`);
+    checkTextGuardrails(item?.exclusionReason, `${p}.exclusionReason`);
+    for (let j = 0; j < (item?.evidence?.length ?? 0); j += 1) {
+      const ev = item.evidence[j];
+      const ep = `${p}.evidence[${j}]`;
+      checkTextGuardrails(ev?.title, `${ep}.title`);
+      checkTextGuardrails(ev?.notes, `${ep}.notes`);
+      if (ev?.sourceId && definedSourceIds.size > 0 && !definedSourceIds.has(ev.sourceId)) {
+        errors.push(`${ep}.sourceId: unknown sourceId "${ev.sourceId}"`);
+      }
+    }
+  }
+
+  for (let i = 0; i < (dataset.councilStudies?.length ?? 0); i += 1) {
+    const item = dataset.councilStudies[i];
+    const p = `$.councilStudies[${i}]`;
+    checkTextGuardrails(item?.title, `${p}.title`);
+    checkTextGuardrails(item?.keyFindings, `${p}.keyFindings`);
+    if (item?.sourceId && definedSourceIds.size > 0 && !definedSourceIds.has(item.sourceId)) {
+      errors.push(`${p}.sourceId: unknown sourceId "${item.sourceId}"`);
+    }
+  }
+
+  for (let i = 0; i < (dataset.communityDiscussions?.length ?? 0); i += 1) {
+    const item = dataset.communityDiscussions[i];
+    const p = `$.communityDiscussions[${i}]`;
+    checkTextGuardrails(item?.topic, `${p}.topic`);
+    checkTextGuardrails(item?.framingNote, `${p}.framingNote`);
+  }
+
+  // Verify auto-derived summary parity
+  if (dataset.summary && typeof dataset.summary === 'object') {
+    const expected = computeExpectedLimeKilnSummary(incidents);
+    if (JSON.stringify(dataset.summary) !== JSON.stringify(expected)) {
+      errors.push(
+        `$.summary: summary counts drifted from incidents[] (expected ${JSON.stringify(expected)}, got ${JSON.stringify(dataset.summary)})`
+      );
+    }
+  }
+
+  return errors;
+}
+
 function runCli() {
   const targetPath = process.argv[2]
     ? path.resolve(process.cwd(), process.argv[2])
@@ -1036,6 +1263,27 @@ function runCli() {
           : 0;
       } catch (err) {
         errors.push(`Failed to parse secondaryLeads.json or schema: ${err.message}`);
+      }
+    }
+
+    if (!fs.existsSync(DEFAULT_LIME_KILN_SCHEMA_PATH)) {
+      errors.push(`Missing Lime Kiln incidents schema: ${DEFAULT_LIME_KILN_SCHEMA_PATH}`);
+    } else if (!fs.existsSync(DEFAULT_LIME_KILN_PATH)) {
+      errors.push(`Missing Lime Kiln incidents dataset: ${DEFAULT_LIME_KILN_PATH}`);
+    } else {
+      try {
+        const limeKilnSchema = JSON.parse(fs.readFileSync(DEFAULT_LIME_KILN_SCHEMA_PATH, 'utf8'));
+        const limeKilnDataset = JSON.parse(fs.readFileSync(DEFAULT_LIME_KILN_PATH, 'utf8'));
+        const limeKilnErrors = validateLimeKilnIncidentsDataset(
+          limeKilnDataset,
+          limeKilnSchema,
+          definedSourceIds
+        );
+        for (const err of limeKilnErrors) {
+          errors.push(`src/data/limeKilnIncidents.json ${err}`);
+        }
+      } catch (err) {
+        errors.push(`Failed to parse limeKilnIncidents.json or schema: ${err.message}`);
       }
     }
   }

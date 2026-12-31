@@ -92,7 +92,7 @@ describe('Stories #67 & #68 — Bullers/Jackson Bros Milton & Staffordshire Sent
   it('registers all 70 net-new primary/official sources and syncs live SOURCES_COUNT, STORIES_COUNT, and TIMELINE', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(6061);
-    expect(STORIES_COUNT).toBe(70);
+    expect(STORIES_COUNT).toBe(71);
     expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(70);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(224);
 

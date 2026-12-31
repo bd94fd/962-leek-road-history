@@ -87,7 +87,7 @@ describe('Wave 3 — Hanley Library/Museum/Art School & Interwar Abbey Hulton Es
   it('registers all 70 net-new primary records with synced archive counts', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(5758);
-    expect(STORIES_COUNT).toBe(70);
+    expect(STORIES_COUNT).toBe(71);
     expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(70);
     expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(141);
     expect(TIMELINE.length).toBeGreaterThanOrEqual(230);

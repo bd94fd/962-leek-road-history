@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lime Kiln Junction Road-Safety Evidence Register",
+  "type": "object",
+  "required": [
+    "datasetVersion",
+    "lastResearchedDate",
+    "junctionCenter",
+    "radiusMetres",
+    "countingDisclaimer",
+    "summary",
+    "incidents",
+    "historicalSummaries",
+    "nearbyApproachContext",
+    "councilStudies",
+    "communityDiscussions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "datasetVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lastResearchedDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "junctionCenter": {
+      "type": "object",
+      "required": ["lat", "lon", "easting", "northing"],
+      "additionalProperties": false,
+      "properties": {
+        "lat": { "type": "number", "minimum": 52.9, "maximum": 53.2 },
+        "lon": { "type": "number", "minimum": -2.3, "maximum": -2.0 },
+        "easting": { "type": "integer", "minimum": 380000, "maximum": 400000 },
+        "northing": { "type": "integer", "minimum": 340000, "maximum": 360000 }
+      }
+    },
+    "radiusMetres": {
+      "type": "integer",
+      "const": 75
+    },
+    "countingDisclaimer": {
+      "type": "string",
+      "minLength": 40
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "documentedIncidents",
+        "stats19Incidents",
+        "nonStats19Incidents",
+        "unverifiedLeads",
+        "totalCasualties",
+        "totalVehicles",
+        "bySeverity",
+        "byReliabilityTier",
+        "inDarkness",
+        "wetDampIcy",
+        "stats19Baseline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "documentedIncidents": { "type": "integer", "minimum": 0 },
+        "stats19Incidents": { "type": "integer", "minimum": 0 },
+        "nonStats19Incidents": { "type": "integer", "minimum": 0 },
+        "unverifiedLeads": { "type": "integer", "minimum": 0 },
+        "totalCasualties": { "type": "integer", "minimum": 0 },
+        "totalVehicles": { "type": "integer", "minimum": 0 },
+        "bySeverity": {
+          "type": "object",
+          "required": ["fatal", "serious", "slight", "damage_only", "unknown"],
+          "additionalProperties": false,
+          "properties": {
+            "fatal": { "type": "integer", "minimum": 0 },
+            "serious": { "type": "integer", "minimum": 0 },
+            "slight": { "type": "integer", "minimum": 0 },
+            "damage_only": { "type": "integer", "minimum": 0 },
+            "unknown": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "byReliabilityTier": {
+          "type": "object",
+          "required": ["official", "corroborated_press", "eyewitness_social", "unverified_lead"],
+          "additionalProperties": false,
+          "properties": {
+            "official": { "type": "integer", "minimum": 0 },
+            "corroborated_press": { "type": "integer", "minimum": 0 },
+            "eyewitness_social": { "type": "integer", "minimum": 0 },
+            "unverified_lead": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "inDarkness": { "type": "integer", "minimum": 0 },
+        "wetDampIcy": { "type": "integer", "minimum": 0 },
+        "stats19Baseline": {
+          "type": "object",
+          "required": [
+            "collisions",
+            "casualties",
+            "vehicles",
+            "fatal",
+            "serious",
+            "slight",
+            "inDarkness",
+            "wetDampIcy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "collisions": { "type": "integer", "minimum": 0 },
+            "casualties": { "type": "integer", "minimum": 0 },
+            "vehicles": { "type": "integer", "minimum": 0 },
+            "fatal": { "type": "integer", "minimum": 0 },
+            "serious": { "type": "integer", "minimum": 0 },
+            "slight": { "type": "integer", "minimum": 0 },
+            "inDarkness": { "type": "integer", "minimum": 0 },
+            "wetDampIcy": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "incidents": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/incidentRecord" }
+    },
+    "historicalSummaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/historicalSummaryRecord" }
+    },
+    "nearbyApproachContext": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/nearbyApproachRecord" }
+    },
+    "councilStudies": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/councilStudyRecord" }
+    },
+    "communityDiscussions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/communityDiscussionRecord" }
+    }
+  },
+  "definitions": {
+    "reliabilityTier": {
+      "type": "string",
+      "enum": ["official", "corroborated_press", "eyewitness_social", "unverified_lead"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["fatal", "serious", "slight", "damage_only", "unknown"]
+    },
+    "evidenceEntry": {
+      "type": "object",
+      "required": ["type", "title", "reliabilityTier"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "stats19",
+            "press",
+            "police_appeal",
+            "council_study",
+            "crashview",
+            "photo",
+            "social_discussion",
+            "hansard"
+          ]
+        },
+        "title": { "type": "string", "minLength": 3 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "publishedDate": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+        "reliabilityTier": { "$ref": "#/definitions/reliabilityTier" },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "incidentRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "date",
+        "datePrecision",
+        "severity",
+        "casualties",
+        "vehicles",
+        "lat",
+        "lon",
+        "roadNumbers",
+        "lightCondition",
+        "roadSurface",
+        "reliabilityTier",
+        "summary",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^lkj-[a-z0-9-]+$" },
+        "stats19CollisionIndex": { "type": "string", "minLength": 5 },
+        "stats19Status": { "type": "string", "enum": ["final", "provisional"] },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "datePrecision": { "type": "string", "enum": ["day", "month", "year"] },
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "severity": { "$ref": "#/definitions/severity" },
+        "casualties": { "type": "integer", "minimum": 0 },
+        "vehicles": { "type": "integer", "minimum": 0 },
+        "easting": { "type": "integer", "minimum": 389000, "maximum": 390500 },
+        "northing": { "type": "integer", "minimum": 346500, "maximum": 348000 },
+        "lat": { "type": "number", "minimum": 53.01, "maximum": 53.04 },
+        "lon": { "type": "number", "minimum": -2.17, "maximum": -2.14 },
+        "distanceMetres": { "type": "number", "minimum": 0, "maximum": 75 },
+        "roadNumbers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "lightCondition": {
+          "type": "string",
+          "enum": ["daylight", "darkness", "unknown"]
+        },
+        "roadSurface": {
+          "type": "string",
+          "enum": ["dry", "wet_damp", "frost_ice_snow", "flood", "unknown"]
+        },
+        "reliabilityTier": { "$ref": "#/definitions/reliabilityTier" },
+        "summary": { "type": "string", "minLength": 10 },
+        "statusNote": { "type": "string", "minLength": 5 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/evidenceEntry" }
+        }
+      }
+    },
+    "historicalSummaryRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "date",
+        "periodCovered",
+        "scope",
+        "reportedTotal",
+        "reliabilityTier",
+        "summary",
+        "exclusionFromPerEventCountReason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "periodCovered": { "type": "string", "minLength": 3 },
+        "scope": { "type": "string", "minLength": 5 },
+        "reportedTotal": { "type": "integer", "minimum": 1 },
+        "unit": { "type": "string", "enum": ["casualties", "collisions"] },
+        "breakdown": { "type": "string", "minLength": 5 },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "reliabilityTier": { "$ref": "#/definitions/reliabilityTier" },
+        "summary": { "type": "string", "minLength": 10 },
+        "exclusionFromPerEventCountReason": { "type": "string", "minLength": 10 }
+      }
+    },
+    "nearbyApproachRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "date",
+        "category",
+        "severity",
+        "reliabilityTier",
+        "summary",
+        "exclusionReason",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "stats19CollisionIndex": { "type": "string", "minLength": 5 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "category": {
+          "type": "string",
+          "enum": ["approach_outside_75m", "non_accidental_offence", "wider_corridor_press"]
+        },
+        "severity": { "$ref": "#/definitions/severity" },
+        "casualties": { "type": "integer", "minimum": 0 },
+        "vehicles": { "type": "integer", "minimum": 0 },
+        "easting": { "type": "integer" },
+        "northing": { "type": "integer" },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "distanceMetres": { "type": "number", "minimum": 0 },
+        "directionFromJunction": { "type": "string", "minLength": 1 },
+        "reliabilityTier": { "$ref": "#/definitions/reliabilityTier" },
+        "summary": { "type": "string", "minLength": 10 },
+        "exclusionReason": { "type": "string", "minLength": 10 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/evidenceEntry" }
+        }
+      }
+    },
+    "councilStudyRecord": {
+      "type": "object",
+      "required": ["id", "date", "authority", "title", "reliabilityTier", "keyFindings"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "date": { "type": "string", "minLength": 4 },
+        "authority": { "type": "string", "minLength": 3 },
+        "title": { "type": "string", "minLength": 5 },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "reliabilityTier": { "$ref": "#/definitions/reliabilityTier" },
+        "keyFindings": { "type": "string", "minLength": 10 }
+      }
+    },
+    "communityDiscussionRecord": {
+      "type": "object",
+      "required": ["id", "platform", "date", "topic", "url", "reliabilityTier", "framingNote"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "platform": { "type": "string", "minLength": 2 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "topic": { "type": "string", "minLength": 5 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "reliabilityTier": { "type": "string", "enum": ["eyewitness_social"] },
+        "framingNote": { "type": "string", "minLength": 10 }
+      }
+    }
+  }
+}

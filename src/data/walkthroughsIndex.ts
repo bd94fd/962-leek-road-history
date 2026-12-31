@@ -267,6 +267,11 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lat: 53.0212,
     lon: -2.1416,
   },
+  'limekiln-bank-1950s-aerial': {
+    shortTitle: '1950s Limekiln Bank Aerial',
+    lat: 53.0218,
+    lon: -2.1592,
+  },
   'meakin-cricket-club': {
     shortTitle: 'Meakin Cricket Club',
     lat: 53.023336,
