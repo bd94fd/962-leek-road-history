@@ -1949,7 +1949,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2016_29940589385_bucknall_hospital_stoke_on_trent_sta.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
         'One of the detached red-brick fever ward blocks at Bucknall Isolation Hospital on Eaves Lane, photographed in September 2016.',
       whyItMatters:
@@ -1957,7 +1957,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2016_29646633540_bucknall_hospital_stoke_on_trent_sta.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'The main red-brick entrance range of the 1886 Bucknall Isolation Hospital off Eaves Lane in September 2016.',
       whyItMatters:
@@ -1965,7 +1965,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2016_29857448721_bucknall_hospital_stoke_on_trent_s.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'The wider Bucknall Hospital grounds and spaced ward ranges off Eaves Lane, photographed in September 2016.',
       whyItMatters:
@@ -1973,7 +1973,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'Bucknall Hospital’s brick ward ranges on the Eaves Lane ridge, photographed in 2016.',
       whyItMatters:
@@ -1981,7 +1981,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2012_bucknall_hospital_4255253.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'Bucknall Hospital’s Victorian red-brick buildings and entrance gate on Eaves Lane in September 2012.',
       whyItMatters:
@@ -1989,7 +1989,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'The old Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
       whyItMatters:
@@ -2023,7 +2023,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 12,
       whatItShows:
         'September 2014 view along Brookhouse Lane winding through the rural fringe of Bucknall.',
       whyItMatters:
@@ -2817,7 +2817,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'bucknall-farms-allotments-charities': [
     {
       file: 'pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'The giant 1845 hand-drawn Bucknall and Bagnall township tithe map recording every field and farmstead.',
       whyItMatters:
@@ -2825,7 +2825,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'Stone farm buildings along Jack Hayes Lane near Jack Hayes Farmhouse on the Milton border.',
       whyItMatters:
@@ -2833,7 +2833,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows: 'Hay baling in the working fields off Eaves Lane above Bucknall in July 2015.',
       whyItMatters:
         'Proves that working agriculture never completely vanished from the Bucknall ridge, continuing a farming tradition documented since 1634.',
@@ -4372,7 +4372,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'abbey-hulton-interwar-estates-sutton-dwellings': [
     {
       file: 'pasttrack_1964_whitehouse_road_abbey_hulton_stoke_on_tren_33076.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 5,
       whatItShows:
         'An October 1964 Bert Bentley view along Whitehouse Road on the interwar Abbey Hulton estate.',
       whyItMatters:
@@ -4380,14 +4380,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_barratt_gardens_abbey_hulton_33158.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 6,
       whatItShows: 'A June 1964 Bert Bentley photograph of Barratt Gardens in Abbey Hulton.',
       whyItMatters:
         'Illustrates the airy garden-suburb crescents and sunny front plots that replaced inner-town back-to-backs.',
     },
     {
       file: 'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 7,
       whatItShows:
         'An October 1964 Bert Bentley photograph of the inscribed Sutton Dwellings Trust stone panel in Abbey Hulton.',
       whyItMatters:
@@ -4395,7 +4395,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_hamilton_infants_school_33014.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 11,
       whatItShows:
         'A June 1964 Bert Bentley view of Hamilton Infants School near Birches Head and Abbey Hulton.',
       whyItMatters:
@@ -4403,7 +4403,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_carmountside_junior_high_school_beard_grov_33147.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 12,
       whatItShows:
         'An October 1964 Bert Bentley photograph of Carmountside Junior High School on Beard Grove, Abbey Hulton.',
       whyItMatters:
@@ -4411,7 +4411,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 13,
       whatItShows:
         'A February 2007 modern comparison view of interwar municipal housing along Eaves Lane in Abbey Hulton.',
       whyItMatters:
@@ -4427,7 +4427,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_38165_sutton_dwellings_trust_estate_office.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 4,
       whatItShows: 'The Sutton Dwellings Trust Estate Office on Sutton Drive in August 1964.',
       whyItMatters:
         'Charitable trusts like the Sutton Dwellings worked alongside the Wheatley and Greenwood council housing acts to replace cramped Victorian terraces with modern homes.',

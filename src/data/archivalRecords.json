@@ -9242,6 +9242,122 @@
       ],
       "transcriptionText": "VCH Staffordshire Vol. 8 (pp. 154–157) traces All Saints, Leek Road at Joiners Square from the c. 1870 Joiner's Square Mission Room (known as East Vale or Eastwood Vale Mission in 1881–82) and the 1890 All Saints Mission Chapel through its 1911–1913 Gothic brick-and-stone rebuilding to the design of architect Gerald Horsley.",
       "notes": "Notion Sync #120 corridor church record; makes no claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-bucknall-medieval-tudor-stuart-deeds-1346-1670",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D938/463 (1346); SRO D5100/4 (1535); SRO D5100/31 (1567); TNA STAC 5/B106/28, STAC 7/10/58, STAC 5/B108/6 (1574–1575); TNA C 3/12/58 (1558–1579); DRO D231M/T719–T721, E5082–E5083 (1612–1670)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Verified TNA Discovery catalogue entries for Staffordshire Record Office, Derbyshire Record Office, and TNA Star Chamber / Chancery records (catalogue-only; original manuscripts uninspected).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/59b56fa2-18e7-4fbe-91d1-490bc195c300",
+      "sourceIds": [
+        "sro_d5100_4_buckenhall_cune_1535",
+        "sro_d5100_31_cuny_bucknall_survey_1567",
+        "tna_stac5_b106_28_bucknall_v_bucknall_1574",
+        "tna_stac7_10_58_bucknall_v_bucknall_1574",
+        "tna_stac5_b108_6_buckenoll_v_bucknall_1574",
+        "sro_d938_463_oxenford_bukkenhale_asshe_1346",
+        "tna_c3_12_58_beresford_v_bolton_bull_hays",
+        "dro_d231m_t719_kendall_aston_bucknall_1612",
+        "dro_d231m_t720_aston_lees_bucknall_1616",
+        "dro_d231m_t721_lees_whitbie_settlement_1617",
+        "dro_d231m_e5082_lees_batehouse_lease_1670",
+        "dro_d231m_e5083_gibson_allen_bucknall_aberhulme"
+      ],
+      "transcriptionText": "Twelve verified catalogue-only medieval, Tudor, and Stuart deeds and court suits for Bucknall: (1) SRO D938/463 (28 May 1346), gift in fee tail by Thomas son of Thomas de Oxenford to his son John of lands and tenements in Bukkenhale and Asshe (witnesses include Henry de Asshe and John de Bagenholt — earliest dated deed coupling Bucknall and Ash); (2) SRO D5100/4 (16 Oct 1535), pre-nuptial settlement between Thomas Buckenhall (son of William) and Jane (daughter of Robert Cune) for land in Bucknall and Hanley valued at six marks, endorsed with a short pedigree; (3) SRO D5100/31 (21 Dec 1567), survey of John Cuny's lands in Bucknall town fields predating the 1845 tithe map by nearly three centuries; (4) Elizabethan Star Chamber suit 17 Eliz I (17 Nov 1574 – 16 Nov 1575, SCEL-02621, Bucknall v Bucknall — forcible ouster from a house at Bucknall) across TNA STAC 5/B106/28 (C5392431, bill and answers: Philip Bucknall v Thomas Bucknall, John Woodcock and others), STAC 7/10/58 (C3163769, pleadings lacking answer, also naming John Bucknall, Randal Bagnall, and Ralph Adderley), and STAC 5/B108/6 (C5392489, interrogatories and depositions: Philip Buckenoll v Thomas Bucknall, John Woodcock and others); (5) TNA C 3/12/58 (C3771489, 1558–1579, Beresford v Bolton — mare killed straying from 'the pasture called Bull Hays in Bucknall'); and (6) Derbyshire Record Office Lees of Bucknall deeds: D231M/T719 (8 Aug 1612, Edward Kendall of Lincoln's Inn to William Aston of Parke Hall for £30, messuage in tenure of William Pott), D231M/T720 (10 Apr 1616, Aston to Richard Lees of Bucknall, yeoman, formerly of Admaston, for £190), D231M/T721 (21 Oct 1617, marriage settlement of Richard Lees and Sibley Whitbie of Rickerscote), D231M/E5082 (1670, 40-year lease by John Lees at Batehouse, mason, to widow Sibilla Clarke), and D231M/E5083 (undated draft final concord Thomas Gibson / Hampton Allen for 10 messuages and 470 acres across Bucknall and Aberhulme / Abbey Hulton).",
+      "notes": "Batch 2A (Notion Syncs #124, #129 & #132) catalogue-only entries; original manuscripts uninspected. Makes no claim of any link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-bucknall-farms-deeds-chancery-1661-1862",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D3272/1/14/1/9 (1661); D3272/5/25/1/31 (1663); TNA C 6/371/35 (1706–1707), C 6/392/50 (1710), C 7/664/2 (1712); SRO D3272/5/20/2/36 (1814); SCA SD4842/42/38 (1862); SRO D5226/46 (undated)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Verified TNA Discovery catalogue entries for Staffordshire Record Office, Stoke-on-Trent City Archives, and TNA Chancery pleadings (catalogue-only; original deeds and pleadings uninspected).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/21fbaea2-93cb-4e8f-9742-7474ed16b7a3",
+      "sourceIds": [
+        "sro_d3272_1_14_1_9_bucknall_ubberley_1661",
+        "sro_d3272_5_25_1_31_thursfield_bucknall_1663",
+        "tna_c6_371_35_bromley_v_lea_1706",
+        "tna_c6_392_50_clerke_v_vyse_1710",
+        "tna_c7_664_2_allen_v_crosse_1712",
+        "sro_d3272_5_20_2_36_barley_croft_1814",
+        "sca_sd4842_42_38_seven_cottages_bucknall_1862",
+        "sro_d5226_46_brookhouse_bucknall_plans"
+      ],
+      "transcriptionText": "Eight verified catalogue-only Bucknall farm, field, and cottage records (1661–1862+): SRO D3272/1/14/1/9 (1661, Bucknall and Ubberley release naming Nearer ten days work, a newly built house, Whitmore Meadow, Long Range or Rough Piece, and Great and Little Rathorne); SRO D3272/5/25/1/31 (1663, feoffment in trust of Thursfield House, Wolstanton, and a Bucknall messuage); early-18th-century Chancery suits TNA C 6/371/35 (C5278305, 1706–1707, Bromley v Lea), C 6/392/50 (C5280089, 1710, Clerke v Vyse — noting that the named fields Birches and Higghayes meadow lie in Millmeece, not Bucknall), and C 7/664/2 (C5226634, 1712, Allen v Crosse); SRO D3272/5/20/2/36 (1814, lease and release of the Barley Croft at Bucknall); Stoke City Archives SD4842/42/38 (31 Dec 1862, conveyance of seven cottages at Bucknall — Yates to Gerrard and Hawkes); and SRO D5226/46 (undated sale catalogue plans including land at Brookhouse near Bucknall).",
+      "notes": "Batch 2A (Notion Syncs #129 & #132) catalogue-only entries; SRO D3272/5/20/2/52 skipped as already present in src/data. C 3/48/62 (Weston Bucknall) and the six unopened index-only periodical leads remain strictly quarantined in src/data/secondaryLeads.json."
+    },
+    {
+      "id": "rec-pass-proctor-bucknall-builders-1937-1938",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 34525, p. 4142 (24 June 1938)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 34525, p. 4142 (24 June 1938).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/34525/page/4142",
+      "sourceIds": [
+        "lg_1938_34525_pass_proctor_builders"
+      ],
+      "transcriptionText": "The London Gazette (24 June 1938, Issue 34525, p. 4142) records builders Abraham Pass of Werrington and Roland Griffiths Proctor of 23 Heath House Lane, Bucknall, trading as Pass & Proctor under a 6 April 1937 Deed of Assignment.",
+      "notes": "Batch 2A (Notion Sync #119) verified corridor builders record. Makes zero claim of kinship with the unconfirmed WWI Frank Proctor lead at 77 Trent Terrace and zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-bucknall-hanley-parishes-townsend-curates-house-1851-1938",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Illustrated London News 15 Nov 1851 p. 599 & 24 Jan 1852 p. 67; TNA C 54/19469/5 (C19329005, 1890); London Gazette Issue 34565 p. 6728 (1938)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Illustrated London News (15 Nov 1851 p. 599; 24 Jan 1852 p. 67), The London Gazette Issue 34565 p. 6728 (28 Oct 1938), and TNA Discovery C 54/19469/5 (catalogue-only, enrolled 1890).",
+      "sourceUrl": "https://archive.org/details/sim_illustrated-london-news_1851-11-15_19_529/page/599/mode/1up",
+      "sourceIds": [
+        "ia_iln_1851_11_15_rev_townsend_bucknall",
+        "ia_iln_1852_01_24_rev_townsend_bucknall",
+        "lg_1938_34565_6728_bucknall_curates_house",
+        "tna_c54_19469_5_hanley_leek_road_anglican_1890"
+      ],
+      "transcriptionText": "The Illustrated London News (15 Nov 1851, p. 599; 24 Jan 1852, p. 67) dates the departure of Bucknall curate Rev. William Manifold Townsend through farewell testimonials from the congregation on his removal and from the inhabitants to him as 'late of Bucknall' (kept strictly distinct from the Townsend colliery family). TNA C 54/19469/5 (C19329005, enrolled 1890, catalogue-only, uninspected at Kew) records a Chancery close roll trust deed for Anglican land in Hanley bounded north by the Stoke-on-Trent to Leek road and flanked by two proposed streets. London Gazette Issue 34565, p. 6728 (28 Oct 1938) records a £431 Ecclesiastical Commissioners grant for a Curate's House.",
+      "notes": "Batch 2A (Notion Syncs #116, #119 & #129) parish records. Note that TNA C 54/19469/5 is catalogue-only (uninspected at Kew)."
+    },
+    {
+      "id": "rec-bucknall-hospital-the-builder-1902",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Builder Vol. 83 No. 3116 (25 October 1902), p. 370 & plan leaf 29",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Builder, 25 October 1902, Vol. 83, No. 3116, p. 370 and plan leaf 29 (companion to Wellcome 1902 Bucknall Hospital plan hcb634vq).",
+      "sourceUrl": "https://archive.org/details/sim_building-uk_1902-10-25_83_3116/page/370/mode/1up",
+      "sourceIds": [
+        "ia_builder_1902_10_25_bucknall_hospital"
+      ],
+      "transcriptionText": "The Builder (25 October 1902, Vol. 83, No. 3116, p. 370 & plan leaf 29) provides the contemporary architectural write-up accompanying the existing Wellcome 1902 Bucknall Infectious Diseases Hospital floor plan (hcb634vq): it traces the 1885 29-bed origin (including a demolished 12-bed iron pavilion), architect Elijah Jones's post-1895 extensions formally opened on 6 February 1902, Summerscales steam laundry machinery, Manlove & Alliott's oval disinfector, on-site electric lighting and overhead ward telephones, and covered ways built against 'the bleakness of the site'.",
+      "notes": "Batch 2A (Notion Sync #129) verified contemporary architectural description of Bucknall Isolation Hospital."
+    },
+    {
+      "id": "rec-abbey-hulton-lordship-public-health-trade-1699-1967",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "SRO D3272/5/16/1-2 (1699 & 1724); Bucks Archives D-C/2/8a (1717); TNA MH 12/11196/17 (1837); TNA MH 13/40/75–76 (Sept 1849); London Gazette Issue 44383 p. 8760 (Aug 1967)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Verified TNA Discovery catalogue entries (catalogue-only, original manuscripts uninspected) paired with verified London Gazette Issue 44383 p. 8760 (August 1967).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C14196244",
+      "sourceIds": [
+        "bucks_dc_2_8a_abbey_hulton_rental_1717",
+        "sro_d3272_5_16_1_2_milton_abbey_hulton_1699_1724",
+        "tna_mh12_11196_17_ball_registrar_abbey_hulton_1837",
+        "tna_mh13_40_75_abbey_hulton_memorial_1849",
+        "tna_mh13_40_76_abbey_hulton_reply_1849",
+        "lg_1967_44383_williams_cycle_dealer_leek_road"
+      ],
+      "transcriptionText": "Five verified catalogue-only Abbey Hulton records (1699–1849) plus a 1967 London Gazette trade notice: (1) SRO D3272/5/16/1-2 (1699 & 1724), release of a buttery, staircase, boarded barn bay, Sandy Butts, and two lowest day maths in Milton and the lordship of Abbey Hulton, with 1724 probate of Richard Adams; (2) Bucks Archives D-C/2/8a (1717, title-only entry), 'Rental of Abbey Hulton, Broadwall, and Chatterley and Tunstall, (Staffs.) with estate accounts' — first dated Abbey Hulton lordship rental found in free catalogues; (3) TNA MH 12/11196/17 (C10384146, 17 July 1837), Burslem surgeon Daniel Ball MRCS's application to become Registrar of Births, Marriages and Deaths for Burslem, Longport, Rushton Grange, and the lordship of Abbey Hulton (noting George Powell appointed from 23 June 1837); (4) TNA MH 13/40/75 (C14196244) and MH 13/40/76 (C14196245, Sept 1849), memorial from Cobridge incumbent William D Lamb on behalf of landowners and inhabitants of Rushton Grange and Abbey Hulton opposing union with Burslem under the Public Health Act 1848, paired with the General Board of Health's draft reply awaiting the Inspector's report; and (5) London Gazette Issue 44383, p. 8760 (August 1967, verified), County Court Insolvency Order naming cycle dealer John Kenneth Williams at 1070 and 1139 Leek Road, Abbey Hulton.",
+      "notes": "Batch 2A (Notion Syncs #116 & #132) Abbey Hulton corridor records; the 1699–1849 archival items are catalogue-only (uninspected). Makes zero claim of any link to 962 Leek Road or Trent Terrace."
     }
   ],
   "followUpTasks": [
