@@ -2432,209 +2432,233 @@
     "story:bucknall-hospital-and-ash-hall": {
       "male": {
         "src": "/audio/male/story-bucknall-hospital-and-ash-hall.mp3",
-        "durationSec": 210.52,
+        "durationSec": 243.52,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.3
+            "startSec": 0.0,
+            "endSec": 5.26
           },
           {
-            "startSec": 4.9,
-            "endSec": 25.61
+            "startSec": 5.86,
+            "endSec": 27.28
           },
           {
-            "startSec": 26.03,
-            "endSec": 47.98
+            "startSec": 27.7,
+            "endSec": 53.32
           },
           {
-            "startSec": 48.4,
-            "endSec": 70.5
+            "startSec": 53.74,
+            "endSec": 79.28
           },
           {
-            "startSec": 70.92,
-            "endSec": 93.94
+            "startSec": 79.7,
+            "endSec": 102.29
           },
           {
-            "startSec": 94.36,
-            "endSec": 117.69
+            "startSec": 102.71,
+            "endSec": 126.9
           },
           {
-            "startSec": 118.11,
-            "endSec": 137.01
+            "startSec": 127.32,
+            "endSec": 150.68
           },
           {
-            "startSec": 137.43,
-            "endSec": 169.02
+            "startSec": 151.1,
+            "endSec": 170.0
           },
           {
-            "startSec": 169.44,
-            "endSec": 193.4
+            "startSec": 170.42,
+            "endSec": 202.02
           },
           {
-            "startSec": 193.82,
-            "endSec": 210.52
+            "startSec": 202.44,
+            "endSec": 226.4
+          },
+          {
+            "startSec": 226.82,
+            "endSec": 243.52
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-bucknall-hospital-and-ash-hall.mp3",
-        "durationSec": 203.8,
+        "durationSec": 225.4,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.37
+            "startSec": 0.0,
+            "endSec": 4.62
           },
           {
-            "startSec": 4.97,
-            "endSec": 25.21
+            "startSec": 5.22,
+            "endSec": 24.98
           },
           {
-            "startSec": 25.63,
-            "endSec": 46.81
+            "startSec": 25.4,
+            "endSec": 49.78
           },
           {
-            "startSec": 47.23,
-            "endSec": 69.8
+            "startSec": 50.2,
+            "endSec": 74.14
           },
           {
-            "startSec": 70.22,
-            "endSec": 93.41
+            "startSec": 74.56,
+            "endSec": 96.72
           },
           {
-            "startSec": 93.83,
-            "endSec": 115.35
+            "startSec": 97.14,
+            "endSec": 119.84
           },
           {
-            "startSec": 115.77,
-            "endSec": 133.71
+            "startSec": 120.26,
+            "endSec": 141.91
           },
           {
-            "startSec": 134.13,
-            "endSec": 164.86
+            "startSec": 142.33,
+            "endSec": 159.99
           },
           {
-            "startSec": 165.28,
-            "endSec": 185.89
+            "startSec": 160.41,
+            "endSec": 188.44
           },
           {
-            "startSec": 186.31,
-            "endSec": 203.8
+            "startSec": 188.86,
+            "endSec": 208.58
+          },
+          {
+            "startSec": 209.0,
+            "endSec": 225.4
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:medieval-buckenhale-manor-and-subsidies": {
       "male": {
         "src": "/audio/male/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 263.01,
+        "durationSec": 329.69,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.86
+            "startSec": 0.0,
+            "endSec": 4.22
           },
           {
-            "startSec": 4.46,
-            "endSec": 35.88
+            "startSec": 4.82,
+            "endSec": 34.26
           },
           {
-            "startSec": 36.3,
-            "endSec": 57.81
+            "startSec": 34.68,
+            "endSec": 54.35
           },
           {
-            "startSec": 58.23,
-            "endSec": 76.45
+            "startSec": 54.77,
+            "endSec": 73.29
           },
           {
-            "startSec": 76.87,
-            "endSec": 96.24
+            "startSec": 73.71,
+            "endSec": 93.4
           },
           {
-            "startSec": 96.66,
-            "endSec": 120.92
+            "startSec": 93.82,
+            "endSec": 118.08
           },
           {
-            "startSec": 121.34,
-            "endSec": 140.58
+            "startSec": 118.5,
+            "endSec": 137.51
           },
           {
-            "startSec": 141,
-            "endSec": 166.28
+            "startSec": 137.93,
+            "endSec": 162.55
           },
           {
-            "startSec": 166.7,
-            "endSec": 189.96
+            "startSec": 162.97,
+            "endSec": 185.17
           },
           {
-            "startSec": 190.38,
-            "endSec": 219.57
+            "startSec": 185.59,
+            "endSec": 215.8
           },
           {
-            "startSec": 219.99,
-            "endSec": 243.22
+            "startSec": 216.22,
+            "endSec": 251.49
           },
           {
-            "startSec": 243.64,
-            "endSec": 263.01
+            "startSec": 251.91,
+            "endSec": 286.24
+          },
+          {
+            "startSec": 286.66,
+            "endSec": 309.34
+          },
+          {
+            "startSec": 309.76,
+            "endSec": 329.69
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-medieval-buckenhale-manor-and-subsidies.mp3",
-        "durationSec": 241.41,
+        "durationSec": 300.69,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.49
+            "startSec": 0.0,
+            "endSec": 3.75
           },
           {
-            "startSec": 4.09,
-            "endSec": 32.72
+            "startSec": 4.35,
+            "endSec": 31.91
           },
           {
-            "startSec": 33.14,
-            "endSec": 52.19
+            "startSec": 32.33,
+            "endSec": 51.26
           },
           {
-            "startSec": 52.61,
-            "endSec": 69.1
+            "startSec": 51.68,
+            "endSec": 68.02
           },
           {
-            "startSec": 69.52,
-            "endSec": 88.87
+            "startSec": 68.44,
+            "endSec": 87.17
           },
           {
-            "startSec": 89.29,
-            "endSec": 112.29
+            "startSec": 87.59,
+            "endSec": 110.38
           },
           {
-            "startSec": 112.71,
-            "endSec": 129.13
+            "startSec": 110.8,
+            "endSec": 127.37
           },
           {
-            "startSec": 129.55,
-            "endSec": 153.89
+            "startSec": 127.79,
+            "endSec": 152.15
           },
           {
-            "startSec": 154.31,
-            "endSec": 175.92
+            "startSec": 152.57,
+            "endSec": 174.18
           },
           {
-            "startSec": 176.34,
-            "endSec": 202.47
+            "startSec": 174.6,
+            "endSec": 200.74
           },
           {
-            "startSec": 202.89,
-            "endSec": 224.03
+            "startSec": 201.16,
+            "endSec": 230.65
           },
           {
-            "startSec": 224.45,
-            "endSec": 241.41
+            "startSec": 231.07,
+            "endSec": 261.73
+          },
+          {
+            "startSec": 262.15,
+            "endSec": 283.05
+          },
+          {
+            "startSec": 283.47,
+            "endSec": 300.69
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:monks-of-hulton-abbey": {
@@ -2752,129 +2776,129 @@
     "story:bagnall-and-corridor-churches": {
       "male": {
         "src": "/audio/male/story-bagnall-and-corridor-churches.mp3",
-        "durationSec": 305.93,
+        "durationSec": 319.31,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.22
+            "startSec": 0.0,
+            "endSec": 5.16
           },
           {
-            "startSec": 5.82,
-            "endSec": 27.92
+            "startSec": 5.76,
+            "endSec": 27.69
           },
           {
-            "startSec": 28.34,
-            "endSec": 51.09
+            "startSec": 28.11,
+            "endSec": 50.36
           },
           {
-            "startSec": 51.51,
-            "endSec": 74.27
+            "startSec": 50.78,
+            "endSec": 73.63
           },
           {
-            "startSec": 74.69,
-            "endSec": 96.43
+            "startSec": 74.05,
+            "endSec": 94.97
           },
           {
-            "startSec": 96.85,
-            "endSec": 126.99
+            "startSec": 95.39,
+            "endSec": 132.13
           },
           {
-            "startSec": 127.41,
-            "endSec": 155.07
+            "startSec": 132.55,
+            "endSec": 163.44
           },
           {
-            "startSec": 155.49,
-            "endSec": 177.8
+            "startSec": 163.86,
+            "endSec": 186.12
           },
           {
-            "startSec": 178.22,
-            "endSec": 202.37
+            "startSec": 186.54,
+            "endSec": 209.84
           },
           {
-            "startSec": 202.79,
-            "endSec": 223.25
+            "startSec": 210.26,
+            "endSec": 234.51
           },
           {
-            "startSec": 223.67,
-            "endSec": 245.04
+            "startSec": 234.93,
+            "endSec": 256.52
           },
           {
-            "startSec": 245.46,
-            "endSec": 265.62
+            "startSec": 256.94,
+            "endSec": 277.96
           },
           {
-            "startSec": 266.04,
-            "endSec": 285.24
+            "startSec": 278.38,
+            "endSec": 298.3
           },
           {
-            "startSec": 285.66,
-            "endSec": 305.93
+            "startSec": 298.72,
+            "endSec": 319.31
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-bagnall-and-corridor-churches.mp3",
-        "durationSec": 284.04,
+        "durationSec": 298.14,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.58
+            "startSec": 0.0,
+            "endSec": 5.5
           },
           {
-            "startSec": 6.18,
-            "endSec": 26.79
+            "startSec": 6.1,
+            "endSec": 26.41
           },
           {
-            "startSec": 27.21,
-            "endSec": 48.05
+            "startSec": 26.83,
+            "endSec": 47.01
           },
           {
-            "startSec": 48.47,
-            "endSec": 67.89
+            "startSec": 47.43,
+            "endSec": 69.55
           },
           {
-            "startSec": 68.31,
-            "endSec": 88.06
+            "startSec": 69.97,
+            "endSec": 91.28
           },
           {
-            "startSec": 88.48,
-            "endSec": 115.06
+            "startSec": 91.7,
+            "endSec": 124.11
           },
           {
-            "startSec": 115.48,
-            "endSec": 140.4
+            "startSec": 124.53,
+            "endSec": 153.02
           },
           {
-            "startSec": 140.82,
-            "endSec": 160.64
+            "startSec": 153.44,
+            "endSec": 174.75
           },
           {
-            "startSec": 161.06,
-            "endSec": 183.3
+            "startSec": 175.17,
+            "endSec": 198.04
           },
           {
-            "startSec": 183.72,
-            "endSec": 202.3
+            "startSec": 198.46,
+            "endSec": 219.56
           },
           {
-            "startSec": 202.72,
-            "endSec": 225.24
+            "startSec": 219.98,
+            "endSec": 241.09
           },
           {
-            "startSec": 225.66,
-            "endSec": 245.1
+            "startSec": 241.51,
+            "endSec": 260.2
           },
           {
-            "startSec": 245.52,
-            "endSec": 263.76
+            "startSec": 260.62,
+            "endSec": 278.61
           },
           {
-            "startSec": 264.18,
-            "endSec": 284.04
+            "startSec": 279.03,
+            "endSec": 298.14
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:hazelhurst-aqueduct-and-upper-caldon": {
@@ -4616,113 +4640,121 @@
     "story:bucknall-farms-allotments-charities": {
       "male": {
         "src": "/audio/male/story-bucknall-farms-allotments-charities.mp3",
-        "durationSec": 245.26,
+        "durationSec": 294.9,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.49
+            "startSec": 0.0,
+            "endSec": 4.35
           },
           {
-            "startSec": 4.09,
-            "endSec": 24.66
+            "startSec": 4.95,
+            "endSec": 25.41
           },
           {
-            "startSec": 25.08,
-            "endSec": 48.76
+            "startSec": 25.83,
+            "endSec": 55.59
           },
           {
-            "startSec": 49.18,
-            "endSec": 78.73
+            "startSec": 56.01,
+            "endSec": 84.79
           },
           {
-            "startSec": 79.15,
-            "endSec": 100.14
+            "startSec": 85.21,
+            "endSec": 111.22
           },
           {
-            "startSec": 100.56,
-            "endSec": 122.32
+            "startSec": 111.64,
+            "endSec": 133.51
           },
           {
-            "startSec": 122.74,
-            "endSec": 139.78
+            "startSec": 133.93,
+            "endSec": 159.25
           },
           {
-            "startSec": 140.2,
-            "endSec": 160.7
+            "startSec": 159.67,
+            "endSec": 176.93
           },
           {
-            "startSec": 161.12,
-            "endSec": 178.66
+            "startSec": 177.35,
+            "endSec": 197.49
           },
           {
-            "startSec": 179.08,
-            "endSec": 203.06
+            "startSec": 197.91,
+            "endSec": 229.29
           },
           {
-            "startSec": 203.48,
-            "endSec": 228.72
+            "startSec": 229.71,
+            "endSec": 253.89
           },
           {
-            "startSec": 229.14,
-            "endSec": 245.26
+            "startSec": 254.31,
+            "endSec": 278.46
+          },
+          {
+            "startSec": 278.88,
+            "endSec": 294.9
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-bucknall-farms-allotments-charities.mp3",
-        "durationSec": 222.31,
+        "durationSec": 270.13,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.6
+            "startSec": 0.0,
+            "endSec": 3.83
           },
           {
-            "startSec": 4.2,
-            "endSec": 23.47
+            "startSec": 4.43,
+            "endSec": 22.76
           },
           {
-            "startSec": 23.89,
-            "endSec": 46.99
+            "startSec": 23.18,
+            "endSec": 51.22
           },
           {
-            "startSec": 47.41,
-            "endSec": 72.93
+            "startSec": 51.64,
+            "endSec": 77.56
           },
           {
-            "startSec": 73.35,
-            "endSec": 92.44
+            "startSec": 77.98,
+            "endSec": 101.63
           },
           {
-            "startSec": 92.86,
-            "endSec": 111.38
+            "startSec": 102.05,
+            "endSec": 122.55
           },
           {
-            "startSec": 111.8,
-            "endSec": 128.43
+            "startSec": 122.97,
+            "endSec": 146.65
           },
           {
-            "startSec": 128.85,
-            "endSec": 146.5
+            "startSec": 147.07,
+            "endSec": 163.24
           },
           {
-            "startSec": 146.92,
-            "endSec": 162.13
+            "startSec": 163.66,
+            "endSec": 181.92
           },
           {
-            "startSec": 162.55,
-            "endSec": 184.91
+            "startSec": 182.34,
+            "endSec": 209.65
           },
           {
-            "startSec": 185.32,
-            "endSec": 206.57
+            "startSec": 210.07,
+            "endSec": 233.24
           },
           {
-            "startSec": 206.99,
-            "endSec": 222.31
+            "startSec": 233.66,
+            "endSec": 255.21
+          },
+          {
+            "startSec": 255.63,
+            "endSec": 270.13
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:hanley-fire-brigade-and-berry-hill-rescue": {
@@ -7344,137 +7376,153 @@
     "story:abbey-hulton-interwar-estates-sutton-dwellings": {
       "male": {
         "src": "/audio/male/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
-        "durationSec": 366.19,
+        "durationSec": 421.89,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.81
+            "endSec": 3.02
           },
           {
-            "startSec": 3.41,
-            "endSec": 29.44
+            "startSec": 3.62,
+            "endSec": 29.82
           },
           {
-            "startSec": 29.86,
-            "endSec": 60.77
+            "startSec": 30.24,
+            "endSec": 52.73
           },
           {
-            "startSec": 61.19,
-            "endSec": 84.77
+            "startSec": 53.15,
+            "endSec": 87.3
           },
           {
-            "startSec": 85.19,
-            "endSec": 108.85
+            "startSec": 87.72,
+            "endSec": 117.27
           },
           {
-            "startSec": 109.27,
-            "endSec": 130.41
+            "startSec": 117.69,
+            "endSec": 141.69
           },
           {
-            "startSec": 130.83,
-            "endSec": 156.69
+            "startSec": 142.11,
+            "endSec": 165.25
           },
           {
-            "startSec": 157.11,
-            "endSec": 178.08
+            "startSec": 165.67,
+            "endSec": 187.07
           },
           {
-            "startSec": 178.5,
-            "endSec": 209.23
+            "startSec": 187.49,
+            "endSec": 213.39
           },
           {
-            "startSec": 209.65,
-            "endSec": 237.81
+            "startSec": 213.81,
+            "endSec": 233.78
           },
           {
-            "startSec": 238.23,
-            "endSec": 255.13
+            "startSec": 234.2,
+            "endSec": 262.83
           },
           {
-            "startSec": 255.55,
-            "endSec": 280.63
+            "startSec": 263.25,
+            "endSec": 290.07
           },
           {
-            "startSec": 281.05,
-            "endSec": 303.29
+            "startSec": 290.49,
+            "endSec": 307.45
           },
           {
-            "startSec": 303.71,
-            "endSec": 335.16
+            "startSec": 307.87,
+            "endSec": 332.17
           },
           {
-            "startSec": 335.58,
-            "endSec": 366.19
+            "startSec": 332.59,
+            "endSec": 352.98
+          },
+          {
+            "startSec": 353.4,
+            "endSec": 388.69
+          },
+          {
+            "startSec": 389.11,
+            "endSec": 421.89
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
-        "durationSec": 338.68,
+        "durationSec": 395.88,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.83
+            "endSec": 2.58
           },
           {
-            "startSec": 3.43,
-            "endSec": 27.17
+            "startSec": 3.18,
+            "endSec": 27.96
           },
           {
-            "startSec": 27.59,
-            "endSec": 55.15
+            "startSec": 28.38,
+            "endSec": 50.06
           },
           {
-            "startSec": 55.57,
-            "endSec": 79.53
+            "startSec": 50.48,
+            "endSec": 83.68
           },
           {
-            "startSec": 79.95,
-            "endSec": 101.73
+            "startSec": 84.1,
+            "endSec": 111.15
           },
           {
-            "startSec": 102.15,
-            "endSec": 122.12
+            "startSec": 111.57,
+            "endSec": 133.79
           },
           {
-            "startSec": 122.54,
-            "endSec": 146.6
+            "startSec": 134.21,
+            "endSec": 156.63
           },
           {
-            "startSec": 147.02,
-            "endSec": 167.16
+            "startSec": 157.05,
+            "endSec": 176.53
           },
           {
-            "startSec": 167.58,
-            "endSec": 193.24
+            "startSec": 176.95,
+            "endSec": 200.35
           },
           {
-            "startSec": 193.66,
-            "endSec": 220.35
+            "startSec": 200.77,
+            "endSec": 220.3
           },
           {
-            "startSec": 220.77,
-            "endSec": 235.66
+            "startSec": 220.72,
+            "endSec": 247.68
           },
           {
-            "startSec": 236.08,
-            "endSec": 258.09
+            "startSec": 248.1,
+            "endSec": 273.71
           },
           {
-            "startSec": 258.51,
-            "endSec": 278.16
+            "startSec": 274.13,
+            "endSec": 289.27
           },
           {
-            "startSec": 278.58,
-            "endSec": 308.48
+            "startSec": 289.69,
+            "endSec": 312.09
           },
           {
-            "startSec": 308.9,
-            "endSec": 338.68
+            "startSec": 312.51,
+            "endSec": 333.76
+          },
+          {
+            "startSec": 334.18,
+            "endSec": 366.25
+          },
+          {
+            "startSec": 366.67,
+            "endSec": 395.88
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:corridor-colour-glaze-chemical-works": {

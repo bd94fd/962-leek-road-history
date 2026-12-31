@@ -9622,6 +9622,90 @@
         }
       ],
       "notes": "Notion Sync #130 strictly quarantined snippet-only Roman silver coin find lead at Abbey Hulton."
+    },
+    {
+      "id": "lead_sync129_tna_c3_48_62_weston_bucknall_1568",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "TNA Discovery C 3/48/62 (C3775211, 1568) — Chancery Suit Crues v Bowen Naming 'Weston Bucknall' (Uncertain Place Form)",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3775211",
+      "retrievedDate": "2026-12-31",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "TNA Discovery catalogue entry C 3/48/62 (C3775211, 1568, Crues v Bowen) cites property in 'Weston Bucknall', a place form not otherwise attested in this archive.",
+        "Strictly quarantined because 'Weston Bucknall' may refer to a different locality outside Stoke-on-Trent and the original 1568 Chancery pleading has not been inspected at Kew."
+      ],
+      "dates": [
+        "1568"
+      ],
+      "personalNames": [
+        "Crues",
+        "Bowen"
+      ],
+      "placeNames": [
+        "Weston Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives, Kew",
+          "reference": "TNA C 3/48/62 (Discovery C3775211, 1568)",
+          "notes": "Uncertain place form ('Weston Bucknall'); original Chancery pleading uninspected."
+        }
+      ],
+      "notes": "Batch 2A (Notion Sync #129) strictly quarantined uncertain-locality Chancery catalogue lead; never promote to Bucknall, Staffordshire without Kew pleading verification."
+    },
+    {
+      "id": "lead_sync129_ia_unopened_bucknall_periodicals_1828_1942",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "Internet Archive Index-Only Unopened Periodical Leads for Bucknall, Staffordshire (1828–1942, 6 Issues)",
+      "sourceUrl": "https://archive.org/search?query=%22Bucknall%2C+Staffordshire%22&sin=TXT",
+      "retrievedDate": "2026-12-31",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Six unopened index-only periodical snippet leads from OpenHands research log bullet 518 awaiting full-page inspection:",
+        "(1) The Spectator, 2 Aug 1828 — maltsters J. Locker and J. Taylor, Bucknall.",
+        "(2) The Gentleman's Magazine, Nov 1863 — 'At Bucknall, Staffordshire, Taylor Ashworth, esq., Cleveland-house'.",
+        "(3) The Economist, 4 May 1867 — 'W. Jackson, Bucknall, Staffordshire, potter'.",
+        "(4) The Builder, 9 Jan 1892 — Northwood Church, near Bucknall.",
+        "(5) The Builder, 30 Jan 1897 — 'Bucknall (Staffordshire). Accepted for two Cornish boilers'.",
+        "(6) The Nursing Times, 11, 18, and 25 July and 8 Aug 1942 — 'Bucknall, Staffordshire' in hospital and Queen's Nurses lists."
+      ],
+      "dates": [
+        "1828",
+        "1863",
+        "1867",
+        "1892",
+        "1897",
+        "1942"
+      ],
+      "personalNames": [
+        "J. Locker",
+        "J. Taylor",
+        "Taylor Ashworth",
+        "W. Jackson"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Cleveland-house",
+        "Northwood Church"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Internet Archive (index-only snippets, unopened)",
+          "reference": "The Spectator (2 Aug 1828); The Gentleman's Magazine (Nov 1863); The Economist (4 May 1867); The Builder (9 Jan 1892 & 30 Jan 1897); The Nursing Times (Jul–Aug 1942)",
+          "notes": "Index-level hits only; none of these six periodical issues have been opened or verified at page level."
+        }
+      ],
+      "notes": "Batch 2A (Notion Sync #129 / OpenHands bullet 518) strictly quarantined six unopened index-only periodical leads."
     }
   ]
 }

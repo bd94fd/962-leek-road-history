@@ -21208,4 +21208,356 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Catalogue-only Chancery suit over a Bradnop messuage contract; named Abbey Hulton gentry household record only, not a corridor property.',
   },
+  sro_d5100_4_buckenhall_cune_1535: {
+    id: 'sro_d5100_4_buckenhall_cune_1535',
+    label:
+      'Staffordshire Record Office D5100/4 (16 October 1535, catalogue-only) — Pre-nuptial settlement between Thomas Buckenhall (son of William Buckenhall) and Jane (daughter of Robert Cune) for land in Bucknall and Hanley valued at six marks, endorsed with a short pedigree',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5100/4 (16 October 1535)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/59b56fa2-18e7-4fbe-91d1-490bc195c300',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1535 parchment settlement uninspected.',
+  },
+  sro_d5100_31_cuny_bucknall_survey_1567: {
+    id: 'sro_d5100_31_cuny_bucknall_survey_1567',
+    label:
+      "Staffordshire Record Office D5100/31 (21 December 1567, catalogue-only) — Survey of John Cuny's lands in Bucknall town fields, predating the 1845 tithe map by nearly three centuries",
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5100/31 (21 December 1567)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c04b1bef-76d7-4afd-9c43-39257866488e',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1567 Bucknall town-fields survey uninspected at Staffordshire History Centre.',
+  },
+  tna_stac5_b106_28_bucknall_v_bucknall_1574: {
+    id: 'tna_stac5_b106_28_bucknall_v_bucknall_1574',
+    label:
+      'The National Archives STAC 5/B106/28 (17 Eliz I, 17 Nov 1574 – 16 Nov 1575, catalogue-only) — Star Chamber bill and answer/s in Bucknall v Bucknall (Cause SCEL-02621): Philip Bucknall v Thomas Bucknall, John Woodcock and others over forcible ouster from a house at Bucknall',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA STAC 5/B106/28 (Discovery C5392431, SCEL-02621)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5392431',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original Elizabethan Star Chamber pleadings uninspected at Kew.',
+  },
+  tna_stac7_10_58_bucknall_v_bucknall_1574: {
+    id: 'tna_stac7_10_58_bucknall_v_bucknall_1574',
+    label:
+      'The National Archives STAC 7/10/58 (17 Eliz I, 1574–1575, catalogue-only) — Star Chamber pleadings (lacking the answer) in Bucknall v Bucknall (Cause SCEL-02621), also naming John Bucknall, Randal Bagnall, and Ralph Adderley',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA STAC 7/10/58 (Discovery C3163769, SCEL-02621)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3163769',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original Star Chamber pleadings uninspected at Kew.',
+  },
+  tna_stac5_b108_6_buckenoll_v_bucknall_1574: {
+    id: 'tna_stac5_b108_6_buckenoll_v_bucknall_1574',
+    label:
+      'The National Archives STAC 5/B108/6 (17 Eliz I, 1574–1575, catalogue-only) — Star Chamber interrogatories and depositions in Philip Buckenoll v Thomas Bucknall, John Woodcock and others (Cause SCEL-02621)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA STAC 5/B108/6 (Discovery C5392489, SCEL-02621)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5392489',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original Star Chamber interrogatories and witness depositions uninspected at Kew.',
+  },
+  sro_d938_463_oxenford_bukkenhale_asshe_1346: {
+    id: 'sro_d938_463_oxenford_bukkenhale_asshe_1346',
+    label:
+      'Staffordshire Record Office D938/463 (28 May 1346, catalogue-only) — Gift in fee tail by Thomas son of Thomas de Oxenford to his son John of lands and tenements in the vills of Bukkenhale and Asshe, witnessed by Henry de Asshe and John de Bagenholt',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D938/463 (28 May 1346)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/18d34559-4121-4aa4-a1b0-2d9f2c85fe40',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; earliest dated deed coupling Bucknall and Ash in this archive; original charter uninspected.',
+  },
+  tna_c3_12_58_beresford_v_bolton_bull_hays: {
+    id: 'tna_c3_12_58_beresford_v_bolton_bull_hays',
+    label:
+      'The National Archives C 3/12/58 (1558–1579, catalogue-only) — Elizabethan Chancery suit Beresford v Bolton concerning a mare killed when straying from the pasture called Bull Hays in Bucknall',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 3/12/58 (Discovery C3771489)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3771489',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original Chancery pleading uninspected at Kew.',
+  },
+  dro_d231m_t719_kendall_aston_bucknall_1612: {
+    id: 'dro_d231m_t719_kendall_aston_bucknall_1612',
+    label:
+      "Derbyshire Record Office D231M/T719 (8 August 1612, catalogue-only) — Feoffment by Edward Kendall of Lincoln's Inn to William Aston of Parke Hall for £30 of a messuage at Bucknall in the tenure of William Pott",
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/T719 (8 August 1612)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/5024d2a3-0436-4722-85f2-3299174d306f',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1612 feoffment uninspected at Derbyshire Record Office.',
+  },
+  dro_d231m_t720_aston_lees_bucknall_1616: {
+    id: 'dro_d231m_t720_aston_lees_bucknall_1616',
+    label:
+      'Derbyshire Record Office D231M/T720 (10 April 1616, catalogue-only) — Feoffment by William Aston of Parke Hall to Richard Lees of Bucknall, yeoman (formerly of Admaston), for £190 of the Bucknall messuage in the tenure of William Pott',
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/T720 (10 April 1616)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/91b4d270-cea3-4b09-ad6c-dc140723f9f0',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1616 feoffment uninspected at Derbyshire Record Office.',
+  },
+  dro_d231m_t721_lees_whitbie_settlement_1617: {
+    id: 'dro_d231m_t721_lees_whitbie_settlement_1617',
+    label:
+      'Derbyshire Record Office D231M/T721 (21 October 1617, catalogue-only) — Marriage settlement of Richard Lees of Admaston and Sibley Whitbie of Rickerscote (Lees of Bucknall series)',
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/T721 (21 October 1617)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f2e54efb-d28f-427f-a213-cb84b7f763d9',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1617 marriage settlement uninspected.',
+  },
+  dro_d231m_e5082_lees_batehouse_lease_1670: {
+    id: 'dro_d231m_e5082_lees_batehouse_lease_1670',
+    label:
+      'Derbyshire Record Office D231M/E5082 (1670, catalogue-only) — 40-year lease by John Lees at Batehouse (Lees of Bucknall series), mason, to widow Sibilla Clarke',
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/E5082 (1670)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/828da9bb-7e9f-491c-b749-de2b32b20fcf',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; Batehouse Bucknall association comes from the Lees of Bucknall series title; original lease uninspected.',
+  },
+  dro_d231m_e5083_gibson_allen_bucknall_aberhulme: {
+    id: 'dro_d231m_e5083_gibson_allen_bucknall_aberhulme',
+    label:
+      'Derbyshire Record Office D231M/E5083 (undated, catalogue-only) — Draft final concord between Thomas Gibson and Hampton Allen for 10 messuages and 470 acres across Bucknall and Aberhulme (Abbey Hulton)',
+    repository: 'Derbyshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DRO D231M/E5083 (undated)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c6e42bb5-dcea-4e11-9a7d-c0b57a803119',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original undated draft final concord uninspected.',
+  },
+  sro_d3272_1_14_1_9_bucknall_ubberley_1661: {
+    id: 'sro_d3272_1_14_1_9_bucknall_ubberley_1661',
+    label:
+      'Staffordshire Record Office D3272/1/14/1/9 (1661, catalogue-only) — Bucknall and Ubberley release naming Nearer ten days work, a newly built house, Whitmore Meadow, Long Range or Rough Piece, and Great and Little Rathorne',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/1/14/1/9 (1661)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/21fbaea2-93cb-4e8f-9742-7474ed16b7a3',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1661 release uninspected.',
+  },
+  sro_d3272_5_25_1_31_thursfield_bucknall_1663: {
+    id: 'sro_d3272_5_25_1_31_thursfield_bucknall_1663',
+    label:
+      'Staffordshire Record Office D3272/5/25/1/31 (1663, catalogue-only) — Feoffment in trust of Thursfield House in Wolstanton and a messuage in Bucknall (Rowley/Wood and Brooke/Beech)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/5/25/1/31 (1663)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b6de0364-09b0-482d-b287-d1ba6118aa1e',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1663 feoffment in trust uninspected.',
+  },
+  tna_c6_371_35_bromley_v_lea_1706: {
+    id: 'tna_c6_371_35_bromley_v_lea_1706',
+    label:
+      'The National Archives C 6/371/35 (1706–1707, catalogue-only) — Chancery suit Bromley v Lea naming property in Hanley, Bucknall, and Slindon',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 6/371/35 (Discovery C5278305)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5278305',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original Chancery pleading uninspected at Kew.',
+  },
+  tna_c6_392_50_clerke_v_vyse_1710: {
+    id: 'tna_c6_392_50_clerke_v_vyse_1710',
+    label:
+      'The National Archives C 6/392/50 (1710, catalogue-only) — Chancery suit Clerke v Vyse naming property in Slindon, Hanley, and Bucknall (note: named fields Birches and Higghayes meadow lie in Millmeece, not Bucknall)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 6/392/50 (Discovery C5280089)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5280089',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; explicitly note that Birches and Higghayes meadow lie in Millmeece, not Bucknall; original pleading uninspected.',
+  },
+  tna_c7_664_2_allen_v_crosse_1712: {
+    id: 'tna_c7_664_2_allen_v_crosse_1712',
+    label:
+      'The National Archives C 7/664/2 (1712, catalogue-only) — Chancery suit Allen v Crosse naming property in Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 7/664/2 (Discovery C5226634)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5226634',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original Chancery pleading uninspected at Kew.',
+  },
+  sro_d3272_5_20_2_36_barley_croft_1814: {
+    id: 'sro_d3272_5_20_2_36_barley_croft_1814',
+    label:
+      'Staffordshire Record Office D3272/5/20/2/36 (1814, catalogue-only) — Lease and release of a close called the Barley Croft at Bucknall (Ford and others to Martin and trustee)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/5/20/2/36 (1814)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0d4831d1-bfcf-487a-8d46-79235b5fe3e1',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1814 lease and release uninspected.',
+  },
+  sca_sd4842_42_38_seven_cottages_bucknall_1862: {
+    id: 'sca_sd4842_42_38_seven_cottages_bucknall_1862',
+    label:
+      'Stoke-on-Trent City Archives SD4842/42/38 (31 December 1862, catalogue-only) — Conveyance of seven cottages at Bucknall (Yates to Gerrard and Hawkes)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD4842/42/38 (31 December 1862)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/632a18b1-ab03-4911-a939-cd5505741867',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1862 conveyance uninspected at Stoke-on-Trent City Archives.',
+  },
+  sro_d5226_46_brookhouse_bucknall_plans: {
+    id: 'sro_d5226_46_brookhouse_bucknall_plans',
+    label:
+      'Staffordshire Record Office D5226/46 (undated, catalogue-only) — Sale catalogue plans including land at Brookhouse near Bucknall, Ladderedge (Leek), and Newport Lane (Burslem)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5226/46 (undated)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/3e73c215-59dc-4e62-a5f1-c33ee67d86ed',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original undated sale catalogue plans uninspected.',
+  },
+  lg_1938_34525_pass_proctor_builders: {
+    id: 'lg_1938_34525_pass_proctor_builders',
+    label:
+      'The London Gazette Issue 34525, p. 4142 (24 June 1938) — Builders Abraham Pass of Werrington and Roland Griffiths Proctor of 23 Heath House Lane, Bucknall, trading as Pass & Proctor under a 6 April 1937 Deed of Assignment',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34525, p. 4142 (24 June 1938)',
+    url: 'https://www.thegazette.co.uk/London/issue/34525/page/4142',
+    accessNote:
+      'Corridor builders trade record only; makes no claim of kinship with the unconfirmed WWI Frank Proctor lead or any link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_iln_1851_11_15_rev_townsend_bucknall: {
+    id: 'ia_iln_1851_11_15_rev_townsend_bucknall',
+    label:
+      'The Illustrated London News (15 November 1851, Vol. 19, No. 529, p. 599) — Farewell testimonial to Rev. William Manifold Townsend, curate of Bucknall, Staffordshire, on his removal',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Illustrated London News, 15 Nov 1851, p. 599 (sim_illustrated-london-news_1851-11-15_19_529)',
+    url: 'https://archive.org/details/sim_illustrated-london-news_1851-11-15_19_529/page/599/mode/1up',
+    accessNote:
+      'Keep Rev. William Manifold Townsend strictly distinct from the Townsend colliery and landowning family of Bucknall.',
+  },
+  ia_iln_1852_01_24_rev_townsend_bucknall: {
+    id: 'ia_iln_1852_01_24_rev_townsend_bucknall',
+    label:
+      'The Illustrated London News (24 January 1852, Vol. 20, No. 542, p. 67) — Testimonial from the inhabitants to Rev. William Manifold Townsend, "late of Bucknall, Staffordshire"',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Illustrated London News, 24 Jan 1852, p. 67 (sim_illustrated-london-news_1852-01-24_20_542)',
+    url: 'https://archive.org/details/sim_illustrated-london-news_1852-01-24_20_542/page/67/mode/1up',
+    accessNote:
+      'Keep Rev. William Manifold Townsend strictly distinct from the Townsend colliery and landowning family of Bucknall.',
+  },
+  lg_1938_34565_6728_bucknall_curates_house: {
+    id: 'lg_1938_34565_6728_bucknall_curates_house',
+    label:
+      "The London Gazette Issue 34565, p. 6728 (28 October 1938) — Ecclesiastical Commissioners £431 grant for a Curate's House",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34565, p. 6728 (28 October 1938)',
+    url: 'https://www.thegazette.co.uk/London/issue/34565/page/6728',
+  },
+  tna_c54_19469_5_hanley_leek_road_anglican_1890: {
+    id: 'tna_c54_19469_5_hanley_leek_road_anglican_1890',
+    label:
+      'The National Archives C 54/19469/5 (enrolled 1890, catalogue-only) — Chancery close roll trust deed for Anglican land in Hanley bounded north by the Stoke-on-Trent to Leek road and flanked by two proposed streets',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/19469/5 (Discovery C19329005)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19329005',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1890 Chancery close roll trust deed uninspected at Kew.',
+  },
+  ia_builder_1902_10_25_bucknall_hospital: {
+    id: 'ia_builder_1902_10_25_bucknall_hospital',
+    label:
+      'The Builder (25 October 1902, Vol. 83, No. 3116, p. 370 & plan leaf 29) — Illustrated architectural write-up of the Hanley, Stoke, and Fenton Joint Infectious Diseases Hospital, Bucknall (1885 29-bed origin, Elijah Jones extensions opened 6 Feb 1902, Summerscales steam laundry, Manlove & Alliott oval disinfector, electric lighting, ward telephones, and covered ways)',
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'The Builder Vol. 83 No. 3116 (25 October 1902), p. 370 & plan leaf 29',
+    url: 'https://archive.org/details/sim_building-uk_1902-10-25_83_3116/page/370/mode/1up',
+    accessNote:
+      'Contemporary architectural article accompanying the existing Wellcome 1902 Bucknall Hospital floor plan (hcb634vq).',
+  },
+  lg_1967_44383_williams_cycle_dealer_leek_road: {
+    id: 'lg_1967_44383_williams_cycle_dealer_leek_road',
+    label:
+      'The London Gazette Issue 44383, p. 8760 (August 1967) — County Court Insolvency Order naming cycle dealer John Kenneth Williams at 1070 and 1139 Leek Road, Abbey Hulton',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44383, p. 8760 (August 1967)',
+    url: 'https://www.thegazette.co.uk/London/issue/44383/page/8760',
+    accessNote:
+      'Historical 1967 Abbey Hulton corridor retail trade record only; no link to 962 Leek Road or Trent Terrace.',
+  },
+  bucks_dc_2_8a_abbey_hulton_rental_1717: {
+    id: 'bucks_dc_2_8a_abbey_hulton_rental_1717',
+    label:
+      'Buckinghamshire Archives D-C/2/8a (1717, catalogue-only) — Rental of Abbey Hulton, Broadwall, and Chatterley and Tunstall, (Staffs.) with estate accounts',
+    repository: 'Buckinghamshire Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Bucks Archives D-C/2/8a (1717)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/deff7764-cb40-49aa-8e6c-0b7182f10c6d',
+    accessNote:
+      'Title-only Discovery catalogue entry; first dated Abbey Hulton lordship rental found in free catalogues; original 1717 rental uninspected.',
+  },
+  sro_d3272_5_16_1_2_milton_abbey_hulton_1699_1724: {
+    id: 'sro_d3272_5_16_1_2_milton_abbey_hulton_1699_1724',
+    label:
+      'Staffordshire Record Office D3272/5/16/1-2 (1699 & 1724, catalogue-only) — Release of a buttery, staircase, boarded barn bay, Sandy Butts, and two lowest day maths in Milton and lordship of Abbey Hulton, with 1724 probate of Richard Adams',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/5/16/1-2 (1699 & 1724)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7d911903-65d5-4db2-b694-e80dab320c66',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1699 release and 1724 probate uninspected.',
+  },
+  tna_mh12_11196_17_ball_registrar_abbey_hulton_1837: {
+    id: 'tna_mh12_11196_17_ball_registrar_abbey_hulton_1837',
+    label:
+      "The National Archives MH 12/11196/17 (17 July 1837, catalogue-only) — Burslem surgeon Daniel Ball MRCS's application to become Registrar of Births, Marriages and Deaths for Burslem, Longport, Rushton Grange, and the lordship of Abbey Hulton (noting George Powell appointed from 23 June 1837)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 12/11196/17 (Discovery C10384146)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10384146',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1837 Poor Law / civil registration letter uninspected at Kew.',
+  },
+  tna_mh13_40_75_abbey_hulton_memorial_1849: {
+    id: 'tna_mh13_40_75_abbey_hulton_memorial_1849',
+    label:
+      'The National Archives MH 13/40/75 (September 1849, catalogue-only) — Memorial from Cobridge incumbent William D Lamb on behalf of landowners and inhabitants of Rushton Grange and the lordship of Abbey Hulton opposing union with Burslem under the Public Health Act 1848',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/40/75 (Discovery C14196244)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14196244',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1849 General Board of Health memorial uninspected at Kew.',
+  },
+  tna_mh13_40_76_abbey_hulton_reply_1849: {
+    id: 'tna_mh13_40_76_abbey_hulton_reply_1849',
+    label:
+      "The National Archives MH 13/40/76 (September 1849, catalogue-only) — General Board of Health draft reply to William D Lamb's Rushton Grange and Abbey Hulton memorial, awaiting the Inspector's report",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MH 13/40/76 (Discovery C14196245)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14196245',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1849 General Board of Health draft reply uninspected at Kew.',
+  },
 } as const satisfies Record<string, SourceRecord>;
