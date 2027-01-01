@@ -230,7 +230,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Pause beside the River Trent bridge on Ruxley Road near Finney Gardens and look down at the narrow channel. The old mill race and stone pans stood just beside this bend.',
     galleryQuery: 'flint mill',
-    plateCount: 6,
+    plateCount: 8,
     lat: 53.0241,
     lon: -2.1489,
   },
@@ -266,7 +266,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Pause by Ivy House Lift Bridge on the Caldon Canal and look up at the long brick bays of Ivy House Foundry. Molten steel is still cast inside the same working site.',
     galleryQuery: 'foundry',
-    plateCount: 7,
+    plateCount: 8,
     lat: 53.0226,
     lon: -2.1604,
   },
@@ -394,7 +394,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Pass the New Finney Gardens pub on Bucknall Road and look across toward Bucknall Park. You are standing right on the edge of the old sixteen-acre Victorian pleasure ground.',
     galleryQuery: 'Bucknall Park',
-    plateCount: 3,
+    plateCount: 5,
     lat: 53.0249,
     lon: -2.1498,
   },
@@ -618,7 +618,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Look beside Hanley Park along Ridgway Road and the Caldon Canal, or across the A53 at Etruria where huge Victorian gasworks and generating stations once dominated the skyline.',
     galleryQuery: 'gasworks',
-    plateCount: 8,
+    plateCount: 10,
     lat: 53.0182,
     lon: -2.1926,
   },

@@ -14347,7 +14347,7 @@
     "date": "1949",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW020983",
-    "linkageScope": "wider_potteries_unpinned"
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_eaw020980.jpg",
@@ -14361,7 +14361,7 @@
     "date": "1949",
     "license": "Private archive copy (attributed)",
     "sourceUrl": "https://www.britainfromabove.org.uk/en/image/EAW020980",
-    "linkageScope": "wider_potteries_unpinned"
+    "linkageScope": "story_only_corridor"
   },
   {
     "file": "bfa_eaw020984.jpg",
@@ -48888,5 +48888,20 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "sourceUrl": "https://www.geograph.org.uk/photo/4068574",
     "linkageScope": "wider_potteries_unpinned"
+  },
+  {
+    "file": "commons_2006_goodwin_jiangyin_cable_band.jpg",
+    "caption": "Engineer inspecting a 12-bolt, 1,800 mm machined steel cable band assembly for the Jiangyin Suspension Bridge at Goodwin Steel Castings, Ivy House Foundry, Hanley (8 September 2006)",
+    "alt": "Colour industrial photograph taken on 8 September 2006 inside Goodwin Steel Castings Ivy House Foundry in Hanley showing an engineer in a white coat measuring a 12-bolt 1,800 mm machined steel cable band assembly for the Jiangyin Suspension Bridge",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons",
+    "archiveRef": "Commons: File:Cable Band for Jiangyin Bridge undergoing dimensional inspection.jpg (53.022218, -2.160058)",
+    "sourceId": "commons_2006_goodwin_jiangyin_cable_band",
+    "date": "8 September 2006",
+    "creator": "Goodwin Steel Castings",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable_Band_for_Jiangyin_Bridge_undergoing_dimensional_inspection.jpg",
+    "linkageScope": "story_only_corridor"
   }
 ]
