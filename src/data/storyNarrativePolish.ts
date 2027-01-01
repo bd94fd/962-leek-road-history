@@ -1233,8 +1233,16 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Preserves the dark brick mill house and water channel on Ruxley Road shortly before road realignment cleared the site.',
     },
     {
-      file: 'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
+      file: 'pasttrack_1963_hargreaves_mills_on_botteslow_street_hanle_38349.jpg',
       paragraphIndex: 6,
+      whatItShows:
+        'Bert Bentley’s August 1963 photograph of Hargreaves Mills along Botteslow Street in Hanley.',
+      whyItMatters:
+        'Captures the surviving flint-and-stone grinding reach downstream of Bucknall where Botteslow Flint Mill also operated.',
+    },
+    {
+      file: 'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
+      paragraphIndex: 7,
       whatItShows:
         'An August 1933 aerial view of Westwood Mills and New Mills beside the Caldon Canal on Lichfield Street.',
       whyItMatters:
@@ -1242,7 +1250,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'bfa_1933_epw042668_central_flint_mill_hanley.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'Central Mill for flint and stone in Hanley photographed from the air beside the Caldon Canal in August 1933.',
       whyItMatters:
@@ -1250,11 +1258,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'geograph_1978_waterwheels_cheddleton_flint_mill_1978_6996229.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'The twin working waterwheels turning side by side at Cheddleton Flint Mill in May 1978.',
       whyItMatters:
         'Shows the surviving Churnet valley wet-pan machinery preserved by volunteers in the 1960s and 1970s.',
+    },
+    {
+      file: 'pasttrack_1964_bucknall_flint_mill_courtyard_38987.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'Bert Bentley’s October 1964 view of the brick courtyard and grinding sheds at George Edwards’s Bucknall Flint Mill on Ruxley Road.',
+      whyItMatters:
+        'Records the working mill yard shortly before the 1968 land notices and road realignment erased the old wheelpit.',
     },
   ],
   'potteries-unrest-1842-and-clean-air': [
@@ -1338,6 +1354,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Ivy House Road’s motorised lift bridge and overhead industrial pipe crossing the Caldon Canal right beside Goodwins Foundry.',
       whyItMatters:
         'This canal crossing sits at the doorstep of the Ivy House site where R. Goodwin and Sons began casting colliery ironwork in 1883.',
+    },
+    {
+      file: 'commons_2006_goodwin_jiangyin_cable_band.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'An engineer at Goodwin Steel Castings measuring a 12-bolt, 1,800 mm machined steel cable band assembly on 8 September 2006.',
+      whyItMatters:
+        'Shows how the 1883 Ivy House Foundry evolved from local colliery ironwork to precision bridge castings shipped to China’s Jiangyin Suspension Bridge.',
     },
   ],
   'hanley-pottery-bucknall-new-road': [
@@ -1743,12 +1767,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Maps Theophilus Cartlidge’s Victorian pleasure grounds at the height of their summer rose shows, brass bands, and footraces.',
     },
     {
+      file: 'potteries_1950s_aerial_leek_road_finney.png',
+      paragraphIndex: 8,
+      whatItShows:
+        'A 1950s aerial view showing the curve of Leek Road beside the levelled parkland and pitches of the former Finney Gardens hollow.',
+      whyItMatters:
+        'Shows the broad, flat recreation ground created after municipal tipping began in 1925 and accelerated in 1935.',
+    },
+    {
       file: 'flickr_1956_35913183623_rally_in_the_bucknall_park_1956.jpg',
       paragraphIndex: 9,
       whatItShows:
         'A crowded 1956 public rally gathered on the levelled green playing fields of Bucknall Park.',
       whyItMatters:
         'Shows how the filled-in Victorian hollow grew into the open community park still enjoyed by Bucknall families.',
+    },
+    {
+      file: 'commons_2010_new_finney_gardens_1878497.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'The New Finney Gardens public house standing beside Bucknall Road in April 2010, right opposite the old valley grounds.',
+      whyItMatters:
+        'Keeps the Victorian pleasure ground’s name alive on the modern streetscape long after the bandstands and running track disappeared.',
     },
   ],
   'carmountside-and-bucknall-war-memorials': [
@@ -2385,8 +2425,24 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Preserves the Victorian generating station the Mayor of Hanley switched on in July 1894.',
     },
     {
+      file: 'bfa_eaw020980.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'A 1949 Aerofilms aerial photograph looking across the sprawling gasholders and yards of Etruria Gas Works.',
+      whyItMatters:
+        'Shows the centralised gasworks that Stoke-on-Trent brought under municipal ownership through the 1922 Gas Consolidation Act.',
+    },
+    {
+      file: 'bfa_eaw020983.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'A closer 1949 Aerofilms aerial view of part of Etruria Gas Works, its retort houses, and neighbouring rail sidings.',
+      whyItMatters:
+        'Captures the post-war gasworks at full stretch just as Parliament approved fresh Stoke-on-Trent gas orders in 1946–1949.',
+    },
+    {
       file: 'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 7,
       whatItShows:
         'An August 1933 aerial view of Stoke-on-Trent Corporation Electricity Works steaming beside the Caldon Canal and flint mills.',
       whyItMatters:
@@ -2394,7 +2450,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1975_40239873532_etruria_former_junction.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 8,
       whatItShows:
         'Former railway lines and industrial sidings at Etruria Junction photographed in 1975.',
       whyItMatters:
@@ -2402,7 +2458,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2024_aerial_hanley_park.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 11,
       whatItShows:
         'A September 2024 aerial view over Hanley Park and the Caldon Canal beside the former Ridgway Road power station.',
       whyItMatters:

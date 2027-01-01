@@ -23561,4 +23561,16 @@ export const MEDIA_SOURCES = {
     accessNote:
       'CC BY-SA 2.0 by JThomas (12 July 2014). Wider A52 Leek Road corridor context (~1.0–1.1 km SSW of Trent Terrace); no link to 962 Leek Road.',
   },
+  commons_2006_goodwin_jiangyin_cable_band: {
+    id: 'commons_2006_goodwin_jiangyin_cable_band',
+    label:
+      'Cable Band for Jiangyin Bridge undergoing dimensional inspection at Goodwin Steel Castings, Ivy House Foundry, Hanley (8 September 2006, Goodwin Steel Castings)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef:
+      'Commons: File:Cable Band for Jiangyin Bridge undergoing dimensional inspection.jpg (53.022218, -2.160058)',
+    url: 'https://commons.wikimedia.org/wiki/File:Cable_Band_for_Jiangyin_Bridge_undergoing_dimensional_inspection.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Goodwin Steel Castings (8 September 2006, Ivy House Foundry, Hanley). Shows an engineer measuring a 12-bolt, 1,800 mm machined steel cable band assembly prior to packing for the Jiangyin Suspension Bridge in China.',
+  },
 } as const satisfies Record<string, SourceRecord>;

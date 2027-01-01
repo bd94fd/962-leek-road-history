@@ -170,6 +170,8 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'bfa_1947_eaw008523_eaw008523_england_1947.jpg',
     'bfa_1947_eaw008524_eaw008524_england_1947.jpg',
     'bfa_1947_eaw008525_eaw008525_england_1947.jpg',
+    'bfa_eaw020980.jpg',
+    'bfa_eaw020983.jpg',
     'bfa_1929_epw028093_epw028093_england_1929.jpg',
     'bfa_1929_epw028094_epw028094_england_1929.jpg',
     'bfa_1929_epw028096_epw028096_england_1929.jpg',
