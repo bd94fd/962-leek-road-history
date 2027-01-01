@@ -16,121 +16,137 @@
     "story:steam-trains-down-the-road": {
       "male": {
         "src": "/audio/male/story-steam-trains-down-the-road.mp3",
-        "durationSec": 230.54,
+        "durationSec": 291.1,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.86
           },
           {
             "startSec": 4.46,
-            "endSec": 29.29
+            "endSec": 32.04
           },
           {
-            "startSec": 29.71,
-            "endSec": 45.84
+            "startSec": 32.46,
+            "endSec": 53.67
           },
           {
-            "startSec": 46.26,
-            "endSec": 62.92
+            "startSec": 54.09,
+            "endSec": 70.75
           },
           {
-            "startSec": 63.34,
-            "endSec": 79.07
+            "startSec": 71.17,
+            "endSec": 86.9
           },
           {
-            "startSec": 79.49,
-            "endSec": 98.62
+            "startSec": 87.32,
+            "endSec": 106.45
           },
           {
-            "startSec": 99.04,
-            "endSec": 117.49
+            "startSec": 106.87,
+            "endSec": 125.32
           },
           {
-            "startSec": 117.91,
-            "endSec": 136.6
+            "startSec": 125.74,
+            "endSec": 144.43
           },
           {
-            "startSec": 137.02,
-            "endSec": 155.37
+            "startSec": 144.85,
+            "endSec": 169.96
           },
           {
-            "startSec": 155.79,
-            "endSec": 177.32
+            "startSec": 170.38,
+            "endSec": 188.73
           },
           {
-            "startSec": 177.74,
-            "endSec": 201.97
+            "startSec": 189.15,
+            "endSec": 210.68
           },
           {
-            "startSec": 202.39,
-            "endSec": 216.47
+            "startSec": 211.1,
+            "endSec": 235.33
           },
           {
-            "startSec": 216.89,
-            "endSec": 230.54
+            "startSec": 235.75,
+            "endSec": 255.85
+          },
+          {
+            "startSec": 256.27,
+            "endSec": 269.92
+          },
+          {
+            "startSec": 270.34,
+            "endSec": 291.1
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-steam-trains-down-the-road.mp3",
-        "durationSec": 217.02,
+        "durationSec": 278.63,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.6
           },
           {
             "startSec": 4.2,
-            "endSec": 25.96
+            "endSec": 29.69
           },
           {
-            "startSec": 26.38,
-            "endSec": 41.05
+            "startSec": 30.11,
+            "endSec": 49.57
           },
           {
-            "startSec": 41.47,
-            "endSec": 56.92
+            "startSec": 49.99,
+            "endSec": 65.44
           },
           {
-            "startSec": 57.34,
-            "endSec": 72.7
+            "startSec": 65.86,
+            "endSec": 81.22
           },
           {
-            "startSec": 73.12,
-            "endSec": 91.89
+            "startSec": 81.64,
+            "endSec": 100.41
           },
           {
-            "startSec": 92.31,
-            "endSec": 109.27
+            "startSec": 100.83,
+            "endSec": 117.79
           },
           {
-            "startSec": 109.69,
-            "endSec": 127.69
+            "startSec": 118.21,
+            "endSec": 136.21
           },
           {
-            "startSec": 128.11,
-            "endSec": 146.59
+            "startSec": 136.63,
+            "endSec": 161.48
           },
           {
-            "startSec": 147.01,
-            "endSec": 167.63
+            "startSec": 161.9,
+            "endSec": 180.38
           },
           {
-            "startSec": 168.05,
-            "endSec": 190.67
+            "startSec": 180.8,
+            "endSec": 201.42
           },
           {
-            "startSec": 191.09,
-            "endSec": 202.84
+            "startSec": 201.84,
+            "endSec": 224.46
           },
           {
-            "startSec": 203.26,
-            "endSec": 217.02
+            "startSec": 224.88,
+            "endSec": 244.49
+          },
+          {
+            "startSec": 244.91,
+            "endSec": 258.67
+          },
+          {
+            "startSec": 259.09,
+            "endSec": 278.63
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:turnpike-road-and-buses": {
@@ -384,7 +400,7 @@
     "story:northwood-park-schools-and-loop-line": {
       "male": {
         "src": "/audio/male/story-northwood-park-schools-and-loop-line.mp3",
-        "durationSec": 219.9,
+        "durationSec": 264.13,
         "segments": [
           {
             "startSec": 0.0,
@@ -396,50 +412,54 @@
           },
           {
             "startSec": 25.51,
-            "endSec": 48.56
+            "endSec": 57.09
           },
           {
-            "startSec": 48.98,
-            "endSec": 66.17
+            "startSec": 57.51,
+            "endSec": 81.67
           },
           {
-            "startSec": 66.59,
-            "endSec": 82.47
+            "startSec": 82.09,
+            "endSec": 110.4
           },
           {
-            "startSec": 82.89,
-            "endSec": 111.93
+            "startSec": 110.82,
+            "endSec": 126.7
           },
           {
-            "startSec": 112.35,
-            "endSec": 128.71
+            "startSec": 127.12,
+            "endSec": 156.16
           },
           {
-            "startSec": 129.13,
-            "endSec": 144.6
+            "startSec": 156.58,
+            "endSec": 172.94
           },
           {
-            "startSec": 145.02,
-            "endSec": 160.51
+            "startSec": 173.36,
+            "endSec": 188.83
           },
           {
-            "startSec": 160.93,
-            "endSec": 180.08
+            "startSec": 189.25,
+            "endSec": 204.74
           },
           {
-            "startSec": 180.5,
-            "endSec": 197.25
+            "startSec": 205.16,
+            "endSec": 224.31
           },
           {
-            "startSec": 197.67,
-            "endSec": 219.9
+            "startSec": 224.73,
+            "endSec": 241.48
+          },
+          {
+            "startSec": 241.9,
+            "endSec": 264.13
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-northwood-park-schools-and-loop-line.mp3",
-        "durationSec": 204.16,
+        "durationSec": 245.69,
         "segments": [
           {
             "startSec": 0.0,
@@ -451,46 +471,50 @@
           },
           {
             "startSec": 23.39,
-            "endSec": 44.49
+            "endSec": 52.6
           },
           {
-            "startSec": 44.91,
-            "endSec": 62.0
+            "startSec": 53.02,
+            "endSec": 75.12
           },
           {
-            "startSec": 62.42,
-            "endSec": 76.64
+            "startSec": 75.54,
+            "endSec": 103.53
           },
           {
-            "startSec": 77.06,
-            "endSec": 102.58
+            "startSec": 103.95,
+            "endSec": 118.17
           },
           {
-            "startSec": 103.0,
-            "endSec": 120.68
+            "startSec": 118.59,
+            "endSec": 144.11
           },
           {
-            "startSec": 121.1,
-            "endSec": 134.52
+            "startSec": 144.53,
+            "endSec": 162.21
           },
           {
-            "startSec": 134.94,
-            "endSec": 149.23
+            "startSec": 162.63,
+            "endSec": 176.05
           },
           {
-            "startSec": 149.65,
-            "endSec": 167.61
+            "startSec": 176.47,
+            "endSec": 190.76
           },
           {
-            "startSec": 168.03,
-            "endSec": 182.49
+            "startSec": 191.18,
+            "endSec": 209.14
           },
           {
-            "startSec": 182.91,
-            "endSec": 204.16
+            "startSec": 209.56,
+            "endSec": 224.02
+          },
+          {
+            "startSec": 224.44,
+            "endSec": 245.69
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:statutory-heritage-caldon-and-abbey": {
@@ -6080,7 +6104,7 @@
     "story:milton-fenton-manor-branch-railways": {
       "male": {
         "src": "/audio/male/story-milton-fenton-manor-branch-railways.mp3",
-        "durationSec": 280.95,
+        "durationSec": 303.97,
         "segments": [
           {
             "startSec": 0.0,
@@ -6092,58 +6116,58 @@
           },
           {
             "startSec": 33.36,
-            "endSec": 53.44
+            "endSec": 65.21
           },
           {
-            "startSec": 53.86,
-            "endSec": 74.19
+            "startSec": 65.63,
+            "endSec": 85.96
           },
           {
-            "startSec": 74.61,
-            "endSec": 93.21
+            "startSec": 86.38,
+            "endSec": 104.98
           },
           {
-            "startSec": 93.63,
-            "endSec": 116.69
+            "startSec": 105.4,
+            "endSec": 128.46
           },
           {
-            "startSec": 117.11,
-            "endSec": 138.02
+            "startSec": 128.88,
+            "endSec": 156.37
           },
           {
-            "startSec": 138.44,
-            "endSec": 160.31
+            "startSec": 156.79,
+            "endSec": 178.66
           },
           {
-            "startSec": 160.73,
-            "endSec": 178.52
+            "startSec": 179.08,
+            "endSec": 196.87
           },
           {
-            "startSec": 178.94,
-            "endSec": 200.7
+            "startSec": 197.29,
+            "endSec": 219.05
           },
           {
-            "startSec": 201.12,
-            "endSec": 223.71
+            "startSec": 219.47,
+            "endSec": 242.06
           },
           {
-            "startSec": 224.13,
-            "endSec": 243.58
+            "startSec": 242.48,
+            "endSec": 261.93
           },
           {
-            "startSec": 244.0,
-            "endSec": 264.72
+            "startSec": 262.35,
+            "endSec": 287.74
           },
           {
-            "startSec": 265.14,
-            "endSec": 280.95
+            "startSec": 288.16,
+            "endSec": 303.97
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-milton-fenton-manor-branch-railways.mp3",
-        "durationSec": 265.05,
+        "durationSec": 282.4,
         "segments": [
           {
             "startSec": 0.0,
@@ -6155,54 +6179,54 @@
           },
           {
             "startSec": 29.84,
-            "endSec": 50.3
+            "endSec": 57.88
           },
           {
-            "startSec": 50.72,
-            "endSec": 69.04
+            "startSec": 58.3,
+            "endSec": 76.62
           },
           {
-            "startSec": 69.46,
-            "endSec": 87.62
+            "startSec": 77.04,
+            "endSec": 95.2
           },
           {
-            "startSec": 88.04,
-            "endSec": 108.84
+            "startSec": 95.62,
+            "endSec": 116.42
           },
           {
-            "startSec": 109.26,
-            "endSec": 128.35
+            "startSec": 116.84,
+            "endSec": 141.99
           },
           {
-            "startSec": 128.77,
-            "endSec": 149.42
+            "startSec": 142.41,
+            "endSec": 163.06
           },
           {
-            "startSec": 149.84,
-            "endSec": 166.76
+            "startSec": 163.48,
+            "endSec": 180.4
           },
           {
-            "startSec": 167.18,
-            "endSec": 187.96
+            "startSec": 180.82,
+            "endSec": 201.6
           },
           {
-            "startSec": 188.38,
-            "endSec": 209.75
+            "startSec": 202.02,
+            "endSec": 223.39
           },
           {
-            "startSec": 210.17,
-            "endSec": 229.54
+            "startSec": 223.81,
+            "endSec": 243.18
           },
           {
-            "startSec": 229.96,
-            "endSec": 248.97
+            "startSec": 243.6,
+            "endSec": 266.32
           },
           {
-            "startSec": 249.39,
-            "endSec": 265.05
+            "startSec": 266.74,
+            "endSec": 282.4
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:street-rails-to-motor-buses-pet-pmt": {

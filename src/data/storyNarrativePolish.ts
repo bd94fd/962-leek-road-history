@@ -804,8 +804,16 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows coal wagons halting everyday street traffic along the valley corridor between Hanley, Birches Head, and Bucknall.',
     },
     {
-      file: 'pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg',
+      file: 'pasttrack_1912_knotty_rail_motor_16050.jpg',
       paragraphIndex: 7,
+      whatItShows:
+        'A 1912 North Staffordshire Railway steam rail motor carriage standing on the line with its uniformed crew alongside.',
+      whyItMatters:
+        'Brings to life the clerks, stationmasters, signallers, and train crews whose registers and 1914 signalling diagrams kept the Knotty running safely.',
+    },
+    {
+      file: 'pasttrack_1958_wall_grange_station_near_cheddleton_31645.jpg',
+      paragraphIndex: 8,
       whatItShows:
         'Wall Grange Station near Cheddleton photographed in 1958 during its final steam years.',
       whyItMatters:
@@ -813,7 +821,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2017_35122612585_on_rail_level_at_bucknall_and_northwood.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'Standing at rail level inside the former Bucknall and Northwood Station cutting beneath the A52 road bridge in 2017.',
       whyItMatters:
@@ -821,7 +829,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1975_26547559771_british_rail_24056_biddulph_valley_branc.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'British Rail Class 24 diesel locomotive 24056 hauling coal wagons along the Biddulph Valley Branch in 1975.',
       whyItMatters:
@@ -829,7 +837,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2019_disused_railway_bridge_canal_6080362.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'The disused Biddulph Valley railway brick bridge arching across the Caldon Canal in February 2019.',
       whyItMatters:
@@ -853,11 +861,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1975_54249210082_british_rail_24063_biddulph_valley.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'British Rail 24063 pulling empty coal wagons past Ford Green Level Crossing toward Chatterley Whitfield Colliery in 1975.',
       whyItMatters:
         'Within years of this 1975 working, the last pit trains ceased and the northern Biddulph Valley trackbed quietened under brambles.',
+    },
+    {
+      file: 'commons_2019_railway_bridge_north_bucknall_6341155.jpg',
+      paragraphIndex: 13,
+      whatItShows:
+        'The brick railway bridge spanning the wooded disused Biddulph Valley line cutting north of Bucknall in September 2019.',
+      whyItMatters:
+        'Shows the intact railway cutting behind Bucknall that still inspires parliamentary debates over reopening the Stoke-to-Leek line.',
     },
   ],
   'turnpike-road-and-buses': [
@@ -1013,6 +1029,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Marks Etruria Junction, where North Staffordshire Railway Loop Line trains swung off the main line in 1873.',
     },
     {
+      file: 'pasttrack_1963_potteries_loop_line_hanley_etruria_35931.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The double-track Potteries Loop Line curving along industrial embankments between Hanley and Etruria in May 1963.',
+      whyItMatters:
+        'Shows the engineered curves built under the 1865 parliamentary plans and 1870 Pickering construction contract.',
+    },
+    {
       file: 'flickr_1975_38492975082_hanley.jpg',
       paragraphIndex: 2,
       whatItShows: 'The disused cutting and buildings of Hanley Station in April 1975.',
@@ -1020,22 +1044,30 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows the tight, sunken town-centre hollow where Hanley’s curving platforms sat beneath echoing street bridges.',
     },
     {
-      file: 'pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg',
+      file: 'pasttrack_1963_hanley_station_38395.jpg',
       paragraphIndex: 3,
+      whatItShows:
+        'Hanley Station brick buildings, arched windows, and the cramped Loop Line approach photographed in May 1963.',
+      whyItMatters:
+        'Pictures the busy Hanley cutting that drew repeated Edwardian Board of Trade inspections and saw railway accidents in 1902 and 1908.',
+    },
+    {
+      file: 'pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg',
+      paragraphIndex: 4,
       whatItShows: 'The dark brick mouth of Cobridge Tunnel photographed in October 1963.',
       whyItMatters:
         'Captures the smoky underground portal that swallowed Loop Line locomotives leaving Hanley.',
     },
     {
       file: 'flickr_2011_5979095295_potteries_loop_line_cobridge_station.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows: 'The sunken former trackbed of Cobridge Station looking south in July 2011.',
       whyItMatters:
         'Traces the narrow cutting where coal wagons and commuter coaches once emerged north of Cobridge Tunnel.',
     },
     {
       file: 'potteries_1902_burslem_and_cobridge_on_the_potteries_lo_image.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'A 1902 Ordnance Survey map tracing the curving Loop Line between Cobridge and Burslem.',
       whyItMatters:
@@ -1043,7 +1075,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_burslem_railway_station_35403.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'Burslem Railway Station on the Potteries Loop Line, photographed by Bert Bentley in November 1963.',
       whyItMatters:
@@ -1051,7 +1083,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'potteries_1902_tunstall_on_the_potteries_loop_line_image.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'A 1902 Ordnance Survey map of Tunstall Station and its branching industrial sidings.',
       whyItMatters:
@@ -1059,21 +1091,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_tunstall_station_35218.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows: 'Tunstall Station photographed by Bert Bentley in March 1964.',
       whyItMatters:
         'Captures the quiet platforms on the eve of the 1964 Beeching passenger closure.',
     },
     {
       file: 'pasttrack_1964_newfield_branch_line_in_tunstall_35012.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows: 'The Newfield branch line cutting through Tunstall in March 1964.',
       whyItMatters:
         'Records one of the short mineral spurs that wound down alongside the main Loop Line before track lifting in 1977.',
     },
     {
       file: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'A National Cycle Network Route 5 signpost along the former Loop Line at Burslem in June 2021.',
       whyItMatters:

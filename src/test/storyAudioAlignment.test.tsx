@@ -298,7 +298,7 @@ describe('Story-to-audio alignment & playback integrity', () => {
 
     const player = instances.find((inst) => inst.src.length > 0);
     expect(player).toBeDefined();
-    expect(player?.src).toContain(`/audio/female/story-${storyA.id}.mp3?v=5&r=4`);
+    expect(player?.src).toContain(`/audio/female/story-${storyA.id}.mp3?v=5&r=5`);
 
     act(() => {
       ctxBox.current?.playStory(storyB, [storyA.id, storyB.id]);
