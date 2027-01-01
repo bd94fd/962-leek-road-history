@@ -2162,21 +2162,22 @@
       "id": "cat-gazette-1813-turnpike-trust",
       "recordType": "archive_slot",
       "repositoryCode": "GAZETTE",
-      "archiveReference": "London Gazette 22684 p. 5751 (1862) & 22855 p. 2638 (1864); SRO Q/RUt/3/31/1-51 (1822–1875); 25 & 26 Vict. c. 72 (1862); 40 & 41 Vict. c. 64 (1877); 41 & 42 Vict. c. 62 (1878)",
+      "archiveReference": "London Gazette 22684 p. 5751 (1862) & 22855 p. 2638 (1864); Parliamentary Archives YHL/PO/PB/1/1813/53G3n258 (1813); SRO Q/RUt/3/31/1-51 (1822–1875); 25 & 26 Vict. c. 72 (1862); 40 & 41 Vict. c. 64 (1877); 41 & 42 Vict. c. 62 (1878)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The London Gazette Issue 22684 p. 5751 (1862) and Issue 22855 p. 2638 (1864), citing the 1813 Hanley & Bucknall Turnpike Act (53 Geo. III c. cxxxv), paired with Staffs RO Q/RUt/3/31/1-51 and the Annual Turnpike Acts Continuance Acts of 1862, 1877, and 1878.",
+      "sourceCitation": "The London Gazette Issue 22684 p. 5751 (1862) and Issue 22855 p. 2638 (1864), citing the 1813 Hanley & Bucknall Turnpike Act (53 Geo. III c. cxxxv; Parliamentary Archives YHL/PO/PB/1/1813/53G3n258), paired with Staffs RO Q/RUt/3/31/1-51 and the Annual Turnpike Acts Continuance Acts of 1862, 1877, and 1878.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/22684/page/5751",
       "sourceIds": [
         "london_gazette_1862_turnpike",
         "london_gazette_1864_turnpike",
+        "pa_yhl_po_pb_1_1813_53g3n258_turnpike_act",
         "sro_qrut_3_31_1_51",
         "ukpga_1862_25_26_vict_c72_turnpike_continuance",
         "ukpga_1877_40_41_vict_c64_turnpike_continuance",
         "ukpga_1878_41_42_vict_c62_turnpike_continuance"
       ],
-      "transcriptionText": "Statutory notices, Continuance Acts (1862, 1877, 1878), and Quarter Sessions annual accounts (51 volumes, 1822–1875) governing the Hanley and Bucknall Turnpike Trust, originally established by the 1771 Act (11 Geo. III c. 87, YHL/PO/PU/1/1771/11G3n135) and renewed/continued under 53 Geo. III c. cxxxv (3 June 1813, official short title: Road from Shelton to Blakeley Lane Head and from Bucknall to Weston Coyney (Staffordshire) Act 1813, https://www.legislation.gov.uk/ukla/Geo3/53/135/contents/enacted; long title also covers Adderley Green to Lane End; neither short nor long title mentions Leek). Annual Turnpike Acts Continuance Act 1877 (40 & 41 Vict. c. 64, Fourth Schedule entry 45, p. 328) continued 53 Geo. III c. cxxxv until 1 May 1878, and no longer, and the trust is omitted from 41 & 42 Vict. c. 62 (1878, s. 8).",
-      "notes": "Renewed and continued the Hanley & Bucknall Turnpike Trust originally established in 1771 (11 Geo. III c. 87, YHL/PO/PU/1/1771/11G3n135) and renewed in 1792 and 1813 (53 Geo. III c. cxxxv): surviving Quarter Sessions accounts run 1822–1875, while statutory continuation ended on 1 May 1878 under 40 & 41 Vict. c. 64."
+      "transcriptionText": "Statutory notices, Continuance Acts (1862, 1877, 1878), and Quarter Sessions annual accounts (51 volumes, 1822–1875) governing the Hanley and Bucknall Turnpike Trust, originally established by the 1771 Act (11 Geo. III c. 87, YHL/PO/PU/1/1771/11G3n135) and renewed/continued under 53 Geo. III c. cxxxv (3 June 1813; Parliamentary Archives YHL/PO/PB/1/1813/53G3n258, TNA Discovery b758c056-a41e-483d-9e98-86e33ec65b36; official short title: Road from Shelton to Blakeley Lane Head and from Bucknall to Weston Coyney (Staffordshire) Act 1813, https://www.legislation.gov.uk/ukla/Geo3/53/135/contents/enacted; long title also covers Adderley Green to Lane End; neither short nor long title mentions Leek). Annual Turnpike Acts Continuance Act 1877 (40 & 41 Vict. c. 64, Fourth Schedule entry 45, p. 328) continued 53 Geo. III c. cxxxv until 1 May 1878, and no longer, and the trust is omitted from 41 & 42 Vict. c. 62 (1878, s. 8).",
+      "notes": "Renewed and continued the Hanley & Bucknall Turnpike Trust originally established in 1771 (11 Geo. III c. 87, YHL/PO/PU/1/1771/11G3n135) and renewed in 1792 and 1813 (53 Geo. III c. cxxxv, YHL/PO/PB/1/1813/53G3n258 / Discovery b758c056-a41e-483d-9e98-86e33ec65b36): surviving Quarter Sessions accounts run 1822–1875, while statutory continuation ended on 1 May 1878 under 40 & 41 Vict. c. 64."
     },
     {
       "id": "cat-ia-whites-1834-1851",
@@ -9261,13 +9262,14 @@
       "id": "rec-bucknall-medieval-tudor-stuart-deeds-1346-1670",
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
-      "archiveReference": "SRO D938/463 (1346); SRO D5100/4 (1535); SRO D5100/31 (1567); TNA STAC 5/B106/28, STAC 7/10/58, STAC 5/B108/6 (1574–1575); TNA C 3/12/58 (1558–1579); DRO D231M/T719–T721, E5082–E5083 (1612–1670)",
+      "archiveReference": "SRO D938/463 (1346); SRO D5100/4 (1535); SRO D5100/14 (1543); SRO D5100/31 (1567); TNA STAC 5/B106/28, STAC 7/10/58, STAC 5/B108/6 (1574–1575); TNA C 3/12/58 (1558–1579); DRO D231M/T719–T721, E5082–E5083 (1612–1670)",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Verified TNA Discovery catalogue entries for Staffordshire Record Office, Derbyshire Record Office, and TNA Star Chamber / Chancery records (catalogue-only; original manuscripts uninspected).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/59b56fa2-18e7-4fbe-91d1-490bc195c300",
       "sourceIds": [
         "sro_d5100_4_buckenhall_cune_1535",
+        "sro_d5100_14_cuny_weston_coyney_bucknall_1543",
         "sro_d5100_31_cuny_bucknall_survey_1567",
         "tna_stac5_b106_28_bucknall_v_bucknall_1574",
         "tna_stac7_10_58_bucknall_v_bucknall_1574",
@@ -9280,8 +9282,8 @@
         "dro_d231m_e5082_lees_batehouse_lease_1670",
         "dro_d231m_e5083_gibson_allen_bucknall_aberhulme"
       ],
-      "transcriptionText": "Twelve verified catalogue-only medieval, Tudor, and Stuart deeds and court suits for Bucknall: (1) SRO D938/463 (28 May 1346), gift in fee tail by Thomas son of Thomas de Oxenford to his son John of lands and tenements in Bukkenhale and Asshe (witnesses include Henry de Asshe and John de Bagenholt — earliest dated deed coupling Bucknall and Ash); (2) SRO D5100/4 (16 Oct 1535), pre-nuptial settlement between Thomas Buckenhall (son of William) and Jane (daughter of Robert Cune) for land in Bucknall and Hanley valued at six marks, endorsed with a short pedigree; (3) SRO D5100/31 (21 Dec 1567), survey of John Cuny's lands in Bucknall town fields predating the 1845 tithe map by nearly three centuries; (4) Elizabethan Star Chamber suit 17 Eliz I (17 Nov 1574 – 16 Nov 1575, SCEL-02621, Bucknall v Bucknall — forcible ouster from a house at Bucknall) across TNA STAC 5/B106/28 (C5392431, bill and answers: Philip Bucknall v Thomas Bucknall, John Woodcock and others), STAC 7/10/58 (C3163769, pleadings lacking answer, also naming John Bucknall, Randal Bagnall, and Ralph Adderley), and STAC 5/B108/6 (C5392489, interrogatories and depositions: Philip Buckenoll v Thomas Bucknall, John Woodcock and others); (5) TNA C 3/12/58 (C3771489, 1558–1579, Beresford v Bolton — mare killed straying from 'the pasture called Bull Hays in Bucknall'); and (6) Derbyshire Record Office Lees of Bucknall deeds: D231M/T719 (8 Aug 1612, Edward Kendall of Lincoln's Inn to William Aston of Parke Hall for £30, messuage in tenure of William Pott), D231M/T720 (10 Apr 1616, Aston to Richard Lees of Bucknall, yeoman, formerly of Admaston, for £190), D231M/T721 (21 Oct 1617, marriage settlement of Richard Lees and Sibley Whitbie of Rickerscote), D231M/E5082 (1670, 40-year lease by John Lees at Batehouse, mason, to widow Sibilla Clarke), and D231M/E5083 (undated draft final concord Thomas Gibson / Hampton Allen for 10 messuages and 470 acres across Bucknall and Aberhulme / Abbey Hulton).",
-      "notes": "Batch 2A (Notion Syncs #124, #129 & #132) catalogue-only entries; original manuscripts uninspected. Makes no claim of any link to 962 Leek Road or Trent Terrace."
+      "transcriptionText": "Thirteen verified catalogue-only medieval, Tudor, and Stuart deeds and court suits for Bucknall: (1) SRO D938/463 (28 May 1346), gift in fee tail by Thomas son of Thomas de Oxenford to his son John of lands and tenements in Bukkenhale and Asshe (witnesses include Henry de Asshe and John de Bagenholt — earliest dated deed coupling Bucknall and Ash); (2) SRO D5100/4 (16 Oct 1535), pre-nuptial settlement between Thomas Buckenhall (son of William) and Jane (daughter of Robert Cune) for land in Bucknall and Hanley valued at six marks, endorsed with a short pedigree; (3) SRO D5100/14 (20 May 1543, TNA Discovery 2346ab80-adb3-49dc-a3b6-d1a8d3fd56f8), grant by trustees to John Cuny of Weston Coyney of the manor of Weston Coyney with lands in Weston Coyney, Hulme, Bucknall, and Meir, bridging SRO D5100/4 (1535) and SRO D5100/31 (1567); (4) SRO D5100/31 (21 Dec 1567), survey of John Cuny's lands in Bucknall town fields predating the 1845 tithe map by nearly three centuries; (5) Elizabethan Star Chamber suit 17 Eliz I (17 Nov 1574 – 16 Nov 1575, SCEL-02621, Bucknall v Bucknall — forcible ouster from a house at Bucknall) across TNA STAC 5/B106/28 (C5392431, bill and answers: Philip Bucknall v Thomas Bucknall, John Woodcock and others), STAC 7/10/58 (C3163769, pleadings lacking answer, also naming John Bucknall, Randal Bagnall, and Ralph Adderley), and STAC 5/B108/6 (C5392489, interrogatories and depositions: Philip Buckenoll v Thomas Bucknall, John Woodcock and others); (6) TNA C 3/12/58 (C3771489, 1558–1579, Beresford v Bolton — mare killed straying from 'the pasture called Bull Hays in Bucknall'); and (7) Derbyshire Record Office Lees of Bucknall deeds: D231M/T719 (8 Aug 1612, Edward Kendall of Lincoln's Inn to William Aston of Parke Hall for £30, messuage in tenure of William Pott), D231M/T720 (10 Apr 1616, Aston to Richard Lees of Bucknall, yeoman, formerly of Admaston, for £190), D231M/T721 (21 Oct 1617, marriage settlement of Richard Lees and Sibley Whitbie of Rickerscote), D231M/E5082 (1670, 40-year lease by John Lees at Batehouse, mason, to widow Sibilla Clarke), and D231M/E5083 (undated draft final concord Thomas Gibson / Hampton Allen for 10 messuages and 470 acres across Bucknall and Aberhulme / Abbey Hulton).",
+      "notes": "Batch 2A & Notion Sync #141 (Notion Syncs #124, #129, #132 & #141) catalogue-only entries; original manuscripts uninspected. Makes no claim of any link to 962 Leek Road or Trent Terrace."
     },
     {
       "id": "rec-bucknall-farms-deeds-chancery-1661-1862",

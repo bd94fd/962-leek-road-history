@@ -9511,19 +9511,21 @@
     {
       "id": "lead_gazette_1904_john_frederick_matthews_17_leek_road_milton",
       "sourceCategory": "regional_article",
-      "sourceTitle": "London Gazette Issue 27748 (pp. 8899, 8906; 27 Dec 1904) & Edinburgh Gazette Issue 11685 (p. 1410; 30 Dec 1904) — John Frederick Matthews, 17 Leek-road, Milton (Unproven Identity Link)",
+      "sourceTitle": "London Gazette Issue 27748 (pp. 8899, 8906; 27 Dec 1904), Edinburgh Gazette Issue 11685 (p. 1410; 30 Dec 1904) & London Gazette Issue 27752 (p. 269; 10 Jan 1905) — John Frederick Matthews, 17 Leek-road, Milton (Unproven Identity Link)",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/27748/page/8899",
-      "retrievedDate": "2026-12-28",
+      "retrievedDate": "2026-12-31",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "London Gazette Issue 27748, p. 8899 (Court Order No. 4505) and p. 8906 (Adjudication, 27 December 1904), corroborated by Edinburgh Gazette Issue 11685, p. 1410 (30 December 1904), record \"Matthews, John Frederick, 17, Leek-road, Milton, in the county of Stafford, and formerly carrying on business at Leek-road, Milton, and Bucknall Old-road, Hanley ... Formerly Earthenware Manufacturer, now out of business\" (Hanley County Court, No. 30 of 1904, petition filed 22 December 1904).",
-        "Shares a full name with confirmed 1911–1919 Trent Terrace resident John Frederick Matthews (res-no57-matthews-1911-1919), but the 1904 Gazette notices lack age, family details, or any 1911 Bucknall/Trent Terrace address.",
+        "Visually verified London Gazette Issue 27748, p. 8899 (printed table serial number 4505; court order No. 24, debtor-filed petition) and p. 8906 (Adjudication, 27 December 1904), corroborated by Edinburgh Gazette Issue 11685, p. 1410 (30 December 1904), record \"Matthews, John Frederick, 17, Leek-road, Milton, in the county of Stafford, and formerly carrying on business at Leek-road, Milton, and Bucknall Old-road, Hanley ... Formerly Earthenware Manufacturer, now out of business\" (Hanley County Court Matter No. 30 of 1904; Date of Filing Petition visually confirmed as Dec. 22, 1904).",
+        "Visually verified fourth Gazette notice — London Gazette Issue 27752, p. 269 (10 January 1905, https://www.thegazette.co.uk/London/issue/27752/page/269) — sets First Meeting for 19 January 1905 at 11:30 a.m. at the Official Receiver's Offices, King-street, Newcastle, Staffs, Public Examination for 24 January 1905 at 10:30 a.m. at the Townhall, Hanley, and records an Order for Summary Administration dated 31 December 1904.",
+        "Shares a full name with confirmed 1911–1919 Trent Terrace resident John Frederick Matthews (res-no57-matthews-1911-1919), but the 1904–1905 Gazette notices lack age, family details, or any 1911 Bucknall/Trent Terrace address.",
         "Strictly quarantined as an unproven identity lead; do NOT merge into Trent Terrace resident records or private 962 Leek Road house dossier without independent genealogical/census corroboration."
       ],
       "dates": [
-        "1904"
+        "1904",
+        "1905"
       ],
       "personalNames": [
         "John Frederick Matthews"
@@ -9539,11 +9541,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "The London Gazette / The Edinburgh Gazette",
-          "reference": "London Gazette Issue 27748 pp. 8899 & 8906 (27 December 1904); Edinburgh Gazette Issue 11685 p. 1410 (30 December 1904)",
-          "notes": "Hanley Court No. 30 of 1904 (Order No. 4505; petition filed 22 Dec 1904). Quarantined strictly as an unproven name-match lead distinct from res-no57-matthews-1911-1919."
+          "reference": "London Gazette Issue 27748 pp. 8899 & 8906 (27 December 1904); Edinburgh Gazette Issue 11685 p. 1410 (30 December 1904); London Gazette Issue 27752 p. 269 (10 January 1905)",
+          "notes": "Visual-inspection corrections applied for pp. 8899 & 8906: 4505 is the printed table serial number; court order is No. 24 (debtor-filed petition), Hanley County Court Matter 30 of 1904, Date of Filing Petition Dec. 22, 1904. Issue 27752 p. 269 (10 Jan 1905) sets First Meeting (19 Jan 1905, 11:30 a.m., Official Receiver's Offices, King-street, Newcastle, Staffs), Public Examination (24 Jan 1905, 10:30 a.m., Townhall, Hanley), and Order for Summary Administration dated 31 December 1904. Quarantined strictly as an unproven name-match lead distinct from res-no57-matthews-1911-1919."
         }
       ],
-      "notes": "Notion Sync #108 strictly quarantined unproven identity lead for John Frederick Matthews (1904, 17 Leek-road, Milton). Never merge into Trent Terrace / private 962 Leek Road house dossier resident records without corroborating age, family, and address continuity."
+      "notes": "Notion Sync #108 & #141 strictly quarantined unproven identity lead for John Frederick Matthews (1904–1905, 17 Leek-road, Milton). Never link or merge into Trent Terrace / private 962 Leek Road house dossier resident records (res-no57-matthews-1911-1919) without corroborating age, family, and address continuity."
     },
     {
       "id": "lead_sync115_cinema_treasures_abbey_cinema",
@@ -9671,6 +9673,7 @@
       "promotedRecordId": null,
       "claims": [
         "TNA Discovery catalogue entry C 3/48/62 (C3775211, 1568, verified Staffordshire county provenance, document type: bill only) records Chancery suit Roger Crues alias Roger Yemans v Henry Bowen citing property in 'Weston Bucknall', a place form not otherwise attested in this archive.",
+        "Tudor deed SRO D5100/14 (20 May 1543, TNA Discovery 2346ab80-adb3-49dc-a3b6-d1a8d3fd56f8) confirms that John Cuny of Weston Coyney held the manor of Weston Coyney together with lands in Weston Coyney, Hulme, Bucknall, and Meir, showing documented Tudor estate pairing of Weston (Coyney) and Bucknall, but does not itself identify the property in C 3/48/62.",
         "Strictly quarantined until the original 1568 Chancery bill is inspected at Kew to confirm whether 'Weston Bucknall' refers to Bucknall / Weston Coyney or another Staffordshire locality."
       ],
       "dates": [
@@ -9691,10 +9694,10 @@
         {
           "repository": "The National Archives, Kew",
           "reference": "TNA C 3/48/62 (Discovery C3775211, 1568, Staffordshire, bill only: Roger Crues alias Roger Yemans v Henry Bowen)",
-          "notes": "Staffordshire county provenance, full party names, and document type ('bill only') verified via TNA Discovery API on 2026-12-31; uncertain place form ('Weston Bucknall') and original Chancery pleading remain uninspected."
+          "notes": "Staffordshire county provenance, full party names, and document type ('bill only') verified via TNA Discovery API on 2026-12-31; SRO D5100/14 (20 May 1543) attests Tudor Weston (Coyney) + Bucknall estate pairing, but the uncertain place form ('Weston Bucknall') and undigitised Kew Chancery bill C 3/48/62 remain uninspected."
         }
       ],
-      "notes": "Batch 2A (Notion Sync #129) strictly quarantined uncertain-locality Chancery catalogue lead; enriched with verified Staffordshire county provenance, full parties (Roger Crues alias Roger Yemans v Henry Bowen), and document type (bill only), but never promote to Bucknall without Kew pleading verification."
+      "notes": "Batch 2A (Notion Sync #129) & Notion Sync #141 strictly quarantined uncertain-locality Chancery catalogue lead; enriched with verified Staffordshire county provenance, full parties (Roger Crues alias Roger Yemans v Henry Bowen), document type (bill only), and Weston (Coyney) + Bucknall place-form context from SRO D5100/14 (1543), but strictly quarantined until undigitised Kew bill C 3/48/62 is inspected."
     },
     {
       "id": "lead_sync129_ia_unopened_bucknall_periodicals_1828_1942",
