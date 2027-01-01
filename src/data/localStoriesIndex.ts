@@ -137,7 +137,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Stand on Cromer Road Bridge in Northwood and look down along the leafy Caldon Canal towpath. Every boat gliding past owes its journey to the volunteers who dug the cut back open between 1963 and 1974.',
     galleryQuery: 'Caldon Canal',
-    plateCount: 7,
+    plateCount: 10,
     lat: 53.028031,
     lon: -2.157767,
   },
@@ -284,7 +284,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Head up to Crown Bank in Hanley and look out across the valley toward Shelton and Stoke. It is hard to picture those quiet streets packed with angry strikers and glowing with fire in August 1842.',
     galleryQuery: 'Pottery',
-    plateCount: 6,
+    plateCount: 7,
     lat: 53.0228,
     lon: -2.1675,
   },
@@ -560,7 +560,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     preferredHistoricLayerId: 'nls-natgrid-1250',
     focalMapYear: 1955,
     galleryQuery: 'Trent Terrace',
-    plateCount: 3,
+    plateCount: 7,
     lat: 53.02656,
     lon: -2.15276,
   },

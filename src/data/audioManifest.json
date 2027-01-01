@@ -488,102 +488,118 @@
     "story:statutory-heritage-caldon-and-abbey": {
       "male": {
         "src": "/audio/male/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 205.2,
+        "durationSec": 303.26,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.66
+            "endSec": 3.71
           },
           {
-            "startSec": 4.26,
-            "endSec": 22.93
+            "startSec": 4.31,
+            "endSec": 23.47
           },
           {
-            "startSec": 23.35,
-            "endSec": 41.35
+            "startSec": 23.89,
+            "endSec": 53.4
           },
           {
-            "startSec": 41.77,
-            "endSec": 57.87
+            "startSec": 53.82,
+            "endSec": 81.64
           },
           {
-            "startSec": 58.29,
-            "endSec": 86.62
+            "startSec": 82.06,
+            "endSec": 105.38
           },
           {
-            "startSec": 87.04,
-            "endSec": 103.18
+            "startSec": 105.8,
+            "endSec": 134.26
           },
           {
-            "startSec": 103.6,
-            "endSec": 122.84
+            "startSec": 134.68,
+            "endSec": 151.83
           },
           {
-            "startSec": 123.26,
-            "endSec": 146.36
+            "startSec": 152.25,
+            "endSec": 170.63
           },
           {
-            "startSec": 146.78,
-            "endSec": 165.49
+            "startSec": 171.05,
+            "endSec": 202.14
           },
           {
-            "startSec": 165.91,
-            "endSec": 188.33
+            "startSec": 202.56,
+            "endSec": 230.74
           },
           {
-            "startSec": 188.75,
-            "endSec": 205.2
+            "startSec": 231.16,
+            "endSec": 252.93
+          },
+          {
+            "startSec": 253.35,
+            "endSec": 278.86
+          },
+          {
+            "startSec": 279.28,
+            "endSec": 303.26
           }
         ],
         "revision": 5
       },
       "female": {
         "src": "/audio/female/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 195.1,
+        "durationSec": 284.41,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.45
+            "endSec": 3.47
           },
           {
-            "startSec": 4.05,
-            "endSec": 21.31
+            "startSec": 4.07,
+            "endSec": 21.63
           },
           {
-            "startSec": 21.73,
-            "endSec": 39.9
+            "startSec": 22.05,
+            "endSec": 50.0
           },
           {
-            "startSec": 40.32,
-            "endSec": 55.98
+            "startSec": 50.42,
+            "endSec": 76.17
           },
           {
-            "startSec": 56.4,
-            "endSec": 82.98
+            "startSec": 76.59,
+            "endSec": 97.84
           },
           {
-            "startSec": 83.4,
-            "endSec": 99.31
+            "startSec": 98.26,
+            "endSec": 123.39
           },
           {
-            "startSec": 99.73,
-            "endSec": 117.03
+            "startSec": 123.81,
+            "endSec": 139.49
           },
           {
-            "startSec": 117.45,
-            "endSec": 139.53
+            "startSec": 139.91,
+            "endSec": 156.42
           },
           {
-            "startSec": 139.95,
-            "endSec": 158.23
+            "startSec": 156.84,
+            "endSec": 184.34
           },
           {
-            "startSec": 158.65,
-            "endSec": 179.02
+            "startSec": 184.76,
+            "endSec": 212.03
           },
           {
-            "startSec": 179.44,
-            "endSec": 195.1
+            "startSec": 212.45,
+            "endSec": 234.23
+          },
+          {
+            "startSec": 234.65,
+            "endSec": 259.93
+          },
+          {
+            "startSec": 260.35,
+            "endSec": 284.41
           }
         ],
         "revision": 5
@@ -1344,110 +1360,110 @@
     "story:hanley-pottery-bucknall-new-road": {
       "male": {
         "src": "/audio/male/story-hanley-pottery-bucknall-new-road.mp3",
-        "durationSec": 242.85,
+        "durationSec": 287.6,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.73
+            "startSec": 0.0,
+            "endSec": 4.43
           },
           {
-            "startSec": 5.33,
-            "endSec": 27.69
+            "startSec": 5.03,
+            "endSec": 31.72
           },
           {
-            "startSec": 28.11,
-            "endSec": 50.02
+            "startSec": 32.14,
+            "endSec": 54.87
           },
           {
-            "startSec": 50.44,
-            "endSec": 73.06
+            "startSec": 55.29,
+            "endSec": 77.61
           },
           {
-            "startSec": 73.48,
-            "endSec": 89.95
+            "startSec": 78.03,
+            "endSec": 95.37
           },
           {
-            "startSec": 90.37,
-            "endSec": 117.01
+            "startSec": 95.79,
+            "endSec": 122.61
           },
           {
-            "startSec": 117.43,
-            "endSec": 139.81
+            "startSec": 123.03,
+            "endSec": 162.1
           },
           {
-            "startSec": 140.23,
-            "endSec": 157.8
+            "startSec": 162.52,
+            "endSec": 180.23
           },
           {
-            "startSec": 158.22,
-            "endSec": 173.37
+            "startSec": 180.65,
+            "endSec": 208.11
           },
           {
-            "startSec": 173.79,
-            "endSec": 196.27
+            "startSec": 208.53,
+            "endSec": 242.6
           },
           {
-            "startSec": 196.69,
-            "endSec": 223.15
+            "startSec": 243.02,
+            "endSec": 267.94
           },
           {
-            "startSec": 223.57,
-            "endSec": 242.85
+            "startSec": 268.36,
+            "endSec": 287.6
           }
         ],
         "revision": 6
       },
       "female": {
         "src": "/audio/female/story-hanley-pottery-bucknall-new-road.mp3",
-        "durationSec": 231.36,
+        "durationSec": 263.85,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.2
+            "startSec": 0.0,
+            "endSec": 3.9
           },
           {
-            "startSec": 4.8,
-            "endSec": 27.03
+            "startSec": 4.5,
+            "endSec": 29.55
           },
           {
-            "startSec": 27.45,
-            "endSec": 47.78
+            "startSec": 29.97,
+            "endSec": 50.32
           },
           {
-            "startSec": 48.2,
-            "endSec": 68.9
+            "startSec": 50.74,
+            "endSec": 72.16
           },
           {
-            "startSec": 69.32,
-            "endSec": 86.06
+            "startSec": 72.58,
+            "endSec": 87.94
           },
           {
-            "startSec": 86.48,
-            "endSec": 112.47
+            "startSec": 88.36,
+            "endSec": 113.31
           },
           {
-            "startSec": 112.89,
-            "endSec": 133.73
+            "startSec": 113.73,
+            "endSec": 147.55
           },
           {
-            "startSec": 134.15,
-            "endSec": 150.45
+            "startSec": 147.97,
+            "endSec": 165.82
           },
           {
-            "startSec": 150.87,
-            "endSec": 165.1
+            "startSec": 166.24,
+            "endSec": 191.1
           },
           {
-            "startSec": 165.52,
-            "endSec": 186.61
+            "startSec": 191.52,
+            "endSec": 220.66
           },
           {
-            "startSec": 187.03,
-            "endSec": 212.79
+            "startSec": 221.08,
+            "endSec": 245.85
           },
           {
-            "startSec": 213.21,
-            "endSec": 231.36
+            "startSec": 246.27,
+            "endSec": 263.85
           }
         ],
         "revision": 6
@@ -3600,110 +3616,110 @@
     "story:962-leek-road-trent-terrace": {
       "male": {
         "src": "/audio/male/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 281.54,
+        "durationSec": 330.89,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.54
+            "startSec": 0.0,
+            "endSec": 4.69
           },
           {
-            "startSec": 6.14,
-            "endSec": 26.69
+            "startSec": 5.29,
+            "endSec": 26.81
           },
           {
-            "startSec": 27.11,
-            "endSec": 50.1
+            "startSec": 27.23,
+            "endSec": 49.93
           },
           {
-            "startSec": 50.52,
-            "endSec": 72.43
+            "startSec": 50.35,
+            "endSec": 78.12
           },
           {
-            "startSec": 72.85,
-            "endSec": 99.44
+            "startSec": 78.54,
+            "endSec": 106.21
           },
           {
-            "startSec": 99.86,
-            "endSec": 121.33
+            "startSec": 106.63,
+            "endSec": 144.25
           },
           {
-            "startSec": 121.75,
-            "endSec": 143.19
+            "startSec": 144.67,
+            "endSec": 165.98
           },
           {
-            "startSec": 143.61,
-            "endSec": 164.94
+            "startSec": 166.4,
+            "endSec": 198.75
           },
           {
-            "startSec": 165.36,
-            "endSec": 191.99
+            "startSec": 199.17,
+            "endSec": 224.45
           },
           {
-            "startSec": 192.41,
-            "endSec": 236.51
+            "startSec": 224.87,
+            "endSec": 267.14
           },
           {
-            "startSec": 236.93,
-            "endSec": 260.06
+            "startSec": 267.56,
+            "endSec": 290.27
           },
           {
-            "startSec": 260.48,
-            "endSec": 281.54
+            "startSec": 290.69,
+            "endSec": 330.89
           }
         ],
         "revision": 7
       },
       "female": {
         "src": "/audio/female/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 263.3,
+        "durationSec": 310.38,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.97
           },
           {
             "startSec": 5.57,
-            "endSec": 25.85
+            "endSec": 25.75
           },
           {
-            "startSec": 26.27,
-            "endSec": 48.61
+            "startSec": 26.17,
+            "endSec": 48.01
           },
           {
-            "startSec": 49.03,
-            "endSec": 68.06
+            "startSec": 48.43,
+            "endSec": 73.91
           },
           {
-            "startSec": 68.48,
-            "endSec": 94.45
+            "startSec": 74.33,
+            "endSec": 100.29
           },
           {
-            "startSec": 94.87,
-            "endSec": 115.62
+            "startSec": 100.71,
+            "endSec": 136.09
           },
           {
-            "startSec": 116.04,
-            "endSec": 135.14
+            "startSec": 136.51,
+            "endSec": 155.6
           },
           {
-            "startSec": 135.56,
-            "endSec": 155.93
+            "startSec": 156.02,
+            "endSec": 186.42
           },
           {
-            "startSec": 156.35,
-            "endSec": 180.22
+            "startSec": 186.84,
+            "endSec": 210.67
           },
           {
-            "startSec": 180.64,
-            "endSec": 221.95
+            "startSec": 211.09,
+            "endSec": 252.25
           },
           {
-            "startSec": 222.37,
-            "endSec": 243.17
+            "startSec": 252.67,
+            "endSec": 274.44
           },
           {
-            "startSec": 243.59,
-            "endSec": 263.3
+            "startSec": 274.86,
+            "endSec": 310.38
           }
         ],
         "revision": 7

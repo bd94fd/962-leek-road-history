@@ -1004,30 +1004,6 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'statutory-heritage-caldon-and-abbey': [
     {
-      file: 'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
-      paragraphIndex: 2,
-      whatItShows:
-        'The silted, weed-choked Caldon Canal at Etruria Junction in 1969, right after the Transport Act 1968 downgraded it.',
-      whyItMatters:
-        'Shows how derelict the western gateway had become before Caldon Canal Society volunteers stepped in.',
-    },
-    {
-      file: 'crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg',
-      paragraphIndex: 5,
-      whatItShows:
-        'British Waterways chairman Sir Frank Price lowering a brand-new lock gate into Engine Lock around 1973.',
-      whyItMatters:
-        'Captures the turning point when official engineering backing joined the local volunteer restoration.',
-    },
-    {
-      file: 'crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg',
-      paragraphIndex: 9,
-      whatItShows:
-        'The restored Caldon Canal gliding beneath an abandoned mineral railway bridge around 1998.',
-      whyItMatters:
-        'Highlights the historic reversal: the coal railway above had closed, while the rescued canal below thrived as a protected greenway.',
-    },
-    {
       file: 'geograph_2009_planet_lock_north_of_shelton_in_stok_6110619.jpg',
       paragraphIndex: 0,
       whatItShows:
@@ -1036,20 +1012,68 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Seeing Planet Lock clear and navigable today contrasts sharply with the silted, rotting locks that nearly doomed the canal in the 1960s.',
     },
     {
-      file: 'geograph_2009_stoke_road_bridge_near_shelton_in_st_6110817.jpg',
+      file: 'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
       paragraphIndex: 1,
+      whatItShows:
+        'Sheet 1 of Henry Fowler’s 1932 engineering survey of the Caldon Branch of the Trent and Mersey Canal.',
+      whyItMatters:
+        'Documents the interwar locks, towpath structures, and bridge crossings that grew out of the 1797 parliamentary canal scheme.',
+    },
+    {
+      file: 'geograph_2009_stoke_road_bridge_near_shelton_in_st_6110817.jpg',
+      paragraphIndex: 2,
       whatItShows:
         'Stoke Road Bridge No. 4 spanning the Caldon Canal beside Planet Lock near Shelton in September 2009.',
       whyItMatters:
         'Under the 1968 Transport Act downgrade, bridges and locks along this Shelton stretch risked losing their legal right to remain open to boats.',
     },
     {
-      file: 'geograph_2009_caldon_canal_and_college_near_shelto_1579194.jpg',
+      file: 'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
       paragraphIndex: 3,
+      whatItShows:
+        'The silted, weed-choked Caldon Canal at Etruria Junction in 1969, right after the Transport Act 1968 downgraded it.',
+      whyItMatters:
+        'Shows how derelict the western gateway had become before Caldon Canal Society volunteers stepped in.',
+    },
+    {
+      file: 'geograph_2009_caldon_canal_and_college_near_shelto_1579194.jpg',
+      paragraphIndex: 4,
       whatItShows:
         'The restored Caldon Canal curving past Cauldon Campus of Stoke-on-Trent College near Shelton in September 2009.',
       whyItMatters:
         'Every navigable mile past Shelton today owes its survival to Caldon Canal Society volunteers who dug the choked channel out by hand.',
+    },
+    {
+      file: 'crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'British Waterways chairman Sir Frank Price lowering a brand-new lock gate into Engine Lock around 1973.',
+      whyItMatters:
+        'Captures the turning point when official engineering backing joined the local volunteer restoration.',
+    },
+    {
+      file: 'commons_2010_froghall_basin_geograph_1731559.jpg',
+      paragraphIndex: 7,
+      whatItShows:
+        'Froghall Basin at the moorland terminus of the Caldon Canal beside the historic limestone wharves in February 2010.',
+      whyItMatters:
+        'Shows the upper basin that narrowboats reached again when the restored canal reopened all the way from Etruria to Froghall in 1974.',
+    },
+    {
+      file: 'pasttrack_1964_resource_details_33326.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'Stanley Pool (Stanley Reservoir) in the Staffordshire Moorlands, photographed around 1964.',
+      whyItMatters:
+        'Illustrates the vital feeder reservoir whose water supply MPs later debated in Westminster to keep the Caldon Canal open.',
+    },
+    {
+      file: 'crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'The restored Caldon Canal gliding beneath an abandoned mineral railway bridge around 1998.',
+      whyItMatters:
+        'Highlights the historic reversal: the coal railway above had closed, while the rescued canal below thrived as a protected greenway.',
     },
   ],
   'canal-milemarker-winding-hole': [
@@ -1396,6 +1420,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Turn-of-the-century portrait of pottery mouldmakers and young boys inside a Hanley workshop near Joiners Square.',
       whyItMatters:
         'Illustrates the young potbank workforce that drew government inspectors to examine 150 Potteries children after the 1842 unrest.',
+    },
+    {
+      file: 'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'A May 1951 aerial view over Hanley Pottery and the dense potbank belt lining Bucknall New Road.',
+      whyItMatters:
+        'Shows how pottery works still crowded the skyline above Bucknall New Road more than a century after the 1842 riots.',
     },
     {
       file: 'commons_2010_falcon_works_hanley_1992584.jpg',
@@ -2295,6 +2327,38 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The rear elevation of neighbouring No. 956 Leek Road showing English Garden Wall brickwork and a canted bay.',
       whyItMatters:
         'Illustrates the matched English Garden Wall rear construction shared across the southern bays of the terrace.',
+    },
+    {
+      file: 'os_plan_964_962.png',
+      paragraphIndex: 2,
+      whatItShows:
+        'Large-scale Ordnance Survey plot plan of 962 and 964 Leek Road backing directly onto the former mineral railway line.',
+      whyItMatters:
+        'Maps the exact bay-thirteen footprint between Leek Road and the old Biddulph Valley railway embankment.',
+    },
+    {
+      file: 'ia_1913_john_bull_16_trent_terrace.png',
+      paragraphIndex: 4,
+      whatItShows:
+        'Printed 19 July 1913 John Bull prize list naming W. Callear at 16 Trent Terrace, Hanley.',
+      whyItMatters:
+        'Provides the earliest exact-date Hanley postal record for Trent Terrace and lowers its proved old house numbering to number 16.',
+    },
+    {
+      file: 'ia_1925_ceramic_society_38_trent_terrace.png',
+      paragraphIndex: 6,
+      whatItShows:
+        'Printed 1925 Transactions of the Ceramic Society membership entry listing H. F. Cooper at 38 Trent Terrace, Hanley.',
+      whyItMatters:
+        'Documents an interwar resident linked to North Staffordshire’s ceramic technical community living at old number 38 from 1921 to 1925.',
+    },
+    {
+      file: 'tna_ir132_6_bucknall.png',
+      paragraphIndex: 10,
+      whatItShows:
+        'The 1910–1915 Inland Revenue Valuation Office record-map catalogue entry for Bucknall covering Trent Terrace.',
+      whyItMatters:
+        'Points directly to the historic valuation plans and field books needed to match 962 Leek Road back to its original pre-1950s house number.',
     },
   ],
   'hardmans-tar-works-milton-works': [
