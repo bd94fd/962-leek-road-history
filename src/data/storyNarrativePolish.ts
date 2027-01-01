@@ -2196,6 +2196,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Captures the open hillside farmstead landscape of the Eaves before modern estates reached the ridge.',
     },
     {
+      file: 'geograph_2012_path_along_the_side_of_the_riv_3236236.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'November 2012 view of the path following the young River Trent between Bucknall and Botteslow.',
+      whyItMatters:
+        'Shows the valley waterway that powered the working Buckenhale water-mill valued in the 1327 and 1328 estate surveys.',
+    },
+    {
       file: 'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
       paragraphIndex: 7,
       whatItShows:
@@ -2205,7 +2213,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
-      paragraphIndex: 14,
+      paragraphIndex: 15,
       whatItShows:
         'September 2014 view along Brookhouse Lane winding through the rural fringe of Bucknall.',
       whyItMatters:
@@ -2238,8 +2246,16 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Offers a tangible reminder of the dressed masonry dismantled after 1538 and reused across local farms.',
     },
     {
-      file: 'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg',
+      file: 'commons_2009_river_trent_downstream_abbey_farm_1500085.jpg',
       paragraphIndex: 9,
+      whatItShows:
+        'September 2009 view of the young River Trent flowing between wooded banks downstream of Abbey Farm.',
+      whyItMatters:
+        'Anchors the valley boundary line walked by Ordnance Survey teams across Abbey Hulton and Rushton Grange in 1851.',
+    },
+    {
+      file: 'thepotteries_1940_listed_abbey_hulton_map_1940_farm_abbey.jpg',
+      paragraphIndex: 10,
       whatItShows:
         '1940 map of Abbey Farm House on Birches Head Road beside the medieval Hulton Abbey precinct.',
       whyItMatters:
@@ -2247,7 +2263,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_hulton_abbey_33113.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'October 1964 Bert Bentley photograph of the Hulton Abbey ruins at Carmountside.',
       whyItMatters:
@@ -3054,8 +3070,16 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   ],
   'bucknall-farms-allotments-charities': [
     {
-      file: 'pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg',
+      file: 'commons_2017_st_mary_church_bucknall_5618065.jpg',
       paragraphIndex: 4,
+      whatItShows:
+        'November 2017 view of St Mary the Virgin parish church and tower standing on the hilltop in Bucknall village.',
+      whyItMatters:
+        'Marks the village church separated from Stoke-upon-Trent Rectory by the 1807 Act and recorded in early Staffordshire gazetteers.',
+    },
+    {
+      file: 'pasttrack_stoke_upon_trent_staffordshire_buckn_42601.jpg',
+      paragraphIndex: 5,
       whatItShows:
         'The giant 1845 hand-drawn Bucknall and Bagnall township tithe map recording every field and farmstead.',
       whyItMatters:
@@ -3063,7 +3087,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Stone farm buildings along Jack Hayes Lane near Jack Hayes Farmhouse on the Milton border.',
       whyItMatters:
@@ -3071,7 +3095,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 13,
       whatItShows: 'Hay baling in the working fields off Eaves Lane above Bucknall in July 2015.',
       whyItMatters:
         'Proves that working agriculture never completely vanished from the Bucknall ridge, continuing a farming tradition documented since 1634.',
@@ -4305,15 +4329,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Captures the c.1636 oak timber framing that anchored the valley slopes between Bucknall and Botteslow for more than three centuries.',
     },
     {
+      file: 'geograph_2012_weir_on_the_river_trent_3236157.jpg',
+      paragraphIndex: 2,
+      whatItShows: 'November 2012 view of a weir on the young River Trent near Botteslow.',
+      whyItMatters:
+        'Illustrates the river corridor that supported early Stuart water-mill holdings stretching across Botteslow, Bucknall, and Abbey Hulton.',
+    },
+    {
       file: 'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 8,
       whatItShows: 'The 1849 township tithe map of Botteslow, Fenton Vivian, and Fenton Culvert.',
       whyItMatters:
         'Maps the intact Botteslow manor meadows and brook-side plots just two years before Victorian coal leases pierced the farmland.',
     },
     {
       file: 'thepotteries_districts_001_p1.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 9,
       whatItShows:
         'A turn-of-the-century heritage view of the Botteslow district along the Hanley and Bucknall corridor.',
       whyItMatters:
@@ -4321,7 +4352,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1960_1970_the_brook_house_bucknall_21372.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 10,
       whatItShows:
         'A 1960s archival photograph of The Brook House in Bucknall during its final decade standing on its original site.',
       whyItMatters:
@@ -4329,7 +4360,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 11,
       whatItShows:
         'A close architectural study by William Blake of Brook House’s casement windows, dark oak beams, and tiled roofline.',
       whyItMatters:
@@ -4337,7 +4368,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1974_brook_house_bucknall_13145.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 12,
       whatItShows:
         'A 1974 archaeological record photograph by I. P. Bailey of The Brook House shortly before workers dismantled it.',
       whyItMatters:
@@ -4345,7 +4376,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2008_botteslow_street_hanley_geograph_1092992.jpg',
-      paragraphIndex: 12,
+      paragraphIndex: 14,
       whatItShows:
         'A November 2008 streetscape view along Botteslow Street on the eastern edge of Hanley.',
       whyItMatters:

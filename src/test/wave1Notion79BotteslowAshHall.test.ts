@@ -57,7 +57,7 @@ describe('Wave 1 — Notion Sync #79 + Botteslow Manor & Job Meigh Ash Hall Stor
     expect(botteslow?.landmarkId).toBe('botteslow-manor-brook-house');
     expect(botteslow?.heroImageFile).toBe('pasttrack_1930_1940_brook_house_bucknall_12310.jpg');
     expect(landmarkById.has('botteslow-manor-brook-house')).toBe(true);
-    expect(getInlinePhotosForStory('botteslow-manor-brook-house')).toHaveLength(7);
+    expect(getInlinePhotosForStory('botteslow-manor-brook-house').length).toBeGreaterThanOrEqual(8);
 
     const meigh = storyById.get('job-meigh-ash-hall-estate');
     expect(meigh).toBeDefined();

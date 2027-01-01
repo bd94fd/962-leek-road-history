@@ -486,7 +486,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Follow the eastern edge of Bucknall toward Simfields off Eaves Lane. Look across the quiet pasture fields where the protected medieval moated earthwork still sits beneath the turf.',
     galleryQuery: 'Farm',
-    plateCount: 4,
+    plateCount: 5,
     lat: 53.019329,
     lon: -2.119148,
   },
@@ -504,7 +504,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Step into the open green behind Carmountside Primary Academy in Abbey Hulton. You can trace the low sandstone outlines of the abbey church, transepts, and cloister right in the turf.',
     galleryQuery: 'Hulton Abbey',
-    plateCount: 8,
+    plateCount: 9,
     lat: 53.039,
     lon: -2.1427,
   },
@@ -750,7 +750,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Head out along Jack Hayes Lane near Milton or Eaves Lane above Bucknall. Between the modern rooftops, you can still spot old stone farm walls and narrow hedged fields that escaped the builders.',
     galleryQuery: 'Farm',
-    plateCount: 4,
+    plateCount: 5,
     lat: 53.046141,
     lon: -2.113883,
   },
@@ -1113,7 +1113,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     preferredHistoricLayerId: 'tithe-botteslow-1849',
     focalMapYear: 1849,
     galleryQuery: 'Botteslow',
-    plateCount: 8,
+    plateCount: 9,
     lat: 53.0205,
     lon: -2.155,
   },
