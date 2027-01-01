@@ -22053,4 +22053,115 @@ export const NATIONAL_SOURCES = {
     archiveRef: 'William Salt Library D1981/1/38 (Discovery 55b7a890-8749-44df-bbfd-282a018d5065)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/55b7a890-8749-44df-bbfd-282a018d5065',
   },
+  sro_d5100_14_cuny_weston_coyney_bucknall_1543: {
+    id: 'sro_d5100_14_cuny_weston_coyney_bucknall_1543',
+    label:
+      'Staffordshire Record Office D5100/14 (20 May 1543, catalogue-only) — Grant by trustees to John Cuny of Weston Coyney of the manor of Weston Coyney with lands in Weston Coyney, Hulme, Bucknall, and Meir (bridging SRO D5100/4 of 1535 and SRO D5100/31 of 1567)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D5100/14 (20 May 1543; Discovery 2346ab80-adb3-49dc-a3b6-d1a8d3fd56f8)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2346ab80-adb3-49dc-a3b6-d1a8d3fd56f8',
+    accessNote:
+      'Verified TNA Discovery catalogue description only; original 1543 Tudor deed uninspected at Staffordshire History Centre. Establishes John Cuny holding both Weston Coyney and Bucknall lands, bridging SRO D5100/4 (1535) and SRO D5100/31 (1567).',
+  },
+  pa_yhl_po_pb_1_1813_53g3n258_turnpike_act: {
+    id: 'pa_yhl_po_pb_1_1813_53g3n258_turnpike_act',
+    label:
+      'Parliamentary Archives (via TNA Discovery) — YHL/PO/PB/1/1813/53G3n258 (3 June 1813): Original Local Act, 53 Geo. III c. cxxxv, Road from Shelton to Blakeley Lane Head and from Bucknall to Weston Coyney (Staffordshire) Act 1813',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1813/53G3n258 (Discovery b758c056-a41e-483d-9e98-86e33ec65b36)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b758c056-a41e-483d-9e98-86e33ec65b36',
+    accessNote:
+      'Verified TNA Discovery catalogue reference for the 1813 Hanley & Bucknall Turnpike Trust renewal Act (53 Geo. III c. cxxxv).',
+  },
+  london_gazette_19475_p689_manchester_south_union_railway_1837: {
+    id: 'london_gazette_19475_p689_manchester_south_union_railway_1837',
+    label:
+      "The London Gazette, Issue 19475, p. 689 (14 March 1837) — Parliamentary notice for the Manchester South Union Railway (solicitors Slater & Heelis, Manchester; Few, Hamilton & Few, London) proposing a branch railway from Whieldon's-grove (Fenton-Vivian) and Winton's-wood (Shelton) to the basin of the Cauldon Canal at Leek via Stoke-upon-Trent, Fenton-Culvert, Fenton-Vivian, Shelton, Hanley, Botteslow, Bucknall, Bagnall, Eaves, Burslem, Abbey Hulton, Norton-in-the-Moors, and Milton, with powers to alter/divert the Cauldon Canal in Endon and Stanley",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19475, p. 689 (14 March 1837)',
+    url: 'https://www.thegazette.co.uk/London/issue/19475/page/689',
+    accessNote:
+      'Visually verified parliamentary notice (14 March 1837) documenting an 1837 railway precursor scheme along the Bucknall–Milton–Leek corridor a decade before the North Staffordshire Railway.',
+  },
+  london_gazette_19478_p813_manchester_south_union_railway_1837: {
+    id: 'london_gazette_19478_p813_manchester_south_union_railway_1837',
+    label:
+      "The London Gazette, Issue 19478, p. 813 (24 March 1837) — Repeat parliamentary notice for the Manchester South Union Railway proposing a branch railway from Whieldon's-grove (Fenton-Vivian) and Winton's-wood (Shelton) to the Cauldon Canal basin at Leek via Stoke-upon-Trent, Fenton-Culvert, Fenton-Vivian, Shelton, Hanley, Botteslow, Bucknall, Bagnall, Eaves, Burslem, Abbey Hulton, Norton-in-the-Moors, and Milton, with powers to alter/divert the Cauldon Canal in Endon and Stanley",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19478, p. 813 (24 March 1837)',
+    url: 'https://www.thegazette.co.uk/London/issue/19478/page/813',
+    accessNote:
+      'Visually verified repeat parliamentary notice (24 March 1837) for the Manchester South Union Railway precursor scheme.',
+  },
+  ia_wellcome_b30139880_stoke_rural_moh_1894: {
+    id: 'ia_wellcome_b30139880_stoke_rural_moh_1894',
+    label:
+      'Wellcome Collection / Internet Archive (b30139880) — Stoke-upon-Trent Rural Sanitary / Rural District Medical Officer of Health Annual Report (1894: 192 births — 175 in Bucknall, the Abbey, and Washerwall, 11 in Botteslow; Moor-side Well drought failure and recovery; Staffordshire Potteries Waterworks pipes laid up the adjacent valley and conveyed to Bagnall)',
+    repository: 'Wellcome Collection (via Internet Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection b30139880 (Stoke Rural MOH Report, 1894)',
+    url: 'https://archive.org/details/b30139880',
+    accessNote:
+      'Verified Wellcome / Internet Archive annual MOH report for Stoke Rural District (1894); wider parish and rural corridor context only, zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_wellcome_b30139910_stoke_rural_moh_1903: {
+    id: 'ia_wellcome_b30139910_stoke_rural_moh_1903',
+    label:
+      'Wellcome Collection / Internet Archive (b30139910) — Stoke Rural District Medical Officer of Health Annual Report (1903, Dr John Swift Walker & Inspector Gilbert McHarg: 4,938 acres, 935 houses, March 1901 census 4,808 at 5.1 persons per habitable building, 2 Bucknall bakehouses, 12 smallpox cases with 10 removed to Bagnall Hospital, Dec 1903 Bucknall Board Schools measles closure, and 61 of 126 deaths at Bucknall & Bagnall isolation hospitals inflating crude rate from 13.5 to 26.2 per 1,000)',
+    repository: 'Wellcome Collection (via Internet Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection b30139910 (Stoke Rural MOH Report, 1903)',
+    url: 'https://archive.org/details/b30139910',
+    accessNote:
+      'Verified Wellcome / Internet Archive annual MOH report for Stoke Rural District (1903; 5.1 persons per habitable building confirmed, correcting OCR "51"); corridor public-health context only, zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_wellcome_b30139922_stoke_rural_moh_1904: {
+    id: 'ia_wellcome_b30139922_stoke_rural_moh_1904',
+    label:
+      'Wellcome Collection / Internet Archive (b30139922) — Stoke Rural District Medical Officer of Health Annual Report (1904: 41 new houses, 5,013 est. population, 2 Bucknall bakehouses, measles epidemic closing schools at Bagnall and Abbey Hulton, and 79 of 143 registered deaths from outside patients at Bucknall (71) and Bagnall (8) hospitals vs 12.9 per 1,000 true local rate)',
+    repository: 'Wellcome Collection (via Internet Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection b30139922 (Stoke Rural MOH Report, 1904)',
+    url: 'https://archive.org/details/b30139922',
+    accessNote:
+      'Verified Wellcome / Internet Archive annual MOH report for Stoke Rural District (1904); corridor public-health context only, zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_wellcome_b30139946_stoke_rural_moh_1906: {
+    id: 'ia_wellcome_b30139946_stoke_rural_moh_1906',
+    label:
+      'Wellcome Collection / Internet Archive (b30139946) — Stoke Rural District Medical Officer of Health Annual Report (1906: 30 September 1906 transfer of Bagnall — 89 houses, pop. 463 — from Stoke Rural District to Leek Rural District; 3 Bucknall bakehouses)',
+    repository: 'Wellcome Collection (via Internet Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection b30139946 (Stoke Rural MOH Report, 1906)',
+    url: 'https://archive.org/details/b30139946',
+    accessNote:
+      'Verified Wellcome / Internet Archive annual MOH report for Stoke Rural District (1906); corridor administrative and sanitary context only, zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_wellcome_b29409974_hanley_moh_1894: {
+    id: 'ia_wellcome_b29409974_hanley_moh_1894',
+    label:
+      'Wellcome Collection / Internet Archive (b29409974, printed p. 14 / leaf n15) — Hanley County Borough Medical Officer of Health Annual Report (1894: Hanley County Borough length of Leek road logged 8 Scarlet Fever, 0 Diphtheria, 3 Typhoid Fever, 1 Diarrhoea, 0 Measles; 121 Hanley scarlet fever patients removed to Bucknall Hospital had a 1.6% fatality rate vs 7.3% nursed at home)',
+    repository: 'Wellcome Collection (via Internet Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome Collection b29409974, printed p. 14 / leaf n15 (Hanley MOH Report, 1894)',
+    url: 'https://archive.org/details/b29409974/page/n15/mode/1up',
+    accessNote:
+      'Verified Wellcome / Internet Archive scan (printed p. 14 / leaf n15). Explicitly framed as the Hanley County Borough length of Leek Road — zero link to 962 Leek Road or Trent Terrace.',
+  },
+  ia_wellcome_b29410010_hanley_moh_1898: {
+    id: 'ia_wellcome_b29410010_hanley_moh_1898',
+    label:
+      'Wellcome Collection / Internet Archive (b29410010, printed pp. 13 & 16 / leaves n12 & n15) — Hanley County Borough Medical Officer of Health Annual Report (1898: Abbey road logged 1 Measles; Hanley County Borough length of Leek road logged 5 Scarlet Fever and 13 Measles)',
+    repository: 'Wellcome Collection (via Internet Archive)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Wellcome Collection b29410010, printed pp. 13 & 16 / leaves n12 & n15 (Hanley MOH Report, 1898)',
+    url: 'https://archive.org/details/b29410010/page/n15/mode/1up',
+    accessNote:
+      'Verified Wellcome / Internet Archive scan (printed pp. 13 & 16 / leaves n12 & n15). Explicitly framed as the Hanley County Borough length of Leek Road — zero link to 962 Leek Road or Trent Terrace.',
+  },
 } as const satisfies Record<string, SourceRecord>;

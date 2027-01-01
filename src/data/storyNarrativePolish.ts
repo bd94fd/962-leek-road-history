@@ -2005,7 +2005,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2016_29857448721_bucknall_hospital_stoke_on_trent_s.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'The wider Bucknall Hospital grounds and spaced ward ranges off Eaves Lane, photographed in September 2016.',
       whyItMatters:
@@ -2013,7 +2013,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2016_29314085563_bucknall_hospital_stoke_on_trent_staffor.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'Bucknall Hospital’s brick ward ranges on the Eaves Lane ridge, photographed in 2016.',
       whyItMatters:
@@ -2021,7 +2021,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2012_bucknall_hospital_4255253.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'Bucknall Hospital’s Victorian red-brick buildings and entrance gate on Eaves Lane in September 2012.',
       whyItMatters:
@@ -2029,7 +2029,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'The old Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
       whyItMatters:
@@ -2063,7 +2063,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
-      paragraphIndex: 13,
+      paragraphIndex: 14,
       whatItShows:
         'September 2014 view along Brookhouse Lane winding through the rural fringe of Bucknall.',
       whyItMatters:
@@ -2146,7 +2146,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'potteries_1879_mission_church_of_st_simon_and_mission_church.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'The Mission Church of St Simon and St Jude on Beresford Street, Shelton, photographed around 1879–1895.',
       whyItMatters:
@@ -2154,21 +2154,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2017_st_matthew_birches_head_012.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows: 'St Matthew’s Church in Birches Head, photographed in May 2017.',
       whyItMatters:
         'Shows the brick parish church finished by Tom Foster and Sons in 1959 to serve Birches Head’s growing terraces.',
     },
     {
       file: 'commons_2019_st_stephens_bentilee_013.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows: 'St Stephen’s Parish Church in Bentilee, photographed in July 2019.',
       whyItMatters:
         'Captures the bold post-war modernist Anglican church built for Bentilee’s new estate, contrasting with Victorian stone towers down in Hanley.',
     },
     {
       file: 'geograph_2024_st_john_the_evangelist_hanley_7745120.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'The Grade II* listed Church of St John the Evangelist in Hanley in March 2024, built in 1737 and closed in 1985.',
       whyItMatters:
@@ -2176,7 +2176,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'geograph_2024_window_of_st_john_the_evangelist_han_7745119.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'Close-up detail of an arched window on Grade II* listed St John the Evangelist in Hanley, photographed in March 2024.',
       whyItMatters:
@@ -3521,7 +3521,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'milton-fenton-manor-branch-railways': [
     {
       file: 'pasttrack_1963_looking_south_from_fenton_manor_station_fe_39859.jpg',
-      paragraphIndex: 0,
+      paragraphIndex: 1,
       whatItShows:
         'April 1963 Bert Bentley photograph looking south along the tracks from Fenton Manor Station.',
       whyItMatters:
@@ -3529,7 +3529,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_hanley_station_38311.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
         "May 1963 Bert Bentley view of Hanley Station's platforms and canopies on the Potteries Loop Line.",
       whyItMatters:
@@ -3537,7 +3537,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_level_crossing_on_the_birches_head_road_st_33169.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'June 1964 Bert Bentley photograph of the railway level crossing over Birches Head Road.',
       whyItMatters:
@@ -3545,7 +3545,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1981_44119249704_leek_brook_junction.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         '1981 archival photograph of Leek Brook Junction where branch rails split for the Churnet Valley.',
       whyItMatters:
@@ -3553,7 +3553,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'crt_b4c_29_bwwn_22_24_railway_rate_newton_abbot_to.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         '1937 freight-rate sheet comparing railway charges for carrying china clay from Newton Abbot to the Potteries.',
       whyItMatters:
@@ -3561,7 +3561,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_north_staffordshire_lines_timetable_48786.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'North Staffordshire Lines passenger timetable valid from September 1963 to June 1964.',
       whyItMatters:
@@ -3569,7 +3569,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_29126218976.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         '1975 photograph by David Hancox of the North Staffordshire Railway signal box at Milton Junction.',
       whyItMatters:
@@ -3577,14 +3577,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2011_disused_railway_track_bed_near_mil_2488503.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows: 'May 2011 view along the tree-lined disused railway trackbed near Milton.',
       whyItMatters:
         'Shows how straight, level branch embankments became quiet greenway paths after British Railways lifted the rails.',
     },
     {
       file: 'commons_2018_former_milton_station_building.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'June 2018 photograph of the surviving brick former North Staffordshire Railway station building at Milton.',
       whyItMatters:
@@ -3592,7 +3592,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1957_8076512054_milton_junction_1957.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows:
         'A 1957 train crossing Milton Junction, where the Biddulph and Congleton branch splits left and the Leekbrook line curves ahead.',
       whyItMatters:
@@ -3600,7 +3600,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1975_29159342355_north_staffordshire_railway_milton.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'The former North Staffordshire Railway signal box standing in the V between the Leekbrook and Biddulph Valley lines at Milton Junction in 1975.',
       whyItMatters:
@@ -3608,7 +3608,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2018_looking_down_at_the_line_near_fenton_w109_46.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'A June 2018 view looking down along the surviving railway corridor near Fenton Manor station.',
       whyItMatters:
