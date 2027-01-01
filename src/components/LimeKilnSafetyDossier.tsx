@@ -1407,8 +1407,11 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             </p>
             <ul className="list-disc pl-4 space-y-1 text-ink-secondary">
               <li>
-                <strong className="text-ink-primary">31 Dec 2026 lead:</strong> Awaiting official
-                Staffordshire Police / West Midlands Ambulance Service confirmation.
+                <strong className="text-ink-primary">31 Dec 2026 ambulance &amp; car crash:</strong>{' '}
+                Corroborated by West Midlands Ambulance Service (12:07 p.m. blue-light collision; 2
+                car occupants assessed) and promoted to{' '}
+                <code className="text-ink-primary">corroborated_press</code>; now awaiting final
+                2026 STATS19 reconciliation.
               </li>
               <li>
                 <strong className="text-ink-primary">Final 2026 STATS19 reconciliation:</strong>{' '}

@@ -77,28 +77,27 @@ describe('Notion Sync #138 — Hanley Sewage Works Treatises (Raikes 1908 & Easd
     expect(prose).toContain('four-weekly logbooks');
   });
 
-  it('expands single unverified lead lkj-lead-2026-12-31 with Beloud snippet without adding a second collision or promoting it', () => {
+  it('retains single 2026-12-31 collision record with Beloud snippet and WMAS corroboration without adding a second row', () => {
     const dec2026 = limeKilnIncidents.incidents.filter((inc) => inc.date === '2026-12-31');
     expect(dec2026).toHaveLength(1);
 
-    const lead = dec2026[0];
-    expect(lead.id).toBe('lkj-lead-2026-12-31');
-    expect(lead.reliabilityTier).toBe('unverified_lead');
-    expect(lead.severity).toBe('unknown');
-    expect(lead.casualties).toBe(0);
-    expect(limeKilnIncidents.summary.unverifiedLeads).toBe(1);
-    expect(limeKilnIncidents.summary.byReliabilityTier.unverified_lead).toBe(1);
+    const record = dec2026[0];
+    expect(record.id).toBe('lkj-lead-2026-12-31');
+    expect(record.reliabilityTier).toBe('corroborated_press');
+    expect(record.severity).toBe('slight');
+    expect(record.casualties).toBe(2);
+    expect(record.time).toBe('12:07');
+    expect(limeKilnIncidents.summary.unverifiedLeads).toBe(0);
+    expect(limeKilnIncidents.summary.byReliabilityTier.unverified_lead).toBe(0);
 
-    expect(lead.summary).toContain('999 call');
-    expect(lead.summary).toContain('12:07 p.m.');
-    expect(lead.summary).toContain('Royal Stoke University Hospital');
-    expect(lead.summary).toMatch(
-      /Staffordshire Police and West Midlands Ambulance Service confirmation remains pending/i
-    );
+    expect(record.summary).toContain('999 call');
+    expect(record.summary).toContain('12:07 p.m.');
+    expect(record.summary).toContain('Royal Stoke University Hospital');
+    expect(record.summary).toContain('West Midlands Ambulance Service');
 
-    const beloudEvidence = lead.evidence.find((e) => e.url === BELOUD_URL);
+    const beloudEvidence = record.evidence.find((e) => e.url === BELOUD_URL);
     expect(beloudEvidence).toBeDefined();
-    expect(beloudEvidence?.reliabilityTier).toBe('unverified_lead');
+    expect(beloudEvidence?.reliabilityTier).toBe('corroborated_press');
     const beloudNotes = beloudEvidence && 'notes' in beloudEvidence ? beloudEvidence.notes : '';
     expect(beloudNotes).toContain('12:07 p.m.');
     expect(beloudNotes).toContain('Royal Stoke University Hospital');
