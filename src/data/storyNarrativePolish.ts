@@ -936,28 +936,28 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1975_38492975082_hanley.jpg',
-      paragraphIndex: 1,
+      paragraphIndex: 2,
       whatItShows: 'The disused cutting and buildings of Hanley Station in April 1975.',
       whyItMatters:
         'Shows the tight, sunken town-centre hollow where Hanley’s curving platforms sat beneath echoing street bridges.',
     },
     {
       file: 'pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows: 'The dark brick mouth of Cobridge Tunnel photographed in October 1963.',
       whyItMatters:
         'Captures the smoky underground portal that swallowed Loop Line locomotives leaving Hanley.',
     },
     {
       file: 'flickr_2011_5979095295_potteries_loop_line_cobridge_station.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows: 'The sunken former trackbed of Cobridge Station looking south in July 2011.',
       whyItMatters:
         'Traces the narrow cutting where coal wagons and commuter coaches once emerged north of Cobridge Tunnel.',
     },
     {
       file: 'potteries_1902_burslem_and_cobridge_on_the_potteries_lo_image.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'A 1902 Ordnance Survey map tracing the curving Loop Line between Cobridge and Burslem.',
       whyItMatters:
@@ -965,7 +965,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_burslem_railway_station_35403.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Burslem Railway Station on the Potteries Loop Line, photographed by Bert Bentley in November 1963.',
       whyItMatters:
@@ -973,7 +973,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'potteries_1902_tunstall_on_the_potteries_loop_line_image.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'A 1902 Ordnance Survey map of Tunstall Station and its branching industrial sidings.',
       whyItMatters:
@@ -981,21 +981,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_tunstall_station_35218.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows: 'Tunstall Station photographed by Bert Bentley in March 1964.',
       whyItMatters:
         'Captures the quiet platforms on the eve of the 1964 Beeching passenger closure.',
     },
     {
       file: 'pasttrack_1964_newfield_branch_line_in_tunstall_35012.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows: 'The Newfield branch line cutting through Tunstall in March 1964.',
       whyItMatters:
         'Records one of the short mineral spurs that wound down alongside the main Loop Line before track lifting in 1977.',
     },
     {
       file: 'commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'A National Cycle Network Route 5 signpost along the former Loop Line at Burslem in June 2021.',
       whyItMatters:
@@ -1433,14 +1433,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2015_bucknall_china_works_4535434.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows: 'Bucknall China works premises in Bucknall village near Leek Road in June 2015.',
       whyItMatters:
         "Proves that ceramic craft reached right out into Bucknall village beyond Hanley's main canal-side factories.",
     },
     {
       file: 'geograph_1999_remains_of_bottle_kiln_hanley_344579.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'The surviving brick shell of a Hanley bottle kiln photographed in November 1999.',
       whyItMatters:
@@ -1448,7 +1448,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2005_bottle_kilns_next_to_cauldon_canal_in_ha_73625.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows: 'Surviving bottle kilns reflected beside the Caldon Canal in Hanley in 2005.',
       whyItMatters:
         'Captures the classic pairing of bottle ovens and canal water that defined the Eastwood ceramic corridor.',
@@ -2300,7 +2300,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'hardmans-tar-works-milton-works': [
     {
       file: 'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
         "Early 1900s view of Josiah Hardman's private railway wagons crossing the Caldon Canal bridge at Milton.",
       whyItMatters:
@@ -2308,7 +2308,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows:
         'June 1964 Bert Bentley photograph of the British Aluminium rolling mills along Redhills Road in Milton.',
       whyItMatters:
@@ -2316,7 +2316,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_shraff_tip_at_bullers_electrical_porcelain_33176.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         "June 1964 Bert Bentley photograph of the white shraff tip at Bullers' electrical porcelain works in Milton.",
       whyItMatters:
@@ -2324,7 +2324,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_34277940934.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         '2017 photograph of disused industrial railway rails still set across Leek Road at Milton.',
       whyItMatters:
@@ -4092,14 +4092,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_stoke_upon_trent_staffordshire_botte_42602.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows: 'The 1849 township tithe map of Botteslow, Fenton Vivian, and Fenton Culvert.',
       whyItMatters:
         'Maps the intact Botteslow manor meadows and brook-side plots just two years before Victorian coal leases pierced the farmland.',
     },
     {
       file: 'thepotteries_districts_001_p1.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'A turn-of-the-century heritage view of the Botteslow district along the Hanley and Bucknall corridor.',
       whyItMatters:
@@ -4107,7 +4107,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1960_1970_the_brook_house_bucknall_21372.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'A 1960s archival photograph of The Brook House in Bucknall during its final decade standing on its original site.',
       whyItMatters:
@@ -4115,7 +4115,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'A close architectural study by William Blake of Brook House’s casement windows, dark oak beams, and tiled roofline.',
       whyItMatters:
@@ -4123,7 +4123,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1974_brook_house_bucknall_13145.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'A 1974 archaeological record photograph by I. P. Bailey of The Brook House shortly before workers dismantled it.',
       whyItMatters:
@@ -4131,7 +4131,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2008_botteslow_street_hanley_geograph_1092992.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'A November 2008 streetscape view along Botteslow Street on the eastern edge of Hanley.',
       whyItMatters:

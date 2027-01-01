@@ -384,10 +384,10 @@
     "story:northwood-park-schools-and-loop-line": {
       "male": {
         "src": "/audio/male/story-northwood-park-schools-and-loop-line.mp3",
-        "durationSec": 183.53,
+        "durationSec": 219.9,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.5
           },
           {
@@ -396,49 +396,53 @@
           },
           {
             "startSec": 25.51,
-            "endSec": 42.7
+            "endSec": 48.56
           },
           {
-            "startSec": 43.12,
-            "endSec": 59.01
+            "startSec": 48.98,
+            "endSec": 66.17
           },
           {
-            "startSec": 59.43,
-            "endSec": 75.56
+            "startSec": 66.59,
+            "endSec": 82.47
           },
           {
-            "startSec": 75.98,
-            "endSec": 92.34
+            "startSec": 82.89,
+            "endSec": 111.93
           },
           {
-            "startSec": 92.76,
-            "endSec": 108.23
+            "startSec": 112.35,
+            "endSec": 128.71
           },
           {
-            "startSec": 108.65,
-            "endSec": 124.14
+            "startSec": 129.13,
+            "endSec": 144.6
           },
           {
-            "startSec": 124.56,
-            "endSec": 143.71
+            "startSec": 145.02,
+            "endSec": 160.51
           },
           {
-            "startSec": 144.13,
-            "endSec": 160.88
+            "startSec": 160.93,
+            "endSec": 180.08
           },
           {
-            "startSec": 161.3,
-            "endSec": 183.53
+            "startSec": 180.5,
+            "endSec": 197.25
+          },
+          {
+            "startSec": 197.67,
+            "endSec": 219.9
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-northwood-park-schools-and-loop-line.mp3",
-        "durationSec": 170.8,
+        "durationSec": 204.16,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.81
           },
           {
@@ -447,42 +451,46 @@
           },
           {
             "startSec": 23.39,
-            "endSec": 40.48
+            "endSec": 44.49
           },
           {
-            "startSec": 40.9,
-            "endSec": 55.12
+            "startSec": 44.91,
+            "endSec": 62.0
           },
           {
-            "startSec": 55.54,
-            "endSec": 69.22
+            "startSec": 62.42,
+            "endSec": 76.64
           },
           {
-            "startSec": 69.64,
-            "endSec": 87.32
+            "startSec": 77.06,
+            "endSec": 102.58
           },
           {
-            "startSec": 87.74,
-            "endSec": 101.16
+            "startSec": 103.0,
+            "endSec": 120.68
           },
           {
-            "startSec": 101.58,
-            "endSec": 115.87
+            "startSec": 121.1,
+            "endSec": 134.52
           },
           {
-            "startSec": 116.29,
-            "endSec": 134.25
+            "startSec": 134.94,
+            "endSec": 149.23
           },
           {
-            "startSec": 134.67,
-            "endSec": 149.13
+            "startSec": 149.65,
+            "endSec": 167.61
           },
           {
-            "startSec": 149.55,
-            "endSec": 170.8
+            "startSec": 168.03,
+            "endSec": 182.49
+          },
+          {
+            "startSec": 182.91,
+            "endSec": 204.16
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:statutory-heritage-caldon-and-abbey": {
@@ -1456,105 +1464,113 @@
     "story:eastwood-emma-bridgewater-pottery": {
       "male": {
         "src": "/audio/male/story-eastwood-emma-bridgewater-pottery.mp3",
-        "durationSec": 198.97,
+        "durationSec": 229.66,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.71
           },
           {
             "startSec": 6.31,
-            "endSec": 24.64
+            "endSec": 31.06
           },
           {
-            "startSec": 25.06,
-            "endSec": 44.68
+            "startSec": 31.48,
+            "endSec": 51.1
           },
           {
-            "startSec": 45.1,
-            "endSec": 64.55
+            "startSec": 51.52,
+            "endSec": 70.97
           },
           {
-            "startSec": 64.97,
-            "endSec": 81.51
+            "startSec": 71.39,
+            "endSec": 87.93
           },
           {
-            "startSec": 81.93,
-            "endSec": 102.52
+            "startSec": 88.35,
+            "endSec": 108.94
           },
           {
-            "startSec": 102.94,
-            "endSec": 126.98
+            "startSec": 109.36,
+            "endSec": 133.4
           },
           {
-            "startSec": 127.4,
-            "endSec": 146.41
+            "startSec": 133.82,
+            "endSec": 157.67
           },
           {
-            "startSec": 146.83,
-            "endSec": 164.64
+            "startSec": 158.09,
+            "endSec": 177.1
           },
           {
-            "startSec": 165.06,
-            "endSec": 182.23
+            "startSec": 177.52,
+            "endSec": 195.33
           },
           {
-            "startSec": 182.65,
-            "endSec": 198.97
+            "startSec": 195.75,
+            "endSec": 212.92
+          },
+          {
+            "startSec": 213.34,
+            "endSec": 229.66
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-eastwood-emma-bridgewater-pottery.mp3",
-        "durationSec": 189.95,
+        "durationSec": 216.85,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.5
           },
           {
             "startSec": 5.1,
-            "endSec": 22.76
+            "endSec": 27.27
           },
           {
-            "startSec": 23.18,
-            "endSec": 42.12
+            "startSec": 27.69,
+            "endSec": 46.63
           },
           {
-            "startSec": 42.54,
-            "endSec": 61.42
+            "startSec": 47.05,
+            "endSec": 65.93
           },
           {
-            "startSec": 61.84,
-            "endSec": 78.46
+            "startSec": 66.35,
+            "endSec": 82.97
           },
           {
-            "startSec": 78.88,
-            "endSec": 98.34
+            "startSec": 83.39,
+            "endSec": 102.85
           },
           {
-            "startSec": 98.76,
-            "endSec": 123.14
+            "startSec": 103.27,
+            "endSec": 127.65
           },
           {
-            "startSec": 123.56,
-            "endSec": 141.16
+            "startSec": 128.07,
+            "endSec": 150.04
           },
           {
-            "startSec": 141.58,
-            "endSec": 157.36
+            "startSec": 150.46,
+            "endSec": 168.06
           },
           {
-            "startSec": 157.78,
-            "endSec": 175.64
+            "startSec": 168.48,
+            "endSec": 184.26
           },
           {
-            "startSec": 176.06,
-            "endSec": 189.95
+            "startSec": 184.68,
+            "endSec": 202.54
+          },
+          {
+            "startSec": 202.96,
+            "endSec": 216.85
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:botteslow-eastwood-industrial-corridor": {
@@ -3712,10 +3728,10 @@
     "story:hardmans-tar-works-milton-works": {
       "male": {
         "src": "/audio/male/story-hardmans-tar-works-milton-works.mp3",
-        "durationSec": 183,
+        "durationSec": 226.58,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.67
           },
           {
@@ -3724,45 +3740,49 @@
           },
           {
             "startSec": 23.74,
-            "endSec": 43.66
+            "endSec": 50.49
           },
           {
-            "startSec": 44.08,
-            "endSec": 61.94
+            "startSec": 50.91,
+            "endSec": 77.79
           },
           {
-            "startSec": 62.36,
-            "endSec": 85.57
+            "startSec": 78.21,
+            "endSec": 96.07
           },
           {
-            "startSec": 85.99,
-            "endSec": 103.56
+            "startSec": 96.49,
+            "endSec": 129.15
           },
           {
-            "startSec": 103.98,
-            "endSec": 121.93
+            "startSec": 129.57,
+            "endSec": 147.14
           },
           {
-            "startSec": 122.35,
-            "endSec": 143.46
+            "startSec": 147.56,
+            "endSec": 165.51
           },
           {
-            "startSec": 143.88,
-            "endSec": 164.6
+            "startSec": 165.93,
+            "endSec": 187.04
           },
           {
-            "startSec": 165.02,
-            "endSec": 183
+            "startSec": 187.46,
+            "endSec": 208.18
+          },
+          {
+            "startSec": 208.6,
+            "endSec": 226.58
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-hardmans-tar-works-milton-works.mp3",
-        "durationSec": 168.28,
+        "durationSec": 208.82,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.6
           },
           {
@@ -3771,38 +3791,42 @@
           },
           {
             "startSec": 22.24,
-            "endSec": 41.71
+            "endSec": 46.05
           },
           {
-            "startSec": 42.13,
-            "endSec": 57.49
+            "startSec": 46.47,
+            "endSec": 71.41
           },
           {
-            "startSec": 57.91,
-            "endSec": 78.13
+            "startSec": 71.83,
+            "endSec": 87.19
           },
           {
-            "startSec": 78.55,
-            "endSec": 95.49
+            "startSec": 87.61,
+            "endSec": 118.67
           },
           {
-            "startSec": 95.91,
-            "endSec": 113.18
+            "startSec": 119.09,
+            "endSec": 136.03
           },
           {
-            "startSec": 113.6,
-            "endSec": 130.58
+            "startSec": 136.45,
+            "endSec": 153.72
           },
           {
-            "startSec": 131,
-            "endSec": 151.37
+            "startSec": 154.14,
+            "endSec": 171.12
           },
           {
-            "startSec": 151.79,
-            "endSec": 168.28
+            "startSec": 171.54,
+            "endSec": 191.91
+          },
+          {
+            "startSec": 192.33,
+            "endSec": 208.82
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:bentilee-ubberley-postwar-renewal": {
@@ -4392,10 +4416,10 @@
     "story:shelton-bar-ironworks-and-corridor-industry": {
       "male": {
         "src": "/audio/male/story-shelton-bar-ironworks-and-corridor-industry.mp3",
-        "durationSec": 205.34,
+        "durationSec": 232.23,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.26
           },
           {
@@ -4424,37 +4448,37 @@
           },
           {
             "startSec": 115.7,
-            "endSec": 130.19
+            "endSec": 142.17
           },
           {
-            "startSec": 130.61,
-            "endSec": 144.38
+            "startSec": 142.59,
+            "endSec": 171.27
           },
           {
-            "startSec": 144.8,
-            "endSec": 157.28
+            "startSec": 171.69,
+            "endSec": 184.17
           },
           {
-            "startSec": 157.7,
-            "endSec": 174.25
+            "startSec": 184.59,
+            "endSec": 201.14
           },
           {
-            "startSec": 174.67,
-            "endSec": 189.71
+            "startSec": 201.56,
+            "endSec": 216.6
           },
           {
-            "startSec": 190.13,
-            "endSec": 205.34
+            "startSec": 217.02,
+            "endSec": 232.23
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-shelton-bar-ironworks-and-corridor-industry.mp3",
-        "durationSec": 192.45,
+        "durationSec": 217.4,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.98
           },
           {
@@ -4483,30 +4507,30 @@
           },
           {
             "startSec": 107.69,
-            "endSec": 122.45
+            "endSec": 132.5
           },
           {
-            "startSec": 122.87,
-            "endSec": 135.02
+            "startSec": 132.92,
+            "endSec": 159.97
           },
           {
-            "startSec": 135.44,
-            "endSec": 147.55
+            "startSec": 160.39,
+            "endSec": 172.5
           },
           {
-            "startSec": 147.97,
-            "endSec": 163.69
+            "startSec": 172.92,
+            "endSec": 188.64
           },
           {
-            "startSec": 164.11,
-            "endSec": 178.19
+            "startSec": 189.06,
+            "endSec": 203.14
           },
           {
-            "startSec": 178.61,
-            "endSec": 192.45
+            "startSec": 203.56,
+            "endSec": 217.4
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:corridor-policing-courts-and-elections": {
@@ -6960,121 +6984,129 @@
     "story:botteslow-manor-brook-house": {
       "male": {
         "src": "/audio/male/story-botteslow-manor-brook-house.mp3",
-        "durationSec": 267.04,
+        "durationSec": 311.28,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.17
           },
           {
             "startSec": 3.77,
-            "endSec": 26.11
+            "endSec": 35.18
           },
           {
-            "startSec": 26.53,
-            "endSec": 51.45
+            "startSec": 35.6,
+            "endSec": 65.68
           },
           {
-            "startSec": 51.87,
-            "endSec": 72.73
+            "startSec": 66.1,
+            "endSec": 91.23
           },
           {
-            "startSec": 73.15,
-            "endSec": 93.2
+            "startSec": 91.65,
+            "endSec": 112.53
           },
           {
-            "startSec": 93.62,
-            "endSec": 120.6
+            "startSec": 112.95,
+            "endSec": 137.44
           },
           {
-            "startSec": 121.02,
-            "endSec": 137.48
+            "startSec": 137.86,
+            "endSec": 164.84
           },
           {
-            "startSec": 137.9,
-            "endSec": 154.65
+            "startSec": 165.26,
+            "endSec": 181.72
           },
           {
-            "startSec": 155.07,
-            "endSec": 175.64
+            "startSec": 182.14,
+            "endSec": 198.89
           },
           {
-            "startSec": 176.06,
-            "endSec": 194.36
+            "startSec": 199.31,
+            "endSec": 219.88
           },
           {
-            "startSec": 194.78,
-            "endSec": 209.97
+            "startSec": 220.3,
+            "endSec": 238.6
           },
           {
-            "startSec": 210.39,
-            "endSec": 244.24
+            "startSec": 239.02,
+            "endSec": 254.21
           },
           {
-            "startSec": 244.66,
-            "endSec": 267.04
+            "startSec": 254.63,
+            "endSec": 288.48
+          },
+          {
+            "startSec": 288.9,
+            "endSec": 311.28
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-botteslow-manor-brook-house.mp3",
-        "durationSec": 250.27,
+        "durationSec": 291.78,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3
+            "startSec": 0.0,
+            "endSec": 3.0
           },
           {
             "startSec": 3.6,
-            "endSec": 24.55
+            "endSec": 33.68
           },
           {
-            "startSec": 24.97,
-            "endSec": 46.62
+            "startSec": 34.1,
+            "endSec": 62.42
           },
           {
-            "startSec": 47.04,
-            "endSec": 67.31
+            "startSec": 62.84,
+            "endSec": 85.24
           },
           {
-            "startSec": 67.73,
-            "endSec": 87.85
+            "startSec": 85.66,
+            "endSec": 105.73
           },
           {
-            "startSec": 88.27,
-            "endSec": 113.44
+            "startSec": 106.15,
+            "endSec": 129.36
           },
           {
-            "startSec": 113.86,
-            "endSec": 128.71
+            "startSec": 129.78,
+            "endSec": 154.95
           },
           {
-            "startSec": 129.13,
-            "endSec": 145.04
+            "startSec": 155.37,
+            "endSec": 170.22
           },
           {
-            "startSec": 145.46,
-            "endSec": 165.11
+            "startSec": 170.64,
+            "endSec": 186.55
           },
           {
-            "startSec": 165.53,
-            "endSec": 182.75
+            "startSec": 186.97,
+            "endSec": 206.62
           },
           {
-            "startSec": 183.17,
-            "endSec": 197.84
+            "startSec": 207.04,
+            "endSec": 224.26
           },
           {
-            "startSec": 198.26,
-            "endSec": 229.16
+            "startSec": 224.68,
+            "endSec": 239.35
           },
           {
-            "startSec": 229.58,
-            "endSec": 250.27
+            "startSec": 239.77,
+            "endSec": 270.67
+          },
+          {
+            "startSec": 271.09,
+            "endSec": 291.78
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:job-meigh-ash-hall-estate": {

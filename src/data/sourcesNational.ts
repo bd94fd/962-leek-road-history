@@ -22164,4 +22164,242 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified Wellcome / Internet Archive scan (printed pp. 13 & 16 / leaves n12 & n15). Explicitly framed as the Hanley County Borough length of Leek Road — zero link to 962 Leek Road or Trent Terrace.',
   },
+  sro_d4452_1_29_1_6_moss_simpson_birches_head_1894_1915: {
+    id: 'sro_d4452_1_29_1_6_moss_simpson_birches_head_1894_1915',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D4452/1/29/1/6 (1894–1915): Bundle of deeds and papers relating to land and properties at Hanley and Burslem, including item /2 schedule of title deeds for 10 houses and land at Birches Head, Hanley belonging to Messrs Moss and Simpson (mortgaged to Thomas Henry Chappell for £2,000 on 29 July 1899, repaid March 1902)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D4452/1/29/1/6 (1894–1915; Discovery 8f578d52-57d6-493e-b5ec-36d2301a524f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8f578d52-57d6-493e-b5ec-36d2301a524f',
+    accessNote:
+      'Verified TNA Discovery catalogue description (1 January 2027); original bundle uninspected at Staffordshire History Centre. Wider Moss & Simpson builder-estate context only — zero direct link to 962 Leek Road or Trent Terrace.',
+  },
+  sro_d4452_1_29_1_9_moss_simpson_hanley_enfranchisement_1897: {
+    id: 'sro_d4452_1_29_1_9_moss_simpson_hanley_enfranchisement_1897',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D4452/1/29/1/9 (27 November 1897): Enfranchisement of messuages and land at Hanley (3 plots, copyhold of the manor of Newcastle-under-Lyme), Duchy of Lancaster to Messrs Thomas Moss and Samuel J. Simpson, both of Cobridge, builders, for £122 12s 10d (with plan incorporated)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SRO D4452/1/29/1/9 (27 November 1897; Discovery 2454ca9f-6bc8-46b5-80a6-aaf78aee305b)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2454ca9f-6bc8-46b5-80a6-aaf78aee305b',
+    accessNote:
+      'Verified TNA Discovery catalogue description (1 January 2027); original deed uninspected at Staffordshire History Centre. Wider Moss & Simpson builder-estate context only — zero direct link to 962 Leek Road or Trent Terrace.',
+  },
+  ba_ms917_1729_homer_whitfield_conveyance_1878: {
+    id: 'ba_ms917_1729_homer_whitfield_conveyance_1878',
+    label:
+      'Birmingham Archives (via TNA Discovery) — MS 917/1729 (7 November 1878): Conveyance (with plan) involving Henry Charles Bagot (Rector of Blithfield), Richard Byrd Levett of Milford, Thomas Salt, William Hampson, Lloyds Banking Co., Charles James Homer, Rt. Hon. Charles Bowyer (Baron Norton), Edward Chandos Leigh, Rev. Thomas Parry Garnier, and William Stratford Dugdale for lands near Whitfield in Norton-in-the-Moors, Staffordshire',
+    repository: 'Birmingham Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Birmingham Archives MS 917/1729 (7 November 1878; Discovery 529202ae-df0c-4e02-83a5-a622203bf6ef)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/529202ae-df0c-4e02-83a5-a622203bf6ef',
+    accessNote:
+      'Verified TNA Discovery catalogue description (1 January 2027); original deed held at Birmingham Archives. Landowner context for Charles James Homer (Bucknall Saw Mills / Norton-in-the-Moors) — zero direct link to 962 Leek Road or Trent Terrace.',
+  },
+  tna_rail532_119_potteries_loop_line_contract_1870: {
+    id: 'tna_rail532_119_potteries_loop_line_contract_1870',
+    label:
+      'The National Archives — RAIL 532/119 (September 1870): Construction contract between John Pickering & William Pickering (railway contractors, Blackfriars, London), their sureties George Wythes (Bickley Park, Kent) & John Buller (Stranningley, Yorks), and the North Staffordshire Railway for building the Potteries Loop Line authorised by the North Staffordshire Railway (Potteries Loop Line) Act 1865',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/119 (September 1870; Discovery C6091210)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6091210',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for the 1870 Potteries Loop Line construction contract.',
+  },
+  tna_ylan_20_potteries_loop_line_plans_1865: {
+    id: 'tna_ylan_20_potteries_loop_line_plans_1865',
+    label:
+      'The National Archives / Parliamentary Archives (via TNA Discovery) — YLAN/20 (1865): North Staffordshire Railway — Potteries Loop Line: Plans and Sections',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YLAN/20 (1865; Discovery 025d9b48-27f5-4553-817c-be5a2856b88e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/025d9b48-27f5-4553-817c-be5a2856b88e',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for the 1865 Potteries Loop Line parliamentary plans and sections.',
+  },
+  sca_sd4842_22_potteries_loop_line_deeds_1871_1946: {
+    id: 'sca_sd4842_22_potteries_loop_line_deeds_1871_1946',
+    label:
+      'Stoke-on-Trent City Archives (via TNA Discovery) — SD4842/22 (1871–1946): 29 deeds of the former Potteries Loop Line purchased from British Rail by Stoke City Council, including Cobridge conveyances SD4842/22/11 (15 Dec 1874, A.W. Eardley to NSR, adjacent to Waterloo Road), SD4842/22/26 (6 Jul 1883, Sandbach Charity to NSR, adjacent to Cobridge station), SD4842/22/29 (28 Sep 1944, G.H. Hind to LMSR, Sneyd Green), and SD4842/22/30 (23 Dec 1946, Sneyd Collieries Ltd to LMSR, Cobridge)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD4842/22 (1871–1946; Discovery e177b5e7-df3b-4a41-8280-e562a3c288ce)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/e177b5e7-df3b-4a41-8280-e562a3c288ce',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) covering 29 British Rail loop-line deeds acquired by Stoke City Council, including items /11 (89fa200f-f331-45a3-8f2e-ce0108958d48), /26 (6aeb6ee7-cd89-408a-83f7-89f4019ddd8b), /29 (fb7cfd75-bc76-43fa-b3cd-246f8aeb6ccf), and /30 (005ff3b4-56e4-49ac-8e14-2cb667810588).',
+  },
+  sro_d3272_1_19_1_1_11_milton_farm_hardman_1839_1877: {
+    id: 'sro_d3272_1_19_1_1_11_milton_farm_hardman_1839_1877',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D3272/1/19/1/1-11 (1839–1877): Title deeds for a messuage and farm in Milton, parish of Norton-in-the-Moors (Pool Croft, New Croft, the Foxlow, the Ellins Field, Street Field, Middle Field, and Shutfield Meadow), including probates of Eli Steele (1843) and Mary Steele (1870), mortgages (1870–1874), and 1875–1877 sales of parts of the estate to Hardman and Co., Cope and Willett',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D3272/1/19/1/1-11 (1839–1877; Discovery 8903a87d-e38e-4817-a12b-e5223092d2ce)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8903a87d-e38e-4817-a12b-e5223092d2ce',
+    accessNote:
+      'Verified TNA Discovery catalogue description (1 January 2027) documenting the 1875–1877 sale of Milton farmland to Hardman and Co., Cope and Willett.',
+  },
+  ba_ms917_2780_milton_ironstone_caldon_canal_1924: {
+    id: 'ba_ms917_2780_milton_ironstone_caldon_canal_1924',
+    label:
+      'Birmingham Archives (via TNA Discovery) — MS 917/2780 (12 May 1924): Copy of 51¾-year lease (with plan) from Rt. Hon. Charles Leigh, Lord Norton and others to Robert Heath and Low Moor Limited (Biddulph Valley Coal and Iron Works) of mines and seams of ironstone under lands in the parish of Milton and under the Caldon Canal',
+    repository: 'Birmingham Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Birmingham Archives MS 917/2780 (12 May 1924; Discovery d5e1ec44-e4d8-4a51-b6a7-e6b5b47c0a6f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d5e1ec44-e4d8-4a51-b6a7-e6b5b47c0a6f',
+    accessNote:
+      'Verified TNA Discovery catalogue description (1 January 2027) for the 1924 ironstone mining lease beneath Milton and the Caldon Canal.',
+  },
+  tna_rail1019_15_37_caldon_bill_objections_1796: {
+    id: 'tna_rail1019_15_37_caldon_bill_objections_1796',
+    label:
+      'The National Archives — RAIL 1019/15/37 (c.1796, with companion items RAIL 1019/15/38–40): Printed pamphlets and resolutions on the Caldon & Leek Canal and Reservoir Bill — Objections to the Bill (/37, C6413632), An Address to the Public (1 Jul 1796, /38, C6413633), Case for the Bill (20 Aug 1796, /39, C6413634), and Resolutions of meeting of proprietors (27 Sep 1796, /40, C6413635)',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 1019/15/37–40 (1796; Discovery C6413632–C6413635)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6413632',
+    accessNote:
+      'Verified TNA Discovery catalogue records (1 January 2027) completing the 1796–1797 Caldon & Leek Canal and Reservoir Bill pamphlet sequence alongside RAIL 1019/15/41 (C6413636) and RAIL 1019/15/42 (C6413637).',
+  },
+  tna_rail1019_15_42_chester_canal_case_1797: {
+    id: 'tna_rail1019_15_42_chester_canal_case_1797',
+    label:
+      'The National Archives — RAIL 1019/15/42 (14 February 1797): Case of Company of Proprietors of Chester Canal Navigation, Petitioners against the Caldon & Leek Canal and Reservoir Bill',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 1019/15/42 (14 February 1797; Discovery C6413637)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6413637',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) documenting the Chester Canal Navigation petition against the 1797 Caldon & Leek Canal and Reservoir Bill.',
+  },
+  ba_ms4000_6_1_73a_shelton_bar_tapes_1973: {
+    id: 'ba_ms4000_6_1_73a_shelton_bar_tapes_1973',
+    label:
+      'Birmingham Archives, Charles Parker Archive (via TNA Discovery) — MS 4000/6/1/73A (/1–/4, 23 & 28 November 1973): Four original reel-to-reel actuality audio tapes (with listening CDRs) recording workers at Shelton Bar steelworks during the November 1973 campaign against closure',
+    repository: 'Birmingham Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Birmingham Archives MS 4000/6/1/73A/1–4 (23 & 28 Nov 1973; Discovery 85550b0b-91a7-45c4-b197-07bb6426a98d)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/85550b0b-91a7-45c4-b197-07bb6426a98d',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for the Charles Parker Archive actuality tapes recorded with Shelton Bar workers in November 1973.',
+  },
+  hansard_1975_02_19_lords_shelton_bar_beswick: {
+    id: 'hansard_1975_02_19_lords_shelton_bar_beswick',
+    label:
+      'UK Parliament Hansard (House of Lords, 19 February 1975) — Steelworks Closures Review: Lord Davies of Leek praising the craftsmanship of Shelton Bar workers after 25 years representing the area, and Lord Beswick defending the recommendation for an electric arc furnace backed by workforce enthusiasm',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 19 February 1975 (Steelworks Closures Review)',
+    url: 'https://hansard.parliament.uk/lords/1975-02-19/debates/2007ad5b-6b7d-4506-8c07-50429aaf9272/SteelworksClosuresReview',
+    accessNote:
+      'Verified live UK Parliament Hansard transcript (1 January 2027) recording the House of Lords exchange on the Beswick Review and Shelton Bar electric arc furnace.',
+  },
+  hansard_1976_01_19_commons_shelton_bar_arc_furnaces: {
+    id: 'hansard_1976_01_19_commons_shelton_bar_arc_furnaces',
+    label:
+      'UK Parliament Hansard (House of Commons, 19 January 1976) — British Steel (Investment): John Golding MP pressing Minister Gerald Kaufman on when Shelton Bar can expect its electric arc furnaces and seeking reassurance that steelmaking will continue',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 19 January 1976 (British Steel (Investment))',
+    url: 'https://hansard.parliament.uk/commons/1976-01-19/debates/4fbfc9e5-db59-4a38-befb-23f40b3ada8c/BritishSteel(Investment)',
+    accessNote:
+      'Verified live UK Parliament Hansard transcript (1 January 2027) recording John Golding MP questioning Minister Gerald Kaufman on Shelton Bar electric arc furnace investment.',
+  },
+  sro_d1798_565_4_eastwood_meadow_deeds_1874: {
+    id: 'sro_d1798_565_4_eastwood_meadow_deeds_1874',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D1798/565/4 (1874): Title deeds for several plots of Eastwood Meadow, Hanley (Garth / Granville)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1798/565/4 (1874; Discovery 99dbfaf8-7415-48c2-99aa-e3191bcd6ae6)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/99dbfaf8-7415-48c2-99aa-e3191bcd6ae6',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for 1874 Garth/Granville title deeds covering plots of Eastwood Meadow, Hanley.',
+  },
+  tna_bt50_417_371386_taylor_tunnicliffe_1901: {
+    id: 'tna_bt50_417_371386_taylor_tunnicliffe_1901',
+    label:
+      'The National Archives — BT 50/417/371386 (9 March 1901): Board of Trade Class 4 ceramic registered design by Taylor, Tunnicliffe & Co. Ltd., Eastwood, Hanley, Staffordshire',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/417/371386 (9 March 1901; Discovery C18351739)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18351739',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for Taylor, Tunnicliffe & Co. Ltd. Class 4 ceramic design registration at Eastwood, Hanley.',
+  },
+  tna_bt50_422_373472_taylor_tunnicliffe_1901: {
+    id: 'tna_bt50_422_373472_taylor_tunnicliffe_1901',
+    label:
+      'The National Archives — BT 50/422/373472 (30 April 1901): Board of Trade Class 4 ceramic registered design by Taylor, Tunnicliffe & Co. Ltd., Eastwood, Hanley, Staffordshire',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA BT 50/422/373472 (30 April 1901; Discovery C18483306)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18483306',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for Taylor, Tunnicliffe & Co. Ltd. Class 4 ceramic design registration at Eastwood, Hanley.',
+  },
+  sro_d4452_1_14_1_2_apedale_bucknall_manors_1588: {
+    id: 'sro_d4452_1_14_1_2_apedale_bucknall_manors_1588',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D4452/1/14/1/2 (14 April 1588): Conveyance of the manors of Apedale and Bucknall for £1,400, including lands in Fenton Kilward (Fenton Culvert), Whitmore, Audley, Chesterton, Handford, Hanchurch, Clayton Griffith, and Red Street',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SRO D4452/1/14/1/2 (14 April 1588; Discovery 784933a7-7e52-42d1-8962-09590799f491)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/784933a7-7e52-42d1-8962-09590799f491',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for the Elizabethan £1,400 conveyance of the manors of Apedale and Bucknall.',
+  },
+  sro_d1229_1_3_31_machin_burslem_settlement_1672: {
+    id: 'sro_d1229_1_3_31_machin_burslem_settlement_1672',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D1229/1/3/31 (18 January 1671/2): Marriage settlement of Philip Machin of Botteslow and Elizabeth, daughter of John Burslem of the Park (settling Parkhouse, Oldcote, and the manor of Tunstall)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SRO D1229/1/3/31 (18 January 1671/2; Discovery 99e46e93-5361-4e83-abba-599ec6f16bf0)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/99e46e93-5361-4e83-abba-599ec6f16bf0',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for the 1671/2 marriage settlement linking Philip Machin of Botteslow with the Burslem family.',
+  },
+  sro_d1798_590_16_cole_a_moore_house_1717: {
+    id: 'sro_d1798_590_16_cole_a_moore_house_1717',
+    label:
+      'Staffordshire Record Office (via TNA Discovery) — D1798/590/16 (28 May 1717): Settlement (Lea / Muchall / Lovatt / Whilton) naming a vanished Botteslow homestead called Cole a Moore House (occupied by John Russel) and closes called Collomoore, parish of Stoke-on-Trent',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO D1798/590/16 (28 May 1717; Discovery 24dd480f-b01d-43e9-a371-df8757e3fd2b)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/24dd480f-b01d-43e9-a371-df8757e3fd2b',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) documenting Cole a Moore House and the Collomoore closes in Botteslow.',
+  },
+  sca_sd4842_12_1_19_botteslow_manor_fine_1807: {
+    id: 'sca_sd4842_12_1_19_botteslow_manor_fine_1807',
+    label:
+      'Stoke-on-Trent City Archives (via TNA Discovery) — SD4842/12/1/19 (Trinity Term 1807): Altered copy of fine (Clowes / Smith Child) for the manor of Botteslow',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SCA SD4842/12/1/19 (Trinity Term 1807; Discovery 0ef8d987-bdc3-4ab9-9c0a-420c02a9d7de)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0ef8d987-bdc3-4ab9-9c0a-420c02a9d7de',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027) for the Trinity Term 1807 Clowes / Smith Child fine of Botteslow manor.',
+  },
+  tna_c1_992_26_goodwyn_v_wyttemore_1538_1544: {
+    id: 'tna_c1_992_26_goodwyn_v_wyttemore_1538_1544',
+    label:
+      'The National Archives — C 1/992/26 (1538–1544): Tudor Chancery suit Goodwyn v Wyttemore — William Goodwyn, smith, and wife Agnes vs. Edmund Wyttemore of Barehyll (tentatively identified in the TNA catalogue as Berry Hill in Hanley) over lands called Mossefelds demised by Robert Cuney, esquire, and a messuage and land called Adderley Green in Caverswall, Staffordshire',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 1/992/26 (1538–1544; Discovery C7488548)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7488548',
+    accessNote:
+      'Verified TNA Discovery catalogue record (1 January 2027); preserves the catalogue tentative identification "Barehyll (i.e. Berry Hill in Hanley ?)".',
+  },
 } as const satisfies Record<string, SourceRecord>;

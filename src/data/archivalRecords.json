@@ -9583,6 +9583,125 @@
       ],
       "transcriptionText": "Verified TNA Discovery catalogue entry for William Salt Library D1981/1/38 (c.19th century): drawing depicting 'Loading Limestone from Caldon Low onto the Caldon Canal at Froghall', companion drawing to D1981/1/37.",
       "notes": "Catalogue-level William Salt Library holding verified live via TNA Discovery API on 2026-12-31; companion to tna_w86_d1981_1_37_caldon_canal."
+    },
+    {
+      "id": "rec-sro-d4452-1-29-1-6-9-moss-simpson-hanley-1894-1915",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/1/29/1/6 (1894–1915) & D4452/1/29/1/9 (27 Nov 1897)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office D4452/1/29/1/6 (Discovery 8f578d52-57d6-493e-b5ec-36d2301a524f) and D4452/1/29/1/9 (Discovery 2454ca9f-6bc8-46b5-80a6-aaf78aee305b), verified via TNA Discovery on 1 January 2027.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8f578d52-57d6-493e-b5ec-36d2301a524f",
+      "sourceIds": [
+        "sro_d4452_1_29_1_6_moss_simpson_birches_head_1894_1915",
+        "sro_d4452_1_29_1_9_moss_simpson_hanley_enfranchisement_1897"
+      ],
+      "transcriptionText": "Two verified Moss & Simpson builder-estate catalogue records from the completed remote D4452/1/29/1 sweep: D4452/1/29/1/6 (1894–1915) contains a bundle of Hanley and Burslem deeds including item /2, a schedule of title deeds for 10 houses and land at Birches Head, Hanley belonging to Messrs Moss and Simpson and mortgaged to Thomas Henry Chappell for £2,000 on 29 July 1899 (repaid March 1902); D4452/1/29/1/9 (27 November 1897) records the Duchy of Lancaster enfranchisement of three copyhold plots of the manor of Newcastle-under-Lyme at Hanley to Messrs Thomas Moss and Samuel J. Simpson, both of Cobridge, builders, for £122 12s 10d (with plan incorporated).",
+      "notes": "Scoped strictly to wider Moss & Simpson builder-estate context in the private 962 Leek Road / Trent Terrace dossier; zero direct link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-ba-ms917-1729-homer-whitfield-1878",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Birmingham Archives MS 917/1729 (7 November 1878)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Birmingham Archives: Wolfson Centre for Archival Research, MS 917/1729 (TNA Discovery 529202ae-df0c-4e02-83a5-a622203bf6ef), verified on 1 January 2027.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/529202ae-df0c-4e02-83a5-a622203bf6ef",
+      "sourceIds": [
+        "ba_ms917_1729_homer_whitfield_conveyance_1878"
+      ],
+      "transcriptionText": "Conveyance (with plan) dated 7 November 1878 involving Henry Charles Bagot (Rector of Blithfield), Richard Byrd Levett of Milford, Thomas Salt, William Hampson, Lloyds Banking Co., Charles James Homer, Rt. Hon. Charles Bowyer (Baron Norton), Edward Chandos Leigh, Rev. Thomas Parry Garnier, and William Stratford Dugdale for lands near Whitfield in Norton-in-the-Moors, Staffordshire.",
+      "notes": "Landowner context for Charles James Homer (Bucknall Saw Mills / Norton-in-the-Moors) in the private 962 Leek Road dossier; zero direct link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-loop-line-plans-contract-deeds-1865-1946",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 532/119 (Sep 1870); YLAN/20 (1865); Stoke-on-Trent City Archives SD4842/22 (1871–1946, incl. /11, /26, /29, /30)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives RAIL 532/119 (C6091210), Parliamentary Archives YLAN/20 (025d9b48-27f5-4553-817c-be5a2856b88e), and Stoke-on-Trent City Archives SD4842/22 (e177b5e7-df3b-4a41-8280-e562a3c288ce), verified via TNA Discovery on 1 January 2027.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6091210",
+      "sourceIds": [
+        "tna_rail532_119_potteries_loop_line_contract_1870",
+        "tna_ylan_20_potteries_loop_line_plans_1865",
+        "sca_sd4842_22_potteries_loop_line_deeds_1871_1946"
+      ],
+      "transcriptionText": "Primary engineering, contracting, and property-conveyance corpus for the Potteries Loop Line (1865–1946): 1865 parliamentary plans and sections (YLAN/20); September 1870 construction contract (RAIL 532/119) between London railway contractors John and William Pickering (with sureties George Wythes of Bickley Park, Kent and John Buller of Stranningley, Yorkshire) and the North Staffordshire Railway under the Potteries Loop Line Act 1865; and 29 former British Rail loop-line deeds acquired by Stoke City Council (SD4842/22), including Cobridge and Sneyd Green conveyances /11 (15 Dec 1874, A.W. Eardley to NSR, adjacent to Waterloo Road), /26 (6 Jul 1883, Sandbach Charity to NSR, adjacent to Cobridge station), /29 (28 Sep 1944, G.H. Hind to LMSR, Sneyd Green), and /30 (23 Dec 1946, Sneyd Collieries Ltd to LMSR, Cobridge).",
+      "notes": "Supports the public Potteries Loop Line story; wider corridor railway context only."
+    },
+    {
+      "id": "rec-milton-farm-hardman-ironstone-caldon-1796-1924",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D3272/1/19/1/1-11 (1839–1877); Birmingham Archives MS 917/2780 (12 May 1924); TNA RAIL 1019/15/37–40 & /42 (1796–1797)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office D3272/1/19/1/1-11, Birmingham Archives MS 917/2780, and The National Archives RAIL 1019/15/37–40 & /42 (C6413632–C6413635, C6413637), verified via TNA Discovery on 1 January 2027.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8903a87d-e38e-4817-a12b-e5223092d2ce",
+      "sourceIds": [
+        "sro_d3272_1_19_1_1_11_milton_farm_hardman_1839_1877",
+        "ba_ms917_2780_milton_ironstone_caldon_canal_1924",
+        "tna_rail1019_15_37_caldon_bill_objections_1796",
+        "tna_rail1019_15_42_chester_canal_case_1797"
+      ],
+      "transcriptionText": "Primary land, mining, and canal-battle dossier for Milton and the Caldon Canal (1796–1924): 1796–1797 printed pamphlets and resolutions completing the Caldon & Leek Canal and Reservoir Bill dossier (RAIL 1019/15/37 Objections, /38 Address to the Public, /39 Case for the Bill, /40 Proprietors resolutions, and /42 Chester Canal Navigation petition against the Bill); 1839–1877 Milton farm title deeds (D3272/1/19/1/1-11) naming Pool Croft, New Croft, the Foxlow, the Ellins Field, Street Field, Middle Field, and Shutfield Meadow, probates of Eli Steele (1843) and Mary Steele (1870), mortgages (1870–1874), and 1875–1877 sales of parts of the estate to Hardman and Co., Cope and Willett; and a 12 May 1924 51¾-year lease (MS 917/2780) from Lord Norton and others to Robert Heath and Low Moor Limited of ironstone mines under Milton and beneath the Caldon Canal.",
+      "notes": "Supports the public Milton waterside works story alongside existing RAIL 1019/15/41."
+    },
+    {
+      "id": "rec-shelton-bar-tapes-hansard-1973-1976",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "Birmingham Archives MS 4000/6/1/73A/1–4 (23 & 28 Nov 1973); HL Deb 19 Feb 1975; HC Deb 19 Jan 1976",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Birmingham Archives (Charles Parker Archive) MS 4000/6/1/73A and UK Parliament Hansard (House of Lords 19 Feb 1975; House of Commons 19 Jan 1976), verified on 1 January 2027.",
+      "sourceUrl": "https://hansard.parliament.uk/lords/1975-02-19/debates/2007ad5b-6b7d-4506-8c07-50429aaf9272/SteelworksClosuresReview",
+      "sourceIds": [
+        "ba_ms4000_6_1_73a_shelton_bar_tapes_1973",
+        "hansard_1975_02_19_lords_shelton_bar_beswick",
+        "hansard_1976_01_19_commons_shelton_bar_arc_furnaces"
+      ],
+      "transcriptionText": "Primary oral-history and parliamentary campaign dossier for Shelton Bar steelworks (1973–1976): four original Charles Parker Archive reel-to-reel actuality tapes (MS 4000/6/1/73A/1–4, 23 & 28 November 1973) recording Shelton Bar workers campaigning against closure; the 19 February 1975 House of Lords Steelworks Closures Review debate in which Lord Davies of Leek praised Shelton workers craftsmanship after 25 years representing the district and Lord Beswick defended recommending a modern electric arc furnace backed by workforce enthusiasm; and the 19 January 1976 House of Commons debate in which John Golding MP pressed Minister Gerald Kaufman for a firm timetable for Shelton Bar electric arc furnaces.",
+      "notes": "Supports the public Shelton Bar ironworks story."
+    },
+    {
+      "id": "rec-eastwood-meadow-taylor-tunnicliffe-1874-1901",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "SRO D1798/565/4 (1874); TNA BT 50/417/371386 (9 Mar 1901) & BT 50/422/373472 (30 Apr 1901)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office D1798/565/4 and The National Archives BT 50/417/371386 (C18351739) & BT 50/422/373472 (C18483306), verified via TNA Discovery on 1 January 2027.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C18351739",
+      "sourceIds": [
+        "sro_d1798_565_4_eastwood_meadow_deeds_1874",
+        "tna_bt50_417_371386_taylor_tunnicliffe_1901",
+        "tna_bt50_422_373472_taylor_tunnicliffe_1901"
+      ],
+      "transcriptionText": "Primary Eastwood land and ceramic design records (1874–1901): 1874 Garth/Granville title deeds for plots of Eastwood Meadow, Hanley (SRO D1798/565/4), alongside two spring 1901 Board of Trade Class 4 ceramic registered designs by Taylor, Tunnicliffe & Co. Ltd. of Eastwood, Hanley (BT 50/417/371386 on 9 March 1901 and BT 50/422/373472 on 30 April 1901), documenting Eastwood specialist porcelain and ceramic design output alongside earthenware potbanks.",
+      "notes": "Supports the public Eastwood potbanks story."
+    },
+    {
+      "id": "rec-botteslow-bucknall-tudor-regency-1538-1807",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "TNA C 1/992/26 (1538–1544); SRO D4452/1/14/1/2 (1588), D1229/1/3/31 (1671/2), D1798/590/16 (1717); SCA SD4842/12/1/19 (1807)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives C 1/992/26 (C7488548), Staffordshire Record Office D4452/1/14/1/2, D1229/1/3/31, D1798/590/16, and Stoke-on-Trent City Archives SD4842/12/1/19, verified via TNA Discovery on 1 January 2027.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/784933a7-7e52-42d1-8962-09590799f491",
+      "sourceIds": [
+        "tna_c1_992_26_goodwyn_v_wyttemore_1538_1544",
+        "sro_d4452_1_14_1_2_apedale_bucknall_manors_1588",
+        "sro_d1229_1_3_31_machin_burslem_settlement_1672",
+        "sro_d1798_590_16_cole_a_moore_house_1717",
+        "sca_sd4842_12_1_19_botteslow_manor_fine_1807"
+      ],
+      "transcriptionText": "Tudor-to-Regency estate corpus for Botteslow, Bucknall, and Berry Hill (1538–1807): Tudor Chancery suit Goodwyn v Wyttemore (C 1/992/26, 1538–1544) pitting smith William Goodwyn and wife Agnes against Edmund Wyttemore of Barehyll (tentatively identified in the TNA catalogue as Berry Hill in Hanley) over Mossefelds demised by Robert Cuney and Adderley Green in Caverswall; 14 April 1588 conveyance of the manors of Apedale and Bucknall for £1,400 including lands in Fenton Kilward (Fenton Culvert) and neighbouring parishes (D4452/1/14/1/2); 18 January 1671/2 marriage settlement of Philip Machin of Botteslow and Elizabeth daughter of John Burslem of the Park settling Parkhouse, Oldcote, and Tunstall manor (D1229/1/3/31); 28 May 1717 settlement naming vanished Botteslow homestead Cole a Moore House (occupied by John Russel) and Collomoore closes (D1798/590/16); and Trinity Term 1807 altered fine by Clowes and Smith Child for the manor of Botteslow (SD4842/12/1/19).",
+      "notes": "Supports the public Botteslow Manor & Brook House story; preserves TNA catalogue tentative identification of Barehyll as Berry Hill in Hanley."
     }
   ],
   "followUpTasks": [
@@ -9682,7 +9801,7 @@
       "sourceIds": [
         "tna_d4452_1_29_1_10_leek_road_hanley"
       ],
-      "notes": "D4452/1/29/1 is the house-deed bundle series of the Cobridge builder-landlords Thomas Moss and Samuel Johnson Simpson. Item /10 covers six messuages on Leek Road, Hanley (Nos. 112–122) conveyed to S J Simpson on 29 January 1900, with an Alfred Henry Cook / Robert Audley trust schedule of 1907: evidence of speculative Leek Road house-building by the Moss/Simpson partnership at the turn of the twentieth century. The sibling items name Hamilton Road (Birches Head), Percy Street (Hanley), Abbey Street (Cobridge), Harold Street (Smallthorne), Macclesfield Street (Burslem) and the Jackfield Estate (Burslem), but no item in this series names Abbey Road, Bucknall, or Trent Terrace. Next step: search the wider D4452/1 catalogue (not only the /29 branch) for Abbey Road or Leek Road, Bucknall house bundles, and compare the /10 plan and schedule for any builder or surveyor name that recurs on the Trent Terrace deeds. This is a catalogue-level result only; no original document has been inspected."
+      "notes": "Remote TNA Discovery catalogue sweep completed on 1 January 2027 across all 16 children of Staffordshire Record Office D4452/1/29/1 (f907e44c-c2b3-4b09-948e-682ff318e76d) and the wider D4452/1 series: \"Abbey Road\" returned 0 hits, \"Trent Terrace\" returned 0 hits, and \"Leek Road\" returned only D4452/1/29/1/10 and D4452/1/29/1/12 (both covering Nos. 112–122 Leek Road, Hanley — negative for Abbey Road, Bucknall, or Trent Terrace). Sibling items D4452/1/29/1/6 (Birches Head mortgage schedule, 1894–1915) and D4452/1/29/1/9 (1897 Duchy of Lancaster enfranchisement of 3 Hanley plots to Thomas Moss and Samuel J. Simpson of Cobridge) are now promoted as wider builder-estate context with zero direct link to 962 Leek Road / Trent Terrace. Only in-person inspection of D4452/1/29/1/10 and /12 at Staffordshire History Centre remains if needed to check surveyor or builder signatures."
     },
     {
       "id": "fu-probate-1930s-trent-terrace-bridge",
