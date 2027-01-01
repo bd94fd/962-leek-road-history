@@ -1313,15 +1313,23 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'Bert Bentley’s October 1964 view west along Whitehouse Road from Blakelow in Abbey Hulton.',
       whyItMatters:
         'Frames the Blakelow ridge where Victorian colliery workings crowded beneath future Abbey Hulton streets.',
     },
     {
+      file: 'pasttrack_1964_victoria_colliery_site_bucknall_38888.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'Bert Bentley’s September 1964 view from Hyndley Close across the reclaimed embankments of old Victoria Colliery in Bucknall.',
+      whyItMatters:
+        'Shows the lasting earthworks left behind by Bucknall’s twentieth-century colliery leases and mineral workings.',
+    },
+    {
       file: 'geograph_2020_old_train_line_pathway_site_of_the_6371088.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 12,
       whatItShows:
         'The reclaimed mineral railway pathway crossing the former Adderley Green Colliery site near Bucknall in January 2020.',
       whyItMatters:
@@ -1329,7 +1337,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'potteries_1903_man_engulfed_terrible_accident_in_hanley_image.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 13,
       whatItShows:
         'A 1903 illustrated newspaper report depicting a sudden pitshaft collapse in St John Street, Hanley.',
       whyItMatters:
@@ -1337,7 +1345,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'mace_w3_atv_today_21011972_miners_welfare_club.jpg',
-      paragraphIndex: 12,
+      paragraphIndex: 14,
       whatItShows:
         'An ATV Today broadcast still from 21 January 1972 filmed inside a North Staffordshire Miners Welfare Club during the winter coal strike.',
       whyItMatters:
@@ -1345,7 +1353,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_abbey_lane_38824.png',
-      paragraphIndex: 13,
+      paragraphIndex: 15,
       whatItShows:
         'Abbey Lane looking north from Heath House Lane in October 1964, with the old Fellbrook colliery ground on the right.',
       whyItMatters:
@@ -1353,7 +1361,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1900_46693_blacksmiths_at_norton_colliery_norto.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows: 'Colliery blacksmiths working at Norton Colliery around 1900 to 1910.',
       whyItMatters:
         'Skilled surface smiths forged and repaired the iron cage guides, chains, and haulage gear that kept deep valley shafts running safely.',
@@ -1816,7 +1824,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1925_sneyd_colliery_stoke_on_trent_7025.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Loaded wooden coal wagons standing beneath the screens at Sneyd Colliery in 1925.',
       whyItMatters:
@@ -1824,7 +1832,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'smg_1931_co8596978_beyer_garratt_sneyd_collieries.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'A Beyer Peacock printing block depicting a heavy 0-4-0+0-4-0 Beyer-Garratt steam locomotive built for Sneyd Collieries.',
       whyItMatters:
@@ -1832,14 +1840,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1930_5642930057_hanley_deep_pit_north_staffordshir.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows: 'Hanley Deep Pit in North Staffordshire photographed during the 1930s.',
       whyItMatters:
         'Shows the neighbouring deep colliery where a 1935 underground roof fall sparked an Edward Medal rescue.',
     },
     {
       file: 'pasttrack_1920_mossfield_colliery_longton_42807.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         "Mossfield Colliery's surface plant, brick chimneys, and winding gear photographed in 1920.",
       whyItMatters:
@@ -1847,35 +1855,43 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_mossfield_colliery_dirt_tip_fenton_39484.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows: "Mossfield Colliery's towering dirt tip overlooking Fenton in September 1964.",
       whyItMatters:
         "Shows the vast scale of the colliery where the 21 March 1940 explosion led to Chief Inspector Wynne's Hanley Town Hall inquiry.",
     },
     {
       file: 'bfa_1946_eaw001875_sneyd_colliery_burslem.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows: 'A July 1946 aerial view of Sneyd Colliery and Brick Works in Burslem.',
       whyItMatters:
         "Shows the pithead buildings and closely packed Burslem streets just four years after the New Year's Day 1942 tragedy.",
     },
     {
       file: 'pasttrack_1965_first_aid_team_mossfield_colliery_longto_42806.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows: 'Members of the Mossfield Colliery First Aid Team photographed in 1965.',
       whyItMatters:
         "Honours the pit-head rescue and medical discipline forged in the wake of North Staffordshire's colliery disasters.",
     },
     {
       file: 'commons_2005_central_forest_park_hanley_83578.jpg',
-      paragraphIndex: 13,
+      paragraphIndex: 14,
       whatItShows: 'Central Forest Park in Hanley photographed in November 2005.',
       whyItMatters:
         'Shows how the spoil heaps of Hanley Deep Pit were reclaimed into green parkland after the deep shafts closed.',
     },
     {
+      file: 'commons_2006_berryhill_pithead_wheels_331953.jpg',
+      paragraphIndex: 16,
+      whatItShows:
+        'Mounted iron colliery pithead winding wheels standing on reclaimed open grassland at Berryhill Fields in January 2006.',
+      whyItMatters:
+        'Marks the Adderley Green and Mossfield coalfield skyline after Mossfield Colliery closed between 1961 and 1963.',
+    },
+    {
       file: 'commons_2026_the_1942_sneyd_colliery_disaster_memor.jpg',
-      paragraphIndex: 14,
+      paragraphIndex: 17,
       whatItShows: 'The 1942 Sneyd Colliery Disaster Memorial plaque in Burslem.',
       whyItMatters:
         "Keeps the memory of all fifty-seven miners lost on New Year's Day 1942 visible in stone for future generations.",
@@ -4206,8 +4222,16 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Shows the heavy clayware yards that fired local mudstone into drainage pipes, bricks, and tiles.',
     },
     {
+      file: 'pasttrack_1967_cobridge_brick_tile_company_fireclay_35747.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'January 1967 Bert Bentley photograph of the Cobridge Brick and Tile Company fireclay pit.',
+      whyItMatters:
+        'Illustrates the deep Cobridge and Burslem clay workings that operated alongside underground Peacock Marl levels.',
+    },
+    {
       file: 'pasttrack_1963_fireclay_pit_off_waterloo_road_cobridge_35730.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'October 1963 Bert Bentley photograph of the fireclay pit off Waterloo Road in Cobridge.',
       whyItMatters:
@@ -4215,7 +4239,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_cobridge_brick_marl_company_sneyd_bu_35529.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'November 1963 photograph of the Cobridge Brick and Marl Company works at Sneyd, Burslem.',
       whyItMatters:
@@ -4223,7 +4247,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'geograph_2006_footpath_berryhill_fields_345823.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'January 2006 footpath view across the reclaimed green landscape of Berryhill Fields.',
       whyItMatters:

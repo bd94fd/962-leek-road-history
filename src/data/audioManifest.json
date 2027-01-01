@@ -944,7 +944,7 @@
     "story:coal-miners-under-bucknall": {
       "male": {
         "src": "/audio/male/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 340.5,
+        "durationSec": 406.66,
         "segments": [
           {
             "startSec": 0.0,
@@ -968,50 +968,58 @@
           },
           {
             "startSec": 104.34,
-            "endSec": 124.97
+            "endSec": 133.05
           },
           {
-            "startSec": 125.39,
-            "endSec": 145.65
+            "startSec": 133.47,
+            "endSec": 159.73
           },
           {
-            "startSec": 146.07,
-            "endSec": 191.05
+            "startSec": 160.15,
+            "endSec": 180.41
           },
           {
-            "startSec": 191.47,
-            "endSec": 210.56
+            "startSec": 180.83,
+            "endSec": 225.81
           },
           {
-            "startSec": 210.98,
-            "endSec": 229.88
+            "startSec": 226.23,
+            "endSec": 245.32
           },
           {
-            "startSec": 230.3,
-            "endSec": 249.65
+            "startSec": 245.74,
+            "endSec": 264.64
           },
           {
-            "startSec": 250.07,
-            "endSec": 273.79
+            "startSec": 265.06,
+            "endSec": 284.41
           },
           {
-            "startSec": 274.21,
-            "endSec": 296.61
+            "startSec": 284.83,
+            "endSec": 310.58
           },
           {
-            "startSec": 297.03,
-            "endSec": 322.72
+            "startSec": 311.0,
+            "endSec": 339.95
           },
           {
-            "startSec": 323.14,
-            "endSec": 340.5
+            "startSec": 340.37,
+            "endSec": 362.77
+          },
+          {
+            "startSec": 363.19,
+            "endSec": 388.88
+          },
+          {
+            "startSec": 389.3,
+            "endSec": 406.66
           }
         ],
-        "revision": 8
+        "revision": 9
       },
       "female": {
         "src": "/audio/female/story-coal-miners-under-bucknall.mp3",
-        "durationSec": 312.39,
+        "durationSec": 378.93,
         "segments": [
           {
             "startSec": 0.0,
@@ -1035,46 +1043,54 @@
           },
           {
             "startSec": 94.62,
-            "endSec": 112.22
+            "endSec": 123.74
           },
           {
-            "startSec": 112.64,
-            "endSec": 132.07
+            "startSec": 124.16,
+            "endSec": 147.87
           },
           {
-            "startSec": 132.49,
-            "endSec": 175.34
+            "startSec": 148.29,
+            "endSec": 167.72
           },
           {
-            "startSec": 175.76,
-            "endSec": 193.37
+            "startSec": 168.14,
+            "endSec": 210.99
           },
           {
-            "startSec": 193.79,
-            "endSec": 211.12
+            "startSec": 211.41,
+            "endSec": 229.02
           },
           {
-            "startSec": 211.54,
-            "endSec": 230.41
+            "startSec": 229.44,
+            "endSec": 246.77
           },
           {
-            "startSec": 230.83,
-            "endSec": 251.54
+            "startSec": 247.19,
+            "endSec": 266.06
           },
           {
-            "startSec": 251.96,
-            "endSec": 273.94
+            "startSec": 266.48,
+            "endSec": 290.88
           },
           {
-            "startSec": 274.36,
-            "endSec": 296.57
+            "startSec": 291.3,
+            "endSec": 318.08
           },
           {
-            "startSec": 296.99,
-            "endSec": 312.39
+            "startSec": 318.5,
+            "endSec": 340.48
+          },
+          {
+            "startSec": 340.9,
+            "endSec": 363.11
+          },
+          {
+            "startSec": 363.53,
+            "endSec": 378.93
           }
         ],
-        "revision": 8
+        "revision": 9
       }
     },
     "story:waterwheel-flint-mill": {
@@ -1848,7 +1864,7 @@
     "story:deep-pit-sneyd-and-mossfield-disasters": {
       "male": {
         "src": "/audio/male/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 360.51,
+        "durationSec": 434.26,
         "segments": [
           {
             "startSec": 0.0,
@@ -1872,54 +1888,66 @@
           },
           {
             "startSec": 121.46,
-            "endSec": 142.48
+            "endSec": 146.93
           },
           {
-            "startSec": 142.9,
-            "endSec": 164.74
+            "startSec": 147.35,
+            "endSec": 168.37
           },
           {
-            "startSec": 165.16,
-            "endSec": 187.56
+            "startSec": 168.79,
+            "endSec": 190.63
           },
           {
-            "startSec": 187.98,
-            "endSec": 205.26
+            "startSec": 191.05,
+            "endSec": 213.45
           },
           {
-            "startSec": 205.68,
-            "endSec": 221.94
+            "startSec": 213.87,
+            "endSec": 231.15
           },
           {
-            "startSec": 222.36,
-            "endSec": 241.3
+            "startSec": 231.57,
+            "endSec": 247.83
           },
           {
-            "startSec": 241.72,
-            "endSec": 265.7
+            "startSec": 248.25,
+            "endSec": 267.19
           },
           {
-            "startSec": 266.12,
-            "endSec": 293.46
+            "startSec": 267.61,
+            "endSec": 291.59
           },
           {
-            "startSec": 293.88,
-            "endSec": 315.38
+            "startSec": 292.01,
+            "endSec": 319.35
           },
           {
-            "startSec": 315.8,
-            "endSec": 339.84
+            "startSec": 319.77,
+            "endSec": 341.27
           },
           {
-            "startSec": 340.26,
-            "endSec": 360.51
+            "startSec": 341.69,
+            "endSec": 365.73
+          },
+          {
+            "startSec": 366.15,
+            "endSec": 389.15
+          },
+          {
+            "startSec": 389.57,
+            "endSec": 413.59
+          },
+          {
+            "startSec": 414.01,
+            "endSec": 434.26
           }
         ],
-        "revision": 8
+        "revision": 9
       },
       "female": {
         "src": "/audio/female/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 335.61,
+        "durationSec": 404.98,
         "segments": [
           {
             "startSec": 0.0,
@@ -1943,50 +1971,62 @@
           },
           {
             "startSec": 113.09,
-            "endSec": 132.75
+            "endSec": 137.92
           },
           {
-            "startSec": 133.17,
-            "endSec": 154.53
+            "startSec": 138.34,
+            "endSec": 158.0
           },
           {
-            "startSec": 154.95,
-            "endSec": 175.23
+            "startSec": 158.42,
+            "endSec": 179.78
           },
           {
-            "startSec": 175.65,
-            "endSec": 191.76
+            "startSec": 180.2,
+            "endSec": 200.48
           },
           {
-            "startSec": 192.18,
-            "endSec": 207.54
+            "startSec": 200.9,
+            "endSec": 217.01
           },
           {
-            "startSec": 207.96,
-            "endSec": 226.01
+            "startSec": 217.43,
+            "endSec": 232.79
           },
           {
-            "startSec": 226.43,
-            "endSec": 247.46
+            "startSec": 233.21,
+            "endSec": 251.26
           },
           {
-            "startSec": 247.88,
-            "endSec": 272.34
+            "startSec": 251.68,
+            "endSec": 272.71
           },
           {
-            "startSec": 272.76,
-            "endSec": 292.89
+            "startSec": 273.13,
+            "endSec": 297.59
           },
           {
-            "startSec": 293.31,
-            "endSec": 316.16
+            "startSec": 298.01,
+            "endSec": 318.14
           },
           {
-            "startSec": 316.58,
-            "endSec": 335.61
+            "startSec": 318.56,
+            "endSec": 341.41
+          },
+          {
+            "startSec": 341.83,
+            "endSec": 362.9
+          },
+          {
+            "startSec": 363.32,
+            "endSec": 385.53
+          },
+          {
+            "startSec": 385.95,
+            "endSec": 404.98
           }
         ],
-        "revision": 8
+        "revision": 9
       }
     },
     "story:young-river-trent": {
@@ -4472,7 +4512,7 @@
     "story:shelton-bar-ironworks-and-corridor-industry": {
       "male": {
         "src": "/audio/male/story-shelton-bar-ironworks-and-corridor-industry.mp3",
-        "durationSec": 232.23,
+        "durationSec": 252.94,
         "segments": [
           {
             "startSec": 0.0,
@@ -4488,50 +4528,50 @@
           },
           {
             "startSec": 37.36,
-            "endSec": 55.85
+            "endSec": 56.73
           },
           {
-            "startSec": 56.27,
-            "endSec": 79.49
+            "startSec": 57.15,
+            "endSec": 83.78
           },
           {
-            "startSec": 79.91,
-            "endSec": 95.77
+            "startSec": 84.2,
+            "endSec": 111.96
           },
           {
-            "startSec": 96.19,
-            "endSec": 115.28
+            "startSec": 112.38,
+            "endSec": 135.99
           },
           {
-            "startSec": 115.7,
-            "endSec": 142.17
+            "startSec": 136.41,
+            "endSec": 162.88
           },
           {
-            "startSec": 142.59,
-            "endSec": 171.27
+            "startSec": 163.3,
+            "endSec": 191.98
           },
           {
-            "startSec": 171.69,
-            "endSec": 184.17
+            "startSec": 192.4,
+            "endSec": 204.88
           },
           {
-            "startSec": 184.59,
-            "endSec": 201.14
+            "startSec": 205.3,
+            "endSec": 221.85
           },
           {
-            "startSec": 201.56,
-            "endSec": 216.6
+            "startSec": 222.27,
+            "endSec": 237.31
           },
           {
-            "startSec": 217.02,
-            "endSec": 232.23
+            "startSec": 237.73,
+            "endSec": 252.94
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-shelton-bar-ironworks-and-corridor-industry.mp3",
-        "durationSec": 217.4,
+        "durationSec": 238.3,
         "segments": [
           {
             "startSec": 0.0,
@@ -4547,46 +4587,46 @@
           },
           {
             "startSec": 34.94,
-            "endSec": 51.88
+            "endSec": 54.39
           },
           {
-            "startSec": 52.3,
-            "endSec": 74.59
+            "startSec": 54.81,
+            "endSec": 79.76
           },
           {
-            "startSec": 75.01,
-            "endSec": 88.55
+            "startSec": 80.18,
+            "endSec": 108.11
           },
           {
-            "startSec": 88.97,
-            "endSec": 107.27
+            "startSec": 108.53,
+            "endSec": 128.17
           },
           {
-            "startSec": 107.69,
-            "endSec": 132.5
+            "startSec": 128.59,
+            "endSec": 153.4
           },
           {
-            "startSec": 132.92,
-            "endSec": 159.97
+            "startSec": 153.82,
+            "endSec": 180.87
           },
           {
-            "startSec": 160.39,
-            "endSec": 172.5
+            "startSec": 181.29,
+            "endSec": 193.4
           },
           {
-            "startSec": 172.92,
-            "endSec": 188.64
+            "startSec": 193.82,
+            "endSec": 209.54
           },
           {
-            "startSec": 189.06,
-            "endSec": 203.14
+            "startSec": 209.96,
+            "endSec": 224.04
           },
           {
-            "startSec": 203.56,
-            "endSec": 217.4
+            "startSec": 224.46,
+            "endSec": 238.3
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:corridor-policing-courts-and-elections": {
@@ -6688,10 +6728,10 @@
     "story:corridor-brickworks-and-marl-holes": {
       "male": {
         "src": "/audio/male/story-corridor-brickworks-and-marl-holes.mp3",
-        "durationSec": 251.01,
+        "durationSec": 290.84,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.41
           },
           {
@@ -6708,45 +6748,49 @@
           },
           {
             "startSec": 66.92,
-            "endSec": 86.97
+            "endSec": 93.03
           },
           {
-            "startSec": 87.39,
-            "endSec": 110.11
+            "startSec": 93.45,
+            "endSec": 122.17
           },
           {
-            "startSec": 110.53,
-            "endSec": 133.33
+            "startSec": 122.59,
+            "endSec": 145.39
           },
           {
-            "startSec": 133.75,
-            "endSec": 160.48
+            "startSec": 145.81,
+            "endSec": 173.16
           },
           {
-            "startSec": 160.9,
-            "endSec": 186.21
+            "startSec": 173.58,
+            "endSec": 200.31
           },
           {
-            "startSec": 186.63,
-            "endSec": 210.15
+            "startSec": 200.73,
+            "endSec": 226.04
           },
           {
-            "startSec": 210.57,
-            "endSec": 231.39
+            "startSec": 226.46,
+            "endSec": 249.98
           },
           {
-            "startSec": 231.81,
-            "endSec": 251.01
+            "startSec": 250.4,
+            "endSec": 271.22
+          },
+          {
+            "startSec": 271.64,
+            "endSec": 290.84
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-corridor-brickworks-and-marl-holes.mp3",
-        "durationSec": 230.83,
+        "durationSec": 270.72,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.81
           },
           {
@@ -6763,38 +6807,42 @@
           },
           {
             "startSec": 63.78,
-            "endSec": 80.33
+            "endSec": 86.91
           },
           {
-            "startSec": 80.75,
-            "endSec": 101.7
+            "startSec": 87.33,
+            "endSec": 115.55
           },
           {
-            "startSec": 102.12,
-            "endSec": 123.18
+            "startSec": 115.97,
+            "endSec": 137.03
           },
           {
-            "startSec": 123.6,
-            "endSec": 146.19
+            "startSec": 137.45,
+            "endSec": 163.07
           },
           {
-            "startSec": 146.61,
-            "endSec": 170.05
+            "startSec": 163.49,
+            "endSec": 186.08
           },
           {
-            "startSec": 170.47,
-            "endSec": 192.34
+            "startSec": 186.5,
+            "endSec": 209.94
           },
           {
-            "startSec": 192.76,
-            "endSec": 212.26
+            "startSec": 210.36,
+            "endSec": 232.23
           },
           {
-            "startSec": 212.68,
-            "endSec": 230.83
+            "startSec": 232.65,
+            "endSec": 252.15
+          },
+          {
+            "startSec": 252.57,
+            "endSec": 270.72
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:corridor-sewage-destructor-baths": {
