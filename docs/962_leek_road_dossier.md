@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3530 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **569 entries** in `src/data/commonsSources.json`, **1009 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **235 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**3547 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **575 entries** in `src/data/commonsSources.json`, **1009 entries** in `src/data/pastTrackSources.json`, **359 entries** in `src/data/canalRiverTrustSources.json`, and **235 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -5610,7 +5610,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Wave 76 Notion Sync #23 — 25 February 1293 Buckenhale Final Concord & Quarantined Shropshire/Flintshire Lead Enrichment (+1 verified primary source, +1 chronological timeline milestone; 2,834 total verified sources across `src/data/sources.ts`):** Adds the independently verified 25 February 1293 (21 Edw. I) Staffordshire Final Concord for Buckenhale (*Collections for a History of Staffordshire*, Third Series, 1911, pp. 48–49 — cited honestly as the 1911 printed calendar of PRO transcripts without inventing an unverified `CP 25/1` piece/item number) between Cecil (Cecily) daughter of David de Newenham and Robert de Buckenhale for 1 messuage, 50 acres of land, and 18 acres of wood (life grant back to Robert at one rose yearly rent, remainders to Thomas and Henry, reversion to Cecily; neither styling Robert "clerk" nor calling Cecily his wife), cross-linking it directly in `src/data/timelineData.ts` (`1293-1331-buckenhale-final-concord-newenham-estate`) and `src/data/archivalRecords.json` with the 1330–1331 De Banco plea roll (`m. 276d`, *WSAS Vol. 11*, pp. 26–27) where Hugh son of Cicely recovered the exact same estate; and enriches quarantined lead `lead_bham_cadbury_xms489_7a_1293_buckenhale` in `src/data/secondaryLeads.json` ONLY with four 1291–1310 Shropshire & Flintshire cross-references (`CPR 1281–1292` p. 412; `CP 25/1/193/6, no. 67B`; `CFR Vol. 2` pp. 10, 21; `TNA C 143/79/7` & `CP 25/1/194/8, no. 18`) under strict out-of-county and unproved-identity caveats.
 - **Wave 83 — Paired Landmark & Story Photos, 5 Geograph Rail Station Views & Pottery Corridor Local Stories (+5 verified Wikimedia Commons Geograph sources; 2,839 total verified sources across `src/data/sources.ts`; 1,697 verified images; 26 Local Stories):** Adds two dedicated pottery corridor Local Stories (`eastwood-emma-bridgewater-pottery` and `hanley-pottery-bucknall-new-road`) with British neural Oliver & Hollie audio tracks; pairs walking-trail stops, manifest-ready modern-only landmarks, and all 5 formerly historic-only map pins (including 5 newly ingested CC BY-SA 2.0 Geograph views for Cobridge, Burslem, and Fenton Manor stations); removes the accidental Milton pub link from `travellers-rest-inn-bucknall`; links 53 exact-site corridor photos into Local Stories and matching map pins; and restores 100% (26/26) pre-2000 + 2000+ paired Local Story coverage with an automated regression guard.
 - **Wave 86 — Research Quality Hardening & 155 Verified Primary Leads (+155 net-new primary/archive sources; 2,993 total verified sources across `src/data/sources.ts`; 1,725 verified images; 28 Local Stories; 122 map landmarks; 65 statutory heritage records):** Adds 51 TNA Discovery records, 35 Planning Data UK NHLE/SM designations (11 Bagnall Grade II + 24 Upper Caldon including 6 Grade II* Cheddleton Flint Mill & Scheduled Monument `1021002` Consall Lime Kilns), 29 Wikimedia Commons / Geograph CC BY-SA 2.0 photos, 8 new landmarks, 2 new Local Stories (`bagnall-and-corridor-churches` and `hazelhurst-aqueduct-and-upper-caldon`), 7 enriched Local Stories, removes the Bristol homonym (`bfa_eaw015070`), and hardens automated proximity, citation, tier, and parity guards.
-- **Live Archive Scale, Deduplicated Source Ledger & Interactive Guides (6,271 total verified sources across `src/data/sources.ts`; 3,530 verified images; 231 timeline entries; 11 verified resident records — 6 historic & 5 modern):** Consolidates duplicate Hansard references, links all Wave 77–92 plates and archival transcriptions, and documents the three primary interactive guides in the web app:
+- **Live Archive Scale, Deduplicated Source Ledger & Interactive Guides (6,286 total verified sources across `src/data/sources.ts`; 3,547 verified images; 231 timeline entries; 11 verified resident records — 6 historic & 5 modern):** Consolidates duplicate Hansard references, links all Wave 77–92 plates and archival transcriptions, and documents the three primary interactive guides in the web app:
   - **71 Local Stories (`src/data/localStories.ts`):** Walking-distance illustrated narratives across Bucknall, Hanley, Abbey Hulton, Milton, Bagnall, and the upper Caldon Canal, paired with per-story static JSON manifests (`public/data/stories/*.json`).
   - **83 Audio Tour Tracks (166 MP3 narrations in `public/audio/` & `src/data/audioManifest.json` v5):** Full British Midlands neural narration (Chatterbox-Turbo free open-source TTS, male & female voices at 64 kbps 24 kHz mono) covering all 71 Local Stories and 12 Guided Map Tour stops with paragraph-synchronised highlighting.
   - **Historic Map (141 landmarks & 37 historic overlays in `src/data/mapData.ts`):** Interactive Leaflet corridor map with 6 core + 135 geo-tagged landmarks, 37 historic OS/geology/plan overlays, 14 live WMS & GeoJSON geology/mining/heritage/environmental overlays, 69 BGS onshore boreholes, 83 statutory heritage records, and 2 Guided Tours.
@@ -9284,6 +9284,60 @@ Two verified wider-corridor records provide local landscape context around Birch
 
 ![Houses on Trentmill Road — interwar semi-detached red-brick houses just off the A52 Leek Road (12 July 2014, JThomas, Geograph 4068574, SJ8946)](../public/images/geograph_2014_houses_on_trentmill_road_4068574.jpg)
 *Houses on Trentmill Road — interwar semi-detached red-brick houses just off the A52 Leek Road (12 July 2014, JThomas, Geograph 4068574, SJ8946)*
+
+
+### Historic Photo, Then & Now & Story-Year Map Expansion Plates (17 Net-New Verified Plates)
+
+![1880 Ordnance Survey map extract of Abbey Hulton and Hulton Abbey Farm before interwar estate development (ThePotteries.org)](../public/images/potteries_1880_abbey_hulton_map.jpg)
+*1880 Ordnance Survey map extract of Abbey Hulton and Hulton Abbey Farm before interwar estate development (ThePotteries.org)*
+
+![North Staffordshire Royal Infirmary Corporate Services wing at Hartshill, Stoke-on-Trent (22 April 2015, Geograph 4457891)](../public/images/commons_2015_nsri_corporate_services_4457891.jpg)
+*North Staffordshire Royal Infirmary Corporate Services wing at Hartshill, Stoke-on-Trent (22 April 2015, Geograph 4457891)*
+
+![Maternity Unit at the North Staffordshire Royal Infirmary, Hartshill (21 February 2007, Geograph 2464623)](../public/images/commons_2007_nsri_maternity_unit_2464623.jpg)
+*Maternity Unit at the North Staffordshire Royal Infirmary, Hartshill (21 February 2007, Geograph 2464623)*
+
+![North Staffordshire Medical Institute on Hartshill Road beside the Royal Infirmary campus (29 August 2008, Geograph 940925)](../public/images/commons_2008_north_staffs_medical_institute_940925.jpg)
+*North Staffordshire Medical Institute on Hartshill Road beside the Royal Infirmary campus (29 August 2008, Geograph 940925)*
+
+![Upper Market Square in Hanley town centre on a winter afternoon (14 January 2012, Geograph 2765330)](../public/images/commons_2012_upper_market_square_hanley_2765330.jpg)
+*Upper Market Square in Hanley town centre on a winter afternoon (14 January 2012, Geograph 2765330)*
+
+![Market Square in Hanley looking toward the former market hall frontage and civic square (29 October 2018, Geograph 5958315)](../public/images/commons_2018_market_square_hanley_5958315.jpg)
+*Market Square in Hanley looking toward the former market hall frontage and civic square (29 October 2018, Geograph 5958315)*
+
+![Caldon Canal towpath and bordering green pasture near Norton-in-the-Moors (12 September 2019, Geograph 6379085)](../public/images/commons_2019_caldon_canal_pasture_norton_6379085.jpg)
+*Caldon Canal towpath and bordering green pasture near Norton-in-the-Moors (12 September 2019, Geograph 6379085)*
+
+![Former Stoke-on-Trent to Leek railway bridge at Milton (2024, SJ9050, Geograph 7770130)](../public/images/geograph_2024_former_stoke_leek_railway_bridge_milton_7770130.jpg)
+*Former Stoke-on-Trent to Leek railway bridge at Milton (2024, SJ9050, Geograph 7770130)*
+
+![Caldon Canal utility pipe bridge near Milton (2019, SJ8950, Geograph 6372256)](../public/images/geograph_2019_caldon_canal_pipe_bridge_milton_6372256.jpg)
+*Caldon Canal utility pipe bridge near Milton (2019, SJ8950, Geograph 6372256)*
+
+![Botany Bay Bridge crossing the Caldon Canal at Northwood (2015, SJ8948, Geograph 6868779)](../public/images/geograph_2015_botany_bay_bridge_northwood_6868779.jpg)
+*Botany Bay Bridge crossing the Caldon Canal at Northwood (2015, SJ8948, Geograph 6868779)*
+
+![Reclaimed green hillside landscape across Berry Hill Fields (2012, SJ8946, Geograph 3236163)](../public/images/geograph_2012_berryhill_landscape_3236163.jpg)
+*Reclaimed green hillside landscape across Berry Hill Fields (2012, SJ8946, Geograph 3236163)*
+
+![Dickens Street terraced housing in Bucknall village (2013, SJ9147, Geograph 3569394)](../public/images/geograph_2013_dickens_street_bucknall_3569394.jpg)
+*Dickens Street terraced housing in Bucknall village (2013, SJ9147, Geograph 3569394)*
+
+![Commuter bus stop shelter beside the A52 Werrington Road in Bucknall (2015, SJ9147, Geograph 4578295)](../public/images/geograph_2015_bus_stop_shelter_a52_bucknall_4578295.jpg)
+*Commuter bus stop shelter beside the A52 Werrington Road in Bucknall (2015, SJ9147, Geograph 4578295)*
+
+![The Tontines historic commercial corner in Hanley town centre (2026, SJ8847, Geograph 8455828)](../public/images/geograph_2026_the_tontines_hanley_8455828.jpg)
+*The Tontines historic commercial corner in Hanley town centre (2026, SJ8847, Geograph 8455828)*
+
+![The Golden Cup Inn traditional street-corner public house in Hanley (2024, SJ8848, Geograph 7928024)](../public/images/geograph_2024_golden_cup_inn_hanley_7928024.jpg)
+*The Golden Cup Inn traditional street-corner public house in Hanley (2024, SJ8848, Geograph 7928024)*
+
+![Former Falcon Pottery works frontage in Hanley (2024, SJ8848, Geograph 7928002)](../public/images/geograph_2024_falcon_pottery_hanley_7928002.jpg)
+*Former Falcon Pottery works frontage in Hanley (2024, SJ8848, Geograph 7928002)*
+
+![1888–1913 Ordnance Survey Six-Inch 2nd Edition sheet centred on Hazelhurst Aqueduct, Hazelhurst Locks, and the Upper Caldon Canal](../public/images/nls_1888_1913_os_six_inch_2nd_ed_hazelhurst.png)
+*1888–1913 Ordnance Survey Six-Inch 2nd Edition sheet centred on Hazelhurst Aqueduct, Hazelhurst Locks, and the Upper Caldon Canal*
 
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 

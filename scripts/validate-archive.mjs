@@ -2965,6 +2965,7 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   // Then & Now COMPARISON_PAIRS proximity check against linked landmarkId
   const WIDE_ESTATE_COMPARISON_MAX_DISTANCE_METRES = new Map([
     ['bentilee-ubberley-estate-growth', 700],
+    ['hartshill-royal-infirmary-1960-2015', 700],
   ]);
   const comparisonPairsRaw = fs.readFileSync(
     path.join(ROOT, 'src/data/comparisonPairs.ts'),

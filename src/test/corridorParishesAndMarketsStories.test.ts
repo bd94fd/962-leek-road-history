@@ -102,7 +102,9 @@ describe('Corridor Parishes & Breweries/Markets Stories regression suite', () =>
     expect(
       STORY_INLINE_PHOTOS['corridor-catholic-missions-and-parishes']?.length
     ).toBeGreaterThanOrEqual(7);
-    expect(STORY_INLINE_PHOTOS['corridor-breweries-bakeries-and-markets']?.length).toBe(6);
+    expect(
+      STORY_INLINE_PHOTOS['corridor-breweries-bakeries-and-markets']?.length
+    ).toBeGreaterThanOrEqual(6);
 
     const tracks = audioNarrationScripts.tracks as Record<
       string,

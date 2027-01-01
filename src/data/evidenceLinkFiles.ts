@@ -71,6 +71,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'geograph_3690_berry_hill.jpg',
     'geograph_327425_berry_hill.jpg',
     'geograph_591183_abbey_hulton_caldon_canal.jpg',
+    'potteries_1880_abbey_hulton_map.jpg',
     'geograph_598136_hanley_ivy_house_caldon_cana.jpg',
     'geograph_598133_hanley_ivy_house.jpg',
     'geograph_341304_milton_cottages.jpg',

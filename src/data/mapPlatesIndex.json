@@ -3842,6 +3842,33 @@
     }
   },
   {
+    "file": "nls_1888_1913_os_six_inch_2nd_ed_hazelhurst.png",
+    "caption": "1888–1913 Ordnance Survey Six-Inch 2nd Edition sheet centred on Hazelhurst Aqueduct, Hazelhurst Locks, and the Upper Caldon Canal",
+    "alt": "Stitched 1888–1913 Ordnance Survey Six-Inch Second Edition historic map sheet depicting Hazelhurst Aqueduct, the Caldon Canal Leek Branch, Denford, Wall Grange, and Cheddleton Park",
+    "category": "Maps & Aerials",
+    "source": "National Library of Scotland / Ordnance Survey",
+    "archiveRef": "OS Six-Inch 2nd Ed. Hazelhurst & Upper Caldon (z15 x16193–16197 y10660–10663)",
+    "sourceId": "nls_os_maps",
+    "date": "1888–1913",
+    "creator": "Ordnance Survey (National Library of Scotland OS Six-inch 2nd edition 1888–1913)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://maps.nls.uk/geo/explore/#zoom=16&lat=53.02656&lon=-2.15276&layers=168&b=1",
+    "v": {
+      "480": "12bae8b5",
+      "800": "69232029",
+      "w": 1280,
+      "h": 1024,
+      "p": "p",
+      "f": "160a54e7",
+      "a": {
+        "480": "aa10a872",
+        "800": "0dfbf47d",
+        "f": "d58db52e"
+      }
+    }
+  },
+  {
     "file": "nls_1888_1913_os_six_inch_2nd_ed_regional.png",
     "caption": "1888–1913 Ordnance Survey Six-Inch 2nd Edition regional mosaic spanning Hartshill, Hanley, Bucknall, Milton, Berry Hill, and Norton-in-the-Moors",
     "alt": "Stitched 1888–1913 Ordnance Survey Six-Inch Second Edition regional map covering Hartshill, Hanley, Bucknall, Milton, Berry Hill, and Norton-in-the-Moors",

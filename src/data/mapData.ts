@@ -229,7 +229,7 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     imageFile: 'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
     bounds: [
       [52.988337, -2.219238],
-      [53.067627, -2.109375],
+      [53.094024, -2.043457],
     ],
     sheetMode: 'mosaic',
     sheets: [
@@ -248,6 +248,15 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
         bounds: [
           [53.021392, -2.164307],
           [53.034607, -2.136841],
+        ],
+      },
+      {
+        imageFile: 'nls_1888_1913_os_six_inch_2nd_ed_hazelhurst.png',
+        label:
+          '1888–1913 OS Six-Inch 2nd Ed. Hazelhurst Aqueduct, Locks & Upper Caldon Canal Plate',
+        bounds: [
+          [53.067627, -2.098389],
+          [53.094024, -2.043457],
         ],
       },
     ],

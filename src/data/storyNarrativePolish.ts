@@ -684,6 +684,76 @@ export const STORY_SAME_PLACE_COMPARISONS: Readonly<
         'Although modern electric pumps and reservoirs took over from steam-driven beam engines, the ornate Victorian pumping house still stands beside the canal as a monument to the 1847 waterworks.',
     },
   ],
+  'norton-in-the-moors-and-st-bartholomews': [
+    {
+      pairId: 'norton-st-bartholomews-church-1896-2022',
+      whatYouAreLookingAt:
+        'St Bartholomew’s parish church on the Norton-in-the-Moors ridge—captured in 1896 before its First World War chancel rebuild, and photographed again in April 2022.',
+      whyItChanged:
+        'Architect J. H. Beckett extended the stone chancel and south chapel during the First World War, while the surrounding moorland lanes matured into leafy parish grounds around the listed church.',
+    },
+  ],
+  'etruria-hall-wedgwood-and-1930-pageant': [
+    {
+      pairId: 'etruria-hall-wedgwood-frontage',
+      whatYouAreLookingAt:
+        'Josiah Wedgwood’s hilltop Georgian mansion at Etruria Hall—shown in an early nineteenth-century engraving and again as the restored Grade II* listed frontage.',
+      whyItChanged:
+        'After steelworks and coal spoil scarred the valley below for over a century, the 1986 National Garden Festival reclamation restored Etruria Hall’s parkland setting and red-brick symmetry.',
+    },
+  ],
+  'corridor-hartshill-infirmary-and-workhouse': [
+    {
+      pairId: 'hartshill-royal-infirmary-1960-2015',
+      whatYouAreLookingAt:
+        'The North Staffordshire Royal Infirmary on the Hartshill ridge—photographed in 1960–1961 during its post-war NHS peak and again in April 2015 as Corporate Services.',
+      whyItChanged:
+        'When acute hospital care consolidated onto the modern Royal Stoke site nearby, parts of the historic Hartshill pavilion campus closed or shifted to administrative and heritage use.',
+    },
+  ],
+  'corridor-breweries-bakeries-and-markets': [
+    {
+      pairId: 'brewery-street-hanley-1963-2000',
+      whatYouAreLookingAt:
+        'Brewery Street in central Hanley—recorded by Bert Bentley in October 1963 amid old brick trade premises and revisited around 2000.',
+      whyItChanged:
+        'Post-war redevelopment and modern commercial blocks replaced many of the small Victorian brewery yards and cramped bakehouses that once lined Hanley’s side streets.',
+    },
+    {
+      pairId: 'hanley-market-square-1934-2012',
+      whatYouAreLookingAt:
+        'Hanley Market Square at the heart of the Six Towns—photographed around 1934 with open market crowds and again as pedestrianised Upper Market Square in January 2012.',
+      whyItChanged:
+        'Motor traffic was cleared from the square in favour of wide stone paving, modern shopfronts, and indoor market halls, yet the civic meeting space still anchors Hanley trade.',
+    },
+  ],
+  'lime-kiln-junction-road-safety': [
+    {
+      pairId: 'finney-gardens-corridor',
+      whatYouAreLookingAt:
+        'The A52 Werrington Road approach descending past Finney Gardens toward Lime Kiln lights—captured by Bert Bentley in October 1964 and again in June 2015.',
+      whyItChanged:
+        'Heavier commuter flows prompted road widening, clearer lane markings, and modern signal controls along the same Bucknall approach that residents warned about in the 1950s.',
+    },
+  ],
+  'corridor-secondary-nursery-catholic-schools': [
+    {
+      pairId: 'st-benedict-abbey-hulton-1963-2006',
+      whatYouAreLookingAt:
+        'Our Lady and St Benedict Roman Catholic Church and parish school campus on Abbey Lane, Abbey Hulton—photographed in October 1963 and again in July 2006.',
+      whyItChanged:
+        'Built to serve the fast-growing interwar and post-war Abbey Hulton estates, the parish church and neighbouring school grounds matured into a settled brick neighbourhood landmark.',
+    },
+  ],
+  'potteries-unrest-1842-and-clean-air': [
+    {
+      pairId: 'leek-road-a52-corridor',
+      whatYouAreLookingAt:
+        'The Leek Road (A52) turnpike corridor climbing past Ivy House—shown with a Stonier’s double-decker bus in July 1979 and as the widened modern carriageway in July 2014.',
+      whyItChanged:
+        'After decades of parliamentary pressure over narrow bottlenecks and casualties between Stoke, Bucknall, and Milton, road widening and modernised crossings reshaped the historic turnpike.',
+    },
+  ],
 };
 
 /**
@@ -924,6 +994,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Seeing a full-length narrowboat thread a tight stone arch shows why canal builders had to add winding holes and milemarkers along the cut.',
     },
+    {
+      file: 'geograph_2019_caldon_canal_pipe_bridge_milton_6372256.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'A steel utility pipe bridge spanning the Caldon Canal and towpath near Milton in 2019.',
+      whyItMatters:
+        'Crossings like this show the constant practical engineering needed to keep water, utilities, and narrowboats moving together across a mined valley.',
+    },
   ],
   'northwood-park-schools-and-loop-line': [
     {
@@ -1075,6 +1153,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Highlights the historic reversal: the coal railway above had closed, while the rescued canal below thrived as a protected greenway.',
     },
+    {
+      file: 'geograph_2015_botany_bay_bridge_northwood_6868779.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'Botany Bay Bridge arching across the restored Caldon Canal towpath at Northwood in 2015.',
+      whyItMatters:
+        'Protected within the Caldon Canal Conservation Area, historic crossings like Botany Bay Bridge show why volunteers and councils fought to keep the waterway open.',
+    },
+    {
+      file: 'commons_2019_caldon_canal_pasture_norton_6379085.jpg',
+      paragraphIndex: 9,
+      whatItShows:
+        'The tree-lined Caldon Canal winding past open green grazing pasture near Norton-in-the-Moors in September 2019.',
+      whyItMatters:
+        'This rural stretch illustrates how the conservation corridor links industrial Stoke-on-Trent straight into the open moorland edge of North Staffordshire.',
+    },
   ],
   'canal-milemarker-winding-hole': [
     {
@@ -1148,6 +1242,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The peaceful Bucknall hillside along Werrington Road (A52) in June 2015, moments from Heath House Lane.',
       whyItMatters:
         'Contrasts today’s quiet gardens and modern streets with the wartime blackout night when bombs fell behind Heath House Lane.',
+    },
+    {
+      file: 'geograph_2013_dickens_street_bucknall_3569394.jpg',
+      paragraphIndex: 2,
+      whatItShows:
+        'Traditional red-brick terraced houses lining Dickens Street in Bucknall, photographed in 2013.',
+      whyItMatters:
+        'Streets of closely packed Bucknall terraces like this were where families dug backyard Anderson shelters when the wartime sirens sounded.',
     },
   ],
   'secret-wwi-gas-depot': [
@@ -1507,6 +1609,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: 'The 1880 brick facade of Smithfield Pottery Works on Mollart Street, Hanley.',
       whyItMatters:
         'While Meakin’s Eagle Pottery fell to bulldozers in 2004, neighbouring Victorian works like Smithfield preserve the scale of Hanley’s vanished potbanks.',
+    },
+    {
+      file: 'geograph_2024_falcon_pottery_hanley_7928002.jpg',
+      paragraphIndex: 6,
+      whatItShows:
+        'The surviving brick works frontage of the former Falcon Pottery in Hanley, photographed in 2024.',
+      whyItMatters:
+        'Standing just up from Eastwood and the Caldon Canal, Falcon Pottery’s brick walls preserve the working scale of Hanley’s specialist ceramic trade.',
     },
   ],
   'botteslow-eastwood-industrial-corridor': [
@@ -2150,6 +2260,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Carved medieval stonework fragments recovered from Hulton Abbey on display at the Potteries Museum and Art Gallery.',
       whyItMatters:
         'These weathered stone carvings are physical survivors of the wealthy Cistercian house whose abbots fought so fiercely over moorland estates.',
+    },
+    {
+      file: 'potteries_1880_abbey_hulton_map.jpg',
+      paragraphIndex: 8,
+      whatItShows:
+        'An 1880 Ordnance Survey map showing Hulton Abbey Farm and open rural fields across Abbey Hulton during the Sneyd estate era.',
+      whyItMatters:
+        'It shows how completely rural the old abbey lands remained in the late nineteenth century, more than three centuries after the monks surrendered the house.',
     },
   ],
   'bagnall-and-corridor-churches': [
@@ -3581,6 +3699,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Every stamped brick carried the Berry Hill name across the Potteries, produced from the deep marl beside the colliery and its pumping station.',
     },
+    {
+      file: 'geograph_2012_berryhill_landscape_3236163.jpg',
+      paragraphIndex: 3,
+      whatItShows:
+        'Wide green slopes across Berry Hill Fields in 2012, looking over the hillsides where pit families once gathered beside Berry Hill Farm.',
+      whyItMatters:
+        'Seeing the open contours of the ridge helps picture where colliery families built their hillside mission chapel above the working shafts.',
+    },
   ],
   'milton-fenton-manor-branch-railways': [
     {
@@ -3677,6 +3803,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'A June 2018 view looking down along the surviving railway corridor near Fenton Manor station.',
       whyItMatters:
         'This quiet stretch near Fenton Manor is part of the line that lost its Stoke-to-Leek passenger trains overnight in 1956.',
+    },
+    {
+      file: 'geograph_2024_former_stoke_leek_railway_bridge_milton_7770130.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'Surviving masonry abutments of the former Stoke-on-Trent to Leek railway bridge at Milton, photographed in 2024.',
+      whyItMatters:
+        'Long after the rails were lifted, heavy stone bridgework at Milton still marks the path of the North Staffordshire Railway’s valley branch lines.',
     },
   ],
   'street-rails-to-motor-buses-pet-pmt': [
@@ -3878,6 +4012,22 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         '2010 photograph of the Botteslow Arms public house and Sid’s Shop on the Leek Road corridor.',
       whyItMatters:
         'Captures the enduring everyday pairing of neighbourhood pub and corner provision shop along Leek Road.',
+    },
+    {
+      file: 'geograph_2026_the_tontines_hanley_8455828.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The Tontines historic commercial corner in central Hanley, standing close to the town’s Victorian brewing and trading streets.',
+      whyItMatters:
+        'Surviving corner buildings like this preserve the scale of the commercial streets where local brewers, bakers, and shopkeepers served the Six Towns.',
+    },
+    {
+      file: 'commons_2018_market_square_hanley_5958315.jpg',
+      paragraphIndex: 4,
+      whatItShows:
+        'Hanley Market Square looking across the open civic plaza and historic trading frontages in October 2018.',
+      whyItMatters:
+        'Right before the Six Towns federated in 1910, Hanley’s market square and nearby bakehouses formed the busiest food-trading hub in North Staffordshire.',
     },
   ],
   'corridor-hartshill-infirmary-and-workhouse': [
@@ -4973,6 +5123,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whyItMatters:
         'Marks the Werrington Road neighbourhood where Bucknall’s 1972 Church Hall baby clinic ran and the 1974 Smoke Control Order cleared coal smoke.',
     },
+    {
+      file: 'commons_2007_nsri_maternity_unit_2464623.jpg',
+      paragraphIndex: 5,
+      whatItShows:
+        'The Maternity Unit at the North Staffordshire Royal Infirmary in Hartshill, photographed in February 2007.',
+      whyItMatters:
+        'Under the new NHS after 1948, district midwives in Bucknall worked closely with Hartshill’s hospital maternity wards whenever mothers needed specialist care.',
+    },
   ],
   'lime-kiln-junction-road-safety': [
     {
@@ -4990,6 +5148,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'July 2014 photograph (Geograph 4068561) along the Leek Road and A52 approach feeding directly into Lime Kiln Junction.',
       whyItMatters:
         'Illustrates the busy arterial corridor studied in Stoke-on-Trent City Council road-safety assessments from 2005 to 2026.',
+    },
+    {
+      file: 'geograph_2015_bus_stop_shelter_a52_bucknall_4578295.jpg',
+      paragraphIndex: 0,
+      whatItShows:
+        'A roadside commuter bus stop shelter beside the A52 Werrington Road approach through Bucknall in 2015.',
+      whyItMatters:
+        'Every day, buses and commuters still funnel down this A52 approach straight into the four-arm bottleneck at Lime Kiln lights.',
     },
   ],
 };
