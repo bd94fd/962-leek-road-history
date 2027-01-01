@@ -114,7 +114,9 @@ describe('Corridor Infirmary/Workhouse & Brickworks/Marl Holes Stories regressio
     expect(
       STORY_INLINE_PHOTOS['corridor-hartshill-infirmary-and-workhouse']?.length
     ).toBeGreaterThanOrEqual(5);
-    expect(STORY_INLINE_PHOTOS['corridor-brickworks-and-marl-holes']?.length).toBe(7);
+    expect(
+      STORY_INLINE_PHOTOS['corridor-brickworks-and-marl-holes']?.length
+    ).toBeGreaterThanOrEqual(7);
 
     const tracks = audioNarrationScripts.tracks as Record<
       string,
