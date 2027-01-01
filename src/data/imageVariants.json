@@ -4514,6 +4514,15 @@
       "f": "e8930512"
     }
   },
+  "commons_2006_goodwin_jiangyin_cable_band.jpg": {
+    "w": 420,
+    "h": 336,
+    "p": "p",
+    "f": "50cade22",
+    "a": {
+      "f": "d0b1ac54"
+    }
+  },
   "commons_2006_hanley_park_lake_129296.jpg": {
     "w": 640,
     "h": 480,
@@ -4803,6 +4812,23 @@
       "f": "c37d7f91"
     }
   },
+  "commons_2007_nsri_maternity_unit_2464623.jpg": {
+    "480": "98442adc",
+    "800": "61ac9551",
+    "1200": "1500ace1",
+    "1600": "15449871",
+    "w": 2400,
+    "h": 1807,
+    "p": "p",
+    "f": "d33a5076",
+    "a": {
+      "480": "797dad44",
+      "800": "d8409c6d",
+      "1200": "034caaaf",
+      "1600": "08f4d9dc",
+      "f": "09d02d25"
+    }
+  },
   "commons_2007_preserved_bottle_kilns_hanley_staffordshire_geog.jpg": {
     "w": 640,
     "h": 446,
@@ -4933,6 +4959,15 @@
       "800": "db18f331",
       "1200": "1ddc8dc4",
       "f": "3d2792b5"
+    }
+  },
+  "commons_2008_north_staffs_medical_institute_940925.jpg": {
+    "w": 640,
+    "h": 457,
+    "p": "p",
+    "f": "a5c87c6f",
+    "a": {
+      "f": "9c005c74"
     }
   },
   "commons_2008_old_milemarker_by_the_caldon_canal_etruria_junct.jpg": {
@@ -6092,6 +6127,21 @@
       "f": "93f4d5f4"
     }
   },
+  "commons_2012_upper_market_square_hanley_2765330.jpg": {
+    "480": "1c365b12",
+    "800": "4aca5598",
+    "1200": "ceda3164",
+    "w": 1280,
+    "h": 960,
+    "p": "p",
+    "f": "2bea778f",
+    "a": {
+      "480": "dfc383a9",
+      "800": "4dc42aed",
+      "1200": "e74cd13c",
+      "f": "626df928"
+    }
+  },
   "commons_2012_victoria_hall_hanley_3179390.jpg": {
     "480": "09014092",
     "800": "e0313d38",
@@ -7219,6 +7269,23 @@
       "f": "c93dbb6d"
     }
   },
+  "commons_2015_nsri_corporate_services_4457891.jpg": {
+    "480": "6160a399",
+    "800": "5c2808e6",
+    "1200": "f4027f12",
+    "1600": "e62ef114",
+    "w": 2400,
+    "h": 1800,
+    "p": "p",
+    "f": "37a3e0b3",
+    "a": {
+      "480": "91599a56",
+      "800": "d77bebc9",
+      "1200": "8f1b2de7",
+      "1600": "8523f2d1",
+      "f": "c1ddc021"
+    }
+  },
   "commons_2015_pipe_bridge_caldon_canal_milton_6868628.jpg": {
     "480": "ae9813fc",
     "800": "6e925d79",
@@ -8311,6 +8378,19 @@
       "f": "7dde7f1e"
     }
   },
+  "commons_2018_market_square_hanley_5958315.jpg": {
+    "480": "ed1fbe81",
+    "800": "775bda12",
+    "w": 1024,
+    "h": 714,
+    "p": "p",
+    "f": "9250bae8",
+    "a": {
+      "480": "cf31a8d1",
+      "800": "3d1a6770",
+      "f": "4463344e"
+    }
+  },
   "commons_2018_mill_farm_railway_bridge_14a_5748234.jpg": {
     "480": "cc9d9d2b",
     "800": "4542da75",
@@ -8698,6 +8778,21 @@
       "800": "47c974e9",
       "1200": "8ed581fe",
       "f": "a7b4aa2b"
+    }
+  },
+  "commons_2019_caldon_canal_pasture_norton_6379085.jpg": {
+    "480": "f6320cfa",
+    "800": "d0cda552",
+    "1200": "6e0e07ec",
+    "w": 1440,
+    "h": 1080,
+    "p": "p",
+    "f": "1037c8c4",
+    "a": {
+      "480": "a407fe37",
+      "800": "cf140d75",
+      "1200": "5202afd4",
+      "f": "00069922"
     }
   },
   "commons_2019_caldon_canal_south_of_milton_6372231.jpg": {
@@ -18237,6 +18332,15 @@
       "f": "3f82c678"
     }
   },
+  "geograph_2012_berryhill_landscape_3236163.jpg": {
+    "w": 640,
+    "h": 360,
+    "p": "p",
+    "f": "c6027a97",
+    "a": {
+      "f": "ca73ae2f"
+    }
+  },
   "geograph_2012_eastwood_football_ground_3236172.jpg": {
     "w": 640,
     "h": 360,
@@ -18271,6 +18375,15 @@
     "f": "00773c0b",
     "a": {
       "f": "f62feb79"
+    }
+  },
+  "geograph_2013_dickens_street_bucknall_3569394.jpg": {
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "b82b65f2",
+    "a": {
+      "f": "ac9185d4"
     }
   },
   "geograph_2014_a_bend_in_dividy_road_a5272_4068646.jpg": {
@@ -18352,6 +18465,24 @@
     "f": "408dab2d",
     "a": {
       "f": "cf380d18"
+    }
+  },
+  "geograph_2015_botany_bay_bridge_northwood_6868779.jpg": {
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "aedce405",
+    "a": {
+      "f": "f0284289"
+    }
+  },
+  "geograph_2015_bus_stop_shelter_a52_bucknall_4578295.jpg": {
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "0b6118ad",
+    "a": {
+      "f": "41e6d4f0"
     }
   },
   "geograph_2015_caldon_canal_near_northwood_stoke_5579824.jpg": {
@@ -18498,6 +18629,15 @@
       "f": "ff309b86"
     }
   },
+  "geograph_2019_caldon_canal_pipe_bridge_milton_6372256.jpg": {
+    "w": 640,
+    "h": 427,
+    "p": "p",
+    "f": "72026811",
+    "a": {
+      "f": "a2e25c16"
+    }
+  },
   "geograph_2019_caldon_canal_south_east_of_hanley_in_sto_6370225.jpg": {
     "w": 640,
     "h": 427,
@@ -18624,6 +18764,24 @@
       "f": "664240ea"
     }
   },
+  "geograph_2024_falcon_pottery_hanley_7928002.jpg": {
+    "w": 640,
+    "h": 443,
+    "p": "p",
+    "f": "e3da0210",
+    "a": {
+      "f": "bd3dd40a"
+    }
+  },
+  "geograph_2024_former_stoke_leek_railway_bridge_milton_7770130.jpg": {
+    "w": 640,
+    "h": 480,
+    "p": "p",
+    "f": "1062e044",
+    "a": {
+      "f": "43029115"
+    }
+  },
   "geograph_2024_former_town_hall_hanley_7739150.jpg": {
     "w": 640,
     "h": 485,
@@ -18631,6 +18789,15 @@
     "f": "7c201a0d",
     "a": {
       "f": "324fb680"
+    }
+  },
+  "geograph_2024_golden_cup_inn_hanley_7928024.jpg": {
+    "w": 640,
+    "h": 475,
+    "p": "p",
+    "f": "1e73c309",
+    "a": {
+      "f": "f0a6b716"
     }
   },
   "geograph_2024_st_john_the_evangelist_hanley_7745120.jpg": {
@@ -18733,6 +18900,15 @@
     "f": "385136cc",
     "a": {
       "f": "b1cf661c"
+    }
+  },
+  "geograph_2026_the_tontines_hanley_8455828.jpg": {
+    "w": 640,
+    "h": 441,
+    "p": "p",
+    "f": "7734b49b",
+    "a": {
+      "f": "bff7debd"
     }
   },
   "geograph_2026_the_tontines_hanley_8455831.jpg": {
@@ -20244,6 +20420,19 @@
       "480": "5b00e6a6",
       "800": "ea55e193",
       "f": "d2533c40"
+    }
+  },
+  "nls_1888_1913_os_six_inch_2nd_ed_hazelhurst.png": {
+    "480": "12bae8b5",
+    "800": "69232029",
+    "w": 1280,
+    "h": 1024,
+    "p": "p",
+    "f": "160a54e7",
+    "a": {
+      "480": "aa10a872",
+      "800": "0dfbf47d",
+      "f": "d58db52e"
     }
   },
   "nls_1888_1913_os_six_inch_2nd_ed_regional.png": {
@@ -31541,6 +31730,19 @@
       "f": "db1ea3df"
     }
   },
+  "potteries_1880_abbey_hulton_map.jpg": {
+    "480": "b784f568",
+    "800": "4fb96514",
+    "w": 1102,
+    "h": 687,
+    "p": "p",
+    "f": "30e4726b",
+    "a": {
+      "480": "a60ab7ca",
+      "800": "c1eac236",
+      "f": "b330fc4b"
+    }
+  },
   "potteries_1880_os_hanley_bucknall_colliery.png": {
     "480": "5e5bbead",
     "800": "13cd2ca7",
@@ -38150,15 +38352,6 @@
       "480": "68903910",
       "800": "1555800e",
       "f": "9713b997"
-    }
-  },
-  "commons_2006_goodwin_jiangyin_cable_band.jpg": {
-    "w": 420,
-    "h": 336,
-    "p": "p",
-    "f": "50cade22",
-    "a": {
-      "f": "d0b1ac54"
     }
   }
 }

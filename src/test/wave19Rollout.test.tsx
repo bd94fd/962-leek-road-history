@@ -227,7 +227,7 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     const sixInch = LOCAL_MAP_PLATES['nls-6inch'];
     expect(sixInch.imageFile).toBe('nls_1888_1913_os_six_inch_2nd_ed_corridor.png');
     expect(sixInch.sheetMode).toBe('mosaic');
-    expect(sixInch.sheets).toHaveLength(2);
+    expect(sixInch.sheets).toHaveLength(3);
     expect(sixInch.sheets?.[1].bounds[1][0]).toBe(53.034607);
 
     expect(LOCAL_MAP_PLATES['nls-6inch-1st'].imageFile).toBe(

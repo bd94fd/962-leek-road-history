@@ -23573,4 +23573,159 @@ export const MEDIA_SOURCES = {
     accessNote:
       'CC BY-SA 2.0 by Goodwin Steel Castings (8 September 2006, Ivy House Foundry, Hanley). Shows an engineer measuring a 12-bolt, 1,800 mm machined steel cable band assembly prior to packing for the Jiangyin Suspension Bridge in China.',
   },
+  commons_2015_nsri_corporate_services_4457891: {
+    id: 'commons_2015_nsri_corporate_services_4457891',
+    label:
+      'North Staffordshire Royal Infirmary: Corporate Services, Hartshill (22 April 2015, Jonathan Hutchins, Geograph 4457891)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4457891 (53.005529, -2.20105)',
+    url: 'https://commons.wikimedia.org/wiki/File:North_Staffordshire_Royal_Infirmary,_Corporate_Services_-_geograph.org.uk_-_4457891.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Jonathan Hutchins (22 April 2015). Hartshill hospital corridor heritage context.',
+  },
+  commons_2007_nsri_maternity_unit_2464623: {
+    id: 'commons_2007_nsri_maternity_unit_2464623',
+    label:
+      'Maternity Unit, North Staffordshire Royal Infirmary, Hartshill (21 February 2007, Carl Farnell, Geograph 2464623)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2464623 (53.004915, -2.212016)',
+    url: 'https://commons.wikimedia.org/wiki/File:Maternity_Unit,_North_Staffordshire_Royal_Infirmary_-_geograph.org.uk_-_2464623.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Carl Farnell (21 February 2007). Hartshill maternity hospital heritage context.',
+  },
+  commons_2008_north_staffs_medical_institute_940925: {
+    id: 'commons_2008_north_staffs_medical_institute_940925',
+    label:
+      'North Staffordshire Medical Institute, Hartshill (29 August 2008, Simon Huguet, Geograph 940925)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 940925 (53.00884, -2.2038)',
+    url: 'https://commons.wikimedia.org/wiki/File:North_Staffordshire_Medical_Institute_-_geograph.org.uk_-_940925.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Simon Huguet (29 August 2008). Medical teaching and conference centre at Hartshill.',
+  },
+  commons_2012_upper_market_square_hanley_2765330: {
+    id: 'commons_2012_upper_market_square_hanley_2765330',
+    label: 'Upper Market Square, Hanley (14 January 2012, Stephen McKay, Geograph 2765330)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2765330 (53.02601, -2.174697)',
+    url: 'https://commons.wikimedia.org/wiki/File:Upper_Market_Square,_Hanley_-_geograph.org.uk_-_2765330.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Stephen McKay (14 January 2012). Hanley Market Square Then & Now comparison view.',
+  },
+  commons_2018_market_square_hanley_5958315: {
+    id: 'commons_2018_market_square_hanley_5958315',
+    label: 'Market Square, Hanley (29 October 2018, Phil and Juliette Platt, Geograph 5958315)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 5958315 (53.025832, -2.174845)',
+    url: 'https://commons.wikimedia.org/wiki/File:Market_Square,_Hanley_-_geograph.org.uk_-_5958315.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Phil and Juliette Platt (29 October 2018). Hanley market and civic retail heritage context.',
+  },
+  commons_2019_caldon_canal_pasture_norton_6379085: {
+    id: 'commons_2019_caldon_canal_pasture_norton_6379085',
+    label:
+      'Canal and pasture near Norton-in-the-Moors (12 September 2019, Roger D Kidd, Geograph 6379085)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6379085 (53.056876, -2.151099)',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_and_pasture_near_Norton-in-the-Moors_-_geograph.org.uk_-_6379085.jpg',
+    accessNote:
+      'CC BY-SA 2.0 by Roger D Kidd (12 September 2019). Caldon Canal rural valley near Norton-in-the-Moors.',
+  },
+  geograph_2024_7770130: {
+    id: 'geograph_2024_7770130',
+    label:
+      'Geograph 7770130 (2024, Andrew Abbott): Former Stoke–Leek railway bridge at Milton (SJ9050)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7770130 (SJ9050)',
+    url: 'https://www.geograph.org.uk/photo/7770130',
+    accessNote:
+      'CC BY-SA 2.0 by Andrew Abbott (2024). Former North Staffordshire Railway branch bridge at Milton.',
+  },
+  geograph_2019_6372256: {
+    id: 'geograph_2019_6372256',
+    label: 'Geograph 6372256 (2019, Roger D Kidd): Caldon Canal pipe bridge near Milton (SJ8950)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6372256 (SJ8950)',
+    url: 'https://www.geograph.org.uk/photo/6372256',
+    accessNote: 'CC BY-SA 2.0 by Roger D Kidd (2019). Caldon Canal utility crossing near Milton.',
+  },
+  geograph_2015_6868779: {
+    id: 'geograph_2015_6868779',
+    label:
+      'Geograph 6868779 (2015, Roger D Kidd): Botany Bay Bridge on the Caldon Canal, Northwood (SJ8948)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6868779 (SJ8948)',
+    url: 'https://www.geograph.org.uk/photo/6868779',
+    accessNote:
+      'CC BY-SA 2.0 by Roger D Kidd (2015). Botany Bay Bridge within the Caldon Canal corridor at Northwood.',
+  },
+  geograph_2012_3236163: {
+    id: 'geograph_2012_3236163',
+    label:
+      'Geograph 3236163 (2012, Moston-Harratt): Berry Hill landscape across reclaimed colliery slopes (SJ8946)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3236163 (SJ8946)',
+    url: 'https://www.geograph.org.uk/photo/3236163',
+    accessNote: 'CC BY-SA 2.0 by Moston-Harratt (2012). Reclaimed slopes of Berry Hill Fields.',
+  },
+  geograph_2013_3569394: {
+    id: 'geograph_2013_3569394',
+    label: 'Geograph 3569394 (2013, David Weston): Dickens Street, Bucknall (SJ9147)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 3569394 (SJ9147)',
+    url: 'https://www.geograph.org.uk/photo/3569394',
+    accessNote: 'CC BY-SA 2.0 by David Weston (2013). Bucknall village terraced streetscape.',
+  },
+  geograph_2015_4578295: {
+    id: 'geograph_2015_4578295',
+    label:
+      'Geograph 4578295 (2015, JThomas): A52 Werrington Road bus stop shelter, Bucknall (SJ9147)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 4578295 (SJ9147)',
+    url: 'https://www.geograph.org.uk/photo/4578295',
+    accessNote:
+      'CC BY-SA 2.0 by JThomas (2015). A52 Werrington Road commuter transport corridor in Bucknall.',
+  },
+  geograph_2026_8455828: {
+    id: 'geograph_2026_8455828',
+    label: 'Geograph 8455828 (2026, Alan Murray-Rust): The Tontines, Hanley (SJ8847)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 8455828 (SJ8847)',
+    url: 'https://www.geograph.org.uk/photo/8455828',
+    accessNote:
+      'CC BY-SA 2.0 by Alan Murray-Rust (2026). Historic commercial corner in Hanley town centre.',
+  },
+  geograph_2024_7928024: {
+    id: 'geograph_2024_7928024',
+    label: 'Geograph 7928024 (2024, Jonathan Hutchins): Golden Cup Inn, Hanley (SJ8848)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7928024 (SJ8848)',
+    url: 'https://www.geograph.org.uk/photo/7928024',
+    accessNote:
+      'CC BY-SA 2.0 by Jonathan Hutchins (2024). Traditional Hanley street-corner public house.',
+  },
+  geograph_2024_7928002: {
+    id: 'geograph_2024_7928002',
+    label: 'Geograph 7928002 (2024, Jonathan Hutchins): Falcon Pottery, Hanley (SJ8848)',
+    repository: 'Geograph Britain and Ireland',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 7928002 (SJ8848)',
+    url: 'https://www.geograph.org.uk/photo/7928002',
+    accessNote:
+      'CC BY-SA 2.0 by Jonathan Hutchins (2024). Former Falcon Pottery brick works frontage in Hanley.',
+  },
 } as const satisfies Record<string, SourceRecord>;
