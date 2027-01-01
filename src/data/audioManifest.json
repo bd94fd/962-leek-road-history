@@ -136,126 +136,126 @@
     "story:turnpike-road-and-buses": {
       "male": {
         "src": "/audio/male/story-turnpike-road-and-buses.mp3",
-        "durationSec": 290.22,
+        "durationSec": 291.37,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.69
+            "endSec": 4.03
           },
           {
-            "startSec": 5.29,
-            "endSec": 27.5
+            "startSec": 4.63,
+            "endSec": 22.57
           },
           {
-            "startSec": 27.92,
-            "endSec": 47.28
+            "startSec": 22.99,
+            "endSec": 45.58
           },
           {
-            "startSec": 47.7,
-            "endSec": 65.0
+            "startSec": 46.0,
+            "endSec": 63.56
           },
           {
-            "startSec": 65.42,
-            "endSec": 84.75
+            "startSec": 63.98,
+            "endSec": 83.22
           },
           {
-            "startSec": 85.17,
-            "endSec": 114.7
+            "startSec": 83.64,
+            "endSec": 113.56
           },
           {
-            "startSec": 115.12,
-            "endSec": 144.45
+            "startSec": 113.98,
+            "endSec": 142.95
           },
           {
-            "startSec": 144.87,
-            "endSec": 163.56
+            "startSec": 143.37,
+            "endSec": 162.51
           },
           {
-            "startSec": 163.98,
-            "endSec": 184.25
+            "startSec": 162.93,
+            "endSec": 183.31
           },
           {
-            "startSec": 184.67,
-            "endSec": 206.87
+            "startSec": 183.73,
+            "endSec": 204.1
           },
           {
-            "startSec": 207.29,
-            "endSec": 224.87
+            "startSec": 204.52,
+            "endSec": 222.19
           },
           {
-            "startSec": 225.29,
-            "endSec": 254.8
+            "startSec": 222.61,
+            "endSec": 253.95
           },
           {
-            "startSec": 255.22,
-            "endSec": 274.04
+            "startSec": 254.37,
+            "endSec": 273.59
           },
           {
-            "startSec": 274.46,
-            "endSec": 290.22
+            "startSec": 274.01,
+            "endSec": 291.37
           }
         ],
         "revision": 7
       },
       "female": {
         "src": "/audio/female/story-turnpike-road-and-buses.mp3",
-        "durationSec": 273.86,
+        "durationSec": 266.33,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.73
+            "endSec": 3.22
           },
           {
-            "startSec": 4.33,
-            "endSec": 23.76
+            "startSec": 3.82,
+            "endSec": 20.54
           },
           {
-            "startSec": 24.18,
-            "endSec": 44.46
+            "startSec": 20.96,
+            "endSec": 43.04
           },
           {
-            "startSec": 44.88,
-            "endSec": 61.18
+            "startSec": 43.46,
+            "endSec": 59.33
           },
           {
-            "startSec": 61.6,
-            "endSec": 78.71
+            "startSec": 59.75,
+            "endSec": 75.84
           },
           {
-            "startSec": 79.13,
-            "endSec": 105.46
+            "startSec": 76.26,
+            "endSec": 102.67
           },
           {
-            "startSec": 105.88,
-            "endSec": 133.55
+            "startSec": 103.09,
+            "endSec": 130.65
           },
           {
-            "startSec": 133.97,
-            "endSec": 153.3
+            "startSec": 131.07,
+            "endSec": 149.68
           },
           {
-            "startSec": 153.72,
-            "endSec": 173.49
+            "startSec": 150.1,
+            "endSec": 169.71
           },
           {
-            "startSec": 173.91,
-            "endSec": 194.69
+            "startSec": 170.13,
+            "endSec": 189.43
           },
           {
-            "startSec": 195.11,
-            "endSec": 212.15
+            "startSec": 189.85,
+            "endSec": 206.47
           },
           {
-            "startSec": 212.57,
-            "endSec": 240.86
+            "startSec": 206.89,
+            "endSec": 233.94
           },
           {
-            "startSec": 241.28,
-            "endSec": 259.22
+            "startSec": 234.36,
+            "endSec": 251.83
           },
           {
-            "startSec": 259.64,
-            "endSec": 273.86
+            "startSec": 252.25,
+            "endSec": 266.33
           }
         ],
         "revision": 7
@@ -264,118 +264,118 @@
     "story:narrowboats-caldon-canal": {
       "male": {
         "src": "/audio/male/story-narrowboats-caldon-canal.mp3",
-        "durationSec": 211.8,
+        "durationSec": 227.89,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.24
+            "startSec": 0.0,
+            "endSec": 4.52
           },
           {
-            "startSec": 4.84,
-            "endSec": 22.72
+            "startSec": 5.12,
+            "endSec": 23.0
           },
           {
-            "startSec": 23.14,
-            "endSec": 36.84
+            "startSec": 23.42,
+            "endSec": 37.09
           },
           {
-            "startSec": 37.26,
-            "endSec": 52.89
+            "startSec": 37.51,
+            "endSec": 61.0
           },
           {
-            "startSec": 53.31,
-            "endSec": 70.74
+            "startSec": 61.42,
+            "endSec": 78.46
           },
           {
-            "startSec": 71.16,
-            "endSec": 89.21
+            "startSec": 78.88,
+            "endSec": 100.28
           },
           {
-            "startSec": 89.63,
-            "endSec": 108.83
+            "startSec": 100.7,
+            "endSec": 118.51
           },
           {
-            "startSec": 109.25,
-            "endSec": 126.7
+            "startSec": 118.93,
+            "endSec": 144.54
           },
           {
-            "startSec": 127.12,
-            "endSec": 140.02
+            "startSec": 144.96,
+            "endSec": 158.03
           },
           {
-            "startSec": 140.44,
-            "endSec": 156.83
+            "startSec": 158.45,
+            "endSec": 174.41
           },
           {
-            "startSec": 157.25,
-            "endSec": 175.7
+            "startSec": 174.83,
+            "endSec": 193.47
           },
           {
-            "startSec": 176.12,
-            "endSec": 194.38
+            "startSec": 193.89,
+            "endSec": 211.45
           },
           {
-            "startSec": 194.8,
-            "endSec": 211.8
+            "startSec": 211.87,
+            "endSec": 227.89
           }
         ],
         "revision": 4
       },
       "female": {
         "src": "/audio/female/story-narrowboats-caldon-canal.mp3",
-        "durationSec": 199.87,
+        "durationSec": 217.58,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.26
+            "startSec": 0.0,
+            "endSec": 4.03
           },
           {
-            "startSec": 4.86,
-            "endSec": 21.73
+            "startSec": 4.63,
+            "endSec": 21.7
           },
           {
-            "startSec": 22.15,
-            "endSec": 34.46
+            "startSec": 22.12,
+            "endSec": 34.47
           },
           {
-            "startSec": 34.88,
-            "endSec": 50.96
+            "startSec": 34.89,
+            "endSec": 57.46
           },
           {
-            "startSec": 51.38,
-            "endSec": 67.15
+            "startSec": 57.88,
+            "endSec": 74.17
           },
           {
-            "startSec": 67.57,
-            "endSec": 84.56
+            "startSec": 74.59,
+            "endSec": 95.61
           },
           {
-            "startSec": 84.98,
-            "endSec": 103.33
+            "startSec": 96.03,
+            "endSec": 114.22
           },
           {
-            "startSec": 103.75,
-            "endSec": 119.94
+            "startSec": 114.64,
+            "endSec": 138.84
           },
           {
-            "startSec": 120.36,
-            "endSec": 132.58
+            "startSec": 139.26,
+            "endSec": 151.88
           },
           {
-            "startSec": 133,
-            "endSec": 148.74
+            "startSec": 152.3,
+            "endSec": 167.66
           },
           {
-            "startSec": 149.16,
-            "endSec": 166.35
+            "startSec": 168.08,
+            "endSec": 185.55
           },
           {
-            "startSec": 166.77,
-            "endSec": 182.94
+            "startSec": 185.97,
+            "endSec": 201.59
           },
           {
-            "startSec": 183.36,
-            "endSec": 199.87
+            "startSec": 202.01,
+            "endSec": 217.58
           }
         ],
         "revision": 4
@@ -488,102 +488,102 @@
     "story:statutory-heritage-caldon-and-abbey": {
       "male": {
         "src": "/audio/male/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 190.34,
+        "durationSec": 205.2,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.79
+            "startSec": 0.0,
+            "endSec": 3.66
           },
           {
-            "startSec": 4.39,
-            "endSec": 22.48
+            "startSec": 4.26,
+            "endSec": 22.93
           },
           {
-            "startSec": 22.9,
-            "endSec": 43.06
+            "startSec": 23.35,
+            "endSec": 41.35
           },
           {
-            "startSec": 43.48,
-            "endSec": 61.16
+            "startSec": 41.77,
+            "endSec": 57.87
           },
           {
-            "startSec": 61.58,
-            "endSec": 80.1
+            "startSec": 58.29,
+            "endSec": 86.62
           },
           {
-            "startSec": 80.52,
-            "endSec": 96.87
+            "startSec": 87.04,
+            "endSec": 103.18
           },
           {
-            "startSec": 97.29,
-            "endSec": 115.19
+            "startSec": 103.6,
+            "endSec": 122.84
           },
           {
-            "startSec": 115.61,
-            "endSec": 130.69
+            "startSec": 123.26,
+            "endSec": 146.36
           },
           {
-            "startSec": 131.11,
-            "endSec": 149.84
+            "startSec": 146.78,
+            "endSec": 165.49
           },
           {
-            "startSec": 150.26,
-            "endSec": 172.62
+            "startSec": 165.91,
+            "endSec": 188.33
           },
           {
-            "startSec": 173.04,
-            "endSec": 190.34
+            "startSec": 188.75,
+            "endSec": 205.2
           }
         ],
         "revision": 5
       },
       "female": {
         "src": "/audio/female/story-statutory-heritage-caldon-and-abbey.mp3",
-        "durationSec": 175.38,
+        "durationSec": 195.1,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.43
+            "startSec": 0.0,
+            "endSec": 3.45
           },
           {
-            "startSec": 4.03,
-            "endSec": 20.52
+            "startSec": 4.05,
+            "endSec": 21.31
           },
           {
-            "startSec": 20.94,
-            "endSec": 38.24
+            "startSec": 21.73,
+            "endSec": 39.9
           },
           {
-            "startSec": 38.66,
-            "endSec": 54.03
+            "startSec": 40.32,
+            "endSec": 55.98
           },
           {
-            "startSec": 54.45,
-            "endSec": 71.86
+            "startSec": 56.4,
+            "endSec": 82.98
           },
           {
-            "startSec": 72.28,
-            "endSec": 87.51
+            "startSec": 83.4,
+            "endSec": 99.31
           },
           {
-            "startSec": 87.93,
-            "endSec": 105.23
+            "startSec": 99.73,
+            "endSec": 117.03
           },
           {
-            "startSec": 105.65,
-            "endSec": 119.72
+            "startSec": 117.45,
+            "endSec": 139.53
           },
           {
-            "startSec": 120.14,
-            "endSec": 139.13
+            "startSec": 139.95,
+            "endSec": 158.23
           },
           {
-            "startSec": 139.55,
-            "endSec": 160.31
+            "startSec": 158.65,
+            "endSec": 179.02
           },
           {
-            "startSec": 160.73,
-            "endSec": 175.38
+            "startSec": 179.44,
+            "endSec": 195.1
           }
         ],
         "revision": 5
@@ -1784,142 +1784,142 @@
     "story:deep-pit-sneyd-and-mossfield-disasters": {
       "male": {
         "src": "/audio/male/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 343.96,
+        "durationSec": 360.51,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 5.16
+            "startSec": 0.0,
+            "endSec": 4.97
           },
           {
-            "startSec": 5.76,
-            "endSec": 31.22
+            "startSec": 5.57,
+            "endSec": 35.38
           },
           {
-            "startSec": 31.64,
-            "endSec": 55.95
+            "startSec": 35.8,
+            "endSec": 59.94
           },
           {
-            "startSec": 56.37,
-            "endSec": 84.2
+            "startSec": 60.36,
+            "endSec": 90.17
           },
           {
-            "startSec": 84.62,
-            "endSec": 116.65
+            "startSec": 90.59,
+            "endSec": 121.04
           },
           {
-            "startSec": 117.07,
-            "endSec": 138.7
+            "startSec": 121.46,
+            "endSec": 142.48
           },
           {
-            "startSec": 139.12,
-            "endSec": 160.36
+            "startSec": 142.9,
+            "endSec": 164.74
           },
           {
-            "startSec": 160.78,
-            "endSec": 181.47
+            "startSec": 165.16,
+            "endSec": 187.56
           },
           {
-            "startSec": 181.89,
-            "endSec": 200.84
+            "startSec": 187.98,
+            "endSec": 205.26
           },
           {
-            "startSec": 201.26,
-            "endSec": 219.22
+            "startSec": 205.68,
+            "endSec": 221.94
           },
           {
-            "startSec": 219.64,
-            "endSec": 239.54
+            "startSec": 222.36,
+            "endSec": 241.3
           },
           {
-            "startSec": 239.96,
-            "endSec": 263.22
+            "startSec": 241.72,
+            "endSec": 265.7
           },
           {
-            "startSec": 263.64,
-            "endSec": 282.84
+            "startSec": 266.12,
+            "endSec": 293.46
           },
           {
-            "startSec": 283.26,
-            "endSec": 304.81
+            "startSec": 293.88,
+            "endSec": 315.38
           },
           {
-            "startSec": 305.23,
-            "endSec": 322.87
+            "startSec": 315.8,
+            "endSec": 339.84
           },
           {
-            "startSec": 323.29,
-            "endSec": 343.96
+            "startSec": 340.26,
+            "endSec": 360.51
           }
         ],
         "revision": 8
       },
       "female": {
         "src": "/audio/female/story-deep-pit-sneyd-and-mossfield-disasters.mp3",
-        "durationSec": 324.43,
+        "durationSec": 335.61,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.73
+            "startSec": 0.0,
+            "endSec": 4.71
           },
           {
-            "startSec": 5.33,
-            "endSec": 30.46
+            "startSec": 5.31,
+            "endSec": 34.18
           },
           {
-            "startSec": 30.88,
-            "endSec": 52.98
+            "startSec": 34.6,
+            "endSec": 58.17
           },
           {
-            "startSec": 53.4,
-            "endSec": 80.28
+            "startSec": 58.59,
+            "endSec": 85.53
           },
           {
-            "startSec": 80.7,
-            "endSec": 107.14
+            "startSec": 85.95,
+            "endSec": 112.67
           },
           {
-            "startSec": 107.56,
-            "endSec": 128.72
+            "startSec": 113.09,
+            "endSec": 132.75
           },
           {
-            "startSec": 129.14,
-            "endSec": 151.37
+            "startSec": 133.17,
+            "endSec": 154.53
           },
           {
-            "startSec": 151.79,
-            "endSec": 171.48
+            "startSec": 154.95,
+            "endSec": 175.23
           },
           {
-            "startSec": 171.9,
-            "endSec": 189.05
+            "startSec": 175.65,
+            "endSec": 191.76
           },
           {
-            "startSec": 189.47,
-            "endSec": 204.1
+            "startSec": 192.18,
+            "endSec": 207.54
           },
           {
-            "startSec": 204.52,
-            "endSec": 224.49
+            "startSec": 207.96,
+            "endSec": 226.01
           },
           {
-            "startSec": 224.91,
-            "endSec": 245.86
+            "startSec": 226.43,
+            "endSec": 247.46
           },
           {
-            "startSec": 246.28,
-            "endSec": 264.82
+            "startSec": 247.88,
+            "endSec": 272.34
           },
           {
-            "startSec": 265.24,
-            "endSec": 286.06
+            "startSec": 272.76,
+            "endSec": 292.89
           },
           {
-            "startSec": 286.48,
-            "endSec": 304.38
+            "startSec": 293.31,
+            "endSec": 316.16
           },
           {
-            "startSec": 304.8,
-            "endSec": 324.43
+            "startSec": 316.58,
+            "endSec": 335.61
           }
         ],
         "revision": 8

@@ -9326,6 +9326,36 @@ export const CORE_SOURCES = {
     archiveRef: 'BBC News uk-england-stoke-staffordshire-15511950 (30 Oct 2011)',
     url: 'https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-15511950',
   },
+  stoke_cabinet_carmountside_cemetery_decision_2023: {
+    id: 'stoke_cabinet_carmountside_cemetery_decision_2023',
+    label:
+      'Stoke-on-Trent City Council Cabinet Decision (10 October 2023, Notice of Decision Ref 2122, MId=12821, Agenda Item 64, published 11 October 2023) — Executive Key Decision approving £850,000 Carmountside Cemetery expansion on Leek Road',
+    repository: 'Stoke-on-Trent City Council (ModernGov)',
+    sourceTier: 'official',
+    archiveRef:
+      'Stoke-on-Trent City Council ModernGov AIId=95619 (MId=12821, Notice Ref 2122, 10 Oct 2023)',
+    url: 'https://www.moderngov.stoke.gov.uk/ieDecisionDetails.aspx?AIId=95619',
+  },
+  stoke_dph_carmountside_cemetery_report_2023: {
+    id: 'stoke_dph_carmountside_cemetery_report_2023',
+    label:
+      'Stoke-on-Trent City Council Corporate Director of Public Health Report (Stephen Gunther, 10 October 2023, 5 pp.) — Carmountside Cemetery (opened 1947) £850,000 capital scheme adding 1,489 new un-consecrated graves (~16 years at 94/year), CDS design, EA drainage approval, £47,000/yr financing cost & £5.5m 30–50 yr return',
+    repository: 'Stoke-on-Trent City Council (ModernGov)',
+    sourceTier: 'official',
+    archiveRef:
+      'Stoke-on-Trent City Council ModernGov Report PDF ID=153738 (Stephen Gunther, 10 Oct 2023)',
+    url: 'https://www.moderngov.stoke.gov.uk/mgConvert2PDF.aspx?ID=153738',
+  },
+  stoke_budget_council_minutes_2011_02_24: {
+    id: 'stoke_budget_council_minutes_2011_02_24',
+    label:
+      'Stoke-on-Trent City Council Budget Council Minutes (24 February 2011, CId=110 & MId=3520, Item 200 "Budget and Council Tax Setting 2011/12") — Official minutes corroborating the £35.6m 2011/12 savings programme',
+    repository: 'Stoke-on-Trent City Council (ModernGov)',
+    sourceTier: 'official',
+    archiveRef:
+      'Stoke-on-Trent City Council ModernGov mgAi.aspx?ID=27339 (CId=110, MId=3520, Item 200, 24 Feb 2011)',
+    url: 'https://www.moderngov.stoke.gov.uk/mgAi.aspx?ID=27339',
+  },
   vch_staffs_vol8_burslem: {
     id: 'vch_staffs_vol8_burslem',
     label:

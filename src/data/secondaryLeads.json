@@ -3202,13 +3202,14 @@
       "sourceTitle": "BBC News Stoke & Staffordshire — Carmountside Cemetery Expansion on Leek Road (2023)",
       "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "in_review",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-bbc-carmountside-cemetery-2023",
       "claims": [
-        "Reports Stoke-on-Trent City Council cabinet recommendation (16 October 2023) for an £850,000 expansion of Carmountside Cemetery on Leek Road adding 1,489 burial plots."
+        "Reports Stoke-on-Trent City Council Cabinet decision (10 October 2023, published 11 October 2023; reported by BBC News on 16 October 2023) approving an £850,000 capital scheme to expand Carmountside Cemetery on Leek Road by 1,489 burial plots."
       ],
       "dates": [
+        "2023-10-10",
         "2023-10-16"
       ],
       "personalNames": [],
@@ -3224,11 +3225,19 @@
       ],
       "citedPrimaryReferences": [
         {
+          "repository": "Stoke-on-Trent City Council (ModernGov)",
+          "reference": "Cabinet Decision AIId=95619 (MId=12821, Agenda Item 64, Notice of Decision Ref 2122, 10 October 2023, published 11 October 2023)"
+        },
+        {
+          "repository": "Stoke-on-Trent City Council (ModernGov)",
+          "reference": "Corporate Director of Public Health Report PDF ID=153738 (Stephen Gunther, 5 pp., 10 October 2023)"
+        },
+        {
           "repository": "BBC News Stoke & Staffordshire",
           "reference": "uk-england-stoke-staffordshire-67122005 (16 October 2023)"
         }
       ],
-      "notes": "Notion Sync #62: promoted to rec-bbc-carmountside-cemetery-2023 (WEB_SECONDARY) and bbc_stoke_carmountside_cemetery_2023; framed explicitly as a 16 October 2023 cabinet recommendation reported by BBC News."
+      "notes": "Promoted to verified council-backed record rec-bbc-carmountside-cemetery-2023 citing official Stoke-on-Trent City Council Cabinet Decision AIId=95619 (10 October 2023) and Report PDF ID=153738 alongside bbc_stoke_carmountside_cemetery_2023."
     },
     {
       "id": "lead_fred_hughes_hulton_abbey_excavations",
@@ -5215,16 +5224,17 @@
       "sourceTitle": "Sneyd Collieries | Grace's Guide to British Industrial History",
       "sourceUrl": "https://www.gracesguide.co.uk/Sneyd_Collieries",
       "retrievedDate": "2026-12-19",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-sneyd-collieries-1906-mining-yearbook",
       "claims": [
-        "Records that Sneyd Collieries Ltd was registered on 5 December 1900 to acquire the undertaking of the Sneyd Collieries and Brick Works Co. on the Burslem / Sneyd Green edge of the corridor.",
-        "Cites The Stock Exchange Year Book 1908 as its primary corporate source."
+        "Records that Sneyd Collieries Ltd was registered on 5 December 1900 to acquire the undertaking of the Sneyd Collieries and Brick Works Co. in Burslem (strictly distinct from Sneyd Green and 962 Leek Road).",
+        "Cites The Stock Exchange Year Book 1908 as its primary corporate source; independently corroborated by The Mining Year-Book (1906, p. 814) and TNA BT 31/37489/68090 (C5029697, incorporated 1900, dissolved 1958)."
       ],
       "dates": [
         "1900-12-05",
-        "1908"
+        "1908",
+        "1958"
       ],
       "personalNames": [],
       "placeNames": [
@@ -5239,17 +5249,17 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "The National Archives / Companies House",
-          "reference": "The Stock Exchange Year Book 1908",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "repository": "The National Archives, Kew",
+          "reference": "TNA BT 31/37489/68090 (Discovery C5029697, Company No. 68090: Sneyd Collieries Limited, incorporated 1900, dissolved 1958)",
+          "notes": "Verified live via TNA Discovery API on 2026-12-31; linked on rec-sneyd-collieries-1906-mining-yearbook."
         },
         {
-          "repository": "The National Archives / Companies House",
-          "reference": "Companies House / Board of Trade registration records (5 December 1900)",
-          "notes": "Cited in Wave 5 secondary lead; pending independent primary archive verification."
+          "repository": "Center for Research Libraries / Financial Times",
+          "reference": "The Mining Year-Book (1906), p. 814 (CRL Record 884904)",
+          "notes": "Raster-verified printed primary company entry confirming 5 December 1900 registration in Burslem."
         }
       ],
-      "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+      "notes": "Promoted to rec-sneyd-collieries-1906-mining-yearbook citing TNA BT 31/37489/68090 (C5029697, incorporated 1900, dissolved 1958) and The Mining Year-Book (1906, p. 814). Burslem colliery context strictly distinct from Sneyd Green and 962 Leek Road."
     },
     {
       "id": "lead_graces_guide_potteries_electric_traction",
@@ -6242,13 +6252,14 @@
       "sourceTitle": "BBC News Stoke & Staffordshire — Stoke-on-Trent's Bucknall City Farm donates equipment (30 October 2011)",
       "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-15511950",
       "retrievedDate": "2026-12-20",
-      "verificationStatus": "in_review",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Reports the March 2011 closure of council-run Bucknall City Farm as part of Stoke-on-Trent City Council's £35.6m 2011–12 savings programme, and the donation of its stored farming equipment to Sherrats Wood Farm, Middleton Green, Leigh.",
-        "Quotes Councillor Janine Bridges on incorporating the former farm site into Bucknall Park (article prints typographical running-cost figure \"£175,00-a-year\")."
+        "Reports the March 2011 closure of council-run Bucknall City Farm as part of Stoke-on-Trent City Council's £35.6m 2011–12 savings programme (corroborated by Budget Council minutes of 24 February 2011, mgAi.aspx?ID=27339), and the donation of its stored farming equipment to Sherrats Wood Farm, Middleton Green, Leigh.",
+        "Quotes Councillor Janine Bridges on incorporating the former farm site into Bucknall Park (article repeats printed typographical running-cost figure \"£175,00-a-year\" originating in BBC report 12655787 on 5 March 2011)."
       ],
       "dates": [
+        "2011-02-24",
         "2011-03",
         "2011-10-30"
       ],
@@ -6269,13 +6280,18 @@
       ],
       "citedPrimaryReferences": [
         {
+          "repository": "Stoke-on-Trent City Council (ModernGov)",
+          "reference": "Budget Council Minutes (24 February 2011, CId=110 & MId=3520, Item 200, mgAi.aspx?ID=27339)",
+          "notes": "Official council minutes corroborating the £35.6m 2011/12 savings programme."
+        },
+        {
           "repository": "BBC News Stoke & Staffordshire",
           "reference": "uk-england-stoke-staffordshire-15511950 (30 October 2011)",
-          "notes": "Notes printed typo \"£175,00-a-year\" in BBC article; no map pin added."
+          "notes": "Notes printed typo \"£175,00-a-year\" originating in BBC report 12655787 (5 March 2011); no map pin added."
         }
       ],
-      "promotedRecordId": null,
-      "notes": "Notion Sync #63: promoted to rec-bbc-bucknall-city-farm-2011 (WEB_SECONDARY) and bbc_bucknall_city_farm_2011; notes printed typo \"£175,00-a-year\", Cllr Janine Bridges quote on incorporating into Bucknall Park, and no map pin."
+      "promotedRecordId": "rec-bbc-bucknall-city-farm-2011",
+      "notes": "Promoted to verified council-backed record rec-bbc-bucknall-city-farm-2011 citing Budget Council minutes of 24 February 2011 (mgAi.aspx?ID=27339) alongside bbc_bucknall_city_farm_2011; keeps scope honest between council minutes and BBC reporting, notes printed typo \"£175,00-a-year\", Cllr Janine Bridges quote, and no map pin."
     },
     {
       "id": "lead_bbc_botteslow_street_factory_fire_2011",
@@ -6287,7 +6303,7 @@
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "Reports a major fire on 28 July 2011 (shortly before 18:00 BST) at a disused three-storey former bathroom factory on Botteslow Street in Hanley, with conflicting firefighter counts in the BBC report (\"Up to 40\" vs \"More then 40\").",
-        "BBC article erroneously states water was drawn from the Trent and Mersey Canal rather than the adjacent Caldon Canal."
+        "BBC article erroneously states water was drawn from the Trent and Mersey Canal rather than the adjacent Caldon Canal (OSM Overpass node-level check proves Botteslow Street lies 5 m from the Caldon Canal vs 1,699 m from the Trent and Mersey Canal)."
       ],
       "dates": [
         "2011-07-28"
@@ -6304,9 +6320,15 @@
         "Bucknall",
         "Caldon Canal"
       ],
-      "citedPrimaryReferences": [],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The London Gazette",
+          "reference": "Issue 53368, p. 11714 (12 July 1993)",
+          "notes": "Confirms Botteslow Street meets Leek Road."
+        }
+      ],
       "promotedRecordId": null,
-      "notes": "Quarantined (in_review): HTTP 200 verified 2026-12-23, but BBC article misnames the adjacent Caldon Canal as the Trent and Mersey Canal and uses inconsistent \"Up to 40\" vs \"More then 40\" firefighter wording; keep unpromoted pending Staffordshire Fire & Rescue incident log."
+      "notes": "Quarantined (in_review): HTTP 200 verified 2026-12-23. OSM Overpass node-level distance proof (2026-12-31): Botteslow Street (53.0218, -2.1675) lies 5 m from the Caldon Canal (53.02176, -2.16754) and 1,699 m from the Trent and Mersey Canal (53.01849, -2.19227); London Gazette Issue 53368 p. 11714 (12 July 1993) confirms Botteslow Street meets Leek Road. Keep unpromoted because the BBC article misnames the canal and uses inconsistent \"Up to 40\" vs \"More then 40\" firefighter wording; Staffordshire Fire & Rescue incident log is still required before promotion."
     },
     {
       "id": "lead_bbc_hanley_park_lottery_grant_2015",
@@ -9599,22 +9621,25 @@
     {
       "id": "lead_sync130_abbey_hulton_roman_silver_coins",
       "sourceCategory": "regional_article",
-      "sourceTitle": "Numismatic Chronicle (1997) / Minerva Vol. 9.5 — Snippet-Only Abbey Hulton Roman Silver Coin Find Lead (40 Silver Coins / Glass Bottle / 1943–1996)",
-      "sourceUrl": "https://archive.org/details/sim_minerva_1998_9_5",
-      "retrievedDate": "2026-12-30",
+      "sourceTitle": "Numismatic Chronicle (1997, p. 235) / Minerva Vol. 9.5 (1998) — Snippet-Only Abbey Hulton Silver Coin Hoard Lead (Dep. c.1943, 40 AR / Glass Bottle)",
+      "sourceUrl": "https://archive.org/details/numismaticchroni00unse_24",
+      "retrievedDate": "2026-12-31",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Snippet-only references in lending-restricted Internet Archive volumes (Numismatic Chronicle 1997 / Minerva Vol. 9.5) mention an Abbey Hulton find of 40 Roman silver coins associated with a glass bottle and dates 1943–1996.",
+        "Snippet-only references in lending-restricted Internet Archive volumes (Numismatic Chronicle 1997, p. 235, notation 'Dep. c.1943 40 AR' by British Museum curator Philip Attwood; companion Minerva Vol. 9.5, 1998 glass-bottle snippet) mention an Abbey Hulton hoard of 40 silver coins (AR) with a c.1943 deposit date and no attribution to antiquity.",
         "Strictly quarantined until full article pages and Portable Antiquities Scheme / Potteries Museum & Art Gallery accession records are inspected directly."
       ],
       "dates": [
         "1943",
         "1996",
-        "1997"
+        "1997",
+        "1998"
       ],
-      "personalNames": [],
+      "personalNames": [
+        "Philip Attwood"
+      ],
       "placeNames": [
         "Abbey Hulton"
       ],
@@ -9623,35 +9648,41 @@
       ],
       "citedPrimaryReferences": [
         {
-          "repository": "Numismatic Chronicle (1997) / Minerva Vol. 9.5",
-          "reference": "Lending-restricted Internet Archive snippet only",
-          "notes": "Requires full-text journal inspection or Potteries Museum & Art Gallery / PAS verification before any promotion."
+          "repository": "Internet Archive — The Numismatic Chronicle (1997)",
+          "reference": "numismaticchroni00unse_24 (p. 235, Philip Attwood, 'Dep. c.1943 40 AR', lending-restricted)",
+          "notes": "Live HTTP 200 item replacing dead URL sim_minerva_1998_9_5; notation indicates a c.1943 deposit of 40 silver coins with no unsupported antiquity label."
+        },
+        {
+          "repository": "Internet Archive — Minerva Vol. 9.5 (1998)",
+          "reference": "https://archive.org/details/minervainternati00aur_ce0 (78 pp., lending-restricted, glass-bottle snippet)",
+          "notes": "Companion live HTTP 200 item; requires full-text journal inspection or Potteries Museum & Art Gallery / PAS verification before any promotion."
         }
       ],
-      "notes": "Notion Sync #130 strictly quarantined snippet-only Roman silver coin find lead at Abbey Hulton."
+      "notes": "Notion Sync #130 strictly quarantined snippet-only silver coin hoard lead at Abbey Hulton (lead id preserved for continuity). Replaced broken 404 URL sim_minerva_1998_9_5 with live Internet Archive item numismaticchroni00unse_24 and companion minervainternati00aur_ce0; removed unsupported antiquity attribution because Numismatic Chronicle 1997 p. 235 ('Dep. c.1943 40 AR', Philip Attwood) and Minerva Vol. 9.5 glass-bottle snippet describe a c.1943 silver hoard."
     },
     {
       "id": "lead_sync129_tna_c3_48_62_weston_bucknall_1568",
       "sourceCategory": "regional_article",
-      "sourceTitle": "TNA Discovery C 3/48/62 (C3775211, 1568) — Chancery Suit Crues v Bowen Naming 'Weston Bucknall' (Uncertain Place Form)",
+      "sourceTitle": "TNA Discovery C 3/48/62 (C3775211, 1568, Staffordshire) — Chancery Bill Only: Roger Crues alias Roger Yemans v Henry Bowen Naming 'Weston Bucknall'",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3775211",
       "retrievedDate": "2026-12-31",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "TNA Discovery catalogue entry C 3/48/62 (C3775211, 1568, Crues v Bowen) cites property in 'Weston Bucknall', a place form not otherwise attested in this archive.",
-        "Strictly quarantined because 'Weston Bucknall' may refer to a different locality outside Stoke-on-Trent and the original 1568 Chancery pleading has not been inspected at Kew."
+        "TNA Discovery catalogue entry C 3/48/62 (C3775211, 1568, verified Staffordshire county provenance, document type: bill only) records Chancery suit Roger Crues alias Roger Yemans v Henry Bowen citing property in 'Weston Bucknall', a place form not otherwise attested in this archive.",
+        "Strictly quarantined until the original 1568 Chancery bill is inspected at Kew to confirm whether 'Weston Bucknall' refers to Bucknall / Weston Coyney or another Staffordshire locality."
       ],
       "dates": [
         "1568"
       ],
       "personalNames": [
-        "Crues",
-        "Bowen"
+        "Roger Crues alias Roger Yemans",
+        "Henry Bowen"
       ],
       "placeNames": [
-        "Weston Bucknall"
+        "Weston Bucknall",
+        "Staffordshire"
       ],
       "localityTags": [
         "Bucknall"
@@ -9659,11 +9690,11 @@
       "citedPrimaryReferences": [
         {
           "repository": "The National Archives, Kew",
-          "reference": "TNA C 3/48/62 (Discovery C3775211, 1568)",
-          "notes": "Uncertain place form ('Weston Bucknall'); original Chancery pleading uninspected."
+          "reference": "TNA C 3/48/62 (Discovery C3775211, 1568, Staffordshire, bill only: Roger Crues alias Roger Yemans v Henry Bowen)",
+          "notes": "Staffordshire county provenance, full party names, and document type ('bill only') verified via TNA Discovery API on 2026-12-31; uncertain place form ('Weston Bucknall') and original Chancery pleading remain uninspected."
         }
       ],
-      "notes": "Batch 2A (Notion Sync #129) strictly quarantined uncertain-locality Chancery catalogue lead; never promote to Bucknall, Staffordshire without Kew pleading verification."
+      "notes": "Batch 2A (Notion Sync #129) strictly quarantined uncertain-locality Chancery catalogue lead; enriched with verified Staffordshire county provenance, full parties (Roger Crues alias Roger Yemans v Henry Bowen), and document type (bill only), but never promote to Bucknall without Kew pleading verification."
     },
     {
       "id": "lead_sync129_ia_unopened_bucknall_periodicals_1828_1942",

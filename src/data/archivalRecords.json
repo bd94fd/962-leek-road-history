@@ -8271,32 +8271,35 @@
     {
       "id": "rec-bbc-carmountside-cemetery-2023",
       "recordType": "archive_slot",
-      "repositoryCode": "WEB_SECONDARY",
-      "archiveReference": "BBC News uk-england-stoke-staffordshire-67122005 (16 October 2023)",
-      "transcriptionStatus": "transcribed",
-      "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "BBC News Stoke & Staffordshire (16 October 2023), reporting Stoke-on-Trent City Council cabinet recommendation for Carmountside Cemetery expansion.",
-      "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Council Cabinet Decision AIId=95619 (Notice of Decision Ref 2122, MId=12821, Agenda Item 64, 10 October 2023, published 11 October 2023); Corporate Director of Public Health Report PDF ID=153738; BBC News uk-england-stoke-staffordshire-67122005 (16 October 2023)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Council Cabinet Executive Key Decision AIId=95619 (10 October 2023, Notice of Decision Ref 2122, published 11 October 2023) and Corporate Director of Public Health Report PDF ID=153738 (Stephen Gunther, 5 pp.), paired with BBC News Stoke & Staffordshire (16 October 2023).",
+      "sourceUrl": "https://www.moderngov.stoke.gov.uk/ieDecisionDetails.aspx?AIId=95619",
       "sourceIds": [
+        "stoke_cabinet_carmountside_cemetery_decision_2023",
+        "stoke_dph_carmountside_cemetery_report_2023",
         "bbc_stoke_carmountside_cemetery_2023"
       ],
-      "transcriptionText": "BBC News (16 October 2023) reported a Stoke-on-Trent City Council cabinet recommendation for an £850,000 expansion of Carmountside Cemetery on Leek Road to add 1,489 burial plots.",
-      "notes": "Notion Sync #62 secondary news record: framed explicitly as a cabinet recommendation reported by BBC News (formal council cabinet minute/decision notice not yet directly archived)."
+      "transcriptionText": "On 10 October 2023 (Notice of Decision Ref 2122, MId=12821, Agenda Item 64, published 11 October 2023), Stoke-on-Trent City Council Cabinet approved the £850,000 capital scheme to expand Carmountside Cemetery on Leek Road. The 5-page report by Corporate Director of Public Health Stephen Gunther (ID=153738) records that Carmountside Cemetery opened in 1947, Cemetery Development Services Limited prepared the design, Environment Agency drainage approval and planning consent were secured, and the scheme adds 1,489 new un-consecrated graves (about 16 years of capacity at 94 graves per year) at £47,000 annual financing cost against a £5.5m projected 30–50 year return. BBC News subsequently reported the decision on 16 October 2023.",
+      "notes": "Upgraded from WEB_SECONDARY to verified official council record (SCA): corrects the Cabinet decision date from 16 October 2023 (BBC publication date) to 10 October 2023 (published 11 October 2023, Notice of Decision Ref 2122) and records the verified report figures from ID=153738."
     },
     {
       "id": "rec-bbc-bucknall-city-farm-2011",
       "recordType": "archive_slot",
-      "repositoryCode": "WEB_SECONDARY",
-      "archiveReference": "BBC News uk-england-stoke-staffordshire-15511950 (30 October 2011)",
-      "transcriptionStatus": "transcribed",
-      "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "BBC News Stoke & Staffordshire (30 October 2011), reporting Bucknall City Farm closure, equipment donation, and Bucknall Park incorporation.",
-      "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-15511950",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Council Budget Council Minutes (24 February 2011, CId=110 & MId=3520, Item 200, mgAi.aspx?ID=27339); BBC News uk-england-stoke-staffordshire-15511950 (30 October 2011)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Council Budget Council Minutes of 24 February 2011 (CId=110, MId=3520, Item 200 'Budget and Council Tax Setting 2011/12', mgAi.aspx?ID=27339), paired with BBC News Stoke & Staffordshire (30 October 2011).",
+      "sourceUrl": "https://www.moderngov.stoke.gov.uk/mgAi.aspx?ID=27339",
       "sourceIds": [
+        "stoke_budget_council_minutes_2011_02_24",
         "bbc_bucknall_city_farm_2011"
       ],
-      "transcriptionText": "BBC News (30 October 2011) reported that council-run Bucknall City Farm closed in March 2011 as part of Stoke-on-Trent City Council's £35.6m savings programme, with stored farming equipment donated to Sherrats Wood Farm, Middleton Green, Leigh. Councillor Janine Bridges is quoted on plans to incorporate the former farm site into Bucknall Park (the article prints a typographical \"£175,00-a-year\" running-cost figure).",
-      "notes": "Notion Sync #63 secondary news record: no new map pin added; notes the printed BBC typo \"£175,00-a-year\"."
+      "transcriptionText": "Stoke-on-Trent City Council Budget Council minutes of 24 February 2011 (CId=110, MId=3520, Item 200 'Budget and Council Tax Setting 2011/12') corroborate the council's £35.6m 2011/12 savings programme. Secondary BBC News reporting (30 October 2011, uk-england-stoke-staffordshire-15511950) supplies the site-level sequel: council-run Bucknall City Farm closed in March 2011 under that programme, stored farming equipment was donated to Sherrats Wood Farm (Middleton Green, Leigh), and Councillor Janine Bridges outlined plans to incorporate the former farm site into Bucknall Park (the BBC article repeats a printed typographical \"£175,00-a-year\" running-cost figure that originated in BBC report 12655787 on 5 March 2011).",
+      "notes": "Upgraded from WEB_SECONDARY to verified council-backed record (SCA) with explicit scope separation: the 24 February 2011 Budget Council minutes corroborate the £35.6m 2011/12 savings programme, while the March 2011 closure, Sherrats Wood Farm donation, Cllr Janine Bridges quote, and printed \"£175,00-a-year\" typo (first printed in BBC report 12655787 on 5 March 2011) come from BBC News; no map pin added."
     },
     {
       "id": "rec-modern-corridor-bbc-2015-2025",
@@ -9452,6 +9455,132 @@
       ],
       "transcriptionText": "Six independently verified Bucknall, Staffordshire periodical entries (1828–1942): (1) The Spectator, 2 August 1828 (vol. 1, no. 5, IA _djvu.txt, \"FROM THE LONDON GAZETTES. Friday, August 1, PARTNERSHIPS DISSOLVED\"): \"J. Locker and J. Taylor, Bucknall, Staffordshire, maltsters\" (dissolved malting partnership, not a trade-directory listing). (2) The Gentleman's Magazine, November 1863 (vol. 215, printed p. 636, Marriages, IA _djvu.txt): \"At Bucknall, Staffordshire, Taylor Ashworth, esq., Cleveland-house, Shelton, youngest son of the late George Ashworth, esq., J.P., Roche-house, Rochdale, to Annie, second dau. of Wm. Mellor Meigh, esq., Ash-hall, Staffordshire.\" (3) The Economist, 4 May 1867 (vol. 25, no. 1236, IA _djvu.txt, \"The Gazette. Tuesday, April 30. BANKRUPTS.\"): \"W. Jackson, Bucknall, Staffordshire, potter\" (bankruptcy adjudication gazetted 30 April 1867, not a trade-directory entry). (4) The Builder, 9 January 1892 (vol. 62, no. 2553, printed p. 34, leaf n13, visually verified on original page scan): \"BELLS, NORTHWOOD CHURCH, STAFFORDSHIRE. — Messrs. Charles Carr, of Smethwick, have secured the contract to recast and rehang the bell (weight, 22¾ cwts.) at Northwood Church, near Bucknall, Staffordshire\" (visual OCR correction: singular \"the bell\" and exact weight 22¾ cwts.). (5) The Builder, 30 January 1897 (vol. 72, no. 2817, printed p. 111, leaf n20, visually verified on original page scan, under Tenders): \"BUCKNALL (Staffordshire). — Accepted for two Cornish boilers, &c., for Bucknall sewerage scheme, for the Stoke Rural District Council. Mr. Larner Sugden, surveyor, Leek:— Renshaw & Co., Phoenix Works, Stoke-on-Trent ...... £279. Bartlem (Bucknall), carting sewage main pipes, 1s. 6d. per ton\" (visual OCR correction: Renshaw & Co., not \"[B]enshaw & Co.\"). (6) The Nursing Times, 11, 18, 25 July & 8 August 1942 (vol. 38, nos. 1941, 1942, 1943, 1945, IA _djvu.txt): \"Bucknall, Staffordshire\" in wartime Queen's Nurses vacancy/appointment lists (explicitly excluding 4 July 1942 no. 1940, an OCR column-bleed fragment \"BUCKNALL STOKE-ON-TREN\").",
       "notes": "Notion Sync #139 promotion of all six verified 1828–1942 Bucknall periodical issues. Wider Bucknall and Northwood parish context; zero link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-sca-sd1256-sneyd-collieries-1933",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Archives SD1256/EMT11/933 (Discovery 046f0c2c-65ad-4a0b-bf82-e28c5c07f2ea, 1933)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Archives SD1256/EMT11/933 (via TNA Discovery 046f0c2c-65ad-4a0b-bf82-e28c5c07f2ea, 1933) — John Steventon & Sons Ltd to Sneyd Collieries Ltd, Grant & Release (cancelled, seals defaced).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/046f0c2c-65ad-4a0b-bf82-e28c5c07f2ea",
+      "sourceIds": [
+        "sca_sd1256_emt11_933_sneyd_collieries_1933"
+      ],
+      "transcriptionText": "Verified TNA Discovery catalogue entry for Stoke-on-Trent City Archives SD1256/EMT11/933 (1933): Grant and Release from John Steventon & Sons Ltd to Sneyd Collieries Ltd (cancelled, seals defaced). Burslem industrial and colliery property context.",
+      "notes": "Catalogue-level primary record verified live via TNA Discovery API on 2026-12-31. Burslem non-conflation guardrail: Sneyd Collieries Ltd (Burslem) is strictly distinct from Sneyd Green and 962 Leek Road / Trent Terrace."
+    },
+    {
+      "id": "rec-tna-sneyd-collieries-ncb-1913-1968",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 36/94–95, COAL 34/763, COAL 37/584, COAL 38/702 & 1501, COAL 77/6449–6452, COAL 80/913/13 & 15–18 (1913–1968)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — National Coal Board Registration of Assets, Statements of Interests, West Midlands Colliery Committee/Audit/Price List/Production Control files, and NCB Photographic Library holdings for Sneyd Colliery / Sneyd Collieries Ltd, Burslem (1913–1968).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C330464",
+      "sourceIds": [
+        "tna_coal36_94_sneyd_collieries_assets_1946_1951",
+        "tna_coal36_95_sneyd_collieries_swimming_pool_1946_1949",
+        "tna_coal34_763_sneyd_collieries_wm_1949_1953",
+        "tna_coal37_584_sneyd_collieries_values_1951",
+        "tna_coal38_702_sneyd_collieries_interests_1946_1952",
+        "tna_coal38_1501_sneyd_collieries_interests_plan_1946_1951",
+        "tna_coal77_6450_sneyd_consultative_committee_1955",
+        "tna_coal77_6451_sneyd_price_lists_1943_1963",
+        "tna_coal77_6449_sneyd_audit_reports_1961_1966",
+        "tna_coal77_6452_sneyd_production_control_1965_1966",
+        "tna_coal80_913_13_sneyd_rescue_team_1913",
+        "tna_coal80_913_15_sneyd_rescue_team_1914",
+        "tna_coal80_913_16_sneyd_colliery_view_1931",
+        "tna_coal80_913_17_sneyd_workshops_1968",
+        "tna_coal80_913_18_sneyd_workshops_1968"
+      ],
+      "transcriptionText": "Fifteen verified TNA Kew catalogue entries documenting Sneyd Collieries Ltd and Sneyd Colliery, Burslem from 1913 to 1968: NCB Registration of Assets files COAL 36/94 (C330464, 1946–1951), COAL 36/95 (C330465, 1946–1949, Sneyd Collieries Ltd swimming pool), COAL 34/763 (C330147, 1949–1953, West Midlands division), COAL 37/584 (C11536980, 1951, coal and subsidiary values), COAL 38/702 (C562701, c.1946–c.1952, Statements of Interests), and COAL 38/1501 (C17596585, 1946–1951, Statements of Interests including 1 plan); operational records COAL 77/6450 (C5850110, 1955, Consultative Committee Meetings minutes), COAL 77/6451 (C5850111, 1943–1963, Price Lists Formation), COAL 77/6449 (C5850109, 1961–1966, Audit Reports), and COAL 77/6452 (C5850112, 1965–1966, Production Control Meetings); and NCB Photographic Library plates COAL 80/913/13 (C10716694, 1913 rescue team), COAL 80/913/15 (C10716696, 1914 rescue team), COAL 80/913/16 (C10716697, [1931] view of colliery), and COAL 80/913/17–18 (C10716698–C10716699, 1968 workshops).",
+      "notes": "Catalogue-level TNA Kew holdings verified live via TNA Discovery API on 2026-12-31. Burslem non-conflation guardrail: Sneyd Colliery / Sneyd Collieries Ltd (Burslem) is strictly distinct from Sneyd Green and 962 Leek Road / Trent Terrace."
+    },
+    {
+      "id": "rec-sro-staffordshire-turnpike-trusts-1822-1875",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO Q/RUt/3/40/1-35 (1823–1875), Q/RUt/3/37/1-56 (1822–1875), Q/RUt/4/4/1 (23 Jul 1840), Q/RUt/4/4/2 (4 Mar 1841)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office Quarter Sessions Turnpike Trust returns, printed Act, and trustees' agreement (1822–1875), verified via TNA Discovery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/2a3ba034-b7a3-4b4c-86c9-92ccc8a5dda7",
+      "sourceIds": [
+        "sro_qrut_3_40_1_35_newcastle_leek_turnpike_1823_1875",
+        "sro_qrut_3_37_1_56_newcastle_blyth_marsh_turnpike_1822_1875",
+        "sro_qrut_4_4_1_newcastle_blyth_marsh_act_1840",
+        "sro_qrut_4_4_2_great_chell_shelton_turnpike_agreement_1841"
+      ],
+      "transcriptionText": "Four verified Staffordshire Record Office Quarter Sessions turnpike records governing roads across the North Staffordshire / Leek Road corridor: Q/RUt/3/40/1-35 (2a3ba034-b7a3-4b4c-86c9-92ccc8a5dda7, 1823–1875, 35 annual General Statements for the Newcastle to Leek Turnpike Trust, governing the post-1845 Abbey Hulton ST 1 road); Q/RUt/3/37/1-56 (164af6bf-7708-4127-a0ff-07111037adb3, 1822–1875, 56 annual General Statements for the Newcastle to Marsh Lands and Blyth Marsh Turnpike Trust); Q/RUt/4/4/1 (dc2869b7-36f3-4857-80b5-b3aea6a2f644, 23 July 1840, printed Act for improving roads from Newcastle-under-Lyme to Blyth Marsh, Cliff Bank to Shelton, Fenton to Meir Heath, and Shelton to Newcastle-under-Lyme); and Q/RUt/4/4/2 (865c98fb-b460-4a27-ac34-0f118473c43c, 4 March 1841, Agreement between Trustees of Great Chell & Shelton Turnpike Roads and Trustees of Newcastle, Blyth Marsh, etc. Turnpike Roads).",
+      "notes": "Catalogue-level SRO holdings verified live via TNA Discovery API on 2026-12-31. Distinct from the Hanley & Bucknall Turnpike Trust accounts in SRO Q/RUt/3/31/1-51."
+    },
+    {
+      "id": "rec-parliament-turnpike-acts-and-plan-1762-1823",
+      "recordType": "archive_slot",
+      "repositoryCode": "PARLIAMENT",
+      "archiveReference": "YHL/PO/PU/1/1762/2G3n61 (2 Geo. III c. 62, 1762), YHL/PO/PU/1/1782/22G3n149 (22 Geo. III c. 116, 1782), YHL/PO/PB/3/plan1823/N1 (1823)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives (via TNA Discovery) — 1762 and 1782 Public Acts for the Ashborne, Leek, and Blyth Marsh turnpike road and 1823 deposited plan for Newcastle-under-Lyme & Blyth Marsh Road improvements.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/2d23ce04-08a1-4754-946f-a93c889e5a61",
+      "sourceIds": [
+        "yhl_po_pu_1_1762_2g3n61_ashborne_leek_blyth_marsh_act",
+        "yhl_po_pu_1_1782_22g3n149_blyth_marsh_ashborne_leek_act",
+        "yhl_po_pb_3_plan1823_n1_newcastle_blyth_marsh_1823"
+      ],
+      "transcriptionText": "Three verified Parliamentary Archives turnpike records: YHL/PO/PU/1/1762/2G3n61 (2d23ce04-08a1-4754-946f-a93c889e5a61, 1762, Public Act 2 George III c. 62 for repairing and widening the High Road from Ashborne to Leek and the Blyth Marsh turnpike road); YHL/PO/PU/1/1782/22G3n149 (f9c56d10-9544-4989-8354-bd70b1306060, 1782, Public Act 22 George III c. 116 enlarging the term and powers of the 2 Geo. III and 11 Geo. III Acts for the Blyth Marsh to Ashborne and Leek road); and YHL/PO/PB/3/plan1823/N1 (b3277280-b038-49db-af2b-7b104bc14cbd, 1823, Parliamentary deposited plan, book of reference, subscription list, owners and occupiers assents, and estimate for Newcastle-under-Lyme & Blyth Marsh Road improvements).",
+      "notes": "Catalogue-level Parliamentary Archives holdings verified live via TNA Discovery API on 2026-12-31."
+    },
+    {
+      "id": "rec-sro-d3272-hanley-leek-turnpike-deeds-1856-1924",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D3272/5/30/2/37-44 (Discovery e0dd1678-3c55-4a7e-86c3-b3ef788ced98, 1856–1924)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D3272/5/30/2/37-44 (1856–1924, via TNA Discovery) — Title deeds for closes and messuages on the Hanley/Leek turnpike road.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e0dd1678-3c55-4a7e-86c3-b3ef788ced98",
+      "sourceIds": [
+        "sro_d3272_5_30_2_37_44_hanley_leek_turnpike_deeds_1856_1924"
+      ],
+      "transcriptionText": "Verified TNA Discovery catalogue entry for SRO D3272/5/30/2/37-44 (1856–1924): title deeds for two closes on the south side of the Hanley/Leek turnpike road (formerly part of Hook Walls, with foundry) and two messuages near the White Lion, including Ward, Twigg, Wooliscroft, and Cliff probates of 1869 and 1909.",
+      "notes": "Strictly framed as wider Hanley/Leek turnpike corridor context; zero claim of direct property link to 962 Leek Road or Trent Terrace."
+    },
+    {
+      "id": "rec-tna-rail878-trent-mersey-caldon-canal-1777-1875",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 878 (C13066, 1777–1853; N13729549, 1852–1875) & RAIL 878/117 (C11250667, 1795)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — RAIL 878 Trent and Mersey Canal Company registers and minutes (1777–1853), RAIL 878/117 1795 navigation distance table, and North Staffordshire Railway Co. canal traffic committee minute books (1852–1875).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13066",
+      "sourceIds": [
+        "tna_rail878_trent_mersey_canal_company_1777_1853",
+        "tna_rail878_nsr_canal_traffic_committee_1852_1875",
+        "tna_rail878_117_trent_mersey_distances_1795"
+      ],
+      "transcriptionText": "Three verified TNA Kew RAIL 878 records governing the Trent & Mersey and Caldon Canals: RAIL 878 (C13066, 1777–1853, Trent and Mersey Canal Company stock and share registers and minutes, the governing company of the Caldon Branch); RAIL 878/117 (C11250667, 1795, 'An accurate table of the distances on the navigation from the River Trent to the River Mersey'); and RAIL 878 (N13729549, 1852–1875, North Staffordshire Railway Co. canal traffic committee minute books, documenting NSR canal oversight after its 1847 acquisition of the Trent & Mersey and Caldon Canals).",
+      "notes": "Catalogue-level TNA Kew holdings verified live via TNA Discovery API on 2026-12-31. Primary governing series for the Caldon Branch (strictly distinct from the unrelated Burton-to-Humber river navigation series blocked in homonymExclusions.json)."
+    },
+    {
+      "id": "rec-wsl-d1981-1-38-froghall-limestone-loading",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "William Salt Library D1981/1/38 (Discovery 55b7a890-8749-44df-bbfd-282a018d5065, c.19th cent.)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire and Stoke-on-Trent Archive Service: William Salt Library D1981/1/38 (c.19th cent., via TNA Discovery) — Loading Limestone from Caldon Low onto the Caldon Canal at Froghall.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/55b7a890-8749-44df-bbfd-282a018d5065",
+      "sourceIds": [
+        "wsl_d1981_1_38_caldon_low_limestone_froghall"
+      ],
+      "transcriptionText": "Verified TNA Discovery catalogue entry for William Salt Library D1981/1/38 (c.19th century): drawing depicting 'Loading Limestone from Caldon Low onto the Caldon Canal at Froghall', companion drawing to D1981/1/37.",
+      "notes": "Catalogue-level William Salt Library holding verified live via TNA Discovery API on 2026-12-31; companion to tna_w86_d1981_1_37_caldon_canal."
     }
   ],
   "followUpTasks": [
