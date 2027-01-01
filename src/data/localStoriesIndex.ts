@@ -63,7 +63,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Look east from Leek Road just south of the River Trent bridge. The overgrown trackbed and stone bridge walls of Bucknall and Northwood Station still thread past Bucknall Park.',
     galleryQuery: 'railway',
-    plateCount: 13,
+    plateCount: 15,
     lat: 53.0227,
     lon: -2.1557,
   },
@@ -119,7 +119,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Follow National Cycle Network Route 5 along the former Potteries Loop Line greenway between Etruria, Cobridge, and Burslem to see the surviving brick bridges and deep cuttings.',
     galleryQuery: 'Loop Line',
-    plateCount: 11,
+    plateCount: 13,
     lat: 53.0308,
     lon: -2.1645,
   },
