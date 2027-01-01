@@ -3090,7 +3090,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Carmountside Estates, Senior Council School & Crematorium (1930–2023)',
     detail:
-      'Attested as a farming locality in 1861 (TNA MH 12/11200/343) and marked by OS triangulation station SJ/95/T54 (TNA OS 69/10481, 1935–2008), Carmountside’s municipal transformation is recorded in Ministry of Health housing files (1930–1931, TNA HLG 49/423), Carmountside Senior Council School files and the 9 December 1937 Hansard Coal Bill debate citing £6,500 in coal-subsidence costs (TNA ED 21/61015, ED 77/190), Home Office / Ministry of Health cemetery & crematorium files (TNA HO 45/21602, HO 45/18583, HLG 45/1283), the 1973 Lichfield Consistory Court faculty (Staffs RO B/C/12/13/57), Parks & Gardens UK (29.7-hectare municipal site), and the CWGC Crematorium Screen Wall (WMO 255614 / IWM 38416). On 16 October 2023, BBC News reported a Stoke-on-Trent City Council cabinet recommendation for an £850,000 expansion of Carmountside Cemetery on Leek Road adding 1,489 burial plots.',
+      'Attested as a farming locality in 1861 (TNA MH 12/11200/343) and marked by OS triangulation station SJ/95/T54 (TNA OS 69/10481, 1935–2008), Carmountside’s municipal transformation is recorded in Ministry of Health housing files (1930–1931, TNA HLG 49/423), Carmountside Senior Council School files and the 9 December 1937 Hansard Coal Bill debate citing £6,500 in coal-subsidence costs (TNA ED 21/61015, ED 77/190), Home Office / Ministry of Health cemetery & crematorium files (TNA HO 45/21602, HO 45/18583, HLG 45/1283), the 1973 Lichfield Consistory Court faculty (Staffs RO B/C/12/13/57), Parks & Gardens UK (29.7-hectare municipal site), and the CWGC Crematorium Screen Wall (WMO 255614 / IWM 38416). On 10 October 2023 (Notice of Decision Ref 2122, published 11 October 2023; reported by BBC News on 16 October 2023), Stoke-on-Trent City Council Cabinet approved an £850,000 capital expansion of Carmountside Cemetery (opened 1947) on Leek Road adding 1,489 new un-consecrated burial plots.',
     landmarkId: 'carmountside-crematorium-cemetery',
     sourceIds: [
       'tna_mh12_11200_343_carmountside',
@@ -3105,6 +3105,8 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ho45_21602',
       'tna_ho45_18583',
       'tna_hlg45_1283',
+      'stoke_cabinet_carmountside_cemetery_decision_2023',
+      'stoke_dph_carmountside_cemetery_report_2023',
       'bbc_stoke_carmountside_cemetery_2023',
     ],
   },
@@ -4139,6 +4141,7 @@ export const TIMELINE: TimelineEvent[] = [
       'pasttrack_38374',
       'pasttrack_38933',
       'commons_brooksbank_1962',
+      'stoke_budget_council_minutes_2011_02_24',
       'bbc_bucknall_city_farm_2011',
     ],
   },

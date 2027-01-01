@@ -21791,4 +21791,266 @@ export const NATIONAL_SOURCES = {
     accessNote:
       'Verified from Internet Archive _djvu.txt across four wartime issues (11, 18, 25 July and 8 August 1942; vol. 38, nos. 1941, 1942, 1943, and 1945), where "Bucknall, Staffordshire" appears in Queen\'s Nurses vacancy/appointment lists. Explicitly excludes 4 July 1942 (no. 1940), which is only an OCR column-bleed fragment ("BUCKNALL STOKE-ON-TREN") beside hospital advertisements. Wider Bucknall district nursing context; zero link to 962 Leek Road or Trent Terrace.',
   },
+  sca_sd1256_emt11_933_sneyd_collieries_1933: {
+    id: 'sca_sd1256_emt11_933_sneyd_collieries_1933',
+    label:
+      'Stoke-on-Trent City Archives SD1256/EMT11/933 (1933) — John Steventon & Sons Ltd to Sneyd Collieries Ltd, Grant & Release (cancelled, seals defaced; Burslem colliery context distinct from Sneyd Green & 962 Leek Road)',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SCA SD1256/EMT11/933 (Discovery 046f0c2c-65ad-4a0b-bf82-e28c5c07f2ea, 1933)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/046f0c2c-65ad-4a0b-bf82-e28c5c07f2ea',
+  },
+  tna_coal36_94_sneyd_collieries_assets_1946_1951: {
+    id: 'tna_coal36_94_sneyd_collieries_assets_1946_1951',
+    label:
+      'The National Archives COAL 36/94 (Nov 1946–Nov 1951) — National Coal Board Registration of Assets registration file, Sneyd Collieries Ltd (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 36/94 (C330464, Nov 1946–Nov 1951)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C330464',
+  },
+  tna_coal36_95_sneyd_collieries_swimming_pool_1946_1949: {
+    id: 'tna_coal36_95_sneyd_collieries_swimming_pool_1946_1949',
+    label:
+      'The National Archives COAL 36/95 (Oct 1946–Apr 1949) — National Coal Board Registration of Assets file, Sneyd Collieries Ltd swimming pool (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 36/95 (C330465, Oct 1946–Apr 1949)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C330465',
+  },
+  tna_coal34_763_sneyd_collieries_wm_1949_1953: {
+    id: 'tna_coal34_763_sneyd_collieries_wm_1949_1953',
+    label:
+      'The National Archives COAL 34/763 (Jun 1949–Feb 1953) — National Coal Board Registration of Assets, Sneyd Collieries Ltd, West Midlands Division (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 34/763 (C330147, Jun 1949–Feb 1953)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C330147',
+  },
+  tna_coal37_584_sneyd_collieries_values_1951: {
+    id: 'tna_coal37_584_sneyd_collieries_values_1951',
+    label:
+      'The National Archives COAL 37/584 (1951) — National Coal Board Registration of Assets, Sneyd Collieries Ltd coal and subsidiary values (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 37/584 (C11536980, 1951)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11536980',
+  },
+  tna_coal38_702_sneyd_collieries_interests_1946_1952: {
+    id: 'tna_coal38_702_sneyd_collieries_interests_1946_1952',
+    label:
+      'The National Archives COAL 38/702 (c.1946–c.1952) — National Coal Board Registration of Assets Statements of Interests, Sneyd Collieries Ltd (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 38/702 (C562701, c.1946–c.1952)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C562701',
+  },
+  tna_coal38_1501_sneyd_collieries_interests_plan_1946_1951: {
+    id: 'tna_coal38_1501_sneyd_collieries_interests_plan_1946_1951',
+    label:
+      'The National Archives COAL 38/1501 (31 Dec 1946–16 Jan 1951) — National Coal Board Statements of Interests, Sneyd Collieries Ltd (includes 1 plan; Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 38/1501 (C17596585, 31 Dec 1946–16 Jan 1951)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17596585',
+  },
+  tna_coal77_6450_sneyd_consultative_committee_1955: {
+    id: 'tna_coal77_6450_sneyd_consultative_committee_1955',
+    label:
+      'The National Archives COAL 77/6450 (1955) — Sneyd Colliery Consultative Committee Meetings minutes, West Midlands (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 77/6450 (C5850110, 1955)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5850110',
+  },
+  tna_coal77_6451_sneyd_price_lists_1943_1963: {
+    id: 'tna_coal77_6451_sneyd_price_lists_1943_1963',
+    label:
+      'The National Archives COAL 77/6451 (1943–1963) — Sneyd Colliery Price Lists Formation, West Midlands (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 77/6451 (C5850111, 1943–1963)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5850111',
+  },
+  tna_coal77_6449_sneyd_audit_reports_1961_1966: {
+    id: 'tna_coal77_6449_sneyd_audit_reports_1961_1966',
+    label:
+      'The National Archives COAL 77/6449 (1961–1966) — Sneyd Colliery Audit Reports, West Midlands (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 77/6449 (C5850109, 1961–1966)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5850109',
+  },
+  tna_coal77_6452_sneyd_production_control_1965_1966: {
+    id: 'tna_coal77_6452_sneyd_production_control_1965_1966',
+    label:
+      'The National Archives COAL 77/6452 (1965–1966) — Sneyd Colliery Production Control Meetings, West Midlands (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 77/6452 (C5850112, 1965–1966)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5850112',
+  },
+  tna_coal80_913_13_sneyd_rescue_team_1913: {
+    id: 'tna_coal80_913_13_sneyd_rescue_team_1913',
+    label:
+      'The National Archives COAL 80/913/13 (1913) — NCB Photographic Library: Sneyd Colliery, Staffordshire rescue team (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/913/13 (C10716694, 1913)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10716694',
+  },
+  tna_coal80_913_15_sneyd_rescue_team_1914: {
+    id: 'tna_coal80_913_15_sneyd_rescue_team_1914',
+    label:
+      'The National Archives COAL 80/913/15 (1914) — NCB Photographic Library: Sneyd Colliery, Staffordshire rescue team (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/913/15 (C10716696, 1914)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10716696',
+  },
+  tna_coal80_913_16_sneyd_colliery_view_1931: {
+    id: 'tna_coal80_913_16_sneyd_colliery_view_1931',
+    label:
+      'The National Archives COAL 80/913/16 ([1931]) — NCB Photographic Library: View of Sneyd Colliery, Staffordshire (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/913/16 (C10716697, [1931])',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10716697',
+  },
+  tna_coal80_913_17_sneyd_workshops_1968: {
+    id: 'tna_coal80_913_17_sneyd_workshops_1968',
+    label:
+      'The National Archives COAL 80/913/17 (1968) — NCB Photographic Library: Sneyd Colliery, Staffordshire workshops (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/913/17 (C10716698, 1968)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10716698',
+  },
+  tna_coal80_913_18_sneyd_workshops_1968: {
+    id: 'tna_coal80_913_18_sneyd_workshops_1968',
+    label:
+      'The National Archives COAL 80/913/18 (1968) — NCB Photographic Library: Sneyd Colliery, Staffordshire workshops (Burslem)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA COAL 80/913/18 (C10716699, 1968)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10716699',
+  },
+  sro_qrut_3_40_1_35_newcastle_leek_turnpike_1823_1875: {
+    id: 'sro_qrut_3_40_1_35_newcastle_leek_turnpike_1823_1875',
+    label:
+      'Staffordshire Record Office Q/RUt/3/40/1-35 (1823–1875) — Newcastle to Leek Turnpike Trust, 35 annual General Statements of Income and Expenditure (governing post-1845 Abbey Hulton ST 1 road)',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Q/RUt/3/40/1-35 (Discovery 2a3ba034-b7a3-4b4c-86c9-92ccc8a5dda7, 1823–1875)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2a3ba034-b7a3-4b4c-86c9-92ccc8a5dda7',
+  },
+  sro_qrut_3_37_1_56_newcastle_blyth_marsh_turnpike_1822_1875: {
+    id: 'sro_qrut_3_37_1_56_newcastle_blyth_marsh_turnpike_1822_1875',
+    label:
+      'Staffordshire Record Office Q/RUt/3/37/1-56 (1822–1875) — Newcastle to Marsh Lands and Blyth Marsh Turnpike Trust, 56 annual General Statements of Income and Expenditure',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Q/RUt/3/37/1-56 (Discovery 164af6bf-7708-4127-a0ff-07111037adb3, 1822–1875)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/164af6bf-7708-4127-a0ff-07111037adb3',
+  },
+  sro_qrut_4_4_1_newcastle_blyth_marsh_act_1840: {
+    id: 'sro_qrut_4_4_1_newcastle_blyth_marsh_act_1840',
+    label:
+      'Staffordshire Record Office Q/RUt/4/4/1 (23 July 1840) — Printed Act for improving roads from Newcastle-under-Lyme to Blyth Marsh, Cliff Bank to Shelton, Fenton to Meir Heath, and Shelton to Newcastle-under-Lyme',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Q/RUt/4/4/1 (Discovery dc2869b7-36f3-4857-80b5-b3aea6a2f644, 23 Jul 1840)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/dc2869b7-36f3-4857-80b5-b3aea6a2f644',
+  },
+  sro_qrut_4_4_2_great_chell_shelton_turnpike_agreement_1841: {
+    id: 'sro_qrut_4_4_2_great_chell_shelton_turnpike_agreement_1841',
+    label:
+      'Staffordshire Record Office Q/RUt/4/4/2 (4 March 1841) — Agreement between Trustees of Great Chell & Shelton Turnpike Roads and Trustees of Newcastle, Blyth Marsh, etc. Turnpike Roads',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Q/RUt/4/4/2 (Discovery 865c98fb-b460-4a27-ac34-0f118473c43c, 4 Mar 1841)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/865c98fb-b460-4a27-ac34-0f118473c43c',
+  },
+  yhl_po_pb_3_plan1823_n1_newcastle_blyth_marsh_1823: {
+    id: 'yhl_po_pb_3_plan1823_n1_newcastle_blyth_marsh_1823',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1823/N1 (1823) — Deposited plan, book of reference, subscription list, owners and occupiers assents, and estimate for Newcastle-under-Lyme & Blyth Marsh Road improvements',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1823/N1 (Discovery b3277280-b038-49db-af2b-7b104bc14cbd, 1823)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b3277280-b038-49db-af2b-7b104bc14cbd',
+  },
+  yhl_po_pu_1_1762_2g3n61_ashborne_leek_blyth_marsh_act: {
+    id: 'yhl_po_pu_1_1762_2g3n61_ashborne_leek_blyth_marsh_act',
+    label:
+      'Parliamentary Archives YHL/PO/PU/1/1762/2G3n61 (1762) — Public Act 2 George III c. 62 for repairing and widening the High Road from Ashborne to Leek and the Blyth Marsh turnpike road',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'YHL/PO/PU/1/1762/2G3n61 (2 Geo. III c. 62; Discovery 2d23ce04-08a1-4754-946f-a93c889e5a61, 1762)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2d23ce04-08a1-4754-946f-a93c889e5a61',
+  },
+  yhl_po_pu_1_1782_22g3n149_blyth_marsh_ashborne_leek_act: {
+    id: 'yhl_po_pu_1_1782_22g3n149_blyth_marsh_ashborne_leek_act',
+    label:
+      'Parliamentary Archives YHL/PO/PU/1/1782/22G3n149 (1782) — Public Act 22 George III c. 116 enlarging the term and powers of the 2 Geo. III and 11 Geo. III Acts for the Blyth Marsh to Ashborne and Leek road',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'YHL/PO/PU/1/1782/22G3n149 (22 Geo. III c. 116; Discovery f9c56d10-9544-4989-8354-bd70b1306060, 1782)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f9c56d10-9544-4989-8354-bd70b1306060',
+  },
+  sro_d3272_5_30_2_37_44_hanley_leek_turnpike_deeds_1856_1924: {
+    id: 'sro_d3272_5_30_2_37_44_hanley_leek_turnpike_deeds_1856_1924',
+    label:
+      'Staffordshire Record Office D3272/5/30/2/37-44 (1856–1924) — Title deeds for two closes on the south side of the Hanley/Leek turnpike road (formerly part of Hook Walls, with foundry) and two messuages near the White Lion (Ward, Twigg, Wooliscroft, Cliff probates 1869 & 1909; wider Hanley/Leek turnpike corridor context)',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'SRO D3272/5/30/2/37-44 (Discovery e0dd1678-3c55-4a7e-86c3-b3ef788ced98, 1856–1924)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/e0dd1678-3c55-4a7e-86c3-b3ef788ced98',
+  },
+  tna_rail878_trent_mersey_canal_company_1777_1853: {
+    id: 'tna_rail878_trent_mersey_canal_company_1777_1853',
+    label:
+      'The National Archives RAIL 878 (1777–1853) — Trent and Mersey Canal Company stock and share registers and minutes (governing company of the Caldon Branch)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 878 (C13066, 1777–1853)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13066',
+  },
+  tna_rail878_nsr_canal_traffic_committee_1852_1875: {
+    id: 'tna_rail878_nsr_canal_traffic_committee_1852_1875',
+    label:
+      'The National Archives RAIL 878 (1852–1875) — North Staffordshire Railway Co. canal traffic committee minute books (NSR owned and operated the Trent & Mersey and Caldon Canals from 1847)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 878 (N13729549, 1852–1875)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13729549',
+  },
+  tna_rail878_117_trent_mersey_distances_1795: {
+    id: 'tna_rail878_117_trent_mersey_distances_1795',
+    label:
+      'The National Archives RAIL 878/117 (1795) — An accurate table of the distances on the navigation from the River Trent to the River Mersey',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 878/117 (C11250667, 1795)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11250667',
+  },
+  wsl_d1981_1_38_caldon_low_limestone_froghall: {
+    id: 'wsl_d1981_1_38_caldon_low_limestone_froghall',
+    label:
+      'William Salt Library D1981/1/38 (c.19th cent.) — Loading Limestone from Caldon Low onto the Caldon Canal at Froghall (companion drawing to D1981/1/37)',
+    repository:
+      'Staffordshire and Stoke-on-Trent Archive Service: William Salt Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'William Salt Library D1981/1/38 (Discovery 55b7a890-8749-44df-bbfd-282a018d5065)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/55b7a890-8749-44df-bbfd-282a018d5065',
+  },
 } as const satisfies Record<string, SourceRecord>;

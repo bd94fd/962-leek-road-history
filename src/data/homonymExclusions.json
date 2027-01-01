@@ -81,7 +81,10 @@
     "\\bFentons\\s+Pictures\\b",
     "\\bDorchester\\s+Ballroom\\b",
     "\\bAlrewas\\b",
-    "\\bBagnall\\s+Lock\\b"
+    "\\bBagnall\\s+Lock\\b",
+    "\\bRAIL\\s+879\\b",
+    "\\bC13067\\b",
+    "\\bTrent\\s+Navigation\\s+Company\\b"
   ],
   "corridorExceptions": [
     {
