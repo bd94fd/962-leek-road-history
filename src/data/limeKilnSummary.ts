@@ -24,8 +24,8 @@ export const LIME_KILN_SUMMARY = {
   stats19Slight: 238,
   stats19Darkness: 99,
   stats19WetDampIcy: 116,
-  corroboratedPressIncidents: 11,
-  unverifiedLeads: 1,
+  corroboratedPressIncidents: 12,
+  unverifiedLeads: 0,
   historicalSummariesCount: 3,
   nearbyApproachContextCount: 35,
 } as const;

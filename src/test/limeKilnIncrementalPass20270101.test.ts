@@ -9,10 +9,11 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     expect(limeKilnIncidents.incidents).toHaveLength(280);
     expect(limeKilnIncidents.summary.stats19Incidents).toBe(268);
     expect(limeKilnIncidents.summary.nonStats19Incidents).toBe(12);
-    expect(limeKilnIncidents.summary.byReliabilityTier.corroborated_press).toBe(11);
-    expect(limeKilnIncidents.summary.byReliabilityTier.unverified_lead).toBe(1);
-    expect(limeKilnIncidents.summary.unverifiedLeads).toBe(1);
-    expect(limeKilnIncidents.councilStudies).toHaveLength(8);
+    expect(limeKilnIncidents.summary.byReliabilityTier.corroborated_press).toBe(12);
+    expect(limeKilnIncidents.summary.byReliabilityTier.unverified_lead).toBe(0);
+    expect(limeKilnIncidents.summary.unverifiedLeads).toBe(0);
+    expect(limeKilnIncidents.summary.totalCasualties).toBe(442);
+    expect(limeKilnIncidents.councilStudies).toHaveLength(10);
   });
 
   it('inserts the 4 net-new corroborated_press incidents once each in chronological order', () => {
@@ -84,15 +85,23 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
 
     const dec2026 = limeKilnIncidents.incidents.filter((inc) => inc.id === 'lkj-lead-2026-12-31');
     expect(dec2026).toHaveLength(1);
-    expect(dec2026[0].reliabilityTier).toBe('unverified_lead');
-    expect(dec2026[0].severity).toBe('unknown');
-    expect(dec2026[0].casualties).toBe(0);
+    expect(dec2026[0].reliabilityTier).toBe('corroborated_press');
+    expect(dec2026[0].severity).toBe('slight');
+    expect(dec2026[0].casualties).toBe(2);
+    expect(dec2026[0].time).toBe('12:07');
     expect(
       dec2026[0].evidence.some(
         (ev) =>
           ev.url ===
             'https://www.stokesentinel.co.uk/news/stoke-on-trent-news/ambulance-999-call-lime-kiln-11298412' &&
-          ev.reliabilityTier === 'unverified_lead'
+          ev.reliabilityTier === 'corroborated_press'
+      )
+    ).toBe(true);
+    expect(
+      dec2026[0].evidence.some(
+        (ev) =>
+          ev.url === 'https://uk.news.yahoo.com/ambulance-999-call-lime-kiln-141331909.html' &&
+          ev.reliabilityTier === 'corroborated_press'
       )
     ).toBe(true);
 
@@ -153,6 +162,8 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     expect(studyIds.has('study-red-light-cameras-2024-2025')).toBe(true);
     expect(studyIds.has('study-mitchell-high-planning-2026')).toBe(true);
     expect(studyIds.has('study-local-plan-roads-2026')).toBe(true);
+    expect(studyIds.has('study-red-light-cameras-review-2024')).toBe(true);
+    expect(studyIds.has('study-scoot7-camera-update-2024')).toBe(true);
   });
 
   it('keeps LIME_KILN_SUMMARY synchronized with limeKilnIncidents.json', () => {

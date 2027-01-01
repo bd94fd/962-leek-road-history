@@ -59,7 +59,10 @@ describe('LimeKilnSafetyDossier & deduplicated evidence register', () => {
 
     const dec2026 = limeKilnDataset.incidents.filter((i) => i.date === '2026-12-31');
     expect(dec2026).toHaveLength(1);
-    expect(dec2026[0].reliabilityTier).toBe('unverified_lead');
+    expect(dec2026[0].reliabilityTier).toBe('corroborated_press');
+    expect(dec2026[0].severity).toBe('slight');
+    expect(dec2026[0].casualties).toBe(2);
+    expect(dec2026[0].time).toBe('12:07');
   });
 
   it('renders honest unknown-lifetime banner, auto-derived KPIs, SVG charts, and zero #private/962 leaks', () => {
@@ -90,11 +93,13 @@ describe('LimeKilnSafetyDossier & deduplicated evidence register', () => {
     );
 
     const reliabilitySelect = screen.getByLabelText(/Reliability Tier/i);
-    await user.selectOptions(reliabilitySelect, 'unverified_lead');
+    await user.selectOptions(reliabilitySelect, 'corroborated_press');
 
     const timeline = screen.getByTestId('lime-kiln-timeline');
     expect(within(timeline).getByText(/31 Dec 2026/i)).toBeTruthy();
-    expect(within(timeline).getByText(/USER-REPORTED \/ UNRESOLVED/i)).toBeTruthy();
+    expect(
+      within(timeline).getAllByText(/West Midlands Ambulance Service/i).length
+    ).toBeGreaterThanOrEqual(1);
 
     const resetBtn = screen.getByRole('button', { name: /Reset Filters/i });
     await user.click(resetBtn);

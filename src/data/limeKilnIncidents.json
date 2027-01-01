@@ -13,21 +13,21 @@
     "documentedIncidents": 280,
     "stats19Incidents": 268,
     "nonStats19Incidents": 12,
-    "unverifiedLeads": 1,
-    "totalCasualties": 440,
+    "unverifiedLeads": 0,
+    "totalCasualties": 442,
     "totalVehicles": 586,
     "bySeverity": {
       "fatal": 0,
       "serious": 31,
-      "slight": 244,
+      "slight": 245,
       "damage_only": 0,
-      "unknown": 5
+      "unknown": 4
     },
     "byReliabilityTier": {
       "official": 268,
-      "corroborated_press": 11,
+      "corroborated_press": 12,
       "eyewitness_social": 0,
-      "unverified_lead": 1
+      "unverified_lead": 0
     },
     "inDarkness": 101,
     "wetDampIcy": 116,
@@ -9560,6 +9560,14 @@
           "publishedDate": "2025-09-18",
           "reliabilityTier": "eyewitness_social",
           "notes": "Public local discussion attached to STATS19 event 2025211643491."
+        },
+        {
+          "type": "press",
+          "title": "Yahoo News UK (StokeonTrentLive) — Biker in Royal Stoke after latest Lime Kiln lights smash",
+          "url": "https://uk.news.yahoo.com/biker-royal-stoke-latest-lime-112342429.html",
+          "publishedDate": "2025-09-19",
+          "reliabilityTier": "corroborated_press",
+          "notes": "19 Sep 2025 West Midlands Ambulance Service confirmation that the female motorcyclist was conveyed to Royal Stoke University Hospital with minor injuries."
         }
       ]
     },
@@ -9675,6 +9683,14 @@
           "url": "https://stokesentinel.co.uk/news/stoke-on-trent-news/paramedics-assess-two-casualties-after-10959743",
           "publishedDate": "2026-05-09",
           "reliabilityTier": "corroborated_press"
+        },
+        {
+          "type": "press",
+          "title": "StokeonTrentLive — Morning crash is causing traffic jams near city centre",
+          "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/morning-crash-causing-traffic-jams-10957287",
+          "publishedDate": "2026-05-09",
+          "reliabilityTier": "corroborated_press",
+          "notes": "Live 08:30 scene report and 10:03 BST road reopening on A52 Leek Road / Werrington Road at Lime Kiln lights."
         }
       ]
     },
@@ -9812,9 +9828,9 @@
       "id": "lkj-lead-2026-12-31",
       "date": "2026-12-31",
       "datePrecision": "day",
-      "time": "13:45",
-      "severity": "unknown",
-      "casualties": 0,
+      "time": "12:07",
+      "severity": "slight",
+      "casualties": 2,
       "vehicles": 2,
       "lat": 53.02355,
       "lon": -2.15615,
@@ -9825,33 +9841,40 @@
       ],
       "lightCondition": "daylight",
       "roadSurface": "unknown",
-      "reliabilityTier": "unverified_lead",
-      "summary": "Reader-reported collision involving an ambulance responding to a 999 call and a car at Lime Kiln lights (Beloud local-news aggregator snippet citing 12:07 p.m. and noting a woman in the car was taken to Royal Stoke University Hospital as a precaution; StokeonTrentLive 13:45 live blog update); direct Staffordshire Police and West Midlands Ambulance Service confirmation remains pending.",
-      "statusNote": "USER-REPORTED / UNRESOLVED: Direct Staffordshire Police and West Midlands Ambulance Service confirmation pending. Both the 13:45 StokeonTrentLive reader-reported live blog update and the Beloud local-news aggregator snippet (12:07 p.m. 999-response ambulance and car collision; woman taken to Royal Stoke University Hospital as a precaution) remain unverified and are strictly recorded as a single unverified lead (never counted as two events or promoted to confirmed counts).",
+      "reliabilityTier": "corroborated_press",
+      "summary": "Verified 12:07 p.m. collision between an ambulance responding to a 999 call under blue-light conditions and a car at Lime Kiln lights (junction of Leek Road and Bucknall Road); a second ambulance was dispatched to the original 999 call. West Midlands Ambulance Service confirmed two car occupants were assessed (a woman was treated and taken to Royal Stoke University Hospital as a precaution, and a boy was assessed and discharged at the scene) and the ambulance crew were uninjured.",
       "evidence": [
         {
           "type": "press",
           "title": "StokeonTrentLive — Live updates: Reader-reported car and ambulance collision at Lime Kiln lights (13:45)",
           "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/live-updates-car-ambulance-lime-11298183",
           "publishedDate": "2026-12-31",
-          "reliabilityTier": "unverified_lead",
-          "notes": "Initial live update citing reader report; official emergency-service confirmation awaited."
+          "reliabilityTier": "corroborated_press",
+          "notes": "Initial live update reporting car and ambulance collision at Lime Kiln lights; subsequently corroborated by West Midlands Ambulance Service confirmation."
         },
         {
           "type": "press",
           "title": "Beloud local-news aggregator snippet — Ambulance on 999 call and car collision at Lime Kiln lights (12:07 p.m.)",
           "url": "https://www.beloud.com/city/350751",
           "publishedDate": "2026-12-31",
-          "reliabilityTier": "unverified_lead",
-          "notes": "Secondary aggregator snippet reporting that an ambulance responding to a 999 call collided with a car at Lime Kiln lights at 12:07 p.m. on 31 December 2026 and that a woman in the car was taken to Royal Stoke University Hospital as a precaution; direct Staffordshire Police and West Midlands Ambulance Service confirmation remains pending."
+          "reliabilityTier": "corroborated_press",
+          "notes": "Local-news aggregator snippet citing the 12:07 p.m. 999-response ambulance and car collision at Lime Kiln lights and the woman taken to Royal Stoke University Hospital as a precaution; subsequently corroborated by West Midlands Ambulance Service."
         },
         {
           "type": "press",
           "title": "StokeonTrentLive — Ambulance on 999 call in Lime Kiln lights crash",
           "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/ambulance-999-call-lime-kiln-11298412",
           "publishedDate": "2026-12-31",
-          "reliabilityTier": "unverified_lead",
-          "notes": "Published 31 December 2026 (14:13 GMT) citing a 12:07 p.m. crash at the junction of Leek Road and Bucknall Road involving an ambulance on a 999 call; direct Staffordshire Police and West Midlands Ambulance Service confirmation remains pending."
+          "reliabilityTier": "corroborated_press",
+          "notes": "Published 31 December 2026 (14:13 GMT) reporting the 12:07 p.m. crash at the junction of Leek Road and Bucknall Road involving an ambulance on a 999 call, corroborated verbatim via the syndicated Yahoo News UK report quoting West Midlands Ambulance Service."
+        },
+        {
+          "type": "press",
+          "title": "Yahoo News UK (StokeonTrentLive) — Ambulance on 999 call in Lime Kiln lights crash",
+          "url": "https://uk.news.yahoo.com/ambulance-999-call-lime-kiln-141331909.html",
+          "publishedDate": "2026-12-31",
+          "reliabilityTier": "corroborated_press",
+          "notes": "Syndicated StokeonTrentLive report (published 2026-12-31T14:13:31Z) quoting a West Midlands Ambulance Service spokesperson confirming the 12:07 p.m. blue-light ambulance and car collision at Leek Road / Bucknall Road, with a woman taken to Royal Stoke University Hospital as a precaution, a boy discharged at the scene, a second ambulance dispatched to the original 999 call, and the ambulance crew uninjured."
         }
       ]
     }
@@ -10841,6 +10864,14 @@
           "title": "Notion Sync #136 audit log — 14 Oct 2025 surrounding corridor incident (excluded from 75m crossroads count)",
           "publishedDate": "2025-10-14",
           "reliabilityTier": "corroborated_press"
+        },
+        {
+          "type": "press",
+          "title": "StokeonTrentLive — Live updates as emergency services at 'bad crash' near lime kiln lights",
+          "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/live-updates-emergency-services-bad-10572473",
+          "publishedDate": "2025-10-14",
+          "reliabilityTier": "corroborated_press",
+          "notes": "Inrix 13:48 report of A52 Bucknall Road eastbound partially blocked before Westacre, confirming approach-road location outside the 75m crossroads box."
         }
       ]
     },
@@ -10866,6 +10897,14 @@
           "publishedDate": "2026-03-12",
           "reliabilityTier": "corroborated_press",
           "notes": "Scene report of a black Audi striking central railings on Lime Kiln Bank outside the 75m crossroads boundary."
+        },
+        {
+          "type": "press",
+          "title": "StokeonTrentLive — Police shut road for two hours after Lime Kiln lights crash",
+          "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/police-shut-road-two-hours-10865380",
+          "publishedDate": "2026-03-13",
+          "reliabilityTier": "corroborated_press",
+          "notes": "Staffordshire Police confirmation of the 19:05 single-car collision on Bucknall Road near Lime Kiln lights with the road reopened before 21:00 and no injuries reported."
         }
       ]
     }
@@ -10947,6 +10986,24 @@
       "url": "https://stoke.nub.news/news/local-news/concerns-raised-over-impact-of-local-plan-on-stoke-on-trents-roads-317591",
       "reliabilityTier": "corroborated_press",
       "keyFindings": "Committee scrutiny of the draft Local Plan highlighted east–west Leek Road pinch points and cited Lime Kiln Bank as already over capacity and facing added traffic pressure following approval of the 234-home Mitchell High scheme."
+    },
+    {
+      "id": "study-red-light-cameras-review-2024",
+      "date": "2024-02-13",
+      "authority": "Stoke-on-Trent City Council & Staffordshire Safer Roads Partnership",
+      "title": "Red-Light Camera & Signal-Timing Safety Review at Lime Kiln Lights (Feb 2024)",
+      "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/red-light-cameras-considered-collision-9046013",
+      "reliabilityTier": "corroborated_press",
+      "keyFindings": "Cabinet member Cllr Amjid Wazir confirmed Stoke-on-Trent City Council was reviewing signal-timing changes at Lime Kiln lights and keeping red-light enforcement cameras as an option alongside Staffordshire Safer Roads Partnership."
+    },
+    {
+      "id": "study-scoot7-camera-update-2024",
+      "date": "2024-11-12",
+      "authority": "Stoke-on-Trent City Council & Staffordshire Safer Roads Partnership",
+      "title": "SCOOT 7 Signal Works Progress & Red-Light Camera Exclusion Update (Nov 2024)",
+      "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/works-continue-lime-kiln-lights-9660727",
+      "reliabilityTier": "corroborated_press",
+      "keyFindings": "Cabinet member Cllr Finlay Gordon-McCusker confirmed the 14-week SCOOT 7 signal overhaul did not include red-light cameras and that any future camera installation remained a collective decision for Staffordshire Safer Roads Partnership."
     }
   ],
   "communityDiscussions": [
