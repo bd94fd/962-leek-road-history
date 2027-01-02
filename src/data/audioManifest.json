@@ -152,7 +152,7 @@
     "story:turnpike-road-and-buses": {
       "male": {
         "src": "/audio/male/story-turnpike-road-and-buses.mp3",
-        "durationSec": 291.37,
+        "durationSec": 331.95,
         "segments": [
           {
             "startSec": 0.0,
@@ -160,62 +160,66 @@
           },
           {
             "startSec": 4.63,
-            "endSec": 22.57
+            "endSec": 29.12
           },
           {
-            "startSec": 22.99,
-            "endSec": 45.58
+            "startSec": 29.54,
+            "endSec": 52.09
           },
           {
-            "startSec": 46.0,
-            "endSec": 63.56
+            "startSec": 52.51,
+            "endSec": 80.95
           },
           {
-            "startSec": 63.98,
-            "endSec": 83.22
+            "startSec": 81.37,
+            "endSec": 98.92
           },
           {
-            "startSec": 83.64,
-            "endSec": 113.56
+            "startSec": 99.34,
+            "endSec": 118.58
           },
           {
-            "startSec": 113.98,
-            "endSec": 142.95
+            "startSec": 119.0,
+            "endSec": 148.23
           },
           {
-            "startSec": 143.37,
-            "endSec": 162.51
+            "startSec": 148.65,
+            "endSec": 183.53
           },
           {
-            "startSec": 162.93,
-            "endSec": 183.31
+            "startSec": 183.95,
+            "endSec": 203.09
           },
           {
-            "startSec": 183.73,
-            "endSec": 204.1
+            "startSec": 203.51,
+            "endSec": 223.89
           },
           {
-            "startSec": 204.52,
-            "endSec": 222.19
+            "startSec": 224.31,
+            "endSec": 244.68
           },
           {
-            "startSec": 222.61,
-            "endSec": 253.95
+            "startSec": 245.1,
+            "endSec": 262.77
           },
           {
-            "startSec": 254.37,
-            "endSec": 273.59
+            "startSec": 263.19,
+            "endSec": 294.53
           },
           {
-            "startSec": 274.01,
-            "endSec": 291.37
+            "startSec": 294.95,
+            "endSec": 314.17
+          },
+          {
+            "startSec": 314.59,
+            "endSec": 331.95
           }
         ],
-        "revision": 7
+        "revision": 8
       },
       "female": {
         "src": "/audio/female/story-turnpike-road-and-buses.mp3",
-        "durationSec": 266.33,
+        "durationSec": 306.06,
         "segments": [
           {
             "startSec": 0.0,
@@ -223,58 +227,62 @@
           },
           {
             "startSec": 3.82,
-            "endSec": 20.54
+            "endSec": 25.71
           },
           {
-            "startSec": 20.96,
-            "endSec": 43.04
+            "startSec": 26.13,
+            "endSec": 46.97
           },
           {
-            "startSec": 43.46,
-            "endSec": 59.33
+            "startSec": 47.39,
+            "endSec": 76.26
           },
           {
-            "startSec": 59.75,
-            "endSec": 75.84
+            "startSec": 76.68,
+            "endSec": 92.55
           },
           {
-            "startSec": 76.26,
-            "endSec": 102.67
+            "startSec": 92.97,
+            "endSec": 109.06
           },
           {
-            "startSec": 103.09,
-            "endSec": 130.65
+            "startSec": 109.48,
+            "endSec": 138.62
           },
           {
-            "startSec": 131.07,
-            "endSec": 149.68
+            "startSec": 139.04,
+            "endSec": 170.38
           },
           {
-            "startSec": 150.1,
-            "endSec": 169.71
+            "startSec": 170.8,
+            "endSec": 189.41
           },
           {
-            "startSec": 170.13,
-            "endSec": 189.43
+            "startSec": 189.83,
+            "endSec": 209.44
           },
           {
-            "startSec": 189.85,
-            "endSec": 206.47
+            "startSec": 209.86,
+            "endSec": 229.16
           },
           {
-            "startSec": 206.89,
-            "endSec": 233.94
+            "startSec": 229.58,
+            "endSec": 246.2
           },
           {
-            "startSec": 234.36,
-            "endSec": 251.83
+            "startSec": 246.62,
+            "endSec": 273.67
           },
           {
-            "startSec": 252.25,
-            "endSec": 266.33
+            "startSec": 274.09,
+            "endSec": 291.56
+          },
+          {
+            "startSec": 291.98,
+            "endSec": 306.06
           }
         ],
-        "revision": 7
+        "revision": 8
       }
     },
     "story:narrowboats-caldon-canal": {
@@ -1224,10 +1232,10 @@
     "story:potteries-unrest-1842-and-clean-air": {
       "male": {
         "src": "/audio/male/story-potteries-unrest-1842-and-clean-air.mp3",
-        "durationSec": 186.35,
+        "durationSec": 215.3,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.03
           },
           {
@@ -1256,7 +1264,7 @@
           },
           {
             "startSec": 111.48,
-            "endSec": 132
+            "endSec": 132.0
           },
           {
             "startSec": 132.42,
@@ -1264,17 +1272,21 @@
           },
           {
             "startSec": 154.6,
-            "endSec": 186.35
+            "endSec": 183.13
+          },
+          {
+            "startSec": 183.55,
+            "endSec": 215.3
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-potteries-unrest-1842-and-clean-air.mp3",
-        "durationSec": 180.57,
+        "durationSec": 207.75,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.65
           },
           {
@@ -1311,10 +1323,14 @@
           },
           {
             "startSec": 150.58,
-            "endSec": 180.57
+            "endSec": 177.34
+          },
+          {
+            "startSec": 177.76,
+            "endSec": 207.75
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:glowing-steel-ivy-house-foundry": {
@@ -2048,7 +2064,7 @@
     "story:young-river-trent": {
       "male": {
         "src": "/audio/male/story-young-river-trent.mp3",
-        "durationSec": 212.46,
+        "durationSec": 222.76,
         "segments": [
           {
             "startSec": 0.0,
@@ -2076,30 +2092,30 @@
           },
           {
             "startSec": 115.87,
-            "endSec": 136.22
+            "endSec": 136.21
           },
           {
-            "startSec": 136.64,
-            "endSec": 155.95
+            "startSec": 136.63,
+            "endSec": 155.94
           },
           {
-            "startSec": 156.37,
-            "endSec": 176.15
+            "startSec": 156.36,
+            "endSec": 176.14
           },
           {
-            "startSec": 176.57,
-            "endSec": 198.09
+            "startSec": 176.56,
+            "endSec": 198.08
           },
           {
-            "startSec": 198.51,
-            "endSec": 212.46
+            "startSec": 198.5,
+            "endSec": 222.76
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-young-river-trent.mp3",
-        "durationSec": 197.86,
+        "durationSec": 209.23,
         "segments": [
           {
             "startSec": 0.0,
@@ -2143,10 +2159,10 @@
           },
           {
             "startSec": 185.79,
-            "endSec": 197.86
+            "endSec": 209.23
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:finney-gardens-brass-bands": {
@@ -5880,10 +5896,10 @@
     "story:staffordshire-potteries-waterworks": {
       "male": {
         "src": "/audio/male/story-staffordshire-potteries-waterworks.mp3",
-        "durationSec": 184.77,
+        "durationSec": 191.53,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.56
           },
           {
@@ -5904,37 +5920,37 @@
           },
           {
             "startSec": 68.74,
-            "endSec": 85.04
+            "endSec": 91.8
           },
           {
-            "startSec": 85.46,
-            "endSec": 101.71
+            "startSec": 92.22,
+            "endSec": 108.47
           },
           {
-            "startSec": 102.13,
-            "endSec": 118.29
+            "startSec": 108.89,
+            "endSec": 125.05
           },
           {
-            "startSec": 118.71,
-            "endSec": 143.99
+            "startSec": 125.47,
+            "endSec": 150.75
           },
           {
-            "startSec": 144.41,
-            "endSec": 160.02
+            "startSec": 151.17,
+            "endSec": 166.78
           },
           {
-            "startSec": 160.44,
-            "endSec": 184.77
+            "startSec": 167.2,
+            "endSec": 191.53
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-staffordshire-potteries-waterworks.mp3",
-        "durationSec": 175.03,
+        "durationSec": 182.01,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.77
           },
           {
@@ -5954,31 +5970,31 @@
             "endSec": 64.58
           },
           {
-            "startSec": 65,
-            "endSec": 80.46
+            "startSec": 65.0,
+            "endSec": 87.44
           },
           {
-            "startSec": 80.88,
-            "endSec": 95.79
+            "startSec": 87.86,
+            "endSec": 102.77
           },
           {
-            "startSec": 96.21,
-            "endSec": 112.31
+            "startSec": 103.19,
+            "endSec": 119.29
           },
           {
-            "startSec": 112.73,
-            "endSec": 136.09
+            "startSec": 119.71,
+            "endSec": 143.07
           },
           {
-            "startSec": 136.51,
-            "endSec": 151.36
+            "startSec": 143.49,
+            "endSec": 158.34
           },
           {
-            "startSec": 151.78,
-            "endSec": 175.03
+            "startSec": 158.76,
+            "endSec": 182.01
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:potters-lead-poisoning-and-silicosis": {

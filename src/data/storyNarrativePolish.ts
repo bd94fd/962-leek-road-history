@@ -887,7 +887,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2012_joiners_square_geograph_3234047.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'Joiners Square crossroads in November 2012 along the former Potteries Electric Traction route out of Hanley.',
       whyItMatters:
@@ -895,7 +895,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1958_30203869274_beckett_of_bucknall.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'Beckett of Bucknall independent bus fleet vehicles, including an ex-London Transport RT double-decker and Guy Arab, around 1958.',
       whyItMatters:
@@ -903,7 +903,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_1979_stoniers_bus_bentilee_7449819.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'A maroon-and-cream Stonier’s bus serving the post-war Bentilee estate near Bucknall in July 1979.',
       whyItMatters:
@@ -911,7 +911,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2022_52018245804_last_week_of_first_potteries_at_abbey_hu.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'First Potteries buses working through Abbey Hulton during their final week of operation in 2022.',
       whyItMatters:
@@ -919,7 +919,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_1958_54370096710_stonier_s_in_the_late_50s.jpg',
-      paragraphIndex: 12,
+      paragraphIndex: 13,
       whatItShows: 'A Stonier’s bus climbing the Bucknall and Hanley corridor in the late 1950s.',
       whyItMatters:
         'Captures the everyday commuter lifeline that followed the exact Georgian turnpike line over Ivy House Bridge.',
@@ -1466,7 +1466,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2000_old_milepost_a5009.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows: 'An old cast-iron milepost surviving beside the A5009 Leek Road in 2000.',
       whyItMatters:
         'Anchors the historic Georgian turnpike alignment beneath today’s widened Bucknall crossroads.',
