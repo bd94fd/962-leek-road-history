@@ -453,10 +453,11 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Tudor & Stuart',
     title: 'Bucknall Endowed Charities, 1718 Church Rebuilding & 1807 Parish Separation',
     detail:
-      'Chancery pleading Finney v Stevenson (1695–1696, TNA C 6/411/25) names William Shalcross gent in Bucknall; John Ward (1843, pp. 295 & 527) records the 1714 Shallcross & Wood chapelry augmentation and 1718 stone rebuilding of St Mary’s; and the 1807 Local Act (47 Geo. III sess. 2 c. cxiv) separated Bucknall and Bagnall from Stoke-upon-Trent Rectory.',
+      'Chancery pleading Finney v Stevenson (1695–1696, TNA C 6/411/25) names William Shalcross gent in Bucknall; Lichfield Diocesan Queen Anne’s Bounty returns (1714–1716, SRO Ex D & C B/A/13II, undigitised) explicitly schedule Bucknall Chapel and Bagnall Chapel in Stoke-upon-Trent parish; John Ward (1843, pp. 295 & 527–528) records the 1718 stone rebuilding of St Mary’s and William Shallcross’s 1719 school will; and the 1807 Local Act (47 Geo. III sess. 2 c. cxiv) separated Bucknall and Bagnall from Stoke-upon-Trent Rectory.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
       'tna_c6_411_25_finney_v_stevenson_1695',
+      'sro_ex_d_and_c_b_a_13ii_qab_returns_1714_1716',
       'ward_1843_bucknall_st_marys_rebuilding',
       'pa_yhl_1807_47g3s2n243_bucknall_bagnall_act',
       'ia_sprs_bucknall_cum_bagnall_registers_1762_1812',

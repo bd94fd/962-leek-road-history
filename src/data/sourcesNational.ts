@@ -21037,14 +21037,14 @@ export const NATIONAL_SOURCES = {
   ia_b21358278_raikes_1908_hanley_sewage_works: {
     id: 'ia_b21358278_raikes_1908_hanley_sewage_works',
     label:
-      'Hugh Percival Raikes, The Design, Construction and Maintenance of Sewage Disposal Works (Archibald Constable & Co., 1908, pp. 294–301 & 383–388) — Hanley Sewage Works ¼-acre rectangular & Hartley & Son circular distributors (Figs. 60–63), General Plan (Fig. 70), four-weekly manager record forms (Fig. 71), and proposed central Laboratory & Recorder House (Fig. 72)',
+      'Hugh Percival Raikes, The Design, Construction and Maintenance of Sewage Disposal Works (Archibald Constable & Co., 1908, pp. 293–301 & 382–388) — Hanley Sewage Works (~65,000 population, 1902 ¼-acre 60-ft rectangular distributor, ~12 acres of one-acre high/low percolating bacteria beds achieving 97% single-filtration purification, Hartley & Son circular distributor, General Plan Fig. 70, four-weekly record forms Fig. 71, and proposed central Laboratory & Recorder House Fig. 72 with Mr. George Kent, London)',
     repository: 'Internet Archive',
     sourceTier: 'primary',
     archiveRef:
-      'IA b21358278 (Raikes 1908, pp. 294–301, 383–388; leaves n315–n321, n404–n409; Figs. 60–63, 70–72)',
+      'IA b21358278 (Raikes 1908, pp. 293–301, 382–388; Figs. 60–63, 70–72; leaves n315–n321, n403–n409; Fig. 62 leaf n318, Fig. 70 leaf n404, Fig. 71 leaf n406, Fig. 72 leaf n408)',
     url: 'https://archive.org/details/b21358278/page/n404/mode/1up',
     accessNote:
-      'Wellcome-digitised 1908 engineering treatise reproduced "by permission of Messrs. Willcox & Raikes, Westminster and Birmingham" and "by permission of Messrs. Hartley & Co., Stoke-on-Trent". Visually verified: p. 294 (leaf n315, Fig. 60) photograph of "Hanley Distributor in Operation on ¼-Acre Rectangular Filter, Showing Sewage being Discharged in a Thin Film over the Whole Surface" with a worker beside the travelling sprayer; pp. 296–297 (leaves n317–n318, Figs. 61–62) ¼-acre Hanley distributor nozzles & splash plates and Motor House plan showing one electric motor driving two winding drums with wire ropes for four ¼-acre rectangular-bed distributors (Hartley & Co., Stoke-on-Trent); pp. 300–301 (leaf n321, Fig. 63) experimental Scott-Moncrieff circular distributor proved "somewhat cumbersome and costly to maintain" and was replaced by a power-driven circular distributor by Messrs. Hartley & Son, of Stoke-on-Trent with motor mounted directly on the arm (no driving ropes) and nozzles set in échelon with individual plug valves; p. 383 (leaf n404, Fig. 70) General Plan of Hanley Sewage Works (500-ft scale) mapping the meandering River Trent, Outfall Sewer, Detritus Tanks (1–3), Storage Tanks (A–B), Sludge Ejectors, High-Level & Low-Level Tanks (1–4) and Filter Beds (1–7), Main Supply/Effluent Carriers, and proposed Recorder House and Venturi meters at A and B; p. 385 (leaf n406, Fig. 71) printed headings of the four-weekly record forms kept by the Hanley Sewage Works Manager (gallons treated, sludge pressing, bacteria-bed flows, effluent analyses, maintenance expenses); pp. 386–388 (leaves n407–n409, Fig. 72 on p. 387) section and floor plans of the proposed three-level Laboratory and Recorder House for central control (30-inch and 15-inch Venturi meters, dial stop-cock, electrically pumped glass cylinder in office for instant visual effluent-colour checks). Important distinction: Figs. 70 and 72 depict a proposed central-control scheme, not proven as-built drawings.',
+      'Wellcome-digitised 1908 engineering treatise reproduced "by permission of Messrs. Willcox & Raikes, Westminster and Birmingham" and "by permission of Messrs. Hartley & Co., Stoke-on-Trent". Visually verified IA leaf URLs (https://archive.org/details/b21358278): p. 293 confirms Willcox & Raikes built the first reversible power-driven distributor in 1902 for a ¼-acre rectangular filter (60 ft wide); p. 294 (leaf n315, Fig. 60) photograph of the ¼-acre rectangular distributor in operation; pp. 296–297 (leaves n317–n318, Figs. 61–62; leaf n318 = p. 297 Fig. 62) nozzles, splash plates, and Motor House plan driving four ¼-acre rectangular-bed distributors from one electric motor; pp. 300–301 (leaf n321, Fig. 63) experimental Scott-Moncrieff circular distributor replaced by a power-driven circular distributor by Messrs. Hartley & Son of Stoke-on-Trent; p. 382 states Hanley Sewage Works was designed for "a population of about 65,000"; p. 383 (leaf n404, Fig. 70) General Plan of Hanley Sewage Works (500-ft scale); pp. 384–385 describe septic tanks and about 12 acres of percolating bacteria beds divided equally between high and low levels in one-acre plots (high-level effluent dischargeable onto low-level beds in dry weather), with single filtration achieving 97 per cent purification (referencing analysis on p. 254), alongside Fig. 71 on p. 385 (leaf n406) printing the Hanley Sewage Works Manager’s four-weekly record forms; pp. 386–388 (Fig. 72 on p. 387, leaf n408) show the proposed three-level Laboratory and Recorder House for central control prepared with assistance from Mr. George Kent, 199, High Holborn, London, W.C. (30-inch and 15-inch Venturi meters, dial stop-cock, electrically pumped office effluent-colour cylinder). Important guardrails: Figs. 70 and 72 depict a proposed central-control scheme, not proven as-built drawings; full-text OCR confirmed 0 hits for Bucknall, Leek Road, Trent Terrace, or Abbey, so Raikes (1908) must never be cited for the street name or 962 Leek Road.',
   },
   gutenberg_56735_easdale_1910_hanley_sewage_works: {
     id: 'gutenberg_56735_easdale_1910_hanley_sewage_works',
@@ -22401,5 +22401,239 @@ export const NATIONAL_SOURCES = {
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C7488548',
     accessNote:
       'Verified TNA Discovery catalogue record (1 January 2027); preserves the catalogue tentative identification "Barehyll (i.e. Berry Hill in Hanley ?)".',
+  },
+  london_gazette_19468_p420_manchester_south_union_railway_1837: {
+    id: 'london_gazette_19468_p420_manchester_south_union_railway_1837',
+    label:
+      "The London Gazette, Issue 19468, p. 420 (21 February 1837) — Parliamentary notice for the Manchester South Union Railway (solicitors Slater & Heelis, Manchester; Few, Hamilton & Few, London) proposing a Stoke-to-Leek branch from Whieldon's-grove (Fenton-Vivian) and Winton's-wood (Shelton) to the Cauldon Canal basin at Leek via Stoke-upon-Trent, Fenton-Culvert, Fenton-Vivian, Shelton, Hanley, Botteslow, Bucknall, Bagnall, Eaves, Burslem, Abbey Hulton, Norton-in-the-Moors, Milton, Endon, and Stanley",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19468, p. 420 (21 February 1837)',
+    url: 'https://www.thegazette.co.uk/London/issue/19468/page/420',
+    accessNote:
+      'Notion Sync #145 visually verified February 1837 notice (100-yard / 10-yard-through-houses deviation powers; Cauldon Canal diversion in Endon and Stanley; 4 notices total Feb–Mar 1837 with no Act/abandonment notice). Strictly distinct from the 1846 South Union or Manchester, Potteries and London Railway (YHL/PO/PB/3/plan1846/S73); does not prove a Leek Road alignment.',
+  },
+  london_gazette_19470_p508_manchester_south_union_railway_1837: {
+    id: 'london_gazette_19470_p508_manchester_south_union_railway_1837',
+    label:
+      "The London Gazette, Issue 19470, p. 508 (27 February 1837) — Second parliamentary notice for the Manchester South Union Railway Stoke-to-Leek branch from Whieldon's-grove (Fenton-Vivian) and Winton's-wood (Shelton) to the Cauldon Canal basin at Leek via Hanley, Botteslow, Bucknall, Bagnall, Eaves, Abbey Hulton, Norton-in-the-Moors, Milton, Endon, and Stanley",
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 19470, p. 508 (27 February 1837)',
+    url: 'https://www.thegazette.co.uk/London/issue/19470/page/508',
+    accessNote:
+      'Notion Sync #145 visually verified repeat February 1837 notice complementing Issues 19468, 19475, and 19478. Strictly distinct from the 1846 scheme; no Leek Road alignment proven.',
+  },
+  pa_yhl_po_pb_3_plan1837_m6_msur_stoke_leek: {
+    id: 'pa_yhl_po_pb_3_plan1837_m6_msur_stoke_leek',
+    label:
+      'Parliamentary Archives — YHL/PO/PB/3/plan1837/M6 (1837): Manchester South Union Railway deposited plans and sections including item (vi) "Branch from Stoke to Leek. Plan 1837" and item (viii) "Branch from Stoke to Leek. Section. 1837" by George Stephenson (Engineer) and George P. Bidder (Acting Engineer)',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'PA YHL/PO/PB/3/plan1837/M6 (1837; Discovery 12e4558d-6891-43f2-ab07-c81f070995df)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/12e4558d-6891-43f2-ab07-c81f070995df',
+    accessNote:
+      'Undigitised House of Lords deposited plan and section catalogue record identifying George Stephenson and George P. Bidder for the 1837 Stoke-to-Leek branch. Strictly distinct from 1846 YHL/PO/PB/3/plan1846/S73; exact street alignment unproven until inspected.',
+  },
+  pa_yhl_po_pb_3_plan1837_m14_msur_book_of_ref: {
+    id: 'pa_yhl_po_pb_3_plan1837_m14_msur_book_of_ref',
+    label:
+      'Parliamentary Archives — YHL/PO/PB/3/plan1837/M14 (1837): Manchester South Union Railway House of Lords book of reference',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'PA YHL/PO/PB/3/plan1837/M14 (1837; Discovery 2aae1629-6a52-4f77-b78b-283a84fb11b2)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/2aae1629-6a52-4f77-b78b-283a84fb11b2',
+    accessNote:
+      'Undigitised House of Lords book of reference accompanying the 1837 Manchester South Union Railway deposited plans.',
+  },
+  pa_yhc_cl_pb_6_plan1837_108_msur_commons: {
+    id: 'pa_yhc_cl_pb_6_plan1837_108_msur_commons',
+    label:
+      'Parliamentary Archives — YHC/CL/PB/6/plan1837/108 (1837): Manchester South Union Railway House of Commons deposited plans, sections, and books of reference',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef:
+      'PA YHC/CL/PB/6/plan1837/108 (1837; Discovery 7290770c-e2a9-47e9-8b10-5f73d43b40b5)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7290770c-e2a9-47e9-8b10-5f73d43b40b5',
+    accessNote:
+      'Undigitised House of Commons deposited plans, sections, and books of reference for the 1837 Manchester South Union Railway.',
+  },
+  pa_yhc_cl_pb_6_plan1838_74_msur_commons_1838: {
+    id: 'pa_yhc_cl_pb_6_plan1838_74_msur_commons_1838',
+    label:
+      'Parliamentary Archives — YHC/CL/PB/6/plan1838/74 (1838): Manchester South Union Railway House of Commons follow-up deposited plans',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'PA YHC/CL/PB/6/plan1838/74 (1838; Discovery ce01c51d-7649-4745-b4d3-78fc4d0321f1)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ce01c51d-7649-4745-b4d3-78fc4d0321f1',
+    accessNote:
+      'Undigitised 1838 House of Commons follow-up deposited plans for the Manchester South Union Railway.',
+  },
+  tna_rail466_1_msur_plans_sections_1836: {
+    id: 'tna_rail466_1_msur_plans_sections_1836',
+    label:
+      'The National Archives — RAIL 466/1 (1836): Manchester South Union Railway Company plans and George Stephenson / George P. Bidder sectional drawings',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 466/1 (1836; Discovery C1842180)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1842180',
+    accessNote:
+      'Undigitised TNA railway company plans and Stephenson/Bidder sectional drawings for the Manchester South Union Railway.',
+  },
+  tna_rail1075_416_msur_prospectus_map_1836: {
+    id: 'tna_rail1075_416_msur_prospectus_map_1836',
+    label:
+      'The National Archives — RAIL 1075/416 (1836): Manchester South Union Railway prospectus with map naming George Stephenson as Engineer',
+    repository: 'The National Archives',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 1075/416 (1836; Discovery C2596971)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2596971',
+    accessNote:
+      'Undigitised TNA prospectus with map naming George Stephenson as Engineer for the 1836 Manchester South Union Railway.',
+  },
+  wcro_qs_111_104_msur_branches_1837: {
+    id: 'wcro_qs_111_104_msur_branches_1837',
+    label:
+      'Warwickshire County Record Office — QS/111/104 (1 March 1837): "Manchester South Union Railway to Crewe, to Leek and to Lichfield — 1837 Branches from"',
+    repository: 'Warwickshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'WCRO QS/111/104 (1 March 1837; Discovery 7032007f-9c78-4fec-88cd-6844a1856f68)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7032007f-9c78-4fec-88cd-6844a1856f68',
+    accessNote:
+      'Undigitised Warwickshire Quarter Sessions deposited branch railway record (1 March 1837) referencing the Manchester South Union Railway branches to Crewe, Leek, and Lichfield.',
+  },
+  wikisource_folklore_journal_1889_booked_for_bucknall: {
+    id: 'wikisource_folklore_journal_1889_booked_for_bucknall',
+    label:
+      'The Folk-Lore Journal, Vol. VII (1889), pp. 294–295 (ed. Charlotte Sophia Burne) — "Staffordshire Sayings, from the North-Western or \'Pottery\' District": "Booked for Bucknall = going to be married" (originally Staffordshire Advertiser, 8 Dec 1877 & 26 Jan 1878, by G. Statham of Congleton & a Hanley correspondent)',
+    repository: 'Wikisource (Proofread Scan)',
+    sourceTier: 'primary',
+    archiveRef:
+      'The Folk-Lore Journal Vol. VII (1889), pp. 294–295 (Wikisource pages /382 revid 13169322 & /383 revid 13169328)',
+    url: 'https://en.wikisource.org/wiki/The_Folk-Lore_Journal/Volume_7/Derbyshire_and_Staffordshire_Sayings',
+    accessNote:
+      'Notion Sync #147 Wikisource-verified Victorian folklore record. Burne’s note linking the saying to Hanley people preferring to marry at Bucknall Church between the 1807 Bucknall and 1827 Hanley district separations is framed strictly as Victorian folklore commentary, not a parish-register statistical count (SPRS 1762–1812 records abode at parish level "of Stoke").',
+  },
+  wikisource_alumni_oxonienses_rev_walter_humphrys_bucknall: {
+    id: 'wikisource_alumni_oxonienses_rev_walter_humphrys_bucknall',
+    label:
+      'Joseph Foster, Alumni Oxonienses: the Members of the University of Oxford, 1715–1886, Vol. 2, p. 346 — Rev. Walter Humphrys (New Coll., B.A. 1871, M.A. 1873; Rector of Bucknall, co. Stafford, 1876–1878; lecturer of Ludlow 1882–1885; rector of Alton-Berners, Wilts, 1885)',
+    repository: 'Wikisource (Proofread Scan)',
+    sourceTier: 'primary',
+    archiveRef: 'Foster, Alumni Oxonienses 1715–1886, Vol. 2, p. 346 (Wikisource revid 11446370)',
+    url: 'https://en.wikisource.org/wiki/Alumni_Oxonienses:_the_Members_of_the_University_of_Oxford,_1715-1886/Humphrys,_Walter',
+    accessNote:
+      'Notion Sync #147 Wikisource-verified Oxford biographical entry for Rev. Walter Humphrys, 4th son of George of London, gent., matric. 27 April 1867 aged 20, Rector of Bucknall 1876–1878.',
+  },
+  sro_ex_d_and_c_b_a_13ii_qab_returns_1714_1716: {
+    id: 'sro_ex_d_and_c_b_a_13ii_qab_returns_1714_1716',
+    label:
+      "Staffordshire County Record Office — Ex D & C B/A/13II (1714–1716): Lichfield Diocesan Records, Queen Anne's Bounty returns (c.1714–15, pursuant to Act 2 & 3 Anne c.11) explicitly listing Bucknall Chapel and Bagnall Chapel in the parish of Stoke upon Trent",
+    repository: 'Staffordshire County Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SRO Ex D & C B/A/13II (1714–1716; Discovery edf72243-2b84-46ca-a029-2231ad32dd06)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/edf72243-2b84-46ca-a029-2231ad32dd06',
+    accessNote:
+      "Notion Sync #151 verified primary catalogue record (undigitised; digitised: false). Schedule explicitly lists 'parish of Stoke upon Trent Bucknall Chapel, No date' and 'parish of Stoke upon Trent Bagnall Chapel, No date'. Do not claim an income figure or benefactor names from this undigitised file.",
+  },
+  london_gazette_32918_p2242_church_farm_bucknall_1924: {
+    id: 'london_gazette_32918_p2242_church_farm_bucknall_1924',
+    label:
+      'The London Gazette, Issue 32918, p. 2242 (14 March 1924) — Ministry of Agriculture and Fisheries Order (dated 11 March 1924, signed W. P. Smart) declaring the farm buildings, premises, and House Field of Church Farm, Bucknall (occupied by Alfred Hughes, County Borough of Stoke-on-Trent) a Foot-and-Mouth Disease Infected Place under the Diseases of Animals Acts, 1894 to 1922',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32918, p. 2242 (14 March 1924)',
+    url: 'https://www.thegazette.co.uk/London/issue/32918/page/2242',
+    accessNote:
+      'Notion Sync #149 visually verified agricultural disease order for Church Farm, Bucknall. Strictly agricultural/land history; no link to Trent Terrace building land.',
+  },
+  london_gazette_34382_p1947_leese_peers_builders_bucknall_1937: {
+    id: 'london_gazette_34382_p1947_leese_peers_builders_bucknall_1937',
+    label:
+      'The London Gazette, Issue 34382, p. 1947, notice 120 (23 March 1937) — Mutual dissolution of Harry Leese and George Peers, trading as Builders at Bucknall, Stoke-on-Trent under the firm name LEESE & PEERS, dissolved as from 10 March 1937 (dated 18 March 1937)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34382, p. 1947, notice 120 (23 March 1937)',
+    url: 'https://www.thegazette.co.uk/London/issue/34382/page/1947',
+    accessNote:
+      'Notion Sync #149 visually verified PDF confirming dissolution date "10th March 1937". Strictly distinct from the No. 24 Trent Terrace Leese household (Private Francis James Leese, son of Thomas & Frances Leese) — no kinship proven.',
+  },
+  london_gazette_24698_p2344_hanley_hayes_farm_wood_1879: {
+    id: 'london_gazette_24698_p2344_hanley_hayes_farm_wood_1879',
+    label:
+      'The London Gazette, Issue 24698, p. 2344 (21 March 1879) — Bankruptcy Act 1869 notice (County Court at Hanley, Burslem, and Tunstall) for Wilmot Wood, formerly of Chatham-street, Shelton, Writing Clerk, and now in lodgings at Hanley Hayes Farm, Bucknall, Colliery Manager (creditors’ meeting 31 March 1879)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24698, p. 2344 (21 March 1879)',
+    url: 'https://www.thegazette.co.uk/London/issue/24698/page/2344',
+    accessNote:
+      'Notion Sync #152–#153 Part A visually verified 1879 attestation of Hanley Hayes Farm, Bucknall. Establishes the farm name in 1879 without claiming continuous occupation, ownership, or links to later 1942/1968 parties.',
+  },
+  london_gazette_35487_p1199_hanley_hayes_farm_auction_1942: {
+    id: 'london_gazette_35487_p1199_hanley_hayes_farm_auction_1942',
+    label:
+      'The London Gazette, Issue 35487, p. 1199, notice 096 (13 March 1942) — Chancery Division auction (Paddock v. Shenton, 1940 P. No. 780) by auctioneer James Douglas Taylor at The Windmill Inn, Werrington on 24 March 1942 offering freehold lot (1) Hanley Hayes Farm situate off Brookhouse Lane, Bucknall, Stoke-on-Trent',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 35487, p. 1199, notice 096 (13 March 1942)',
+    url: 'https://www.thegazette.co.uk/London/issue/35487/page/1199',
+    accessNote:
+      'Notion Sync #152–#153 Part A visually verified 1942 Chancery auction notice for Hanley Hayes Farm off Brookhouse Lane, Bucknall; does not establish boundaries or link Wood (1879) / Goodwin (1968) to the 1942 Chancery parties.',
+  },
+  london_gazette_44687_p10611_hanley_hayes_farm_goodwin_1968: {
+    id: 'london_gazette_44687_p10611_hanley_hayes_farm_goodwin_1968',
+    label:
+      'The London Gazette, Issue 44687, p. 10611, notice 076 (1 October 1968) — Probate notice for Thomas James Goodwin, Farmer, of Hanley Hayes Farm, Brookhouse Lane, Bucknall, Stoke-on-Trent, died 16 July 1968 (personal representative Geoffrey Goodwin; solicitors Dennis, Grundy & Sherratt, Gitana Street, Hanley)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 44687, p. 10611, notice 076 (1 October 1968)',
+    url: 'https://www.thegazette.co.uk/London/issue/44687/page/10611',
+    accessNote:
+      'Notion Sync #152–#153 Part A visually verified 1968 probate notice for Hanley Hayes Farm, Brookhouse Lane, Bucknall; establishes Goodwin’s farming occupation in 1968 without claiming continuous tenure from 1879 or 1942.',
+  },
+  edinburgh_gazette_19568_p1518_pool_house_farm_weston_1974: {
+    id: 'edinburgh_gazette_19568_p1518_pool_house_farm_weston_1974',
+    label:
+      'The Edinburgh Gazette, Issue 19568, pp. 1517–1518 (26 November 1974) — Reprinting London Gazette Receiving Orders listing K. N. Weston, of Pool House Farm, Bucknall in the city of Stoke on Trent',
+    repository: 'The Edinburgh Gazette',
+    sourceTier: 'official',
+    archiveRef: 'Edinburgh Gazette Issue 19568, pp. 1517–1518 (26 November 1974)',
+    url: 'https://www.thegazette.co.uk/Edinburgh/issue/19568/page/1518',
+    accessNote:
+      'Notion Sync #154 Part A visually verified post-1964 occupant datum (initials only, K. N. Weston) for Pool House Farm, Bucknall, complementing Bert Bentley’s October 1964 photograph (pasttrack_38852).',
+  },
+  london_gazette_27594_p5555_primitive_methodist_bucknall_1903: {
+    id: 'london_gazette_27594_p5555_primitive_methodist_bucknall_1903',
+    label:
+      'The London Gazette, Issue 27594, p. 5555, notice 009 (4 September 1903) — Registration of the Primitive Methodist Chapel, Bucknall (civil parish of Stoke Rural, Stoke-upon-Trent registration district) for solemnizing marriages on 29 August 1903 (signed C. Daniel, Superintendent Registrar)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27594, p. 5555, notice 009 (4 September 1903)',
+    url: 'https://www.thegazette.co.uk/London/issue/27594/page/5555',
+    accessNote:
+      'Notion Sync #149 visually verified marriage registration notice complementing the 1867 charitable land trust deed (TNA C 54/16184/3).',
+  },
+  london_gazette_47042_p14076_kingdom_hall_ruxley_road_1976: {
+    id: 'london_gazette_47042_p14076_kingdom_hall_ruxley_road_1976',
+    label:
+      'The London Gazette, Issue 47042, p. 14076, notice 173 (18 October 1976) — Registration of Kingdom Hall, Ruxley Road, Bucknall for solemnizing marriages on 7 October 1976 under s. 41 Marriage Act 1949 (signed L. Heywood, Superintendent Registrar)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47042, p. 14076, notice 173 (18 October 1976)',
+    url: 'https://www.thegazette.co.uk/London/issue/47042/page/14076',
+    accessNote:
+      'Notion Sync #154 Part A visually verified marriage registration for Kingdom Hall, Ruxley Road, Bucknall.',
+  },
+  london_gazette_48134_p4476_worship_cancellations_1980: {
+    id: 'london_gazette_48134_p4476_worship_cancellations_1980',
+    label:
+      'The London Gazette, Issue 48134, pp. 4476–4477 (21 March 1980; dated 14 March 1980, signed D. Mountjoy, for Registrar General) — Cancellation of ceased places of worship including Spiritualist Church (one room, ground floor, adjoining 1103 Leek Road, Hanley; certified 11 November 1957) and Kingdom Hall (first floor of building, Marychurch Road, Bucknall; certified 14 January 1965)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 48134, pp. 4476–4477 (21 March 1980)',
+    url: 'https://www.thegazette.co.uk/London/issue/48134/page/4476',
+    accessNote:
+      'Notion Sync #154 Part A visually verified worship cancellation list (pp. 4476–4477). Guardrail: 1103 Leek Road lies north of the 938–1018 Trent Terrace run and is corridor context only, NOT a terrace bay record.',
   },
 } as const satisfies Record<string, SourceRecord>;

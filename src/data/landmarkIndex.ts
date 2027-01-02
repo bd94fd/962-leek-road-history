@@ -5,6 +5,7 @@ export interface LandmarkIndexEntry {
   lon: number;
   imageFile: string;
   secondaryImageFiles?: readonly string[];
+  wikidataId?: string;
 }
 
 /**
@@ -80,6 +81,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Bucknall & Northwood Station',
     lat: 53.0227,
     lon: -2.1557,
+    wikidataId: 'Q4983425',
     imageFile: 'commons_1962_bucknall_northwood_station.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_bucknall_station_35675.png',
@@ -557,6 +559,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Leek Road A5009 (Abbey Hulton)',
     lat: 53.03612,
     lon: -2.14357,
+    wikidataId: 'Q4664035',
     imageFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
@@ -592,6 +595,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Hulton Abbey Ruins',
     lat: 53.039,
     lon: -2.1427,
+    wikidataId: 'Q1334635',
     imageFile: 'commons_2017_hulton_abbey_5487625.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_hulton_abbey_33113.jpg',
@@ -727,6 +731,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Berry Hill Colliery',
     lat: 53.0198,
     lon: -2.1558,
+    wikidataId: 'Q4894871',
     imageFile: 'pasttrack_1963_bucknall_station_south_38374.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_colliery_trackway_fenton_road_38883.jpg',
@@ -1100,6 +1105,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Abbey Farmhouse, Abbey Hulton (Grade II, NHLE 1195823)',
     lat: 53.040219,
     lon: -2.147028,
+    wikidataId: 'Q26490391',
     imageFile: 'commons_2009_river_trent_downstream_abbey_farm_1500085.jpg',
     secondaryImageFiles: ['commons_2018_abbey_farm_first_pipe_bridge_5748270.jpg'],
   },
@@ -1275,6 +1281,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Bucknall War Memorial (WMO 110138)',
     lat: 53.024879,
     lon: -2.143158,
+    wikidataId: 'Q104248875',
     imageFile: 'commons_2006_bucknall_war_memorial_120594.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_bucknall_workingmens_club_38929.jpg',
@@ -1885,6 +1892,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Ruxley Road, Bucknall',
     lat: 53.0217,
     lon: -2.146,
+    wikidataId: 'Q4983423',
     imageFile: 'pasttrack_1964_ruxley_road_west_38933.jpg',
     secondaryImageFiles: [
       'commons_2014_trent_tavern_bucknall_4068633.jpg',

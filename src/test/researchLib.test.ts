@@ -493,4 +493,112 @@ describe('research script parseArgs & CLI smoke tests', () => {
     expect(() => parseBoundedIntFlag('--max-pages', '6', { min: 1, max: 5 })).toThrow(RangeError);
     expect(() => parseBoundedIntFlag('--max-pages', '2.5', { min: 1, max: 5 })).toThrow(RangeError);
   });
+
+  it('follows Geograph nextURL pagination with ID deduplication and 10-page / 150-record ceiling (offline)', async () => {
+    const { queryGridSquare, GEOGRAPH_MAX_PAGES, GEOGRAPH_MAX_RECORDS } = await importScript(
+      'scripts/research/query-geograph.mjs'
+    );
+
+    expect(GEOGRAPH_MAX_PAGES).toBe(10);
+    expect(GEOGRAPH_MAX_RECORDS).toBe(150);
+
+    const tmpCacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'geograph-pagination-'));
+    try {
+      // 1. Multi-page nextURL following + cross-page ID deduplication
+      const requestedUrls: string[] = [];
+      const mockFetchMulti = vi.fn(async (input: string | URL) => {
+        const url = String(input);
+        requestedUrls.push(url);
+        if (!url.includes('page=2') && !url.includes('page=3')) {
+          return new Response(
+            JSON.stringify({
+              items: [
+                { guid: '101', title: 'Bridge A', author: 'A', lat: '53.02', long: '-2.15' },
+                { guid: '102', title: 'Bridge B', author: 'B', lat: '53.02', long: '-2.15' },
+              ],
+              nextURL: 'https://api.geograph.org.uk/syndicator.php?text=SJ9047&page=2&format=JSON',
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } }
+          );
+        }
+        if (url.includes('page=2')) {
+          return new Response(
+            JSON.stringify({
+              items: [
+                { guid: '102', title: 'Bridge B duplicate', author: 'B' },
+                { guid: '103', title: 'Bridge C', author: 'C' },
+              ],
+              nextURL: 'https://api.geograph.org.uk/syndicator.php?text=SJ9047&page=3',
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } }
+          );
+        }
+        return new Response(
+          JSON.stringify({
+            items: [{ guid: '104', title: 'Bridge D', author: 'D' }],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      });
+
+      const multi = await queryGridSquare(
+        'SJ9047',
+        150,
+        'https://api.geograph.org.uk/syndicator.php',
+        { cacheDir: tmpCacheDir, noCache: true, fetchImpl: mockFetchMulti }
+      );
+      expect(multi.pagesFetched).toBe(3);
+      expect(multi.count).toBe(4);
+      expect(multi.items.map((i: { id: string }) => i.id)).toEqual(['101', '102', '103', '104']);
+      expect(requestedUrls[2]).toContain('format=JSON');
+
+      // 2. Enforces 10-page and 150-record ceiling even if API keeps returning nextURL
+      let pageCounter = 0;
+      const mockFetchCeiling = vi.fn(async () => {
+        pageCounter += 1;
+        const pageItems = Array.from({ length: 16 }, (_, idx) => ({
+          guid: String(pageCounter * 100 + idx),
+          title: `Item ${pageCounter}-${idx}`,
+        }));
+        return new Response(
+          JSON.stringify({
+            items: pageItems,
+            nextURL: `https://api.geograph.org.uk/syndicator.php?text=SJ8947&page=${pageCounter + 1}&format=JSON`,
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      });
+
+      const capped = await queryGridSquare(
+        'SJ8947',
+        250,
+        'https://api.geograph.org.uk/syndicator.php',
+        { cacheDir: tmpCacheDir, noCache: true, fetchImpl: mockFetchCeiling }
+      );
+      expect(capped.pagesFetched).toBeLessThanOrEqual(10);
+      expect(capped.count).toBe(150);
+
+      // 3. Cycle guard stops if nextURL repeats an already-visited page
+      const mockFetchCycle = vi.fn(async () => {
+        return new Response(
+          JSON.stringify({
+            items: [{ guid: '999', title: 'Cycle item' }],
+            nextURL: 'https://api.geograph.org.uk/syndicator.php?text=SJ9147&format=JSON',
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      });
+
+      const cycled = await queryGridSquare(
+        'SJ9147',
+        150,
+        'https://api.geograph.org.uk/syndicator.php',
+        { cacheDir: tmpCacheDir, noCache: true, fetchImpl: mockFetchCycle }
+      );
+      expect(cycled.pagesFetched).toBe(1);
+      expect(cycled.count).toBe(1);
+    } finally {
+      fs.rmSync(tmpCacheDir, { recursive: true, force: true });
+    }
+  });
 });

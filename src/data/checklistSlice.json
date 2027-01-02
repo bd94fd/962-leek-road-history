@@ -1089,6 +1089,12 @@
       "location": "Lincolnshire / London / Devon / Worcestershire / ST6 8PE (out-of-county or outside corridor)",
       "postcode": "N/A",
       "reason": "Excluded from Track B Bucknall and Hanley district nursing, domiciliary midwifery, and infant welfare research: Bucknall (Lincolnshire), Stoke Newington, Stoke Damerel, Hanley (Worcestershire), Norton Green (ST6 8PE), and living-person residential or medical PII are excluded from primary archive registries."
+    },
+    {
+      "name": "TNA RG 14/19787 (C11320338) — Bucknall, Wragby RD 419 RS 1 ED 6, Lincolnshire",
+      "location": "Bucknall, Wragby Registration District 419, Lincolnshire (out-of-county)",
+      "postcode": "N/A",
+      "reason": "Notion Sync #146 TNA Discovery census homonym exclusion: RG 14/19787 (C11320338, 1911 Census, Bucknall, Wragby RD 419 RS 1 ED 6) is Bucknall in Lincolnshire, strictly distinct from Bucknall, Stoke-on-Trent, Staffordshire (RD 361). Note also that a TNA Discovery search for '\"RG 15\" \"Bucknall\"' returns 0 records."
     }
   ]
 }
