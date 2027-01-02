@@ -43,7 +43,7 @@ describe('Notion Sync #137 — 1920 Cylinder Depot Citation Correction & 1938 Mi
   it('enriches secret-wwi-gas-depot prose with Disposal Board private tender, chlorine gas cylinders, and welded steel gas tanks', () => {
     const story = LOCAL_STORIES.find((s) => s.id === 'secret-wwi-gas-depot');
     expect(story).toBeDefined();
-    expect(story?.paragraphs).toHaveLength(10);
+    expect(story?.paragraphs).toHaveLength(12);
     const prose = story?.paragraphs.join(' ') ?? '';
     expect(prose).toContain('Ministry of Munitions Disposal Board');
     expect(prose).toContain('private tender');

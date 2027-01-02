@@ -430,7 +430,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       "Pause beside St Mary the Virgin on Werrington Road in Bucknall. Up on Bagnall green, St Chad's stone tower, the medieval cross, and the Stafford Arms cluster together.",
     galleryQuery: 'St Mary',
-    plateCount: 5,
+    plateCount: 6,
     lat: 53.024517,
     lon: -2.142219,
   },

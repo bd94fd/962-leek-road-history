@@ -1295,7 +1295,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 11,
       whatItShows:
         'The old stone signpost between Bucknall and Abbey Hulton on Leek Road, photographed in October 1964.',
       whyItMatters:
@@ -2007,7 +2007,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 6,
       whatItShows:
         'A First World War military funeral procession passing Milton crossroads along Leek Road around 1915–1920.',
       whyItMatters:
@@ -2015,14 +2015,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'geograph_2026_hanley_war_memorial_8455784.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 7,
       whatItShows: 'Hanley War Memorial photographed in 2026.',
       whyItMatters:
         'Links Hanley’s civic memorial with Bucknall’s stone obelisk and the parish memorials along the corridor.',
     },
     {
       file: 'flickr_2022_52066686095_grey_day_modernism_carmountside_cremator.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 9,
       whatItShows:
         'The 1938 modernist brick chapels and tower of Carmountside Crematorium photographed in 2022.',
       whyItMatters:
@@ -2030,7 +2030,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_39205757732.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 10,
       whatItShows:
         'The Commonwealth War Graves Commission Second World War stone screen wall at Carmountside Crematorium in 2017.',
       whyItMatters:
@@ -2038,7 +2038,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'flickr_2018_39205759582_carmountside_ww2_fallen_panel_1.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 11,
       whatItShows:
         'Panel 1 of the Carmountside Crematorium Second World War Fallen Memorial, photographed in 2018.',
       whyItMatters:
@@ -2046,7 +2046,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'mace_b4c_74_midlands_news_02021959_amalgamation.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 12,
       whatItShows:
         'A 2 February 1959 Midlands News still recording the amalgamation of the North and South Staffordshire Regiments.',
       whyItMatters:
@@ -2084,6 +2084,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'The stone tower and exterior of St Chad’s Church on Bagnall village green, photographed in May 2009.',
       whyItMatters:
         'Frames Bucknall’s hilltop twin chapelry, surrounded by eleven protected landmarks above the eastern ridge.',
+    },
+    {
+      file: 'pasttrack_1964_bucknall_parish_church_hall_39145.jpg',
+      paragraphIndex: 10,
+      whatItShows:
+        'Bert Bentley’s October 1964 photograph of Bucknall Parish Church Hall fronting Werrington Road.',
+      whyItMatters:
+        'Shows the post-war parish hall completed in 1956 under Rector E. K. Victor Pearce and architects R. Scrivener and Sons.',
     },
   ],
   'corridor-inns-and-pubs': [
