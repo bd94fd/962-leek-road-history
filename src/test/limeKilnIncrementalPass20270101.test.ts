@@ -13,7 +13,7 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     expect(limeKilnIncidents.summary.byReliabilityTier.unverified_lead).toBe(0);
     expect(limeKilnIncidents.summary.unverifiedLeads).toBe(0);
     expect(limeKilnIncidents.summary.totalCasualties).toBe(442);
-    expect(limeKilnIncidents.councilStudies).toHaveLength(20);
+    expect(limeKilnIncidents.councilStudies).toHaveLength(21);
   });
 
   it('inserts the 4 net-new corroborated_press incidents once each in chronological order', () => {
@@ -108,11 +108,21 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     const dec2023 = limeKilnIncidents.incidents.find((inc) => inc.id === 'lkj-press-2023-12-31');
     expect(dec2023?.time).toBe('09:00');
     expect(dec2023?.lightCondition).toBe('daylight');
+    expect(dec2023?.evidence).toHaveLength(3);
     expect(
       dec2023?.evidence.some(
         (ev) =>
           ev.url ===
           'https://www.stokesentinel.co.uk/news/stoke-on-trent-news/live-police-paramedics-firefighters-called-9005684'
+      )
+    ).toBe(true);
+    expect(
+      dec2023?.evidence.some(
+        (ev) =>
+          ev.url ===
+            'https://www.stokesentinel.co.uk/news/stoke-on-trent-news/paramedics-treat-two-drivers-latest-9007955' &&
+          ev.publishedDate === '2024-01-02' &&
+          ev.reliabilityTier === 'corroborated_press'
       )
     ).toBe(true);
   });
@@ -175,6 +185,7 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
       'study-amr-5yhls-2025',
       'study-idp-2026',
       'study-vch-staffs-vol8-1963',
+      'study-local-plan-reg19-cabinet-2026',
     ]) {
       expect(studyIds.has(newStudyId)).toBe(true);
     }
@@ -182,7 +193,23 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     const mitchellStudy = limeKilnIncidents.councilStudies.find(
       (s) => s.id === 'study-mitchell-high-planning-2026'
     );
+    expect(mitchellStudy?.reliabilityTier).toBe('official');
+    expect(mitchellStudy?.date).toBe('2026-11-25');
+    expect(mitchellStudy?.url).toBe('https://moderngov.stoke.gov.uk/mgconvert2pdf.aspx?id=185048');
+    expect(mitchellStudy?.keyFindings).toContain('67351/OUT');
     expect(mitchellStudy?.keyFindings).toContain('no-immediate-plan-tackle-lime-11255326');
+
+    const reg19Study = limeKilnIncidents.councilStudies.find(
+      (s) => s.id === 'study-local-plan-reg19-cabinet-2026'
+    );
+    expect(reg19Study?.reliabilityTier).toBe('official');
+    expect(reg19Study?.date).toBe('2026-12-08');
+    expect(reg19Study?.url).toBe('https://moderngov.stoke.gov.uk/mgconvert2pdf.aspx?id=185068');
+
+    const scoot7UpdateStudy = limeKilnIncidents.councilStudies.find(
+      (s) => s.id === 'study-scoot7-camera-update-2024'
+    );
+    expect(scoot7UpdateStudy?.keyFindings).toContain('council-issues-lime-kiln-lights-9755342');
 
     const oct2025Approach = limeKilnIncidents.nearbyApproachContext.find(
       (item) => item.id === 'lkj-excluded-2025-10-14'

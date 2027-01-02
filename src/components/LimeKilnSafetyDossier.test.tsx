@@ -147,7 +147,7 @@ describe('LimeKilnSafetyDossier & deduplicated evidence register', () => {
     expect(legend.innerHTML).not.toContain('bg-fuchsia-400');
   });
 
-  it('renders all 20 council studies chronologically with reliability badges and supports unknown light/surface filters & pagination', async () => {
+  it('renders all 21 council studies chronologically with reliability badges and supports unknown light/surface filters & pagination', async () => {
     const user = userEvent.setup();
     render(
       <LimeKilnSafetyDossier onClose={vi.fn()} onReadStory={vi.fn()} onJumpToMainMap={vi.fn()} />
@@ -155,7 +155,7 @@ describe('LimeKilnSafetyDossier & deduplicated evidence register', () => {
 
     const studiesList = screen.getByTestId('lime-kiln-council-studies');
     const studyItems = within(studiesList).getAllByRole('listitem');
-    expect(studyItems).toHaveLength(20);
+    expect(studyItems).toHaveLength(21);
     // Most recent first (2026-12-08) and oldest last (1963)
     expect(studyItems[0].textContent).toContain('8 Dec 2026');
     expect(studyItems[studyItems.length - 1].textContent).toContain('1963');
