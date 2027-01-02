@@ -1483,7 +1483,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2015_ivy_house_lift_bridge_near_hanley_5578802.jpg',
-      paragraphIndex: 2,
+      paragraphIndex: 3,
       whatItShows:
         'Ivy House Lift Bridge spanning the Caldon Canal right beside Goodwin’s foundry yard in July 2015.',
       whyItMatters:
@@ -1491,7 +1491,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2011_goodwin_filling_the_ladle.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'Molten steel pouring into a giant swinging ladle inside Goodwin Steel Castings in January 2011.',
       whyItMatters:
@@ -1499,7 +1499,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Preserved brick bottle kilns at the former Bullers Works beside the Caldon Canal in July 2008.',
       whyItMatters:
@@ -1507,7 +1507,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         'Bert Bentley’s September 1963 view of Goodwin’s Engineering Works and Foundry on Ivy House Road.',
       whyItMatters:
@@ -1523,7 +1523,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2006_goodwin_jiangyin_cable_band.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'An engineer at Goodwin Steel Castings measuring a 12-bolt, 1,800 mm machined steel cable band assembly on 8 September 2006.',
       whyItMatters:
