@@ -3159,7 +3159,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
-      paragraphIndex: 13,
+      paragraphIndex: 14,
       whatItShows: 'Hay baling in the working fields off Eaves Lane above Bucknall in July 2015.',
       whyItMatters:
         'Proves that working agriculture never completely vanished from the Bucknall ridge, continuing a farming tradition documented since 1634.',
@@ -3532,7 +3532,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1966_lewis_s_arcade_stafford_street_hanley_38511.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows:
         'Lewis’s Arcade on Stafford Street, Hanley, photographed in 1966–1969 showing the 1934 Art Deco arcade.',
       whyItMatters:
@@ -3540,7 +3540,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2013_social_club_abbey_hulton_geograph_3568452.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'Abbey Hulton Social Club along the Leek Road corridor photographed in July 2013.',
       whyItMatters:
@@ -3625,6 +3625,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
       whatItShows: "St Matthew's Church of England in Etruria, Hanley.",
       whyItMatters:
         'Built as Victorian ecclesiastical districts were carved out of Shelton and Hanley, churches like St Matthew’s served the fast-growing industrial terraces around the valley.',
+    },
+    {
+      file: 'commons_2019_carmountside_cemetery_6040357.jpg',
+      paragraphIndex: 12,
+      whatItShows:
+        'January 2019 view across the winter lawns, paths, and memorials of Carmountside Cemetery on Leek Road.',
+      whyItMatters:
+        'Shows the post-war municipal cemetery opened in 1947 that Stoke-on-Trent City Council approved to expand in October 2023 for 1,489 new graves.',
     },
   ],
   'staffordshire-potteries-waterworks': [
