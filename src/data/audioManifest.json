@@ -840,10 +840,10 @@
     "story:secret-wwi-gas-depot": {
       "male": {
         "src": "/audio/male/story-secret-wwi-gas-depot.mp3",
-        "durationSec": 180.88,
+        "durationSec": 256.27,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.52
           },
           {
@@ -880,21 +880,29 @@
           },
           {
             "startSec": 137.12,
-            "endSec": 155.87
+            "endSec": 169.85
           },
           {
-            "startSec": 156.29,
-            "endSec": 180.88
+            "startSec": 170.27,
+            "endSec": 208.03
+          },
+          {
+            "startSec": 208.45,
+            "endSec": 231.26
+          },
+          {
+            "startSec": 231.68,
+            "endSec": 256.27
           }
         ],
-        "revision": 6
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-secret-wwi-gas-depot.mp3",
-        "durationSec": 171.96,
+        "durationSec": 242.62,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.5
           },
           {
@@ -931,14 +939,22 @@
           },
           {
             "startSec": 129.45,
-            "endSec": 146.67
+            "endSec": 157.93
           },
           {
-            "startSec": 147.09,
-            "endSec": 171.96
+            "startSec": 158.35,
+            "endSec": 195.47
+          },
+          {
+            "startSec": 195.89,
+            "endSec": 217.33
+          },
+          {
+            "startSec": 217.75,
+            "endSec": 242.62
           }
         ],
-        "revision": 6
+        "revision": 7
       }
     },
     "story:coal-miners-under-bucknall": {
@@ -2248,10 +2264,10 @@
     "story:carmountside-and-bucknall-war-memorials": {
       "male": {
         "src": "/audio/male/story-carmountside-and-bucknall-war-memorials.mp3",
-        "durationSec": 215.73,
+        "durationSec": 271.42,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.54
           },
           {
@@ -2272,41 +2288,49 @@
           },
           {
             "startSec": 84.81,
-            "endSec": 101.11
+            "endSec": 105.65
           },
           {
-            "startSec": 101.53,
-            "endSec": 118.55
+            "startSec": 106.07,
+            "endSec": 133.36
           },
           {
-            "startSec": 118.97,
-            "endSec": 136.25
+            "startSec": 133.78,
+            "endSec": 150.08
           },
           {
-            "startSec": 136.67,
-            "endSec": 157.53
+            "startSec": 150.5,
+            "endSec": 167.52
           },
           {
-            "startSec": 157.95,
-            "endSec": 172.44
+            "startSec": 167.94,
+            "endSec": 191.94
           },
           {
-            "startSec": 172.86,
-            "endSec": 195.94
+            "startSec": 192.36,
+            "endSec": 213.22
           },
           {
-            "startSec": 196.36,
-            "endSec": 215.73
+            "startSec": 213.64,
+            "endSec": 228.13
+          },
+          {
+            "startSec": 228.55,
+            "endSec": 251.63
+          },
+          {
+            "startSec": 252.05,
+            "endSec": 271.42
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-carmountside-and-bucknall-war-memorials.mp3",
-        "durationSec": 199.21,
+        "durationSec": 251.34,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.54
           },
           {
@@ -2327,40 +2351,48 @@
           },
           {
             "startSec": 78.33,
-            "endSec": 93.53
+            "endSec": 99.0
           },
           {
-            "startSec": 93.95,
-            "endSec": 111.51
+            "startSec": 99.42,
+            "endSec": 124.68
           },
           {
-            "startSec": 111.93,
-            "endSec": 128.31
+            "startSec": 125.1,
+            "endSec": 140.3
           },
           {
-            "startSec": 128.73,
-            "endSec": 146.22
+            "startSec": 140.72,
+            "endSec": 158.28
           },
           {
-            "startSec": 146.64,
-            "endSec": 159.87
+            "startSec": 158.7,
+            "endSec": 180.44
           },
           {
-            "startSec": 160.29,
-            "endSec": 180.94
+            "startSec": 180.86,
+            "endSec": 198.35
           },
           {
-            "startSec": 181.36,
-            "endSec": 199.21
+            "startSec": 198.77,
+            "endSec": 212.0
+          },
+          {
+            "startSec": 212.42,
+            "endSec": 233.07
+          },
+          {
+            "startSec": 233.49,
+            "endSec": 251.34
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:village-school-and-st-marys": {
       "male": {
         "src": "/audio/male/story-village-school-and-st-marys.mp3",
-        "durationSec": 259.08,
+        "durationSec": 287.57,
         "segments": [
           {
             "startSec": 0.0,
@@ -2400,26 +2432,30 @@
           },
           {
             "startSec": 173.39,
-            "endSec": 204.39
+            "endSec": 204.38
           },
           {
-            "startSec": 204.81,
-            "endSec": 224.6
+            "startSec": 204.8,
+            "endSec": 224.59
           },
           {
-            "startSec": 225.02,
-            "endSec": 244.37
+            "startSec": 225.01,
+            "endSec": 253.09
           },
           {
-            "startSec": 244.79,
-            "endSec": 259.08
+            "startSec": 253.51,
+            "endSec": 272.86
+          },
+          {
+            "startSec": 273.28,
+            "endSec": 287.57
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-village-school-and-st-marys.mp3",
-        "durationSec": 241.9,
+        "durationSec": 268.52,
         "segments": [
           {
             "startSec": 0.0,
@@ -2467,14 +2503,18 @@
           },
           {
             "startSec": 210.08,
-            "endSec": 227.55
+            "endSec": 236.28
           },
           {
-            "startSec": 227.97,
-            "endSec": 241.9
+            "startSec": 236.7,
+            "endSec": 254.17
+          },
+          {
+            "startSec": 254.59,
+            "endSec": 268.52
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:corridor-inns-and-pubs": {
@@ -4168,10 +4208,10 @@
     "story:corridor-nonconformist-chapels": {
       "male": {
         "src": "/audio/male/story-corridor-nonconformist-chapels.mp3",
-        "durationSec": 242.23,
+        "durationSec": 243.42,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.07
           },
           {
@@ -4212,25 +4252,25 @@
           },
           {
             "startSec": 183.44,
-            "endSec": 205.14
+            "endSec": 206.33
           },
           {
-            "startSec": 205.56,
-            "endSec": 224.7
+            "startSec": 206.75,
+            "endSec": 225.89
           },
           {
-            "startSec": 225.12,
-            "endSec": 242.23
+            "startSec": 226.31,
+            "endSec": 243.42
           }
         ],
-        "revision": 5
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-corridor-nonconformist-chapels.mp3",
-        "durationSec": 226.32,
+        "durationSec": 230.16,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.69
           },
           {
@@ -4267,22 +4307,22 @@
           },
           {
             "startSec": 154.99,
-            "endSec": 172.65
+            "endSec": 172.64
           },
           {
-            "startSec": 173.07,
-            "endSec": 191.73
+            "startSec": 173.06,
+            "endSec": 195.57
           },
           {
-            "startSec": 192.15,
-            "endSec": 210.41
+            "startSec": 195.99,
+            "endSec": 214.25
           },
           {
-            "startSec": 210.83,
-            "endSec": 226.32
+            "startSec": 214.67,
+            "endSec": 230.16
           }
         ],
-        "revision": 5
+        "revision": 6
       }
     },
     "story:corridor-home-front-civil-defence": {
@@ -5704,10 +5744,10 @@
     "story:hanley-cemetery-and-victorian-parishes": {
       "male": {
         "src": "/audio/male/story-hanley-cemetery-and-victorian-parishes.mp3",
-        "durationSec": 229.32,
+        "durationSec": 238.02,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.37
           },
           {
@@ -5720,7 +5760,7 @@
           },
           {
             "startSec": 43.35,
-            "endSec": 64
+            "endSec": 64.0
           },
           {
             "startSec": 64.42,
@@ -5756,17 +5796,17 @@
           },
           {
             "startSec": 211.16,
-            "endSec": 229.32
+            "endSec": 238.02
           }
         ],
-        "revision": 3
+        "revision": 4
       },
       "female": {
         "src": "/audio/female/story-hanley-cemetery-and-victorian-parishes.mp3",
-        "durationSec": 215.73,
+        "durationSec": 222.45,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.56
           },
           {
@@ -5815,10 +5855,10 @@
           },
           {
             "startSec": 197.3,
-            "endSec": 215.73
+            "endSec": 222.45
           }
         ],
-        "revision": 3
+        "revision": 4
       }
     },
     "story:staffordshire-potteries-waterworks": {
