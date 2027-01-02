@@ -9453,6 +9453,14 @@
           "publishedDate": "2023-12-31",
           "reliabilityTier": "corroborated_press",
           "notes": "Live scene blog noting ~9am response by Staffordshire Police, fire crews, and West Midlands Ambulance Service with two occupants passed to paramedics."
+        },
+        {
+          "type": "press",
+          "title": "StokeonTrentLive — Paramedics treat two drivers in latest Lime Kiln lights crash",
+          "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/paramedics-treat-two-drivers-latest-9007955",
+          "publishedDate": "2024-01-02",
+          "reliabilityTier": "corroborated_press",
+          "notes": "Follow-up press report (Wayback 20240115135830) confirming West Midlands Ambulance Service paramedics checked over both drivers following the 31 December 2023 Lime Kiln lights collision attended by police, paramedics, and firefighters."
         }
       ]
     },
@@ -11115,12 +11123,12 @@
     },
     {
       "id": "study-mitchell-high-planning-2026",
-      "date": "2026-11-26",
+      "date": "2026-11-25",
       "authority": "Stoke-on-Trent City Council Planning Committee",
-      "title": "Outline Planning Approval: 234 Homes on Former Mitchell High School Site, Bucknall",
-      "url": "https://stoke.nub.news/news/local-news/plan-for-234-homes-on-former-high-school-site-in-stoke-on-trent-approved-316078",
-      "reliabilityTier": "corroborated_press",
-      "keyFindings": "Outline planning approval granted for 234 homes on the former Mitchell High School site in Bucknall; highway officers acknowledged Lime Kiln lights already experienced capacity issues while advising the impact would not be severely adverse, and councillors noted no immediate proposals exist to ease Lime Kiln congestion. Corroborated by The Sentinel (26 November 2026, https://www.stokesentinel.co.uk/news/stoke-on-trent-news/no-immediate-plan-tackle-lime-11255326, Wayback 20261128140929), quoting planning officers on existing capacity issues, Cllr Dave Evans calling the lack of immediate mitigation a \"ludicrous situation\", and committee chair Andy Platt."
+      "title": "Planning Committee Officer Report & Approval: Former Mitchell High School, Bucknall (67351/OUT — 234 Homes)",
+      "url": "https://moderngov.stoke.gov.uk/mgconvert2pdf.aspx?id=185048",
+      "reliabilityTier": "official",
+      "keyFindings": "Outline planning permission (67351/OUT, Conditions 1–32 + S106) approved 25 November 2026 (Officer Report mgconvert2pdf.aspx?id=185048, Minutes mgConvert2PDF.aspx?ID=15378&T=1, Decision ieDecisionDetails.aspx?AIId=112878) for up to 234 homes on the council-owned former Mitchell High School site (Corneville Road, Bucknall). The Transport Assessment forecast ~116 two-way AM-peak and 113 PM-peak vehicle movements (without discounting former school trips), distributed 45% via Corneville Road/A52, 25% via Werrington Road/Pennell Street, 15% via Dividy Road, and 15% east along Werrington Road. After Local Highway Authority objections to an all-movement signalised A52 access, access was amended to Corneville Road (principal) plus left-in/left-out on A52 Werrington Road; PICADY modelling assessed only A52 Werrington Road/Corneville Road (max RFC 0.50, 21.3s PM-peak delay) and found no severe network impact. Required S106 obligations secure 25% affordable housing, £645,805 playing pitch mitigation, £209,797 NHS Integrated Care Board, and £95,177 local sport provision — £0 S106 funding toward Lime Kiln Junction mitigation, consistent with officers' and councillors' confirmation in Stoke Nub News (https://stoke.nub.news/news/local-news/plan-for-234-homes-on-former-high-school-site-in-stoke-on-trent-approved-316078) and The Sentinel (https://www.stokesentinel.co.uk/news/stoke-on-trent-news/no-immediate-plan-tackle-lime-11255326, Wayback 20261128140929) that no immediate Lime Kiln mitigation scheme is planned."
     },
     {
       "id": "study-local-plan-roads-2026",
@@ -11147,7 +11155,7 @@
       "title": "SCOOT 7 Signal Works Progress & Red-Light Camera Exclusion Update (Nov 2024)",
       "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/works-continue-lime-kiln-lights-9660727",
       "reliabilityTier": "corroborated_press",
-      "keyFindings": "Cabinet member Cllr Finlay Gordon-McCusker confirmed the 14-week SCOOT 7 signal overhaul did not include red-light cameras and that any future camera installation remained a collective decision for Staffordshire Safer Roads Partnership."
+      "keyFindings": "Cabinet member Cllr Finlay Gordon-McCusker confirmed the 14-week SCOOT 7 signal overhaul did not include red-light cameras and that any future camera installation remained a collective decision for Staffordshire Safer Roads Partnership. A 29 November 2024 Sentinel follow-up (https://www.stokesentinel.co.uk/news/stoke-on-trent-news/council-issues-lime-kiln-lights-9755342, Wayback 20241130012603) reported highways chiefs assuring motorists caught in Hanley gridlock that the ongoing Lime Kiln Lights signal works were almost finished."
     },
     {
       "id": "study-tcf-tranche2-sobc-2020",
@@ -11238,6 +11246,15 @@
       "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154",
       "reliabilityTier": "official",
       "keyFindings": "Pages 142–154 confirm Bucknall New Road existed by 1832 to bypass steep Bucknall Old Road (Limekiln Bank), Leek Road opened in the early 1840s to form the four-way crossroads, and the Ivy House toll-gate stood nearby into the 1870s."
+    },
+    {
+      "id": "study-local-plan-reg19-cabinet-2026",
+      "date": "2026-12-08",
+      "authority": "Stoke-on-Trent City Council Cabinet",
+      "title": "Stoke-on-Trent Local Plan Regulation 19 Consultation and Submission Draft Local Plan 2020–2040",
+      "url": "https://moderngov.stoke.gov.uk/mgconvert2pdf.aspx?id=185068",
+      "reliabilityTier": "official",
+      "keyFindings": "Official Cabinet report (8 December 2026, ModernGov MId=14576) recommending Full Council authorise submission of the 2020–2040 Local Plan and supporting statutory evidence base (including EB-IT-01 and EB-IT-03, which identify Lime Kiln Bank as an over-capacity east–west pinch point) to the Secretary of State for formal examination."
     }
   ],
   "communityDiscussions": [
