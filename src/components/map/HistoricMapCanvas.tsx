@@ -103,7 +103,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
   return (
     <section
       aria-label="Interactive corridor map"
-      className="lg:col-span-8 -mx-3.5 sm:mx-0 bg-card-surface sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(640px,calc(100dvh-9.5rem),780px)]"
+      className="historic-map-section lg:col-span-8 -mx-3.5 sm:mx-0 bg-card-surface sm:rounded-2xl border-y sm:border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(640px,calc(100dvh-9.5rem),780px)]"
     >
       {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
       <a
@@ -123,7 +123,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
       <div
         ref={mapWrapperRef}
         data-comparison-mode={comparisonMode}
-        className={`relative isolate z-0 w-full h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-10.75rem)] min-h-[340px] sm:h-[520px] sm:min-h-0 lg:h-auto lg:flex-1 lg:min-h-0 ${
+        className={`historic-map-canvas-frame relative isolate z-0 w-full h-[calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-10.75rem)] min-h-[340px] sm:h-[520px] sm:min-h-0 lg:h-auto lg:flex-1 lg:min-h-0 ${
           isSideBySide
             ? 'grid grid-cols-1 grid-rows-2 sm:grid-cols-2 sm:grid-rows-1 gap-1 bg-border-hairline'
             : 'bg-surface-muted'
@@ -229,7 +229,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   <button
                     type="button"
                     onClick={() => setTileMode('local')}
-                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+                    className="inline-flex items-center justify-center min-h-[44px] px-3 py-1.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
                   >
                     Use Offline Map Scans
                   </button>
@@ -238,7 +238,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                   <button
                     type="button"
                     onClick={onClearTileErrors}
-                    className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 rounded text-xs font-semibold text-ink-secondary underline shrink-0 hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
+                    className="inline-flex items-center justify-center min-h-[44px] px-2.5 py-1.5 rounded text-xs font-semibold text-ink-secondary underline shrink-0 hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
                   >
                     Dismiss
                   </button>
@@ -276,7 +276,7 @@ export const HistoricMapCanvas = memo(function HistoricMapCanvas({
                       offlineBoundsNotice.fallbackLayerId as HistoricOverlayId
                     )
                   }
-                  className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-1.5 rounded bg-potteries-brick text-scrim-espresso text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer shrink-0"
                 >
                   Use {offlineBoundsNotice.fallbackLayerLabel}
                 </button>

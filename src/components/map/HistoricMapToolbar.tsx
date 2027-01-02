@@ -343,7 +343,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                         aria-pressed={active}
                         aria-label={`${preset.label} spyglass lens (${preset.radius}px radius)`}
                         onClick={() => onSelectSpyglassPreset(preset.radius)}
-                        className={`min-w-[36px] min-h-[36px] px-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`min-w-[44px] min-h-[44px] px-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                           active
                             ? 'bg-potteries-brick text-scrim-espresso shadow-card'
                             : 'text-ink-primary hover:bg-card-surface/70'
@@ -361,7 +361,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                 type="button"
                 aria-label="Swap comparison layers"
                 onClick={onSwapComparisonLayers}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[44px] rounded-full text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Swap</span>
@@ -373,7 +373,7 @@ export const HistoricMapToolbar = memo(function HistoricMapToolbar({
                   onSelectComparisonMode('fade');
                   setLiveStatus('Returned to standard map view.');
                 }}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-full text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[44px] rounded-full text-xs font-semibold bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Exit</span>
