@@ -376,7 +376,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Follow the paved path through Bucknall Park to the bridge over the River Trent. Notice how flat the valley meadow sits beside the banks, shaped by centuries of floodwater and the 1972 channel works.',
     galleryQuery: 'River Trent',
-    plateCount: 7,
+    plateCount: 8,
     lat: 53.02429,
     lon: -2.152,
   },
@@ -827,7 +827,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
       'Look across Causley Brook from Corneville Road toward the old Hanley High campus, or pass the red-brick school fronts on Malthouse Road and Keelings Road in Northwood.',
     focalMapYear: 1900,
     galleryQuery: 'School',
-    plateCount: 5,
+    plateCount: 6,
     lat: 53.029904,
     lon: -2.16754,
   },

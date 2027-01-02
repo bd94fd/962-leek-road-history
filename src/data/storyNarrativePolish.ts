@@ -1907,6 +1907,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
         'Traces the narrow Bucknall Park stream back to its hillside source just a few miles north above Milton.',
     },
     {
+      file: 'bgs_1906_sheet123_stoke_upon_trent_solid_1003264.jpg',
+      paragraphIndex: 1,
+      whatItShows:
+        'The 1906 British Geological Survey Solid edition Sheet 123 mapping the North Staffordshire Coalfield beneath Stoke-on-Trent.',
+      whyItMatters:
+        'Charts the Pennine Middle Coal Measures bedrock laid down more than 310 million years ago beneath the River Trent valley.',
+    },
+    {
       file: 'geograph_2019_botany_bay_bridge_north_east_of_ha_6341170.jpg',
       paragraphIndex: 3,
       whatItShows:
@@ -3373,7 +3381,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-secondary-nursery-catholic-schools': [
     {
       file: 'commons_2013_oak_street_northwood_3579086.jpg',
-      paragraphIndex: 5,
+      paragraphIndex: 6,
       whatItShows:
         'Oak Street in Birches Head photographed in August 2013 along the Grove School and Catholic parish corridor.',
       whyItMatters:
@@ -3381,14 +3389,14 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1930_1940_broom_street_nursery_school_hanley_6568.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows: 'Broom Street Nursery School in Hanley photographed during the 1930s.',
       whyItMatters:
         'Captures the bright early-years classrooms and nursery care that supported Hanley working families from 1920 into the 1960s.',
     },
     {
       file: 'pasttrack_1964_carmountside_school_33152.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 9,
       whatItShows:
         "Bert Bentley's October 1964 photograph of Carmountside Junior High School on Leek Road, Abbey Hulton.",
       whyItMatters:
@@ -3396,11 +3404,19 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1925_15796_reginald_mitchell.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'A late-1920s portrait of Spitfire designer Reginald Mitchell, a former pupil of Hanley High School.',
       whyItMatters:
         'Mitchell’s career illustrates the real-world ladder that Hanley’s municipal secondary school opened for North Staffordshire students after the 1903 Education Act.',
+    },
+    {
+      file: 'pasttrack_1964_hanley_high_school_corneville_road_38836.jpg',
+      paragraphIndex: 11,
+      whatItShows:
+        'Bert Bentley’s October 1964 photograph of the south elevation and playing grounds of Hanley High School on Corneville Road, Bucknall.',
+      whyItMatters:
+        'Shows the spacious post-war hillside campus above Causley Brook tracked by school inspectors during Hanley High School’s Bucknall relocation.',
     },
   ],
   'corridor-sanitary-ware-and-china-works': [

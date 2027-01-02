@@ -2048,10 +2048,10 @@
     "story:young-river-trent": {
       "male": {
         "src": "/audio/male/story-young-river-trent.mp3",
-        "durationSec": 192.35,
+        "durationSec": 212.46,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.98
           },
           {
@@ -2060,49 +2060,49 @@
           },
           {
             "startSec": 20.09,
-            "endSec": 41.49
+            "endSec": 50.71
           },
           {
-            "startSec": 41.91,
-            "endSec": 60.46
+            "startSec": 51.13,
+            "endSec": 80.64
           },
           {
-            "startSec": 60.88,
-            "endSec": 79.81
+            "startSec": 81.06,
+            "endSec": 99.99
           },
           {
-            "startSec": 80.23,
-            "endSec": 95.27
+            "startSec": 100.41,
+            "endSec": 115.45
           },
           {
-            "startSec": 95.69,
-            "endSec": 116.11
+            "startSec": 115.87,
+            "endSec": 136.22
           },
           {
-            "startSec": 116.53,
-            "endSec": 135.84
+            "startSec": 136.64,
+            "endSec": 155.95
           },
           {
-            "startSec": 136.26,
-            "endSec": 156.04
+            "startSec": 156.37,
+            "endSec": 176.15
           },
           {
-            "startSec": 156.46,
-            "endSec": 177.98
+            "startSec": 176.57,
+            "endSec": 198.09
           },
           {
-            "startSec": 178.4,
-            "endSec": 192.35
+            "startSec": 198.51,
+            "endSec": 212.46
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-young-river-trent.mp3",
-        "durationSec": 177.84,
+        "durationSec": 197.86,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 3.58
           },
           {
@@ -2111,42 +2111,42 @@
           },
           {
             "startSec": 19.78,
-            "endSec": 39.43
+            "endSec": 48.37
           },
           {
-            "startSec": 39.85,
-            "endSec": 56.66
+            "startSec": 48.79,
+            "endSec": 76.33
           },
           {
-            "startSec": 57.08,
-            "endSec": 73.63
+            "startSec": 76.75,
+            "endSec": 93.3
           },
           {
-            "startSec": 74.05,
-            "endSec": 88.13
+            "startSec": 93.72,
+            "endSec": 107.8
           },
           {
-            "startSec": 88.55,
-            "endSec": 107.48
+            "startSec": 108.22,
+            "endSec": 127.5
           },
           {
-            "startSec": 107.9,
-            "endSec": 125.49
+            "startSec": 127.92,
+            "endSec": 145.51
           },
           {
-            "startSec": 125.91,
-            "endSec": 145.63
+            "startSec": 145.93,
+            "endSec": 165.65
           },
           {
-            "startSec": 146.05,
-            "endSec": 165.35
+            "startSec": 166.07,
+            "endSec": 185.37
           },
           {
-            "startSec": 165.77,
-            "endSec": 177.84
+            "startSec": 185.79,
+            "endSec": 197.86
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:finney-gardens-brass-bands": {
@@ -5416,10 +5416,10 @@
     "story:corridor-secondary-nursery-catholic-schools": {
       "male": {
         "src": "/audio/male/story-corridor-secondary-nursery-catholic-schools.mp3",
-        "durationSec": 251.3,
+        "durationSec": 300.12,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.05
           },
           {
@@ -5432,49 +5432,57 @@
           },
           {
             "startSec": 50.2,
-            "endSec": 69.68
+            "endSec": 72.62
           },
           {
-            "startSec": 70.1,
-            "endSec": 89.83
+            "startSec": 73.04,
+            "endSec": 96.06
           },
           {
-            "startSec": 90.25,
-            "endSec": 112.85
+            "startSec": 96.48,
+            "endSec": 117.73
           },
           {
-            "startSec": 113.27,
-            "endSec": 137.12
+            "startSec": 118.15,
+            "endSec": 140.75
           },
           {
-            "startSec": 137.54,
-            "endSec": 159.49
+            "startSec": 141.17,
+            "endSec": 165.02
           },
           {
-            "startSec": 159.91,
-            "endSec": 181.86
+            "startSec": 165.44,
+            "endSec": 187.39
           },
           {
-            "startSec": 182.28,
-            "endSec": 203.91
+            "startSec": 187.81,
+            "endSec": 209.76
           },
           {
-            "startSec": 204.33,
-            "endSec": 230.17
+            "startSec": 210.18,
+            "endSec": 231.81
           },
           {
-            "startSec": 230.59,
-            "endSec": 251.3
+            "startSec": 232.23,
+            "endSec": 253.39
+          },
+          {
+            "startSec": 253.81,
+            "endSec": 278.99
+          },
+          {
+            "startSec": 279.41,
+            "endSec": 300.12
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-secondary-nursery-catholic-schools.mp3",
-        "durationSec": 229.18,
+        "durationSec": 275.78,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.75
           },
           {
@@ -5487,42 +5495,50 @@
           },
           {
             "startSec": 44.74,
-            "endSec": 63.77
+            "endSec": 66.88
           },
           {
-            "startSec": 64.19,
-            "endSec": 83.56
+            "startSec": 67.3,
+            "endSec": 88.01
           },
           {
-            "startSec": 83.98,
-            "endSec": 105.25
+            "startSec": 88.43,
+            "endSec": 109.66
           },
           {
-            "startSec": 105.67,
-            "endSec": 125.85
+            "startSec": 110.08,
+            "endSec": 131.35
           },
           {
-            "startSec": 126.27,
-            "endSec": 145.3
+            "startSec": 131.77,
+            "endSec": 151.95
           },
           {
-            "startSec": 145.72,
-            "endSec": 165.82
+            "startSec": 152.37,
+            "endSec": 171.4
           },
           {
-            "startSec": 166.24,
-            "endSec": 187.29
+            "startSec": 171.82,
+            "endSec": 191.92
           },
           {
-            "startSec": 187.71,
-            "endSec": 209.99
+            "startSec": 192.34,
+            "endSec": 213.39
           },
           {
-            "startSec": 210.41,
-            "endSec": 229.18
+            "startSec": 213.81,
+            "endSec": 232.99
+          },
+          {
+            "startSec": 233.41,
+            "endSec": 256.59
+          },
+          {
+            "startSec": 257.01,
+            "endSec": 275.78
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:corridor-sanitary-ware-and-china-works": {
@@ -7640,10 +7656,10 @@
     "story:hanley-libraries-museum-art-school": {
       "male": {
         "src": "/audio/male/story-hanley-libraries-museum-art-school.mp3",
-        "durationSec": 226.7,
+        "durationSec": 246.88,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 2.51
           },
           {
@@ -7652,57 +7668,57 @@
           },
           {
             "startSec": 23.79,
-            "endSec": 45.23
+            "endSec": 50.73
           },
           {
-            "startSec": 45.65,
-            "endSec": 66.79
+            "startSec": 51.15,
+            "endSec": 83.11
           },
           {
-            "startSec": 67.21,
-            "endSec": 83.59
+            "startSec": 83.53,
+            "endSec": 99.91
           },
           {
-            "startSec": 84.01,
-            "endSec": 99.95
+            "startSec": 100.33,
+            "endSec": 116.27
           },
           {
-            "startSec": 100.37,
-            "endSec": 119.87
+            "startSec": 116.69,
+            "endSec": 136.19
           },
           {
-            "startSec": 120.29,
-            "endSec": 139.81
+            "startSec": 136.61,
+            "endSec": 159.99
           },
           {
-            "startSec": 140.23,
-            "endSec": 153.47
+            "startSec": 160.41,
+            "endSec": 173.65
           },
           {
-            "startSec": 153.89,
-            "endSec": 169.04
+            "startSec": 174.07,
+            "endSec": 189.22
           },
           {
-            "startSec": 169.46,
-            "endSec": 187.93
+            "startSec": 189.64,
+            "endSec": 208.11
           },
           {
-            "startSec": 188.35,
-            "endSec": 206.25
+            "startSec": 208.53,
+            "endSec": 226.43
           },
           {
-            "startSec": 206.67,
-            "endSec": 226.7
+            "startSec": 226.85,
+            "endSec": 246.88
           }
         ],
-        "revision": 2
+        "revision": 3
       },
       "female": {
         "src": "/audio/female/story-hanley-libraries-museum-art-school.mp3",
-        "durationSec": 210.88,
+        "durationSec": 232.0,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 2.26
           },
           {
@@ -7711,50 +7727,50 @@
           },
           {
             "startSec": 21.81,
-            "endSec": 41.07
+            "endSec": 46.88
           },
           {
-            "startSec": 41.49,
-            "endSec": 62.07
+            "startSec": 47.3,
+            "endSec": 78.81
           },
           {
-            "startSec": 62.49,
-            "endSec": 78.47
+            "startSec": 79.23,
+            "endSec": 95.21
           },
           {
-            "startSec": 78.89,
-            "endSec": 93.18
+            "startSec": 95.63,
+            "endSec": 109.92
           },
           {
-            "startSec": 93.6,
-            "endSec": 110.77
+            "startSec": 110.34,
+            "endSec": 127.51
           },
           {
-            "startSec": 111.19,
-            "endSec": 129.45
+            "startSec": 127.93,
+            "endSec": 150.57
           },
           {
-            "startSec": 129.87,
-            "endSec": 141.28
+            "startSec": 150.99,
+            "endSec": 162.4
           },
           {
-            "startSec": 141.7,
-            "endSec": 155.35
+            "startSec": 162.82,
+            "endSec": 176.47
           },
           {
-            "startSec": 155.77,
-            "endSec": 174.46
+            "startSec": 176.89,
+            "endSec": 195.58
           },
           {
-            "startSec": 174.88,
-            "endSec": 191.52
+            "startSec": 196.0,
+            "endSec": 212.64
           },
           {
-            "startSec": 191.94,
-            "endSec": 210.88
+            "startSec": 213.06,
+            "endSec": 232.0
           }
         ],
-        "revision": 2
+        "revision": 3
       }
     },
     "story:abbey-hulton-interwar-estates-sutton-dwellings": {
