@@ -2170,6 +2170,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'Council housing expanded across Abbey Hulton and Bucknall, resident G. J. Timmis served as Lord Mayor (1937–38), and a German bomb fell behind Heath House Lane on 23 August 1942.',
     eraPlateFiles: [
       'potteries_1950s_aerial_limekiln_leek_road.png',
+      'potteries_1955_map_limekiln_bank.jpg',
+      'potteries_1950s_aerial_limekiln_junction_closeup.jpg',
       'potteries_1950s_aerial_leek_road_finney.png',
       'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
       'nls_1898_1904_os_one_inch_2nd_ed_corridor.png',

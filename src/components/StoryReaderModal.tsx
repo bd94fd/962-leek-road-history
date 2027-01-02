@@ -20,6 +20,7 @@ import {
   Play,
   Repeat,
   Share2,
+  ShieldAlert,
   Volume2,
   X,
 } from 'lucide-react';
@@ -150,6 +151,7 @@ interface StoryReaderModalProps {
   onJumpToGalleryQuery?: (query: string) => void;
   onJumpToTimelineEvent?: (eventId: string) => void;
   onJumpToTimelineEra?: (era: TimelineEvent['era']) => void;
+  onOpenLimeKilnDossier?: () => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
   includePrivate962?: boolean;
@@ -306,6 +308,7 @@ function StoryReaderModalInner({
   onJumpToGalleryQuery,
   onJumpToTimelineEvent,
   onJumpToTimelineEra,
+  onOpenLimeKilnDossier,
   onSelectImage,
   isLightboxOpen = false,
   includePrivate962 = false,
@@ -1850,6 +1853,29 @@ function StoryReaderModalInner({
                   })}
                 </div>
               </section>
+            )}
+
+            {/* Lime Kiln Road-Safety Interactive Dossier Jump */}
+            {story.id === 'lime-kiln-junction-road-safety' && onOpenLimeKilnDossier && (
+              <div className="rounded-xl bg-surface-muted border border-potteries-brick/45 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="text-sm font-semibold text-ink-primary">
+                    Explore the full Lime Kiln collision register
+                  </div>
+                  <p className="text-xs text-ink-secondary">
+                    Filter all 280 documented incidents, inspect the interactive 75m map, and read
+                    the 20 council &amp; governance studies.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenLimeKilnDossier}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+                >
+                  <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Open Interactive Road-Safety Dossier</span>
+                </button>
+              </div>
             )}
 
             {/* Private Archive Gallery Jump (unlisted #private/962 only) */}

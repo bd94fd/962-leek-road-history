@@ -13,8 +13,8 @@
 export const LIME_KILN_SUMMARY = {
   storyId: 'lime-kiln-junction-road-safety',
   landmarkId: 'a5009-a52-bucknall-junction',
-  lastResearchedDate: '2027-01-01',
-  lastResearchedLabel: '1 January 2027',
+  lastResearchedDate: '2027-01-02',
+  lastResearchedLabel: '2 January 2027',
   radiusMetres: 75,
   documentedIncidents: 280,
   stats19Collisions: 268,

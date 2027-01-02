@@ -3506,6 +3506,8 @@
   "commons_1913_wedgwood_staffordshire_pottery_map.jpg": {
     "480": "b4c06eb1",
     "800": "4e0d416d",
+    "1200": "f420cb0c",
+    "1600": "c3bdc7cb",
     "w": 2431,
     "h": 2800,
     "p": "p",
@@ -3513,6 +3515,8 @@
     "a": {
       "480": "0d145f13",
       "800": "406814b7",
+      "1200": "69e82b17",
+      "1600": "c143c1c1",
       "f": "ea8fe139"
     }
   },
@@ -9431,6 +9435,110 @@
       "1200": "588997eb",
       "1600": "8983b0fd",
       "f": "13beeb25"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m47s.jpg": {
+    "480": "74847f5a",
+    "800": "2e399e62",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "2e31af62",
+    "a": {
+      "480": "b4d07407",
+      "800": "2eb1ed3f",
+      "f": "6abb45f8"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m48s.jpg": {
+    "480": "1946e8d3",
+    "800": "1e6eb3fa",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "5173b4c7",
+    "a": {
+      "480": "6c9b0973",
+      "800": "6afbb5c3",
+      "f": "d3bbcfb8"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m49s.jpg": {
+    "480": "b739dfc9",
+    "800": "ea28b647",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "7e8fc68f",
+    "a": {
+      "480": "4fdc8eff",
+      "800": "3484965a",
+      "f": "ea737761"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m50s.jpg": {
+    "480": "87b85e81",
+    "800": "31365ec2",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "f4bfd30d",
+    "a": {
+      "480": "89daa317",
+      "800": "47dcca0f",
+      "f": "dea6ad08"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m51s.jpg": {
+    "480": "2f3b5805",
+    "800": "25ab45a9",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "006c1d80",
+    "a": {
+      "480": "c2fddeb1",
+      "800": "098fc9e9",
+      "f": "f39eee53"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m52s.jpg": {
+    "480": "f9453b8c",
+    "800": "74d49711",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "db6a0782",
+    "a": {
+      "480": "8046572a",
+      "800": "861a3d00",
+      "f": "66c51255"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m53s.jpg": {
+    "480": "da2d9727",
+    "800": "fd6d64c0",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "e926a1cc",
+    "a": {
+      "480": "fc983484",
+      "800": "be579d29",
+      "f": "b6543e7c"
+    }
+  },
+  "commons_2021_lime_kiln_mapillary_15h46m54s.jpg": {
+    "480": "f3958b08",
+    "800": "d3c69047",
+    "w": 2400,
+    "h": 1803,
+    "p": "p",
+    "f": "d006cbbb",
+    "a": {
+      "480": "07de461f",
+      "800": "c0732a0d",
+      "f": "931a420e"
     }
   },
   "commons_2021_ncn_route_5_potteries_loop_line_burslem_6877577.jpg": {
@@ -32346,6 +32454,19 @@
       "f": "37ce2459"
     }
   },
+  "potteries_1950s_aerial_limekiln_junction_closeup.jpg": {
+    "480": "e2bc3bfd",
+    "800": "d0c381da",
+    "w": 852,
+    "h": 346,
+    "p": "p",
+    "f": "d0c69ab9",
+    "a": {
+      "480": "66732b13",
+      "800": "07a226d2",
+      "f": "c70b64b3"
+    }
+  },
   "potteries_1950s_aerial_limekiln_leek_road.png": {
     "480": "9e7d2b45",
     "w": 702,
@@ -32377,6 +32498,17 @@
     "f": "56894ee9",
     "a": {
       "f": "7314dec5"
+    }
+  },
+  "potteries_1955_map_limekiln_bank.jpg": {
+    "480": "d602d0c6",
+    "w": 642,
+    "h": 513,
+    "p": "p",
+    "f": "fee85e57",
+    "a": {
+      "480": "55ab3b23",
+      "f": "68c1882d"
     }
   },
   "potteries_1956_new_the_new_city_museum_and_a_pot009.jpg": {

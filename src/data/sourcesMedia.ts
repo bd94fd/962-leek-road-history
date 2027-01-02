@@ -23728,4 +23728,76 @@ export const MEDIA_SOURCES = {
     accessNote:
       'CC BY-SA 2.0 by Jonathan Hutchins (2024). Former Falcon Pottery brick works frontage in Hanley.',
   },
+  commons_2021_lime_kiln_mapillary_15h46m47s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m47s',
+    label:
+      'Lime Kiln Junction road-level view (39.3m from junction centre, 15:46:47 UTC, 1 September 2021, Mapillary 4771878996181947) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 4771878996181947 (1 September 2021, 15:46:47 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(4771878996181947,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M47S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m48s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m48s',
+    label:
+      'Lime Kiln Junction road-level view (28.7m from junction centre, 15:46:48 UTC, 1 September 2021, Mapillary 473037740997312) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 473037740997312 (1 September 2021, 15:46:48 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(473037740997312,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M48S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m49s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m49s',
+    label:
+      'Lime Kiln Junction road-level view (19.4m from junction centre, 15:46:49 UTC, 1 September 2021, Mapillary 1245067826020190) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 1245067826020190 (1 September 2021, 15:46:49 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(1245067826020190,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M49S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m50s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m50s',
+    label:
+      'Lime Kiln Junction road-level view (13.4m from junction centre, 15:46:50 UTC, 1 September 2021, Mapillary 938226836889796) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 938226836889796 (1 September 2021, 15:46:50 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(938226836889796,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M50S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m51s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m51s',
+    label:
+      'Lime Kiln Junction road-level view (14.8m from junction centre, 15:46:51 UTC, 1 September 2021, Mapillary 465452048416908) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 465452048416908 (1 September 2021, 15:46:51 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(465452048416908,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M51S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m52s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m52s',
+    label:
+      'Lime Kiln Junction road-level view (22.1m from junction centre, 15:46:52 UTC, 1 September 2021, Mapillary 436774944793874) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 436774944793874 (1 September 2021, 15:46:52 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(436774944793874,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M52S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m53s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m53s',
+    label:
+      'Lime Kiln Junction road-level view (32.0m from junction centre, 15:46:53 UTC, 1 September 2021, Mapillary 1095975051262234) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 1095975051262234 (1 September 2021, 15:46:53 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(1095975051262234,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M53S000.jpg',
+  },
+  commons_2021_lime_kiln_mapillary_15h46m54s: {
+    id: 'commons_2021_lime_kiln_mapillary_15h46m54s',
+    label:
+      'Lime Kiln Junction road-level view (42.5m from junction centre, 15:46:54 UTC, 1 September 2021, Mapillary 167146448970939) (southglos)',
+    repository: 'Wikimedia Commons / Mapillary',
+    sourceTier: 'secondary',
+    archiveRef: 'Mapillary 167146448970939 (1 September 2021, 15:46:54 UTC)',
+    url: 'https://commons.wikimedia.org/wiki/File:Mapillary_(167146448970939,_NyZ4YSePRHlaUszwLrI6vq)_(southglos)_2021-09-01_15H46M54S000.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;

@@ -574,6 +574,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lon: -2.1592,
     imageFile: 'potteries_1950s_aerial_limekiln_leek_road.png',
     secondaryImageFiles: [
+      'potteries_1955_map_limekiln_bank.jpg',
+      'potteries_1950s_aerial_limekiln_junction_closeup.jpg',
       'potteries_1950s_aerial_leek_road_finney.png',
       'bfa_1931_epw036109_hanley.png',
       'commons_2011_bucknall_new_road_hanley_2455197.jpg',

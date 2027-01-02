@@ -240,9 +240,9 @@ const SEVERITY_META: Record<
     badgeClass: 'bg-stone-800/90 text-stone-200 border-stone-600/80',
   },
   unknown: {
-    label: 'Unconfirmed / Pending',
+    label: 'Unconfirmed',
     color: MAP_DOMAIN_ACCENTS.miningEarth,
-    badgeClass: 'bg-fuchsia-950/80 text-fuchsia-200 border-fuchsia-700/70',
+    badgeClass: 'bg-stone-900/90 text-amber-200 border-amber-800/70',
   },
 };
 
@@ -281,6 +281,46 @@ function formatUkDate(isoDate: string): string {
   return `${day} ${months[monthIdx] ?? parts[1]} ${parts[0]}`;
 }
 
+function formatStudyDate(dateStr: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    return formatUkDate(dateStr);
+  }
+  if (/^\d{4}-\d{2}$/.test(dateStr)) {
+    const [year, month] = dateStr.split('-');
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    const monthIdx = Number.parseInt(month, 10) - 1;
+    return `${months[monthIdx] ?? month} ${year}`;
+  }
+  return dateStr;
+}
+
+const MAPPED_APPROACH_PINS = DATASET.nearbyApproachContext.filter(
+  (app): app is NearbyApproachRecord & { lat: number; lon: number } =>
+    typeof app.lat === 'number' && typeof app.lon === 'number'
+);
+const MAPPED_APPROACH_PINS_COUNT = MAPPED_APPROACH_PINS.length;
+const FATAL_APPROACH_PINS_COUNT = MAPPED_APPROACH_PINS.filter(
+  (app) => app.severity === 'fatal'
+).length;
+const NON_FATAL_APPROACH_PINS_COUNT = MAPPED_APPROACH_PINS_COUNT - FATAL_APPROACH_PINS_COUNT;
+
+const SORTED_COUNCIL_STUDIES = DATASET.councilStudies
+  .slice()
+  .sort((a, b) => b.date.localeCompare(a.date));
+
 export interface LimeKilnSafetyDossierProps {
   onClose: () => void;
   onReadStory: () => void;
@@ -296,8 +336,10 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
   const [severityFilter, setSeverityFilter] = useState<'all' | IncidentSeverity>('all');
   const [reliabilityFilter, setReliabilityFilter] = useState<'all' | ReliabilityTier>('all');
   const [sourceTypeFilter, setSourceTypeFilter] = useState<string>('all');
-  const [lightFilter, setLightFilter] = useState<'all' | 'daylight' | 'darkness'>('all');
-  const [surfaceFilter, setSurfaceFilter] = useState<'all' | 'dry' | 'wet_icy'>('all');
+  const [lightFilter, setLightFilter] = useState<'all' | 'daylight' | 'darkness' | 'unknown'>(
+    'all'
+  );
+  const [surfaceFilter, setSurfaceFilter] = useState<'all' | 'dry' | 'wet_icy' | 'unknown'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showApproachPins, setShowApproachPins] = useState(false);
   const [selectedIncidentId, setSelectedIncidentId] = useState<string | null>(
@@ -337,9 +379,11 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
     };
   }, []);
 
-  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapContainerRef = useRef<HTMLElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markerLayerRef = useRef<L.LayerGroup | null>(null);
+  const timelineArticleRefs = useRef<Record<string, HTMLElement | null>>({});
+  const pendingScrollIncidentIdRef = useRef<string | null>(null);
 
   const filteredIncidents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -353,6 +397,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
         }
         if (lightFilter !== 'all' && inc.lightCondition !== lightFilter) return false;
         if (surfaceFilter === 'dry' && inc.roadSurface !== 'dry') return false;
+        if (surfaceFilter === 'unknown' && inc.roadSurface !== 'unknown') return false;
         if (
           surfaceFilter === 'wet_icy' &&
           inc.roadSurface !== 'wet_damp' &&
@@ -542,17 +587,17 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
       marker.on('click', () => {
         setSelectedIncidentId(inc.id);
         setExpandedDrawerIds((prev) => ({ ...prev, [inc.id]: true }));
+        pendingScrollIncidentIdRef.current = inc.id;
         const idx = filteredIncidents.findIndex((item) => item.id === inc.id);
-        if (idx >= visibleCount) {
-          setVisibleCount(idx + 10);
+        if (idx >= 0) {
+          setVisibleCount((prev) => (idx >= prev ? idx + 10 : prev));
         }
       });
       marker.addTo(layerGroup);
     }
 
     if (showApproachPins) {
-      for (const app of DATASET.nearbyApproachContext) {
-        if (typeof app.lat !== 'number' || typeof app.lon !== 'number') continue;
+      for (const app of MAPPED_APPROACH_PINS) {
         const appMarker = L.circleMarker([app.lat, app.lon], {
           radius: app.severity === 'fatal' ? 7 : 5,
           color: ARCHIVAL_PALETTE.inkPrimary,
@@ -574,7 +619,17 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
         appMarker.addTo(layerGroup);
       }
     }
-  }, [filteredIncidents, selectedIncidentId, showApproachPins, visibleCount]);
+  }, [filteredIncidents, selectedIncidentId, showApproachPins]);
+
+  useEffect(() => {
+    if (!selectedIncidentId || pendingScrollIncidentIdRef.current !== selectedIncidentId) return;
+    if (visibleCount <= 0) return;
+    const el = timelineArticleRefs.current[selectedIncidentId];
+    if (el) {
+      pendingScrollIncidentIdRef.current = null;
+      el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [selectedIncidentId, visibleCount]);
 
   const handleSelectIncident = (inc: LimeKilnIncidentRecord) => {
     setSelectedIncidentId(inc.id);
@@ -722,6 +777,11 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
               / {filteredMetrics.slight}
             </span>
           </div>
+          {filteredMetrics.otherSev > 0 && (
+            <div className="text-xs text-ink-secondary mt-0.5">
+              + {filteredMetrics.otherSev} {SEVERITY_META.unknown.label.toLowerCase()}
+            </div>
+          )}
         </div>
         <div className="rounded-xl bg-surface-muted border border-border-hairline p-3">
           <div className="text-xs text-ink-secondary">In Darkness</div>
@@ -780,7 +840,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <select
               value={decadeFilter}
               onChange={(e) => setDecadeFilter(e.target.value as DecadeFilter)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick"
             >
               <option value="all">All decades (1979–2026)</option>
               {decadeKeys.map((dec) => (
@@ -796,13 +856,13 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <select
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value as 'all' | IncidentSeverity)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick"
             >
               <option value="all">All severities</option>
               <option value="fatal">Fatal (0 in 75m)</option>
               <option value="serious">Serious</option>
               <option value="slight">Slight</option>
-              <option value="unknown">Unconfirmed / Pending</option>
+              <option value="unknown">{SEVERITY_META.unknown.label}</option>
             </select>
           </label>
 
@@ -811,11 +871,12 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <select
               value={reliabilityFilter}
               onChange={(e) => setReliabilityFilter(e.target.value as 'all' | ReliabilityTier)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick"
             >
               <option value="all">All reliability tiers</option>
               <option value="official">Official Primary (STATS19)</option>
               <option value="corroborated_press">Corroborated Press / Council</option>
+              <option value="eyewitness_social">Community / Eyewitness</option>
               <option value="unverified_lead">Unverified Lead</option>
             </select>
           </label>
@@ -825,7 +886,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <select
               value={sourceTypeFilter}
               onChange={(e) => setSourceTypeFilter(e.target.value)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick"
             >
               <option value="all">All source types</option>
               <option value="stats19">DfT STATS19 Official</option>
@@ -840,12 +901,15 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <span>Lighting Condition</span>
             <select
               value={lightFilter}
-              onChange={(e) => setLightFilter(e.target.value as 'all' | 'daylight' | 'darkness')}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm"
+              onChange={(e) =>
+                setLightFilter(e.target.value as 'all' | 'daylight' | 'darkness' | 'unknown')
+              }
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick"
             >
               <option value="all">Daylight &amp; Darkness</option>
               <option value="daylight">Daylight only</option>
               <option value="darkness">Darkness only</option>
+              <option value="unknown">Unknown / Not recorded</option>
             </select>
           </label>
 
@@ -853,12 +917,15 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <span>Road Surface</span>
             <select
               value={surfaceFilter}
-              onChange={(e) => setSurfaceFilter(e.target.value as 'all' | 'dry' | 'wet_icy')}
-              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm"
+              onChange={(e) =>
+                setSurfaceFilter(e.target.value as 'all' | 'dry' | 'wet_icy' | 'unknown')
+              }
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-muted text-ink-primary border border-control-border text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-potteries-brick"
             >
               <option value="all">All road surfaces</option>
               <option value="dry">Dry</option>
               <option value="wet_icy">Wet / Damp / Frost / Ice</option>
+              <option value="unknown">Unknown / Not recorded</option>
             </select>
           </label>
 
@@ -874,8 +941,8 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
               }`}
             >
               {showApproachPins
-                ? `Hiding/Showing ${DATASET.nearbyApproachContext.length} Approach Context Pins`
-                : `Show Nearby Approach Context (>75m)`}
+                ? `Hide Nearby Approach Context (${MAPPED_APPROACH_PINS_COUNT} mapped)`
+                : `Show Nearby Approach Context (${MAPPED_APPROACH_PINS_COUNT} mapped, >75m)`}
             </button>
           </div>
         </div>
@@ -933,7 +1000,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
           <svg
             viewBox="0 0 300 130"
             role="img"
-            aria-label={`Severity breakdown: Fatal ${filteredMetrics.fatal}, Serious ${filteredMetrics.serious}, Slight ${filteredMetrics.slight}, Pending ${filteredMetrics.otherSev}`}
+            aria-label={`Severity breakdown: Fatal ${filteredMetrics.fatal}, Serious ${filteredMetrics.serious}, Slight ${filteredMetrics.slight}, ${SEVERITY_META.unknown.label} ${filteredMetrics.otherSev}`}
             className="w-full h-32"
           >
             <title>Documented Lime Kiln collisions by severity</title>
@@ -954,7 +1021,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                 color: ARCHIVAL_PALETTE.blueBrick,
               },
               {
-                label: 'Unconfirmed',
+                label: SEVERITY_META.unknown.label,
                 value: filteredMetrics.otherSev,
                 color: MAP_DOMAIN_ACCENTS.miningEarth,
               },
@@ -1052,31 +1119,60 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
             <h4 className="text-sm font-semibold text-ink-primary">
               Interactive Junction Incident Map (75m Radius)
             </h4>
-            <span className="text-xs text-ink-secondary">{filteredMetrics.count} pins</span>
+            <span className="text-xs text-ink-secondary">
+              {showApproachPins
+                ? `${filteredMetrics.count} junction + ${MAPPED_APPROACH_PINS_COUNT} approach pins`
+                : `${filteredMetrics.count} junction pins`}
+            </span>
           </div>
-          <div
+          <section
             ref={mapContainerRef}
+            aria-label="Interactive Lime Kiln Junction collision map"
             data-testid="lime-kiln-leaflet-map"
             className="w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-border-hairline bg-surface-muted"
           />
-          <div className="flex flex-wrap gap-3 text-xs text-ink-secondary">
+          <div
+            data-testid="lime-kiln-map-legend"
+            className="flex flex-wrap gap-3 text-xs text-ink-secondary"
+          >
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-potteries-brick inline-block" />
+              <span
+                className="w-2.5 h-2.5 rounded-full inline-block"
+                style={{ backgroundColor: SEVERITY_META.serious.color }}
+              />
               Serious
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-brick inline-block" />
+              <span
+                className="w-2.5 h-2.5 rounded-full inline-block"
+                style={{ backgroundColor: SEVERITY_META.slight.color }}
+              />
               Slight
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-fuchsia-400 inline-block" />
-              Unconfirmed / Pending
+              <span
+                className="w-2.5 h-2.5 rounded-full inline-block"
+                style={{ backgroundColor: SEVERITY_META.unknown.color }}
+              />
+              {SEVERITY_META.unknown.label}
             </span>
             {showApproachPins && (
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block" />
-                Nearby Approach (&gt;75m, excluded from total)
-              </span>
+              <>
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full inline-block"
+                    style={{ backgroundColor: MAP_DOMAIN_ACCENTS.canalTeal }}
+                  />
+                  Nearby Approach (&gt;75m, non-fatal, {NON_FATAL_APPROACH_PINS_COUNT})
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full inline-block"
+                    style={{ backgroundColor: MAP_DOMAIN_ACCENTS.heritagePurple }}
+                  />
+                  Nearby Approach (&gt;75m, fatal, {FATAL_APPROACH_PINS_COUNT})
+                </span>
+              </>
             )}
           </div>
         </div>
@@ -1107,6 +1203,9 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                 return (
                   <article
                     key={inc.id}
+                    ref={(node) => {
+                      timelineArticleRefs.current[inc.id] = node;
+                    }}
                     className={`rounded-xl border transition-colors ${
                       isSelected
                         ? 'bg-surface-muted border-potteries-brick'
@@ -1302,8 +1401,10 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                     {formatUkDate(hs.date)} · {hs.reportedTotal} {hs.unit ?? 'records'} (
                     {hs.periodCovered})
                   </span>
-                  <span className="px-2 py-0.5 rounded-full border bg-emerald-950/80 text-emerald-200 border-emerald-700/70">
-                    Official Primary
+                  <span
+                    className={`px-2 py-0.5 rounded-full border ${RELIABILITY_META[hs.reliabilityTier].badgeClass}`}
+                  >
+                    {RELIABILITY_META[hs.reliabilityTier].shortLabel}
                   </span>
                 </div>
                 <div className="text-potteries-brick font-medium">{hs.scope}</div>
@@ -1325,18 +1426,27 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
 
           <div className="pt-2 space-y-2">
             <h5 className="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
-              Council Transport Studies (2005–2026)
+              Council &amp; Governance Studies ({SORTED_COUNCIL_STUDIES.length} records, 1963–2026)
             </h5>
-            <ul className="space-y-2 text-xs">
-              {DATASET.councilStudies.map((study) => (
+            <ul data-testid="lime-kiln-council-studies" className="space-y-2 text-xs">
+              {SORTED_COUNCIL_STUDIES.map((study) => (
                 <li
                   key={study.id}
                   className="rounded-lg bg-card-surface border border-border-hairline p-2.5 space-y-1"
                 >
-                  <div className="font-semibold text-ink-primary">
-                    {study.date} — {study.title}
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="font-semibold text-ink-primary">
+                      {formatStudyDate(study.date)} — {study.title}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full border text-xs shrink-0 ${RELIABILITY_META[study.reliabilityTier].badgeClass}`}
+                    >
+                      {RELIABILITY_META[study.reliabilityTier].shortLabel}
+                    </span>
                   </div>
-                  <p className="text-ink-secondary">{study.keyFindings}</p>
+                  <p className="text-ink-secondary break-words [overflow-wrap:anywhere]">
+                    {study.keyFindings}
+                  </p>
                   {study.url && (
                     <a
                       href={study.url}
@@ -1401,17 +1511,15 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
               <span>Incremental Research Log &amp; Open Leads</span>
             </h4>
             <p className="text-ink-secondary leading-relaxed">
-              Maintained in <code className="text-ink-primary">docs/lime-kiln-research-log.md</code>{' '}
-              and refreshed on demand via{' '}
-              <code className="text-ink-primary">npm run research:lime-kiln-stats19</code>.
+              Maintained as an ongoing research register and refreshed from official Department for
+              Transport STATS19 collision releases.
             </p>
             <ul className="list-disc pl-4 space-y-1 text-ink-secondary">
               <li>
                 <strong className="text-ink-primary">31 Dec 2026 ambulance &amp; car crash:</strong>{' '}
                 Corroborated by West Midlands Ambulance Service (12:07 p.m. blue-light collision; 2
-                car occupants assessed) and promoted to{' '}
-                <code className="text-ink-primary">corroborated_press</code>; now awaiting final
-                2026 STATS19 reconciliation.
+                car occupants assessed) and promoted to Corroborated Press / Council status; now
+                awaiting final 2026 STATS19 reconciliation.
               </li>
               <li>
                 <strong className="text-ink-primary">Final 2026 STATS19 reconciliation:</strong>{' '}

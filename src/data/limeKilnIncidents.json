@@ -1,6 +1,6 @@
 {
   "datasetVersion": "1.0.0",
-  "lastResearchedDate": "2027-01-01",
+  "lastResearchedDate": "2027-01-02",
   "junctionCenter": {
     "lat": 53.02355,
     "lon": -2.15615,
@@ -8676,6 +8676,14 @@
           "publishedDate": "2015-01-31",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2015215000660 (final, 10.3m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2015215000660 (Volkswagen Passat, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2015215000660",
+          "publishedDate": "2015-01-31",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2015215000660."
         }
       ]
     },
@@ -8710,6 +8718,14 @@
           "publishedDate": "2015-08-13",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2015210027830 (final, 5.1m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2015210027830 (Dennis Model Missing and Audi A3, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2015210027830",
+          "publishedDate": "2015-08-13",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2015210027830."
         }
       ]
     },
@@ -8744,6 +8760,14 @@
           "publishedDate": "2015-10-19",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2015210030904 (final, 13.6m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2015210030904 (Fiat Punto and Ford Fiesta, A5008, slight)",
+          "url": "https://crashview.co.uk/accident/2015210030904",
+          "publishedDate": "2015-10-19",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2015210030904."
         }
       ]
     },
@@ -8776,6 +8800,14 @@
           "publishedDate": "2016-01-31",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2016210042893 (final, 4.2m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2016210042893 (Ford Transit Custom and Toyota Avensis, unclassified road, slight)",
+          "url": "https://crashview.co.uk/accident/2016210042893",
+          "publishedDate": "2016-01-31",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2016210042893."
         }
       ]
     },
@@ -8810,6 +8842,14 @@
           "publishedDate": "2016-03-31",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2016210055125 (final, 1m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2016210055125 (Mazda 6 and Ford Focus, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2016210055125",
+          "publishedDate": "2016-03-31",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2016210055125."
         }
       ]
     },
@@ -8844,6 +8884,14 @@
           "publishedDate": "2016-11-19",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2016210135152 (final, 11.4m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2016210135152 (Skoda Fabia and Ford Focus, A5008, serious)",
+          "url": "https://crashview.co.uk/accident/2016210135152",
+          "publishedDate": "2016-11-19",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2016210135152."
         }
       ]
     },
@@ -8879,6 +8927,14 @@
           "publishedDate": "2017-03-20",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2017210170716 (final, 2.2m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2017210170716 (Vauxhall Astra, A5008, slight)",
+          "url": "https://crashview.co.uk/accident/2017210170716",
+          "publishedDate": "2017-03-20",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2017210170716."
         }
       ]
     },
@@ -8922,6 +8978,14 @@
           "publishedDate": "2018-06-13",
           "reliabilityTier": "corroborated_press",
           "notes": "West Midlands Ambulance Service confirmed a 1:08pm car-and-cyclist collision at Lime Kiln Bank blocking Leek Road and Bucknall Road in all four directions (matched to STATS19 2018210307862)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2018210307862 (Vauxhall Astra, A5009, serious)",
+          "url": "https://crashview.co.uk/accident/2018210307862",
+          "publishedDate": "2018-06-13",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2018210307862."
         }
       ]
     },
@@ -8956,6 +9020,14 @@
           "publishedDate": "2019-02-14",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2019210864352 (final, 45.3m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2019210864352 (Hyundai Getz, A52, serious)",
+          "url": "https://crashview.co.uk/accident/2019210864352",
+          "publishedDate": "2019-02-14",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2019210864352."
         }
       ]
     },
@@ -8990,6 +9062,14 @@
           "publishedDate": "2019-07-13",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2019210881548 (final, 16.4m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2019210881548 (Vauxhall Astra and Volkswagen Passat, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2019210881548",
+          "publishedDate": "2019-07-13",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2019210881548."
         }
       ]
     },
@@ -9025,6 +9105,14 @@
           "publishedDate": "2019-09-18",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2019210896546 (final, 14.8m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2019210896546 (Seat Ibiza and Renault Megane, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2019210896546",
+          "publishedDate": "2019-09-18",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2019210896546."
         }
       ]
     },
@@ -9089,6 +9177,14 @@
           "publishedDate": "2020-04-19",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2020210985354 (final, 3.6m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2020210985354 (Toyota Prius and Fiat Panda, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2020210985354",
+          "publishedDate": "2020-04-19",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2020210985354."
         }
       ]
     },
@@ -9216,6 +9312,14 @@
           "publishedDate": "2022-12-04",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2022211249763 (final, 7.3m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2022211249763 (BMW 3 Series and Toyota Avensis, A5009, serious)",
+          "url": "https://crashview.co.uk/accident/2022211249763",
+          "publishedDate": "2022-12-04",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2022211249763."
         }
       ]
     },
@@ -9304,6 +9408,14 @@
           "publishedDate": "2023-10-25",
           "reliabilityTier": "corroborated_press",
           "notes": "Follow-up report confirming one casualty taken to Royal Stoke University Hospital (matched to STATS19 2023211367744)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2023211367744 (Kia Sportage and Volkswagen Golf, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2023211367744",
+          "publishedDate": "2023-10-25",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2023211367744."
         }
       ]
     },
@@ -9459,6 +9571,14 @@
           "publishedDate": "2025-02-03",
           "reliabilityTier": "eyewitness_social",
           "notes": "Public local discussion attached to STATS19 event 2025211550417; not counted as a separate crash."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2025211550417 (Volkswagen Eos and Ford Mondeo, A52, serious)",
+          "url": "https://crashview.co.uk/accident/2025211550417",
+          "publishedDate": "2025-02-03",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2025211550417."
         }
       ]
     },
@@ -9494,6 +9614,14 @@
           "publishedDate": "2025-04-08",
           "reliabilityTier": "official",
           "notes": "DfT STATS19 collision_index 2025211575490 (final, 58.2m from junction centre)."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2025211575490 (Mitsubishi Eclipse, A52, slight)",
+          "url": "https://crashview.co.uk/accident/2025211575490",
+          "publishedDate": "2025-04-08",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2025211575490."
         }
       ]
     },
@@ -9618,6 +9746,14 @@
           "publishedDate": "2025-12-18",
           "reliabilityTier": "corroborated_press",
           "notes": "Police follow-up on 17 Dec 2025 collision 2025211684587."
+        },
+        {
+          "type": "crashview",
+          "title": "CrashView — Collision 2025211684587 (Ford Fiesta, A52, serious)",
+          "url": "https://crashview.co.uk/accident/2025211684587",
+          "publishedDate": "2025-12-17",
+          "reliabilityTier": "official",
+          "notes": "Verified CrashView public mirror of DfT STATS19 vehicle make/model and severity detail for collision 2025211684587."
         }
       ]
     },
@@ -10872,6 +11008,14 @@
           "publishedDate": "2025-10-14",
           "reliabilityTier": "corroborated_press",
           "notes": "Inrix 13:48 report of A52 Bucknall Road eastbound partially blocked before Westacre, confirming approach-road location outside the 75m crossroads box."
+        },
+        {
+          "type": "press",
+          "title": "StokeonTrentLive — Driver dodges life-changing injuries after crash near Lime Kiln lights",
+          "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/driver-dodges-life-changing-injuries-10579461",
+          "publishedDate": "2025-10-17",
+          "reliabilityTier": "corroborated_press",
+          "notes": "Wayback 20251017103828 follow-up confirming a car-and-van collision at 13:40 where firefighters cut free the car driver and injuries were not life-changing."
         }
       ]
     },
@@ -10976,7 +11120,7 @@
       "title": "Outline Planning Approval: 234 Homes on Former Mitchell High School Site, Bucknall",
       "url": "https://stoke.nub.news/news/local-news/plan-for-234-homes-on-former-high-school-site-in-stoke-on-trent-approved-316078",
       "reliabilityTier": "corroborated_press",
-      "keyFindings": "Outline planning approval granted for 234 homes on the former Mitchell High School site in Bucknall; highway officers acknowledged Lime Kiln lights already experienced capacity issues while advising the impact would not be severely adverse, and councillors noted no immediate proposals exist to ease Lime Kiln congestion."
+      "keyFindings": "Outline planning approval granted for 234 homes on the former Mitchell High School site in Bucknall; highway officers acknowledged Lime Kiln lights already experienced capacity issues while advising the impact would not be severely adverse, and councillors noted no immediate proposals exist to ease Lime Kiln congestion. Corroborated by The Sentinel (26 November 2026, https://www.stokesentinel.co.uk/news/stoke-on-trent-news/no-immediate-plan-tackle-lime-11255326, Wayback 20261128140929), quoting planning officers on existing capacity issues, Cllr Dave Evans calling the lack of immediate mitigation a \"ludicrous situation\", and committee chair Andy Platt."
     },
     {
       "id": "study-local-plan-roads-2026",
@@ -11004,6 +11148,96 @@
       "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/works-continue-lime-kiln-lights-9660727",
       "reliabilityTier": "corroborated_press",
       "keyFindings": "Cabinet member Cllr Finlay Gordon-McCusker confirmed the 14-week SCOOT 7 signal overhaul did not include red-light cameras and that any future camera installation remained a collective decision for Staffordshire Safer Roads Partnership."
+    },
+    {
+      "id": "study-tcf-tranche2-sobc-2020",
+      "date": "2020",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Transforming Cities Fund Tranche 2 Draft Strategic Outline Business Case",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/1466/tcf_tranche_2_draft_sobc.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Section 4.6 (doc pp. 146–147, PDF pp. 158–159) lists the City East Link Road alongside improvements to Lime Kiln lights, Botteslow Street, and Joiners Square to relieve congestion and NO2 exceedances."
+    },
+    {
+      "id": "study-vlr-soc-2022",
+      "date": "2022-09",
+      "authority": "Sweco / Stoke-on-Trent City Council",
+      "title": "Very Light Rail Network — Appendix A Strategic Outline Case (Ref 65206438 Rev 9)",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/2661/appendix_a_very_light_rail_network.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Ref 65206438 Rev 9 (PDF p. 33) identifies A52 Leek Road (Joiner’s Square to Limekiln junction) and A52 Bucknall Road / A5008 Bucknall New Road as strategic congestion corridors."
+    },
+    {
+      "id": "study-transport-strategy-2022-2031",
+      "date": "2022",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Transport Strategy and Delivery Plan 2022–2031",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/2368/transport_strategy_and_delivery_plan_2022-2031.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Pages 75–76 formalise both Lime Kiln corridors (A52 Leek Road and A52 Bucknall Road / A5008 Bucknall New Road) as priority congestion constraints in the 10-year strategy."
+    },
+    {
+      "id": "study-ep-plan-2023",
+      "date": "2023-03",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Combined Enhanced Partnership Plan and Scheme (March 2023)",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/2344/combined_ep_plan_and_scheme_march_2023.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Pages 25, 30, 48, 53 and Appendix D (doc pp. 82–83) allocate GBP 2,750,000 for SCOOT 7 upgrades across 20 junctions (initial BCR 3.0), commission a Bucknall New Road to Limekiln to Bucknall Road bus corridor study, and log Bucknall - Leek Road / Bucknall Road (Junction) at OSGB36 389623, 347370."
+    },
+    {
+      "id": "study-bsip-2024-v4",
+      "date": "2024-06-11",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Bus Service Improvement Plan 2024 (v4)",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/2555/bus_service_improvement_plan_2024.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Section 3.4 Tables 9–10 (pp. 37–40) and Scheme Programme p. 64 (STO01SC7) log TRL data submission (10/01/2024), PAA submission (22/04/2024), Telent civils quote meeting (29/04/2024), construction works (13/05/2024 to 16/09/2024), and SCOOT 7 activation at Limekiln (16/10/2024)."
+    },
+    {
+      "id": "study-transport-vision-2026-2040",
+      "date": "2026",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Stoke-on-Trent Transport Vision 2026–2040",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/2689/transport_vision.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Page 20 carries both Lime Kiln congestion corridors into the 2026–2040 Local Transport Plan baseline."
+    },
+    {
+      "id": "study-local-plan-ics-2025",
+      "date": "2025-09",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Draft Local Plan Infrastructure Capacity Study (EB-IT-01, September 2025)",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/3625/eb-it-01_stoke-on-trent_draft_local_plan_%E2%80%93_infrastructure_capacity_study_%E2%80%93_september_2025_accessibility_version.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Draft Local Plan EB-IT-01 Section 2.6 (p. 18) flags the Limekiln traffic lights junction (printed as A53 Leek Road/Bucknail Road) as a primary highway congestion bottleneck."
+    },
+    {
+      "id": "study-amr-5yhls-2025",
+      "date": "2025",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Planning Services Authority Monitoring Report and Five-Year Housing Land Supply 2025",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/3163/planning_services_authority_monitoring_report_and_five_year_housing_land_supply_2025.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Table 25 (p. 38; PD10 accessibility edition p. 34 at https://www.stoke.gov.uk/download/downloads/id/3585/pd10_stoke-on-trent_planning_services_authority_monitoring_report_and_five_year_housing_land_supply_accessibility_version.pdf) records Limekiln BSIP traffic management completion in October 2024, and SHELAA Site 415 (p. 89, PD10 p. 114) logs Mitchell High School (ST2 9EY) for 100 deliverable homes in Years 3–5."
+    },
+    {
+      "id": "study-idp-2026",
+      "date": "2026-08",
+      "authority": "Stoke-on-Trent City Council",
+      "title": "Infrastructure Delivery Plan (August 2026)",
+      "url": "https://www.stoke.gov.uk/download/downloads/id/3324/infrastructure_delivery_plan_august_2026.pdf",
+      "reliabilityTier": "official",
+      "keyFindings": "Pages 70–72 allocate H63 Mitchell High School, Bucknall, ST2 9EY (234 units, Edu_N3) alongside nearby H26 Berry Hill High School (200 units), H32 and H33 Bucknall New Road (75 + 75 units), and H34 Land off Leek Road, Northwood (27 units)."
+    },
+    {
+      "id": "study-vch-staffs-vol8-1963",
+      "date": "1963",
+      "authority": "Victoria County History (Staffordshire Vol. 8)",
+      "title": "A History of the County of Stafford: Volume 8 — Hanley and Bucknall Crossroads Origins (pp. 142–154)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154",
+      "reliabilityTier": "official",
+      "keyFindings": "Pages 142–154 confirm Bucknall New Road existed by 1832 to bypass steep Bucknall Old Road (Limekiln Bank), Leek Road opened in the early 1840s to form the four-way crossroads, and the Ivy House toll-gate stood nearby into the 1870s."
     }
   ],
   "communityDiscussions": [
@@ -11060,6 +11294,15 @@
       "url": "https://www.facebook.com/stokeontrentlive/search/?q=lime%20kiln%20june%202026",
       "reliabilityTier": "eyewitness_social",
       "framingNote": "Community sentiment summary documenting recurring public requests for enforcement cameras; treated strictly as local perception."
+    },
+    {
+      "id": "comm-sentinel-letter-2023-12-29",
+      "platform": "The Sentinel (Public Letter)",
+      "date": "2023-12-29",
+      "topic": "Keith Mellor motorist letter urging red-light cameras at Lime Kiln lights after witnessing 3 to 4 vehicles running red lights on the Leek Road right turn towards Bucknall, Bentilee, and Werrington",
+      "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/driver-install-cameras-lime-kiln-8893349",
+      "reliabilityTier": "eyewitness_social",
+      "framingNote": "Published reader letter (Wayback 20240319133022) documenting recurring eyewitness accounts of 3 to 4 vehicles running red lights on the Leek Road right turn towards Bucknall, Bentilee, and Werrington; recorded as community context, not formal causal proof."
     }
   ]
 }
