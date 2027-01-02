@@ -8676,10 +8676,11 @@ export const CORE_SOURCES = {
   ward_1843_bucknall_st_marys_rebuilding: {
     id: 'ward_1843_bucknall_st_marys_rebuilding',
     label:
-      'John Ward, The Borough of Stoke-upon-Trent (1843), pp. 295 & 527 — Bucknall St Mary’s 1718 stone rebuilding inscription ("Ligna lapis fiunt, Samuel Lea, curate.—W. Adams, warden.—1718.") and 1714 Shallcross & Wood chapelry augmentation',
+      'John Ward, The Borough of Stoke-upon-Trent (1843), pp. 295 & 527–528 — Bucknall St Mary’s earlier wooden church, Hulton Abbey stone tradition, 1718 stone rebuilding inscription ("Ligna lapis fiunt, Samuel Lea, curate.—W. Adams, warden.—1718."), and p. 528 1719 will of William Shallcross (£5/year rent-charge out of Blakelow farm for twelve poor children)',
     repository: 'Internet Archive',
     sourceTier: 'primary',
-    archiveRef: 'Ward (1843), pp. 295 & 527 (IA boroughstokeupo01wardgoog)',
+    archiveRef:
+      'Ward (1843), pp. 295, 527–528 (IA boroughstokeupo01wardgoog, leaves n343, n587–n588)',
     url: 'https://archive.org/details/boroughstokeupo01wardgoog/page/295/mode/2up',
   },
   loc_2020708333: {

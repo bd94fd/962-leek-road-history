@@ -9623,17 +9623,19 @@
     {
       "id": "lead_sync130_abbey_hulton_roman_silver_coins",
       "sourceCategory": "regional_article",
-      "sourceTitle": "Numismatic Chronicle (1997, p. 235) / Minerva Vol. 9.5 (1998) — Snippet-Only Abbey Hulton Silver Coin Hoard Lead (Dep. c.1943, 40 AR / Glass Bottle)",
+      "sourceTitle": "Numismatic Chronicle (1997, p. 235, hoard #63) / Minerva Vol. 9.5 (1998) — Quarantined Abbey Hulton WWII-Era Silver Threepence Hoard (40 Victoria 1899+ AR, Dep. c.1943 in Glass Bottle, NOT Antiquity)",
       "sourceUrl": "https://archive.org/details/numismaticchroni00unse_24",
-      "retrievedDate": "2026-12-31",
+      "retrievedDate": "2027-01-02",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "promotedRecordId": null,
       "claims": [
-        "Snippet-only references in lending-restricted Internet Archive volumes (Numismatic Chronicle 1997, p. 235, notation 'Dep. c.1943 40 AR' by British Museum curator Philip Attwood; companion Minerva Vol. 9.5, 1998 glass-bottle snippet) mention an Abbey Hulton hoard of 40 silver coins (AR) with a c.1943 deposit date and no attribution to antiquity.",
-        "Strictly quarantined until full article pages and Portable Antiquities Scheme / Potteries Museum & Art Gallery accession records are inspected directly."
+        "Numismatic Chronicle (1997, p. 235, P. Attwood, IA numismaticchroni00unse_24, hoard #63, 'Dep. c.1943 40 AR') and Minerva Vol. 9.5 (1998, IA minervainternati00aur_ce0) record 40 silver threepences (Victoria 1899+), deposited c.1943 in a glass bottle, found by metal detector at Abbey Hulton in 1996, and declared Treasure Trove.",
+        "GUARDRAIL: This is strictly a Second World War-era deposit (deposited c.1943, Victoria 1899+ silver threepences) and NOT ancient or Romano-British antiquity; it must never be cited as ancient/Romano-British activity at Abbey Hulton (legacy lead id preserved solely for continuity).",
+        "Kept strictly quarantined as unverified pending direct inspection of full Treasure Trove / Potteries Museum & Art Gallery accession records."
       ],
       "dates": [
+        "1899",
         "1943",
         "1996",
         "1997",
@@ -9651,16 +9653,16 @@
       "citedPrimaryReferences": [
         {
           "repository": "Internet Archive — The Numismatic Chronicle (1997)",
-          "reference": "numismaticchroni00unse_24 (p. 235, Philip Attwood, 'Dep. c.1943 40 AR', lending-restricted)",
-          "notes": "Live HTTP 200 item replacing dead URL sim_minerva_1998_9_5; notation indicates a c.1943 deposit of 40 silver coins with no unsupported antiquity label."
+          "reference": "numismaticchroni00unse_24 (p. 235, P. Attwood, hoard #63, 'Dep. c.1943 40 AR': 40 silver threepences, Victoria 1899+, deposited c.1943 in a glass bottle, found by metal detector at Abbey Hulton in 1996, declared Treasure Trove)",
+          "notes": "Live HTTP 200 item replacing dead URL sim_minerva_1998_9_5; confirms a WWII-era deposit (strictly NOT ancient/antiquity)."
         },
         {
           "repository": "Internet Archive — Minerva Vol. 9.5 (1998)",
-          "reference": "https://archive.org/details/minervainternati00aur_ce0 (78 pp., lending-restricted, glass-bottle snippet)",
-          "notes": "Companion live HTTP 200 item; requires full-text journal inspection or Potteries Museum & Art Gallery / PAS verification before any promotion."
+          "reference": "https://archive.org/details/minervainternati00aur_ce0 (78 pp., glass-bottle silver threepence hoard entry)",
+          "notes": "Companion live HTTP 200 item; kept quarantined pending Treasure Trove / Potteries Museum & Art Gallery accession verification."
         }
       ],
-      "notes": "Notion Sync #130 strictly quarantined snippet-only silver coin hoard lead at Abbey Hulton (lead id preserved for continuity). Replaced broken 404 URL sim_minerva_1998_9_5 with live Internet Archive item numismaticchroni00unse_24 and companion minervainternati00aur_ce0; removed unsupported antiquity attribution because Numismatic Chronicle 1997 p. 235 ('Dep. c.1943 40 AR', Philip Attwood) and Minerva Vol. 9.5 glass-bottle snippet describe a c.1943 silver hoard."
+      "notes": "Notion Sync #130 & #150 strictly quarantined Abbey Hulton hoard lead (legacy id preserved for continuity; verificationStatus remains unverified). Verified Numismatic Chronicle (1997, p. 235, P. Attwood, hoard #63, 'Dep. c.1943 40 AR') and Minerva Vol. 9.5 (1998, IA minervainternati00aur_ce0) confirm 40 silver threepences (Victoria 1899+), deposited c.1943 in a glass bottle, found by metal detector at Abbey Hulton in 1996 and declared Treasure Trove. EXPLICIT GUARDRAIL: WWII-era deposit — strictly NOT ancient or Romano-British antiquity — and must never be cited as ancient activity at Abbey Hulton."
     },
     {
       "id": "lead_sync129_tna_c3_48_62_weston_bucknall_1568",
