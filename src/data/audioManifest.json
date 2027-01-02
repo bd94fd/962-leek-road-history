@@ -1336,105 +1336,113 @@
     "story:glowing-steel-ivy-house-foundry": {
       "male": {
         "src": "/audio/male/story-glowing-steel-ivy-house-foundry.mp3",
-        "durationSec": 181.35,
+        "durationSec": 228.05,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 5.05
+            "endSec": 4.56
           },
           {
-            "startSec": 5.65,
-            "endSec": 23.15
+            "startSec": 5.16,
+            "endSec": 21.97
           },
           {
-            "startSec": 23.57,
-            "endSec": 38.84
+            "startSec": 22.39,
+            "endSec": 38.43
           },
           {
-            "startSec": 39.26,
-            "endSec": 54.09
+            "startSec": 38.85,
+            "endSec": 72.52
           },
           {
-            "startSec": 54.51,
-            "endSec": 71.51
+            "startSec": 72.94,
+            "endSec": 87.83
           },
           {
-            "startSec": 71.93,
-            "endSec": 87.59
+            "startSec": 88.25,
+            "endSec": 105.72
           },
           {
-            "startSec": 88.01,
-            "endSec": 104.63
+            "startSec": 106.14,
+            "endSec": 121.34
           },
           {
-            "startSec": 105.05,
-            "endSec": 122.03
+            "startSec": 121.76,
+            "endSec": 138.26
           },
           {
-            "startSec": 122.45,
-            "endSec": 137.55
+            "startSec": 138.68,
+            "endSec": 167.55
           },
           {
-            "startSec": 137.97,
-            "endSec": 156.67
+            "startSec": 167.97,
+            "endSec": 183.1
           },
           {
-            "startSec": 157.09,
-            "endSec": 181.35
+            "startSec": 183.52,
+            "endSec": 202.76
+          },
+          {
+            "startSec": 203.18,
+            "endSec": 228.05
           }
         ],
-        "revision": 4
+        "revision": 6
       },
       "female": {
         "src": "/audio/female/story-glowing-steel-ivy-house-foundry.mp3",
-        "durationSec": 169.86,
+        "durationSec": 210.42,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 4.07
+            "endSec": 4.52
           },
           {
-            "startSec": 4.67,
-            "endSec": 21.73
+            "startSec": 5.12,
+            "endSec": 21.69
           },
           {
-            "startSec": 22.15,
-            "endSec": 36.94
+            "startSec": 22.11,
+            "endSec": 36.96
           },
           {
-            "startSec": 37.36,
-            "endSec": 51.52
+            "startSec": 37.38,
+            "endSec": 68.04
           },
           {
-            "startSec": 51.94,
-            "endSec": 68.26
+            "startSec": 68.46,
+            "endSec": 82.11
           },
           {
-            "startSec": 68.68,
-            "endSec": 83.1
+            "startSec": 82.53,
+            "endSec": 99.47
           },
           {
-            "startSec": 83.52,
-            "endSec": 99.82
+            "startSec": 99.89,
+            "endSec": 113.33
           },
           {
-            "startSec": 100.24,
-            "endSec": 114.18
+            "startSec": 113.75,
+            "endSec": 129.28
           },
           {
-            "startSec": 114.6,
-            "endSec": 129.26
+            "startSec": 129.7,
+            "endSec": 154.43
           },
           {
-            "startSec": 129.68,
-            "endSec": 147.02
+            "startSec": 154.85,
+            "endSec": 170.35
           },
           {
-            "startSec": 147.44,
-            "endSec": 169.86
+            "startSec": 170.77,
+            "endSec": 187.75
+          },
+          {
+            "startSec": 188.17,
+            "endSec": 210.42
           }
         ],
-        "revision": 4
+        "revision": 6
       }
     },
     "story:hanley-pottery-bucknall-new-road": {
@@ -4696,121 +4704,121 @@
     "story:corridor-policing-courts-and-elections": {
       "male": {
         "src": "/audio/male/story-corridor-policing-courts-and-elections.mp3",
-        "durationSec": 237.66,
+        "durationSec": 254.95,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.82
+            "startSec": 0.0,
+            "endSec": 5.42
           },
           {
-            "startSec": 5.42,
-            "endSec": 24.4
+            "startSec": 6.02,
+            "endSec": 24.75
           },
           {
-            "startSec": 24.82,
-            "endSec": 44.6
+            "startSec": 25.17,
+            "endSec": 53.95
           },
           {
-            "startSec": 45.02,
-            "endSec": 65.86
+            "startSec": 54.37,
+            "endSec": 73.72
           },
           {
-            "startSec": 66.28,
-            "endSec": 86.19
+            "startSec": 74.14,
+            "endSec": 93.44
           },
           {
-            "startSec": 86.61,
-            "endSec": 103.35
+            "startSec": 93.86,
+            "endSec": 112.91
           },
           {
-            "startSec": 103.77,
-            "endSec": 121.54
+            "startSec": 113.33,
+            "endSec": 137.27
           },
           {
-            "startSec": 121.96,
-            "endSec": 143.15
+            "startSec": 137.69,
+            "endSec": 158.62
           },
           {
-            "startSec": 143.57,
-            "endSec": 160.59
+            "startSec": 159.04,
+            "endSec": 176.45
           },
           {
-            "startSec": 161.01,
-            "endSec": 180.72
+            "startSec": 176.87,
+            "endSec": 196.07
           },
           {
-            "startSec": 181.14,
-            "endSec": 200.51
+            "startSec": 196.49,
+            "endSec": 216.01
           },
           {
-            "startSec": 200.93,
-            "endSec": 221.22
+            "startSec": 216.43,
+            "endSec": 237.12
           },
           {
-            "startSec": 221.64,
-            "endSec": 237.66
+            "startSec": 237.54,
+            "endSec": 254.95
           }
         ],
-        "revision": 5
+        "revision": 7
       },
       "female": {
         "src": "/audio/female/story-corridor-policing-courts-and-elections.mp3",
-        "durationSec": 223.23,
+        "durationSec": 239.13,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 4.39
+            "startSec": 0.0,
+            "endSec": 5.09
           },
           {
-            "startSec": 4.99,
-            "endSec": 22.91
+            "startSec": 5.69,
+            "endSec": 24.16
           },
           {
-            "startSec": 23.33,
-            "endSec": 41.31
+            "startSec": 24.58,
+            "endSec": 52.19
           },
           {
-            "startSec": 41.73,
-            "endSec": 60.61
+            "startSec": 52.61,
+            "endSec": 71.45
           },
           {
-            "startSec": 61.03,
-            "endSec": 79.82
+            "startSec": 71.87,
+            "endSec": 90.15
           },
           {
-            "startSec": 80.24,
-            "endSec": 97.84
+            "startSec": 90.57,
+            "endSec": 107.29
           },
           {
-            "startSec": 98.26,
-            "endSec": 114.37
+            "startSec": 107.71,
+            "endSec": 131.44
           },
           {
-            "startSec": 114.79,
-            "endSec": 135.18
+            "startSec": 131.86,
+            "endSec": 152.81
           },
           {
-            "startSec": 135.6,
-            "endSec": 150.49
+            "startSec": 153.23,
+            "endSec": 167.56
           },
           {
-            "startSec": 150.91,
-            "endSec": 169.54
+            "startSec": 167.98,
+            "endSec": 186.48
           },
           {
-            "startSec": 169.96,
-            "endSec": 187.36
+            "startSec": 186.9,
+            "endSec": 203.28
           },
           {
-            "startSec": 187.78,
-            "endSec": 207.22
+            "startSec": 203.7,
+            "endSec": 222.73
           },
           {
-            "startSec": 207.64,
-            "endSec": 223.23
+            "startSec": 223.15,
+            "endSec": 239.13
           }
         ],
-        "revision": 5
+        "revision": 7
       }
     },
     "story:corridor-friendly-societies-unions-whitley-council": {
@@ -7792,153 +7800,153 @@
     "story:abbey-hulton-interwar-estates-sutton-dwellings": {
       "male": {
         "src": "/audio/male/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
-        "durationSec": 421.89,
+        "durationSec": 437.76,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 3.02
+            "endSec": 3.32
           },
           {
-            "startSec": 3.62,
-            "endSec": 29.82
+            "startSec": 3.92,
+            "endSec": 30.08
           },
           {
-            "startSec": 30.24,
-            "endSec": 52.73
+            "startSec": 30.5,
+            "endSec": 54.15
           },
           {
-            "startSec": 53.15,
-            "endSec": 87.3
+            "startSec": 54.57,
+            "endSec": 88.07
           },
           {
-            "startSec": 87.72,
-            "endSec": 117.27
+            "startSec": 88.49,
+            "endSec": 118.4
           },
           {
-            "startSec": 117.69,
-            "endSec": 141.69
+            "startSec": 118.82,
+            "endSec": 143.52
           },
           {
-            "startSec": 142.11,
-            "endSec": 165.25
+            "startSec": 143.94,
+            "endSec": 167.98
           },
           {
-            "startSec": 165.67,
-            "endSec": 187.07
+            "startSec": 168.4,
+            "endSec": 189.57
           },
           {
-            "startSec": 187.49,
-            "endSec": 213.39
+            "startSec": 189.99,
+            "endSec": 226.92
           },
           {
-            "startSec": 213.81,
-            "endSec": 233.78
+            "startSec": 227.34,
+            "endSec": 250.34
           },
           {
-            "startSec": 234.2,
-            "endSec": 262.83
+            "startSec": 250.76,
+            "endSec": 279.01
           },
           {
-            "startSec": 263.25,
-            "endSec": 290.07
+            "startSec": 279.43,
+            "endSec": 307.15
           },
           {
-            "startSec": 290.49,
-            "endSec": 307.45
+            "startSec": 307.57,
+            "endSec": 324.13
           },
           {
-            "startSec": 307.87,
-            "endSec": 332.17
+            "startSec": 324.55,
+            "endSec": 349.19
           },
           {
-            "startSec": 332.59,
-            "endSec": 352.98
+            "startSec": 349.61,
+            "endSec": 372.63
           },
           {
-            "startSec": 353.4,
-            "endSec": 388.69
+            "startSec": 373.05,
+            "endSec": 406.59
           },
           {
-            "startSec": 389.11,
-            "endSec": 421.89
+            "startSec": 407.01,
+            "endSec": 437.76
           }
         ],
-        "revision": 6
+        "revision": 8
       },
       "female": {
         "src": "/audio/female/story-abbey-hulton-interwar-estates-sutton-dwellings.mp3",
-        "durationSec": 395.88,
+        "durationSec": 398.0,
         "segments": [
           {
             "startSec": 0.0,
-            "endSec": 2.58
+            "endSec": 3.11
           },
           {
-            "startSec": 3.18,
-            "endSec": 27.96
+            "startSec": 3.71,
+            "endSec": 27.0
           },
           {
-            "startSec": 28.38,
-            "endSec": 50.06
+            "startSec": 27.42,
+            "endSec": 49.04
           },
           {
-            "startSec": 50.48,
-            "endSec": 83.68
+            "startSec": 49.46,
+            "endSec": 80.6
           },
           {
-            "startSec": 84.1,
-            "endSec": 111.15
+            "startSec": 81.02,
+            "endSec": 108.5
           },
           {
-            "startSec": 111.57,
-            "endSec": 133.79
+            "startSec": 108.92,
+            "endSec": 131.6
           },
           {
-            "startSec": 134.21,
-            "endSec": 156.63
+            "startSec": 132.02,
+            "endSec": 151.92
           },
           {
-            "startSec": 157.05,
-            "endSec": 176.53
+            "startSec": 152.34,
+            "endSec": 172.61
           },
           {
-            "startSec": 176.95,
-            "endSec": 200.35
+            "startSec": 173.03,
+            "endSec": 205.91
           },
           {
-            "startSec": 200.77,
-            "endSec": 220.3
+            "startSec": 206.33,
+            "endSec": 225.04
           },
           {
-            "startSec": 220.72,
-            "endSec": 247.68
+            "startSec": 225.46,
+            "endSec": 251.55
           },
           {
-            "startSec": 248.1,
-            "endSec": 273.71
+            "startSec": 251.97,
+            "endSec": 279.18
           },
           {
-            "startSec": 274.13,
-            "endSec": 289.27
+            "startSec": 279.6,
+            "endSec": 295.0
           },
           {
-            "startSec": 289.69,
-            "endSec": 312.09
+            "startSec": 295.42,
+            "endSec": 317.14
           },
           {
-            "startSec": 312.51,
-            "endSec": 333.76
+            "startSec": 317.56,
+            "endSec": 335.58
           },
           {
-            "startSec": 334.18,
-            "endSec": 366.25
+            "startSec": 336.0,
+            "endSec": 368.5
           },
           {
-            "startSec": 366.67,
-            "endSec": 395.88
+            "startSec": 368.92,
+            "endSec": 398.0
           }
         ],
-        "revision": 6
+        "revision": 8
       }
     },
     "story:corridor-colour-glaze-chemical-works": {
@@ -8056,113 +8064,113 @@
     "story:etruria-hall-wedgwood-and-1930-pageant": {
       "male": {
         "src": "/audio/male/story-etruria-hall-wedgwood-and-1930-pageant.mp3",
-        "durationSec": 249.19,
+        "durationSec": 267.96,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.22
+            "startSec": 0.0,
+            "endSec": 3.66
           },
           {
-            "startSec": 3.82,
-            "endSec": 27.43
+            "startSec": 4.26,
+            "endSec": 29.16
           },
           {
-            "startSec": 27.85,
-            "endSec": 49.42
+            "startSec": 29.58,
+            "endSec": 51.04
           },
           {
-            "startSec": 49.84,
-            "endSec": 71.69
+            "startSec": 51.46,
+            "endSec": 72.2
           },
           {
-            "startSec": 72.11,
-            "endSec": 93.91
+            "startSec": 72.62,
+            "endSec": 94.12
           },
           {
-            "startSec": 94.33,
-            "endSec": 117.35
+            "startSec": 94.54,
+            "endSec": 120.0
           },
           {
-            "startSec": 117.77,
-            "endSec": 138.93
+            "startSec": 120.42,
+            "endSec": 149.11
           },
           {
-            "startSec": 139.35,
-            "endSec": 160.21
+            "startSec": 149.53,
+            "endSec": 179.77
           },
           {
-            "startSec": 160.63,
-            "endSec": 179.21
+            "startSec": 180.19,
+            "endSec": 199.98
           },
           {
-            "startSec": 179.63,
-            "endSec": 203.89
+            "startSec": 200.4,
+            "endSec": 223.06
           },
           {
-            "startSec": 204.31,
-            "endSec": 226.28
+            "startSec": 223.48,
+            "endSec": 245.71
           },
           {
-            "startSec": 226.7,
-            "endSec": 249.19
+            "startSec": 246.13,
+            "endSec": 267.96
           }
         ],
-        "revision": 3
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-etruria-hall-wedgwood-and-1930-pageant.mp3",
-        "durationSec": 230.76,
+        "durationSec": 246.65,
         "segments": [
           {
-            "startSec": 0,
-            "endSec": 3.45
+            "startSec": 0.0,
+            "endSec": 3.17
           },
           {
-            "startSec": 4.05,
-            "endSec": 28.48
+            "startSec": 3.77,
+            "endSec": 27.82
           },
           {
-            "startSec": 28.9,
-            "endSec": 49.44
+            "startSec": 28.24,
+            "endSec": 48.61
           },
           {
-            "startSec": 49.86,
-            "endSec": 70.77
+            "startSec": 49.03,
+            "endSec": 69.74
           },
           {
-            "startSec": 71.19,
-            "endSec": 90.78
+            "startSec": 70.16,
+            "endSec": 90.11
           },
           {
-            "startSec": 91.2,
-            "endSec": 112.79
+            "startSec": 90.53,
+            "endSec": 112.44
           },
           {
-            "startSec": 113.21,
-            "endSec": 132.75
+            "startSec": 112.86,
+            "endSec": 138.29
           },
           {
-            "startSec": 133.17,
-            "endSec": 150.66
+            "startSec": 138.71,
+            "endSec": 165.57
           },
           {
-            "startSec": 151.08,
-            "endSec": 168.38
+            "startSec": 165.99,
+            "endSec": 183.5
           },
           {
-            "startSec": 168.8,
-            "endSec": 189.38
+            "startSec": 183.92,
+            "endSec": 205.72
           },
           {
-            "startSec": 189.8,
-            "endSec": 209.49
+            "startSec": 206.14,
+            "endSec": 225.73
           },
           {
-            "startSec": 209.91,
-            "endSec": 230.76
+            "startSec": 226.15,
+            "endSec": 246.65
           }
         ],
-        "revision": 3
+        "revision": 5
       }
     },
     "story:foxley-lift-bridge-british-aluminium-milton": {
