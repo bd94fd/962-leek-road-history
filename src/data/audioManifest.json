@@ -3784,7 +3784,7 @@
     "story:962-leek-road-trent-terrace": {
       "male": {
         "src": "/audio/male/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 330.89,
+        "durationSec": 356.71,
         "segments": [
           {
             "startSec": 0.0,
@@ -3804,42 +3804,42 @@
           },
           {
             "startSec": 78.54,
-            "endSec": 106.21
+            "endSec": 132.03
           },
           {
-            "startSec": 106.63,
-            "endSec": 144.25
+            "startSec": 132.45,
+            "endSec": 170.07
           },
           {
-            "startSec": 144.67,
-            "endSec": 165.98
+            "startSec": 170.49,
+            "endSec": 191.8
           },
           {
-            "startSec": 166.4,
-            "endSec": 198.75
+            "startSec": 192.22,
+            "endSec": 224.57
           },
           {
-            "startSec": 199.17,
-            "endSec": 224.45
+            "startSec": 224.99,
+            "endSec": 250.27
           },
           {
-            "startSec": 224.87,
-            "endSec": 267.14
+            "startSec": 250.69,
+            "endSec": 292.96
           },
           {
-            "startSec": 267.56,
-            "endSec": 290.27
+            "startSec": 293.38,
+            "endSec": 316.09
           },
           {
-            "startSec": 290.69,
-            "endSec": 330.89
+            "startSec": 316.51,
+            "endSec": 356.71
           }
         ],
-        "revision": 7
+        "revision": 8
       },
       "female": {
         "src": "/audio/female/story-962-leek-road-trent-terrace.mp3",
-        "durationSec": 310.38,
+        "durationSec": 332.56,
         "segments": [
           {
             "startSec": 0.0,
@@ -3859,38 +3859,38 @@
           },
           {
             "startSec": 74.33,
-            "endSec": 100.29
+            "endSec": 122.47
           },
           {
-            "startSec": 100.71,
-            "endSec": 136.09
+            "startSec": 122.89,
+            "endSec": 158.27
           },
           {
-            "startSec": 136.51,
-            "endSec": 155.6
+            "startSec": 158.69,
+            "endSec": 177.78
           },
           {
-            "startSec": 156.02,
-            "endSec": 186.42
+            "startSec": 178.2,
+            "endSec": 208.6
           },
           {
-            "startSec": 186.84,
-            "endSec": 210.67
+            "startSec": 209.02,
+            "endSec": 232.85
           },
           {
-            "startSec": 211.09,
-            "endSec": 252.25
+            "startSec": 233.27,
+            "endSec": 274.43
           },
           {
-            "startSec": 252.67,
-            "endSec": 274.44
+            "startSec": 274.85,
+            "endSec": 296.62
           },
           {
-            "startSec": 274.86,
-            "endSec": 310.38
+            "startSec": 297.04,
+            "endSec": 332.56
           }
         ],
-        "revision": 7
+        "revision": 8
       }
     },
     "story:hardmans-tar-works-milton-works": {
@@ -4960,8 +4960,7 @@
     "story:bucknall-farms-allotments-charities": {
       "male": {
         "src": "/audio/male/story-bucknall-farms-allotments-charities.mp3",
-        "durationSec": 401.69,
-        "revision": 7,
+        "durationSec": 436.67,
         "segments": [
           {
             "startSec": 0.0,
@@ -5021,14 +5020,18 @@
           },
           {
             "startSec": 385.67,
-            "endSec": 401.69
+            "endSec": 420.23
+          },
+          {
+            "startSec": 420.65,
+            "endSec": 436.67
           }
-        ]
+        ],
+        "revision": 8
       },
       "female": {
         "src": "/audio/female/story-bucknall-farms-allotments-charities.mp3",
-        "durationSec": 370.26,
-        "revision": 7,
+        "durationSec": 400.67,
         "segments": [
           {
             "startSec": 0.0,
@@ -5072,25 +5075,30 @@
           },
           {
             "startSec": 252.84,
-            "endSec": 282.05
+            "endSec": 282.04
           },
           {
-            "startSec": 282.47,
-            "endSec": 309.78
+            "startSec": 282.46,
+            "endSec": 309.77
           },
           {
-            "startSec": 310.2,
-            "endSec": 333.37
+            "startSec": 310.19,
+            "endSec": 333.36
           },
           {
-            "startSec": 333.79,
-            "endSec": 355.34
+            "startSec": 333.78,
+            "endSec": 355.33
           },
           {
-            "startSec": 355.76,
-            "endSec": 370.26
+            "startSec": 355.75,
+            "endSec": 385.75
+          },
+          {
+            "startSec": 386.17,
+            "endSec": 400.67
           }
-        ]
+        ],
+        "revision": 8
       }
     },
     "story:hanley-fire-brigade-and-berry-hill-rescue": {
@@ -5672,10 +5680,10 @@
     "story:corridor-coops-workingmens-clubs-and-retail": {
       "male": {
         "src": "/audio/male/story-corridor-coops-workingmens-clubs-and-retail.mp3",
-        "durationSec": 204.71,
+        "durationSec": 241.59,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 5.1
           },
           {
@@ -5699,38 +5707,42 @@
             "endSec": 93.58
           },
           {
-            "startSec": 94,
+            "startSec": 94.0,
             "endSec": 110.87
           },
           {
             "startSec": 111.29,
-            "endSec": 130.62
+            "endSec": 147.75
           },
           {
-            "startSec": 131.04,
-            "endSec": 148.56
+            "startSec": 148.17,
+            "endSec": 167.5
           },
           {
-            "startSec": 148.98,
-            "endSec": 167.52
+            "startSec": 167.92,
+            "endSec": 185.44
           },
           {
-            "startSec": 167.94,
-            "endSec": 186.47
+            "startSec": 185.86,
+            "endSec": 204.4
           },
           {
-            "startSec": 186.89,
-            "endSec": 204.71
+            "startSec": 204.82,
+            "endSec": 223.35
+          },
+          {
+            "startSec": 223.77,
+            "endSec": 241.59
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-corridor-coops-workingmens-clubs-and-retail.mp3",
-        "durationSec": 190.99,
+        "durationSec": 227.23,
         "segments": [
           {
-            "startSec": 0,
+            "startSec": 0.0,
             "endSec": 4.41
           },
           {
@@ -5759,32 +5771,36 @@
           },
           {
             "startSec": 103.75,
-            "endSec": 121.58
+            "endSec": 139.57
           },
           {
-            "startSec": 122,
-            "endSec": 138.36
+            "startSec": 139.99,
+            "endSec": 157.82
           },
           {
-            "startSec": 138.78,
-            "endSec": 155.8
+            "startSec": 158.24,
+            "endSec": 174.6
           },
           {
-            "startSec": 156.22,
-            "endSec": 171.82
+            "startSec": 175.02,
+            "endSec": 192.04
           },
           {
-            "startSec": 172.24,
-            "endSec": 190.99
+            "startSec": 192.46,
+            "endSec": 208.06
+          },
+          {
+            "startSec": 208.48,
+            "endSec": 227.23
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:hanley-cemetery-and-victorian-parishes": {
       "male": {
         "src": "/audio/male/story-hanley-cemetery-and-victorian-parishes.mp3",
-        "durationSec": 238.02,
+        "durationSec": 274.01,
         "segments": [
           {
             "startSec": 0.0,
@@ -5837,13 +5853,17 @@
           {
             "startSec": 211.16,
             "endSec": 238.02
+          },
+          {
+            "startSec": 238.44,
+            "endSec": 274.01
           }
         ],
-        "revision": 4
+        "revision": 5
       },
       "female": {
         "src": "/audio/female/story-hanley-cemetery-and-victorian-parishes.mp3",
-        "durationSec": 222.45,
+        "durationSec": 257.39,
         "segments": [
           {
             "startSec": 0.0,
@@ -5896,9 +5916,13 @@
           {
             "startSec": 197.3,
             "endSec": 222.45
+          },
+          {
+            "startSec": 222.87,
+            "endSec": 257.39
           }
         ],
-        "revision": 4
+        "revision": 5
       }
     },
     "story:staffordshire-potteries-waterworks": {

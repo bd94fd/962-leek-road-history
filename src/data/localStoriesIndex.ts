@@ -882,7 +882,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     spotToday:
       'Enter Hanley Municipal Cemetery off Cemetery Road in Shelton. The twin 1860 Gothic chapels and stone gate lodges still frame the cypress-lined hillside above the Trent and Mersey Canal.',
     galleryQuery: 'Cemetery',
-    plateCount: 10,
+    plateCount: 11,
     lat: 53.0143,
     lon: -2.1875,
   },
