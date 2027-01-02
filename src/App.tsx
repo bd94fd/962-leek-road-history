@@ -58,7 +58,7 @@ import { prefersReducedMotion } from './utils/motion';
 import { useOfflineTrailStatus } from './utils/offlineTrailStatus';
 import { useOnlineStatus } from './utils/onlineStatus';
 import { DISCLOSURE_REVEAL_CLASS } from './utils/overlayPrimitives';
-import { filterPublicStories, isPrivateStoryId } from './utils/publicVisibility';
+import { isPrivateStoryId } from './utils/publicVisibility';
 import { getSourceRecordId, getTimelineRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
 
@@ -66,19 +66,13 @@ const loadAudioTourMiniPlayer = () => import('./components/AudioTourMiniPlayer')
 const loadSecondaryTabPanels = () => import('./components/SecondaryTabPanels');
 const loadAppModals = () => import('./components/AppModals');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
-const loadPrintDossierView = () => import('./components/PrintDossierView');
-const loadTrailPrintSheet = () => import('./components/TrailPrintSheet');
-const loadCollectionPrintSheet = () => import('./components/CollectionPrintSheet');
-const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
+const loadAppPrintView = () => import('./components/AppPrintView');
 
 const audioTourMiniPlayerLazy = createRetryableLazy(loadAudioTourMiniPlayer);
 const secondaryTabPanelsLazy = createRetryableLazy(loadSecondaryTabPanels);
 const appModalsLazy = createRetryableLazy(loadAppModals);
 const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
-const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
-const trailPrintLazy = createRetryableLazy(loadTrailPrintSheet);
-const collectionPrintLazy = createRetryableLazy(loadCollectionPrintSheet);
-const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
+const appPrintViewLazy = createRetryableLazy(loadAppPrintView);
 
 const PRIMARY_TABS: {
   id: 'explore' | 'map';
@@ -120,31 +114,10 @@ const TAB_TITLES: Record<TabId, string> = {
 async function resolveStoryIdsForHashAsync(
   storyId: string | null | undefined,
   includePrivate = false
-): Promise<{
-  storyId: string;
-  storyIds: readonly string[];
-  allStoryIds: readonly string[];
-} | null> {
+) {
   if (!storyId) return null;
-  const { getStorySummariesForAdventure, getStorySummaryById, LOCAL_STORY_SUMMARIES } =
-    await import('./data/localStoriesIndex');
-  const allStoryIds = filterPublicStories(LOCAL_STORY_SUMMARIES, includePrivate).map(
-    (story) => story.id
-  );
-  if (!includePrivate && isPrivateStoryId(storyId)) {
-    return { storyId: '', storyIds: [], allStoryIds };
-  }
-  const summary = getStorySummaryById(storyId);
-  if (!summary) return { storyId: '', storyIds: [], allStoryIds };
-  const trailStories = filterPublicStories(
-    getStorySummariesForAdventure(summary.adventureId),
-    includePrivate
-  ).map((s) => s.id);
-  return {
-    storyId: summary.id,
-    storyIds: trailStories.length > 0 ? trailStories : allStoryIds,
-    allStoryIds,
-  };
+  const { resolveStoryIdsForHashAsync: resolve } = await import('./utils/deepLinkResolvers');
+  return resolve(storyId, includePrivate);
 }
 
 function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
@@ -483,10 +456,7 @@ export default function App() {
   const SecondaryTabPanels = secondaryTabPanelsLazy.getComponent();
   const AppModals = appModalsLazy.getComponent();
   const HistoricMapTab = historicMapLazy.getComponent();
-  const PrintDossierView = printDossierViewLazy.getComponent();
-  const TrailPrintSheet = trailPrintLazy.getComponent();
-  const CollectionPrintSheet = collectionPrintLazy.getComponent();
-  const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
+  const AppPrintView = appPrintViewLazy.getComponent();
 
   const isMountedRef = useRef(true);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -1116,7 +1086,7 @@ export default function App() {
         const { runPrintTrail } = await import('./utils/printWorkflow');
         await runPrintTrail({
           adventureId,
-          loadTrailPrintSheet,
+          loadTrailPrintSheet: () => import('./components/TrailPrintSheet'),
           isMounted: () => isMountedRef.current,
           setPrintTrailId: (id) => {
             printTrailIdRef.current = id;
@@ -1147,7 +1117,7 @@ export default function App() {
       try {
         const { runPrintMap } = await import('./utils/printWorkflow');
         await runPrintMap({
-          loadMapPrintSummary: loadHistoricMapPrintSummary,
+          loadMapPrintSummary: () => import('./components/HistoricMapPrintSummary'),
           isMounted: () => isMountedRef.current,
           applyMapSnapshot: () => {
             printTrailIdRef.current = null;
@@ -1185,7 +1155,7 @@ export default function App() {
       setPrintError(null);
       setIsPreparingPrint(true);
       try {
-        await loadCollectionPrintSheet();
+        await import('./components/CollectionPrintSheet');
         if (!isMountedRef.current) return;
         printTrailIdRef.current = null;
         setPrintTrailId(null);
@@ -1476,280 +1446,52 @@ export default function App() {
     [commitUrlState]
   );
 
+  const buildDeferredNavContext = useCallback(
+    () => ({
+      getCurrentTab: () => urlStateRef.current.tab,
+      getCurrentMap: () => urlStateRef.current.map,
+      setHasNavigatedTab,
+      setFocusRequestNonce,
+      setAutoStartMapTour,
+      setRouteNotice,
+      setStoryReaderIdRef: (storyId: string | null) => {
+        storyReaderIdRef.current = storyId;
+      },
+      setStoryReaderState,
+      resetOverlays,
+      openLightbox: (item: GalleryItem, items?: GalleryItem[]) => {
+        lightboxFileRef.current = item.file;
+        setLightboxState({ item, items });
+        commitUrlState({ img: item.file }, 'push', { __archiveModalLayer: 'lightbox' });
+      },
+      buildCleanTourLaunchMapParams,
+      buildResetMapParams,
+      commitUrlState: (
+        patch: Record<string, unknown>,
+        historyMode: 'push' | 'replace' | 'none' = 'push',
+        historyState?: Record<string, unknown> | null
+      ) => commitUrlState(patch as Partial<CanonicalUrlState>, historyMode, historyState),
+      resolveStoryIdsForHashAsync,
+    }),
+    [commitUrlState, buildCleanTourLaunchMapParams, buildResetMapParams, resetOverlays]
+  );
+
   const handleSelectSearchHit = useCallback(
     (hit: ArchiveSearchHit) => {
-      setHasNavigatedTab(true);
-      resetOverlays({ keepStory: Boolean(hit.story) });
-      setAutoStartMapTour(false);
-
-      if (hit.story) {
-        const hitStory = hit.story;
-        const includePrivate = isHouseTab(urlStateRef.current.tab);
-        if (!includePrivate && isPrivateStoryId(hitStory.id)) {
-          setStoryReaderState(null);
-          setRouteNotice({
-            message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
-            actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
-            actionTab: 'explore',
-          });
-          return;
-        }
-        storyReaderIdRef.current = hitStory.id;
-        setStoryReaderState({
-          storyId: hitStory.id,
-          storyIds: [hitStory.id],
-        });
-        void import('./data/localStoriesIndex').then(({ getStorySummariesForAdventure }) => {
-          const trailIds = filterPublicStories(
-            getStorySummariesForAdventure(hitStory.adventureId),
-            includePrivate
-          ).map((s) => s.id);
-          if (trailIds.length > 0) {
-            setStoryReaderState((prev) =>
-              prev && prev.storyId === hitStory.id ? { ...prev, storyIds: trailIds } : prev
-            );
-          }
-        });
-        commitUrlState(
-          {
-            tab: 'explore',
-            img: null,
-            story: hitStory.id,
-            col: null,
-            item: null,
-            q: null,
-          },
-          'push',
-          { __archiveModalLayer: 'story' }
-        );
-        return;
-      }
-
-      if (hit.adventureId) {
-        setFocusRequestNonce((n) => n + 1);
-        commitUrlState(
-          {
-            tab: 'explore',
-            trail: hit.adventureId,
-            walk: 'all',
-            theme: 'all',
-            img: null,
-            story: null,
-            col: null,
-            item: null,
-            q: null,
-          },
-          'push'
-        );
-        return;
-      }
-
-      if (hit.comparePairId) {
-        commitUrlState(
-          {
-            tab: 'gallery',
-            compare: hit.comparePairId,
-            cmode: 'wipe',
-            cb: 0,
-            ca: 0,
-            img: null,
-            story: null,
-            item: null,
-            q: null,
-            col: null,
-          },
-          'push'
-        );
-        return;
-      }
-
-      if (hit.tourId) {
-        const nextMap = buildCleanTourLaunchMapParams(
-          urlStateRef.current.map,
-          hit.tourId,
-          hit.tourStep ?? 1
-        );
-        commitUrlState(
-          {
-            tab: 'map',
-            img: null,
-            story: null,
-            col: null,
-            item: null,
-            q: null,
-            map: nextMap,
-          },
-          'push'
-        );
-        return;
-      }
-
-      if (hit.historicLayerId) {
-        commitUrlState(
-          {
-            tab: 'map',
-            img: null,
-            story: null,
-            col: null,
-            item: null,
-            q: null,
-            map: buildResetMapParams({
-              historic: hit.historicLayerId,
-              opacity: Math.max(urlStateRef.current.map.opacity ?? 70, 70),
-            }),
-          },
-          'push'
-        );
-        return;
-      }
-
-      if (hit.wmsLayerId) {
-        const currentWms = urlStateRef.current.map.wms ?? [];
-        const nextWms = currentWms.includes(hit.wmsLayerId)
-          ? currentWms
-          : [...currentWms, hit.wmsLayerId];
-        commitUrlState(
-          {
-            tab: 'map',
-            img: null,
-            story: null,
-            col: null,
-            item: null,
-            q: null,
-            map: buildResetMapParams({ wms: nextWms }),
-          },
-          'push'
-        );
-        return;
-      }
-
-      if (hit.aerialViewId) {
-        setFocusRequestNonce((n) => n + 1);
-        commitUrlState(
-          {
-            tab: 'map',
-            img: null,
-            story: null,
-            col: null,
-            item: hit.id,
-            q: null,
-            map: buildResetMapParams({ showAerialViews: true }),
-          },
-          'push'
-        );
-        return;
-      }
-
-      if (hit.localPlateLayerId) {
-        commitUrlState(
-          {
-            tab: 'map',
-            img: null,
-            story: null,
-            col: null,
-            item: null,
-            q: null,
-            map: buildResetMapParams({
-              tileMode: 'local',
-              historic: hit.localPlateLayerId,
-              opacity: Math.max(urlStateRef.current.map.opacity ?? 80, 80),
-            }),
-          },
-          'push'
-        );
-        return;
-      }
-
-      const bayFromHit =
-        hit.tab === 'terrace' && hit.id.startsWith('terrace-bay-')
-          ? hit.id.slice('terrace-bay-'.length)
-          : null;
-
-      const targetItemId = hit.focusTargetId ?? hit.id;
-      const isBoreholeHit = targetItemId.startsWith('bgs-borehole-');
-      const isStatutoryHeritageHit = targetItemId.startsWith('statutory-heritage-');
-      setFocusRequestNonce((n) => n + 1);
-      commitUrlState(
-        {
-          tab: hit.tab,
-          img: null,
-          story: null,
-          col: null,
-          item: targetItemId,
-          q: null,
-          ...(bayFromHit ? { bay: bayFromHit } : {}),
-          ...(hit.tab === 'map'
-            ? {
-                map: buildResetMapParams({
-                  ...(isBoreholeHit ? { showBoreholes: true } : {}),
-                  ...(isStatutoryHeritageHit ? { showStatutoryHeritage: true } : {}),
-                }),
-              }
-            : {}),
-        },
-        'push'
-      );
+      void import('./utils/appDeferredNavigation').then(({ executeSelectSearchHit }) => {
+        executeSelectSearchHit(hit, buildDeferredNavContext());
+      });
     },
-    [commitUrlState, buildCleanTourLaunchMapParams, buildResetMapParams, resetOverlays]
+    [buildDeferredNavContext]
   );
 
   const handleViewAllInSection = useCallback(
     (tab: TabId, query: string, providerId?: string) => {
-      const trimmed = query.trim() || null;
-      const checklistQueue: HashChecklistQueue =
-        providerId === 'excluded-homonyms'
-          ? 'homonyms'
-          : providerId === 'secondary-leads'
-            ? 'secondary'
-            : providerId === 'unverified-leads'
-              ? 'leads-and-followups'
-              : 'all';
-      setHasNavigatedTab(true);
-      setFocusRequestNonce((n) => n + 1);
-      setAutoStartMapTour(false);
-      resetOverlays();
-      commitUrlState(
-        {
-          tab,
-          img: null,
-          story: null,
-          item: null,
-          q: trimmed,
-          col: null,
-          compare: null,
-          cmode: 'wipe',
-          cb: 0,
-          ca: 0,
-          gview: 'grid',
-          cat: 'All',
-          lic: 'All',
-          geo: false,
-          decade: null,
-          source: null,
-          gallerySaved: false,
-          sourceTier: 'all',
-          sourceRepo: null,
-          sourceSaved: false,
-          sourcePage: 1,
-          checklistStatus: 'all',
-          checklistQueue,
-          checklistParish: null,
-          checklistRepo: null,
-          checklistLocality: null,
-          checklistCategory: null,
-          residentEra: 'all',
-          priceSort: 'house',
-          priceDir: 'asc',
-          era: 'All',
-          trail: null,
-          walk: 'all',
-          theme: 'all',
-          map: buildResetMapParams({ pinFilter: 'All' }),
-        },
-        'push'
-      );
+      void import('./utils/appDeferredNavigation').then(({ executeViewAllInSection }) => {
+        executeViewAllInSection(tab, query, providerId, buildDeferredNavContext());
+      });
     },
-    [commitUrlState, buildResetMapParams, resetOverlays]
+    [buildDeferredNavContext]
   );
 
   const handleClearFocus = useCallback(() => {
@@ -2056,142 +1798,11 @@ export default function App() {
       tourStep?: number | null;
       q?: string | null;
     }) => {
-      setHasNavigatedTab(true);
-      setAutoStartMapTour(false);
-      if (target.tourId) {
-        resetOverlays();
-        const nextMap = buildCleanTourLaunchMapParams(
-          urlStateRef.current.map,
-          target.tourId,
-          target.tourStep ?? 1
-        );
-        commitUrlState(
-          {
-            tab: 'map',
-            img: null,
-            story: null,
-            item: null,
-            q: null,
-            col: null,
-            map: nextMap,
-          },
-          'push'
-        );
-        return;
-      }
-      if (target.storyId) {
-        const requestedStoryId = target.storyId;
-        const includePrivate = isHouseTab(urlStateRef.current.tab);
-        if (!includePrivate && isPrivateStoryId(requestedStoryId)) {
-          setRouteNotice({
-            message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
-            actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
-            actionTab: 'explore',
-          });
-          return;
-        }
-        void resolveStoryIdsForHashAsync(requestedStoryId, includePrivate)
-          .then((resolved) => {
-            if (!resolved?.storyId) {
-              setRouteNotice({
-                message: `That story could not be found in the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
-                actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
-                actionTab: 'explore',
-              });
-              return;
-            }
-            resetOverlays({ keepStory: true });
-            storyReaderIdRef.current = resolved.storyId;
-            setRouteNotice(null);
-            setStoryReaderState(resolved);
-            commitUrlState(
-              {
-                tab: 'explore',
-                story: resolved.storyId,
-                img: null,
-                item: null,
-                q: null,
-                col: null,
-              },
-              'push',
-              { __archiveModalLayer: 'story' }
-            );
-          })
-          .catch(() => {
-            setRouteNotice({
-              message: `That story could not be loaded from the archive. Showing ${PRIMARY_NAV_LABELS.explore} instead.`,
-              actionLabel: `Browse ${PRIMARY_NAV_LABELS.explore}`,
-              actionTab: 'explore',
-            });
-          });
-        return;
-      }
-      if (target.img) {
-        const imgFile = target.img;
-        import('./data/galleryData')
-          .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
-            const found = GALLERY_BY_FILE.get(imgFile);
-            if (found) {
-              resetOverlays({ keepLightbox: true });
-              openLightbox(found, GALLERY_ITEMS);
-            } else {
-              setRouteNotice({
-                message: 'That photograph could not be found in the archive.',
-                actionLabel: 'Browse Pictures',
-                actionTab: 'gallery',
-              });
-            }
-          })
-          .catch(() => {
-            setRouteNotice({
-              message: 'That photograph could not be loaded from the archive.',
-              actionLabel: 'Browse Pictures',
-              actionTab: 'gallery',
-            });
-          });
-        return;
-      }
-      if (target.comparePairId) {
-        resetOverlays();
-        commitUrlState(
-          {
-            tab: 'gallery',
-            compare: target.comparePairId,
-            cmode: 'wipe',
-            cb: 0,
-            ca: 0,
-            img: null,
-            story: null,
-            item: null,
-            q: null,
-            col: null,
-          },
-          'push'
-        );
-        return;
-      }
-      resetOverlays();
-      setFocusRequestNonce((n) => n + 1);
-      commitUrlState(
-        {
-          tab: target.tab,
-          item: target.item ?? null,
-          img: null,
-          story: null,
-          q: target.q ?? null,
-          col: null,
-          ...(target.tab === 'map' ? { map: buildResetMapParams() } : {}),
-        },
-        'push'
-      );
+      void import('./utils/appDeferredNavigation').then(({ executeNavigateFromSources }) => {
+        executeNavigateFromSources(target, buildDeferredNavContext());
+      });
     },
-    [
-      commitUrlState,
-      openLightbox,
-      buildCleanTourLaunchMapParams,
-      buildResetMapParams,
-      resetOverlays,
-    ]
+    [buildDeferredNavContext]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -2649,77 +2260,23 @@ export default function App() {
               )}
 
               {isPrinting ? (
-                <>
-                  <div className="print-hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-border-hairline bg-card-surface px-4 py-2.5 text-sm text-ink-secondary">
-                    <span>Print preview active.</span>
-                    <button
-                      type="button"
-                      onClick={handleExitPrintView}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer transition-colors"
-                    >
-                      Exit print view
-                    </button>
-                  </div>
-                  {printCollection ? (
-                    <TabErrorBoundary
-                      resetKey="print-collection"
-                      onRetry={() => handleRetryLazy(collectionPrintLazy)}
-                    >
-                      <Suspense
-                        key={`print-collection-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
-                      >
-                        <CollectionPrintSheet
-                          collection={printCollection.collection}
-                          citationStyle={printCollection.citationStyle}
-                        />
-                      </Suspense>
-                    </TabErrorBoundary>
-                  ) : printMapSnapshot ? (
-                    <TabErrorBoundary
-                      resetKey="print-map"
-                      onRetry={() => handleRetryLazy(historicMapPrintLazy)}
-                    >
-                      <Suspense
-                        key={`print-map-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
-                      >
-                        <div className="print-section">
-                          <HistoricMapPrintSummary {...printMapSnapshot} />
-                        </div>
-                      </Suspense>
-                    </TabErrorBoundary>
-                  ) : printTrailId ? (
-                    <TabErrorBoundary
-                      resetKey={`print-trail-${printTrailId}`}
-                      onRetry={() => handleRetryLazy(trailPrintLazy)}
-                    >
-                      <Suspense
-                        key={`print-trail-${printTrailId}-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
-                      >
-                        <TrailPrintSheet adventureId={printTrailId} />
-                      </Suspense>
-                    </TabErrorBoundary>
-                  ) : (
-                    <TabErrorBoundary
-                      resetKey="print-dossier"
-                      onRetry={() => handleRetryLazy(printDossierViewLazy)}
-                    >
-                      <Suspense
-                        key={`print-dossier-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
-                      >
-                        <PrintDossierView
-                          lazyRetryTick={lazyRetryTick}
-                          fallback={<TabLoadingFallback />}
-                          onSelectImage={openLightbox}
-                          onRetryLazy={handleRetryLazy}
-                        />
-                      </Suspense>
-                    </TabErrorBoundary>
-                  )}
-                </>
+                <TabErrorBoundary
+                  resetKey="print-view"
+                  onRetry={() => handleRetryLazy(appPrintViewLazy)}
+                >
+                  <Suspense key={`print-view-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
+                    <AppPrintView
+                      printCollection={printCollection}
+                      printMapSnapshot={printMapSnapshot}
+                      printTrailId={printTrailId}
+                      lazyRetryTick={lazyRetryTick}
+                      fallback={<TabLoadingFallback />}
+                      onExitPrintView={handleExitPrintView}
+                      onRetryLazy={handleRetryLazy}
+                      onSelectImage={openLightbox}
+                    />
+                  </Suspense>
+                </TabErrorBoundary>
               ) : (
                 <div
                   role="tabpanel"

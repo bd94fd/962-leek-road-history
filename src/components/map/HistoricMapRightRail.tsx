@@ -19,12 +19,15 @@ import {
   TriangleExclamationPoint,
   WifiOff,
 } from 'lucide-react';
-import { type KeyboardEvent, memo, type RefObject, useEffect, useMemo, useState } from 'react';
 import {
-  findComparisonIdsForLandmark,
-  getComparisonPairLabel,
-} from '../../data/comparisonPairsIndex';
-import { TIMELINE_EVENTS_BY_LANDMARK_ID } from '../../data/landmarkTimelineIndex';
+  type KeyboardEvent,
+  memo,
+  type RefObject,
+  Suspense,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import type { LocalStorySummary, WalkingAdventure } from '../../data/localStoriesIndex';
 import {
   BGS_BOREHOLES,
@@ -46,6 +49,7 @@ import type { GalleryItem } from '../../data/types';
 import { WALKTHROUGH_SUMMARIES, type WalkthroughId } from '../../data/walkthroughsIndex';
 import type { OfflineWalkthroughId } from '../../utils/offlineTrails';
 import { DISCLOSURE_REVEAL_CLASS, getRotatingChevronClass } from '../../utils/overlayPrimitives';
+import { createRetryableLazy } from '../../utils/retryableLazy';
 import {
   buildGoogleMapsDirectionsUrl,
   buildMultiStopWalkingDirectionsUrl,
@@ -54,7 +58,6 @@ import {
   type GeoPoint,
   type WalkingDistanceInfo,
 } from '../../utils/walkingDistance';
-import { CitationList } from '../CitationList';
 import { PlateTriggerButton } from '../PlateTriggerButton';
 import { ResponsivePicture } from '../ResponsivePicture';
 import { SearchMatchBanner } from '../SearchMatchBanner';
@@ -63,7 +66,18 @@ import { GuidedTourStopAudioButton } from './HistoricMapWidgets';
 import { LANDMARK_BY_ID } from './mapLeafletIcons';
 
 type GalleryDataModule = typeof import('../../data/galleryData');
+type ComparisonPairsIndexModule = typeof import('../../data/comparisonPairsIndex');
+type TimelineEventsByLandmarkMap =
+  typeof import('../../data/landmarkTimelineIndex').TIMELINE_EVENTS_BY_LANDMARK_ID;
 type InspectorTabId = 'overview' | 'plates' | 'sources';
+
+const citationListLazy = createRetryableLazy(() =>
+  import('../CitationList').then((m) => ({ default: m.CitationList }))
+);
+const LazyCitationList = citationListLazy.getComponent();
+
+let cachedTimelineEventsByLandmark: TimelineEventsByLandmarkMap | null = null;
+let cachedComparisonPairsIndex: ComparisonPairsIndexModule | null = null;
 
 interface HistoricMapRightRailProps {
   inspectorCardRef: RefObject<HTMLElement | null>;
@@ -222,6 +236,42 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
     return selectedLandmarkStory ?? pinStories[0];
   }, [activePinStoryId, pinStories, selectedLandmarkStory]);
 
+  const [timelineEventsByLandmark, setTimelineEventsByLandmark] =
+    useState<TimelineEventsByLandmarkMap | null>(() => cachedTimelineEventsByLandmark);
+  const [comparisonPairsIndex, setComparisonPairsIndex] =
+    useState<ComparisonPairsIndexModule | null>(() => cachedComparisonPairsIndex);
+
+  useEffect(() => {
+    let active = true;
+    if (!cachedTimelineEventsByLandmark) {
+      void import('../../data/landmarkTimelineIndex')
+        .then((mod) => {
+          cachedTimelineEventsByLandmark = mod.TIMELINE_EVENTS_BY_LANDMARK_ID;
+          if (active) {
+            setTimelineEventsByLandmark(mod.TIMELINE_EVENTS_BY_LANDMARK_ID);
+          }
+        })
+        .catch(() => {
+          // Connected timeline events remain gracefully empty on offline/chunk failure
+        });
+    }
+    if (!cachedComparisonPairsIndex) {
+      void import('../../data/comparisonPairsIndex')
+        .then((mod) => {
+          cachedComparisonPairsIndex = mod;
+          if (active) {
+            setComparisonPairsIndex(mod);
+          }
+        })
+        .catch(() => {
+          // Comparison shortcuts remain gracefully omitted on offline/chunk failure
+        });
+    }
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const linkedBoreholes = useMemo(
     () => BGS_BOREHOLES.filter((bh) => bh.landmarkId === selectedLandmark.id),
     [selectedLandmark.id]
@@ -231,8 +281,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
     [selectedLandmark.id]
   );
   const linkedTimelineEvents = useMemo(
-    () => TIMELINE_EVENTS_BY_LANDMARK_ID[selectedLandmark.id] ?? [],
-    [selectedLandmark.id]
+    () => timelineEventsByLandmark?.[selectedLandmark.id] ?? [],
+    [timelineEventsByLandmark, selectedLandmark.id]
   );
   const hasLinkedRecords =
     linkedBoreholes.length > 0 ||
@@ -509,7 +559,9 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
               )}
 
               <div className="pt-2 border-t border-border-hairline">
-                <CitationList sourceIds={activeTourStop.sourceIds} compact />
+                <Suspense fallback={<p className="text-xs text-ink-secondary">Loading sources…</p>}>
+                  <LazyCitationList sourceIds={activeTourStop.sourceIds} compact />
+                </Suspense>
               </div>
             </div>
           </div>
@@ -801,7 +853,9 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                       </button>
                     )}
                     {(() => {
-                      const comparisonPairIds = findComparisonIdsForLandmark(selectedLandmark.id);
+                      const comparisonPairIds = comparisonPairsIndex
+                        ? comparisonPairsIndex.findComparisonIdsForLandmark(selectedLandmark.id)
+                        : [];
                       if (comparisonPairIds.length === 0 || !onJumpToCompare) return null;
                       const hasMultiplePairs = comparisonPairIds.length > 1;
                       return comparisonPairIds.map((pairId) => (
@@ -813,8 +867,8 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                         >
                           <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>
-                            {hasMultiplePairs
-                              ? `Compare: ${getComparisonPairLabel(pairId)}`
+                            {hasMultiplePairs && comparisonPairsIndex
+                              ? `Compare: ${comparisonPairsIndex.getComparisonPairLabel(pairId)}`
                               : 'Compare Then & Now'}
                           </span>
                         </button>
@@ -1125,7 +1179,9 @@ export const HistoricMapRightRail = memo(function HistoricMapRightRail({
                   <strong className="text-ink-primary">{selectedLandmark.gridRef}</strong> ·{' '}
                   {selectedLandmark.lat.toFixed(5)}°N, {Math.abs(selectedLandmark.lon).toFixed(5)}°W
                 </p>
-                <CitationList sourceIds={selectedLandmark.sourceIds} compact />
+                <Suspense fallback={<p className="text-xs text-ink-secondary">Loading sources…</p>}>
+                  <LazyCitationList sourceIds={selectedLandmark.sourceIds} compact />
+                </Suspense>
               </div>
             )}
           </div>

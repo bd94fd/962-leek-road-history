@@ -58,6 +58,7 @@ import {
 import type { GalleryItem, TimelineEvent } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { DESKTOP_MODAL_RADIUS_CLASS, DISCLOSURE_REVEAL_CLASS } from '../utils/overlayPrimitives';
@@ -347,6 +348,7 @@ function StoryReaderModalInner({
     return Boolean(matchedPropEntry && isFullStory(matchedPropEntry));
   }, [storyProp, stories, activeStoryId]);
 
+  const isSmUp = useMediaQuery('(min-width: 640px)', { defaultValue: true });
   const [manifest, setManifest] = useState<StoryManifestPayload | null>(() =>
     getCachedStoryManifest(activeStoryId)
   );
@@ -1282,12 +1284,13 @@ function StoryReaderModalInner({
                           file={heroGalleryItem.file}
                           alt={heroGalleryItem.alt}
                           variant={heroGalleryItem.variant}
-                          mode="display"
-                          sizes="(min-width: 768px) 672px, 100vw"
+                          mode={isSmUp ? 'display' : 'thumbnail'}
+                          sizes="(min-width: 768px) 672px, calc(100vw - 32px)"
                           width={heroGalleryItem.variant?.width ?? 1200}
                           height={heroGalleryItem.variant?.height ?? 800}
                           loading="eager"
                           decoding="async"
+                          fetchPriority="high"
                           pictureClassName={
                             useHeroMatte
                               ? 'flex items-center justify-center w-full aspect-[16/10] max-h-[220px] sm:max-h-[360px] p-1.5 sm:p-2'
@@ -1505,8 +1508,8 @@ function StoryReaderModalInner({
                                     file={plate.file}
                                     alt={plate.alt}
                                     variant={plate.variant}
-                                    mode="display"
-                                    sizes="(min-width: 768px) 620px, 95vw"
+                                    mode={isSmUp ? 'display' : 'thumbnail'}
+                                    sizes="(min-width: 768px) 620px, calc(100vw - 40px)"
                                     width={plate.variant?.width ?? 1200}
                                     height={plate.variant?.height ?? 800}
                                     loading="lazy"
@@ -1803,8 +1806,8 @@ function StoryReaderModalInner({
                               file={stillPlate.file}
                               alt={stillPlate.alt}
                               variant={stillPlate.variant}
-                              mode="display"
-                              sizes="(min-width: 768px) 620px, 95vw"
+                              mode="thumbnail"
+                              sizes="(min-width: 768px) 620px, calc(100vw - 40px)"
                               width={stillPlate.variant?.width ?? 1200}
                               height={stillPlate.variant?.height ?? 675}
                               loading="lazy"
