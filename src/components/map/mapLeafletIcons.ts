@@ -325,6 +325,11 @@ export function createStatutoryHeritageIcon(
 export function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.DivIcon {
   const fill = isSelected ? ARCHIVAL_PALETTE.potteriesBrick : getPinColor(landmark);
   const size = isSelected ? 36 : landmark.isTarget ? 32 : 26;
+  const visualHeight = Math.round(size * 1.2);
+  const hitWidth = Math.max(44, size);
+  const hitHeight = Math.max(44, visualHeight);
+  const topOffset = (hitHeight - visualHeight) / 2;
+  const anchorY = Math.round(topOffset + size * 1.15);
   const ring = isSelected
     ? `stroke="${ARCHIVAL_PALETTE.inkPrimary}" stroke-width="2.6"`
     : `stroke="${ARCHIVAL_PALETTE.paperBg}" stroke-width="2"`;
@@ -337,8 +342,8 @@ export function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.Div
         : 'drop-shadow(0 2px 4px rgba(20,19,17,0.6))';
   const dotFill = isAmberPin ? ARCHIVAL_PALETTE.scrimEspresso : ARCHIVAL_PALETTE.inkPrimary;
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;filter:${shadow};">
-      <svg viewBox="0 0 28 34" width="${size}" height="${Math.round(size * 1.2)}" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:center;width:${hitWidth}px;height:${hitHeight}px;">
+      <svg viewBox="0 0 28 34" width="${size}" height="${visualHeight}" style="filter:${shadow};overflow:visible;" aria-hidden="true">
         <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.1 12.5 18.5 12.5 18.5S26.5 23.1 26.5 14C26.5 7.1 20.9 1.5 14 1.5z" fill="${fill}" ${ring} />
         <circle cx="14" cy="13.5" r="${landmark.isTarget ? '4.8' : '3.8'}" fill="${dotFill}" />
       </svg>
@@ -347,8 +352,8 @@ export function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.Div
   return L.divIcon({
     className: 'leek962-map-pin',
     html,
-    iconSize: [size, Math.round(size * 1.2)],
-    iconAnchor: [size / 2, Math.round(size * 1.15)],
+    iconSize: [hitWidth, hitHeight],
+    iconAnchor: [hitWidth / 2, anchorY],
     popupAnchor: [0, -Math.round(size * 1.05)],
   });
 }

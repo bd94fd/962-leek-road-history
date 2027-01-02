@@ -347,10 +347,10 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
     });
     const useLocalBtn = await screen.findByRole('button', { name: 'Use Offline Map Scans' });
-    expect(useLocalBtn.className).toContain('min-h-[36px]');
+    expect(useLocalBtn.className).toContain('min-h-[44px]');
     const tileBanner = useLocalBtn.closest('[role="status"]') as HTMLElement;
     const dismissTileBtn = within(tileBanner).getByRole('button', { name: 'Dismiss' });
-    expect(dismissTileBtn.className).toContain('min-h-[36px]');
+    expect(dismissTileBtn.className).toContain('min-h-[44px]');
   });
 
   it('validates all BGS boreholes and statutory heritage records', () => {

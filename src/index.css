@@ -319,10 +319,68 @@
   }
 }
 
-/* Hide desktop keyboard-only hints on coarse-pointer touch devices */
+/* Hide desktop keyboard-only hints and preserve >= 44px tap targets on coarse-pointer touchscreens at all widths (including landscape phones >= 640px) */
 @media (pointer: coarse) {
   .fine-pointer-only {
     display: none;
+  }
+
+  [data-testid='spyglass-lens-handle'] {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    bottom: -22px;
+  }
+
+  .touch-target-coarse,
+  [aria-label='Story-Year Map Controls'] button,
+  [aria-label='Story-Year Map Controls'] select,
+  [aria-label='Filter stories by local theme'] button,
+  [aria-label='Filter stories by distance'] button,
+  [aria-label='Filter map pins by local theme'] button,
+  [data-testid='story-map-spotlight-banner'] button,
+  [data-testid='story-map-spotlight-banner'] a,
+  [data-testid='audio-tour-mini-player'] button {
+    min-height: 44px;
+  }
+
+  [data-testid='audio-tour-mini-player'] button,
+  [data-testid='story-map-spotlight-dismiss'] {
+    min-width: 44px;
+  }
+
+  .leaflet-container.leaflet-container .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+  }
+}
+
+/* Short landscape phones (e.g. 844x390): keep map inside 100dvh and hero/spotlight compact */
+@media (max-height: 500px) and (orientation: landscape) {
+  .historic-map-section {
+    height: auto;
+  }
+
+  .historic-map-canvas-frame {
+    height: clamp(220px, calc(100dvh - 110px), 320px);
+    min-height: 220px;
+    max-height: calc(100dvh - 110px);
+  }
+
+  .explore-hero-media,
+  .explore-hero-desc {
+    display: none;
+  }
+
+  .explore-hero-content {
+    padding: 0.75rem 1rem;
+  }
+
+  .lime-kiln-spotlight-card {
+    padding: 0.75rem 1rem;
   }
 }
 

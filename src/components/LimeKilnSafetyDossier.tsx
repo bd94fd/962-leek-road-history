@@ -1308,7 +1308,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                                   href={ev.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-potteries-brick hover:underline font-medium"
+                                  className="touch-target-coarse inline-flex items-center gap-1 min-h-[44px] sm:min-h-[28px] py-2 sm:py-0.5 text-potteries-brick hover:underline font-medium"
                                 >
                                   <span>Inspect source record</span>
                                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -1414,7 +1414,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                     href={hs.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-potteries-brick hover:underline font-medium"
+                    className="touch-target-coarse inline-flex items-center gap-1 min-h-[44px] sm:min-h-[28px] py-2 sm:py-0.5 text-potteries-brick hover:underline font-medium"
                   >
                     <span>View official record</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -1452,7 +1452,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                       href={study.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-potteries-brick hover:underline font-medium"
+                      className="touch-target-coarse inline-flex items-center gap-1 min-h-[44px] sm:min-h-[28px] py-2 sm:py-0.5 text-potteries-brick hover:underline font-medium"
                     >
                       <span>Read council document</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -1495,7 +1495,7 @@ const LimeKilnSafetyDossier = memo(function LimeKilnSafetyDossier({
                     href={disc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-potteries-brick hover:underline font-medium"
+                    className="touch-target-coarse inline-flex items-center gap-1 min-h-[44px] sm:min-h-[28px] py-2 sm:py-0.5 text-potteries-brick hover:underline font-medium"
                   >
                     <span>View public thread</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />

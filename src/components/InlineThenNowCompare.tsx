@@ -38,12 +38,19 @@ export function InlineThenNowCompare({
   );
   const [splitPercent, setSplitPercent] = useState(50);
 
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const beforeOverlayRef = useRef<HTMLDivElement | null>(null);
   const dividerRef = useRef<HTMLDivElement | null>(null);
   const rangeInputRef = useRef<HTMLInputElement | null>(null);
   const rafIdRef = useRef<number | null>(null);
   const pendingSplitRef = useRef(50);
   const isPointerDraggingRef = useRef(false);
+  const dragOriginRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    axis: 'pending' | 'horizontal' | 'vertical';
+  } | null>(null);
 
   const cancelPendingRaf = useCallback(() => {
     if (rafIdRef.current !== null && typeof window !== 'undefined') {
@@ -133,12 +140,39 @@ export function InlineThenNowCompare({
   }, [pairId, initialPair, platesByFile, cancelPendingRaf]);
 
   const commitPointerDrag = useCallback(() => {
+    dragOriginRef.current = null;
     if (!isPointerDraggingRef.current) return;
     isPointerDraggingRef.current = false;
     cancelPendingRaf();
     applySplitDom(pendingSplitRef.current);
     setSplitPercent(pendingSplitRef.current);
   }, [applySplitDom, cancelPendingRaf]);
+
+  const scheduleSplitFromClientX = useCallback(
+    (clientX: number) => {
+      const rect = frameRef.current?.getBoundingClientRect();
+      if (!rect || rect.width <= 0) return;
+      const pct = Math.max(
+        0,
+        Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100))
+      );
+      pendingSplitRef.current = pct;
+      if (rangeInputRef.current && rangeInputRef.current.value !== String(pct)) {
+        rangeInputRef.current.value = String(pct);
+      }
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (rafIdRef.current === null) {
+          rafIdRef.current = window.requestAnimationFrame(() => {
+            rafIdRef.current = null;
+            applySplitDom(pendingSplitRef.current);
+          });
+        }
+      } else {
+        applySplitDom(pct);
+      }
+    },
+    [applySplitDom]
+  );
 
   if (!pair) return null;
   const beforeItem = platesByFile?.get(pair.beforeFile) ?? fallbackPlates?.get(pair.beforeFile);
@@ -185,6 +219,7 @@ export function InlineThenNowCompare({
 
       {/* Interactive Finger-Swipe Wipe Frame */}
       <div
+        ref={frameRef}
         data-inline-compare-media-mode={useMatte ? 'matte' : 'cover'}
         className={`group relative aspect-[16/10] w-full rounded-xl overflow-hidden select-none touch-pan-y has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
           useMatte ? 'bg-surface-muted/80' : 'bg-scrim-espresso'
@@ -223,14 +258,47 @@ export function InlineThenNowCompare({
           />
         </div>
 
-        {/* Vertical Divider Line & Handle */}
+        {/* Vertical Divider Line & 44x44px Touch-Locked Drag Handle */}
         <div
           ref={dividerRef}
           aria-hidden="true"
-          className="absolute inset-y-0 w-0.5 bg-white/95 shadow-card pointer-events-none"
+          className="absolute inset-y-0 w-0.5 bg-white/95 shadow-card pointer-events-none z-20"
           style={{ left: `${splitPercent}%` }}
         >
-          <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-card-surface text-ink-primary border border-control-border shadow-floating flex items-center justify-center group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-blue-brick group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-offset-white">
+          <span
+            data-testid="inline-compare-handle"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              isPointerDraggingRef.current = true;
+              dragOriginRef.current = {
+                pointerId: e.pointerId,
+                startX: e.clientX,
+                startY: e.clientY,
+                axis: 'horizontal',
+              };
+              e.currentTarget.setPointerCapture?.(e.pointerId);
+              scheduleSplitFromClientX(e.clientX);
+            }}
+            onPointerMove={(e) => {
+              if (!isPointerDraggingRef.current) return;
+              if (dragOriginRef.current && dragOriginRef.current.pointerId !== e.pointerId) return;
+              scheduleSplitFromClientX(e.clientX);
+            }}
+            onPointerUp={(e) => {
+              if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                e.currentTarget.releasePointerCapture?.(e.pointerId);
+              }
+              commitPointerDrag();
+            }}
+            onPointerCancel={(e) => {
+              if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                e.currentTarget.releasePointerCapture?.(e.pointerId);
+              }
+              commitPointerDrag();
+            }}
+            className="pointer-events-auto touch-none cursor-ew-resize absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-card-surface text-ink-primary border border-control-border shadow-floating flex items-center justify-center group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-blue-brick group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-offset-white"
+          >
             <ArrowLeftRight className="w-4 h-4" />
           </span>
         </div>
@@ -261,10 +329,51 @@ export function InlineThenNowCompare({
           min={0}
           max={100}
           defaultValue={splitPercent}
-          onPointerDown={() => {
-            isPointerDraggingRef.current = true;
+          onPointerDown={(e) => {
+            if (e.pointerType === 'touch') {
+              dragOriginRef.current = {
+                pointerId: e.pointerId,
+                startX: e.clientX,
+                startY: e.clientY,
+                axis: 'pending',
+              };
+              isPointerDraggingRef.current = false;
+            } else {
+              isPointerDraggingRef.current = true;
+              dragOriginRef.current = {
+                pointerId: e.pointerId,
+                startX: e.clientX,
+                startY: e.clientY,
+                axis: 'horizontal',
+              };
+              e.currentTarget.setPointerCapture?.(e.pointerId);
+              scheduleSplitFromClientX(e.clientX);
+            }
+          }}
+          onPointerMove={(e) => {
+            const origin = dragOriginRef.current;
+            if (!origin || origin.pointerId !== e.pointerId) return;
+            if (origin.axis === 'pending') {
+              const dx = Math.abs(e.clientX - origin.startX);
+              const dy = Math.abs(e.clientY - origin.startY);
+              if (dx < 6 && dy < 6) return;
+              if (dx >= dy) {
+                origin.axis = 'horizontal';
+                isPointerDraggingRef.current = true;
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                scheduleSplitFromClientX(e.clientX);
+              } else {
+                origin.axis = 'vertical';
+                isPointerDraggingRef.current = false;
+              }
+              return;
+            }
+            if (origin.axis === 'horizontal' && isPointerDraggingRef.current) {
+              scheduleSplitFromClientX(e.clientX);
+            }
           }}
           onChange={(e) => {
+            if (dragOriginRef.current?.axis === 'vertical') return;
             const next = Number(e.target.value);
             pendingSplitRef.current = next;
             if (isPointerDraggingRef.current) {
@@ -287,11 +396,21 @@ export function InlineThenNowCompare({
               setSplitPercent(next);
             }
           }}
-          onPointerUp={commitPointerDrag}
-          onPointerCancel={commitPointerDrag}
+          onPointerUp={(e) => {
+            if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+              e.currentTarget.releasePointerCapture?.(e.pointerId);
+            }
+            commitPointerDrag();
+          }}
+          onPointerCancel={(e) => {
+            if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+              e.currentTarget.releasePointerCapture?.(e.pointerId);
+            }
+            commitPointerDrag();
+          }}
           onBlur={commitPointerDrag}
           aria-label={`Compare ${pair.beforeLabel} and ${pair.afterLabel} (${splitPercent}% historic view)`}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+          className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0 touch-pan-y"
         />
       </div>
 

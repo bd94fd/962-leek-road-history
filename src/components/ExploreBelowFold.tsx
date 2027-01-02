@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import {
+  Fragment,
   memo,
   type ReactNode,
   Suspense,
@@ -762,23 +763,25 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     });
   }, [onJumpToMapLandmark]);
 
-  return (
+  const placeSpotlightAfterFirstStory = !isSmUp && filteredStories.length > 0;
+
+  const limeKilnSpotlightBlock = (
     <>
       {/* Prominent Lime Kiln Junction Road-Safety Research Feature Spotlight */}
       <section
         ref={limeKilnSpotlightRef}
         aria-labelledby="lime-kiln-spotlight-heading"
         data-testid="lime-kiln-spotlight-card"
-        className="rounded-2xl bg-card-surface border border-potteries-brick/45 shadow-card p-4 sm:p-6 space-y-4"
+        className="lime-kiln-spotlight-card rounded-2xl bg-card-surface border border-potteries-brick/45 shadow-card p-3.5 sm:p-6 space-y-2.5 sm:space-y-4"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-scrim-espresso">
+        <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
+          <div className="space-y-1 sm:space-y-1.5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full bg-potteries-brick text-scrim-espresso">
                 <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Road-Safety Research Feature</span>
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-muted text-ink-secondary border border-border-hairline">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-surface-muted text-ink-secondary border border-border-hairline">
                 <Calendar className="w-3 h-3 text-potteries-brick" aria-hidden="true" />
                 <span>Last researched: {LIME_KILN_SUMMARY.lastResearchedLabel}</span>
               </span>
@@ -786,12 +789,12 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
 
             <h2
               id="lime-kiln-spotlight-heading"
-              className="font-serif text-xl sm:text-2xl font-semibold text-ink-primary leading-tight"
+              className="font-serif text-lg sm:text-2xl font-semibold text-ink-primary leading-tight"
             >
               Lime Kiln Junction Road-Safety Dossier (A52 &times; A5009 &times; A5008)
             </h2>
 
-            <p className="text-sm text-ink-secondary leading-relaxed">
+            <p className="lime-kiln-spotlight-summary text-xs sm:text-sm text-ink-secondary leading-relaxed">
               <strong className="text-ink-primary">
                 {LIME_KILN_SUMMARY.documentedIncidents} documented incidents
               </strong>{' '}
@@ -813,7 +816,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
             type="button"
             aria-expanded={limeKilnDossierOpen}
             onClick={() => setLimeKilnDossierOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
+            className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] rounded-xl bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-card"
           >
             <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
@@ -825,7 +828,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
           <button
             type="button"
             onClick={handleOpenLimeKilnStory}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-surface-muted text-ink-primary border border-control-border hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] rounded-xl bg-surface-muted text-ink-primary border border-control-border hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4 shrink-0 text-potteries-brick" aria-hidden="true" />
             <span>Read the Lime Kiln Story</span>
@@ -833,7 +836,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
           <button
             type="button"
             onClick={handleJumpToLimeKilnMap}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 min-h-[44px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:border-potteries-brick text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             <MapPin className="w-4 h-4 shrink-0 text-potteries-brick" aria-hidden="true" />
             <span>View Junction on Map</span>
@@ -872,6 +875,12 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
             </TabErrorBoundary>
           );
         })()}
+    </>
+  );
+
+  return (
+    <>
+      {!placeSpotlightAfterFirstStory && limeKilnSpotlightBlock}
 
       {/* Photo-Forward Local Stories Feed (First below compact Hero) */}
       <section
@@ -1022,22 +1031,26 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
               const isLeadCard =
                 idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
               return (
-                <ExploreStoryCard
-                  key={story.id}
-                  story={story}
-                  idx={idx}
-                  isLeadCard={isLeadCard}
-                  isSmUp={isSmUp}
-                  isLgUp={isLgUp}
-                  durationSec={audioDurationById.get(story.id)}
-                  shareFeedbackMessage={
-                    sharedStoryFeedback?.id === story.id ? sharedStoryFeedback.message : null
-                  }
-                  onOpenStoryCard={handleOpenStoryCard}
-                  onPlayStoryCard={handlePlayStoryCard}
-                  onShareStoryCard={handleShareStoryCard}
-                  onExploreStoryMap={onJumpToMapLandmark ? handleExploreStoryMap : undefined}
-                />
+                <Fragment key={story.id}>
+                  <ExploreStoryCard
+                    story={story}
+                    idx={idx}
+                    isLeadCard={isLeadCard}
+                    isSmUp={isSmUp}
+                    isLgUp={isLgUp}
+                    durationSec={audioDurationById.get(story.id)}
+                    shareFeedbackMessage={
+                      sharedStoryFeedback?.id === story.id ? sharedStoryFeedback.message : null
+                    }
+                    onOpenStoryCard={handleOpenStoryCard}
+                    onPlayStoryCard={handlePlayStoryCard}
+                    onShareStoryCard={handleShareStoryCard}
+                    onExploreStoryMap={onJumpToMapLandmark ? handleExploreStoryMap : undefined}
+                  />
+                  {placeSpotlightAfterFirstStory && idx === 0 && (
+                    <div className="col-span-1 space-y-3">{limeKilnSpotlightBlock}</div>
+                  )}
+                </Fragment>
               );
             })}
           </div>

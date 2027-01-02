@@ -195,7 +195,7 @@ function MiniPlayerRetryButton() {
       onClick={() => {
         void retryLastSpeech();
       }}
-      className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-potteries-brick hover:bg-potteries-brick-hover text-scrim-espresso text-xs font-semibold transition-colors cursor-pointer"
+      className="inline-flex items-center justify-center gap-1 px-3 min-h-[44px] rounded-full bg-potteries-brick hover:bg-potteries-brick-hover text-scrim-espresso text-xs font-semibold transition-colors cursor-pointer"
     >
       <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>Retry</span>
@@ -219,7 +219,7 @@ function MiniPlayerErrorTranscriptButton({
       aria-expanded={transcriptOpen}
       onClick={onToggle}
       aria-label={transcriptOpen ? 'Hide live transcript' : 'Show live transcript'}
-      className={`inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+      className={`inline-flex items-center justify-center gap-1 px-3 min-h-[44px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
         transcriptOpen
           ? 'bg-potteries-brick text-scrim-espresso'
           : 'bg-white/15 hover:bg-white/25 text-white'
@@ -315,7 +315,7 @@ function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPla
               <button
                 type="button"
                 onClick={stopSpeech}
-                className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 px-3 min-h-[44px] rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Dismiss</span>

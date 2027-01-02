@@ -224,7 +224,7 @@ const ExploreTab = memo(function ExploreTab({
         className="rounded-2xl overflow-hidden bg-card-surface border border-border-hairline shadow-card"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
-          <div className="hidden sm:block order-1 lg:order-2 lg:col-span-6 lg:p-5">
+          <div className="explore-hero-media hidden sm:block order-1 lg:order-2 lg:col-span-6 lg:p-5">
             <div
               data-explore-hero-media-mode={heroUseMatte ? 'matte' : 'cover'}
               className={`relative w-full aspect-[3/2] overflow-hidden border-b lg:border border-border-hairline lg:rounded-xl ${
@@ -251,7 +251,7 @@ const ExploreTab = memo(function ExploreTab({
             </div>
           </div>
 
-          <div className="order-2 lg:order-1 lg:col-span-6 px-3.5 py-3 sm:p-6 lg:p-8 lg:pr-4 space-y-2.5 sm:space-y-4">
+          <div className="explore-hero-content order-2 lg:order-1 lg:col-span-6 px-3.5 py-3 sm:p-6 lg:p-8 lg:pr-4 space-y-2.5 sm:space-y-4">
             <div className="space-y-2 sm:space-y-3.5">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-surface-muted text-ink-primary border border-border-hairline text-xs font-semibold">
@@ -268,7 +268,7 @@ const ExploreTab = memo(function ExploreTab({
                 Local History Stories in Bucknall &amp; Hanley
               </h2>
 
-              <p className="hidden sm:block text-base text-ink-secondary leading-[1.7] max-w-prose">
+              <p className="explore-hero-desc hidden sm:block text-base text-ink-secondary leading-[1.7] max-w-prose">
                 Medieval monks at Hulton Abbey, a 1942 wartime bomb crater, a secret WWI poison-gas
                 depot, vanished railways reclaimed by woodland, deep coal pits, and glowing steel
                 furnaces—all true stories across Bucknall and the Caldon Canal.

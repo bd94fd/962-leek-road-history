@@ -49,12 +49,16 @@ describe('InlineThenNowCompare — compact flex era badges', () => {
     const frame = slider.parentElement;
     expect(frame).toBeTruthy();
     expect(frame?.className).toContain('group');
+    expect(frame?.className).toContain('touch-pan-y');
     expect(frame?.className).toContain('has-[:focus-visible]:outline-2');
     expect(frame?.className).toContain('has-[:focus-visible]:outline-offset-2');
     expect(frame?.className).toContain('has-[:focus-visible]:outline-blue-brick');
 
-    const handle = container.querySelector('span.rounded-full.w-9.h-9');
+    const handle = container.querySelector('span.rounded-full.w-11.h-11');
     expect(handle).toBeTruthy();
+    expect(handle?.className).toContain('min-w-[44px]');
+    expect(handle?.className).toContain('min-h-[44px]');
+    expect(handle?.className).toContain('touch-none');
     expect(handle?.className).toContain('group-has-[:focus-visible]:ring-2');
     expect(handle?.className).toContain('group-has-[:focus-visible]:ring-blue-brick');
     expect(handle?.className).toContain('group-has-[:focus-visible]:ring-offset-2');

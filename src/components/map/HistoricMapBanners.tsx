@@ -273,7 +273,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     data-testid="story-map-spotlight-dismiss"
                     onClick={onDismissStorySpotlight}
                     aria-label="Dismiss story map spotlight"
-                    className="shrink-0 inline-flex items-center justify-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 min-h-[34px] min-w-[34px] rounded-lg bg-surface-muted text-ink-secondary hover:text-ink-primary border border-control-border font-semibold cursor-pointer transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center gap-1 p-2 sm:px-2.5 sm:py-1.5 min-h-[44px] min-w-[44px] rounded-lg bg-surface-muted text-ink-secondary hover:text-ink-primary border border-control-border font-semibold cursor-pointer transition-colors"
                   >
                     <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span className="hidden sm:inline">Dismiss</span>
@@ -306,7 +306,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                       data-testid="story-map-spotlight-recenter"
                       onClick={onRecenterStorySpotlight}
                       aria-label="Center on spot"
-                      className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 min-h-[36px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 min-h-[44px] rounded-lg bg-potteries-brick text-scrim-espresso hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <LocateFixed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Center on spot</span>
@@ -317,7 +317,7 @@ export const HistoricMapBanners = memo(function HistoricMapBanners({
                     href={spotlightDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 min-h-[36px] rounded-lg bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg hover:border-potteries-brick text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 min-h-[44px] rounded-lg bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg hover:border-potteries-brick text-xs font-semibold transition-colors"
                   >
                     <Navigation
                       className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
