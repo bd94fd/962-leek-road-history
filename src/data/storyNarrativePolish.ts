@@ -2211,7 +2211,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2012_bucknall_hospital_4255253.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 10,
       whatItShows:
         'Bucknall Hospital’s Victorian red-brick buildings and entrance gate on Eaves Lane in September 2012.',
       whyItMatters:
@@ -2219,7 +2219,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'The old Waiting Hall pavilion at Bucknall Hospital off Eaves Lane in July 2013.',
       whyItMatters:
@@ -3063,7 +3063,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
   'corridor-friendly-societies-unions-whitley-council': [
     {
       file: 'pasttrack_1802_earthenware_manufacturers_discuss_the_17147.jpg',
-      paragraphIndex: 3,
+      paragraphIndex: 4,
       whatItShows:
         'A September 1802 printed notice of earthenware manufacturers debating journeymen cratemakers’ wage claims.',
       whyItMatters:
@@ -3071,21 +3071,21 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1831_libel_handbill_from_the_enoch_wood_scr_16470.jpg',
-      paragraphIndex: 4,
+      paragraphIndex: 5,
       whatItShows: 'A sharp June 1831 Hanley handbill from the Enoch Wood Scrapbook.',
       whyItMatters:
         'Captures the heated union agitation sweeping Hanley and the Six Towns in the tense years before the 1842 coalfield slump.',
     },
     {
       file: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
-      paragraphIndex: 6,
+      paragraphIndex: 7,
       whatItShows: 'Bucknall New Road descending toward Hanley in June 2011.',
       whyItMatters:
         'Traces the exact corridor linking Bucknall and Northwood to 16 Bucknall Road, where the Oddfellows Juvenile Friendly Society met.',
     },
     {
       file: 'pasttrack_1825_rules_and_orders_of_the_potters_union_17058.jpg',
-      paragraphIndex: 7,
+      paragraphIndex: 8,
       whatItShows:
         'The printed April 1825 Rules and Orders of the Potters’ Union Society from the Swan Inn, Burslem.',
       whyItMatters:
@@ -3093,7 +3093,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1963_pottery_workers_society_offices_hillcr_38499.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 11,
       whatItShows:
         'The Hanley headquarters of the National Society of Pottery Workers on Hillcrest Street in September 1963.',
       whyItMatters:
@@ -3101,7 +3101,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
-      paragraphIndex: 11,
+      paragraphIndex: 12,
       whatItShows:
         'A May 1951 aerial view of Hanley’s dense pottery district and surrounding industrial streets.',
       whyItMatters:
@@ -3109,7 +3109,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1984_miners_strike_demonstration_in_han_4702.jpg',
-      paragraphIndex: 12,
+      paragraphIndex: 13,
       whatItShows:
         'North Staffordshire miners and supporters marching through Hanley during the 1984 miners’ strike.',
       whyItMatters:
@@ -4137,7 +4137,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'commons_2025_aerial_view_of_royal_stoke_univers.jpg',
-      paragraphIndex: 10,
+      paragraphIndex: 13,
       whatItShows:
         'A January 2025 aerial view of Royal Stoke University Hospital across the combined Hartshill and London Road footprint.',
       whyItMatters:
@@ -4168,7 +4168,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1964_32678_the_limes_maternity_hospital_hartshi.jpg',
-      paragraphIndex: 8,
+      paragraphIndex: 10,
       whatItShows: 'The Limes Maternity Hospital on Hartshill Road in June 1964.',
       whyItMatters:
         'Alongside the council maternity block on London Road, specialist local wards like The Limes transformed childbirth care across the Potteries.',
@@ -4182,7 +4182,7 @@ export const STORY_INLINE_PHOTOS: Readonly<Record<string, readonly StoryInlinePh
     },
     {
       file: 'pasttrack_1794_16529_potteries_gentlemen_pledge_support_f.jpg',
-      paragraphIndex: 9,
+      paragraphIndex: 11,
       whatItShows:
         'A 1 February 1794 public notice recording Potteries gentlemen pledging support for a local House of Industry.',
       whyItMatters:
