@@ -2322,6 +2322,26 @@ export default function App() {
     [commitUrlState]
   );
 
+  const [limeKilnDossierRequestNonce, setLimeKilnDossierRequestNonce] = useState(0);
+
+  const handleOpenLimeKilnDossier = useCallback(() => {
+    storyDeepLinkRequestRef.current += 1;
+    storyReaderIdRef.current = null;
+    setStoryReaderState(null);
+    setLimeKilnDossierRequestNonce((prev) => prev + 1);
+    commitUrlState(
+      {
+        tab: 'explore',
+        img: null,
+        story: null,
+        item: null,
+        col: null,
+      },
+      'push',
+      null
+    );
+  }, [commitUrlState]);
+
   const closeStoryReader = useCallback(() => {
     storyDeepLinkRequestRef.current += 1;
     storyReaderIdRef.current = null;
@@ -2747,6 +2767,7 @@ export default function App() {
                           themeFilter={exploreTheme}
                           onThemeFilterChange={handleExploreThemeChange}
                           offlineTrailStatus={offlineTrailStatus}
+                          openLimeKilnDossierNonce={limeKilnDossierRequestNonce}
                         />
                       </TabErrorBoundary>
                     </div>
@@ -3015,6 +3036,7 @@ export default function App() {
                         onJumpToGalleryQuery={handleJumpToGalleryQuery}
                         onJumpToTimelineEvent={handleJumpToTimelineEvent}
                         onJumpToTimelineEra={handleJumpToTimelineEra}
+                        onOpenLimeKilnDossier={handleOpenLimeKilnDossier}
                         onJumpToSavedSource={handleJumpToSavedSource}
                         onJumpToSavedStory={handleJumpToSavedStory}
                         onPlotPackOnMap={handlePlotPackOnMap}

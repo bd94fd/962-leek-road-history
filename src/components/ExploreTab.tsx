@@ -48,6 +48,7 @@ interface ExploreTabProps {
   themeFilter?: HashStoryTheme;
   onThemeFilterChange?: (theme: HashStoryTheme) => void;
   offlineTrailStatus?: OfflineTrailStatus;
+  openLimeKilnDossierNonce?: number;
 }
 
 function ExploreBelowFoldPlaceholder() {
@@ -98,6 +99,7 @@ const ExploreTab = memo(function ExploreTab({
   themeFilter: controlledThemeFilter,
   onThemeFilterChange,
   offlineTrailStatus: externalOfflineTrailStatus,
+  openLimeKilnDossierNonce = 0,
 }: ExploreTabProps) {
   const [internalSelectedAdventure, setInternalSelectedAdventure] =
     useState<WalkingAdventureId | null>(initialAdventureId);
@@ -184,7 +186,8 @@ const ExploreTab = memo(function ExploreTab({
       controlledAdventureId ||
       initialQuery ||
       proximityFilter !== 'all' ||
-      themeFilter !== 'all'
+      themeFilter !== 'all' ||
+      openLimeKilnDossierNonce > 0
   );
   const [showBelowFold, setShowBelowFold] = useState<boolean>(hasInitialBelowFoldFilter);
 
@@ -381,6 +384,7 @@ const ExploreTab = memo(function ExploreTab({
                   onJumpToGalleryQuery={onJumpToGalleryQuery}
                   trailsPassportOpen={trailsPassportOpen}
                   setTrailsPassportOpen={setTrailsPassportOpen}
+                  openLimeKilnDossierNonce={openLimeKilnDossierNonce}
                 />
               </Suspense>
             </TabErrorBoundary>

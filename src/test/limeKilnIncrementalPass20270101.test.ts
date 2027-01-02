@@ -4,7 +4,7 @@ import { LIME_KILN_SUMMARY } from '../data/limeKilnSummary';
 
 describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => {
   it('recomputes headline totals, reliability tiers, and council studies accurately', () => {
-    expect(limeKilnIncidents.lastResearchedDate).toBe('2027-01-01');
+    expect(limeKilnIncidents.lastResearchedDate).toBe('2027-01-02');
     expect(limeKilnIncidents.summary.documentedIncidents).toBe(280);
     expect(limeKilnIncidents.incidents).toHaveLength(280);
     expect(limeKilnIncidents.summary.stats19Incidents).toBe(268);
@@ -13,7 +13,7 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     expect(limeKilnIncidents.summary.byReliabilityTier.unverified_lead).toBe(0);
     expect(limeKilnIncidents.summary.unverifiedLeads).toBe(0);
     expect(limeKilnIncidents.summary.totalCasualties).toBe(442);
-    expect(limeKilnIncidents.councilStudies).toHaveLength(10);
+    expect(limeKilnIncidents.councilStudies).toHaveLength(20);
   });
 
   it('inserts the 4 net-new corroborated_press incidents once each in chronological order', () => {
@@ -164,12 +164,81 @@ describe('Lime Kiln Junction incremental research pass (1 January 2027)', () => 
     expect(studyIds.has('study-local-plan-roads-2026')).toBe(true);
     expect(studyIds.has('study-red-light-cameras-review-2024')).toBe(true);
     expect(studyIds.has('study-scoot7-camera-update-2024')).toBe(true);
+    for (const newStudyId of [
+      'study-tcf-tranche2-sobc-2020',
+      'study-vlr-soc-2022',
+      'study-transport-strategy-2022-2031',
+      'study-ep-plan-2023',
+      'study-bsip-2024-v4',
+      'study-transport-vision-2026-2040',
+      'study-local-plan-ics-2025',
+      'study-amr-5yhls-2025',
+      'study-idp-2026',
+      'study-vch-staffs-vol8-1963',
+    ]) {
+      expect(studyIds.has(newStudyId)).toBe(true);
+    }
+
+    const mitchellStudy = limeKilnIncidents.councilStudies.find(
+      (s) => s.id === 'study-mitchell-high-planning-2026'
+    );
+    expect(mitchellStudy?.keyFindings).toContain('no-immediate-plan-tackle-lime-11255326');
+
+    const oct2025Approach = limeKilnIncidents.nearbyApproachContext.find(
+      (item) => item.id === 'lkj-excluded-2025-10-14'
+    );
+    expect(
+      oct2025Approach?.evidence.some(
+        (ev) =>
+          ev.url ===
+          'https://www.stokesentinel.co.uk/news/stoke-on-trent-news/driver-dodges-life-changing-injuries-10579461'
+      )
+    ).toBe(true);
+
+    const mellorLetter = limeKilnIncidents.communityDiscussions.find(
+      (d) => d.id === 'comm-sentinel-letter-2023-12-29'
+    );
+    expect(mellorLetter?.url).toBe(
+      'https://www.stokesentinel.co.uk/news/stoke-on-trent-news/driver-install-cameras-lime-kiln-8893349'
+    );
+    expect(mellorLetter?.reliabilityTier).toBe('eyewitness_social');
+
+    const expectedCrashviewIds = [
+      '2015215000660',
+      '2015210027830',
+      '2015210030904',
+      '2016210042893',
+      '2016210055125',
+      '2016210135152',
+      '2017210170716',
+      '2018210307862',
+      '2019210864352',
+      '2019210881548',
+      '2019210896546',
+      '2020210985354',
+      '2022211249763',
+      '2023211367744',
+      '2025211550417',
+      '2025211575490',
+      '2025211684587',
+    ];
+    for (const collisionIdx of expectedCrashviewIds) {
+      const inc = limeKilnIncidents.incidents.find((i) => i.id === `lkj-stats19-${collisionIdx}`);
+      expect(
+        inc?.evidence.some(
+          (ev) =>
+            ev.type === 'crashview' &&
+            ev.url === `https://crashview.co.uk/accident/${collisionIdx}` &&
+            ev.reliabilityTier === 'official'
+        )
+      ).toBe(true);
+    }
   });
 
   it('keeps LIME_KILN_SUMMARY synchronized with limeKilnIncidents.json', () => {
-    expect(LIME_KILN_SUMMARY.lastResearchedDate).toBe('2027-01-01');
+    expect(LIME_KILN_SUMMARY.lastResearchedDate).toBe('2027-01-02');
     expect(LIME_KILN_SUMMARY.lastResearchedDate).toBe(limeKilnIncidents.lastResearchedDate);
-    expect(LIME_KILN_SUMMARY.lastResearchedLabel).toBe('1 January 2027');
+    expect(LIME_KILN_SUMMARY.lastResearchedLabel).toBe('2 January 2027');
     expect(LIME_KILN_SUMMARY.documentedIncidents).toBe(
       limeKilnIncidents.summary.documentedIncidents
     );

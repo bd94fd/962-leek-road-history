@@ -5686,6 +5686,8 @@
     "v": {
       "480": "b4c06eb1",
       "800": "4e0d416d",
+      "1200": "f420cb0c",
+      "1600": "c3bdc7cb",
       "w": 2431,
       "h": 2800,
       "p": "p",
@@ -5693,6 +5695,8 @@
       "a": {
         "480": "0d145f13",
         "800": "406814b7",
+        "1200": "69e82b17",
+        "1600": "c143c1c1",
         "f": "ea8fe139"
       }
     }
@@ -8342,6 +8346,32 @@
     }
   },
   {
+    "file": "potteries_1950s_aerial_limekiln_junction_closeup.jpg",
+    "caption": "c.1950s oblique aerial close-up of Limekiln Junction crossroads and approaches (ThePotteries.org)",
+    "alt": "Mid-1950s monochrome oblique aerial close-up photograph of Limekiln Junction showing the four-way crossroads, surrounding terraces, and narrow arterial approaches",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org photo_wk/153 (junction close-up)",
+    "sourceId": "thepotteries_hanley_bucknall",
+    "date": "c.1950s",
+    "creator": "ThePotteries.org Local Archive",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/153.htm",
+    "v": {
+      "480": "e2bc3bfd",
+      "800": "d0c381da",
+      "w": 852,
+      "h": 346,
+      "p": "p",
+      "f": "d0c69ab9",
+      "a": {
+        "480": "66732b13",
+        "800": "07a226d2",
+        "f": "c70b64b3"
+      }
+    }
+  },
+  {
     "file": "potteries_1950s_aerial_limekiln_leek_road.png",
     "caption": "c.1950s aerial from Limekiln Bank looking NNE up Leek Road",
     "alt": "Mid-1950s monochrome oblique aerial photograph taken from Limekiln Bank looking north-north-east along the sweeping corridor of Leek Road towards Bucknall",
@@ -8362,6 +8392,30 @@
       "a": {
         "480": "76717719",
         "f": "89be9112"
+      }
+    }
+  },
+  {
+    "file": "potteries_1955_map_limekiln_bank.jpg",
+    "caption": "c.1955 street map of Limekiln Bank roundabout and A52 / Leek Road approaches (ThePotteries.org)",
+    "alt": "Mid-1950s street map of Limekiln Bank showing the former roundabout layout where Bucknall Road, Bucknall New Road, Werrington Road, and Leek Road meet",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org",
+    "archiveRef": "ThePotteries.org photo_wk/153 (1955 map)",
+    "sourceId": "thepotteries_hanley_bucknall",
+    "date": "c.1955",
+    "creator": "ThePotteries.org Local Archive",
+    "license": "Private archive copy (attributed)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/153.htm",
+    "v": {
+      "480": "d602d0c6",
+      "w": 642,
+      "h": 513,
+      "p": "p",
+      "f": "fee85e57",
+      "a": {
+        "480": "55ab3b23",
+        "f": "68c1882d"
       }
     }
   },

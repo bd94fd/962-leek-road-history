@@ -208,6 +208,7 @@ interface ExploreBelowFoldProps {
   passportSpottedCount?: number;
   passportTotalCount?: number;
   includePrivate962?: boolean;
+  openLimeKilnDossierNonce?: number;
 }
 
 interface ExploreStoryCardProps {
@@ -482,6 +483,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   onOpenStory,
   onJumpToMapLandmark,
   includePrivate962 = false,
+  openLimeKilnDossierNonce = 0,
 }: ExploreBelowFoldProps) {
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
@@ -735,8 +737,17 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
   const visibleFilms = showAllFilms && allFilms ? allFilms : FEATURED_VIDEOS;
   const showMobileSearchAndProximity =
     mobileFiltersOpen || Boolean(normalizedQuery) || proximityFilter !== 'all';
-  const [limeKilnDossierOpen, setLimeKilnDossierOpen] = useState(false);
+  const [limeKilnDossierOpen, setLimeKilnDossierOpen] = useState(
+    () => openLimeKilnDossierNonce > 0
+  );
   const [limeKilnDossierRetryTick, setLimeKilnDossierRetryTick] = useState(0);
+  const limeKilnSpotlightRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (openLimeKilnDossierNonce <= 0) return;
+    setLimeKilnDossierOpen(true);
+    limeKilnSpotlightRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  }, [openLimeKilnDossierNonce]);
 
   const handleOpenLimeKilnStory = useCallback(() => {
     const publicIds = filterPublicStories(LOCAL_STORY_SUMMARIES).map((s) => s.id);
@@ -755,6 +766,7 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
     <>
       {/* Prominent Lime Kiln Junction Road-Safety Research Feature Spotlight */}
       <section
+        ref={limeKilnSpotlightRef}
         aria-labelledby="lime-kiln-spotlight-heading"
         data-testid="lime-kiln-spotlight-card"
         className="rounded-2xl bg-card-surface border border-potteries-brick/45 shadow-card p-4 sm:p-6 space-y-4"
@@ -787,7 +799,8 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
               official DfT STATS19 injury collisions, {LIME_KILN_SUMMARY.stats19Casualties}{' '}
               casualties, 1979&ndash;mid-2026 provisional;{' '}
               {LIME_KILN_SUMMARY.corroboratedPressIncidents} corroborated press;{' '}
-              {LIME_KILN_SUMMARY.unverifiedLeads} unverified lead).{' '}
+              {LIME_KILN_SUMMARY.unverifiedLeads} unverified{' '}
+              {Number(LIME_KILN_SUMMARY.unverifiedLeads) === 1 ? 'lead' : 'leads'}).{' '}
               <strong className="text-potteries-brick">True lifetime total: Unknown</strong> &mdash;
               official figures omit damage-only shunts, unreported crashes, and individual pre-1979
               incidents.
