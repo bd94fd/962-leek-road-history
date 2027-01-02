@@ -284,16 +284,17 @@ const ExploreStoryCard = memo(function ExploreStoryCard({
             file={photo.file}
             alt={photo.alt}
             variant={photo.variant}
-            mode={isLeadCard ? 'display' : 'thumbnail'}
+            mode={isLeadCard && isSmUp ? 'display' : 'thumbnail'}
             sizes={
               isLeadCard
-                ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
-                : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
+                ? '(min-width: 1024px) 576px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 24px)'
+                : '(min-width: 1024px) 380px, (min-width: 640px) calc(50vw - 32px), calc(100vw - 24px)'
             }
             width={photo.variant?.width ?? 640}
             height={photo.variant?.height ?? 480}
-            loading="lazy"
-            decoding="async"
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            decoding={idx === 0 ? 'sync' : 'async'}
+            fetchPriority={idx === 0 ? 'high' : undefined}
             pictureClassName={
               useMatte
                 ? 'flex items-center justify-center w-full h-full p-2'
@@ -514,16 +515,37 @@ const ExploreBelowFold = memo(function ExploreBelowFold({
 
   useEffect(() => {
     let active = true;
-    void import('../data/audioManifest.json')
-      .then((mod) => {
-        if (!active) return;
-        setAudioDurationById(buildAudioDurationMap(mod.default as AudioManifestSearchPayload));
-      })
-      .catch(() => {
-        // Fallback duration label shown on cards
-      });
+    const loadDurations = () => {
+      void import('../data/audioManifest.json')
+        .then((mod) => {
+          if (!active) return;
+          setAudioDurationById(buildAudioDurationMap(mod.default as AudioManifestSearchPayload));
+        })
+        .catch(() => {
+          // Fallback duration label shown on cards
+        });
+    };
+
+    const win =
+      typeof window !== 'undefined'
+        ? (window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+            cancelIdleCallback?: (handle: number) => void;
+          })
+        : null;
+
+    if (win && typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(loadDurations, { timeout: 1500 });
+      return () => {
+        active = false;
+        win.cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(loadDurations, 800);
     return () => {
       active = false;
+      window.clearTimeout(timerId);
     };
   }, []);
 

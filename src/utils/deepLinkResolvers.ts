@@ -32,6 +32,36 @@ export async function loadDeepLinkImage(imgFile: string): Promise<DeepLinkImageR
   return found ? { item: found, items: GALLERY_ITEMS } : null;
 }
 
+export async function resolveStoryIdsForHashAsync(
+  storyId: string | null | undefined,
+  includePrivate = false
+): Promise<{
+  storyId: string;
+  storyIds: readonly string[];
+  allStoryIds: readonly string[];
+} | null> {
+  if (!storyId) return null;
+  const { getStorySummariesForAdventure, getStorySummaryById, LOCAL_STORY_SUMMARIES } =
+    await import('../data/localStoriesIndex');
+  const allStoryIds = filterPublicStories(LOCAL_STORY_SUMMARIES, includePrivate).map(
+    (story) => story.id
+  );
+  if (!includePrivate && isPrivateStoryId(storyId)) {
+    return { storyId: '', storyIds: [], allStoryIds };
+  }
+  const summary = getStorySummaryById(storyId);
+  if (!summary) return { storyId: '', storyIds: [], allStoryIds };
+  const trailStories = filterPublicStories(
+    getStorySummariesForAdventure(summary.adventureId),
+    includePrivate
+  ).map((s) => s.id);
+  return {
+    storyId: summary.id,
+    storyIds: trailStories.length > 0 ? trailStories : allStoryIds,
+    allStoryIds,
+  };
+}
+
 export async function loadDeepLinkStoryFallback(
   storyId: string,
   allStoryIds: readonly string[],

@@ -94,7 +94,6 @@ import { HistoricMapToolbar } from './map/HistoricMapToolbar';
 import type { LiveOsgbReadoutHandle } from './map/HistoricMapWidgets';
 import { MobileMapPinCard } from './map/MobileMapPinCard';
 import { MobileMapToolsDrawer } from './map/MobileMapToolsDrawer';
-import { MobileMapTourCard } from './map/MobileMapTourCard';
 import {
   buildCoordinatePinFromLatLon,
   getBoreholeRecordId,
@@ -131,6 +130,10 @@ import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const lookAroundYouLazy = createRetryableLazy(() => import('./LookAroundYouPanel'));
 const historicMapPrintSummaryLazy = createRetryableLazy(() => import('./HistoricMapPrintSummary'));
+const mobileMapTourCardLazy = createRetryableLazy(() =>
+  import('./map/MobileMapTourCard').then((m) => ({ default: m.MobileMapTourCard }))
+);
+const LazyMobileMapTourCard = mobileMapTourCardLazy.getComponent();
 
 interface HistoricMapTabProps extends TabFocusQueryProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -2235,15 +2238,17 @@ function HistoricMapTab({
       )}
 
       {isMobileViewport && tourActive && !moreToolsOpen && (
-        <MobileMapTourCard
-          activeTourId={activeTour.id}
-          activeTourTitle={activeTour.title}
-          activeTourStop={activeTourStop}
-          tourStepIndex={tourStepIndex}
-          activeTourStopsLength={activeTourStops.length}
-          onApplyTourStop={applyTourStop}
-          onExitTour={handleToggleTour}
-        />
+        <Suspense fallback={null}>
+          <LazyMobileMapTourCard
+            activeTourId={activeTour.id}
+            activeTourTitle={activeTour.title}
+            activeTourStop={activeTourStop}
+            tourStepIndex={tourStepIndex}
+            activeTourStopsLength={activeTourStops.length}
+            onApplyTourStop={applyTourStop}
+            onExitTour={handleToggleTour}
+          />
+        </Suspense>
       )}
 
       {isMobileViewport ? (
